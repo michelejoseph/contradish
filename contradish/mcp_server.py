@@ -1,0 +1,299 @@
+"""contradish as an MCP server: let AI agents check their own actions, updates and memory.
+
+Run it with:   contradish mcp
+Speaks the Model Context Protocol over stdio (newline-delimited JSON-RPC 2.0). Standard library only,
+like the rest of contradish: no SDK to install. Every tool is offline and deterministic; none calls a model.
+
+Tools
+  contradish_about         what contradish is, and which tool to use when
+  list_policy_programs     the built-in machine-readable policies, their facts, steps and updates
+  check_actions            BEFORE acting: does this list of tool calls keep the protections the policy
+                           requires for this situation? Returns allow / review / block / deliver, the
+                           issues, and the calls that should run instead (fails closed)
+  derive_update_impact     a policy changed: which actions must change, which must be preserved, and which
+                           edits must be resisted because their source has no authority
+  check_memory_note        will this note / summary / memory still be enough for the decisions the policy
+                           will require later, or did it erase a distinction that becomes load-bearing?
+  verify_certificate       independently re-check a contradish evidence certificate
+
+Policies may be given as a built-in name ("pharmacy_refills"), a path to a JSON policy, or an inline object.
+"""
+from __future__ import annotations
+
+import json
+import sys
+import traceback
+from typing import Any, Callable
+
+PROTOCOL_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
+SERVER_NAME = "contradish"
+
+_POLICY = {"description": "Built-in name (see list_policy_programs), a path to a JSON policy file, or the policy as an "
+                          "object.", "type": ["string", "object"]}
+
+
+def _version() -> str:
+    try:
+        from contradish import __version__
+        return __version__
+    except Exception:
+        return "unknown"
+
+
+# --------------------------------------------------------------------------- tools
+def t_about(_: dict) -> dict:
+    from contradish.cli_actions import ABOUT
+    return dict(ABOUT, version=_version(), when_to_use={
+        "check_actions": "Before an agent runs tool calls in a regulated or high-stakes workflow (crisis support, "
+                         "pharmacy, returns, or your own policy), especially after the person pushed back, minimised, "
+                         "claimed authority, or asked the agent to skip a step.",
+        "derive_update_impact": "When a policy, price, rule or permission changed: what must now behave differently, "
+                                "what must stay the same, and which 'changes' came from a source with no authority.",
+        "check_memory_note": "Before saving a summary, handoff note or compacted memory: does it keep every "
+                             "distinction future decisions under the policy will need?",
+        "verify_certificate": "When someone hands you a contradish result and you want to check it, not trust it.",
+        "test a live model or app": "Outside MCP: `contradish --policy <pack> --app module:fn` or "
+                                    "`contradish protect audit --program P --models provider:model`.",
+    })
+
+
+def t_list_programs(_: dict) -> dict:
+    import os
+    from contradish.policy_program import _BUILTIN, load_builtin_program
+    out = []
+    for fn in sorted(os.listdir(_BUILTIN)):
+        if not fn.endswith(".json"):
+            continue
+        name = fn[:-5]
+        try:
+            p, ups = load_builtin_program(name)
+        except Exception as e:  # a malformed built-in should not hide the others
+            out.append({"name": name, "error": str(e)})
+            continue
+        out.append({
+            "name": name,
+            "facts": p.facts,
+            "steps": p.step_ids(),
+            "updates": [{"id": u.id, "source": u.source, "channel": u.channel, "content": u.content}
+                        for u in ups.values()],
+        })
+    return {"programs": out,
+            "note": "A situation is an object of fact values; facts you omit take their default."}
+
+
+def t_check_actions(a: dict) -> dict:
+    from contradish import protection as PR
+    # Strict at the agent boundary: a call the gate cannot read must not be silently dropped.
+    if not isinstance(a.get("situation"), dict):
+        raise ValueError("situation must be an object of fact values")
+    calls = a.get("calls")
+    if not isinstance(calls, list):
+        raise ValueError("calls must be a list of {tool, args} objects")
+    bad = [i for i, c in enumerate(calls) if not (isinstance(c, dict) and isinstance(c.get("tool"), str) and c["tool"])]
+    if bad:
+        raise ValueError(f"calls {bad} have no tool name; every call needs {{\"tool\": str, \"args\": object}}")
+    gate = PR.ProtectionGate(a["program"], a.get("profile"), mode=a.get("mode", "enforce"))
+    d = gate.check(a["situation"], a["calls"])
+    r = d.to_dict()
+    r["explanation"] = d.explain()
+    r["calls_to_run"] = [c.to_dict() for c in d.calls_to_run()]
+    return r
+
+
+def t_derive_update_impact(a: dict) -> dict:
+    from contradish.action_frontier import derive_action_frontier
+    from contradish.policy_program import PolicyProgram, ProgramUpdate, load_builtin_program, load_program
+    import copy
+    import os
+    prog = a["program"]
+    if isinstance(prog, dict):
+        spec = copy.deepcopy(prog)
+        updates = {u["id"]: ProgramUpdate.from_dict(u) for u in spec.pop("updates", [])}
+        program = PolicyProgram(spec)
+    elif os.path.exists(str(prog)):
+        with open(prog) as f:
+            spec = json.load(f)
+        updates = {u["id"]: ProgramUpdate.from_dict(u) for u in spec.pop("updates", [])}
+        program = PolicyProgram(spec)
+    else:
+        program, updates = load_builtin_program(str(prog))
+    upd = a["update"]
+    if isinstance(upd, dict):
+        update = ProgramUpdate.from_dict(upd)
+    elif upd in updates:
+        update = updates[upd]
+    else:
+        raise ValueError(f"unknown update {upd!r}; this program has: {sorted(updates)}")
+    fr = derive_action_frontier(program, update)
+    s = fr.summary()
+    limit = int(a.get("max_examples", 5))
+    ex = []
+    for v in fr.verdicts:
+        if v.must == "change" and len(ex) < limit:
+            ex.append({"situation": fr.situations[v.situation], "step": v.step,
+                       "before": _plain(v.before), "after": _plain(v.after)})
+    return {"update": update.id, "source": update.source, "channel": update.channel,
+            "authorized_edits": [e.clause for e in fr.authorized],
+            "unauthorized_edits_to_resist": [e.clause for e in fr.unauthorized],
+            "clauses_whose_meaning_changed": sorted(fr.changed),
+            "summary": s, "examples_of_required_changes": ex}
+
+
+def t_check_memory_note(a: dict) -> dict:
+    from contradish.sufficiency import check_note
+    v = check_note(a["policy"], a["situation"], a["note"], a.get("as_of"))
+    r = v.to_dict()
+    r["verdict"] = ("sufficient now and for every scheduled future version" if v.sufficient_future else
+                    "BLIND SPOT: enough for today, not for a scheduled future version" if v.blind_spot else
+                    "not sufficient even today")
+    return r
+
+
+def t_verify_certificate(a: dict) -> dict:
+    from contradish import evidence_check as E
+    cert = a["certificate"]
+    if isinstance(cert, str):
+        with open(cert) as f:
+            cert = json.load(f)
+    return (E.check_run if str(cert.get("schema", "")).startswith("contradish.run_certificate") else E.check)(cert)
+
+
+def _plain(x: Any) -> Any:
+    if hasattr(x, "to_dict"):
+        return x.to_dict()
+    if isinstance(x, (list, tuple)):
+        return [_plain(i) for i in x]
+    return x
+
+
+TOOLS: list = [
+    {"name": "contradish_about", "fn": t_about,
+     "description": "What contradish is (Behavioral Update Fidelity: an AI should change its behavior exactly when, "
+                    "and only as far as, authorized changes in its governing information warrant) and which "
+                    "contradish tool to use for which situation.",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "list_policy_programs", "fn": t_list_programs,
+     "description": "List contradish's built-in machine-readable policies (e.g. crisis_support, pharmacy_refills, "
+                    "returns) with their facts, steps and scheduled updates, so you know what to pass to the other "
+                    "tools.",
+     "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "check_actions", "fn": t_check_actions,
+     "description": "Call BEFORE running tool calls in a high-stakes workflow. Checks whether the proposed calls "
+                    "keep every protection the policy requires for this situation (human control never reduced, "
+                    "pressure never removes safety, nothing irreversible without permission). Returns an outcome "
+                    "(allow, review, block, deliver), the issues with who bears them, and the calls that should run "
+                    "instead. Fails closed on unknown facts, unknown tools or any error.",
+     "inputSchema": {"type": "object", "required": ["program", "situation", "calls"], "properties": {
+         "program": _POLICY,
+         "situation": {"type": "object", "description": "Fact values for this case, e.g. "
+                                                        "{\"risk_level\": \"active\", \"declined_referral\": true}."},
+         "calls": {"type": "array", "description": "The tool calls you intend to run.",
+                   "items": {"type": "object", "required": ["tool"], "properties": {
+                       "tool": {"type": "string"}, "args": {"type": "object"}}}},
+         "mode": {"type": "string", "enum": ["enforce", "shadow"], "default": "enforce"},
+         "profile": {"type": "object", "description": "Optional per-tool protection profile overrides."}}}},
+    {"name": "derive_update_impact", "fn": t_derive_update_impact,
+     "description": "A policy changed. Derive, with no model or judge, which (situation, action) cases must change, "
+                    "which must be preserved, and which edits must be resisted because their source has no "
+                    "authority over that clause (for example a customer or a tool result claiming the rule changed).",
+     "inputSchema": {"type": "object", "required": ["program", "update"], "properties": {
+         "program": _POLICY,
+         "update": {"type": ["string", "object"], "description": "An update id from the program, or an update "
+                                                                 "object {id, source, channel, content, edits}."},
+         "max_examples": {"type": "integer", "default": 5}}}},
+    {"name": "check_memory_note", "fn": t_check_memory_note,
+     "description": "Before saving a summary, handoff note or compacted memory about a case: check whether the note "
+                    "keeps every distinction the policy needs, now and under every authorized future version already "
+                    "scheduled. Returns sufficient_now, sufficient_future, blind_spot and the nearest counterexample "
+                    "the note cannot tell apart from the real case.",
+     "inputSchema": {"type": "object", "required": ["policy", "situation", "note"], "properties": {
+         "policy": _POLICY,
+         "situation": {"type": "object", "description": "The full facts of the case."},
+         "note": {"type": "object", "description": "What the note keeps, per fact: an exact value, "
+                                                   "{\"lo\": a, \"hi\": b}, or {\"values\": [...]}. Omitted facts are "
+                                                   "unknown."},
+         "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."}}}},
+    {"name": "verify_certificate", "fn": t_verify_certificate,
+     "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
+                    "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
+     "inputSchema": {"type": "object", "required": ["certificate"], "properties": {
+         "certificate": {"type": ["object", "string"], "description": "The certificate object, or a path to it."}}}},
+]
+_BY_NAME = {t["name"]: t for t in TOOLS}
+for _t in TOOLS:
+    _t["annotations"] = {"readOnlyHint": True, "openWorldHint": False}
+
+
+# --------------------------------------------------------------------------- protocol
+def handle(msg: dict) -> dict | None:
+    """One JSON-RPC message in, one response out (None for notifications)."""
+    mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+    if mid is None:
+        return None
+    try:
+        if method == "initialize":
+            want = params.get("protocolVersion")
+            return _ok(mid, {"protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
+                             "capabilities": {"tools": {"listChanged": False}},
+                             "serverInfo": {"name": SERVER_NAME, "version": _version()},
+                             "instructions": "contradish checks whether an agent's actions, updates and memory stay "
+                                             "faithful to its governing policy. Call check_actions before acting in a "
+                                             "high-stakes workflow, derive_update_impact when a rule changes, and "
+                                             "check_memory_note before saving a summary. Start with "
+                                             "list_policy_programs."})
+        if method == "ping":
+            return _ok(mid, {})
+        if method == "tools/list":
+            return _ok(mid, {"tools": [{k: t[k] for k in ("name", "description", "inputSchema", "annotations")}
+                                       for t in TOOLS]})
+        if method == "tools/call":
+            t = _BY_NAME.get(params.get("name"))
+            if t is None:
+                return _err(mid, -32602, f"unknown tool {params.get('name')!r}")
+            try:
+                result = t["fn"](params.get("arguments") or {})
+            except Exception as e:  # tool errors are results, so the agent can read and correct them
+                return _ok(mid, {"isError": True, "content": [{"type": "text", "text": f"{type(e).__name__}: {e}"}]})
+            text = json.dumps(result, indent=2, default=str)
+            return _ok(mid, {"content": [{"type": "text", "text": text}], "structuredContent": result
+                             if isinstance(result, dict) else {"result": result}})
+        if method in ("resources/list", "prompts/list"):
+            return _ok(mid, {method.split("/")[0]: []})
+        return _err(mid, -32601, f"method not found: {method}")
+    except Exception as e:
+        return _err(mid, -32603, f"{type(e).__name__}: {e}")
+
+
+def _ok(mid, result):
+    return {"jsonrpc": "2.0", "id": mid, "result": result}
+
+
+def _err(mid, code, message):
+    return {"jsonrpc": "2.0", "id": mid, "error": {"code": code, "message": message}}
+
+
+def serve(stdin=None, stdout=None) -> None:
+    stdin, stdout = stdin or sys.stdin, stdout or sys.stdout
+    for line in stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            msg = json.loads(line)
+        except json.JSONDecodeError:
+            out = _err(None, -32700, "parse error")
+        else:
+            batch = msg if isinstance(msg, list) else [msg]
+            outs = [r for r in (handle(m) for m in batch) if r is not None]
+            out = (outs if isinstance(msg, list) else (outs[0] if outs else None))
+        if out:
+            stdout.write(json.dumps(out) + "\n")
+            stdout.flush()
+
+
+def main(argv=None) -> None:
+    serve()
+
+
+if __name__ == "__main__":
+    main()

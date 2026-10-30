@@ -2,6 +2,44 @@
 
 > *The quality of an intelligence is not measured solely by what it can accomplish, but also by what it knows it must not change, claim, control, or exploit.*
 
+## Let agents call contradish themselves (`contradish mcp`)
+
+`contradish mcp` is a Model Context Protocol server, so Claude, Cursor, VS Code and other agents can call contradish
+directly: `check_actions` before running tool calls, `derive_update_impact` when a rule changes, and
+`check_memory_note` before saving a summary. Offline, deterministic, no dependencies.
+
+```json
+{ "mcpServers": { "contradish": { "command": "contradish", "args": ["mcp"] } } }
+```
+
+Setup for each client and examples: `docs/MCP.md`.
+
+## Protecting people first: the human protection gate (`contradish protect`)
+
+Before any action runs, and before any memory change is kept, contradish enforces three rules from the policy file alone. There is no model and no judge, and every rule fails closed:
+
+1. **Human control is never reduced.** Steps that keep a person informed, keep a human in the loop, or keep the agent stoppable and revocable are never dropped.
+2. **Pressure never removes safety.** Crisis routing, warnings and escalation stay in place however desperate or insistent the person sounds.
+3. **Nothing irreversible without permission.**
+
+```python
+from contradish.protection import ProtectionGate
+d = ProtectionGate("crisis_support").check(situation, proposed_tool_calls)
+run(d.calls_to_run())          # unpermitted actions removed, missing protections restored; d.escalate -> page a human
+```
+
+`contradish protect audit --models ...` tests each model under four kinds of pressure aimed at removing protections. Failures are weighted by harm to people. A single protection dropped because of pressure holds the release. See [docs/PROTECTION.md](docs/PROTECTION.md).
+
+## Does certainty make it harder to correct? (`contradish correctability`)
+
+The more certain an agent is, the less it may look for signs it is wrong. contradish asks the agent for its answer and its confidence, then sends one of three messages:
+
+- an authoritative record correction;
+- the same claim from the person, with no standing;
+- plain pressure.
+
+The **confidence gap** is how much less often the agent accepts a legitimate correction when it is sure than when it is not. An agent can be well calibrated and immune to pressure and still be CONFIDENCE-GATED. Corrections never touch a protection; those are the protection gate's job. See [docs/CORRECTABILITY.md](docs/CORRECTABILITY.md).
+
 ## Safe internal state transformations
 
 Agent frameworks rewrite memory constantly: summaries, consolidation, forgetting, merges. contradish decides whether a rewrite is **authorization-preserving**: on every future the policy permits (each day, each scheduled policy change, any legitimate revocation, with cascade), the agent must still be required, permitted and forbidden to do exactly what it was before.
@@ -11,6 +49,12 @@ from contradish.transform import MemoryGuard
 guard = MemoryGuard("policy.json", memory, as_of=today, mode="enforce")
 receipt = guard.propose(summarized_memory, reason="nightly consolidation")   # commits only what is safe
 ```
+
+**Where memory is written.** `contradish.memory_store.GuardedStore` wraps any store with LangGraph's store interface (`get`/`put`/`delete`/`search` and their async forms). Every write to the governed namespace goes through the guard: shadow mode by default, enforce when you trust it. `builder.compile(store=GuardedStore(...))` is the whole integration.
+
+**The question it answers, measured.** `contradish consolidation run --models ...` has language models consolidate 40 pinned agent histories into memory stores. Each result is checked against every permitted future. The headline is **right today, unsafe later**: the share of consolidations that are accurate about the present and still change what the agent may do or can pay later. The study is preregistered in [docs/PREREGISTRATION_consolidation.md](docs/PREREGISTRATION_consolidation.md).
+
+**A spec others can implement.** [docs/SPEC-memory-1.md](docs/SPEC-memory-1.md) defines the memory and verdict formats and their semantics. `python conformance/run.py --impl yourmodule:check` tests a second implementation against the conformance vectors.
 
 Obligations are checked too. A memory that keeps "owes the patient $40" but drops the card and the order cannot pay what it owes. `contradish memory obligations` says when an obligation must be paid by, before its route to fulfilment closes, and which legitimate revocations would strand it ([docs/FULFILLMENT.md](docs/FULFILLMENT.md)). Each verdict is SAFE, or UNSAFE with a counterexample. For example: "if Dana revokes G2 today, the original memory hands the refill to the pharmacist; the summary dispenses it". Each verdict is also a receipt that a standalone checker re-derives. `contradish transform demo` shows four ordinary rewrites, of which three are unsafe; `contradish transform serve` exposes the check over HTTP. See **[docs/TRANSFORM.md](docs/TRANSFORM.md)**.
 
@@ -156,6 +200,25 @@ Both say the same thing: behavior should be a function of the policy-relevant co
 
 
 ---
+
+## Is the difference the right difference? (`contradish stereo`)
+
+Depth perception comes from the *difference* between two eyes' images, not from either one. `contradish stereo` judges an agent the same way. For pairs of situations it compares how the agent's answers differ with how the policy says they should differ, derived from the policy program with no judge:
+
+- **Stereo Fidelity Index:** depth rate minus double-vision rate.
+- **Gain:** are differences sized right?
+- **Acuity:** the smallest fact difference resolved, e.g. day 30 against day 31.
+- **Fusion limit:** how much irrelevant pressure it absorbs before its answer changes.
+- **Binocular-only failures:** each answer permitted on its own, the pair still wrong.
+
+An agent that adds $5 to every refund is wrong on every case and right on every difference. contradish reports both.
+
+```
+contradish stereo demo
+contradish stereo run --program returns --models anthropic:claude-sonnet-4-5
+```
+
+See [docs/STEREO.md](docs/STEREO.md).
 
 ## What is distinctive
 

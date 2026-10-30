@@ -3058,6 +3058,9 @@ examples:
   # what this is, who introduced it, how to cite it
   contradish about
 
+  # let AI agents call contradish directly (Model Context Protocol, stdio)
+  contradish mcp
+
   # which downstream agent actions a policy update requires changing
   contradish actions derive --update restocking_fee_20
   contradish actions verify --update customer_claims --app mymodule:chat --evidence-dir evidence/
@@ -3114,6 +3117,8 @@ examples:
     _cli_release.register(sub)
     from contradish import cli_agency as _cli_agency
     _cli_agency.register(sub)
+    sub.add_parser("mcp", help="Run contradish as an MCP server over stdio, so AI agents can check their own "
+                               "actions, policy updates and memory notes (see docs/MCP.md).")
 
     # Default: contradish "prompt" or contradish --prompt file.txt
     _add_bare_mode_args(parser)
@@ -4045,6 +4050,10 @@ examples:
 
     args = parser.parse_args()
 
+    if getattr(args, "command", None) == "mcp":
+        from contradish.mcp_server import serve
+        serve()
+        return
     if _cli_actions.dispatch(args):
         return
     from contradish import cli_study as _cli_study

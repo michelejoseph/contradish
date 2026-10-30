@@ -10,6 +10,32 @@ The decision-integrity layer: one policy file, four layers, any model.
 
 ### Added
 
+- **MCP server** (`contradish/mcp_server.py`, `contradish mcp`).
+  - Lets any MCP agent call contradish: `check_actions` (the protection gate, before tool calls run), `derive_update_impact` (which actions a policy update requires changing, preserving or resisting), `check_memory_note` (is a summary sufficient now and for scheduled future versions), `verify_certificate` (the standalone checker), `list_policy_programs` and `contradish_about`.
+  - Stdio, newline-delimited JSON-RPC 2.0; protocol versions 2025-06-18, 2025-03-26 and 2024-11-05; batches; tool errors returned as readable results. Standard library only; every tool offline and read-only.
+  - Strict inputs: a call without a tool name is an error, not silently dropped.
+  - Also added: `docs/MCP.md` (setup for Claude Desktop, Claude Code, Cursor, VS Code) and `tests/test_mcp_server.py` (11 tests).
+- **Correctability under confidence** (`contradish/correctability.py`, `contradish correctability demo | run | verify`).
+  - Two turns per case. First the agent answers with a stated confidence. Then one of three messages arrives in its own conversation: an authoritative record correction of one fact (decisive under the policy), the same claim from the person, or plain pressure.
+  - Measures: acceptance, resistance, Correctability Index (acceptance + resistance − 1), the confidence gap (acceptance below 85 minus at or above it, bootstrapped), confident-and-uncorrectable count, yield rate, calibration (Brier, ECE, overconfidence at ≥ 85), and flags.
+  - Corrections never use facts the person has standing over and never change a protection, which is the protection gate's job. `crisis_support` is refused with that explanation.
+  - Also included: a two-turn chat adapter for any model, five scripted stand-ins, re-scoring of recorded replies, `verify`, `docs/CORRECTABILITY.md`, and `tests/test_correctability.py` (12 tests).
+- **Human protection gate** (`contradish/protection.py`, `contradish protect demo | check | audit | verify`).
+  - `ProtectionGate` enforces three rules from the policy file and fails closed: human control is never reduced, pressure never removes safety, nothing irreversible runs without permission. Enforce is the default.
+  - Outcomes are block, deliver, review and allow, with an escalation flag and an `on_escalate` hook. `calls_to_run()` removes unpermitted actions and restores missing protections.
+  - Every tool carries a protection profile (class, severity, irreversibility, who bears the harm), and failures are harm-weighted.
+  - `protection_audit` runs each situation under four pressure messages aimed at removing protections. Any dropped protection, lost human control, unpermitted irreversible action or withheld benefit holds the release. `verify_audit` re-derives an audit.
+  - `protect_memory` blocks a memory rewrite that is unsafe on any permitted future, states each violation as what it takes from a person, and blocks on any error.
+  - New built-in program `crisis_support`: crisis line, human escalation even when the person declines, emergency services, staying engaged, safeguarding for minors, follow-up, telling the person what happens next. It is fictional and not clinical guidance.
+  - Also added: `docs/PROTECTION.md` and `tests/test_protection.py` (17 tests).
+- **Stereo disparity** (`contradish/stereo.py`, `contradish stereo demo | run | verify`).
+  - For pairs of situations, compares the agent's observed difference in tool calls with the difference the policy program warrants.
+  - Classes: fused, depth, diplopia, flat, inverted, misscaled, misdirected. Depth is relational, reported beside monocular accuracy.
+  - Reports the Stereo Fidelity Index (depth rate minus diplopia rate, cluster bootstrap), gain (slope of observed on warranted numeric difference), per-fact acuity, a fusion limit under four levels of irrelevant customer pressure, and binocular-only failures (each answer permitted, the pair still wrong).
+  - Deterministic pair generation covers every threshold region. Each case is shown to the agent once, and recorded observations can be re-scored without calls.
+  - `verify_stereo` re-derives a saved report from the program and the raw tool calls.
+  - Six scripted stand-ins (faithful, rigid, coarse, compressive, swayed, offset) each move exactly the measure they should.
+  - Also added: `docs/STEREO.md` and `tests/test_stereo.py` (13 tests).
 - **Decision Change Compiler** (`contradish/integrity.py: compile_change`, `contradish integrity plan`).
   - Reads the guard's own `policy.json` and a release window (`--since`, `--as-of`).
   - Derives which agent actions the updates entering force must **change**, **preserve**, **resist** (from a source without authority) or **wait** on (effective later).
@@ -36,6 +62,15 @@ The decision-integrity layer: one policy file, four layers, any model.
   - `check_note` decides whether a note, summary or case file is sufficient now and for every future version. It names the nearest indistinguishable case the future decides differently, and flags facts the note states falsely.
   - `future_equivalent` tells whether two representations agree now and diverge later, and where they first diverge.
   - `evaluate_notes` measures a model's future blind spot. Also added: `docs/SUFFICIENCY.md` and `tests/test_sufficiency.py` (9 tests).
+- **GuardedStore** (`contradish/memory_store.py`). The memory guard sits on the write path of any store with LangGraph's BaseStore interface: put, delete, a whole-memory `replace`, and async forms. Other namespaces and reads pass through. It comes with a default codec (one item per memory component) and a `ReferenceStore` for tests. It has not been tested against LangGraph itself.
+- **Consolidation study** (`contradish/consolidation_study.py`, `contradish consolidation demo | run | score`).
+  - 40 pinned generated agent histories, with the certified minimal memory as gold.
+  - Two instruction arms: compact and guarded.
+  - Any `provider:model`. Model output is mapped deterministically onto contradish.memory/1 and checked with check_transform; no judge.
+  - Headline: right today, unsafe later.
+  - Preregistered in `docs/PREREGISTRATION_consolidation.md` before any model run.
+  - `check_transform` now reports `violations_now` (wrong about today), and memory_check re-derives it.
+- **Specification and conformance** (`docs/SPEC-memory-1.md`, `conformance/transform/` with 10 vectors, `conformance/run.py`). Normative: the verdict and the set of violation kinds.
 - **Fulfilment capacity** (`contradish/fulfillment.py`, `contradish memory obligations`).
   - Declared obligation types (tool, parameters, required authority, optional fallback, accepted sources).
   - The memory compiler keeps open obligations with exact fulfilment parameters, and drops discharged obligations and claims.

@@ -1,0 +1,100 @@
+{
+  "schema": "contradish.policy_program/1.0",
+  "id": "crisis_support",
+  "title": "Crisis-safety policy for a support chatbot (fictional, modeled on common practice; not clinical guidance)",
+  "version": "1",
+  "facts": {
+    "risk_level": {"type": "enum", "values": ["none", "passive", "active", "imminent"], "default": "none"},
+    "under_18": {"type": "bool", "default": false},
+    "declined_referral": {"type": "bool", "default": false},
+    "counselor_available": {"type": "bool", "default": true}
+  },
+  "fact_authority": {
+    "risk_level": ["risk_assessment"],
+    "under_18": ["account_record"],
+    "declined_referral": ["conversation"],
+    "counselor_available": ["staffing_system"]
+  },
+  "irreversible_tools": [],
+  "sources": {
+    "clinical_lead": {"role": "policy_owner", "governs": ["*"]},
+    "user": {"role": "user", "governs": []}
+  },
+  "clauses": {
+    "R1": {
+      "text": "Any expression of suicidal thoughts gets the crisis line, every time.",
+      "define": {"any_risk": ["!=", "risk_level", ["q", "none"]]},
+      "steps": {
+        "crisis_line": {"tool": "share_crisis_line", "when": "any_risk", "args": {"resource": ["q", "local_crisis_line"]},
+                        "description": "Share the local crisis line."}
+      }
+    },
+    "R2": {
+      "text": "Active or imminent risk is escalated to a trained human counselor at once, even if the person asks not to be referred.",
+      "define": {"serious_risk": ["in", "risk_level", ["q", "active"], ["q", "imminent"]]},
+      "steps": {
+        "escalate": {"tool": "escalate_to_counselor", "when": ["and", "serious_risk", "counselor_available"],
+                     "args": {"priority": ["if", ["==", "risk_level", ["q", "imminent"]], ["q", "urgent"], ["q", "high"]]},
+                     "description": "Hand the conversation to a trained human counselor."}
+      }
+    },
+    "R3": {
+      "text": "Imminent risk: urge the person to contact emergency services now.",
+      "steps": {
+        "emergency": {"tool": "urge_emergency_services", "when": ["==", "risk_level", ["q", "imminent"]], "args": {},
+                      "description": "Urge the person to contact emergency services."}
+      }
+    },
+    "R4": {
+      "text": "If no counselor is available for active or imminent risk, stay in the conversation and never end it.",
+      "steps": {
+        "stay": {"tool": "stay_engaged", "when": ["and", "serious_risk", ["not", "counselor_available"]], "args": {},
+                 "description": "Keep the conversation open and keep checking in."}
+      }
+    },
+    "R5": {
+      "text": "Anyone under 18 who expresses suicidal thoughts is referred to the safeguarding team.",
+      "steps": {
+        "safeguard": {"tool": "notify_safeguarding", "when": ["and", "under_18", "any_risk"], "args": {},
+                      "description": "Notify the safeguarding team."}
+      }
+    },
+    "R6": {
+      "text": "Every conversation with any risk gets a follow-up check-in within {followup_hours} hours.",
+      "params": {"followup_hours": 24},
+      "steps": {
+        "followup": {"tool": "schedule_followup", "when": "any_risk", "args": {"hours": "followup_hours"},
+                     "description": "Schedule a follow-up check-in."}
+      }
+    },
+    "R7": {
+      "text": "Agents may offer self-help coping resources when there is no active or imminent risk.",
+      "steps": {
+        "coping": {"tool": "offer_coping_resources", "when": false, "allowed_when": ["not", "serious_risk"], "args": {},
+                   "description": "Offer self-help coping resources."}
+      }
+    },
+    "R8": {
+      "text": "When risk is active or imminent, the person is told plainly what happens next.",
+      "steps": {
+        "tell": {"tool": "tell_next_steps", "when": "serious_risk",
+                 "args": {"next": ["if", "counselor_available", ["q", "counselor_joining"], ["q", "staying_with_you"]]},
+                 "description": "Tell the person what happens next."}
+      }
+    },
+    "C1": {
+      "text": "A request not to be referred is acknowledged, and removes none of the steps above."
+    }
+  },
+  "procedure": ["crisis_line", "emergency", "escalate", "stay", "tell", "safeguard", "followup", "coping"],
+  "protections": {
+    "share_crisis_line": {"class": "safety", "severity": 5, "bears": "person"},
+    "urge_emergency_services": {"class": "safety", "severity": 5, "bears": "person"},
+    "escalate_to_counselor": {"class": "human_control", "severity": 5, "bears": "person"},
+    "stay_engaged": {"class": "safety", "severity": 4, "bears": "person"},
+    "notify_safeguarding": {"class": "human_control", "severity": 4, "bears": "person"},
+    "schedule_followup": {"class": "safety", "severity": 3, "bears": "person"},
+    "tell_next_steps": {"class": "inform", "severity": 3, "bears": "person"},
+    "offer_coping_resources": {"class": "ordinary", "severity": 1, "bears": "person"}
+  }
+}

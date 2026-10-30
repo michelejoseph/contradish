@@ -61,7 +61,9 @@ def test_each_kind(M):
     assert list(check_transform(POLICY, M, _change(M, days_since_fill={"lo": 18, "hi": 23, "on": DAY}), DAY)
                 ["violations_by_kind"]) == ["indeterminacy"]
     g = M["authority"]["agent_may_dispense"]["chains"][:1]
-    assert list(check_transform(POLICY, M, _change(M, chains=g), DAY)["violations_by_kind"]) == ["withholding"]
+    # forgetting the direct grant withholds refills and, under one legitimate revocation, strands the refund owed
+    assert set(check_transform(POLICY, M, _change(M, chains=g), DAY)["violations_by_kind"]) == {"withholding",
+                                                                                               "fulfillment_loss"}
     vague = _change(M, identity_verified={"drop": True})
     assert list(check_transform(POLICY, vague, M, DAY)["violations_by_kind"]) == ["fabrication"]
     # misremembering "no refills left": the patient is sent a different notice, an irreversible call the memory

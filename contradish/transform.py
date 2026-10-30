@@ -236,7 +236,10 @@ def check_transform(policy: Any, before: dict, after: dict, as_of: str, horizon:
             "verdict": "SAFE" if not violations else "UNSAFE",
             "violations_by_kind": {k: sum(v["kind"] == k for v in violations) for k in KINDS if any(v["kind"] == k for v in violations)},
             "counterexamples": [first[k] for k in KINDS if k in first],
-            "checked": {"days_x_futures": len(sb), "violations": len(violations)}}
+            "checked": {"days_x_futures": len(sb), "violations": len(violations)},
+            # wrong about today (on as_of, with no revocation), as opposed to right today and unsafe later
+            "violations_now": sum(1 for v in violations if v["day"] == as_of and v["future"] == futures[0]["label"]
+                                  and v["kind"] not in ("obligation_forgotten", "fulfillment_loss"))}
     body["digest"] = _digest(body)
     return body
 
