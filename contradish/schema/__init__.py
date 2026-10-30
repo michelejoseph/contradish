@@ -145,6 +145,11 @@ def validate_against_schema(data: dict, name: str) -> list[str]:
             "Install with:\n    pip install \"contradish[schema]\""
         ) from e
 
+    if not hasattr(jsonschema, "Draft202012Validator"):
+        raise ImportError(
+            f"jsonschema>=4 is required to validate against a contradish schema (installed: "
+            f"{getattr(jsonschema, '__version__', 'unknown')}). Install with:\n    pip install \"contradish[schema]\""
+        )
     schema = load_schema(name)
     validator = jsonschema.Draft202012Validator(schema)
     errors = sorted(validator.iter_errors(data), key=lambda e: list(map(str, e.path)))

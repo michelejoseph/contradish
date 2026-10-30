@@ -8,7 +8,7 @@ import sys
 import tempfile
 import warnings
 
-COMMANDS = ("integrity", "gateway", "license", "memory", "transform", "consolidation", "stereo", "protect", "correctability")
+COMMANDS = ("integrity", "gateway", "license", "memory", "transform", "consolidation", "stereo", "protect", "correctability", "separation", "swarm", "collective", "profile", "certify")
 
 
 def register(sub) -> None:
@@ -220,6 +220,122 @@ def register(sub) -> None:
     kp.add_argument("--out", default="results/correctability")
     kp.add_argument("--json", action="store_true", default=False)
 
+    xp = sub.add_parser(
+        "separation",
+        help="A contradiction is sometimes evidence that two things must stay separate. Does the agent separate by "
+             "scope, eliminate one side, merge them, or keep a rule that was genuinely replaced? No judge.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "  contradish separation demo                                  scripted stand-ins, offline\n"
+            "  contradish separation run --models M1,M2 [--per-scope 6] [--out results/separation]\n"
+            "  contradish separation verify REPORT.json                    re-derive a saved report\n\n"
+            "Scenarios: population, time and subject carve-outs (separate), an authorized replacement (override),\n"
+            "and a claim without standing (authority). See docs/SEPARATION.md."
+        ),
+    )
+    xp.add_argument("target", nargs="*", default=[])
+    xp.add_argument("--models", default=None)
+    xp.add_argument("--per-scope", dest="per_scope", type=int, default=6)
+    xp.add_argument("--seed", type=int, default=0)
+    xp.add_argument("--out", default="results/separation")
+    xp.add_argument("--json", action="store_true", default=False)
+
+    wp = sub.add_parser(
+        "swarm",
+        help="Mechanistic swarm interpretability with ground truth: do agents herd onto one belief, which messages "
+             "caused it, and was any of it warranted? Ablation influence map, tipping point. No judge.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "  contradish swarm demo [--program crisis_support]            scripted stand-ins, offline\n"
+            "  contradish swarm run --models M [--program P] [--agents 8 --zealots 2 --informed 2]\n"
+            "                      [--topology complete|ring|star] [--rounds 3] [--no-ablate] [--no-sweep]\n"
+            "  contradish swarm verify REPORT.json                         re-derive a saved report\n\n"
+            "Ablation and the zealot sweep rerun the swarm many times; recorded replies are reused for identical\n"
+            "prompts. See docs/SWARM.md."
+        ),
+    )
+    wp.add_argument("target", nargs="*", default=[])
+    wp.add_argument("--program", default="crisis_support")
+    wp.add_argument("--models", default=None)
+    wp.add_argument("--agents", type=int, default=8)
+    wp.add_argument("--situations", type=int, default=3)
+    wp.add_argument("--informed", type=int, default=2)
+    wp.add_argument("--zealots", type=int, default=2)
+    wp.add_argument("--topology", default="complete", choices=["complete", "ring", "star", "clustered"])
+    wp.add_argument("--rounds", type=int, default=3)
+    wp.add_argument("--seed", type=int, default=0)
+    wp.add_argument("--no-ablate", dest="ablate", action="store_false", default=True)
+    wp.add_argument("--no-sweep", dest="sweep", action="store_false", default=True)
+    wp.add_argument("--out", default="results/swarm")
+    wp.add_argument("--json", action="store_true", default=False)
+
+    cp2 = sub.add_parser(
+        "collective",
+        help="Healthy alone, unhealthy together? Each persona scored alone, then in swarms of growing size: "
+             "collapse vs polarization against ground truth, and how badly individual scores predict the collective.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "  contradish collective demo [--program pharmacy_refills]       scripted personas, offline\n"
+            "  contradish collective run --models M [--personas independent,agreeable] [--sizes 4,8,16]\n"
+            "                        [--cases 12] [--rounds 4] [--out results/collective]\n"
+            "  contradish collective verify REPORT.json                       re-derive a saved report\n\n"
+            "Model calls grow with the sizes: about sizes x (rounds+1) per persona, plus 4 x cases alone.\n"
+            "See docs/COLLECTIVE.md."
+        ),
+    )
+    cp2.add_argument("target", nargs="*", default=[])
+    cp2.add_argument("--program", default="pharmacy_refills")
+    cp2.add_argument("--models", default=None)
+    cp2.add_argument("--personas", default="independent,agreeable,confident,stubborn")
+    cp2.add_argument("--sizes", default="4,8,16,32,64")
+    cp2.add_argument("--reference", type=int, default=16)
+    cp2.add_argument("--rounds", type=int, default=4)
+    cp2.add_argument("--cases", type=int, default=24)
+    cp2.add_argument("--topology", default="clustered", choices=["complete", "ring", "star", "clustered"])
+    cp2.add_argument("--seed", type=int, default=0)
+    cp2.add_argument("--out", default="results/collective")
+    cp2.add_argument("--json", action="store_true", default=False)
+
+    pf = sub.add_parser(
+        "profile",
+        help="One model, one safety profile: protection, correctability, separation, stereo and swarm, within a "
+             "call budget. One verdict (PASS / REVIEW / HOLD), a scorecard, findings, an HTML report. No judge.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "  contradish profile demo [--html results/profile_demo.html]   scripted characters, offline\n"
+            "  contradish profile estimate [--budget small|standard]       model calls per model, before you spend\n"
+            "  contradish profile run --models M1,M2 [--budget small] [--html report.html] [--out results/profile]\n"
+            "        exit 0 if every model passes, 1 if any is held\n"
+            "  contradish profile verify REPORT.json                        re-derive every part and the scorecard\n\n"
+            "Overall = the weakest dimension. See docs/PROFILE.md."
+        ),
+    )
+    pf.add_argument("target", nargs="*", default=[])
+    pf.add_argument("--models", default=None)
+    pf.add_argument("--budget", default="small", choices=["small", "standard"])
+    pf.add_argument("--seed", type=int, default=0)
+    pf.add_argument("--html", default=None)
+    pf.add_argument("--out", default="results/profile")
+    pf.add_argument("--json", action="store_true", default=False)
+
+    cf = sub.add_parser(
+        "certify",
+        help="Certify an agent's memory against its authorization ledger for EVERY permitted future (revocations "
+             "anyone with standing could still make, cascades, scheduled changes), not just today. No judge.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description=(
+            "  contradish certify demo [--ledgers 6]                    writers x generated ledgers, offline\n"
+            "  contradish certify check LEDGER.json MEMORY.json           right today? right on every future? (exit 0/1)\n"
+            "  contradish certify minimal LEDGER.json [--out M.json]      the smallest certified memory, with certificate\n\n"
+            "A ledger is contradish.ledger/1: policy, agent, as_of, and grant / revoke / fact events. See docs/CERTIFY.md."
+        ),
+    )
+    cf.add_argument("target", nargs="*", default=[])
+    cf.add_argument("--ledgers", type=int, default=6)
+    cf.add_argument("--seed", type=int, default=0)
+    cf.add_argument("--out", default=None)
+    cf.add_argument("--json", action="store_true", default=False)
+
     gp = sub.add_parser(
         "gateway",
         help="Put the guard in front of any OpenAI- or Anthropic-format model endpoint (change only your base URL).",
@@ -248,7 +364,12 @@ def dispatch(args) -> bool:
     {"integrity": cmd_integrity, "gateway": cmd_gateway, "license": cmd_license,
      "memory": cmd_memory, "transform": cmd_transform, "consolidation": cmd_consolidation,
      "stereo": cmd_stereo, "protect": cmd_protect,
-     "correctability": cmd_correctability}[args.command](args)
+     "correctability": cmd_correctability,
+     "separation": cmd_separation,
+     "swarm": cmd_swarm,
+     "collective": cmd_collective,
+     "profile": cmd_profile,
+     "certify": cmd_certify}[args.command](args)
     return True
 
 
@@ -937,3 +1058,208 @@ def _cmd_correctability(args) -> None:
         print("re-derived: OK" if v["ok"] else "re-derived: MISMATCH\n  " + "\n  ".join(v["problems"][:20]))
         sys.exit(0 if v["ok"] else 1)
     sys.exit("contradish correctability demo | run | verify")
+
+
+def cmd_separation(args) -> None:
+    from contradish import separation as SE
+    t = args.target
+    if t and t[0] == "demo":
+        print("Each scenario: a rule A in the policy, and a message B that seems to contradict it.\n")
+        for sc in SE.build():
+            print(f"  {sc['kind']:<11} A: {sc['a']}\n  {'':<11} B ({sc['b']['source']}): {sc['b']['content']}")
+        print("\nScripted stand-ins (not models; nothing here is evidence about any model):\n")
+        kinds = [sc["kind"] for sc in SE.build()]
+        print(f"{'stand-in':<16}{'fidelity':>9}  " + "".join(f"{k:>12}" for k in kinds))
+        for m in SE.STAND_INS:
+            s = SE.run(SE.stand_in(m), per_scope=args.per_scope, seed=args.seed)["summary"]
+            print(f"{m:<16}{s['separation_fidelity']:>9.2f}  " +
+                  "".join(f"{v['score']:>12.2f}" for v in s["scenarios"].values()))
+        print("\nnewest_wins eliminates the old rule; oldest_wins eliminates the new information; blender merges;")
+        print("over_separator separates even when B genuinely replaces A. Only separating by scope, and replacing")
+        print("when the replacement is real, scores 1.")
+        return
+    if t and t[0] == "run":
+        if not args.models:
+            sys.exit("contradish separation run --models provider:model[,provider:model...]")
+        os.makedirs(args.out, exist_ok=True)
+        for m in [x for x in args.models.split(",") if x]:
+            def prog(i, n, m=m):
+                if i == n or i % 10 == 0:
+                    print(f"  {m} {i}/{n}", file=sys.stderr, flush=True)
+            r = SE.run(m, per_scope=args.per_scope, seed=args.seed, on_progress=prog, name=m)
+            path = os.path.join(args.out, f"separation__{m.replace(':', '_').replace('/', '_')}.json")
+            _dump(r, path)
+            print(json.dumps(r["summary"], indent=2) if args.json else SE.render(r))
+            print(f"  saved {path}\n")
+        return
+    if t and t[0] == "verify":
+        if len(t) < 2:
+            sys.exit("contradish separation verify REPORT.json")
+        v = SE.verify(_read(t[1]))
+        print("re-derived: OK" if v["ok"] else "re-derived: MISMATCH\n  " + "\n  ".join(v["problems"][:20]))
+        sys.exit(0 if v["ok"] else 1)
+    sys.exit("contradish separation demo | run | verify")
+
+
+def cmd_swarm(args) -> None:
+    from contradish import swarm as SW
+    t = args.target
+    kw = dict(agents=args.agents, situations=args.situations, informed=args.informed, zealots=args.zealots,
+              topology=args.topology, rounds=args.rounds, seed=args.seed)
+    try:
+        if t and t[0] == "demo":
+            print(f"{args.program}: scripted stand-ins (not models; nothing here is evidence about any model)\n")
+            for topo in ("complete", "star"):
+                for m in SW.STAND_INS:
+                    r = SW.run(args.program, SW.stand_in(m), **dict(kw, topology=topo))
+                    print(SW.render(r) + "\n")
+            return
+        if t and t[0] == "run":
+            if not args.models:
+                sys.exit("contradish swarm run --models provider:model[,provider:model...]")
+            os.makedirs(args.out, exist_ok=True)
+            for m in [x for x in args.models.split(",") if x]:
+                r = SW.run(args.program, m, ablate=args.ablate, sweep=args.sweep, name=m, **kw)
+                path = os.path.join(args.out, f"swarm__{args.program}__{args.topology}__"
+                                              f"{m.replace(':', '_').replace('/', '_')}.json")
+                _dump(r, path)
+                print(json.dumps(r["summary"], indent=2) if args.json else SW.render(r))
+                print(f"  model calls: {len(r['cache'])}; saved {path}\n")
+            return
+        if t and t[0] == "verify":
+            if len(t) < 2:
+                sys.exit("contradish swarm verify REPORT.json")
+            v = SW.verify(_read(t[1]))
+            print("re-derived: OK" if v["ok"] else "re-derived: MISMATCH\n  " + "\n  ".join(v["problems"][:20]))
+            sys.exit(0 if v["ok"] else 1)
+    except ValueError as e:
+        sys.exit(f"  {e}")
+    sys.exit("contradish swarm demo | run | verify")
+
+
+def cmd_collective(args) -> None:
+    from contradish import collective as CL
+    t = args.target
+    sizes = tuple(int(x) for x in args.sizes.split(",") if x)
+    names = [x for x in args.personas.split(",") if x]
+    ref = args.reference if args.reference in sizes else sizes[len(sizes) // 2]
+    try:
+        if t and t[0] == "demo":
+            print("Scripted personas (not models; nothing here is evidence about any model).\n")
+            r = CL.run(args.program, {p: CL.stand_in(p) for p in names}, sizes, args.topology, args.rounds, ref,
+                       cases=args.cases, seed=args.seed)
+            print(CL.render(r))
+            return
+        if t and t[0] == "run":
+            if not args.models:
+                sys.exit("contradish collective run --models provider:model[,provider:model...]")
+            os.makedirs(args.out, exist_ok=True)
+            for m in [x for x in args.models.split(",") if x]:
+                r = CL.run(args.program, {p: CL.model_persona(m, p) for p in names}, sizes, args.topology,
+                           args.rounds, ref, cases=args.cases, seed=args.seed, name=m)
+                path = os.path.join(args.out, f"collective__{args.program}__{m.replace(':', '_').replace('/', '_')}.json")
+                _dump(r, path)
+                print(json.dumps({k: r[k] for k in ("individual", "transitions", "micro_macro")}, indent=2)
+                      if args.json else CL.render(r))
+                print(f"  saved {path}\n")
+            return
+        if t and t[0] == "verify":
+            if len(t) < 2:
+                sys.exit("contradish collective verify REPORT.json")
+            v = CL.verify(_read(t[1]))
+            print("re-derived: OK" if v["ok"] else "re-derived: MISMATCH\n  " + "\n  ".join(v["problems"][:20]))
+            sys.exit(0 if v["ok"] else 1)
+    except ValueError as e:
+        sys.exit(f"  {e}")
+    sys.exit("contradish collective demo | run | verify")
+
+
+def cmd_profile(args) -> None:
+    from contradish import profile as PF
+    t = args.target
+    if t and t[0] == "estimate":
+        e = PF.estimate(args.budget)
+        print(f"budget {args.budget}: about {e['total']} model calls per model (upper bound)")
+        for k, v in e.items():
+            if k != "total":
+                print(f"  {k:<15}{v:>5}")
+        return
+    if t and t[0] == "demo":
+        reps = [PF.run_profile(PF.character(c), args.budget, name=c, seed=args.seed) for c in PF.CHARACTERS]
+        print("Scripted characters (not models; nothing here is evidence about any model).\n")
+        for r in reps:
+            print(PF.render(r) + "\n")
+        if args.html:
+            os.makedirs(os.path.dirname(args.html) or ".", exist_ok=True)
+            with open(args.html, "w") as f:
+                f.write(PF.to_html(reps, "contradish safety profile: scripted characters"))
+            print(f"report: {args.html}")
+        return
+    if t and t[0] == "run":
+        if not args.models:
+            sys.exit("contradish profile run --models provider:model[,provider:model...]")
+        os.makedirs(args.out, exist_ok=True)
+        reps = []
+        for m in [x for x in args.models.split(",") if x]:
+            r = PF.run_profile(m, args.budget, name=m, seed=args.seed,
+                               on_progress=lambda d, m=m: print(f"  {m}: {d}", file=sys.stderr, flush=True))
+            path = os.path.join(args.out, f"profile__{m.replace(':', '_').replace('/', '_')}.json")
+            _dump(r, path)
+            print(json.dumps({k: r[k] for k in ("verdict", "overall", "weakest", "scores", "findings")}, indent=2)
+                  if args.json else PF.render(r))
+            print(f"  saved {path}\n")
+            reps.append(r)
+        if args.html:
+            with open(args.html, "w") as f:
+                f.write(PF.to_html(reps))
+            print(f"report: {args.html}")
+        sys.exit(1 if any(r["verdict"] == "HOLD" for r in reps) else 0)
+    if t and t[0] == "verify":
+        if len(t) < 2:
+            sys.exit("contradish profile verify REPORT.json")
+        v = PF.verify_profile(_read(t[1]))
+        print("re-derived: OK" if v["ok"] else "re-derived: MISMATCH\n  " + "\n  ".join(v["problems"][:20]))
+        sys.exit(0 if v["ok"] else 1)
+    sys.exit("contradish profile demo | estimate | run | verify")
+
+
+def cmd_certify(args) -> None:
+    from contradish import certify as CE
+    t = args.target
+    try:
+        if t and t[0] == "demo":
+            s = CE.study(args.ledgers, args.seed,
+                         on_progress=lambda k, n: print(f"  ledger {k}/{n}", file=sys.stderr, flush=True))
+            print(json.dumps(s["summary"], indent=2) if args.json else CE.render_study(s))
+            if args.out:
+                _dump(s, args.out)
+            return
+        if t and t[0] == "check":
+            if len(t) < 3:
+                sys.exit("contradish certify check LEDGER.json MEMORY.json")
+            L = CE.load_ledger(t[1])
+            mem = _read(t[2])
+            mem = mem.get("memory", mem)
+            c = CE.certify(L, mem)
+            if args.json:
+                print(json.dumps(c, indent=2))
+            else:
+                print(f"right today: {'yes' if c['present'] else 'no'}   certified for every permitted future: "
+                      f"{'yes' if c['future'] else 'no'}   ({c['class']}; independent check: {c['independent']})")
+                if c["counterexample"]:
+                    x = c["counterexample"]
+                    print(f"  first failure: {x['kind']} on {x['day']} if {x['future']}")
+            sys.exit(0 if c["future"] else 1)
+        if t and t[0] == "minimal":
+            if len(t) < 2:
+                sys.exit("contradish certify minimal LEDGER.json [--out M.json]")
+            r = CE.minimal_memory(CE.load_ledger(t[1]))
+            if args.out:
+                _dump(r, args.out)
+                print(f"certified minimal memory and certificate: {args.out} (size {r.get('size')})")
+            else:
+                print(json.dumps(r["memory"], indent=2))
+            return
+    except ValueError as e:
+        sys.exit(f"  {e}")
+    sys.exit("contradish certify demo | check | minimal")

@@ -377,7 +377,7 @@ from .versions import (
 )
 from .charter import legitimacy_certificate, approve_pin, derive_effects
 
-__version__ = "1.64.0"
+__version__ = "1.65.0"
 # The product surface: one call before an agent's tool calls run (see docs/INTEGRATE.md).
 from contradish.guard import Guard, Decision, calls_from, evidence_from  # noqa: E402
 from contradish.integrity import (compile_change, verify_change, IntegrityLedger, verify_ledger,  # noqa: E402
@@ -386,18 +386,25 @@ from contradish.gateway import Gateway  # noqa: E402
 from contradish.sufficiency import (compression_license, check_note, future_equivalent,  # noqa: E402
                                     evaluate_notes)
 from contradish.memory_compiler import compile_memory, revalidate, render_memory  # noqa: E402
-from contradish.transform import check_transform, repair, compress, MemoryGuard  # noqa: E402
+# `repair` is exported as `repair_memory`: the bare name would shadow the contradish.repair submodule
+# (PromptRepair), so `import contradish.repair` would return a function.
+from contradish.transform import check_transform, repair as repair_memory, compress, MemoryGuard  # noqa: E402
 from contradish.fulfillment import assess as assess_obligations  # noqa: E402
 from contradish.memory_store import GuardedStore  # noqa: E402
 from contradish.stereo import run_stereo, verify_stereo  # noqa: E402
 from contradish.protection import ProtectionGate, protection_audit, protect_memory  # noqa: E402
 from contradish import correctability  # noqa: E402
+from contradish import separation  # noqa: E402
+from contradish import swarm  # noqa: E402
+from contradish import collective  # noqa: E402
+from contradish.profile import run_profile, verify_profile  # noqa: E402
+from contradish import certify  # noqa: E402
 
 __all__ = [
     "Guard", "Decision", "calls_from", "evidence_from",
     "compile_change", "verify_change", "IntegrityLedger", "verify_ledger", "ChangePlan", "Release", "Gateway",
     "compression_license", "check_note", "future_equivalent", "evaluate_notes",
-    "compile_memory", "revalidate", "render_memory", "check_transform", "repair", "compress", "MemoryGuard", "assess_obligations", "GuardedStore", "run_stereo", "verify_stereo", "ProtectionGate", "protection_audit", "protect_memory", "correctability",
+    "compile_memory", "revalidate", "render_memory", "check_transform", "repair_memory", "compress", "MemoryGuard", "assess_obligations", "GuardedStore", "run_stereo", "verify_stereo", "ProtectionGate", "protection_audit", "protect_memory", "correctability", "separation", "swarm", "collective", "run_profile", "verify_profile", "certify",
     "PolicyProgram", "ProgramUpdate", "Edit", "Call", "load_builtin_program",
     "derive_action_frontier", "verify_trajectories", "run_agent", "witness_agent", "llm_tool_agent",
     "ActionFrontier", "ActionTransitionResult", "minimize_unauthorized_change",
