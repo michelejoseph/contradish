@@ -3049,11 +3049,23 @@ def _add_bare_mode_args(p: argparse.ArgumentParser) -> None:
 def main():
     parser = argparse.ArgumentParser(
         prog="contradish",
-        description=("Contradish measures whether AI transitions remain faithful to their governing information. "
+        description=("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
+                     "exactly what its governing information warrants, on every future the policy permits. "
                      "Behavioral Update Fidelity was introduced by Michele Joseph in 2026. "
                      "Start with: contradish about"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
+commands, by role (every command keeps working):
+  start here      about, profile, certify, protect
+  certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,
+                  evidence, counterexample, ledger
+  protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release
+  instruments     correctability, separation, stereo, swarm, collective, agency, governed, study, cai-bench,
+                  perspectives, contract, transition, update, counterfactual, schema, repair
+  lab             judge-based and early research: run, compare, improve, findings, fairness, distinguish,
+                  chain-distinguish, judge-floor, prompt, replay, reconcile, analyze, calibrate, benchmark,
+                  diagnose, monitor, init
+
 examples:
   # what this is, who introduced it, how to cite it
   contradish about

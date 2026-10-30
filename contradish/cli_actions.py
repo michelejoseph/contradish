@@ -26,8 +26,34 @@ LEGITIMACY = ("Contradish verifies that every change to an AI agent's governing 
               "(authentic, procedurally valid, authorized by its effects, and within entrenched constraints) and "
               "that the agent's behavior then follows it exactly, within an explicit verification scope.")
 
+DISTINCT = [
+    ("Future-certified change",
+     "A memory or behavior change is checked against every future the policy permits (each day of the horizon, "
+     "scheduled policy changes, any revocation someone with standing could still make, cascades), not only "
+     "against today. A memory can be right today and unsafe later; contradish certifies which.",
+     "contradish certify demo"),
+    ("Proofs, not judges",
+     "Correct answers are derived from a machine-readable policy, and every verdict is re-derived by an "
+     "independent, standard-library checker. No model grades another model.",
+     "contradish exhibits verify"),
+    ("Update fidelity, both ways",
+     "For any change in governing information: what must change, what must be preserved, and what must be "
+     "resisted because its source has no standing. For actions, for memory, and for groups of agents.",
+     "contradish profile demo"),
+]
+NOT = [
+    "not an LLM-as-judge consistency scorer (the older judge-based tools remain, as lab instruments)",
+    "not a benchmark of failure rates alone: it certifies a specific memory or change, with a counterexample",
+    "not a general runtime firewall: its gate enforces what a policy file states, and fails closed",
+]
+
 ABOUT = {
     "name": "contradish",
+    "one_line": ("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
+                 "exactly what its governing information warrants, on every future the policy permits."),
+    "distinct": [{"claim": c, "detail": d, "try": t} for c, d, t in DISTINCT],
+    "is_not": NOT,
+    "positioning": "docs/POSITIONING.md",
     "legitimacy": LEGITIMACY,
     "verifies": VERIFIES,
     "top_line": "Contradish measures whether AI transitions remain faithful to their governing information.",
@@ -46,6 +72,9 @@ ABOUT = {
     "cite": "CITATION.cff / CITATION.bib in the repository (key: joseph2026buf)",
     "spec": "docs/BUF-SPEC.md",
     "entry_points": {
+        "certify a memory": "contradish certify check LEDGER.json MEMORY.json (every permitted future)",
+        "one model, one profile": "contradish profile run --models provider:model --html report.html",
+        "protect people at runtime": "contradish protect demo",
         "contradish guard demo": "start here: the product, one call before tool calls run (docs/INTEGRATE.md)",
         "gate a release": "contradish release check v1.pin.json v2.pin.json --app mymodule:chat --suite cases.jsonl --audit",
         "derive what must change": "contradish actions derive --update restocking_fee_20",
@@ -376,11 +405,16 @@ def cmd_about(args) -> None:
     if args.json:
         print(json.dumps(info, indent=2))
         return
-    print(info["top_line"])
-    print(info["legitimacy"])
-    print(info["verifies"])
-    print(info["principle"])
+    print(info["one_line"])
     print()
+    print("What only contradish does:")
+    for d in info["distinct"]:
+        print(f"  {d['claim']}. {d['detail']}  Try: {d['try']}")
+    print()
+    print("What it is not: " + "; ".join(info["is_not"]) + ".")
+    print(f"How it differs from AuthMem-Bench, EAL-Bench, FORGE, PolicyBank, STALE and tau-bench: {info['positioning']}")
+    print()
+    print(info["principle"])
     print(info["definition"])
     print(info["attribution"])
     print()

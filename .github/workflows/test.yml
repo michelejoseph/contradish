@@ -5,7 +5,7 @@ name: tests
 
 on:
   push:
-    branches: [main, master]
+    branches: ['**']
   pull_request:
 
 jobs:
@@ -32,3 +32,10 @@ jobs:
 
       - name: Run test suite
         run: pytest tests/ -v
+
+      - name: Smoke-test the safety instruments (offline, scripted stand-ins)
+        run: |
+          contradish about
+          contradish profile demo
+          contradish protect demo
+          contradish certify demo --ledgers 2

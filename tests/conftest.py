@@ -6,7 +6,7 @@ CI installs `.[dev]`, so there these tests run.
 """
 import pytest
 
-_SDK_MESSAGES = ("Install the Anthropic SDK", "Install the OpenAI SDK")
+_SDK_MESSAGES = ("Install the Anthropic SDK", "Install the OpenAI SDK", "jsonschema>=4 is required")
 
 
 @pytest.hookimpl(hookwrapper=True)
@@ -19,4 +19,4 @@ def pytest_runtest_makereport(item, call):
         if sdk_missing or (isinstance(exc, ImportError) and any(m in str(exc) for m in _SDK_MESSAGES)):
             rep.outcome = "skipped"
             rep.longrepr = (str(item.path), item.location[1] or 0,
-                            f"Skipped: needs an optional provider SDK ({exc}); pip install -e '.[dev]'")
+                            f"Skipped: needs an optional dependency ({exc}); pip install -e '.[dev]'")

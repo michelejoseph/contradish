@@ -267,6 +267,8 @@ def test_ed25519_rfc8032_vector_and_independent_verifier():
 
 def test_ed25519_matches_cryptography_package():
     crypto = pytest.importorskip("cryptography.hazmat.primitives.asymmetric.ed25519")
+    if not hasattr(crypto, "Ed25519PrivateKey"):
+        pytest.skip("the installed cryptography package predates Ed25519 support")
     from contradish import ed25519
     from contradish.evidence_check import ed25519_verify
     rng = random.Random(5)
