@@ -574,6 +574,9 @@ def check_verdict(v):
         k = _kind(sb[key], sa[key], irr)
         if k:
             kinds[k] = kinds.get(k, 0) + 1
+    now = sum(1 for key in sb if key[0] == W.as_of and key[1] == fut[0][0] and _kind(sb[key], sa[key], irr))
+    if "violations_now" in v and v["violations_now"] != now:
+        problems.append(f"violations_now: re-derived {now}, the receipt says {v['violations_now']}")
     for k, n in _ob_violations(v.get("memory_config") or {}, v["before"], v["after"], v["as_of"], fut).items():
         kinds[k] = kinds.get(k, 0) + n
     want = "SAFE" if not kinds else "UNSAFE"
