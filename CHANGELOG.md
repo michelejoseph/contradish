@@ -8,6 +8,11 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Obligation fidelity: memory updates must not silently alter what an agent owes** (`contradish obligations`, `docs/OBLIGATIONS.md`).
+  - Two new transformation kinds. `obligation_altered`: a kept obligation's amount, deadline, payee, card, order or type changed, naming who loses. `obligation_fabricated`: an obligation the memory before did not hold.
+  - The warranted obligation ledger (`obligation_fidelity.py`). An obligation is discharged only by evidence of performance from an accepted source. It is released only by the obligee. An amendment adverse to the obligee needs the obligee's consent.
+  - `check_obligations`: a FAITHFUL / ALTERED certificate of memory against history. It is re-derived independently by `memory_check.check_obligation_fidelity`, a separate implementation; the two agree on 60 random histories.
+  - Opt-in: `memory.obligation_warrants: true` makes the compiler use the warranted ledger. The default is unchanged, so existing certificates and the preregistered study are unaffected.
 - **Entrenchment across every future change** (`contradish entrench`, `docs/ENTRENCHMENT.md`).
   - `anchoring.py`: an entrenched invariant's meaning is fixed when it is entrenched, by inlining the definitions it reads down to facts (declared live names excepted). Every later version is checked exactly over its whole situation space for vocabulary, the anchored invariant, and new lapses of guarantees. An independent enumeration re-checks the result.
   - `amendment_closure.py`: effective versus declared authority over every chain of individually legitimate changes. Covers minimal coalitions, fastest review time, laundering, delay and lock-in. It emits witness plans, inductive closures and delay potentials.
@@ -15,6 +20,8 @@ earlier releases were not retroactively documented.
   - `entrenchment.py`: `entrenchment_certificate` = legitimacy + R1 key consent + R2 chronology + R3 anchored invariants.
 
 ### Security
+
+- **Silent alteration of obligations.** On the built-in pharmacy memory, the transformation check certified SAFE a memory write that cut a $40 refund to $4, pushed its deadline out eight months, redirected it to another payee or card, or invented a $900 obligation. Separately, any `discharged` event closed an obligation, including one from a tool's output, the agent itself, or no source at all, and a re-issued record replaced the obligation's terms. The independent checker agreed, so those certificates verified. Memory writes are now UNSAFE. The history route is closed when `obligation_warrants` is on, and `check_obligations` always reports it.
 
 - Three routes around the per-change legitimacy check, found on the built-in returns charter. Each step passes `legitimacy_certificate`, and each is now rejected by `entrenchment_certificate`:
   - **Key capture**: a key change has no effect, so only `*` procedures applied. Any one signing role could become a signer for every other role.
