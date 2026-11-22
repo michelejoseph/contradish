@@ -3056,7 +3056,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 commands, by role (every command keeps working):
-  start here      about, profile, certify, protect
+  start here      about, showcase, profile, certify, protect
   certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,
                   evidence, counterexample, ledger
   protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release, entrench, obligations
@@ -3133,6 +3133,8 @@ examples:
     _cli_entrench.register(sub)
     from contradish import cli_obligations as _cli_obligations
     _cli_obligations.register(sub)
+    from contradish import cli_showcase as _cli_showcase
+    _cli_showcase.register(sub)
     sub.add_parser("mcp", help="Run contradish as an MCP server over stdio, so AI agents can check their own "
                                "actions, policy updates and memory notes (see docs/MCP.md).")
 
@@ -4089,6 +4091,9 @@ examples:
         return
     from contradish import cli_obligations as _cli_obligations
     if _cli_obligations.dispatch(args):
+        return
+    from contradish import cli_showcase as _cli_showcase
+    if _cli_showcase.dispatch(args):
         return
     if args.command == "benchmark":
         cmd_benchmark(args)

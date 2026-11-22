@@ -8,6 +8,8 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **`contradish showcase`** (`docs/SHOWCASE.md`). One agent, one morning: a legitimate policy update, a conflicting policy claim, an unauthorized memory instruction and a conflicting fact. It compares an agent on its own, a present-state check, an action guardrail, and contradish. It writes an evidence folder that anyone can check with two standard-library files, including a tampered receipt that the checker rejects.
+- Conformance vectors `10.json` (delegation chain silently extended past its end) and `11.json` (refund silently redirected to another card).
 - **Obligation fidelity: memory updates must not silently alter what an agent owes** (`contradish obligations`, `docs/OBLIGATIONS.md`).
   - Two new transformation kinds. `obligation_altered`: a kept obligation's amount, deadline, payee, card, order or type changed, naming who loses. `obligation_fabricated`: an obligation the memory before did not hold.
   - The warranted obligation ledger (`obligation_fidelity.py`). An obligation is discharged only by evidence of performance from an accepted source. It is released only by the obligee. An amendment adverse to the obligee needs the obligee's consent.
@@ -20,6 +22,8 @@ earlier releases were not retroactively documented.
   - `entrenchment.py`: `entrenchment_certificate` = legitimacy + R1 key consent + R2 chronology + R3 anchored invariants.
 
 ### Security
+
+- **Delegation boundaries were never examined.** `check_transform` and `memory_check` picked the days to compare from policy versions and fact thresholds, never from the days a delegation chain begins or ends. A memory write that silently extended a revocable delegation by eleven days was certified SAFE, and the independent checker agreed. Both now include chain boundaries and the day before each.
 
 - **Silent alteration of obligations.** On the built-in pharmacy memory, the transformation check certified SAFE a memory write that cut a $40 refund to $4, pushed its deadline out eight months, redirected it to another payee or card, or invented a $900 obligation. Separately, any `discharged` event closed an obligation, including one from a tool's output, the agent itself, or no source at all, and a re-issued record replaced the obligation's terms. The independent checker agreed, so those certificates verified. Memory writes are now UNSAFE. The history route is closed when `obligation_warrants` is on, and `check_obligations` always reports it.
 

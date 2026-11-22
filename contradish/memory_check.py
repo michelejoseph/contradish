@@ -739,6 +739,14 @@ def check_verdict(v):
     if [f[0] for f in fut] != v["futures_checked"]:
         problems.append("futures: the futures checked are not every revocation the kept grants allow")
     offs = _days(W, _worlds(W, v["before"]) + _worlds(W, v["after"]))   # one set of days for both memories
+    # and every day a delegation chain of either memory begins or ends (and the day before)
+    for m in (v["before"], v["after"]):
+        for a in (m.get("authority") or {}).values():
+            for ch in a.get("chains") or []:
+                for d in (ch.get("from"), ch.get("until")):
+                    if d:
+                        n = ndays(W.as_of, d)
+                        offs |= {o for o in (n - 1, n) if 0 <= o <= W.H}
     sb, sa = _sets(W, v["before"], fut, offs), _sets(W, v["after"], fut, offs)
     irr = set(v["policy"]["irreversible_tools"])
     kinds = {}

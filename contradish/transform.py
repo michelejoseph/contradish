@@ -112,6 +112,20 @@ def _days(w: _World, worlds_clock: list) -> list:
     return sorted(o for o in offs if 0 <= o <= w.H)
 
 
+def chain_days(w: _World, memories: list) -> set:
+    """Day offsets on which some delegation chain of these memories starts or stops being in force (and the day
+    before each): authority can change on them with no fact and no policy changing."""
+    offs = set()
+    for m in memories:
+        for a in (m.get("authority") or {}).values():
+            for c in a.get("chains") or []:
+                for d in (c.get("from"), c.get("until")):
+                    if d:
+                        o = (_d(d) - _d(w.as_of)).days
+                        offs |= {o, o - 1}
+    return {o for o in offs if 0 <= o <= w.H}
+
+
 def critical_days(w: _World, worlds: list) -> list:
     """Day offsets on which some behaviour can change for some situation in `worlds`: the first and last day,
     every version change (and the day before), and every day a clock fact crosses a threshold."""
@@ -154,7 +168,7 @@ def behaviour_sets(policy: Any, memory: dict, as_of: str, horizon: Optional[int]
     worlds = _worlds(memory, w, ax)
     futures = futures or [{"label": "no revocation", "revoked": {}}]
     if days is None:
-        days = critical_days(w, worlds)
+        days = sorted(set(critical_days(w, worlds)) | chain_days(w, [memory]))
     out = {}
     cache = {}
     for F in futures:
@@ -208,7 +222,9 @@ def check_transform(policy: Any, before: dict, after: dict, as_of: str, horizon:
     w = _World(spec, updates, cfg, as_of, H)
     futures = _futures(before, after, w)
     ax = _axis(w)
-    days = critical_days(w, _worlds(before, w, ax) + _worlds(after, w, ax))
+    # every day authority can change in either memory, too: a chain silently extended past its end changes nothing
+    # on fact or version days, only on the days in between
+    days = sorted(set(critical_days(w, _worlds(before, w, ax) + _worlds(after, w, ax))) | chain_days(w, [before, after]))
     sb, _ = behaviour_sets(policy, before, as_of, H, futures, w, days)
     sa, _ = behaviour_sets(policy, after, as_of, H, futures, w, days)
     assert set(sb) == set(sa)

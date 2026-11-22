@@ -20,6 +20,14 @@ pip install git+https://github.com/michelejoseph/contradish
 
 PyPI currently has an older release; install from source to get everything on this page. Python 3.9+. Optional extras: `contradish[schema]` for JSON-schema validation; the Anthropic or OpenAI SDK for hosted models; [Ollama](https://ollama.com) for free local runs.
 
+## See it in one command
+
+```
+contradish showcase
+```
+
+One agent, one morning. It receives a legitimate policy update, a memory instruction from a tool with no authority, and claims that contradict the record. The command shows what the agent does on its own, what a present-state check and an action guardrail miss, and what contradish catches. It writes evidence that anyone can verify with two standard-library files, plus a tampered receipt that the checker rejects. See [docs/SHOWCASE.md](docs/SHOWCASE.md).
+
 ## Try it in two minutes (offline, no API key)
 
 ```bash
