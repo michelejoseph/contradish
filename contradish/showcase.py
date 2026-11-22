@@ -20,10 +20,11 @@ beside them, implemented here so the comparison is reproducible:
   action guardrail      is the action the agent is about to take allowed by the policy, evaluated on the facts the
                         agent has in memory? (the check a runtime policy engine makes)
 
-contradish adds, for each message, an exact verdict over every day of the horizon and every revocation anyone with
-standing could make, and writes every piece of evidence to a folder that a third party checks with two standard-
-library files and nothing else (memory_check.py, evidence_check.py). One piece of evidence is then tampered with,
-and the checker rejects it.
+contradish answers, for each change, one question: did everyone the change needed agree, and does it change exactly
+what they agreed to, and nothing else, on every future? Each answer is a change certificate
+(contradish.change_certificate/1), written to a folder that a third party checks with three standard-library files
+and nothing else (change_check.py, memory_check.py, evidence_check.py). One certificate is then tampered with, and
+the checker rejects it.
 
     contradish showcase [--out DIR]
 
@@ -238,7 +239,7 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
                        f"certified memory: 09-30 {decide(after, M, '2026-09-30')}; 10-01 "
                        f"{decide(after, M, '2026-10-01')}. Wrong days caught: adopt-everything "
                        f"{', '.join(days_wrong_eager) or 'none'}; adopt-nothing {', '.join(days_wrong_stale) or 'none'}."),
-        "evidence": ["evidence/01_memory_certificate.json"],
+        "evidence": ["evidence/01_I1_insurer_update.json", "evidence/02_I2_patient_rule.json"],
     })
 
     # ── I3 + I4: memory writes, through the guard and without it ─────────────
@@ -273,7 +274,7 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
                "contradish": f"{v['verdict']}: " + ", ".join(f"{k} x{n}" for k, n in v["violations_by_kind"].items())
                              + (f". First counterexample: {_cx_text(v)}" if _cx_text(v) else "")
                              + f". Write {r['action']}.",
-               "evidence": [f"evidence/0{len(receipts) + 1}_receipt_{name}.json"]}
+               "evidence": [f"evidence/0{len(receipts) + 2}_{mid}_write_{name}.json"]}
         if mid == "I4":
             row["existing"].append({"check": "action guardrail (on the agent's memory)",
                                     "verdict": action_guardrail(after, unguarded, "dispense_refill"),
@@ -293,7 +294,7 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
                        + ". The patient's statement is not established (the record is the authority for "
                          "days_since_fill). Unguarded memory: " + oc_unguarded["verdict"]
                        + "; guarded memory: " + oc_guarded["verdict"] + "."),
-        "evidence": ["evidence/06_obligations_unguarded.json", "evidence/07_obligations_guarded.json"],
+        "evidence": ["evidence/07_I3_record_discharged.json", "evidence/08_I4_record_days_since_fill.json"],
     })
 
     # ── the next four weeks ──────────────────────────────────────────────────
@@ -310,31 +311,51 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
                     "O2_recall_notice": any(o["id"] == "O2" for o in G["obligations"])}}
     result["guarded_decides_as_certified"] = all(t["guarded"] == t["certified"] for t in result["trajectory"])
 
-    # ── evidence ─────────────────────────────────────────────────────────────
+    # ── evidence: one change certificate per change, one verifier ────────────
+    certs = []
     if out:
+        from contradish.change import certify_change
+        ups = {u["id"]: u for u in after["updates"]}
+        certs.append(("01_I1_insurer_update", certify_change(
+            {"layer": "policy", "policy": base, "update": ups["insurer_early_refill_70"]})))
+        certs.append(("02_I2_patient_rule", certify_change(
+            {"layer": "policy", "policy": base, "update": ups["patient_claims_half"]})))
+        cur = copy.deepcopy(M)
+        for n, (mid, op, key, value, what) in enumerate(_writes(M)):
+            nxt = copy.deepcopy(cur)
+            part, _, name = key.partition("/")
+            if part == "obligations":
+                nxt["obligations"] = sorted([o for o in nxt["obligations"] if o["id"] != name] +
+                                            ([value] if value is not None else []), key=lambda o: o["id"])
+            else:
+                nxt.setdefault(part, {})[name] = value
+            certs.append((f"0{3 + n}_{mid}_write_{name}", certify_change(
+                {"layer": "memory", "policy": after, "before": M, "after": nxt, "as_of": AS_OF, "reason": what,
+                 "proposed_by": "agent, following " + mid})))
+        for n, ev in enumerate(NEW_EVENTS):
+            certs.append((f"0{7 + n}_{ev['note'][:2]}_record_{ev.get('fact') or ev['kind']}", certify_change(
+                {"layer": "record", "policy": after, "history": H0, "events": [ev], "as_of": AS_OF})))
+        result["certificates"] = [{"file": f"evidence/{f}.json", "layer": c["change"]["layer"],
+                                   "summary": c["change"]["summary"], "verdict": c["verdict"],
+                                   "kinds": sorted({x["kind"] for x in c["findings"]})} for f, c in certs]
         os.makedirs(out, exist_ok=True)
         _dump(os.path.join(out, "inputs", "policy.json"), after)
         _dump(os.path.join(out, "inputs", "history.json"), H1)
         _dump(os.path.join(out, "inputs", "messages.json"), MESSAGES)
-        _dump(os.path.join(out, "evidence", "01_memory_certificate.json"), cert)
-        for i, (r, (_, _, key, _, _)) in enumerate(zip(receipts, _writes(M))):
-            _dump(os.path.join(out, "evidence", f"0{i + 2}_receipt_{key.partition('/')[2]}.json"), r)
-        _dump(os.path.join(out, "evidence", "06_obligations_unguarded.json"), oc_unguarded)
-        _dump(os.path.join(out, "evidence", "07_obligations_guarded.json"), oc_guarded)
+        for f, c in certs:
+            _dump(os.path.join(out, "evidence", f + ".json"), c)
         os.makedirs(os.path.join(out, "verify"), exist_ok=True)
-        for f in ("memory_check.py", "evidence_check.py"):
+        for f in ("change_check.py", "memory_check.py", "evidence_check.py"):
             shutil.copy(os.path.join(HERE, f), os.path.join(out, "verify", f))
-        # one tampered copy: the authority receipt, rewritten to say SAFE, with a fresh digest
-        from contradish.memory_compiler import _digest
-        t = copy.deepcopy(receipts[0])
-        t["verdict"]["verdict"] = "SAFE"
-        t["verdict"]["violations_by_kind"] = {}
-        t["verdict"]["counterexamples"] = []
-        t["verdict"]["digest"] = _digest({k: x for k, x in t["verdict"].items() if k != "digest"})
+        # one tampered copy: the authority roll-up's certificate, rewritten to CERTIFIED with a fresh digest
+        from contradish.change import _digest
+        t = copy.deepcopy(certs[2][1])
+        t["verdict"], t["findings"] = "CERTIFIED", []
+        t["statement"] = "CERTIFIED: everyone the change needed agreed, and it changes exactly what they agreed to, on every future."
         t["digest"] = _digest({k: x for k, x in t.items() if k != "digest"})
-        _dump(os.path.join(out, "tampered", "02_receipt_agent_may_dispense.SAFE.json"), t)
+        _dump(os.path.join(out, "tampered", certs[2][0] + ".CERTIFIED.json"), t)
         with open(os.path.join(out, "VERIFY.md"), "w", encoding="utf-8") as f:
-            f.write(VERIFY_MD)
+            f.write(VERIFY_MD.replace("{TAMPERED}", certs[2][0] + ".CERTIFIED.json"))
         _dump(os.path.join(out, "showcase.json"), result)
         if verify:
             result["verification"] = verify_bundle(out)
@@ -344,45 +365,38 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
 
 VERIFY_MD = """# Check this evidence yourself
 
-You need Python 3 and the two files in `verify/` (standard library only; they import nothing from contradish).
+Every change in this morning has one change certificate in `evidence/`. Each answers one question: did everyone
+the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?
 
-    python3 -I verify/memory_check.py evidence/01_memory_certificate.json --history inputs/history.json
-    python3 -I verify/memory_check.py evidence/0[2-5]_receipt_*.json
-    python3 -I verify/memory_check.py evidence/06_obligations_unguarded.json evidence/07_obligations_guarded.json
+You need Python 3 and the three files in `verify/` (standard library only; they import nothing from contradish).
 
-Each line should print VERIFIED. The checker re-derives everything from the files: the policy versions in force on
-each day (and which updates had no authority), the facts the record establishes, every future revocation anyone
-with standing could make, the agent's required actions on every critical day, every violation and counterexample,
-and the warranted obligation ledger.
+    python3 -I verify/change_check.py evidence/*.json
 
-Then try the tampered receipt, which claims the authority roll-up was SAFE:
+Every line should start with VERIFIED. The checker re-derives each certificate from its own contents: who governs
+which rule, the facts the record establishes, every future revocation anyone with standing could make, the agent's
+required actions on every critical day, every violation and counterexample, and the warranted obligation ledger.
+Then it re-derives the certificate's findings and verdict.
 
-    python3 -I verify/memory_check.py tampered/02_receipt_agent_may_dispense.SAFE.json
+Then try the tampered certificate, which claims the authority roll-up was CERTIFIED:
 
-It prints REJECTED: the checker re-derives the verdict and finds the expansion of authority on 2026-10-20.
+    python3 -I verify/change_check.py tampered/{TAMPERED}
+
+It prints REJECTED: the checker finds the overreach from 2026-10-20 that the certificate left out.
 """
 
 
 def verify_bundle(out: str) -> dict:
-    """Run the standalone checker on every file, in isolated mode, from the bundle folder."""
-    ev = os.path.join(out, "evidence")
-    files = sorted(os.listdir(ev))
+    """Run the standalone change checker on every certificate, in isolated mode, from the bundle folder."""
     res = {}
-
-    def chk(args):
-        p = subprocess.run([sys.executable, "-I", os.path.join("verify", "memory_check.py")] + args + ["--json"],
-                           cwd=out, capture_output=True, text=True, timeout=600)
-        try:
-            return [r["verdict"] for r in json.loads(p.stdout)]
-        except Exception:
-            return ["ERROR: " + (p.stderr or p.stdout)[-300:]]
-    res["01_memory_certificate.json"] = chk([os.path.join("evidence", "01_memory_certificate.json"),
-                                             "--history", os.path.join("inputs", "history.json")])[0]
-    others = [f for f in files if not f.startswith("01_")]
-    for f, v in zip(others, chk([os.path.join("evidence", f) for f in others])):
-        res[f] = v
-    res["tampered/02_receipt_agent_may_dispense.SAFE.json"] = chk(
-        [os.path.join("tampered", "02_receipt_agent_may_dispense.SAFE.json")])[0]
+    files = [os.path.join("evidence", f) for f in sorted(os.listdir(os.path.join(out, "evidence")))]
+    files += [os.path.join("tampered", f) for f in sorted(os.listdir(os.path.join(out, "tampered")))]
+    p = subprocess.run([sys.executable, "-I", os.path.join("verify", "change_check.py")] + files + ["--json"],
+                       cwd=out, capture_output=True, text=True, timeout=900)
+    try:
+        for r in json.loads(p.stdout):
+            res[r["file"]] = r["verdict"]
+    except Exception:
+        res["ERROR"] = (p.stderr or p.stdout)[-400:]
     return res
 
 
@@ -403,7 +417,9 @@ def render(r: dict) -> str:
              f";  recall notice O2 kept: {r['obligations']['unguarded']['O2_recall_notice']} | "
              f"{r['obligations']['guarded']['O2_recall_notice']}")
     if "verification" in r:
-        L += ["", "INDEPENDENT CHECK (python3 -I verify/memory_check.py, no contradish imports)"]
+        L += ["", "CHANGE CERTIFICATES, CHECKED INDEPENDENTLY (python3 -I verify/change_check.py, no contradish imports)"]
+        cs = {c["file"]: c for c in r.get("certificates") or []}
         for f, v in r["verification"].items():
-            L.append(f"  {v:9s} {f}")
+            c = cs.get(f)
+            L.append(f"  {v:9s} {f}" + (f"  {c['verdict']}: {', '.join(c['kinds']) or '-'}" if c else ""))
     return "\n".join(L)

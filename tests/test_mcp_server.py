@@ -36,7 +36,7 @@ def test_tools_list_is_well_formed_and_read_only():
     tools = M.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/list"})["result"]["tools"]
     names = {t["name"] for t in tools}
     assert names == {"contradish_about", "list_policy_programs", "check_actions", "derive_update_impact",
-                     "check_memory_note", "verify_certificate"}
+                     "check_memory_note", "verify_certificate", "certify_change"}
     for t in tools:
         assert t["inputSchema"]["type"] == "object" and t["description"]
         assert t["annotations"]["readOnlyHint"] is True
@@ -127,5 +127,18 @@ def test_cli_entry_point_over_stdio():
                        capture_output=True, text=True, cwd=HERE, timeout=120)
     out = [json.loads(l) for l in p.stdout.splitlines()]
     assert [o["id"] for o in out] == [1, 2]
-    assert len(out[1]["result"]["tools"]) == 6
+    assert len(out[1]["result"]["tools"]) == 7
     assert p.stderr == "" or "Warning" in p.stderr
+
+
+def test_certify_change_before_writing_memory():
+    pol = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "contradish", "templates",
+                       "memory_policy.json")
+    ob = {"id": "O1", "type": "refund", "owed_to": "patient", "incurred": "2026-09-28", "due": "2026-10-25",
+          "params": {"order_id": "A-1043", "card_token": "tok_4242", "amount": 40}}
+    m = {"facts": {}, "authority": {}, "unknown": [], "obligations": [ob]}
+    m2 = {"facts": {}, "authority": {}, "unknown": [], "obligations": [dict(ob, params=dict(ob["params"], amount=4))]}
+    r = call("certify_change", layer="memory", policy=pol, before=m, after=m2, as_of="2026-09-30",
+             include_evidence=True)["structuredContent"]
+    assert r["verdict"] == "REFUSED" and r["findings"][0]["kind"] == "altered"
+    assert call("verify_certificate", certificate=r)["structuredContent"]["verdict"] == "VERIFIED"

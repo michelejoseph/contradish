@@ -264,7 +264,7 @@ def check_anchored(version, anchor: dict, baseline=None) -> dict:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Independent re-check: own evaluator, enumeration, no symbolic engine
+# Independent re-check: contradish/change_check.py's own evaluator, enumeration, no symbolic engine
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _plain(o: Any) -> Any:
@@ -278,184 +278,16 @@ def _plain(o: Any) -> Any:
     return o
 
 
-def _q(x) -> Fraction:
-    return x if isinstance(x, Fraction) else (Fraction(x) if isinstance(x, int) else Fraction(str(x)))
-
-
-def _ev(spec: dict, e: Any, s: dict, memo: dict) -> Any:
-    """A separate evaluator for the policy expression language (canonical form)."""
-    if isinstance(e, bool) or e is None:
-        return e
-    if isinstance(e, (int, float, Fraction)):
-        return _q(e)
-    if isinstance(e, str):
-        if e in s:
-            v = s[e]
-            return _q(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
-        for c in spec["clauses"].values():
-            if e in (c.get("params") or {}):
-                v = c["params"][e]
-                return _q(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
-            if e in (c.get("define") or {}):
-                if e not in memo:
-                    memo[e] = _ev(spec, c["define"][e], s, memo)
-                return memo[e]
-        raise KeyError(e)
-    op, xs = e[0], e[1:]
-    if op == "q":
-        return xs[0]
-    if op == "and":
-        return all(_ev(spec, x, s, memo) for x in xs)
-    if op == "or":
-        return any(_ev(spec, x, s, memo) for x in xs)
-    if op == "not":
-        return not _ev(spec, xs[0], s, memo)
-    if op == "if":
-        return _ev(spec, xs[1], s, memo) if _ev(spec, xs[0], s, memo) else _ev(spec, xs[2], s, memo)
-    v = [_ev(spec, x, s, memo) for x in xs]
-    num = lambda t: isinstance(t, Fraction)
-    if op in ("==", "!="):
-        eq = (abs(v[0] - v[1]) <= Fraction(1, 200)) if num(v[0]) and num(v[1]) else v[0] == v[1]
-        return eq if op == "==" else not eq
-    if op == "<":
-        return v[0] < v[1]
-    if op == "<=":
-        return v[0] <= v[1]
-    if op == ">":
-        return v[0] > v[1]
-    if op == ">=":
-        return v[0] >= v[1]
-    if op == "+":
-        return sum(v, Fraction(0))
-    if op == "-":
-        return v[0] - sum(v[1:], Fraction(0)) if len(v) > 1 else -v[0]
-    if op == "*":
-        out = Fraction(1)
-        for t in v:
-            out *= t
-        return out
-    if op == "/":
-        return v[0] / v[1]
-    if op == "min":
-        return min(v)
-    if op == "max":
-        return max(v)
-    if op == "round":
-        places = int(v[1]) if len(v) > 1 else 0
-        sc = Fraction(10) ** places
-        n = (abs(v[0] * sc) + Fraction(1, 2)).__floor__()
-        return Fraction(n if v[0] >= 0 else -n) / sc
-    if op == "in":
-        return v[0] in v[1:]
-    raise ValueError(op)
-
-
-def _step_of(spec: dict, sid: str) -> dict:
-    for c in spec["clauses"].values():
-        if sid in (c.get("steps") or {}):
-            return c["steps"][sid]
-    raise KeyError(sid)
-
-
-def _grid(facts: dict, extra: Optional[dict] = None) -> Iterable[dict]:
-    axes = []
-    for f, t in facts.items():
-        ty = t.get("type")
-        if ty == "bool":
-            axes.append((f, [False, True]))
-        elif ty == "enum":
-            axes.append((f, list(t["values"])))
-        else:
-            lo, hi = _q(t["min"]), _q(t["max"])
-            step = Fraction(1) if ty == "int" else _q(t.get("resolution", "0.01"))
-            pts = {lo, hi, min(lo + step, hi), max(hi - step, lo)}
-            pts |= {_q(x) for x in t.get("values") or [] if lo <= _q(x) <= hi}
-            pts |= {p for p in (extra or {}).get(f, set()) if lo <= p <= hi}
-            axes.append((f, sorted(pts)))
-    for combo in itertools.product(*[a[1] for a in axes]):
-        yield dict(zip([a[0] for a in axes], combo))
-
-
-def _thresholds(e: Any) -> list:
-    """Numeric literals in an expression: candidate boundary points for the grid."""
-    out = []
-    if isinstance(e, (int, float)) and not isinstance(e, bool):
-        out.append(_q(e))
-    elif isinstance(e, list) and e and e[0] != "q":
-        for x in e[1:]:
-            out += _thresholds(x)
-    return out
-
-
 def check_anchored_independent(version, anchor: dict, baseline=None) -> dict:
     """
-    Re-derive the anchored verdict by enumeration with a separate evaluator:
-    every finite fact combination, at the boundary points of each numeric fact
-    (its min, max, neighbours of both, declared sample values, and every
-    numeric literal in the program and anchor, with its neighbours). Sound for
-    violations it finds; agreement with the symbolic proof is the cross-check.
+    Re-derive the anchored verdict by enumeration with a separate evaluator (contradish/change_check.py, standard
+    library only): every finite fact combination, at the boundary points of each numeric fact (its min, max,
+    neighbours of both, declared sample values, and every numeric literal in the program and anchor, with its
+    neighbours). Sound for violations it finds; agreement with the symbolic proof is the cross-check.
     """
+    from contradish import change_check
     p2 = _program(version)
-    spec2 = p2.to_dict()
-    spec1 = _program(baseline).to_dict() if baseline is not None else None
-    lits = set()
-    for c in spec2["clauses"].values():
-        for v in (c.get("params") or {}).values():
-            if isinstance(v, (int, float)) and not isinstance(v, bool):
-                lits.add(_q(v))
-        for d in (c.get("define") or {}).values():
-            lits |= set(_thresholds(d))
-    for a in anchor["invariants"]:
-        lits |= set(_thresholds(a["when"])) | set(_thresholds(a["rhs"]))
-    extra = {f: {x + d for x in lits for d in (Fraction(-1), Fraction(0), Fraction(1))}
-             for f, t in p2.facts.items() if t.get("type") == "int"}
-    for f, t in p2.facts.items():
-        if t.get("type") == "number":
-            r = _q(t.get("resolution", "0.01"))
-            extra[f] = {x + d for x in lits for d in (-r, Fraction(0), r)}
-    out = []
-    for a in anchor["invariants"]:
-        vocab = _vocabulary(p2, a)
-        if vocab:
-            out.append({"id": a["id"], "holds": False, "vocabulary": vocab, "counterexample": None, "points": 0})
-            continue
-        st = _step_of(spec2, a["step"])
-        bad, n = None, 0
-        for s in _grid(p2.facts, extra):
-            n += 1
-            m2 = {}
-            if not _ev(spec2, a["when"], s, m2):
-                continue
-            taken = bool(_ev(spec2, st.get("when", True), s, m2))
-            allowed = (not taken) and "allowed_when" in st and bool(_ev(spec2, st["allowed_when"], s, m2))
-            mod = "O" if taken else ("P" if allowed else "F")
-            if a["kind"] == "modality":
-                if mod not in a["modality_in"]:
-                    bad = {"situation": s, "found": mod}
-                    break
-                continue
-            if mod == "F":
-                if a["guarantee"]:
-                    was = None
-                    if spec1 is not None and a["step"] in {k for c in spec1["clauses"].values()
-                                                           for k in (c.get("steps") or {})}:
-                        s1 = _step_of(spec1, a["step"])
-                        m1 = {}
-                        was = bool(_ev(spec1, s1.get("when", True), s, m1)) or (
-                            "allowed_when" in s1 and bool(_ev(spec1, s1["allowed_when"], s, m1)))
-                    if was is None or was:
-                        bad = {"situation": s, "found": f"{a['step']} is no longer taken"}
-                        break
-                continue
-            arg = _ev(spec2, (st.get("args") or {})[a["arg"]], s, m2)
-            sc = Fraction(100)
-            arg = Fraction((abs(arg * sc) + Fraction(1, 2)).__floor__() * (1 if arg >= 0 else -1)) / sc
-            rhs = _ev(spec2, a["rhs"], s, m2)
-            d = arg - rhs
-            tol = Fraction(1, 200)
-            if (a["op"] == "<=" and d > tol) or (a["op"] == ">=" and d < -tol) or (a["op"] == "==" and abs(d) > tol):
-                bad = {"situation": s, "found": f"{a['arg']} - rhs = {float(d):.4g}"}
-                break
-        out.append({"id": a["id"], "holds": bad is None, "vocabulary": [], "counterexample": bad, "points": n})
-    return {"holds": all(r["holds"] for r in out), "invariants": _plain(out),
+    p1 = _program(baseline) if baseline is not None else None
+    out = change_check.anchored_recheck(p2.to_dict(), anchor, p1.to_dict() if p1 is not None else None)
+    return {"holds": all(r["holds"] for r in out), "invariants": out,
             "method": "enumeration over all finite facts x numeric boundary points, separate evaluator"}

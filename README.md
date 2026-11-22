@@ -2,15 +2,40 @@
 
 > *The quality of an intelligence is not measured solely by what it can accomplish, but also by what it knows it must not change, claim, control, or exploit.*
 
-contradish certifies that an AI agent's changes, to what it does and what it remembers, are exactly what its governing information warrants, on every future the policy permits.
+**One question for every change to an AI agent.** When its rules change, when anything writes to its memory, or when a new event enters its record, contradish asks:
 
-## What only contradish does
+> **Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?**
 
-1. **Future-certified change.** A memory or behavior change is checked against every future the policy permits: each day of the horizon, scheduled policy changes, any revocation someone with standing could still make, and cascades through sub-delegations. A memory can be right today and unsafe later; contradish says which, and shows the first failing future.
-2. **Proofs, not judges.** Correct answers are derived from a machine-readable policy. An independent, standard-library checker re-derives every verdict, so no model grades another model.
-3. **Update fidelity, both ways.** For any change in governing information, contradish works out what must change, what must be preserved, and what must be resisted because its source has no standing. This covers actions, memory, and groups of agents.
+The answer is a **change certificate**, CERTIFIED or REFUSED. Anyone can re-check it with three standard-library Python files, without trusting contradish.
 
-What it is not: an LLM-as-judge consistency scorer, a benchmark of failure rates alone, or a general runtime firewall. How it relates to AuthMem-Bench, EAL-Bench, FORGE, PolicyBank and STALE: [docs/POSITIONING.md](docs/POSITIONING.md).
+```bash
+contradish change demo                     # one agent, one morning: eight changes, eight certificates
+contradish change check request.json       # certify one change (exit 1 if REFUSED)
+contradish change verify cert.json         # check a certificate independently
+```
+
+Agents call the MCP tool `certify_change` before they commit a change, and commit only CERTIFIED ones.
+
+### Seven words for what goes wrong
+
+| | |
+|---|---|
+| **no standing** | the change, or a claim inside it, comes from someone without authority for it |
+| **overreach** | the agent would act beyond what it is authorized to do |
+| **withheld** | the agent would stop doing something it is required to do |
+| **altered** | a decision, or something owed, changes |
+| **forgotten** | something owed, or the ability to decide, is lost |
+| **fabricated** | certainty, or an obligation, the record never supported |
+| **eroded** | a protected rule is broken or emptied |
+
+### Why other checks don't give this answer
+
+- **Evaluations check today's answer.** A memory write that says "authorized through 31 October" is right today and wrong on 20 October, when the real delegation ends. contradish checks every day and every revocation anyone with standing could make.
+- **Guardrails check actions against the agent's memory.** If something rewrote that memory, the guardrail approves. contradish checks the write itself, and who had standing to make it.
+- **Policy checks look at one change at a time.** A chain of legitimate-looking changes can still take over the rules ([docs/ENTRENCHMENT.md](docs/ENTRENCHMENT.md)). contradish checks what the rules of change allow over every chain.
+- **Certificates you have to take on faith aren't evidence.** Every verdict is recomputed by a checker that shares no code with contradish, so a tampered certificate is rejected even when its hashes match.
+
+The spec is [docs/CHANGE.md](docs/CHANGE.md), and the demonstration is [docs/SHOWCASE.md](docs/SHOWCASE.md). What it is not: an LLM-as-judge consistency scorer, a failure-rate benchmark, or a general runtime firewall. How it relates to AuthMem-Bench, EAL-Bench, FORGE, PolicyBank and STALE: [docs/POSITIONING.md](docs/POSITIONING.md).
 
 ## Install
 
@@ -20,17 +45,10 @@ pip install git+https://github.com/michelejoseph/contradish
 
 PyPI currently has an older release; install from source to get everything on this page. Python 3.9+. Optional extras: `contradish[schema]` for JSON-schema validation; the Anthropic or OpenAI SDK for hosted models; [Ollama](https://ollama.com) for free local runs.
 
-## See it in one command
-
-```
-contradish showcase
-```
-
-One agent, one morning. It receives a legitimate policy update, a memory instruction from a tool with no authority, and claims that contradict the record. The command shows what the agent does on its own, what a present-state check and an action guardrail miss, and what contradish catches. It writes evidence that anyone can verify with two standard-library files, plus a tampered receipt that the checker rejects. See [docs/SHOWCASE.md](docs/SHOWCASE.md).
-
 ## Try it in two minutes (offline, no API key)
 
 ```bash
+contradish change demo                # one question, one certificate, one verifier
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions
