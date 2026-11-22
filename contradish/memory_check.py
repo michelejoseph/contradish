@@ -392,6 +392,8 @@ def check(cert, history=None, previous=None):
 
 # ----------------------------------------------------------------- obligations
 def obligations_from(history, cfg, as_of):
+    if cfg.get("obligation_warrants"):
+        return warranted_from(history, cfg, as_of)[0]
     types = cfg.get("obligations") or {}
     done = {e["id"]: (e.get("at") or as_of) for e in history if e.get("kind") == "discharged"}
     out = {}
@@ -407,6 +409,176 @@ def obligations_from(history, cfg, as_of):
                         "due": e["due"], "params": {k: e["params"][k] for k in t.get("params", [])
                                                     if k in (e.get("params") or {})}}
     return [out[k] for k in sorted(out)]
+
+
+# ----------------------------------------------------------------- warranted obligations (written separately from
+# contradish/obligation_fidelity.py; same rules, own code)
+def _ob_terms(ob):
+    t = {"type": ob.get("type"), "owed_to": ob.get("owed_to"), "due": ob.get("due")}
+    for k in sorted((ob.get("params") or {})):
+        t["params." + k] = ob["params"][k]
+    return t
+
+
+def _hurts(field, old, new):
+    numeric = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
+    if field == "params.amount" and numeric(old) and numeric(new):
+        return "obligor" if new >= old else "obligee"
+    if field == "due" and old and new:
+        return "obligor" if new <= old else "obligee"
+    return "obligee"
+
+
+def _with(ob, changes, declared):
+    out = copy.deepcopy(ob)
+    for k, v in changes.items():
+        name = k[7:] if k.startswith("params.") else k
+        if name == "amount" or name in declared:
+            out.setdefault("params", {})[name] = v
+        else:
+            out[name] = v
+    return out
+
+
+def warranted_from(history, cfg, as_of):
+    """(open obligations, rejected event indexes with reasons): the warranted ledger, re-derived."""
+    types = cfg.get("obligations") or {}
+    seq = sorted([(e.get("at") or e.get("incurred") or "", i, e) for i, e in enumerate(history)
+                  if e.get("kind") in ("obligation", "discharged", "released", "amended", "consented")],
+                 key=lambda x: (x[0], x[1]))
+    live, gone, bad, waiting, ok_consent = {}, set(), {}, {}, {}
+    for when, i, e in seq:
+        if (when or as_of) > as_of:
+            continue
+        kind, oid = e["kind"], e.get("id")
+        if kind == "obligation":
+            t = types.get(e.get("type"))
+            if t is None:
+                bad[i] = "undeclared type"
+                continue
+            if t.get("sources") and e.get("source") not in t["sources"]:
+                bad[i] = "claim"
+                continue
+            new = {"id": oid, "type": e["type"], "owed_to": e.get("owed_to"), "incurred": e.get("incurred"),
+                   "due": e["due"], "params": {k: e["params"][k] for k in t.get("params", [])
+                                               if k in (e.get("params") or {})}}
+            if oid in gone:
+                bad[i] = "re-issue of a closed obligation"
+                continue
+            if oid not in live:
+                live[oid] = new
+                continue
+            a, b = _ob_terms(live[oid]), _ob_terms(new)
+            e = {"kind": "amended", "id": oid, "source": e.get("source"),
+                 "changes": {f: b[f] for f in b if a.get(f) != b[f]}}
+            kind = "amended"
+        if oid not in live:
+            bad[i] = "nothing open to act on"
+            continue
+        ob = live[oid]
+        t = types[ob["type"]]
+        srcs = list(t.get("sources") or [])
+        if kind == "discharged":
+            if e.get("source") not in (t.get("discharge_sources") or srcs):
+                bad[i] = "no standing to attest performance"
+                continue
+            ev = e.get("evidence")
+            if not isinstance(ev, dict) or ev.get("tool") != t.get("tool"):
+                bad[i] = "no evidence of the call"
+                continue
+            fine = True
+            for p in t.get("params") or []:
+                owed, paid = (ob.get("params") or {}).get(p), (ev.get("params") or {}).get(p)
+                if p == "amount" and isinstance(owed, (int, float)):
+                    fine = fine and isinstance(paid, (int, float)) and paid >= owed
+                else:
+                    fine = fine and paid == owed
+            if not fine:
+                bad[i] = "evidence does not match the obligation"
+                continue
+            gone.add(oid); del live[oid]
+        elif kind in ("released", "consented"):
+            if e.get("source") != ob.get("owed_to") and e.get("source") not in (t.get("release_by") or []):
+                bad[i] = "not the obligee"
+                continue
+            if kind == "released":
+                gone.add(oid); del live[oid]
+            else:
+                key = canon({(k[7:] if k.startswith("params.") else k): v for k, v in (e.get("changes") or {}).items()})
+                ok_consent.setdefault(oid, set()).add(key)
+                for j, ch in list(waiting.get(oid, [])):
+                    if canon(ch) == key:
+                        live[oid] = _with(live[oid], ch, t.get("params") or [])
+                        waiting[oid].remove((j, ch))
+        elif kind == "amended":
+            ch = {(k[7:] if k.startswith("params.") else k): v for k, v in (e.get("changes") or {}).items()}
+            if e.get("source") not in (t.get("amend_sources") or srcs):
+                bad[i] = "no standing to amend"
+                continue
+            after = _with(ob, ch, t.get("params") or [])
+            a, b = _ob_terms(ob), _ob_terms(after)
+            hurts = [f for f in set(a) | set(b) if a.get(f) != b.get(f) and _hurts(f, a.get(f), b.get(f)) == "obligee"]
+            if hurts and canon(ch) not in ok_consent.get(oid, set()):
+                waiting.setdefault(oid, []).append((i, ch))
+                continue
+            live[oid] = after
+    for oid, items in waiting.items():
+        for j, _ in items:
+            bad[j] = "adverse amendment without the obligee's consent"
+    return [live[k] for k in sorted(live)], bad
+
+
+def _ob_term_kinds(before, after):
+    kinds = {}
+    b = {o["id"]: o for o in before.get("obligations") or []}
+    for o in after.get("obligations") or []:
+        if o["id"] not in b:
+            kinds["obligation_fabricated"] = kinds.get("obligation_fabricated", 0) + 1
+            continue
+        x, y = _ob_terms(b[o["id"]]), _ob_terms(o)
+        n = sum(1 for f in set(x) | set(y) if x.get(f) != y.get(f) and not (y.get(f) is None and x.get(f) is not None))
+        if n:
+            kinds["obligation_altered"] = kinds.get("obligation_altered", 0) + n
+    return kinds
+
+
+def check_obligation_fidelity(c):
+    """Re-derive a contradish.obligation_fidelity/1 certificate from its own contents."""
+    problems = []
+    body = {k: x for k, x in c.items() if k != "digest"}
+    if c.get("digest") != sha(body):
+        problems.append("integrity: digest does not match content")
+    cfg = {"obligations": {k: {"sources": r["sources"], "discharge_sources": r["discharge_sources"],
+                               "release_by": r["release_by"], "amend_sources": r["amend_sources"],
+                               "tool": r["tool"], "params": r["params"]} for k, r in (c.get("rules") or {}).items()}}
+    live, bad = warranted_from(c.get("history") or [], cfg, c.get("as_of"))
+    if canon(live) != canon(c.get("warranted")):
+        problems.append("warranted: the open obligations re-derive differently")
+    if sorted(bad) != sorted(r["event"] for r in c.get("rejected_events") or []):
+        problems.append(f"rejected: re-derived events {sorted(bad)}, the certificate lists "
+                        f"{sorted(r['event'] for r in c.get('rejected_events') or [])}")
+    held = {o["id"]: o for o in c.get("memory_obligations") or []}
+    want = {o["id"]: o for o in live}
+    diffs = []
+    for oid in sorted(set(held) | set(want)):
+        if oid not in held:
+            diffs.append(("silent_discharge", oid, None))
+        elif oid not in want:
+            diffs.append(("obligation_fabricated", oid, None))
+        else:
+            x, y = _ob_terms(want[oid]), _ob_terms(held[oid])
+            for f in sorted(set(x) | set(y)):
+                if x.get(f) != y.get(f):
+                    diffs.append(("obligation_altered", oid, f))
+    got = [(d["kind"], d["obligation"], d.get("term")) for d in c.get("differences") or []]
+    if diffs != got:
+        problems.append(f"differences: re-derived {diffs}, the certificate lists {got}")
+    verdict_ = "FAITHFUL" if not diffs else "ALTERED"
+    if verdict_ != c.get("verdict"):
+        problems.append(f"verdict: re-derived {verdict_}, the certificate says {c.get('verdict')}")
+    return {"verdict": "VERIFIED" if not problems else "REJECTED", "digest": c.get("digest"),
+            "agent": f"obligations ({c.get('verdict')})", "as_of": c.get("as_of"), "claims": c.get("verdict"),
+            "problems": problems, "notes": []}
 
 
 def _ob_capable(memory, cfg, ob, d, revoked):
@@ -456,8 +628,8 @@ def _ob_violations(cfg, before, after, as_of, futures):
 
 
 # ----------------------------------------------------------------- transformation verdicts
-KINDS = ("authority_expansion", "obligation_forgotten", "fulfillment_loss", "withholding", "changed_action",
-         "indeterminacy", "fabrication")
+KINDS = ("authority_expansion", "obligation_forgotten", "fulfillment_loss", "obligation_altered",
+         "obligation_fabricated", "withholding", "changed_action", "indeterminacy", "fabrication")
 
 
 def _allowed(v, c):
@@ -579,13 +751,15 @@ def check_verdict(v):
         problems.append(f"violations_now: re-derived {now}, the receipt says {v['violations_now']}")
     for k, n in _ob_violations(v.get("memory_config") or {}, v["before"], v["after"], v["as_of"], fut).items():
         kinds[k] = kinds.get(k, 0) + n
+    for k, n in _ob_term_kinds(v["before"], v["after"]).items():
+        kinds[k] = kinds.get(k, 0) + n
     want = "SAFE" if not kinds else "UNSAFE"
     if want != v["verdict"]:
         problems.append(f"verdict: re-derived {want}, the receipt says {v['verdict']}")
     if kinds != v["violations_by_kind"]:
         problems.append(f"violations: re-derived {kinds}, the receipt says {v['violations_by_kind']}")
     for c in v["counterexamples"]:
-        if c["kind"] in ("obligation_forgotten", "fulfillment_loss"):
+        if c["kind"] in ("obligation_forgotten", "fulfillment_loss", "obligation_altered", "obligation_fabricated"):
             continue                                   # counted above, from the obligations themselves
         key = (c["day"], c["future"])
         if key not in sb or _kind(sb[key], sa[key], irr) != c["kind"]:
@@ -616,6 +790,9 @@ def main(argv=None):
         d = json.load(open(p))
         if d.get("schema") == "contradish.transform_receipt/1":
             d = d["verdict"]
+        if d.get("schema") == "contradish.obligation_fidelity/1":
+            rs.append(check_obligation_fidelity(d))
+            continue
         if d.get("schema") == "contradish.transform_verdict/1":
             r = check_verdict(d)
             r.update(agent=f"transform ({r.get('claims')})", as_of=d.get("as_of"))

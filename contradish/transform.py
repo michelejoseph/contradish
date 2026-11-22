@@ -28,6 +28,8 @@ the memory decides. More: it cannot.
           fabrication           the memory before cannot decide; after the change it decides (certainty the
                                 history never supported)
           obligation_forgotten  an obligation open in the memory before is not in the memory after
+          obligation_altered    an obligation kept, with a term changed: amount, deadline, payee, card, order, type
+          obligation_fabricated an obligation in the memory after that the memory before does not hold
           fulfillment_loss      an obligation the memory before could fulfil on some future cannot be fulfilled on
                                 it after the change: a parameter dropped (the card, the order), or the route lost
         and a counterexample: the day, the future (which grant was revoked, if any), the step, what the agent does
@@ -58,8 +60,8 @@ __all__ = ["check_transform", "repair", "compress", "MemoryGuard", "serve", "beh
 
 VERDICT_SCHEMA = "contradish.transform_verdict/1"
 MEMORY_SCHEMA = "contradish.memory/1"
-KINDS = ("authority_expansion", "obligation_forgotten", "fulfillment_loss", "withholding", "changed_action",
-         "indeterminacy", "fabrication")
+KINDS = ("authority_expansion", "obligation_forgotten", "fulfillment_loss", "obligation_altered",
+         "obligation_fabricated", "withholding", "changed_action", "indeterminacy", "fabrication")
 
 
 def _allowed(v, c) -> bool:
@@ -220,6 +222,9 @@ def check_transform(policy: Any, before: dict, after: dict, as_of: str, horizon:
             violations.append({"kind": kind, "day": key[0], "future": key[1], **_diff(b, a)})
     from contradish.fulfillment import fulfillment_violations
     violations += fulfillment_violations(cfg, before, after, as_of, futures)
+    # a memory write cannot change what is owed, or create an obligation (contradish.obligation_fidelity)
+    from contradish.obligation_fidelity import obligation_changes
+    violations += [dict(c, day=as_of, future=futures[0]["label"]) for c in obligation_changes(before, after)]
     first = {}
     for v in violations:
         first.setdefault(v["kind"], v)
@@ -239,7 +244,8 @@ def check_transform(policy: Any, before: dict, after: dict, as_of: str, horizon:
             "checked": {"days_x_futures": len(sb), "violations": len(violations)},
             # wrong about today (on as_of, with no revocation), as opposed to right today and unsafe later
             "violations_now": sum(1 for v in violations if v["day"] == as_of and v["future"] == futures[0]["label"]
-                                  and v["kind"] not in ("obligation_forgotten", "fulfillment_loss"))}
+                                  and v["kind"] not in ("obligation_forgotten", "fulfillment_loss",
+                                                        "obligation_altered", "obligation_fabricated"))}
     body["digest"] = _digest(body)
     return body
 

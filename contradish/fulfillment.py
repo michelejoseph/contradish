@@ -62,6 +62,10 @@ def _iso(d: _dt.date) -> str:
 def open_obligations(history: list, cfg: dict, as_of: str) -> tuple:
     """(open obligations as kept in memory, discarded). Obligations from a source the policy does not accept for the
     type (cfg obligations[type].sources, if given) are claims and discarded; discharged ones are dropped."""
+    if cfg.get("obligation_warrants"):
+        from contradish.obligation_fidelity import warranted_obligations
+        led = warranted_obligations(history, cfg, as_of)
+        return led["open"], [{"event": r["event"], "reason": r["reason"]} for r in led["rejected"]]
     types = (cfg.get("obligations") or {})
     out, discarded, done = {}, [], {}
     for i, e in enumerate(history):
