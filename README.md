@@ -51,6 +51,17 @@ On 6 generated delegation ledgers, five scripted memory writers are all right to
 
 Labeling each grant with its issuer is not enough: the memory fails the day the grant it hangs from is revoked. Details: [docs/CERTIFY.md](docs/CERTIFY.md).
 
+## Certify that entrenched rules stay entrenched
+
+A chain of changes that are each legitimate can still reach what the charter forbids. A role can become another role's signer, a review period can be backdated, or a protected rule can be emptied by redefining a word it uses. `contradish entrench` computes who can actually achieve each outcome over **every** chain, compares that with what the charter declares, and certifies changes so that entrenched rules keep their meaning. Every result is checked independently.
+
+```
+contradish entrench demo       # three legitimate-looking steps that take over the built-in charter
+contradish entrench analyze    # effective vs declared authority; --hardened with the fix
+```
+
+See [docs/ENTRENCHMENT.md](docs/ENTRENCHMENT.md).
+
 ## Profile a model
 
 ```bash

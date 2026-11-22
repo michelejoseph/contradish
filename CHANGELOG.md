@@ -6,6 +6,24 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **Entrenchment across every future change** (`contradish entrench`, `docs/ENTRENCHMENT.md`).
+  - `anchoring.py`: an entrenched invariant's meaning is fixed when it is entrenched, by inlining the definitions it reads down to facts (declared live names excepted). Every later version is checked exactly over its whole situation space for vocabulary, the anchored invariant, and new lapses of guarantees. An independent enumeration re-checks the result.
+  - `amendment_closure.py`: effective versus declared authority over every chain of individually legitimate changes. Covers minimal coalitions, fastest review time, laundering, delay and lock-in. It emits witness plans, inductive closures and delay potentials.
+  - `closure_check.py`: an independent checker for those certificates. It imports nothing from contradish.
+  - `entrenchment.py`: `entrenchment_certificate` = legitimacy + R1 key consent + R2 chronology + R3 anchored invariants.
+
+### Security
+
+- Three routes around the per-change legitimacy check, found on the built-in returns charter. Each step passes `legitimacy_certificate`, and each is now rejected by `entrenchment_certificate`:
+  - **Key capture**: a key change has no effect, so only `*` procedures applied. Any one signing role could become a signer for every other role.
+  - **Backdated review**: `proposed_at` was not tied to the predecessor's effective date.
+  - **Definitional erosion**: redefining `eligible` emptied an entrenched invariant's scope with 2-of-3 approval.
+
+  `legitimacy_certificate` itself is unchanged.
+
+
 ## [1.65.0] - 2026-10-30
 
 Certify, protect, profile: contradish leads with what only it does.
