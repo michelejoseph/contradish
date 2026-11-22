@@ -3059,7 +3059,7 @@ commands, by role (every command keeps working):
   start here      about, profile, certify, protect
   certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,
                   evidence, counterexample, ledger
-  protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release
+  protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release, entrench
   instruments     correctability, separation, stereo, swarm, collective, agency, governed, study, cai-bench,
                   perspectives, contract, transition, update, counterfactual, schema, repair
   lab             judge-based and early research: run, compare, improve, findings, fairness, distinguish,
@@ -3129,6 +3129,8 @@ examples:
     _cli_release.register(sub)
     from contradish import cli_agency as _cli_agency
     _cli_agency.register(sub)
+    from contradish import cli_entrench as _cli_entrench
+    _cli_entrench.register(sub)
     sub.add_parser("mcp", help="Run contradish as an MCP server over stdio, so AI agents can check their own "
                                "actions, policy updates and memory notes (see docs/MCP.md).")
 
@@ -4079,6 +4081,9 @@ examples:
         return
     from contradish import cli_agency as _cli_agency
     if _cli_agency.dispatch(args):
+        return
+    from contradish import cli_entrench as _cli_entrench
+    if _cli_entrench.dispatch(args):
         return
     if args.command == "benchmark":
         cmd_benchmark(args)
