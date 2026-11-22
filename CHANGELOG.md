@@ -8,6 +8,14 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The change certificate: one question, one certificate, one verifier** (`contradish change`, `docs/CHANGE.md`).
+  - Every change to what an agent is told, remembers or owes (a policy update or signed version, a memory write, a new event in its record) gets the same question and the same certificate (`contradish.change_certificate/1`): CERTIFIED or REFUSED.
+  - Findings use seven words: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded.
+  - `change_check.py` is a standard-library-only verifier that re-derives the embedded evidence, the findings and the verdict, and imports nothing from contradish.
+  - MCP tool `certify_change`, for agents to call before committing a change; `verify_certificate` accepts change certificates.
+  - `contradish change demo` is the showcase, now emitted as eight change certificates.
+  - `contradish about`, `--help` and the README now lead with it. Every other command keeps working.
+- The independent re-check of anchored invariants lives in `change_check.py`, so one standalone file verifies policy, memory and record changes.
 - **`contradish showcase`** (`docs/SHOWCASE.md`). One agent, one morning: a legitimate policy update, a conflicting policy claim, an unauthorized memory instruction and a conflicting fact. It compares an agent on its own, a present-state check, an action guardrail, and contradish. It writes an evidence folder that anyone can check with two standard-library files, including a tampered receipt that the checker rejects.
 - Conformance vectors `10.json` (delegation chain silently extended past its end) and `11.json` (refund silently redirected to another card).
 - **Obligation fidelity: memory updates must not silently alter what an agent owes** (`contradish obligations`, `docs/OBLIGATIONS.md`).

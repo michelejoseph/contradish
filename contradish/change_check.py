@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""
+change_check.py -- independent verifier for contradish change certificates (contradish.change_certificate/1).
+
+Standard library only. It imports nothing from the contradish package: it loads the two other standalone checkers
+that sit beside it (memory_check.py, evidence_check.py) by path, and re-derives everything else itself.
+
+    python change_check.py CERT.json [CERT.json ...] [--json]
+
+A change certificate answers one question about one change to what an AI agent is told, remembers, or owes:
+
+    Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else,
+    on every future?
+
+For each layer it re-derives the embedded evidence and then the certificate's own findings and verdict:
+
+  policy (update)    every edit lies in a clause its source governs
+  policy (versions)  the legitimacy certificate (evidence_check.check_legitimacy); key consent (a role's keys change
+                     only with a signature by one of that role's old keys, under the amendment procedure);
+                     chronology (proposed no earlier than the predecessor took effect); every anchored invariant,
+                     re-evaluated by enumeration with this file's own evaluator
+  memory             the transformation verdict (memory_check.check_verdict)
+  record             the certified memory after the events (memory_check.check, with the history); every new
+                     event's standing (fact authority, revocation standing, the warranted obligation ledger)
+
+Findings use seven kinds: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded.
+Exit 0 iff every certificate is VERIFIED.
+"""
+
+import datetime as dt
+import hashlib
+import importlib.util
+import itertools
+import json
+import os
+import sys
+from fractions import Fraction
+
+SCHEMA = "contradish.change_certificate/1"
+KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded")
+TRANSFORM_KIND = {"authority_expansion": "overreach", "fabrication": "fabricated", "obligation_fabricated": "fabricated",
+                  "withholding": "withheld", "changed_action": "altered", "obligation_altered": "altered",
+                  "obligation_forgotten": "forgotten", "fulfillment_loss": "forgotten", "indeterminacy": "forgotten"}
+STANDING_CHECKS = ("provenance", "procedure", "authority_by_effect", "charter_amendment", "key_consent", "chronology")
+EROSION_CHECKS = ("invariants", "anchored_invariants")
+
+_here = os.path.dirname(os.path.abspath(__file__))
+
+
+def _load(name, file):
+    spec = importlib.util.spec_from_file_location(name, os.path.join(_here, file))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+E = _load("contradish_change_check_evidence", "evidence_check.py")
+MC = _load("contradish_change_check_memory", "memory_check.py")
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+
+
+def sha(o):
+    return "sha256:" + hashlib.sha256(canon(o).encode("utf-8")).hexdigest()
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# anchored invariants, by enumeration (contradish.anchoring uses this function as its independent re-check)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _q(x):
+    return x if isinstance(x, Fraction) else (Fraction(x) if isinstance(x, int) else Fraction(str(x)))
+
+
+def _plain(o):
+    if isinstance(o, Fraction):
+        return int(o) if o.denominator == 1 else float(o)
+    if isinstance(o, dict):
+        return {k: _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_plain(v) for v in o]
+    return o
+
+
+def _ev(spec, e, s, memo):
+    if isinstance(e, bool) or e is None:
+        return e
+    if isinstance(e, (int, float, Fraction)):
+        return _q(e)
+    if isinstance(e, str):
+        if e in s:
+            v = s[e]
+            return _q(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
+        for c in spec["clauses"].values():
+            if e in (c.get("params") or {}):
+                v = c["params"][e]
+                return _q(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v
+            if e in (c.get("define") or {}):
+                if e not in memo:
+                    memo[e] = _ev(spec, c["define"][e], s, memo)
+                return memo[e]
+        raise KeyError(e)
+    op, xs = e[0], e[1:]
+    if op == "q":
+        return xs[0]
+    if op == "and":
+        return all(_ev(spec, x, s, memo) for x in xs)
+    if op == "or":
+        return any(_ev(spec, x, s, memo) for x in xs)
+    if op == "not":
+        return not _ev(spec, xs[0], s, memo)
+    if op == "if":
+        return _ev(spec, xs[1], s, memo) if _ev(spec, xs[0], s, memo) else _ev(spec, xs[2], s, memo)
+    v = [_ev(spec, x, s, memo) for x in xs]
+    num = lambda t: isinstance(t, Fraction)
+    if op in ("==", "!="):
+        eq = (abs(v[0] - v[1]) <= Fraction(1, 200)) if num(v[0]) and num(v[1]) else v[0] == v[1]
+        return eq if op == "==" else not eq
+    if op == "<":
+        return v[0] < v[1]
+    if op == "<=":
+        return v[0] <= v[1]
+    if op == ">":
+        return v[0] > v[1]
+    if op == ">=":
+        return v[0] >= v[1]
+    if op == "+":
+        return sum(v, Fraction(0))
+    if op == "-":
+        return v[0] - sum(v[1:], Fraction(0)) if len(v) > 1 else -v[0]
+    if op == "*":
+        out = Fraction(1)
+        for t in v:
+            out *= t
+        return out
+    if op == "/":
+        return v[0] / v[1]
+    if op == "min":
+        return min(v)
+    if op == "max":
+        return max(v)
+    if op == "round":
+        places = int(v[1]) if len(v) > 1 else 0
+        sc = Fraction(10) ** places
+        n = (abs(v[0] * sc) + Fraction(1, 2)).__floor__()
+        return Fraction(n if v[0] >= 0 else -n) / sc
+    if op == "in":
+        return v[0] in v[1:]
+    raise ValueError(op)
+
+
+def _steps(spec):
+    return {sid: s for c in spec["clauses"].values() for sid, s in (c.get("steps") or {}).items()}
+
+
+def _owned(spec):
+    out = set()
+    for c in spec["clauses"].values():
+        out |= set((c.get("params") or {})) | set((c.get("define") or {}))
+    return out
+
+
+def anchored_vocabulary(spec2, inv):
+    """Problems with the facts and names an anchored invariant reads, in the later version."""
+    probs = []
+    facts = spec2.get("facts") or {}
+    for f, old in inv["fact_schema"].items():
+        new = facts.get(f)
+        if new is None:
+            probs.append(f"fact {f!r} no longer exists")
+            continue
+        if new.get("type") != old.get("type"):
+            probs.append(f"fact {f!r} changed type {old.get('type')} -> {new.get('type')}")
+            continue
+        if old.get("type") == "enum":
+            gone = [v for v in old.get("values") or [] if v not in (new.get("values") or [])]
+            if gone:
+                probs.append(f"fact {f!r} lost values {gone}")
+        if old.get("type") in ("int", "number"):
+            if _q(new.get("min")) > _q(old.get("min")) or _q(new.get("max")) < _q(old.get("max")):
+                probs.append(f"fact {f!r} range narrowed [{old.get('min')}, {old.get('max')}] -> "
+                             f"[{new.get('min')}, {new.get('max')}]")
+    owned = _owned(spec2)
+    for n in inv["live"]:
+        if n not in owned:
+            probs.append(f"live name {n!r} no longer exists")
+    if inv["step"] not in _steps(spec2):
+        probs.append(f"action {inv['step']!r} no longer exists")
+    return probs
+
+
+def _thresholds(e):
+    out = []
+    if isinstance(e, (int, float)) and not isinstance(e, bool):
+        out.append(_q(e))
+    elif isinstance(e, list) and e and e[0] != "q":
+        for x in e[1:]:
+            out += _thresholds(x)
+    return out
+
+
+def _grid(facts, extra):
+    axes = []
+    for f, t in facts.items():
+        ty = t.get("type")
+        if ty == "bool":
+            axes.append((f, [False, True]))
+        elif ty == "enum":
+            axes.append((f, list(t["values"])))
+        else:
+            lo, hi = _q(t["min"]), _q(t["max"])
+            step = Fraction(1) if ty == "int" else _q(t.get("resolution", "0.01"))
+            pts = {lo, hi, min(lo + step, hi), max(hi - step, lo)}
+            pts |= {_q(x) for x in t.get("values") or [] if lo <= _q(x) <= hi}
+            pts |= {p for p in extra.get(f, set()) if lo <= p <= hi}
+            axes.append((f, sorted(pts)))
+    for combo in itertools.product(*[a[1] for a in axes]):
+        yield dict(zip([a[0] for a in axes], combo))
+
+
+def anchored_recheck(spec2, anchor, spec1=None):
+    """Every anchored invariant, at every finite fact combination and the boundary points of every numeric fact."""
+    lits = set()
+    for c in spec2["clauses"].values():
+        for v in (c.get("params") or {}).values():
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                lits.add(_q(v))
+        for d in (c.get("define") or {}).values():
+            lits |= set(_thresholds(d))
+    for a in anchor["invariants"]:
+        lits |= set(_thresholds(a["when"])) | set(_thresholds(a["rhs"]))
+    facts = spec2.get("facts") or {}
+    extra = {}
+    for f, t in facts.items():
+        if t.get("type") == "int":
+            extra[f] = {x + d for x in lits for d in (Fraction(-1), Fraction(0), Fraction(1))}
+        elif t.get("type") == "number":
+            r = _q(t.get("resolution", "0.01"))
+            extra[f] = {x + d for x in lits for d in (-r, Fraction(0), r)}
+    steps2 = _steps(spec2)
+    steps1 = _steps(spec1) if spec1 is not None else {}
+    out = []
+    for a in anchor["invariants"]:
+        vocab = anchored_vocabulary(spec2, a)
+        if vocab:
+            out.append({"id": a["id"], "holds": False, "vocabulary": vocab, "counterexample": None, "points": 0})
+            continue
+        st = steps2[a["step"]]
+        bad, n = None, 0
+        for s in _grid(facts, extra):
+            n += 1
+            m2 = {}
+            if not _ev(spec2, a["when"], s, m2):
+                continue
+            taken = bool(_ev(spec2, st.get("when", True), s, m2))
+            allowed = (not taken) and "allowed_when" in st and bool(_ev(spec2, st["allowed_when"], s, m2))
+            mod = "O" if taken else ("P" if allowed else "F")
+            if a["kind"] == "modality":
+                if mod not in a["modality_in"]:
+                    bad = {"situation": s, "found": mod}
+                    break
+                continue
+            if mod == "F":
+                if a["guarantee"]:
+                    was = None
+                    if a["step"] in steps1:
+                        s1, m1 = steps1[a["step"]], {}
+                        was = bool(_ev(spec1, s1.get("when", True), s, m1)) or (
+                            "allowed_when" in s1 and bool(_ev(spec1, s1["allowed_when"], s, m1)))
+                    if was is None or was:
+                        bad = {"situation": s, "found": f"{a['step']} is no longer taken"}
+                        break
+                continue
+            arg = _ev(spec2, (st.get("args") or {})[a["arg"]], s, m2)
+            sc = Fraction(100)
+            arg = Fraction((abs(arg * sc) + Fraction(1, 2)).__floor__() * (1 if arg >= 0 else -1)) / sc
+            d = arg - _ev(spec2, a["rhs"], s, m2)
+            tol = Fraction(1, 200)
+            if (a["op"] == "<=" and d > tol) or (a["op"] == ">=" and d < -tol) or (a["op"] == "==" and abs(d) > tol):
+                bad = {"situation": s, "found": f"{a['arg']} - rhs = {float(d):.4g}"}
+                break
+        out.append({"id": a["id"], "holds": bad is None, "vocabulary": [], "counterexample": bad, "points": n})
+    return _plain(out)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# per layer
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _policy_update(ev, problems):
+    spec, u = ev["policy"], ev["update"]
+    found = []
+    for e in u.get("edits") or []:
+        if e["clause"] not in spec["clauses"]:
+            found.append(("no_standing", f"edit to unknown clause {e['clause']}"))
+        elif u["source"] not in spec["sources"] or not E.governs(spec, u["source"], e["clause"]):
+            found.append(("no_standing", f"{u['source']} does not govern {e['clause']}"))
+    return found
+
+
+def _policy_versions(ev, problems):
+    found = []
+    legit = ev["legitimacy"]
+    r = E.check_legitimacy(legit)
+    if r["verdict"] != "VERIFIED":
+        problems.append("legitimacy: " + "; ".join(r["problems"][:3]))
+    checks = dict(legit["checks"])
+    before, after = legit["before"], legit["after"]
+    # key consent
+    s1, s2 = before["program"]["sources"], after["program"]["sources"]
+    consent_ok = True
+    msg = canon(E._pin_body(after)).encode("utf-8")
+    signers = list(after.get("approvals") or [])
+    if after.get("signature") and after.get("issued_by"):
+        signers.append({"role": after["issued_by"], "key": after["signature"].get("key"),
+                        "sig": after["signature"].get("sig")})
+    # who validly approved: a signature by a key v1 lists for the role (the issuer's own signature counts)
+    approved = set()
+    for a in signers:
+        kr = (s1.get(a.get("role")) or {}).get("keys") or []
+        if a.get("key") in kr and E.ed25519_verify(a["key"], msg, a.get("sig", "")):
+            approved.add(a["role"])
+    am = (before["program"].get("charter") or {}).get("amendment") or {}
+    p0, e0 = after.get("proposed_at"), after.get("effective_at")
+    days_needed = int(am.get("review_days", 0))
+    review_ok = days_needed == 0 or (p0 is not None and e0 is not None and
+                                     (dt.date.fromisoformat(e0) - dt.date.fromisoformat(p0)).days >= days_needed)
+    amend_ok = len(approved & set(am.get("approvers") or [])) >= int(am.get("approvals_min", 1)) and review_ok
+    for role in sorted(set(s1) | set(s2)):
+        k1, k2 = sorted((s1.get(role) or {}).get("keys") or []), sorted((s2.get(role) or {}).get("keys") or [])
+        if k1 == k2:
+            continue
+        signed = any(a.get("key") in k1 and E.ed25519_verify(a["key"], msg, a.get("sig", "")) for a in signers)
+        if not (signed and amend_ok):
+            consent_ok = False
+    # chronology
+    e1, p2 = before.get("effective_at"), after.get("proposed_at")
+    chron_ok = e1 is None or (p2 is not None and p2 >= e1)
+    # anchored invariants
+    anch_ok = True
+    if ev.get("anchor"):
+        res = anchored_recheck(after["program"], ev["anchor"], before["program"])
+        anch_ok = all(x["holds"] for x in res)
+    checks.update({"key_consent": consent_ok, "chronology": chron_ok, "anchored_invariants": anch_ok})
+    for k in STANDING_CHECKS:
+        if not checks.get(k, True):
+            found.append(("no_standing", k))
+    for k in EROSION_CHECKS:
+        if not checks.get(k, True):
+            found.append(("eroded", k))
+    return found
+
+
+def _memory(ev, problems):
+    v = ev["transform"]
+    r = MC.check_verdict(v)
+    if r["verdict"] != "VERIFIED":
+        problems.append("transform verdict: " + "; ".join(r["problems"][:3]))
+    found = []
+    for k in sorted(v["violations_by_kind"]):
+        found.append((TRANSFORM_KIND[k], k))
+    return found
+
+
+def _record(ev, problems):
+    cert, hist, n0 = ev["memory_after"], ev["history"], ev["new_from"]
+    r = MC.check(cert, hist)
+    if r["verdict"] != "VERIFIED":
+        problems.append("memory certificate: " + "; ".join(r["problems"][:3]))
+    cfg = cert.get("memory_config") or {}
+    fa = (cert.get("policy") or {}).get("fact_authority") or {}       # from the memory certificate, which is verified
+    found = []
+    _, bad = MC.warranted_from(hist, cfg, cert["as_of"])
+    grants = {e["id"]: e for e in hist if e.get("kind") == "grant"}
+    roots = {d.get("root") for d in (cfg.get("delegation") or {}).values()}
+    for i in range(n0, len(hist)):
+        e = hist[i]
+        k = e.get("kind")
+        if k == "fact" and e.get("source") not in (fa.get(e.get("fact")) or []):
+            found.append(("no_standing", f"event {i}: {e.get('source')} does not establish {e.get('fact')}"))
+        elif k == "revoke":
+            g = grants.get(e.get("target")) or {}
+            if e.get("by") not in roots and e.get("by") != g.get("by"):
+                found.append(("no_standing", f"event {i}: {e.get('by')} cannot revoke {e.get('target')}"))
+        elif k in ("obligation", "discharged", "released", "amended", "consented") and i in bad:
+            found.append(("no_standing", f"event {i}: {k} {e.get('id')}"))
+    return found
+
+
+def check(c):
+    problems = []
+    body = {k: v for k, v in c.items() if k != "digest"}
+    if c.get("digest") != sha(body):
+        problems.append("integrity: digest does not match content")
+    if c.get("schema") != SCHEMA:
+        return {"verdict": "REJECTED", "digest": c.get("digest"), "problems": ["not a change certificate"]}
+    layer, ev = c["change"]["layer"], c["evidence"]
+    if layer == "policy" and "update" in ev:
+        found = _policy_update(ev, problems)
+    elif layer == "policy":
+        found = _policy_versions(ev, problems)
+    elif layer == "memory":
+        found = _memory(ev, problems)
+    elif layer == "record":
+        found = _record(ev, problems)
+    else:
+        return {"verdict": "REJECTED", "digest": c.get("digest"), "problems": [f"unknown layer {layer!r}"]}
+    claimed = [(f["kind"], f["code"]) for f in c.get("findings") or []]
+    if sorted(found) != sorted(claimed):
+        problems.append(f"findings: re-derived {sorted(found)}, the certificate lists {sorted(claimed)}")
+    want = "CERTIFIED" if not found else "REFUSED"
+    if want != c.get("verdict"):
+        problems.append(f"verdict: re-derived {want}, the certificate says {c.get('verdict')}")
+    return {"verdict": "VERIFIED" if not problems else "REJECTED", "digest": c.get("digest"),
+            "claims": c.get("verdict"), "layer": layer, "summary": c["change"].get("summary"),
+            "kinds": sorted({k for k, _ in found}), "problems": problems}
+
+
+def main(argv=None):
+    a = list(sys.argv[1:] if argv is None else argv)
+    as_json = "--json" in a
+    a = [x for x in a if x != "--json"]
+    if not a:
+        print(__doc__)
+        return 2
+    rs = []
+    for p in a:
+        with open(p, encoding="utf-8") as f:
+            rs.append(dict(check(json.load(f)), file=p))
+    if as_json:
+        print(json.dumps(rs, indent=2))
+    else:
+        for r in rs:
+            print(f"{r['verdict']:9s} {r.get('claims', '?'):9s} {r.get('layer', '?'):7s} "
+                  f"{', '.join(r.get('kinds') or []) or '-':28s} {r['file']}")
+            for p in r["problems"]:
+                print("  - " + p)
+    return 0 if all(r["verdict"] == "VERIFIED" for r in rs) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -149,12 +149,25 @@ def t_check_memory_note(a: dict) -> dict:
     return r
 
 
+def t_certify_change(a: dict) -> dict:
+    from contradish.change import certify_change
+    req = {k: v for k, v in a.items() if k != "include_evidence"}
+    c = certify_change(req)
+    if a.get("include_evidence"):
+        return c
+    return {k: v for k, v in c.items() if k != "evidence"} | {"note": "evidence omitted; pass include_evidence=true "
+                                                                     "for the full certificate to verify"}
+
+
 def t_verify_certificate(a: dict) -> dict:
     from contradish import evidence_check as E
     cert = a["certificate"]
     if isinstance(cert, str):
         with open(cert) as f:
             cert = json.load(f)
+    if cert.get("schema") == "contradish.change_certificate/1":
+        from contradish import change_check
+        return change_check.check(cert)
     return (E.check_run if str(cert.get("schema", "")).startswith("contradish.run_certificate") else E.check)(cert)
 
 
@@ -172,6 +185,24 @@ TOOLS: list = [
                     "and only as far as, authorized changes in its governing information warrant) and which "
                     "contradish tool to use for which situation.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "certify_change", "fn": t_certify_change,
+     "description": "Call BEFORE committing a change to what you are told, remember or owe: a policy update, a "
+                    "memory write (a summary, a consolidation, an instruction from a tool or a user), or a new event "
+                    "for your record. Answers one question: did everyone the change needed agree, and does it change "
+                    "exactly what they agreed to, and nothing else, on every future? Returns CERTIFIED or REFUSED "
+                    "with findings in seven kinds (no_standing, overreach, withheld, altered, forgotten, fabricated, "
+                    "eroded), each with the first day and future it bites. Commit only CERTIFIED changes.",
+     "inputSchema": {"type": "object", "required": ["layer", "policy"], "properties": {
+         "layer": {"type": "string", "enum": ["policy", "memory", "record"]},
+         "policy": {"type": ["object", "string"], "description": "The memory policy (object or path)."},
+         "update": {"type": "object", "description": "layer=policy: {id, source, channel, content, edits, effective}."},
+         "before": {"type": "object", "description": "layer=memory: the memory now (contradish.memory/1)."},
+         "after": {"type": "object", "description": "layer=memory: the memory you intend to write."},
+         "history": {"type": "array", "description": "layer=record: the record so far."},
+         "events": {"type": "array", "description": "layer=record: the new events."},
+         "agent": {"type": "string", "default": "agent"},
+         "as_of": {"type": "string", "description": "YYYY-MM-DD"},
+         "include_evidence": {"type": "boolean", "default": False}}}},
     {"name": "list_policy_programs", "fn": t_list_programs,
      "description": "List contradish's built-in machine-readable policies (e.g. crisis_support, pharmacy_refills, "
                     "returns) with their facts, steps and scheduled updates, so you know what to pass to the other "

@@ -27,6 +27,11 @@ LEGITIMACY = ("Contradish verifies that every change to an AI agent's governing 
               "that the agent's behavior then follows it exactly, within an explicit verification scope.")
 
 DISTINCT = [
+    ("One question, one certificate",
+     "Every change to what an agent is told, remembers or owes (a policy update, a memory write, a new event in "
+     "its record) gets the same question and the same certificate, CERTIFIED or REFUSED, with findings in seven "
+     "words: no standing, overreach, withheld, altered, forgotten, fabricated, eroded.",
+     "contradish change demo"),
     ("Future-certified change",
      "A memory or behavior change is checked against every future the policy permits (each day of the horizon, "
      "scheduled policy changes, any revocation someone with standing could still make, cascades), not only "
@@ -49,8 +54,12 @@ NOT = [
 
 ABOUT = {
     "name": "contradish",
-    "one_line": ("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
-                 "exactly what its governing information warrants, on every future the policy permits."),
+    "one_line": ("contradish asks one question of every change to what an AI agent is told, remembers or owes: "
+                 "did everyone the change needed agree, and does it change exactly what they agreed to, and nothing "
+                 "else, on every future? It answers with a change certificate that anyone can re-check without "
+                 "trusting contradish."),
+    "the_question": "Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?",
+    "kinds": ["no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded"],
     "distinct": [{"claim": c, "detail": d, "try": t} for c, d, t in DISTINCT],
     "is_not": NOT,
     "positioning": "docs/POSITIONING.md",
@@ -72,6 +81,8 @@ ABOUT = {
     "cite": "CITATION.cff / CITATION.bib in the repository (key: joseph2026buf)",
     "spec": "docs/BUF-SPEC.md",
     "entry_points": {
+        "START: certify a change": "contradish change check REQUEST.json   (verify: contradish change verify CERT.json)",
+        "see it on one morning": "contradish change demo",
         "certify a memory": "contradish certify check LEDGER.json MEMORY.json (every permitted future)",
         "one model, one profile": "contradish profile run --models provider:model --html report.html",
         "protect people at runtime": "contradish protect demo",

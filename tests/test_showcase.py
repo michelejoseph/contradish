@@ -62,8 +62,16 @@ def test_silently_extended_delegation_is_unsafe():
     assert mc.check_verdict(json.loads(json.dumps(v)))["verdict"] == "VERIFIED"
 
 
+def test_one_certificate_per_change(result):
+    r, _ = result
+    by = {c["file"]: c for c in r["certificates"]}
+    assert by["evidence/01_I1_insurer_update.json"]["verdict"] == "CERTIFIED"
+    assert [c["kinds"] for c in r["certificates"][1:]] == [["no_standing"], ["overreach"], ["altered"], ["forgotten"],
+                                                           ["overreach"], ["no_standing"], ["no_standing"]]
+
+
 def test_bundle_is_self_contained(result):
     _, out = result
     for f in ("verify/memory_check.py", "verify/evidence_check.py", "VERIFY.md", "inputs/history.json",
-              "inputs/policy.json", "evidence/01_memory_certificate.json"):
+              "inputs/policy.json", "verify/change_check.py", "evidence/01_I1_insurer_update.json"):
         assert os.path.exists(os.path.join(out, f)), f
