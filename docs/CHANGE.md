@@ -35,7 +35,16 @@ The answer is a **change certificate**: CERTIFIED or REFUSED. A REFUSED certific
 ```
 contradish change check REQUEST.json --out cert.json     # exit 1 if REFUSED
 contradish change verify cert.json                       # exit 1 unless VERIFIED
-contradish change demo                                   # one agent, one morning (docs/SHOWCASE.md)
+contradish change demo                                   # three changes and a forgery, in seconds
+contradish change demo --full                            # one agent, one morning (docs/SHOWCASE.md)
+```
+
+From Python:
+
+```python
+from contradish import certify_change, verify, CHANGE_KINDS
+cert = certify_change(request)      # the same request objects as below
+verify(cert)                        # {"verdict": "VERIFIED" | "REJECTED", "problems": [...]}
 ```
 
 A request is one of:

@@ -1,0 +1,59 @@
+name: publish
+
+# Publishes to PyPI when a version tag is pushed (git tag v1.66.0 && git push origin v1.66.0).
+# Uses PyPI trusted publishing: no API token is stored anywhere. PyPI checks this workflow's
+# OIDC identity, and the upload carries a signed provenance attestation (PEP 740).
+# One-time setup: pypi.org -> contradish -> Settings -> Publishing -> add a GitHub publisher
+#   owner michelejoseph, repository contradish, workflow publish.yml, environment pypi.
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check the tag matches the package version
+        run: |
+          v=$(python -c "import re;print(re.search(r'^version = \"([^\"]+)\"', open('pyproject.toml').read(), re.M).group(1))")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} but pyproject says $v"; exit 1; }
+      - name: Test
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pytest tests/ -q
+          contradish change demo
+      - name: Build
+        run: |
+          pip install build twine
+          python -m build
+          twine check --strict dist/*
+      - name: Check the wheel
+        run: |
+          python -m zipfile -l dist/*.whl | grep -q 'contradish/py.typed'
+          python -m zipfile -l dist/*.whl | grep -q 'contradish/change_check.py'
+          python -m zipfile -l dist/*.whl | grep -q 'contradish/templates/quick_demo_memory.json'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/contradish/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

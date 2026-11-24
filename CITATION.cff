@@ -10,8 +10,8 @@ authors:
 repository-code: "https://github.com/michelejoseph/contradish"
 url: "https://contradish.com"
 license: MIT
-version: "1.65.0"
-date-released: "2026-10-30"
+version: "1.66.0"
+date-released: "2026-11-24"
 keywords:
   - behavioral update fidelity
   - belief revision

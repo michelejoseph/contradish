@@ -38,15 +38,24 @@ def test_version_in_sync():
 
 
 def test_all_exports_resolve():
+    import contradish.lab as lab
     missing = [name for name in contradish.__all__ if not hasattr(contradish, name)]
     assert not missing, f"__all__ names that do not resolve: {missing}"
+    missing = [name for name in lab.__all__ if not hasattr(contradish, name) or not hasattr(lab, name)]
+    assert not missing, f"contradish.lab names that do not resolve: {missing}"
+
+
+def test_public_api_is_small():
+    assert sorted(contradish.__all__) == sorted(["certify_change", "verify", "CHANGE_KINDS",
+                                                 "render_certificate", "__version__"])
 
 
 def test_new_loop_symbols_exported():
     # The closed-loop surface added in 1.15/1.16 must be importable from the top level.
     for name in ("improve_from_production", "cases_from_reconciliation",
                  "reconcile", "replay"):
-        assert name in contradish.__all__ and hasattr(contradish, name), name
+        import contradish.lab as lab
+        assert name in lab.__all__ and hasattr(contradish, name), name
 
 
 def test_benchmark_data_present():
