@@ -103,4 +103,5 @@ def test_conformance_vectors_pass():
     r = subprocess.run([sys.executable, os.path.join(HERE, "conformance", "run.py")], capture_output=True, text=True,
                        cwd=HERE, env=dict(os.environ, PYTHONPATH=HERE))
     assert r.returncode == 0, r.stdout + r.stderr
-    assert r.stdout.count("PASS") == 10
+    vectors = [f for f in os.listdir(os.path.join(HERE, "conformance", "transform")) if f.endswith(".json")]
+    assert r.stdout.count("PASS") == len(vectors) >= 12, r.stdout

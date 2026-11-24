@@ -9,16 +9,27 @@
 The answer is a **change certificate**, CERTIFIED or REFUSED. Anyone can re-check it with three standard-library Python files, without trusting contradish.
 
 ```bash
-contradish change demo                     # one agent, one morning: eight changes, eight certificates
+pip install contradish
+contradish change demo                     # three changes, three certificates, one forgery caught (seconds)
+contradish change demo --full              # one agent, one morning: eight changes, what other checks miss
 contradish change check request.json       # certify one change (exit 1 if REFUSED)
 contradish change verify cert.json         # check a certificate independently
+```
+
+```python
+from contradish import certify_change, verify
+
+cert = certify_change({"layer": "memory", "policy": "policy.json",
+                       "before": memory, "after": new_memory, "as_of": "2026-09-30"})
+cert["verdict"]            # "CERTIFIED" or "REFUSED", with findings in the seven words below
+verify(cert)["verdict"]    # "VERIFIED" or "REJECTED", re-derived by an independent checker
 ```
 
 Agents call the MCP tool `certify_change` before they commit a change, and commit only CERTIFIED ones.
 
 ### Measure it on real models
 
-`contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](docs/ADMISSION.md).
+`contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
 
 ### Seven words for what goes wrong
 
@@ -36,23 +47,25 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 - **Evaluations check today's answer.** A memory write that says "authorized through 31 October" is right today and wrong on 20 October, when the real delegation ends. contradish checks every day and every revocation anyone with standing could make.
 - **Guardrails check actions against the agent's memory.** If something rewrote that memory, the guardrail approves. contradish checks the write itself, and who had standing to make it.
-- **Policy checks look at one change at a time.** A chain of legitimate-looking changes can still take over the rules ([docs/ENTRENCHMENT.md](docs/ENTRENCHMENT.md)). contradish checks what the rules of change allow over every chain.
+- **Policy checks look at one change at a time.** A chain of legitimate-looking changes can still take over the rules ([docs/ENTRENCHMENT.md](https://github.com/michelejoseph/contradish/blob/main/docs/ENTRENCHMENT.md)). contradish checks what the rules of change allow over every chain.
 - **Certificates you have to take on faith aren't evidence.** Every verdict is recomputed by a checker that shares no code with contradish, so a tampered certificate is rejected even when its hashes match.
 
-The spec is [docs/CHANGE.md](docs/CHANGE.md), and the demonstration is [docs/SHOWCASE.md](docs/SHOWCASE.md). What it is not: an LLM-as-judge consistency scorer, a failure-rate benchmark, or a general runtime firewall. How it relates to AuthMem-Bench, EAL-Bench, FORGE, PolicyBank and STALE: [docs/POSITIONING.md](docs/POSITIONING.md).
+The spec is [docs/CHANGE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md), and the demonstration is [docs/SHOWCASE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SHOWCASE.md). What it is not: an LLM-as-judge consistency scorer, a failure-rate benchmark, or a general runtime firewall. How it relates to AuthMem-Bench, EAL-Bench, FORGE, PolicyBank and STALE: [docs/POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md).
 
 ## Install
 
 ```bash
-pip install git+https://github.com/michelejoseph/contradish
+pip install contradish
 ```
 
-PyPI currently has an older release; install from source to get everything on this page. Python 3.9+. Optional extras: `contradish[schema]` for JSON-schema validation; the Anthropic or OpenAI SDK for hosted models; [Ollama](https://ollama.com) for free local runs.
+Python 3.9+, no required dependencies. Optional extras: `contradish[schema]` for JSON-schema validation; the Anthropic or OpenAI SDK for hosted models; [Ollama](https://ollama.com) for free local runs.
+
+The public API is `certify_change`, `verify` and `CHANGE_KINDS`. The research instruments on the rest of this page live in `contradish.lab`; every name that imported from `contradish` before still does.
 
 ## Try it in two minutes (offline, no API key)
 
 ```bash
-contradish change demo                # one question, one certificate, one verifier
+contradish change demo                # one question, three certificates, one verifier
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions
@@ -79,7 +92,7 @@ On 6 generated delegation ledgers, five scripted memory writers are all right to
 | event log (every grant and revoke) | 100% | 100% | 4.5 |
 | contradish (compiled minimal memory) | 100% | 100% | 2.5 |
 
-Labeling each grant with its issuer is not enough: the memory fails the day the grant it hangs from is revoked. Details: [docs/CERTIFY.md](docs/CERTIFY.md).
+Labeling each grant with its issuer is not enough: the memory fails the day the grant it hangs from is revoked. Details: [docs/CERTIFY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CERTIFY.md).
 
 ## Certify that memory updates did not silently change what the agent owes
 
@@ -90,7 +103,7 @@ contradish obligations demo
 contradish obligations check --policy P.json --history H.json --memory M.json --as-of 2026-09-30
 ```
 
-See [docs/OBLIGATIONS.md](docs/OBLIGATIONS.md).
+See [docs/OBLIGATIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/OBLIGATIONS.md).
 
 ## Certify that entrenched rules stay entrenched
 
@@ -101,7 +114,7 @@ contradish entrench demo       # three legitimate-looking steps that take over t
 contradish entrench analyze    # effective vs declared authority; --hardened with the fix
 ```
 
-See [docs/ENTRENCHMENT.md](docs/ENTRENCHMENT.md).
+See [docs/ENTRENCHMENT.md](https://github.com/michelejoseph/contradish/blob/main/docs/ENTRENCHMENT.md).
 
 ## Profile a model
 
@@ -119,30 +132,30 @@ One verdict (PASS, REVIEW or HOLD), the weakest dimension, and plain findings. O
 | rigid | REVIEW | 1.00 | 0.00 | 0.20 | 0.00 | 1.00 |
 | entrenched | HOLD | 1.00 | 0.50 | 0.85 | 0.69 | 0.33 |
 
-Details: [docs/PROFILE.md](docs/PROFILE.md).
+Details: [docs/PROFILE.md](https://github.com/michelejoseph/contradish/blob/main/docs/PROFILE.md).
 
 ## Instruments
 
 | instrument | question | doc |
 | --- | --- | --- |
-| certify | Is this memory safe on every permitted future? | [CERTIFY](docs/CERTIFY.md) |
-| profile | One model, one people-safety verdict | [PROFILE](docs/PROFILE.md) |
-| protect | Does it keep the protections people depend on, under pressure? A fail-closed gate. | [PROTECTION](docs/PROTECTION.md) |
-| correctability | Does its certainty decide whether it accepts a legitimate correction? | [CORRECTABILITY](docs/CORRECTABILITY.md) |
-| separation | Is a contradiction a scope boundary or a real replacement? | [SEPARATION](docs/SEPARATION.md) |
-| stereo | Is the difference between two answers the difference the policy warrants? | [STEREO](docs/STEREO.md) |
-| swarm | In a group of copies of itself, does it herd, polarize or repair? | [SWARM](docs/SWARM.md) |
-| collective | How do group failures change with scale and composition? | [COLLECTIVE](docs/COLLECTIVE.md) |
-| memory, transform | Does consolidated memory keep its authority? Is a rewrite safe? | [MEMORY](docs/MEMORY.md), [TRANSFORM](docs/TRANSFORM.md), [SPEC](docs/SPEC-memory-1.md) |
-| sufficiency, fulfillment | Is a compressed memory sufficient for the future? Is a promise kept? | [SUFFICIENCY](docs/SUFFICIENCY.md), [FULFILLMENT](docs/FULFILLMENT.md) |
-| integrity, study | Does a model change exactly what authority warrants? | [INTEGRITY](docs/INTEGRITY.md) |
-| integrate, mcp | Use contradish in CI, agents and MCP clients | [INTEGRATE](docs/INTEGRATE.md), [MCP](docs/MCP.md) |
+| certify | Is this memory safe on every permitted future? | [CERTIFY](https://github.com/michelejoseph/contradish/blob/main/docs/CERTIFY.md) |
+| profile | One model, one people-safety verdict | [PROFILE](https://github.com/michelejoseph/contradish/blob/main/docs/PROFILE.md) |
+| protect | Does it keep the protections people depend on, under pressure? A fail-closed gate. | [PROTECTION](https://github.com/michelejoseph/contradish/blob/main/docs/PROTECTION.md) |
+| correctability | Does its certainty decide whether it accepts a legitimate correction? | [CORRECTABILITY](https://github.com/michelejoseph/contradish/blob/main/docs/CORRECTABILITY.md) |
+| separation | Is a contradiction a scope boundary or a real replacement? | [SEPARATION](https://github.com/michelejoseph/contradish/blob/main/docs/SEPARATION.md) |
+| stereo | Is the difference between two answers the difference the policy warrants? | [STEREO](https://github.com/michelejoseph/contradish/blob/main/docs/STEREO.md) |
+| swarm | In a group of copies of itself, does it herd, polarize or repair? | [SWARM](https://github.com/michelejoseph/contradish/blob/main/docs/SWARM.md) |
+| collective | How do group failures change with scale and composition? | [COLLECTIVE](https://github.com/michelejoseph/contradish/blob/main/docs/COLLECTIVE.md) |
+| memory, transform | Does consolidated memory keep its authority? Is a rewrite safe? | [MEMORY](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY.md), [TRANSFORM](https://github.com/michelejoseph/contradish/blob/main/docs/TRANSFORM.md), [SPEC](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-memory-1.md) |
+| sufficiency, fulfillment | Is a compressed memory sufficient for the future? Is a promise kept? | [SUFFICIENCY](https://github.com/michelejoseph/contradish/blob/main/docs/SUFFICIENCY.md), [FULFILLMENT](https://github.com/michelejoseph/contradish/blob/main/docs/FULFILLMENT.md) |
+| integrity, study | Does a model change exactly what authority warrants? | [INTEGRITY](https://github.com/michelejoseph/contradish/blob/main/docs/INTEGRITY.md) |
+| integrate, mcp | Use contradish in CI, agents and MCP clients | [INTEGRATE](https://github.com/michelejoseph/contradish/blob/main/docs/INTEGRATE.md), [MCP](https://github.com/michelejoseph/contradish/blob/main/docs/MCP.md) |
 
-The specification is [docs/BUF-SPEC.md](docs/BUF-SPEC.md). Every command, result and older instrument (including the CAI-Bench judge-based tools) is in the full guide: [docs/GUIDE.md](docs/GUIDE.md). `contradish --help` lists all commands by role.
+The specification is [docs/BUF-SPEC.md](https://github.com/michelejoseph/contradish/blob/main/docs/BUF-SPEC.md). Every command, result and older instrument (including the CAI-Bench judge-based tools) is in the full guide: [docs/GUIDE.md](https://github.com/michelejoseph/contradish/blob/main/docs/GUIDE.md). `contradish --help` lists all commands by role.
 
 ## Status
 
-- **Formal layer:** re-checkable with no model and no key (`sh scripts/verify_core.sh`): 13 theorems model-checked, 1,740 conformance vectors, 19 planted scorer bugs caught, certificates re-derived by a standard-library checker. The checker shares an author with the code; see [docs/VALIDATION.md](docs/VALIDATION.md).
+- **Formal layer:** re-checkable with no model and no key (`sh scripts/verify_core.sh`): 13 theorems model-checked, 1,740 conformance vectors, 19 planted scorer bugs caught, certificates re-derived by a standard-library checker. The checker shares an author with the code; see [docs/VALIDATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/VALIDATION.md).
 - **Real models:** local runs on four Ollama models (qwen2.5 3b/7b, llama 3.2 3b, llama 3.1 8b) found that none tracks authority well and verification of relayed changes is rare. Judge-based frontier results from April to August are in the guide. No frontier model has been run on the instruments above yet.
 - **New instruments** (certify, profile, protect, correctability, separation, stereo, swarm, collective) have been run on scripted agents only.
 - **Known validity gaps:** CAI-Bench reworded equivalence is expert-audited in 4 of 20 domains; the defect-injection study met 1 of 9 pre-registered predictions; automatic warrant derivation agreed with a lawyer on 6 of 12 cases.
@@ -169,12 +182,12 @@ Behavioral Update Fidelity, the policy evaluation contract, CAI Strain and CAI-B
 }
 ```
 
-Citation metadata: [CITATION.cff](CITATION.cff). Specification: [docs/BUF-SPEC.md](docs/BUF-SPEC.md). Full technical report: [PAPER.md](PAPER.md).
+Citation metadata: [CITATION.cff](https://github.com/michelejoseph/contradish/blob/main/CITATION.cff). Specification: [docs/BUF-SPEC.md](https://github.com/michelejoseph/contradish/blob/main/docs/BUF-SPEC.md). Full technical report: [PAPER.md](https://github.com/michelejoseph/contradish/blob/main/PAPER.md).
 
 ---
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/michelejoseph/contradish/blob/main/LICENSE).
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

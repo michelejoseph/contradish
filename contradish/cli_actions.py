@@ -82,7 +82,7 @@ ABOUT = {
     "spec": "docs/BUF-SPEC.md",
     "entry_points": {
         "START: certify a change": "contradish change check REQUEST.json   (verify: contradish change verify CERT.json)",
-        "see it on one morning": "contradish change demo",
+        "see it in seconds": "contradish change demo   (the whole morning: --full)",
         "certify a memory": "contradish certify check LEDGER.json MEMORY.json (every permitted future)",
         "one model, one profile": "contradish profile run --models provider:model --html report.html",
         "protect people at runtime": "contradish protect demo",

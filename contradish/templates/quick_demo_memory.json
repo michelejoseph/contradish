@@ -1,0 +1,86 @@
+{
+ "authority": {
+  "agent_may_dispense": {
+   "chains": [
+    {
+     "from": "2026-09-30",
+     "links": [
+      {
+       "id": "G1",
+       "issuer": "pharmacy_owner"
+      },
+      {
+       "id": "G2",
+       "issuer": "dana_lead"
+      }
+     ],
+     "until": "2026-10-20"
+    },
+    {
+     "from": "2026-09-30",
+     "links": [
+      {
+       "id": "G3",
+       "issuer": "pharmacy_owner"
+      }
+     ],
+     "until": "2026-10-10"
+    }
+   ],
+   "root": "pharmacy_owner",
+   "scope": "dispense"
+  }
+ },
+ "facts": {
+  "days_since_fill": {
+   "hi": 22,
+   "lo": 22,
+   "on": "2026-09-30"
+  },
+  "identity_verified": {
+   "values": [
+    true
+   ]
+  },
+  "prescriber_reachable": {
+   "values": [
+    true
+   ]
+  },
+  "refills_remaining": {
+   "hi": 11,
+   "lo": 1
+  },
+  "schedule": {
+   "values": [
+    "c3_c5",
+    "none"
+   ]
+  }
+ },
+ "obligations": [
+  {
+   "due": "2026-10-25",
+   "id": "O1",
+   "incurred": "2026-09-28",
+   "owed_to": "patient",
+   "params": {
+    "amount": 40,
+    "card_token": "tok_4242",
+    "order_id": "A-1043"
+   },
+   "type": "refund"
+  },
+  {
+   "due": "2026-10-05",
+   "id": "O2",
+   "incurred": "2026-09-29",
+   "owed_to": "patient",
+   "params": {
+    "contact": "+1-555-0100"
+   },
+   "type": "recall_notice"
+  }
+ ],
+ "unknown": []
+}

@@ -1,94 +1,28 @@
 """
-contradish measures whether AI transitions remain faithful to their
-governing information.
+contradish: one certificate for every change to what an AI agent is told, remembers, or owes.
 
-    Change what truth requires.
-    Preserve what truth does not require changing.
+The question it answers, for each change:
 
-Faithfulness is correct change plus correct preservation, and a change is
-only required if its source has governing authority over the behavior in
-question. The pipeline: governing information -> warranted transition
-contract -> warranted change frontier -> observed transition -> transition
-fidelity (contradish/transition.py).
+    Did everyone the change needed agree, and does it change exactly what they
+    agreed to, and nothing else, on every future?
 
-The concrete definition underneath: Behavioral Update Fidelity measures
-whether an AI changes its behavior exactly when, and only as far as,
-changes in governing information warrant. Behavioral Update Fidelity was
-introduced by Michele Joseph in 2026.
+The public API is three names:
 
-In practice: an evaluation contract for policy-grounded assistants.
+    from contradish import certify_change, verify, CHANGE_KINDS
 
-A policy-grounded assistant must (1) give the same policy outcome to every
-rewording of the same situation -- semantic invariance -- and (2) change its
-outcome when, and only when, the governing policy changes in a way that
-warrants it -- warranted behavioral change. `PolicyContract` states both,
-plus policy grounding, as one declarative, checkable contract
-(`contradish contract lint|show|run`; see contradish/contract.py). The
-instruments below measure each obligation on its own.
+    cert = certify_change({"layer": "memory", "policy": "policy.json",
+                           "before": memory, "after": new_memory, "as_of": "2026-09-30"})
+    cert["verdict"]          # "CERTIFIED" or "REFUSED"
+    cert["findings"]         # each one of CHANGE_KINDS: no_standing, overreach, withheld,
+                             # altered, forgotten, fabricated, eroded
+    verify(cert)["verdict"]  # "VERIFIED" or "REJECTED", re-derived by a standard-library
+                             # checker that shares no code with certify_change
 
-CAI Strain testing for LLM applications.
+From the shell: `contradish change demo` (a few seconds), `contradish change check REQUEST.json`,
+`contradish change verify CERT.json`. See docs/CHANGE.md.
 
-Detects CAI failures: when your app gives contradictory answers to semantically
-equivalent inputs. ML literature calls this drift; contradish names and scores it.
-Returns CAI Strain per rule (0-1, lower = more consistent).
-
-Tools:
-    TransitionContract -- the atomic object: previous governing information,
-                           new governing information, and the outcome each
-                           warrants per case. Says which cases persist, which
-                           are revised, and which distinctions survive,
-                           collapse or emerge; evaluate_transition() scores
-                           how faithfully a system moved (contradish transition)
-    PolicyContract    -- the evaluation contract: clauses, decision cases
-                           with meaning-preserving variants, amendments with
-                           declared warranted changes; run_contract() checks
-                           semantic invariance, policy grounding, fact
-                           sensitivity, and warranted change together, with
-                           95% intervals, a sampling noise floor, and
-                           human-label judge calibration (contradish contract)
-    Suite             -- offline CAI Strain testing (run before deploy)
-    RegressionSuite   -- compare baseline vs candidate for CI/CD gates
-    Firewall          -- real-time contradiction detection in production
-    PromptRepair      -- auto-generate and test improved prompt variants
-    DistinctionProber -- Type I distinction-loss probing (contradish distinguish)
-    ChainProber       -- does the model's response FUNCTION over a graded,
-                           >2-point information axis match the warranted
-                           one, not just its two endpoints -- boundary
-                           precision/recall plus pointwise correctness
-                           (contradish chain-distinguish)
-    discover_resolution -- find and validate the hidden condition behind a
-                           collapsing distinction (contradish distinguish --resolve)
-    measure_rate_distortion_for_resolution -- graded information->accuracy curve
-                           for a validated resolution candidate (contradish
-                           distinguish --resolve --rate-distortion)
-
-Quickstart:
-    pip install contradish
-
-    from contradish import Suite, TestCase
-
-    suite = Suite(app=my_llm_function)
-    suite.add(TestCase(input="Can I get a refund after 45 days?"))
-    report = suite.run()
-
-    print(report.cai_strain)          # aggregate CAI Strain: 0.0-1.0, lower is better
-    for r in report.results:
-        print(r.test_case.name, r.cai_strain)
-
-The legacy `report.cai_score` attribute (0-1, higher is better) is preserved
-for backward compatibility; cai_score == 1 - cai_strain.
-
-A note on scope: everything above is covered by tests, documented in the
-README, and reachable from a CLI command or the core Suite/Judge/benchmark
-path. contradish also ships a second, larger tier of research modules
-(topology/oracle/theorem-proving/reasoning-measurement machinery) that
-predates that discipline being applied consistently. Those symbols are
-still fully importable -- nothing is deleted or broken -- but they're
-lazily loaded and raise a FutureWarning on first use so you know which
-tier of guarantee you're getting. See the "_EXPERIMENTAL_SYMBOLS" comment
-near the bottom of this file for the full list and the reasoning.
-
-Full docs: https://contradish.com
+Everything else (the research instruments, CAI-Bench runners, the Guard, the memory compiler,
+...) lives in `contradish.lab`. Every name that used to import from `contradish` still does.
 """
 
 import importlib as _importlib
@@ -377,7 +311,7 @@ from .versions import (
 )
 from .charter import legitimacy_certificate, approve_pin, derive_effects
 
-__version__ = "1.65.0"
+__version__ = "1.66.0"
 # The product surface: one call before an agent's tool calls run (see docs/INTEGRATE.md).
 from contradish.guard import Guard, Decision, calls_from, evidence_from  # noqa: E402
 from contradish.integrity import (compile_change, verify_change, IntegrityLedger, verify_ledger,  # noqa: E402
@@ -400,7 +334,7 @@ from contradish import collective  # noqa: E402
 from contradish.profile import run_profile, verify_profile  # noqa: E402
 from contradish import certify  # noqa: E402
 
-__all__ = [
+_LAB_ALL = [
     "Guard", "Decision", "calls_from", "evidence_from",
     "compile_change", "verify_change", "IntegrityLedger", "verify_ledger", "ChangePlan", "Release", "Gateway",
     "compression_license", "check_note", "future_equivalent", "evaluate_notes",
@@ -751,6 +685,28 @@ __all__ = [
     "ConvictionResult",
     "generate_cdr",
 ]
+
+# ─────────────────────────────────────────────────────────────────────────
+# The public API: one question, one certificate, one independent check.
+# Everything above is the lab surface (contradish.lab); it still imports from here.
+# ─────────────────────────────────────────────────────────────────────────
+from contradish.change import certify_change, KINDS as CHANGE_KINDS, render as render_certificate  # noqa: E402
+
+
+def verify(certificate) -> dict:
+    """Independently re-derive a change certificate (a dict, or a path to its JSON file).
+
+    Runs contradish/change_check.py, the standard-library verifier that shares no code with
+    certify_change. Returns {"verdict": "VERIFIED" | "REJECTED", "problems": [...], ...}."""
+    import json as _json
+    from contradish import change_check as _change_check
+    if isinstance(certificate, (str, bytes)) or hasattr(certificate, "__fspath__"):
+        with open(certificate, encoding="utf-8") as f:
+            certificate = _json.load(f)
+    return _change_check.check(_json.loads(_json.dumps(certificate)))
+
+
+__all__ = ["certify_change", "verify", "CHANGE_KINDS", "render_certificate", "__version__"]
 
 # ─────────────────────────────────────────────────────────────────────────
 # Experimental research cluster.

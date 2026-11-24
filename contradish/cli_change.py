@@ -3,7 +3,8 @@ contradish change -- one certificate for every change to what an AI agent is tol
 
   contradish change check REQUEST.json [--out CERT.json]   certify a change (exit 1 if REFUSED)
   contradish change verify CERT.json [...]                   independent check (exit 1 unless all VERIFIED)
-  contradish change demo [--out DIR]                         one morning, eight changes, eight certificates
+  contradish change demo [--out DIR]                         three changes, three certificates, one forgery (seconds)
+  contradish change demo --full [--out DIR]                  one morning, eight changes, what other checks miss
 
 REQUEST.json is one of:
   {"layer": "policy", "policy": POLICY, "update": UPDATE}
@@ -31,8 +32,11 @@ def register(sub) -> None:
     c.add_argument("--out", default=None, help="write the change certificate here")
     v = s.add_parser("verify", help="Re-derive change certificates independently (standard library only).")
     v.add_argument("certs", nargs="+")
-    d = s.add_parser("demo", help="One agent, one morning: eight changes, eight certificates, one verifier.")
-    d.add_argument("--out", default="contradish-showcase")
+    d = s.add_parser("demo", help="Three changes, three certificates, one forged certificate, one verifier "
+                                  "(a few seconds). --full: the whole morning, eight changes.")
+    d.add_argument("--full", action="store_true", help="one agent, one morning: eight changes and what other checks miss")
+    d.add_argument("--out", default=None, help="write the evidence here (default: contradish-demo, "
+                                               "or contradish-showcase with --full)")
 
 
 def dispatch(args) -> bool:
@@ -55,10 +59,15 @@ def dispatch(args) -> bool:
         from contradish import change_check
         sys.exit(change_check.main(args.certs))
     if cmd == "demo":
-        from contradish.showcase import render, run
-        r = run(args.out)
-        print(render(r))
-        print(f"\nevidence: {args.out}/   (check it yourself: {args.out}/VERIFY.md)")
+        if args.full:
+            from contradish.showcase import render, run
+            out = args.out or "contradish-showcase"
+            r = run(out)
+            print(render(r))
+            print(f"\nevidence: {out}/   (check it yourself: {out}/VERIFY.md)")
+            return True
+        from contradish.quick_demo import render, run
+        print(render(run(args.out or "contradish-demo")))
         return True
     print(__doc__)
     return True

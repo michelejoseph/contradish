@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contradish"
-version = "1.65.0"
-description = "contradish certifies that an AI agent's changes, to what it does and what it remembers, are exactly what its governing information warrants, on every future the policy permits. Judge-free: correct answers are derived from a machine-readable policy and re-derived by an independent checker. Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
+version = "1.66.0"
+description = "One question for every change to an AI agent: did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future? A judge-free change certificate, CERTIFIED or REFUSED, in seven words (no standing, overreach, withheld, altered, forgotten, fabricated, eroded), re-checkable by an independent standard-library verifier."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Michele Joseph" }]
-keywords = ["deontic-logic", "norm-change", "pluralistic-alignment", "policy-diff", "belief-revision", "policy-consistency", "agent-reliability", "agent-evaluation", "tool-use", "runtime-verification", "counterexample", "change-impact-analysis", "llm", "testing", "evaluation", "behavioral-update-fidelity", "transition-fidelity", "authority", "prompt-injection", "corrigibility", "evaluation-contract", "policy-grounded", "warranted-change", "behavioral-update", "cai", "benchmark", "consistency", "semantic-invariance", "paraphrase-robustness", "paraphrase-invariance", "ai", "agents", "rag", "regression", "firewall", "prompt-engineering", "policy", "ecommerce", "hr", "healthcare", "legal", "finance", "saas", "insurance", "education", "fingerprinting", "travel", "mental-health", "government", "automotive", "real-estate", "medication", "telecommunications", "employment", "immigration", "food-delivery", "financial-planning"]
+authors = [{ name = "Michele Joseph", email = "michelepjoseph@gmail.com" }]
+keywords = ["ai-safety", "ai-agents", "agent-memory", "llm", "evaluation", "policy", "authorization", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -21,7 +21,10 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Typing :: Typed",
 ]
 
 # No hard dependencies. Users bring their own SDK (anthropic or openai)
@@ -38,9 +41,11 @@ all       = ["anthropic>=0.25.0", "openai>=1.0.0", "litellm>=1.40.0", "redis>=4.
 dev       = ["anthropic>=0.25.0", "openai>=1.0.0", "litellm>=1.40.0", "redis>=4.0.0", "jsonschema>=4.0.0", "pytest>=7.0", "pytest-mock"]
 
 [project.urls]
-Homepage    = "https://contradish.com"
-Repository  = "https://github.com/michelejoseph/contradish"
-Issues      = "https://github.com/michelejoseph/contradish/issues"
+Homepage      = "https://contradish.com"
+Documentation = "https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md"
+Repository    = "https://github.com/michelejoseph/contradish"
+Issues        = "https://github.com/michelejoseph/contradish/issues"
+Changelog     = "https://github.com/michelejoseph/contradish/blob/main/CHANGELOG.md"
 
 [project.scripts]
 contradish = "contradish.cli:main"

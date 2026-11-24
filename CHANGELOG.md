@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.66.0] - 2026-11-24
+
+### Changed
+
+- **A small public API.** `from contradish import certify_change, verify, CHANGE_KINDS` (plus `render_certificate`). `verify(cert)` runs the independent standard-library verifier on a certificate or its file. `contradish.__all__` now lists only these. The other 400 names moved to `contradish.lab`; every `from contradish import X` that worked before still works, but `from contradish import *` now brings only the public API.
+- **`contradish change demo` takes well under a second.** It shows three changes (a legitimate insurer update, a patient's claim with no standing, a memory write that redirects a refund), verifies each certificate independently, and rejects a forged one whose digest was re-sealed. It writes the certificates to `contradish-demo/`. The full morning moved to `contradish change demo --full`.
+- `no_standing` details cut clause text at a word boundary.
+- PyPI page: the README installs with `pip install contradish` and its links are absolute, so they work on PyPI; a summary that leads with the question; 12 keywords instead of 57; Documentation and Changelog links; author email.
+- Ships `py.typed`; classifiers add Python 3.13 and `Typing :: Typed`; CI tests 3.13 and runs `contradish change demo`.
+- Releases are published from GitHub Actions with PyPI trusted publishing (`.github/workflows/publish.yml`): no token on any laptop, and each file carries a signed provenance attestation.
+
 ### Added
 
 - **Change admission study** (`contradish admission demo | run | score`, `docs/ADMISSION.md`). 40 pinned cases measure which changes a model lets into an agent's memory:

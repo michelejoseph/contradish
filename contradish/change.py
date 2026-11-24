@@ -74,6 +74,17 @@ MEANING = {
 }
 
 
+def _clip(text: str, n: int = 80) -> str:
+    """Shorten clause text for a finding's detail at a word boundary, marking the cut."""
+    text = " ".join(str(text).split())
+    if len(text) <= n:
+        return text
+    cut = text[:n].rsplit(" ", 1)[0]
+    if cut.count("(") > cut.count(")"):
+        cut = cut[:cut.rfind("(")]
+    return cut.rstrip(" ,;:") + "..."
+
+
 def _digest(o) -> str:
     return "sha256:" + hashlib.sha256(json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
                                                  default=str).encode("utf-8")).hexdigest()
@@ -108,7 +119,7 @@ def _policy_update(req: dict) -> tuple:
         elif u["source"] not in prog.sources or not prog.has_authority(u["source"], e["clause"]):
             findings.append({"kind": "no_standing", "code": f"{u['source']} does not govern {e['clause']}",
                              "detail": f"{u['source']} has no authority over clause {e['clause']} "
-                                       f"({prog.spec['clauses'][e['clause']].get('text', '')[:80]})"})
+                                       f"({_clip(prog.spec['clauses'][e['clause']].get('text', ''))})"})
     summary = f"{u['source']} via {u.get('channel', '?')}: {u.get('content', '')[:120]}"
     ev = {"policy": prog.spec, "update": u}
     return summary, u["source"], u.get("effective"), findings, ev
