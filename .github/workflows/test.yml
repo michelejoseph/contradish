@@ -37,6 +37,8 @@ jobs:
         run: |
           contradish about
           contradish change demo
+          contradish invariance demo
+          contradish invariance verify invariance-demo.json
           contradish profile demo
           contradish protect demo
           contradish certify demo --ledgers 2
