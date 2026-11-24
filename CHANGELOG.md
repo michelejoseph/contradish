@@ -15,6 +15,12 @@ earlier releases were not retroactively documented.
   - `admit(cert, receipt, key)`: the rule a runtime enforces.
   - `log_check.py` is a standard-library checker with its own RFC 9162 implementation.
   - The demo runs four cheats (off-log change, rewritten history, split view, edited certificate), and each is caught.
+- **Hosting and monitors for the log** (`contradish log publish | monitor | witness-keygen`).
+  - Logs publish as static files, without the signing key, plus an index page.
+  - `log_monitor.py` is a standard-library monitor and witness. It pins the key on first use, audits against its last verified checkpoint, gossips with peer monitors and writes a proof file on equivocation, cosigns verified checkpoints, and exits 1 on alert.
+  - `admit(..., witnesses, cosignatures, quorum)` requires trusted witnesses to have cosigned the receipt's checkpoint.
+  - `docs/examples/log-monitor.yml` runs a free public witness on GitHub Actions.
+  - Tests cover HTTP serving.
 
 - **Four properties, one relation** (`contradish invariance demo | run | build | verify`, `docs/INVARIANCE.md`). Input invariance, state invariance, action invariance and selective sensitivity, measured on the same items with no judge.
   - Every pair's label (`same` or `change`) is computed from the policy program, never asserted.

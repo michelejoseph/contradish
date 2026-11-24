@@ -260,11 +260,57 @@ def _read_jsonl(path: str) -> list:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def admit(cert: dict, receipt: dict, public_key: str) -> dict:
+def admit(cert: dict, receipt: dict, public_key: str, witnesses: Optional[list] = None,
+          cosignatures: Optional[list] = None, quorum: int = 0) -> dict:
     """The runtime rule: commit a change only if its certificate is CERTIFIED and logged. Checks the
     certificate independently (change_check), the receipt's leaf against it, the inclusion proof and the
-    checkpoint signature against the log key you pinned."""
+    checkpoint signature against the log key you pinned. With `quorum` > 0, the receipt's checkpoint must also
+    be cosigned by at least that many of the `witnesses` you trust (their public keys): an operator cannot then
+    show this runtime a history those witnesses did not check."""
     from contradish import log_check
     r = log_check.check_receipt(cert, receipt, public_key)
-    ok = r["verdict"] == "VERIFIED" and cert.get("verdict") == "CERTIFIED"
-    return {"admit": ok, "receipt": r["verdict"], "certificate": cert.get("verdict"), "problems": r["problems"]}
+    problems = list(r["problems"])
+    w = log_check.witnessed(receipt["checkpoint"], cosignatures or [], witnesses or [], quorum)
+    if not w["met"]:
+        problems.append(f"checkpoint cosigned by {w['count']} trusted witness(es); {quorum} required")
+    ok = r["verdict"] == "VERIFIED" and cert.get("verdict") == "CERTIFIED" and w["met"]
+    return {"admit": ok, "receipt": r["verdict"], "certificate": cert.get("verdict"), "witnessed": w,
+            "problems": problems}
+
+
+def publish(log_dir: str, out: str) -> list:
+    """Copy a log to `out` for static hosting (any web host: GitHub Pages, S3, a plain server), WITHOUT the
+    signing key, with a small index.html. Returns the files written."""
+    import html as _html
+    import shutil
+    esc = lambda x: _html.escape(str(x))
+    log = CertLog(log_dir)
+    os.makedirs(os.path.join(out, "certs"), exist_ok=True)
+    written = []
+    for name in ("log.json", "entries.jsonl", "checkpoints.jsonl"):
+        shutil.copy(os.path.join(log_dir, name), os.path.join(out, name))
+        written.append(name)
+    for e in log.entries:
+        src = os.path.join(log_dir, "certs", e["cert_digest"] + ".json")
+        if os.path.exists(src):
+            shutil.copy(src, os.path.join(out, "certs", e["cert_digest"] + ".json"))
+            written.append("certs/" + e["cert_digest"] + ".json")
+    cp = log.checkpoints[-1]
+    rows = "".join(f"<tr><td>{esc(e['index'])}</td><td>{esc(e['subject'])}</td><td>{esc(e['seq'])}</td>"
+                   f"<td>{esc(e['layer'])}</td><td>{esc(e['verdict'])}</td><td>{esc(e['logged_at'])}</td></tr>"
+                   for e in log.entries[::-1][:200])
+    html = f"""<!doctype html><meta charset="utf-8"><title>contradish certificate log</title>
+<style>body{{font:14px system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 1em}}td,th{{padding:2px 10px;text-align:left}}code{{word-break:break-all}}</style>
+<h1>Certificate log</h1>
+<p>An append-only, signed log of change certificates for AI agents. Check it yourself, without trusting the operator:
+run a monitor, <code>python3 log_monitor.py check URL --state DIR</code>, or download the files and run
+<code>python3 log_check.py audit DIR</code>. Both are standard-library files in the contradish package.</p>
+<p>Log key <code>{esc(log.meta['public_key'])}</code><br>Size {esc(cp['size'])}, root <code>{esc(cp['root'])}</code>, signed {esc(cp['timestamp'])}</p>
+<table><tr><th>#</th><th>agent</th><th>seq</th><th>layer</th><th>verdict</th><th>logged</th></tr>{rows}</table>
+<p>Files: <a href="log.json">log.json</a> · <a href="entries.jsonl">entries.jsonl</a> · <a href="checkpoints.jsonl">checkpoints.jsonl</a> · certs/DIGEST.json</p>"""
+    with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:
+        f.write(html)
+    written.append("index.html")
+    if os.path.exists(os.path.join(out, "operator.key")):
+        raise RuntimeError("operator.key found in the publish directory; remove it")
+    return written

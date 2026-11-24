@@ -1,0 +1,53 @@
+# A free, public witness for a contradish certificate log, run by GitHub Actions.
+#
+# Put this file in .github/workflows/ of a repository you control (not the log operator's). Every hour it checks
+# the published log, alerts (a failed run, which GitHub emails you about) on any rewritten history, split view,
+# off-log change or forged certificate, and commits its verified checkpoint and cosignatures back to the repo,
+# so the repository itself is the witness's public state: other monitors and agent runtimes read it.
+#
+# One-time setup:
+#   pip install contradish && contradish log witness-keygen state
+#   add the contents of state/witness.key as a repository secret named WITNESS_KEY, then delete that file;
+#   commit state/witness.pub and publish that key: runtimes list it among the witnesses they trust.
+#   set LOG_URL below to the log's published address, and PEERS to other monitors' state URLs (optional).
+
+name: certificate-log-monitor
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  LOG_URL: https://example.org/agent-log
+  PEERS: ''          # e.g. "--peer https://raw.githubusercontent.com/someone/witness/main/state"
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install contradish
+      - name: Check the log and cosign what verified
+        env:
+          WITNESS_KEY: ${{ secrets.WITNESS_KEY }}
+        run: |
+          mkdir -p state
+          printf '%s' "$WITNESS_KEY" > state/witness.key
+          contradish log monitor "$LOG_URL" --state state --cosign $PEERS; status=$?
+          rm -f state/witness.key
+          exit $status
+      - name: Publish the witness state
+        if: always()
+        run: |
+          git config user.name "log-monitor"
+          git config user.email "log-monitor@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet || git commit -m "monitor: $(jq -r .verdict state/report.json) at size $(jq -r .size state/report.json)"
+          git push

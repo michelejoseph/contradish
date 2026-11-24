@@ -8,6 +8,9 @@ contradish log -- a public, append-only log of change certificates (docs/LOG.md)
   contradish log consistency DIR OLD_SIZE [--out OUT.json]
   contradish log audit DIR [--witness CHECKPOINTS.jsonl] [--key HEX]
   contradish log check-receipt CERT.json RECEIPT.json --key HEX
+  contradish log publish DIR SITE                       static files for any web host, without the signing key
+  contradish log witness-keygen STATE                   a key for a monitor that cosigns what it verified
+  contradish log monitor SOURCE --state STATE [--cosign] [--peer PEER ...]   check a published log; exit 1 = alert
 
 Checking needs no contradish: python3 log_check.py audit|receipt|equivocation ...
 """
@@ -44,6 +47,16 @@ def register(sub) -> None:
     u.add_argument("dir")
     u.add_argument("--witness", default=None)
     u.add_argument("--key", default=None)
+    pb = s.add_parser("publish")
+    pb.add_argument("dir")
+    pb.add_argument("site")
+    wk = s.add_parser("witness-keygen")
+    wk.add_argument("state")
+    mo = s.add_parser("monitor")
+    mo.add_argument("source")
+    mo.add_argument("--state", required=True)
+    mo.add_argument("--cosign", action="store_true")
+    mo.add_argument("--peer", action="append", default=[])
     k = s.add_parser("check-receipt")
     k.add_argument("cert")
     k.add_argument("receipt")
@@ -96,6 +109,21 @@ def dispatch(args) -> bool:
         argv = ["audit", args.dir] + (["--witness", args.witness] if args.witness else []) + \
                (["--key", args.key] if args.key else [])
         sys.exit(log_check.main(argv))
+    if cmd == "publish":
+        from contradish.cert_log import publish
+        files = publish(args.dir, args.site)
+        print(f"{len(files)} files -> {args.site}/  (no signing key). Serve it from any web host; monitors read it with\n"
+              f"  contradish log monitor https://YOUR-HOST/PATH --state monitor-state --cosign")
+        return True
+    if cmd == "witness-keygen":
+        from contradish import log_monitor
+        sys.exit(log_monitor.main(["keygen", args.state]))
+    if cmd == "monitor":
+        from contradish import log_monitor
+        argv = ["check", args.source, "--state", args.state] + (["--cosign"] if args.cosign else [])
+        for p in args.peer:
+            argv += ["--peer", p]
+        sys.exit(log_monitor.main(argv))
     if cmd == "check-receipt":
         sys.exit(log_check.main(["receipt", args.cert, args.receipt, "--key", args.key]))
     print(__doc__)
