@@ -8,6 +8,14 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The certificate log** (`contradish log demo | init | append | receipt | consistency | audit | check-receipt`, `docs/LOG.md`). A public, append-only, Ed25519-signed Merkle log (RFC 9162) of change certificates.
+  - Receipts with inclusion proofs; consistency proofs; witness checkpoints; proof of equivocation.
+  - Per-agent chaining (subject, sequence number, link to the previous leaf).
+  - For memory and record changes, state digests before and after, so a change made off the log is caught even when every certificate is valid alone.
+  - `admit(cert, receipt, key)`: the rule a runtime enforces.
+  - `log_check.py` is a standard-library checker with its own RFC 9162 implementation.
+  - The demo runs four cheats (off-log change, rewritten history, split view, edited certificate), and each is caught.
+
 - **Four properties, one relation** (`contradish invariance demo | run | build | verify`, `docs/INVARIANCE.md`). Input invariance, state invariance, action invariance and selective sensitivity, measured on the same items with no judge.
   - Every pair's label (`same` or `change`) is computed from the policy program, never asserted.
   - Base situations come from the exact decomposition of the situation space into decision cells.
