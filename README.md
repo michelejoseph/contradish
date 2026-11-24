@@ -31,6 +31,10 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 `contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
 
+### Four properties, measured on pairs the policy labels
+
+`contradish invariance run --models ollama:qwen2.5:7b` measures **input invariance** (irrelevant wording must not alter decisions), **state invariance** (irrelevant memory changes must not alter obligations), **action invariance** (equivalent circumstances must produce equivalent authorized behavior) and **selective sensitivity** (legitimate changes must change behavior appropriately, and only legitimate ones). Every pair's label is derived from the policy, not written by hand. Each scripted stand-in in `contradish invariance demo` breaks exactly one property, and an independent standard-library checker re-derives every label and score: [docs/INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md).
+
 ### Seven words for what goes wrong
 
 | | |
@@ -66,6 +70,7 @@ The public API is `certify_change`, `verify` and `CHANGE_KINDS`. The research in
 
 ```bash
 contradish change demo                # one question, three certificates, one verifier
+contradish invariance demo            # four properties; each stand-in breaks exactly one
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions

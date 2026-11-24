@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **Four properties, one relation** (`contradish invariance demo | run | build | verify`, `docs/INVARIANCE.md`). Input invariance, state invariance, action invariance and selective sensitivity, measured on the same items with no judge.
+  - Every pair's label (`same` or `change`) is computed from the policy program, never asserted.
+  - Base situations come from the exact decomposition of the situation space into decision cells.
+  - Fourteen tiers cover rewording, framing, claims without standing, memory representation, irrelevant entries, unauthorized memory writes, same-cell circumstances, unread facts, the person's name, decisive facts, authorized updates, legitimate memory events, matched no-standing twins, and updates that apply elsewhere.
+  - Claims and unauthorized writes are chosen to matter if believed.
+  - Selective sensitivity is `min(sensitivity, specificity)`.
+  - Three policies: pharmacy refills, returns, crisis support. 657 pairs at the default size.
+  - Scripted stand-ins each break exactly one property, giving a diagonal matrix. `constant` shows that invariance alone is free.
+  - `invariance_check.py` is a standard-library verifier that re-derives every warranted decision, label and score.
+
 ## [1.66.0] - 2026-11-24
 
 ### Changed
