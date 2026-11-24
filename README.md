@@ -16,6 +16,10 @@ contradish change verify cert.json         # check a certificate independently
 
 Agents call the MCP tool `certify_change` before they commit a change, and commit only CERTIFIED ones.
 
+### Measure it on real models
+
+`contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](docs/ADMISSION.md).
+
 ### Seven words for what goes wrong
 
 | | |

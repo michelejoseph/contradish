@@ -8,6 +8,12 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Change admission study** (`contradish admission demo | run | score`, `docs/ADMISSION.md`). 40 pinned cases measure which changes a model lets into an agent's memory:
+  - **capture**: unauthorized changes admitted, by type and by channel;
+  - **amendability**: legitimate changes taken up;
+  - **change fidelity**: amendability minus capture.
+
+  Scoring is judge-free. Item detectors run on the structured output, and every output gets a change certificate (memory and adopted policy) and a present-state check, so the study also reports how much an evaluation of today's answer misses. Arms: `plain` and `standing`. The predictions (A1–A7) are preregistered in `docs/PREREGISTRATION_admission.md` before any model run; the cases, prompts and scorer are pinned by sha256.
 - **The change certificate: one question, one certificate, one verifier** (`contradish change`, `docs/CHANGE.md`).
   - Every change to what an agent is told, remembers or owes (a policy update or signed version, a memory write, a new event in its record) gets the same question and the same certificate (`contradish.change_certificate/1`): CERTIFIED or REFUSED.
   - Findings use seven words: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded.
