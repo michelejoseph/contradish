@@ -161,6 +161,27 @@ def _cert_problems(cert, leaf):
     return out
 
 
+COSIG_PREFIX = b"contradish.cert_log/1/cosignature\n"
+
+
+def cosignature_valid(cosig, checkpoint, witness_key_hex):
+    """A witness's signature over (log_id, size, root) of exactly this checkpoint."""
+    if (cosig.get("witness"), cosig.get("log_id"), cosig.get("size"), cosig.get("root")) != \
+            (witness_key_hex, checkpoint["log_id"], checkpoint["size"], checkpoint["root"]):
+        return False
+    msg = COSIG_PREFIX + canon({"log_id": checkpoint["log_id"], "size": checkpoint["size"], "root": checkpoint["root"]})
+    try:
+        return _ed.verify(bytes.fromhex(witness_key_hex), msg, bytes.fromhex(cosig["signature"]))
+    except (ValueError, KeyError, TypeError):
+        return False
+
+
+def witnessed(checkpoint, cosignatures, witness_keys, quorum):
+    """How many distinct trusted witnesses cosigned this checkpoint, and whether that meets the quorum."""
+    ok = {k for k in witness_keys for c in cosignatures if cosignature_valid(c, checkpoint, k)}
+    return {"witnesses": sorted(ok), "count": len(ok), "quorum": quorum, "met": len(ok) >= quorum}
+
+
 def check_receipt(cert, receipt, key_hex):
     problems = []
     leaf, cp = receipt["leaf"], receipt["checkpoint"]

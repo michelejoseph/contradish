@@ -33,7 +33,7 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 ### A public log of every change
 
-`contradish log` is an append-only, signed log of change certificates, in the style of Certificate Transparency. Each certificate gets a receipt anyone can check offline. A witness that keeps one checkpoint catches a rewritten history, two signed checkpoints prove a split view, and an agent changed **off the log** is caught even when every certificate, checked alone, is valid. `contradish log demo` runs four cheats and shows each one caught by a standard-library checker: [docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md).
+`contradish log` is an append-only, signed log of change certificates, in the style of Certificate Transparency. Each certificate gets a receipt anyone can check offline. A witness that keeps one checkpoint catches a rewritten history, two signed checkpoints prove a split view, and an agent changed **off the log** is caught even when every certificate, checked alone, is valid. A log is static files any web host serves. Independent monitors (`contradish log monitor`, standard library, free to run on GitHub Actions) pin its key, catch rewrites between runs, gossip to catch split views, and cosign what they verified. A runtime can require a quorum of witness cosignatures before it admits a change. `contradish log demo` runs four cheats and shows each one caught by a standard-library checker: [docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md).
 
 ### Four properties, measured on pairs the policy labels
 

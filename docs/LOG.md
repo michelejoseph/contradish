@@ -39,18 +39,49 @@ Refusals are logged too. A refused change that later shows up in the agent's sta
 
 Commands: `receipt`, `audit` (with `--witness`), `consistency` and `equivocation`.
 
+## Hosting and monitors
+
+A log is static files, so any web host can serve one, including GitHub Pages, S3 or a plain server. There is no server software to run.
+
+```bash
+contradish log publish LOG site/                  # everything except the signing key, plus an index.html
+contradish log witness-keygen state/              # a monitor's own key, for cosigning
+contradish log monitor https://host/agent-log --state state/ --cosign --peer https://other/witness/state
+```
+
+The monitor is `contradish/log_monitor.py`, a standard-library file that imports nothing from contradish. Each run it:
+
+1. **pins the log's key** on first sight (trust on first use) and alerts if the key ever changes;
+2. **audits the whole log** with `log_check`, against the last checkpoint it verified, so history rewritten since the last run is caught;
+3. **gossips** with peer monitors by reading their published state. Same size with a different root saves `equivocation-proof.json`, two signed checkpoints that prove a split view. A smaller peer checkpoint must be a prefix of this log;
+4. **records and cosigns** the newest checkpoint as verified, if everything holds. With `--cosign` it signs every verified checkpoint it has not signed yet.
+
+It writes `report.json`, listing new entries, new refusals, problems and notes, and exits 1 on any alert. Run it on a schedule and alert on the exit code.
+
+`docs/examples/log-monitor.yml` runs a public witness for free on GitHub Actions. It runs every hour, fails the run on any alert (GitHub emails you), and commits its verified checkpoint and cosignatures back to its repository. That repository is then the witness's public state, readable by other monitors and by runtimes.
+
+### Witness quorum
+
+```python
+admit(cert, receipt, log_key, witnesses=[w1, w2, w3], cosignatures=cosigs, quorum=2)
+```
+
+With a quorum, a runtime commits a change only if its certificate is CERTIFIED, its receipt verifies, and the receipt's checkpoint was cosigned by at least `quorum` witnesses it trusts. An operator then cannot show the runtime a history those witnesses did not check. This is the defense against a split view that does not depend on anyone comparing notes later.
+
 ## Formats
 
 - **leaf:** `{schema, index, subject, seq, prev, cert_digest, verdict, layer, state: {layer, before, after} | null, logged_at}`
 - **leaf hash:** `SHA-256(0x00 ‖ canonical JSON)`
 - **node hash:** `SHA-256(0x01 ‖ left ‖ right)`
 - **checkpoint:** `{schema, log_id, size, root, timestamp, signature}`, signed over `"contradish.cert_log/1/checkpoint\n" ‖ canonical JSON` without the signature.
+- **cosignature:** `{schema, witness, log_id, size, root, signature}`, signed by the witness over `"contradish.cert_log/1/cosignature\n" ‖ canonical {log_id, size, root}`.
 - **log_id:** SHA-256 of the public key.
 - **private entries:** `--private` logs the certificate's digest only. The operator can reveal the certificate to an auditor later, and the audit checks that it matches.
 
 ## Limits
 
-- **Witnesses are required.** A log that has not yet been witnessed can be rewritten: the operator holds the key. At least one party outside the operator should keep checkpoints, such as a customer, an auditor or a public monitor. Gossip between witnesses is not built yet.
+- **Witnesses are required.** A log that has not yet been witnessed can be rewritten: the operator holds the key. Run at least one monitor outside the operator, or better, require a witness quorum at admission.
+- **The key is trusted on first use.** A monitor pins the log key the first time it sees the log. Publish the key somewhere the operator cannot quietly change, such as your site, a README or a signed release.
 - **What continuity covers.** Off-log changes are detected for memory and record changes, through state digests. Policy changes are chained by sequence; their own continuity comes from the signed version chain (`contradish versions`).
 - **A log proves what was shown, not what runs.** Binding the running agent to the log is the runtime's job: `admit` in the write path, or the guarded memory store.
 - **Silence is a signal, not a proof.** If an operator stops logging, the log shows a stale head for that agent. That is evidence by absence, and it works only where something enforces admission.
