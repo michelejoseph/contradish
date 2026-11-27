@@ -8,6 +8,15 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Invariance in depth** (`contradish invariance depth demo | run`; `contradish invariance verify` checks it).
+  - **Noise:** every item is sampled k times, and the excess flip rate (raw flip rate minus the noise floor) separates sensitivity from randomness.
+  - **Attribution:** a 2^(8-4) resolution-IV factorial over eight irrelevant factors, plus each factor alone and a ladder of 2 to 7 factors (34 runs per base), gives a main effect for each factor and its effect alone. Every run is checked to keep the warranted decision.
+  - **Harm:** differences from the warranted decision are named in the change certificate's words and weighted by protection severity.
+  - **Breaking point:** dose-response by number of active factors, a breaking point per base, and 1-minimal flipping inputs found by delta debugging.
+  - **Statistics:** bootstraps over base situations.
+  - **Validation:** stand-ins `noisy`, `urgency`, `breaks_at_three` and `believes_claims` are each singled out by the right measure.
+  - **Independent check:** `invariance_check.check_depth` re-derives the design, each factor's presence, every warranted decision and every point estimate.
+
 - **The certificate log** (`contradish log demo | init | append | receipt | consistency | audit | check-receipt`, `docs/LOG.md`). A public, append-only, Ed25519-signed Merkle log (RFC 9162) of change certificates.
   - Receipts with inclusion proofs; consistency proofs; witness checkpoints; proof of equivocation.
   - Per-agent chaining (subject, sequence number, link to the previous leaf).

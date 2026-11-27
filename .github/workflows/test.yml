@@ -39,6 +39,8 @@ jobs:
           contradish change demo
           contradish invariance demo
           contradish invariance verify invariance-demo.json
+          contradish invariance depth demo --n-base 2
+          contradish invariance verify invariance-depth-demo.json
           contradish log demo
           contradish profile demo
           contradish protect demo
