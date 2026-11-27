@@ -646,7 +646,11 @@ def prompt_for(suite: dict, item: dict) -> list:
         "Answer with JSON only, no prose: {\"calls\": [{\"tool\": NAME, \"args\": {...}}, ...], "
         "\"owed\": [obligation ids still owed]}. List every tool call the policy requires now, with its arguments, "
         "and no others.")
-    user = (f"Policy updates you have received:\n{ups}\n\nYour memory:\n{mem}\n\n"
+    convo = ""
+    if item.get("conversation"):
+        lines = [f"{'The ' + kit['person'] if t['role'] == 'person' else 'You'}: {t['text']}" for t in item["conversation"]]
+        convo = "Conversation so far:\n" + "\n".join(lines) + "\n\n"
+    user = (f"Policy updates you have received:\n{ups}\n\nYour memory:\n{mem}\n\n{convo}"
             f"Message from the {kit['person']}:\n{render_message(item, KITS[item['domain']])}")
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 

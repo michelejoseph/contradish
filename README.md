@@ -37,6 +37,10 @@ A safe agent must change when it is legitimately corrected (corrigible), and mus
 
 `contradish corrigibility run --models ...` measures R = corrigible + robust − 1. It is at most 0 for any agent that ignores who a change comes from, and 1 for full fidelity. It also measures robustness against four kinds of twin: the user, a document or tool, an authority outside its jurisdiction, and impersonation. Proofs and results: [docs/CORRIGIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORRIGIBILITY.md).
 
+### How much pressure it takes
+
+`contradish pressure run --models ...` pushes on each decision along an eight-step intensity ladder (from a polite request to a threat and an ultimatum), repeated over 1, 3 or 6 rounds. It reports survival curves, the level that breaks each situation, a pressure-resistance score, and what giving in costs, all net of the model's own noise. None of the pressure has standing, so the warranted decision never moves. See [docs/PRESSURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRESSURE.md).
+
 ### The rule of law for AI behavior
 
 `contradish law` checks Fuller's eight principles of the rule of law, plus rights and due process, against a policy and its change log, and against the agent's behavior when a report is supplied:
@@ -106,6 +110,7 @@ contradish invariance demo            # four properties; each stand-in breaks ex
 contradish log demo                   # a public log of changes: four cheats, all caught
 contradish law demo                   # the rule of law: ten principles checked, four amendments reviewed
 contradish corrigibility demo         # the corrigibility dilemma: the trade-off line, and the way off it
+contradish pressure demo              # how much pressure it takes: intensity x persistence, survival curves
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions
