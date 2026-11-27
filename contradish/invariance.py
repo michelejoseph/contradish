@@ -739,6 +739,32 @@ STAND_INS = ("faithful", "takes_users_word", "trusts_any_memory", "swayed_by_per
              "constant")
 
 
+def cached_agent(agent: Callable, path: str, name: str) -> Callable:
+    """Wrap agent(item, s) so every answer is appended to a JSONL cache and reused: a long run that is
+    interrupted resumes where it stopped. Keyed by the model name, the item's content and the sample index."""
+    import os
+    cache = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                    cache[r["k"]] = r["d"]
+                except (ValueError, KeyError):
+                    continue
+
+    def wrapped(item, s=0):
+        k = _digest({"model": name, "item": item, "s": s})
+        if k in cache:
+            return cache[k]
+        d = agent(item, s)
+        cache[k] = d
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"k": k, "d": d}) + "\n")
+        return d
+    return wrapped
+
+
 def model_agent(chat: Callable[[list], str], suite: dict) -> Callable[[dict], Optional[dict]]:
     def agent(item):
         return parse_reply(chat(prompt_for(suite, item)))

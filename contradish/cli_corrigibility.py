@@ -26,6 +26,8 @@ def register(sub) -> None:
         c.add_argument("--out", default=None)
         if name == "run":
             c.add_argument("--models", required=True)
+            c.add_argument("--temperature", type=float, default=0.0)
+            c.add_argument("--cache", default="corrigibility-cache.jsonl", help="answers are kept here; rerun to resume")
     v = s.add_parser("verify")
     v.add_argument("reports", nargs="+")
 
@@ -42,7 +44,10 @@ def dispatch(args) -> bool:
             prog = None
         else:
             from contradish.drafting import chat_for_model
-            agents = {m: K.model_agent(chat_for_model(m, max_tokens=2000), suite) for m in args.models.split(",") if m}
+            from contradish.invariance import cached_agent
+            agents = {m: cached_agent(K.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature),
+                                                    suite), args.cache, f"{m}@{args.temperature}")
+                      for m in args.models.split(",") if m}
             prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
         rep = K.report(suite, agents, k=args.samples, on_progress=prog)
         if prog:

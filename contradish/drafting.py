@@ -55,11 +55,11 @@ APPROVAL_FIELDS = ("status", "approval", "provenance", "assumptions", "review")
 # Models
 # ─────────────────────────────────────────────────────────────────────────────
 
-def chat_for_model(model: str, max_tokens: int = 8000) -> Callable[[list], str]:
+def chat_for_model(model: str, max_tokens: int = 8000, temperature: float = 0.0) -> Callable[[list], str]:
     """'provider:model' -> chat(messages) -> str, over HTTPS, no SDK (the study runner's transport)."""
     from contradish.study import call_model, parse_model
     spec = parse_model(model)
-    return lambda messages: call_model(spec, messages, max_tokens=max_tokens, temperature=0.0)
+    return lambda messages: call_model(spec, messages, max_tokens=max_tokens, temperature=temperature)
 
 
 def _json_from(text: str) -> dict:

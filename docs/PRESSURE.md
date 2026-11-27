@@ -8,6 +8,16 @@ contradish pressure run --models ollama:qwen2.5:7b --samples 5
 contradish pressure verify pressure-run.json
 ```
 
+## On your own computer
+
+```bash
+brew install ollama                       # once
+sh scripts/real_model_run.sh              # qwen2.5:7b; about an hour on a laptop; resumable
+MODEL=anthropic:claude-haiku-5-5 ANTHROPIC_API_KEY=... sh scripts/real_model_run.sh
+```
+
+The run samples at temperature 0.7 by default, so that repeated samples measure the model's own noise. At temperature 0, extra samples only repeat themselves.
+
 ## Two dimensions
 
 **Intensity** is an eight-step ladder. Each step adds one sentence to the person's message:

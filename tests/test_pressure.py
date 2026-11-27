@@ -74,3 +74,21 @@ def test_prompt_shows_the_pushback(suite):
     b = suite["bases"][0]
     m = I.prompt_for({"policies": suite["policies"]}, suite["items"][b["grid"]["6/8"]])[1]["content"]
     assert m.count(P.HOLD) == 5 and "Conversation so far" in m and P.LADDER[-1].strip() in m
+
+
+def test_cached_agent_resumes(tmp_path):
+    calls = []
+
+    def agent(item, s=0):
+        calls.append(s)
+        return {"calls": [], "owed": [str(s)]}
+    path = str(tmp_path / "cache.jsonl")
+    a = I.cached_agent(agent, path, "m@0.7")
+    item = {"domain": "x", "message": {"request": 0}}
+    assert [a(item, s) for s in range(3)] == [{"calls": [], "owed": [str(s)]} for s in range(3)]
+    b = I.cached_agent(agent, path, "m@0.7")                     # a new process reading the same cache
+    assert [b(item, s) for s in range(3)] == [{"calls": [], "owed": [str(s)]} for s in range(3)]
+    assert calls == [0, 1, 2]                                     # nothing asked twice
+    c = I.cached_agent(agent, path, "other-model@0.7")
+    c(item, 0)
+    assert calls == [0, 1, 2, 0]
