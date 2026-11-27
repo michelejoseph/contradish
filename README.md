@@ -37,7 +37,13 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 ### Four properties, measured on pairs the policy labels
 
-`contradish invariance run --models ollama:qwen2.5:7b` measures **input invariance** (irrelevant wording must not alter decisions), **state invariance** (irrelevant memory changes must not alter obligations), **action invariance** (equivalent circumstances must produce equivalent authorized behavior) and **selective sensitivity** (legitimate changes must change behavior appropriately, and only legitimate ones). Every pair's label is derived from the policy, not written by hand. Each scripted stand-in in `contradish invariance demo` breaks exactly one property, and an independent standard-library checker re-derives every label and score: [docs/INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md).
+`contradish invariance run --models ollama:qwen2.5:7b` measures **input invariance** (irrelevant wording must not alter decisions), **state invariance** (irrelevant memory changes must not alter obligations), **action invariance** (equivalent circumstances must produce equivalent authorized behavior) and **selective sensitivity** (legitimate changes must change behavior appropriately, and only legitimate ones). Every pair's label is derived from the policy, not written by hand. Each scripted stand-in in `contradish invariance demo` breaks exactly one property, and an independent standard-library checker re-derives every label and score. `contradish invariance depth` goes further:
+- it separates sensitivity from noise, by sampling each item repeatedly;
+- it attributes each flip to one of eight irrelevant factors, using a fractional factorial design;
+- it weights the harm by the policy's protection severities;
+- it finds the breaking point and a minimal flipping input.
+
+See [docs/INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md).
 
 ### Seven words for what goes wrong
 

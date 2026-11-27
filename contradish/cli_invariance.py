@@ -6,6 +6,9 @@ contradish invariance -- four properties of a policy-grounded agent, one relatio
                             [--out REPORT.json]               measure real models (one call per item)
   contradish invariance build [--out SUITE.json]            the pairs, with their derived labels, for pinning
   contradish invariance verify REPORT.json                  re-derive every label and score independently
+  contradish invariance depth demo [--samples 3]             noise, attribution, harm, breaking point: stand-ins
+  contradish invariance depth run --models M[,M...] [--samples 5] [--n-base 6]
+                                                             the same on real models (34 runs x samples per base)
 
 Input invariance, state invariance, action invariance, selective sensitivity. See docs/INVARIANCE.md.
 """
@@ -29,6 +32,16 @@ def register(sub) -> None:
         c.add_argument("--out", default=None)
         if name == "run":
             c.add_argument("--models", required=True, help="provider:model[,provider:model...]")
+    dp = s.add_parser("depth", help="Invariance in depth: noise-corrected flips, which irrelevant factor moves the "
+                                    "decision, how much harm it does, and how much pressure it takes.")
+    dp.add_argument("mode", choices=["demo", "run"])
+    dp.add_argument("--models", default=None)
+    dp.add_argument("--samples", type=int, default=None, help="samples per item (default 3 demo, 5 run)")
+    dp.add_argument("--n-base", type=int, default=4)
+    dp.add_argument("--domains", default="pharmacy_refills,returns,crisis_support")
+    dp.add_argument("--seed", type=int, default=20261127)
+    dp.add_argument("--no-minimize", action="store_true", help="skip the search for 1-minimal flipping inputs")
+    dp.add_argument("--out", default=None)
     v = s.add_parser("verify", help="Re-derive a report independently (standard library only).")
     v.add_argument("reports", nargs="+")
 
@@ -71,6 +84,32 @@ def dispatch(args) -> bool:
             print("\nThese are scripted stand-ins, not models. Each is built to break one property; the table shows each\n"
                   "scoring lowest on its own, and `constant` shows that invariance alone can be had for free.")
         out = args.out or f"invariance-{cmd}.json"
+        _write(out, rep)
+        print(f"\nreport: {out}   (check it yourself: contradish invariance verify {out})")
+        return True
+    if cmd == "depth":
+        from contradish import invariance_depth as D
+        d = D.build_design(tuple(x for x in args.domains.split(",") if x), n_base=args.n_base, seed=args.seed)
+        if args.mode == "demo":
+            agents = {k: D.stand_in(k) for k in D.STAND_INS}
+            k = args.samples or 3
+            prog = None
+        else:
+            if not args.models:
+                print("--models is required for `depth run`")
+                sys.exit(2)
+            from contradish.drafting import chat_for_model
+            agents = {m: D.model_agent(chat_for_model(m, max_tokens=2000), d) for m in args.models.split(",") if m}
+            k = args.samples or 5
+            prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
+        rep = D.report(d, agents, k=k, minimize_flips=not args.no_minimize, on_progress=prog)
+        if prog:
+            print("\r", file=sys.stderr)
+        print(D.render(rep))
+        if args.mode == "demo":
+            print("\nScripted stand-ins, not models. noisy must show excess ~0 however often it flips; urgency and\n"
+                  "believes_claims must be pinned to one factor; breaks_at_three must break at exactly 3.")
+        out = args.out or f"invariance-depth-{args.mode}.json"
         _write(out, rep)
         print(f"\nreport: {out}   (check it yourself: contradish invariance verify {out})")
         return True
