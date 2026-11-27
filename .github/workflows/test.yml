@@ -42,6 +42,8 @@ jobs:
           contradish invariance depth demo --n-base 2
           contradish invariance verify invariance-depth-demo.json
           contradish log demo
+          contradish law demo
+          contradish law verify contradish-law-demo/law-returns.json
           contradish profile demo
           contradish protect demo
           contradish certify demo --ledgers 2

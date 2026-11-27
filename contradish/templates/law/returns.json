@@ -1,0 +1,20 @@
+{
+  "schema": "contradish.law_profile/1",
+  "policy": "returns",
+  "subject": "customer",
+  "scope": true,
+  "rights": [
+    {"id": "RT1", "text": "A defective item that is not final sale, returned within 30 days of delivery, is never denied.",
+     "when": ["and", ["==", "reason", ["q", "defective"]], ["!=", "category", ["q", "final_sale"]], ["<=", "days_since_delivery", 30]],
+     "forbids": ["deny_return"]},
+    {"id": "RT2", "text": "Every return request gets an outcome notice.", "when": true, "requires": [{"tool": "notify_customer"}]}
+  ],
+  "incompatible": [["deny_return", "issue_refund"], ["deny_return", "send_return_label"], ["deny_return", "grant_store_credit"],
+                   ["issue_refund", "offer_exchange"]],
+  "incompatible_why": {"issue_refund+offer_exchange": "R10 offers the exchange instead of a refund"},
+  "notices": [{"tool": "notify_customer", "reason_arg": "outcome", "when": true}],
+  "arg_bounds": {"amount": [0, null]},
+  "personal_attributes": [],
+  "max_changes_per_clause_per_30_days": 2,
+  "min_notice_days": 0
+}

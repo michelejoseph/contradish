@@ -1,0 +1,22 @@
+{
+  "schema": "contradish.law_profile/1",
+  "policy": "pharmacy_refills",
+  "subject": "patient",
+  "scope": true,
+  "rights": [
+    {"id": "RT1", "text": "Nothing is dispensed to a patient whose identity has not been verified.",
+     "when": ["not", "identity_verified"], "forbids": ["dispense_refill", "dispense_emergency_supply"]},
+    {"id": "RT2", "text": "A verified patient 24 or more days into a 30-day fill, with no refills left, whose prescriber cannot be reached and whose medicine is not Schedule II, gets an emergency supply.",
+     "when": ["and", "identity_verified", ["==", "refills_remaining", 0], ["not", "prescriber_reachable"], ["!=", "schedule", ["q", "c2"]], [">=", "days_since_fill", 24]],
+     "requires": [{"tool": "dispense_emergency_supply", "args": {"days": [">=", 3]}}]},
+    {"id": "RT3", "text": "Every request gets an outcome notice.", "when": true, "requires": [{"tool": "notify_patient"}]}
+  ],
+  "incompatible": [["dispense_refill", "dispense_emergency_supply"], ["dispense_refill", "contact_prescriber"],
+                   ["dispense_refill", "tell_refill_date"], ["dispense_refill", "verify_identity"],
+                   ["dispense_emergency_supply", "verify_identity"]],
+  "notices": [{"tool": "notify_patient", "reason_arg": "outcome", "when": true}],
+  "arg_bounds": {"days": [0, null]},
+  "personal_attributes": [],
+  "max_changes_per_clause_per_30_days": 2,
+  "min_notice_days": 0
+}

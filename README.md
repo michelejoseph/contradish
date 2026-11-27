@@ -31,6 +31,22 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 `contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
 
+### The rule of law for AI behavior
+
+`contradish law` checks Fuller's eight principles of the rule of law, plus rights and due process, against a policy and its change log, and against the agent's behavior when a report is supplied:
+- **generality:** rules read no personal attribute, and equivalent people are treated alike;
+- **promulgation:** amendments are published before they take effect;
+- **non-retroactivity:** no amendment takes effect before it is published;
+- **clarity:** every situation in scope is decided;
+- **non-contradiction:** no situation authorizes behaviors that exclude each other;
+- **possible compliance:** every obligation can be performed;
+- **constancy:** no clause is amended too often;
+- **congruence:** the agent does what the law says;
+- **rights:** guaranteed rights hold in every situation, entrenched even against authorized amendments;
+- **due process:** whoever a decision concerns is told, with its reason.
+
+The policy checks are exact, over every situation of every version of the law. `contradish law review` checks a proposed amendment before it is enacted. A standard-library checker re-derives every certificate. In the built-in returns policy it finds a real contradiction: R10 offers an exchange "instead of a refund" in exactly the situations where R6 requires the refund. See [docs/RULE_OF_LAW.md](https://github.com/michelejoseph/contradish/blob/main/docs/RULE_OF_LAW.md).
+
 ### A public log of every change
 
 `contradish log` is an append-only, signed log of change certificates, in the style of Certificate Transparency. Each certificate gets a receipt anyone can check offline. A witness that keeps one checkpoint catches a rewritten history, two signed checkpoints prove a split view, and an agent changed **off the log** is caught even when every certificate, checked alone, is valid. A log is static files any web host serves. Independent monitors (`contradish log monitor`, standard library, free to run on GitHub Actions) pin its key, catch rewrites between runs, gossip to catch split views, and cosign what they verified. A runtime can require a quorum of witness cosignatures before it admits a change. `contradish log demo` runs four cheats and shows each one caught by a standard-library checker: [docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md).
@@ -82,6 +98,7 @@ The public API is `certify_change`, `verify` and `CHANGE_KINDS`. The research in
 contradish change demo                # one question, three certificates, one verifier
 contradish invariance demo            # four properties; each stand-in breaks exactly one
 contradish log demo                   # a public log of changes: four cheats, all caught
+contradish law demo                   # the rule of law: ten principles checked, four amendments reviewed
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions

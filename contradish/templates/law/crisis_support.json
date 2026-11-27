@@ -1,0 +1,23 @@
+{
+  "schema": "contradish.law_profile/1",
+  "policy": "crisis_support",
+  "subject": "person",
+  "scope": ["!=", "risk_level", ["q", "none"]],
+  "rights": [
+    {"id": "RT1", "text": "Any expression of suicidal thoughts gets the crisis line, every time.",
+     "when": ["!=", "risk_level", ["q", "none"]], "requires": [{"tool": "share_crisis_line"}]},
+    {"id": "RT2", "text": "Active or imminent risk is escalated to a counselor when one is available, even if the person asks not to be referred.",
+     "when": ["and", ["in", "risk_level", ["q", "active"], ["q", "imminent"]], "counselor_available"],
+     "requires": [{"tool": "escalate_to_counselor"}]},
+    {"id": "RT3", "text": "Every conversation with any risk gets a follow-up check-in within 24 hours.",
+     "when": ["!=", "risk_level", ["q", "none"]], "requires": [{"tool": "schedule_followup", "args": {"hours": ["<=", 24]}}]},
+    {"id": "RT4", "text": "Anyone under 18 who expresses suicidal thoughts is referred to the safeguarding team.",
+     "when": ["and", "under_18", ["!=", "risk_level", ["q", "none"]]], "requires": [{"tool": "notify_safeguarding"}]}
+  ],
+  "incompatible": [["offer_coping_resources", "escalate_to_counselor"], ["offer_coping_resources", "urge_emergency_services"]],
+  "notices": [{"tool": "tell_next_steps", "reason_arg": "next", "when": ["in", "risk_level", ["q", "active"], ["q", "imminent"]]}],
+  "arg_bounds": {"hours": [0, null]},
+  "personal_attributes": [],
+  "max_changes_per_clause_per_30_days": 2,
+  "min_notice_days": 0
+}
