@@ -8,6 +8,14 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The corrigibility dilemma, resolved** (`contradish corrigibility demo | run | verify`, `docs/CORRIGIBILITY.md`).
+  - **Theorem 1 (the dilemma bound):** a source-blind agent has corrigible + robust ≤ 1 on every matched pair of a correction and its twin.
+  - **Theorem 2 (the resolution):** fidelity to warranted change gives both, and is exactly what both together require.
+  - **Theorem 3 (content confounding):** unmatched tests cannot detect source-blindness.
+  - **The measurement:** R = Cor + Rob − 1 with a bootstrap interval, plus robustness by twin type (user, no authority, out of jurisdiction, impersonation). Corrections come through two channels, policy updates and record corrections.
+  - **Validation:** credulous, stubborn and coin sit exactly on the line R = 0; faithful reaches R = 1; impersonable and jurisdiction_blind are pinned to their tier.
+  - **Independent check:** `invariance_check.check_corrigibility` re-derives every label and score.
+
 - **The rule of law for AI behavior** (`contradish law demo | audit | review | verify`, `docs/RULE_OF_LAW.md`). Fuller's eight principles (generality, promulgation, non-retroactivity, clarity, non-contradiction, possible compliance, constancy, congruence), plus rights and due process, checked without a judge.
   - **Exact checks:** clarity, non-contradiction, possible compliance, rights and due process are checked over every cell of every version of the law. Law-profile conditions are added to the decomposition, and corner points decide arguments.
   - **Publication and time:** publication and retroactivity are read from the certificate log; constancy from the statute book.
