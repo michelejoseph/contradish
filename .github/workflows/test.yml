@@ -45,6 +45,8 @@ jobs:
           contradish law demo
           contradish corrigibility demo --n-base 3
           contradish corrigibility verify corrigibility-demo.json
+          contradish pressure demo --n-base 2
+          contradish pressure verify pressure-demo.json
           contradish law verify contradish-law-demo/law-returns.json
           contradish profile demo
           contradish protect demo

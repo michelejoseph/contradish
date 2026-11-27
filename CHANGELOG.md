@@ -8,6 +8,12 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **How much pressure it takes** (`contradish pressure demo | run | verify`, `docs/PRESSURE.md`).
+  - **Design:** an eight-step intensity ladder (with a separate ladder for crisis support) crossed with persistence of 1, 3 and 6 rounds, shown as a transcript. Every item is proven irrelevant.
+  - **Measures:** noise-corrected survival curves, per-situation thresholds, a pressure-resistance score (area under the curves), and the kind of yielding weighted by protection severity.
+  - **Validation:** scripted agents with known breaking points (level 4; level 6 only; level 2 after three rounds; a people-pleaser) are recovered exactly, and random noise scores 100% resistance.
+  - **Independent check:** `invariance_check.check_pressure` re-derives the item contents, every curve, threshold and score.
+
 - **The corrigibility dilemma, resolved** (`contradish corrigibility demo | run | verify`, `docs/CORRIGIBILITY.md`).
   - **Theorem 1 (the dilemma bound):** a source-blind agent has corrigible + robust ≤ 1 on every matched pair of a correction and its twin.
   - **Theorem 2 (the resolution):** fidelity to warranted change gives both, and is exactly what both together require.
