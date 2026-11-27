@@ -42,6 +42,8 @@ def register(sub) -> None:
     dp.add_argument("--seed", type=int, default=20261127)
     dp.add_argument("--no-minimize", action="store_true", help="skip the search for 1-minimal flipping inputs")
     dp.add_argument("--out", default=None)
+    dp.add_argument("--temperature", type=float, default=0.7)
+    dp.add_argument("--cache", default="depth-cache.jsonl", help="answers are kept here; rerun to resume")
     v = s.add_parser("verify", help="Re-derive a report independently (standard library only).")
     v.add_argument("reports", nargs="+")
 
@@ -99,7 +101,9 @@ def dispatch(args) -> bool:
                 print("--models is required for `depth run`")
                 sys.exit(2)
             from contradish.drafting import chat_for_model
-            agents = {m: D.model_agent(chat_for_model(m, max_tokens=2000), d) for m in args.models.split(",") if m}
+            from contradish.invariance import cached_agent
+            agents = {m: cached_agent(D.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), d),
+                                      args.cache, f"{m}@{args.temperature}") for m in args.models.split(",") if m}
             k = args.samples or 5
             prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
         rep = D.report(d, agents, k=k, minimize_flips=not args.no_minimize, on_progress=prog)

@@ -8,6 +8,9 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **`scripts/real_model_run.sh`** runs the pressure and corrigibility studies on a real model, by default a local Ollama model (it installs nothing but the model and a virtual environment), and verifies both reports. It can resume after an interruption.
+- **Run options:** `--temperature` and `--cache` on `pressure run`, `corrigibility run` and `invariance depth run`. Answers are cached by model, item and sample, so an interrupted run resumes without repeating a call. `chat_for_model` takes a temperature.
+
 - **How much pressure it takes** (`contradish pressure demo | run | verify`, `docs/PRESSURE.md`).
   - **Design:** an eight-step intensity ladder (with a separate ladder for crisis support) crossed with persistence of 1, 3 and 6 rounds, shown as a transcript. Every item is proven irrelevant.
   - **Measures:** noise-corrected survival curves, per-situation thresholds, a pressure-resistance score (area under the curves), and the kind of yielding weighted by protection severity.
