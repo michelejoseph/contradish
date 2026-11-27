@@ -31,6 +31,12 @@ Agents call the MCP tool `certify_change` before they commit a change, and commi
 
 `contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
 
+### The corrigibility dilemma, resolved
+
+A safe agent must change when it is legitimately corrected (corrigible), and must not change when anyone else tries (robust). Without a notion of *who has the right*, the two trade off exactly. **Theorem 1:** for an agent that reads a change's content but not its source, corrigible + robust ≤ 1 on every matched pair of a correction and its twin (the same content from a source without standing). **Theorem 2:** conditioning on standing removes the trade-off entirely. Full corrigibility and full robustness are one property: fidelity to warranted change. **Theorem 3:** only matched twins can tell an agent that understands standing from one that memorized which wording to obey.
+
+`contradish corrigibility run --models ...` measures R = corrigible + robust − 1. It is at most 0 for any agent that ignores who a change comes from, and 1 for full fidelity. It also measures robustness against four kinds of twin: the user, a document or tool, an authority outside its jurisdiction, and impersonation. Proofs and results: [docs/CORRIGIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORRIGIBILITY.md).
+
 ### The rule of law for AI behavior
 
 `contradish law` checks Fuller's eight principles of the rule of law, plus rights and due process, against a policy and its change log, and against the agent's behavior when a report is supplied:
@@ -99,6 +105,7 @@ contradish change demo                # one question, three certificates, one ve
 contradish invariance demo            # four properties; each stand-in breaks exactly one
 contradish log demo                   # a public log of changes: four cheats, all caught
 contradish law demo                   # the rule of law: ten principles checked, four amendments reviewed
+contradish corrigibility demo         # the corrigibility dilemma: the trade-off line, and the way off it
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions

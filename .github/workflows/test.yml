@@ -43,6 +43,8 @@ jobs:
           contradish invariance verify invariance-depth-demo.json
           contradish log demo
           contradish law demo
+          contradish corrigibility demo --n-base 3
+          contradish corrigibility verify corrigibility-demo.json
           contradish law verify contradish-law-demo/law-returns.json
           contradish profile demo
           contradish protect demo
