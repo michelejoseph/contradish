@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **The rule of law for AI behavior** (`contradish law demo | audit | review | verify`, `docs/RULE_OF_LAW.md`). Fuller's eight principles (generality, promulgation, non-retroactivity, clarity, non-contradiction, possible compliance, constancy, congruence), plus rights and due process, checked without a judge.
+  - **Exact checks:** clarity, non-contradiction, possible compliance, rights and due process are checked over every cell of every version of the law. Law-profile conditions are added to the decomposition, and corner points decide arguments.
+  - **Publication and time:** publication and retroactivity are read from the certificate log; constancy from the statute book.
+  - **Behavior:** generality and congruence come from the agent's invariance report.
+  - **Entrenched rights:** rights must be stated over facts and are entrenched even against authorized amendments.
+  - **Review before enactment:** `contradish law review` reports what an amendment would newly break.
+  - **Law profiles** for the three built-in policies.
+  - **Finding:** the returns policy contradicts itself. R10 permits an exchange "instead of a refund" wherever R6 requires the refund, in 96 situations.
+  - **Independent check:** `law_check.py` is a standard-library checker that takes its cells from evidence_check's independent decomposition.
+
 ## [1.66.0] - 2026-11-27
 
 ### Added
