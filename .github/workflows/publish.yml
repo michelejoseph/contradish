@@ -57,3 +57,26 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  mcp-registry:
+    # Lists the release in the official MCP Registry. Ownership is proved by the `mcp-name:` line in the README
+    # (published to PyPI) and by this workflow's GitHub OIDC identity; no secret is stored.
+    needs: publish
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check server.json matches the release
+        run: |
+          v=$(python3 -c "import json;print(json.load(open('server.json'))['version'])")
+          test "v$v" = "${GITHUB_REF_NAME}" || { echo "server.json is $v, tag is ${GITHUB_REF_NAME}"; exit 1; }
+      - name: Wait for PyPI to serve the release
+        run: sleep 90
+      - name: Publish to the MCP Registry
+        run: |
+          curl -sL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish

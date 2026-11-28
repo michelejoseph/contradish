@@ -37,6 +37,15 @@ def test_version_in_sync():
     )
 
 
+def test_server_json_in_sync():
+    import json
+    with open(os.path.join(_ROOT, "server.json")) as f:
+        sj = json.load(f)
+    assert sj["version"] == sj["packages"][0]["version"] == _pyproject_version()
+    with open(os.path.join(_ROOT, "README.md")) as f:
+        assert "mcp-name: " + sj["name"] in f.read()
+
+
 def test_all_exports_resolve():
     import contradish.lab as lab
     missing = [name for name in contradish.__all__ if not hasattr(contradish, name)]

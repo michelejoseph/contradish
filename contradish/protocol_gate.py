@@ -64,6 +64,42 @@ CHECKS = ("bad_signature", "misaddressed", "expired", "replay", "no_authority", 
           "not_logged", "unwitnessed")
 _FOREVER = "9999-12-31T00:00:00+00:00"
 
+# Every rejection says what would fix it, and how to speak the protocol: a refusal that teaches.
+_DOCS = "https://github.com/michelejoseph/contradish/blob/main/docs"
+GATE_FIX = {
+    "bad_signature": "Sign the envelope with the key named in from.key, over its canonical JSON without "
+                     "signature, with the prefix contradish.protocol/1/envelope; do not edit it after signing.",
+    "misaddressed": "Set `to` to the receiving agent's name.",
+    "expired": "Send a fresh envelope: sent_at now and expires in the future (minutes, not days).",
+    "replay": "Send each change once, in a new envelope with a new random id.",
+    "no_authority": "Act for a source whose key the receiver trusts, or attach a delegation chain signed from such "
+                    "a key down to yours.",
+    "delegation_signature": "Each delegation link must be signed by the previous delegate, for the same source.",
+    "delegation_expired": "Ask the source for a fresh delegation.",
+    "delegation_broadened": "A delegation may only narrow: give each link at most its parent's layers, clauses "
+                            "and expiry.",
+    "out_of_scope": "Ask the source for a delegation covering this layer and these clauses, or send only what "
+                    "yours covers.",
+    "source_mismatch": "Set the update's source to the source you act for.",
+    "no_certificate": "Certify the change first (contradish change check REQUEST.json --out cert.json, or the "
+                      "MCP tool certify_change) and attach the certificate.",
+    "certificate_invalid": "Attach the certificate exactly as certify_change produced it; edited certificates do "
+                           "not re-derive.",
+    "certificate_refused": "The change itself is not acceptable: apply the certificate's fixes, then certify the "
+                           "corrected change.",
+    "not_this_change": "Certify exactly the change you send (the same update, or the same memory after).",
+    "wrong_policy": "Certify against the receiver's own current policy, not a copy or another version.",
+    "stale_state": "Fetch the receiver's current memory and certify a change that starts from it.",
+    "not_logged": "Log the certificate (contradish log append LOG cert.json --receipt receipt.json) and attach "
+                  "the receipt from the receiver's trusted log.",
+    "unwitnessed": "Wait for the log's witnesses to cosign the checkpoint, then attach their cosignatures.",
+}
+HOW_TO_COMPLY = {"protocol": PROTOCOL, "spec": _DOCS + "/PROTOCOL.md", "install": "pip install contradish",
+                 "certify": "contradish change check REQUEST.json --out cert.json   (or the MCP tool certify_change)",
+                 "log": "contradish log append LOG cert.json --receipt receipt.json",
+                 "gate_files": ["protocol_gate.py", "change_check.py", "log_check.py", "ed25519.py",
+                                "evidence_check.py", "memory_check.py"]}
+
 
 def canon(o):
     return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
@@ -111,7 +147,8 @@ class Gate:
 
     @staticmethod
     def reject(code, why):
-        return {"decision": "REJECT", "code": code, "why": why}
+        return {"decision": "REJECT", "code": code, "why": why, "fix": GATE_FIX.get(code, ""),
+                "how_to_comply": HOW_TO_COMPLY}
 
     def authority(self, env, now):
         t, me = self.trust, env["from"]["key"]

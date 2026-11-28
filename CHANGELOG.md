@@ -8,6 +8,15 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Made for agents to adopt.**
+  - **Refusals that teach:** every finding of a change certificate comes with a `fix` (`contradish/advice.py`), shown by the CLI and the MCP tool. Every protocol-gate rejection carries a `fix` and a `how_to_comply` block.
+  - **`start_here`,** a new MCP tool: two `certify_change` requests that work as they are.
+  - **Built-in policy name:** `certify_change` accepts `policy: "pharmacy"`.
+  - **Clean certificates:** with `include_evidence`, the certificate is returned unchanged under `certificate`. Before, it came back with fields added, which would have broken its digest.
+  - **`contradish adopt [--write]`** adds an AGENTS.md section, a Claude skill, a Cursor rule and an `.mcp.json` entry. Running it twice changes nothing, and it keeps existing content.
+  - **MCP Registry:** `server.json` and the README `mcp-name` marker. The release workflow lists each release through GitHub OIDC.
+  - **`llms.txt`** is rewritten around the one primitive.
+
 - **contradish.protocol/1: no change without a certificate, between agents** (`contradish protocol demo | gate`, `docs/PROTOCOL.md`).
   - **Format:** signed envelopes, and delegation chains that can only narrow (layers, clauses, expiry).
   - **The gate:** `protocol_gate.py`, standard library and vendorable, with 18 ordered checks: signature, addressing, freshness, replay, authority and delegation, scope, source, a certificate that is present, valid, CERTIFIED, about this change, against this agent's policy and from its current state, logged, and witnessed. Accepted changes get signed acknowledgments.

@@ -50,6 +50,9 @@ def dispatch(args) -> bool:
         c = certify_change(req)
         print(render(c))
         print(c["statement"])
+        from contradish import advice
+        for f in advice.fixes(c):
+            print(f"  fix ({f['kind']}): {f['fix']}")
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:
                 json.dump(c, f, indent=1)

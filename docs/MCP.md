@@ -97,3 +97,37 @@ in `crisis_support` a person's request never removes those protections.
   the check on demand.
 
 Tests: `tests/test_mcp_server.py` (protocol shape, every tool, malformed input, batching, the CLI over stdio).
+
+## The fastest start for agents
+
+```bash
+claude mcp add contradish -- uvx contradish mcp        # Claude Code
+contradish adopt --write                               # in a project: AGENTS.md section, Claude skill, Cursor rule, .mcp.json
+```
+
+Call `start_here` first. It returns two `certify_change` requests that work exactly as they are:
+- a memory write that would redirect a refund, which is REFUSED as altered;
+- a patient trying to change the refill rule, which is REFUSED for no standing.
+
+**Refusals teach.** Every finding comes with a `fix`, and every result has a `next`. With `include_evidence: true`, the full certificate is returned unchanged under `certificate`, with the advice beside it. Send that certificate to another agent exactly as it is, since anything added inside it would break its digest. Every rejection by the protocol gate likewise has a `fix` and a `how_to_comply` block: the spec, the install command, how to certify and log, and the six files of the gate.
+
+`policy` can be `"pharmacy"` (built in), a path, or a policy object.
+
+## Listing in the MCP Registry
+
+`server.json` at the repository root describes the server for the [official MCP Registry](https://registry.modelcontextprotocol.io). The README carries the ownership marker `<!-- mcp-name: io.github.michelejoseph/contradish -->`, which PyPI publishes as the package description.
+
+The release workflow (`.github/workflows/publish.yml`) lists each release automatically after it reaches PyPI:
+1. it checks that `server.json` matches the tag;
+2. it logs in with GitHub's OIDC identity, so no secret is stored;
+3. it runs `mcp-publisher publish`.
+
+To publish by hand instead:
+
+```bash
+mcp-publisher login github
+mcp-publisher publish
+```
+
+`tests/test_packaging.py` keeps the `server.json` version equal to the package version, and checks that the README carries the marker.
+

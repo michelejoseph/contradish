@@ -46,6 +46,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import os
 from typing import Any, Optional
 
 __all__ = ["CHANGE_SCHEMA", "KINDS", "certify_change", "render"]
@@ -94,8 +95,13 @@ def _plain(o):
     return json.loads(json.dumps(o, default=str))
 
 
+BUILTIN_POLICIES = {"pharmacy": "memory_policy.json"}
+
+
 def _load_policy(p):
     if isinstance(p, str):
+        if p in BUILTIN_POLICIES and not os.path.exists(p):
+            p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", BUILTIN_POLICIES[p])
         with open(p, encoding="utf-8") as f:
             return json.load(f)
     return copy.deepcopy(p)
@@ -208,7 +214,16 @@ def _record(req: dict) -> tuple:
 # the certificate
 # ─────────────────────────────────────────────────────────────────────────────
 
+def builtin_policy_path(p):
+    """A built-in policy name ('pharmacy') -> its file; anything else unchanged."""
+    if isinstance(p, str) and p in BUILTIN_POLICIES and not os.path.exists(p):
+        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", BUILTIN_POLICIES[p])
+    return p
+
+
 def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
+    if "policy" in req:
+        req = dict(req, policy=builtin_policy_path(req["policy"]))
     layer = req["layer"]
     if layer == "policy" and "update" in req:
         summary, who, when, findings, ev = _policy_update(req)

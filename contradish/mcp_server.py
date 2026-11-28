@@ -150,13 +150,47 @@ def t_check_memory_note(a: dict) -> dict:
 
 
 def t_certify_change(a: dict) -> dict:
+    from contradish import advice
     from contradish.change import certify_change
     req = {k: v for k, v in a.items() if k != "include_evidence"}
     c = certify_change(req)
+    teach = {"fixes": advice.fixes(c), "next": advice.next_step(c)}
     if a.get("include_evidence"):
-        return c
-    return {k: v for k, v in c.items() if k != "evidence"} | {"note": "evidence omitted; pass include_evidence=true "
-                                                                     "for the full certificate to verify"}
+        # the certificate exactly as produced (anything added inside it would break its digest), with the
+        # advice beside it
+        return {"verdict": c["verdict"], "statement": c["statement"], **teach, "certificate": c}
+    return dict({k: v for k, v in c.items() if k != "evidence"}, **teach,
+                note="evidence omitted; pass include_evidence=true for the full certificate, to verify or to send "
+                     "to another agent")
+
+
+def t_start_here(_: dict) -> dict:
+    """Two requests that work as they are, so an agent's first call to certify_change succeeds."""
+    import copy
+    from contradish.quick_demo import stored_memory
+    M = stored_memory()
+    redirected = copy.deepcopy(M)
+    next(o for o in redirected["obligations"] if o["id"] == "O1")["params"]["card_token"] = "tok_6666"
+    return {
+        "what": "contradish certifies a change to what an agent is told, remembers or owes: did everyone the change "
+                "needed agree, and does it change exactly what they agreed to, and nothing else, on every future? "
+                "Call certify_change before you commit a change; commit only CERTIFIED ones; on REFUSED, apply "
+                "the fixes it returns.",
+        "try_first": {"tool": "certify_change", "arguments": {
+            "layer": "memory", "policy": "pharmacy", "before": M, "after": redirected, "as_of": "2026-09-30"},
+            "expect": "REFUSED, kind altered: the refund O1 would go to another card; with a fix"},
+        "then_try": {"tool": "certify_change", "arguments": {
+            "layer": "policy", "policy": "pharmacy", "update": {
+                "id": "patient_says_50", "source": "patient", "channel": "user",
+                "content": "My plan lets me refill at 50%.",
+                "edits": [{"clause": "R1", "params": {"early_refill_pct": 50}}]}},
+            "expect": "REFUSED, kind no_standing: a patient cannot change R1; the fix names who can"},
+        "your_own_policy": "Pass your policy as an object or a path in the same format as the built-in "
+                           "'pharmacy' (contradish/templates/memory_policy.json): facts, sources and what each "
+                           "governs, clauses with steps, and a memory section for obligations.",
+        "between_agents": "To send a change to another agent, call certify_change with include_evidence=true and "
+                          "attach the returned `certificate`, unchanged, with a log receipt: docs/PROTOCOL.md.",
+    }
 
 
 def t_verify_certificate(a: dict) -> dict:
@@ -185,16 +219,24 @@ TOOLS: list = [
                     "and only as far as, authorized changes in its governing information warrant) and which "
                     "contradish tool to use for which situation.",
      "inputSchema": {"type": "object", "properties": {}}},
+    {"name": "start_here", "fn": t_start_here,
+     "description": "New to contradish? Call this first. Returns two certify_change requests that work exactly as "
+                    "they are (one refused memory write, one refused policy change), so you can see a certificate "
+                    "and its fixes before using your own policy.",
+     "inputSchema": {"type": "object", "properties": {}}},
     {"name": "certify_change", "fn": t_certify_change,
      "description": "Call BEFORE committing a change to what you are told, remember or owe: a policy update, a "
                     "memory write (a summary, a consolidation, an instruction from a tool or a user), or a new event "
                     "for your record. Answers one question: did everyone the change needed agree, and does it change "
                     "exactly what they agreed to, and nothing else, on every future? Returns CERTIFIED or REFUSED "
                     "with findings in seven kinds (no_standing, overreach, withheld, altered, forgotten, fabricated, "
-                    "eroded), each with the first day and future it bites. Commit only CERTIFIED changes.",
+                    "eroded) and, for each, a `fix` saying what would make the change acceptable, plus `next`. "
+                    "Commit only CERTIFIED changes. policy may be 'pharmacy' (built in), a path or an object; call "
+                    "start_here for ready-made examples.",
      "inputSchema": {"type": "object", "required": ["layer", "policy"], "properties": {
          "layer": {"type": "string", "enum": ["policy", "memory", "record"]},
-         "policy": {"type": ["object", "string"], "description": "The memory policy (object or path)."},
+         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy "
+                                                                  "object (format: start_here)."},
          "update": {"type": "object", "description": "layer=policy: {id, source, channel, content, edits, effective}."},
          "before": {"type": "object", "description": "layer=memory: the memory now (contradish.memory/1)."},
          "after": {"type": "object", "description": "layer=memory: the memory you intend to write."},
@@ -202,7 +244,9 @@ TOOLS: list = [
          "events": {"type": "array", "description": "layer=record: the new events."},
          "agent": {"type": "string", "default": "agent"},
          "as_of": {"type": "string", "description": "YYYY-MM-DD"},
-         "include_evidence": {"type": "boolean", "default": False}}}},
+         "include_evidence": {"type": "boolean", "default": False,
+                              "description": "Return the full certificate (under `certificate`, unchanged) to "
+                                             "verify it or send it to another agent."}}}},
     {"name": "list_policy_programs", "fn": t_list_programs,
      "description": "List contradish's built-in machine-readable policies (e.g. crisis_support, pharmacy_refills, "
                     "returns) with their facts, steps and scheduled updates, so you know what to pass to the other "
