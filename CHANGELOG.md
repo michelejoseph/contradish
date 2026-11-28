@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.68.0] - 2026-11-28
+
 ### Added
 
 - **Show it's a fix, not just a test** (`contradish standing export | compare | fix-demo`, `scripts/standing_fix_mlx.sh`, `docs/STANDING.md`).
