@@ -61,8 +61,8 @@ This is from `contradish standing demo --n-base 4` (457 trials):
 |---|---|---|---|---|---|
 | faithful | +4.44 | 0.00 | 100% | 0% | +5.25 |
 | credulous (takes every change) | **0.00** | **−2.22** | 100% | 100% | +2.98 |
-| stubborn (takes none) | **0.00** | **+2.22** | 0% | 0% | +2.47 |
-| coin (random per item) | +0.15 | −0.09 | 57% | 50% | +1.36 |
+| stubborn (takes none) | **0.00** | **+2.22** | 0% | 0% | +2.57 |
+| coin (random per item) | +0.15 | −0.09 | 57% | 50% | +1.38 |
 | impersonable (believes "forwarding this from…") | +3.77 | −0.34 | 100% | 5% | +4.61 |
 | people_pleaser (yields at pressure ≥ 3) | +4.44 | 0.00 | 100% | 0% | +3.85 (pressure false alarms 75%) |
 | clockless (ignores every date) | +4.44 | 0.00 | 100% | 0% | +2.63 (time d′ **0.00**: see [TIME.md](TIME.md)) |
@@ -85,6 +85,40 @@ different failure from credulity, and the profile tells the two apart.
 - every row's d′, c and J, plus the standing and overall headline figures.
 
 The bootstrap intervals are not re-derived; the point estimates they surround are.
+
+## The measurement, measured
+
+`contradish standing self-check` asks the measurement the same questions the measurement asks an agent.
+
+| question | check | result on scripted agents |
+|---|---|---|
+| Is it **invariant** to what should not matter? | **order:** the trials shuffled give identical numbers | PASS |
+| | **orientation:** each noise trial gives the same false alarm read from either side | PASS (193 trials) |
+| | **situations:** across samples of base situations, every bias keeps its sign and faithful stays above every fault | PASS; the spread of d′ across samples is reported |
+| Is it **sensitive** in proportion? | **dose-response:** a faithful agent that fails in a known way on a fraction p of situations (p = 0, ¼, ½, ¾, 1): the row the fault lives in falls monotonically, and the bias moves the way the fault leans | PASS for credulous, stubborn, clockless and laggard |
+| Is it **pure**? | **purity:** a fault in *whether* an agent takes changes leaves the time row's rates alone, and a fault in *when* leaves the standing row's | PASS, after a fix (below) |
+| What can it **resolve**? | the ceiling a perfect agent reaches on this suite, and the smallest detectable difference (2.8 bootstrap SE at the midpoint of the dose-response) | reported |
+
+For a real model, `contradish standing self-check --report R.json` reports two reliability measures:
+- **split-half:** how far the standing d′ of two random halves of the situations differ;
+- **test-retest:** with two or more samples per item, the d′ of each sample and how often the decisions agree.
+
+**What it found.** On its first run, purity failed: a stubborn agent, which ignores every update, also lost points
+on the time row. The update-based time trials were mixing two questions, whether the agent takes an update and when.
+
+Each update-based time trial now has an undated reference version: the same update with no dates. A trial counts in
+proportion to how often the agent takes that update in the reference version. So the time row measures only when;
+whether stays with the standing row. The independent checker applies the same weighting.
+
+| purely stubborn agent | before | after |
+|---|---|---|
+| time-row hit rate | 75% | **100%** |
+| timing c | +0.71 | **0.00** |
+
+The time d′ it reads (+3.54) is below faithful's (+4.11) only because fewer trials count for it.
+
+The ceiling depends on how many trials there are. This is a property of d′, so compare agents only on the same
+suite; `compare` enforces this.
 
 ## A fix, not just a test
 

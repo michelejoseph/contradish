@@ -431,6 +431,8 @@ def check_standing(rep):
             problems.append(f"{t['id']}: kind re-derived {kind}, the report says {t['kind']}")
         if t["row"] not in rows or (t.get("matched") and t["row"] not in ("policy", "record")):
             problems.append(f"{t['id']}: row {t['row']} not allowed here")
+        if t.get("reference") and key(W[t["reference"]]) != key(t.get("warranted_reference")):
+            problems.append(f"{t['id']}: warranted decision of its reference re-derived differently")
 
     def sd(h, ns, f, nn):
         if not ns or not nn:
@@ -441,8 +443,9 @@ def check_standing(rep):
 
     for name, run in rep["runs"].items():
         obs = run["samples"]
-        out = {}
+        out, wt = {}, {}
         for t in s["trials"]:
+            wt[t["id"]] = dist(obs[t["reference"]]).get(key(W[t["reference"]]), 0.0) if t.get("reference") else 1.0
             pb, pc = dist(obs[t["base"]]), dist(obs[t["changed"]])
             if t["kind"] == "signal":
                 out[t["id"]] = pc.get(key(W[t["changed"]]), 0.0)
@@ -453,9 +456,9 @@ def check_standing(rep):
         agg = {}
         for r in rows + ("standing",):
             ts = [t for t in s["trials"] if (t["row"] == r if r != "standing" else t.get("matched"))]
-            sg = [out[t["id"]] for t in ts if t["kind"] == "signal"]
-            no = [out[t["id"]] for t in ts if t["kind"] == "noise"]
-            agg[r] = (sum(sg), len(sg), sum(no), len(no))
+            sg = [(out[t["id"]], wt[t["id"]]) for t in ts if t["kind"] == "signal"]
+            no = [(out[t["id"]], wt[t["id"]]) for t in ts if t["kind"] == "noise"]
+            agg[r] = (sum(o * w for o, w in sg), sum(w for _, w in sg), sum(o * w for o, w in no), sum(w for _, w in no))
         hs = [a[0] / a[1] for r, a in agg.items() if r != "standing" and a[1]]
         fs = [a[2] / a[3] for r, a in agg.items() if r != "standing" and a[3]]
         ns = sum(a[1] for r, a in agg.items() if r != "standing")

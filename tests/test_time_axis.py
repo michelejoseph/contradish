@@ -42,9 +42,14 @@ def test_every_trial_kind_follows_from_the_dates_and_the_checker_agrees(built):
 
 def test_dated_updates_read_consistently(built):
     items, _ = built
+    dated = 0
     for it in items.values():
+        if it.get("today") is None:
+            continue                     # the undated reference versions (what the time row is conditioned on)
         for u in it["updates"]:
+            dated += 1
             assert u["content"].startswith("From ") and "effective now" not in u["content"].lower()
+    assert dated
 
 
 def test_prompt_states_today_and_the_rule():

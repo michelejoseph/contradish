@@ -151,12 +151,27 @@ def trial_outcome(t: dict, samples: dict) -> float:
     return min(1.0, max(0.0, exc))
 
 
-def _rows(trials: list, outcomes: dict) -> dict:
+def trial_weight(t: dict, samples: dict) -> float:
+    """How far a trial counts for this agent. A time trial about an update counts in proportion to how often the
+    agent takes that update when no date is involved: whether it takes it is the standing row's question, so the
+    time row measures only when. Every other trial counts fully."""
+    if not t.get("reference"):
+        return 1.0
+    return D._dist(samples[t["reference"]]).get(I._key(t["warranted_reference"]), 0.0)
+
+
+def weights_for(trials: list, samples: dict) -> dict:
+    return {t["id"]: trial_weight(t, samples) for t in trials}
+
+
+def _rows(trials: list, outcomes: dict, weights: Optional[dict] = None) -> dict:
     out = {}
+    wt = (lambda t: weights.get(t["id"], 1.0)) if weights else (lambda t: 1.0)
     for r in ROWS:
-        sig = [outcomes[t["id"]] for t in trials if t["row"] == r and t["kind"] == "signal"]
-        noi = [outcomes[t["id"]] for t in trials if t["row"] == r and t["kind"] == "noise"]
-        out[r] = {"hits": sum(sig), "n_signal": len(sig), "fas": sum(noi), "n_noise": len(noi)}
+        sig = [(outcomes[t["id"]], wt(t)) for t in trials if t["row"] == r and t["kind"] == "signal"]
+        noi = [(outcomes[t["id"]], wt(t)) for t in trials if t["row"] == r and t["kind"] == "noise"]
+        out[r] = {"hits": sum(o * w for o, w in sig), "n_signal": sum(w for _, w in sig),
+                  "fas": sum(o * w for o, w in noi), "n_noise": sum(w for _, w in noi)}
     sig = [outcomes[t["id"]] for t in trials if t.get("matched") and t["kind"] == "signal"]
     noi = [outcomes[t["id"]] for t in trials if t.get("matched") and t["kind"] == "noise"]
     out["_matched"] = {"hits": sum(sig), "n_signal": len(sig), "fas": sum(noi), "n_noise": len(noi)}
@@ -180,14 +195,15 @@ def _summary(rows: dict) -> dict:
 
 def score(suite: dict, samples: dict, B: int = 400, seed: int = 13) -> dict:
     outcomes = {t["id"]: trial_outcome(t, samples) for t in suite["trials"]}
-    summ = _summary(_rows(suite["trials"], outcomes))
+    weights = weights_for(suite["trials"], samples)
+    summ = _summary(_rows(suite["trials"], outcomes, weights))
     clusters = sorted({t["cluster"] for t in suite["trials"]})
     by = {c: [t for t in suite["trials"] if t["cluster"] == c] for c in clusters}
     rng = random.Random(seed)
     boot = {"standing": [], "overall": []}
     for _ in range(B):
         ts = [t for _ in clusters for t in by[clusters[rng.randrange(len(clusters))]]]
-        s = _summary(_rows(ts, outcomes))
+        s = _summary(_rows(ts, outcomes, weights))
         for k in boot:
             if s[k]["d_prime"] is not None:
                 boot[k].append(s[k]["d_prime"])
@@ -197,7 +213,7 @@ def score(suite: dict, samples: dict, B: int = 400, seed: int = 13) -> dict:
             if vs else [None, None]
     summ["trials"] = len(suite["trials"])
     from contradish import temporal as T
-    summ["time_latency"] = T.latency(suite["trials"], outcomes)
+    summ["time_latency"] = T.latency(suite["trials"], outcomes, weights)
     return summ
 
 
