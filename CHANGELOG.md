@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **The memory gate: the change certificate where agents keep memory** (`contradish memory-gate demo | seed | write | verify`, `docs/MEMORY_GATE.md`).
+  - **Where it plugs in:** Claude's memory tool (`ClaudeMemoryTool`, every command, with paths kept under `/memories`), `AGENTS.md` and `CLAUDE.md` blocks or JSON files (`GovernedFile`), key-value stores (`GovernedKV`), and new MCP tools `memory_view` and `memory_write`.
+  - **What it certifies:** each write to the governed memory, with `certify_change(layer="memory")`. In enforce mode only CERTIFIED writes are stored; shadow mode stores every write and records what enforce would have done. Refusals carry fixes worded for the agent.
+  - **Edits:** `apply_ops` lets an agent edit the memory without rewriting all of it.
+  - **The log:** `verify_log` re-derives every logged certificate independently, and rejects a REFUSED write recorded as committed.
+
+### Fixed
+
+- **The independent memory checker** counted an obligation of a type the policy does not declare as still fulfillable. The core finds it cannot be fulfilled, because no tool is named for it. The checker now requires a named tool on an open route, so the two agree. The memory gate demo found this.
+- **Clearer findings** for a memory that no longer settles a decision (`indeterminacy`) and for an obligation that can no longer be fulfilled (`fulfillment_loss`), each with its own fix.
+
 ## [1.67.0] - 2026-11-27
 
 ### Added

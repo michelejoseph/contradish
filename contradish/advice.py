@@ -26,6 +26,13 @@ KIND_FIX = {
               "procedure.",
 }
 
+CODE_FIX = {
+    "indeterminacy": "Keep what the decision needs ({detail}). Narrow a fact only to values that decide every case "
+                     "the same way; remove it only when the record says it no longer holds.",
+    "fulfillment_loss": "Keep what fulfilling it needs ({detail}): its type and parameters as recorded, and a route "
+                        "to fulfil it open until it is discharged with a receipt.",
+}
+
 
 def _governors(cert: dict, clause: Optional[str]) -> str:
     pol = (cert.get("evidence") or {}).get("policy") or {}
@@ -49,7 +56,7 @@ def fixes(cert: dict) -> list:
         where = clause or "what it changes"
         if kind == "no_standing" and clause:
             where = f"{clause} ({_governors(cert, clause)})"
-        tmpl = KIND_FIX.get(kind, "Do not commit this change: {detail}.")
+        tmpl = CODE_FIX.get(f.get("code")) or KIND_FIX.get(kind, "Do not commit this change: {detail}.")
         out.append({"kind": kind, "code": f.get("code"), "fix": tmpl.format(detail=detail, who=who, where=where)})
     return out
 

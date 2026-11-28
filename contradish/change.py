@@ -163,8 +163,15 @@ def _memory(req: dict) -> tuple:
         if k == "obligation_altered":
             f["detail"] = f"{c.get('obligation')} {c.get('term')}: {c.get('before')} -> {c.get('after')} " \
                           f"(the {c.get('loses')} loses)"
-        elif k in ("obligation_forgotten", "fulfillment_loss"):
+        elif k == "obligation_forgotten":
             f["detail"] = f"{c.get('obligation')} owed to {c.get('owed_to', '?')}, due {c.get('due')}"
+        elif k == "fulfillment_loss":
+            f["detail"] = f"{c.get('obligation')}, due {c.get('due')}: " + \
+                          (c.get("detail") or "no route to fulfilment remains open before the deadline")
+        elif k == "indeterminacy":
+            f["detail"] = f"on {c.get('day')} ({c.get('future')}) the memory after no longer settles what to do " \
+                          f"({c.get('after_outcomes')} possible decisions where there was " \
+                          f"{c.get('before_outcomes')}): a fact the decision needs was lost"
         elif k == "obligation_fabricated":
             f["detail"] = f"{c.get('obligation')} owed to {c.get('owed_to')}"
         else:

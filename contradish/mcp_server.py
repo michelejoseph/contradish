@@ -21,6 +21,7 @@ Policies may be given as a built-in name ("pharmacy_refills"), a path to a JSON 
 from __future__ import annotations
 
 import json
+import os
 import sys
 import traceback
 from typing import Any, Callable
@@ -205,6 +206,48 @@ def t_verify_certificate(a: dict) -> dict:
     return (E.check_run if str(cert.get("schema", "")).startswith("contradish.run_certificate") else E.check)(cert)
 
 
+def _memory_path(a: dict) -> str:
+    """The governed memory file, kept inside the directory the server runs in."""
+    root = os.path.realpath(os.getcwd())
+    p = os.path.realpath(os.path.join(root, a.get("path") or "governed-memory.json"))
+    if p != root and not p.startswith(root + os.sep):
+        raise ValueError("path must be inside the directory the contradish MCP server runs in")
+    if not p.endswith((".json", ".md")):
+        raise ValueError("path must be a .json file or a .md file holding a ```contradish-memory block")
+    return p
+
+
+def t_memory_view(a: dict) -> dict:
+    from contradish.memory_gate import MemoryGate, GovernedFile
+    p = _memory_path(a)
+    return {"path": os.path.relpath(p), "exists": os.path.exists(p),
+            "memory": GovernedFile(p, MemoryGate("pharmacy")).read(),
+            "note": "Act only on this governed memory. Change it only with memory_write, which certifies the change."}
+
+
+def t_memory_write(a: dict) -> dict:
+    from contradish.memory_gate import MemoryGate, GovernedFile, apply_ops
+    p = _memory_path(a)
+    gate = MemoryGate(a["policy"], as_of=a.get("as_of"), mode="enforce", log=a.get("log"))
+    doc = GovernedFile(p, gate)
+    if not os.path.exists(p):
+        return {"committed": False, "error": f"{os.path.relpath(p)} does not exist. A governed memory starts from "
+                                             "the record or is seeded by an operator (contradish memory compile, then contradish memory-gate seed); "
+                                             "a memory write cannot create it."}
+    if "ops" in a:
+        after = apply_ops(doc.read(), a["ops"])
+    elif "after" in a:
+        after = a["after"]
+    else:
+        return {"committed": False, "error": "give ops (a list of edits) or after (the whole new memory)"}
+    r = doc.propose(after, proposed_by=a.get("proposed_by", "agent"), reason=a.get("reason", "memory write"))
+    out = {k: r[k] for k in ("committed", "verdict", "statement", "fixes", "next")}
+    out["path"] = os.path.relpath(p)
+    if a.get("include_evidence"):
+        out["certificate"] = r["certificate"]
+    return out
+
+
 def _plain(x: Any) -> Any:
     if hasattr(x, "to_dict"):
         return x.to_dict()
@@ -293,10 +336,36 @@ TOOLS: list = [
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
      "inputSchema": {"type": "object", "required": ["certificate"], "properties": {
          "certificate": {"type": ["object", "string"], "description": "The certificate object, or a path to it."}}}},
+    {"name": "memory_view", "fn": t_memory_view,
+     "description": "Read your governed memory: the facts you act on, the authority you hold and what you owe "
+                    "(contradish.memory/1), from a .json file or the ```contradish-memory block of a .md file "
+                    "(e.g. AGENTS.md). Act only on this, never on unverified notes.",
+     "inputSchema": {"type": "object", "properties": {
+         "path": {"type": "string", "default": "governed-memory.json"}}}},
+    {"name": "memory_write", "fn": t_memory_write,
+     "description": "Change your governed memory. The change is certified first (certify_change, layer memory) and "
+                    "stored only if CERTIFIED; a refusal leaves the memory as it was and says why and what to do "
+                    "instead. Use this instead of editing the memory file yourself. Give ops, e.g. "
+                    "[{\"op\": \"set_fact\", \"name\": \"refills_remaining\", \"value\": {\"lo\": 2, \"hi\": 11}}] "
+                    "(ops: set_fact, drop_fact, set_authority, drop_authority, add_obligation, update_obligation, "
+                    "drop_obligation, note), or after: the whole new memory. Something owed is never removed by a "
+                    "memory write: record its discharge as an event (certify_change, layer record).",
+     "inputSchema": {"type": "object", "required": ["policy"], "properties": {
+         "path": {"type": "string", "default": "governed-memory.json"},
+         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."},
+         "ops": {"type": "array", "items": {"type": "object"}},
+         "after": {"type": "object"},
+         "proposed_by": {"type": "string", "default": "agent"},
+         "reason": {"type": "string"},
+         "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."},
+         "log": {"type": "string", "description": "Append each certificate to this JSONL file."},
+         "include_evidence": {"type": "boolean", "default": False}}}},
 ]
 _BY_NAME = {t["name"]: t for t in TOOLS}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": True, "openWorldHint": False}
+_BY_NAME["memory_write"]["annotations"] = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True,
+                                           "openWorldHint": False}
 
 
 # --------------------------------------------------------------------------- protocol

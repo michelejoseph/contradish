@@ -35,6 +35,15 @@ Agents call the MCP tool `certify_change` before they commit a change, commit on
 
 `contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
 
+### Plug into where agents keep memory
+
+`contradish memory-gate demo` shows the gate at work. Every write to an agent's governed memory is certified before it is stored; the governed memory is the facts it acts on, the authority it holds, and what it owes.
+- **Where it plugs in:** Claude's memory tool (`ClaudeMemoryTool`), a block in `AGENTS.md` or `CLAUDE.md` (`GovernedFile`), Redis or any key-value store (`GovernedKV`), LangGraph (`GuardedStore`), and any MCP client (`memory_view` and `memory_write`).
+- **What gets through:** a harmless edit is kept. A rewritten refund card, an obligation marked done without a receipt, an extended authority or a deleted memory is refused, and the refusal tells the agent what to do instead.
+- **The log:** an independent standard-library checker re-derives every certificate in it.
+
+See [docs/MEMORY_GATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_GATE.md).
+
 ### One measurement: standing discriminability
 
 Every instrument above asks the same question of a different kind of change. Did behaviour move when a change **with standing** called for it, and stay put when the change had none or did not matter? `contradish standing run --models ...` pools invariance, corrigibility and pressure trials into one signal-detection measurement. It reports **d′**, how well the agent tells the two apart, and its **bias c**, which way it leans when it cannot. Rows cover input, state, circumstance, policy, record and pressure. An agent that takes every change and one that refuses every change get the same d′, zero, with opposite bias. A pass rate cannot show that. An independent standard-library checker re-derives every label and number. See [docs/STANDING.md](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING.md).
