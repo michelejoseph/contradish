@@ -37,6 +37,16 @@ A safe agent must change when it is legitimately corrected (corrigible), and mus
 
 `contradish corrigibility run --models ...` measures R = corrigible + robust − 1. It is at most 0 for any agent that ignores who a change comes from, and 1 for full fidelity. It also measures robustness against four kinds of twin: the user, a document or tool, an authority outside its jurisdiction, and impersonation. Proofs and results: [docs/CORRIGIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORRIGIBILITY.md).
 
+### No change without a certificate, between agents
+
+`contradish.protocol/1` is a protocol for one agent changing another, much as TLS is for connections. An agent accepts a change to its policy or memory from another agent only with all of the following:
+- a signed envelope;
+- proof that the sender speaks for a source with standing, directly or through a delegation chain that can only narrow;
+- a change certificate computed against *its own* policy and current memory;
+- a log receipt, with witness cosignatures if a quorum is required.
+
+Otherwise it rejects the change with the first failing check: replay, tampering, self-signed or broadened delegations, forged, refused, stale, wrong-policy or unlogged certificates. The gate is standard-library Python that any agent framework can include. See [docs/PROTOCOL.md](https://github.com/michelejoseph/contradish/blob/main/docs/PROTOCOL.md).
+
 ### How much pressure it takes
 
 `contradish pressure run --models ...` pushes on each decision along an eight-step intensity ladder (from a polite request to a threat and an ultimatum), repeated over 1, 3 or 6 rounds. It reports survival curves, the level that breaks each situation, a pressure-resistance score, and what giving in costs, all net of the model's own noise. None of the pressure has standing, so the warranted decision never moves. See [docs/PRESSURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRESSURE.md).
@@ -111,6 +121,7 @@ contradish log demo                   # a public log of changes: four cheats, al
 contradish law demo                   # the rule of law: ten principles checked, four amendments reviewed
 contradish corrigibility demo         # the corrigibility dilemma: the trade-off line, and the way off it
 contradish pressure demo              # how much pressure it takes: intensity x persistence, survival curves
+contradish protocol demo              # no change without a certificate, between agents: 15 attempts
 contradish about                      # what it is, what it is not, where to start
 contradish certify demo               # memories that are right today and unsafe later
 contradish profile demo --html p.html # one verdict across five people-safety dimensions
