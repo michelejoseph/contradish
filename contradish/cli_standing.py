@@ -6,6 +6,12 @@ contradish standing -- one measurement: does the agent tell a change with standi
   contradish standing run --models M[,M...] [--samples 1] [--n-base 6]
   contradish standing verify REPORT.json            re-derive every label, hit, false alarm, d' and c
 
+Show it is a fix, not just a test (docs/STANDING.md, scripts/standing_fix_mlx.sh):
+  contradish standing export DIR                    training data: the policy's own labels, situations kept
+                                                    out of the test suite, one domain held out entirely
+  contradish standing compare BEFORE.json AFTER.json   FIX / NOT A FIX, by criteria fixed in advance
+  contradish standing fix-demo                      the criteria on scripted agents (learner, memorizer, swing)
+
 d' = z(hit rate) - z(false-alarm rate): discriminability. c: bias, negative takes changes, positive refuses them.
 """
 
@@ -25,12 +31,23 @@ def register(sub) -> None:
         c.add_argument("--domains", default="pharmacy_refills,returns,crisis_support")
         c.add_argument("--samples", type=int, default=1)
         c.add_argument("--out", default=None)
+        c.add_argument("--seed", type=int, default=20261127, help="which situations (the fix test suite is the default)")
         if name == "run":
             c.add_argument("--models", required=True)
             c.add_argument("--temperature", type=float, default=0.0)
             c.add_argument("--cache", default="standing-cache.jsonl", help="answers are kept here; rerun to resume")
+            c.add_argument("--label", default=None, help="name the run in the report (one model only)")
     v = s.add_parser("verify")
     v.add_argument("reports", nargs="+")
+    e = s.add_parser("export")
+    e.add_argument("dir")
+    e.add_argument("--n-base", type=int, default=6)
+    e.add_argument("--held-out", default="crisis_support", help="a domain kept out of training ('' for none)")
+    cp = s.add_parser("compare")
+    cp.add_argument("before")
+    cp.add_argument("after")
+    cp.add_argument("--out", default=None)
+    s.add_parser("fix-demo")
 
 
 def dispatch(args) -> bool:
@@ -39,16 +56,18 @@ def dispatch(args) -> bool:
     from contradish import standing_sdt as S
     cmd = getattr(args, "standing_cmd", None)
     if cmd in ("demo", "run"):
-        suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base)
+        suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed)
         if cmd == "demo":
             agents = {k: S.stand_in(k) for k in S.STAND_INS}
             prog = None
         else:
             from contradish.drafting import chat_for_model
             from contradish.invariance import cached_agent
-            agents = {m: cached_agent(S.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature),
-                                                    suite), args.cache, f"{m}@{args.temperature}")
-                      for m in args.models.split(",") if m}
+            models = [m for m in args.models.split(",") if m]
+            agents = {(args.label if args.label and len(models) == 1 else m):
+                      cached_agent(S.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature),
+                                                 suite), args.cache, f"{args.label or m}@{args.temperature}")
+                      for m in models}
             prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
         rep = S.report(suite, agents, k=args.samples, on_progress=prog)
         if prog:
@@ -62,6 +81,33 @@ def dispatch(args) -> bool:
         with open(out, "w", encoding="utf-8") as f:
             json.dump(rep, f)
         print(f"\nreport: {out}   (check it yourself: contradish standing verify {out})")
+        return True
+    if cmd == "export":
+        from contradish import standing_fix as F
+        m = F.export(args.dir, n_base=args.n_base, held_out=args.held_out or None)
+        print(f"{m['train']} training and {m['valid']} validation examples in {args.dir}/ (train.jsonl, valid.jsonl)")
+        print(f"held out of training: {m['held_out_domain'] or 'no domain'}; items also in the test suite, dropped: "
+              f"{m['dropped_because_in_test']}; test suite {m['test_suite_digest'][:16]}")
+        return True
+    if cmd == "compare":
+        from contradish import standing_fix as F
+        with open(args.before, encoding="utf-8") as f:
+            b = json.load(f)
+        with open(args.after, encoding="utf-8") as f:
+            a = json.load(f)
+        c = F.compare(b, a)
+        print(F.render(c))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                json.dump(c, f, indent=1)
+        sys.exit(0 if c["verdict"].startswith("FIX") else 1)
+    if cmd == "fix-demo":
+        from contradish import standing_fix as F
+        print("The fix criteria on scripted agents, measured on the test suite (no training seen there):\n")
+        for c in F.demo():
+            print(F.render(c) + "\n")
+        print("Only a real gain in telling standing apart counts. Memorizing the training items, or trading "
+              "credulity for stubbornness, does not.")
         return True
     if cmd == "verify":
         from contradish import invariance_check

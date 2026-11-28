@@ -8,6 +8,13 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Show it's a fix, not just a test** (`contradish standing export | compare | fix-demo`, `scripts/standing_fix_mlx.sh`, `docs/STANDING.md`).
+  - **Training data:** the policy's own labels, from situations kept out of the test suite, with one domain held out entirely. Every reply is checked to parse back to its label.
+  - **Training:** a LoRA fine-tune on a Mac with MLX, then standing d′ before and after on the same test suite.
+  - **Verdict:** FIX, FIX (in-domain only) or NOT A FIX, by criteria fixed in advance: the d′ gain with a paired bootstrap, no bias swing, no new false alarms, and the held-out domain.
+  - **Validated on scripted agents:** a learner passes. A memorizer and a credulous-to-stubborn swing fail.
+- **`local:` provider** for any local OpenAI-compatible server (mlx_lm.server, llama.cpp), on `CONTRADISH_LOCAL_BASE_URL`.
+
 - **Answers an agent can act on** (`contradish/actionable.py`, `contradish.next_action/1`). Every refusal from `MemoryGate`, MCP `memory_write` and `certify_change`, and the Claude memory tool now carries one next step:
   - **`do`:** commit, commit_part, ask, record_event or drop, with a one-line `say`.
   - **`commit_part`:** the certified part of the write, with its digest and a ready-to-send `retry` call.

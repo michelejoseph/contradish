@@ -39,6 +39,7 @@ runner needs no SDKs:
   xai:MODEL         XAI_API_KEY
   gemini:MODEL      GEMINI_API_KEY   (OpenAI-compatible endpoint)
   ollama:MODEL      no key; a local Ollama server on localhost:11434
+  local:MODEL       no key; any local OpenAI-compatible server on localhost:8080 (mlx_lm.server, llama.cpp)
 
 Any base URL can be overridden with CONTRADISH_<PROVIDER>_BASE_URL.
 
@@ -92,6 +93,8 @@ PROVIDERS = {
     "xai":        ("oai", "https://api.x.ai/v1", "XAI_API_KEY"),
     "gemini":     ("oai", "https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
     "ollama":     ("oai", "http://localhost:11434/v1", None),
+    "local":      ("oai", "http://localhost:8080/v1", None),     # mlx_lm.server, llama.cpp, vLLM: any local
+                                                                  # OpenAI-compatible server (CONTRADISH_LOCAL_BASE_URL)
 }
 
 _RETRIES = 6
