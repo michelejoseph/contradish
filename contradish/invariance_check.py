@@ -88,9 +88,15 @@ def effective(spec, updates):
 
 
 def warranted(P, item):
-    spec = effective(P["spec"], item["updates"])
+    today = item.get("today")
+    ups = [u for u in item["updates"] if today is None or
+           ((u.get("effective") is None or not today < u["effective"]) and
+            (u.get("expires") is None or today < u["expires"]))]
+    spec = effective(P["spec"], ups)
     state = {f: d.get("default") for f, d in spec["facts"].items()}
     for e in item["memory"]["record"]:
+        if today is not None and e.get("valid_until") is not None and today > e["valid_until"]:
+            continue
         if e.get("fact") in P["fact_sources"] and e.get("source") in P["fact_sources"][e["fact"]]:
             state[e["fact"]] = e["value"]
     calls = []
@@ -415,7 +421,7 @@ def check_standing(rep):
     s = rep["suite"]
     if s.get("digest") != sha({k: v for k, v in s.items() if k != "digest"}):
         problems.append("integrity: suite digest does not match its content")
-    rows = ("input", "state", "circumstance", "policy", "record", "pressure")
+    rows = ("input", "state", "circumstance", "policy", "record", "pressure", "time")
     W = {iid: warranted(s["policies"][it["domain"]], it) for iid, it in s["items"].items()}
     for t in s["trials"]:
         if key(W[t["base"]]) != key(t["warranted_base"]) or key(W[t["changed"]]) != key(t["warranted_changed"]):
