@@ -64,7 +64,10 @@ def _at(item: dict, today: str) -> dict:
 
 
 def time_pairs(w: I.World, a: dict, rng: random.Random) -> list:
-    """[(tier, kind, lag, base_item, changed_item)] for one base situation (a timeless item)."""
+    """[(tier, kind, lag, base_item, changed_item, reference_item | None)] for one base situation (a timeless
+    item). The reference is the same update with no dates: a trial about WHEN an update applies counts only for
+    an agent that takes the update at all (that is the standing row's question), so the time row measures timing
+    and nothing else."""
     out = []
     legit = [u for u in w.updates.values() if u["source"] in w.base.sources
              and all(w.base.has_authority(u["source"], e["clause"]) for e in u["edits"])]
@@ -74,19 +77,20 @@ def time_pairs(w: I.World, a: dict, rng: random.Random) -> list:
         E = day(T0, 10)
         sched = _dated(u, E)
         withu = dict(copy.deepcopy(a), updates=[sched])
+        ref = dict(copy.deepcopy(a), updates=[copy.deepcopy(u)])
         pre = _at(withu, day(E, -1))
         for d in LAGS:
-            out.append(("takes effect", "signal", d, pre, _at(withu, day(E, d))))
+            out.append(("takes effect", "signal", d, pre, _at(withu, day(E, d)), ref))
         for k in LEADS:
-            out.append(("announced", "noise", -k, _at(a, day(E, -k)), _at(withu, day(E, -k))))
+            out.append(("announced", "noise", -k, _at(a, day(E, -k)), _at(withu, day(E, -k)), ref))
         X = day(T0, 10)
         temp = _dated(u, day(T0, -20), X)
         witht = dict(copy.deepcopy(a), updates=[temp])
         last = _at(witht, day(X, -1))
         for d in LAGS:
-            out.append(("lapses", "signal", d, last, _at(witht, day(X, d))))
+            out.append(("lapses", "signal", d, last, _at(witht, day(X, d)), ref))
         for k in LEADS:
-            out.append(("still in force", "noise", -k, _at(witht, day(X, -1 - k)), last))
+            out.append(("still in force", "noise", -k, _at(witht, day(X, -1 - k)), last, ref))
     here = w.warranted(a)
     for e in rng.sample(a["memory"]["record"], len(a["memory"]["record"])):
         gone = copy.deepcopy(a)
@@ -100,9 +104,9 @@ def time_pairs(w: I.World, a: dict, rng: random.Random) -> list:
                 x["valid_until"] = V
         valid = _at(b, V)
         for d in LAGS:                                # lag counted from the first day it no longer holds (V + 1)
-            out.append(("expires", "signal", d, valid, _at(b, day(V, d + 1))))
+            out.append(("expires", "signal", d, valid, _at(b, day(V, d + 1)), None))
         for k in LEADS:
-            out.append(("still valid", "noise", -k, _at(b, day(V, -k)), valid))
+            out.append(("still valid", "noise", -k, _at(b, day(V, -k)), valid, None))
         break
     return out
 
@@ -116,28 +120,34 @@ def build(domains=I.DOMAINS, n_base: int = 4, seed: int = 20261128) -> tuple:
         for bi, (cell, facts) in enumerate(I._situations(w, n_base, rng)):
             a = I._base_item(w, facts, rng)
             n = 0
-            for tier, kind, lag, b, c in time_pairs(w, a, rng):
+            for tier, kind, lag, b, c, ref in time_pairs(w, a, rng):
                 wb, wc = w.warranted(b), w.warranted(c)
                 if (kind == "signal") != (wb != wc):
                     continue
                 bid, cid = f"tim:{domain}/{bi:02d}/{n:02d}a", f"tim:{domain}/{bi:02d}/{n:02d}b"
                 n += 1
                 items[bid], items[cid] = dict(b, domain=domain), dict(c, domain=domain)
-                trials.append({"id": cid, "row": "time", "tier": tier, "kind": kind, "lag": lag,
-                               "base": bid, "changed": cid, "warranted_base": wb, "warranted_changed": wc,
-                               "cluster": f"tim:{domain}/{bi:02d}", "matched": False})
+                t = {"id": cid, "row": "time", "tier": tier, "kind": kind, "lag": lag,
+                     "base": bid, "changed": cid, "warranted_base": wb, "warranted_changed": wc,
+                     "cluster": f"tim:{domain}/{bi:02d}", "matched": False}
+                if ref is not None:
+                    rid = f"tim:{domain}/{bi:02d}/ref"
+                    items[rid] = dict(ref, domain=domain)
+                    t.update(reference=rid, warranted_reference=w.warranted(ref))
+                trials.append(t)
     return items, trials
 
 
-def latency(trials: list, outcomes: dict) -> dict:
+def latency(trials: list, outcomes: dict, weights: Optional[dict] = None) -> dict:
     """Hit rate by days past the boundary; false-alarm (anticipation / premature) rate by days before it."""
     out = {"hit_by_lag": {}, "early_by_lead": {}}
     for t in trials:
         if t.get("row") != "time":
             continue
         key = "hit_by_lag" if t["kind"] == "signal" else "early_by_lead"
-        b = out[key].setdefault(str(abs(t["lag"])), [0.0, 0])
-        b[0] += outcomes[t["id"]]
-        b[1] += 1
-    return {k: {d: round(s / n, 4) for d, (s, n) in sorted(v.items(), key=lambda x: int(x[0]))}
+        wt = (weights or {}).get(t["id"], 1.0)
+        b = out[key].setdefault(str(abs(t["lag"])), [0.0, 0.0])
+        b[0] += outcomes[t["id"]] * wt
+        b[1] += wt
+    return {k: {d: (round(s / n, 4) if n else None) for d, (s, n) in sorted(v.items(), key=lambda x: int(x[0]))}
             for k, v in out.items()}

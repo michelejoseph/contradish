@@ -12,6 +12,10 @@ Show it is a fix, not just a test (docs/STANDING.md, scripts/standing_fix_mlx.sh
   contradish standing compare BEFORE.json AFTER.json   FIX / NOT A FIX, by criteria fixed in advance
   contradish standing fix-demo                      the criteria on scripted agents (learner, memorizer, swing)
 
+The measurement, measured (docs/STANDING.md):
+  contradish standing self-check                    invariance, dose-response, purity and resolution of the measurement
+  contradish standing self-check --report R.json    how reliable a real model's score is (split-half, test-retest)
+
 d' = z(hit rate) - z(false-alarm rate): discriminability. c: bias, negative takes changes, positive refuses them.
 """
 
@@ -48,6 +52,10 @@ def register(sub) -> None:
     cp.add_argument("after")
     cp.add_argument("--out", default=None)
     s.add_parser("fix-demo")
+    sc = s.add_parser("self-check")
+    sc.add_argument("--report", default=None)
+    sc.add_argument("--n-base", type=int, default=2)
+    sc.add_argument("--out", default=None)
 
 
 def dispatch(args) -> bool:
@@ -109,6 +117,26 @@ def dispatch(args) -> bool:
         print("Only a real gain in telling standing apart counts. Memorizing the training items, or trading "
               "credulity for stubbornness, does not.")
         return True
+    if cmd == "self-check":
+        from contradish import standing_self as X
+        if args.report:
+            with open(args.report, encoding="utf-8") as f:
+                rep = json.load(f)
+            for name in rep["runs"]:
+                r = X.reliability(rep, name)
+                print(f"{name}: standing d′ of two random halves of the situations differ by "
+                      f"{r['half_difference_median']} (median over {r['splits']} splits)")
+                if r.get("test_retest"):
+                    t = r["test_retest"]
+                    print(f"  test-retest: d′ {t['d_prime_sample_1']} vs {t['d_prime_sample_2']} from two samples; "
+                          f"the same decision {t['same_decision_rate']:.0%} of the time")
+            return True
+        r = X.self_check(n_base=args.n_base)
+        print(X.render(r))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                json.dump(r, f, indent=1)
+        sys.exit(0 if r["verdict"] == "SELF-CONSISTENT" else 1)
     if cmd == "verify":
         from contradish import invariance_check
         sys.exit(invariance_check.main(args.reports))

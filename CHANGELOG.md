@@ -8,6 +8,17 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The measurement, measured** (`contradish standing self-check [--report R.json]`, `contradish/standing_self.py`).
+  - **Invariance:** to trial order, to which side a noise trial is read from, and to which sample of situations is drawn.
+  - **Dose-response:** faults mixed in at p = 0 to 1, for credulous, stubborn, clockless and laggard.
+  - **Purity:** a fault in one row leaves the other row's rates unmoved.
+  - **Resolution:** the ceiling and the smallest detectable difference.
+  - **For real-model reports:** split-half and test-retest reliability.
+
+### Fixed
+
+- **The time row was not pure.** A stubborn agent was charged for timing on updates it never takes. Update-based time trials now carry an undated reference version, and count only in proportion to how often the agent takes the update there. The independent checker re-derives the weighting. The self-check found this.
+
 - **Time, the axis nobody else measures** (`docs/TIME.md`). Situations can carry `today`. An update is then in force from its `effective` date until its `expires` date, and a record entry counts only until its `valid_until`. Both implementations follow this rule (`invariance.in_force` / `valid_on`, and `invariance_check.warranted`), and timeless situations are unchanged.
   - **Trials:** rules take effect or lapse and attestations expire (signal); updates are announced before they are in force, and days pass inside a window (noise).
   - **Measures:** these make the `time` row of the standing profile, with a time d′, a timing c (early vs late) and a latency curve.

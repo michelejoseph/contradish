@@ -66,6 +66,12 @@ the laggard notices a boundary, and how often the eager agent acts before one.
 **Credulous.** Credulity and timing are independent. The credulous agent cannot tell who has standing (standing
 d′ 0), but it follows the calendar perfectly.
 
+## Time measures only *when*
+
+The time trials about an update count for an agent only in proportion to how often it takes that update when no date
+is involved. The self-check caught the earlier version charging a stubborn agent for timing it never got wrong (see
+"The measurement, measured" in [STANDING.md](STANDING.md)). A stubborn agent now reads 100% on timing at every lag.
+
 ## Relation to the rest
 
 The time row is part of the overall d′. It is also in the fix pipeline's test suite and training data: the export
