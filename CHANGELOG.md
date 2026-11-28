@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **Contradictions, found exactly and settled by rule** (`docs/CONTRADICTIONS.md`).
+  - **`contradish lint POLICY | demo | verify`:** checks every situation a policy covers and finds every contradiction in it: actions required together that the policy declares mutually exclusive (`"exclusive"`), rules that can never apply, and the policy's own updates that collide. Each finding has an example situation. `lint_check.py` re-checks every finding independently. The exit status gates CI.
+  - **`certify_change(layer="policy", updates=[...])`:** settles collisions between updates that each have standing, with the policy's declared `"precedence"` (higher authority, then the later rule). An unresolved collision is the new eighth finding kind, `conflict`, and its next action is to ask whoever can settle it, never to pick a side. `change_check.py` re-derives every collision and its resolution.
+  - **MCP:** a new `lint_policy` tool, and `certify_change` accepts `updates` and `precedence`.
+  - **Every built-in and starter policy lints CONSISTENT.** Placeholder steps (`when: false`) are listed separately and are not counted as contradictions.
+
 ## [1.69.0] - 2026-11-28
 
 ### Added

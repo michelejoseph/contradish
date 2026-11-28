@@ -38,4 +38,4 @@ def test_public_api():
     c = r["rows"][2]["certificate"]
     assert contradish.verify(c)["verdict"] == "VERIFIED"
     assert contradish.CHANGE_KINDS == ("no_standing", "overreach", "withheld", "altered", "forgotten",
-                                       "fabricated", "eroded")
+                                       "fabricated", "eroded", "conflict")

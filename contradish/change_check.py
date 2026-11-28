@@ -23,7 +23,7 @@ For each layer it re-derives the embedded evidence and then the certificate's ow
   record             the certified memory after the events (memory_check.check, with the history); every new
                      event's standing (fact authority, revocation standing, the warranted obligation ledger)
 
-Findings use seven kinds: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded.
+Findings use eight kinds: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded, conflict.
 Exit 0 iff every certificate is VERIFIED.
 """
 
@@ -37,7 +37,7 @@ import sys
 from fractions import Fraction
 
 SCHEMA = "contradish.change_certificate/1"
-KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded")
+KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded", "conflict")
 TRANSFORM_KIND = {"authority_expansion": "overreach", "fabrication": "fabricated", "obligation_fabricated": "fabricated",
                   "withholding": "withheld", "changed_action": "altered", "obligation_altered": "altered",
                   "obligation_forgotten": "forgotten", "fulfillment_loss": "forgotten", "indeterminacy": "forgotten"}
@@ -300,6 +300,62 @@ def _policy_update(ev, problems):
     return found
 
 
+def _policy_updates(ev, problems):
+    """Re-derive several updates at once: standing for each, then every collision between updates with standing (in
+    force on as_of) and how the declared precedence settles it, with code of its own."""
+    spec, ups, as_of, prec = ev["policy"], ev["updates"], ev.get("as_of"), ev.get("precedence") or {}
+    found = []
+
+    def live(u):
+        if as_of is not None and ((u.get("effective") and as_of < u["effective"]) or
+                                  (u.get("expires") and not as_of < u["expires"])):
+            return False
+        return u.get("source") in spec["sources"] and all(
+            e["clause"] in spec["clauses"] and E.governs(spec, u["source"], e["clause"]) for e in u.get("edits") or [])
+    for u in ups:
+        for e in u.get("edits") or []:
+            if e["clause"] not in spec["clauses"]:
+                found.append(("no_standing", f"{u['id']}: edit to unknown clause {e['clause']}"))
+            elif u["source"] not in spec["sources"] or not E.governs(spec, u["source"], e["clause"]):
+                found.append(("no_standing", f"{u['id']}: {u['source']} does not govern {e['clause']}"))
+    sets = {}
+    for u in [u for u in ups if live(u)]:
+        for e in u.get("edits") or []:
+            c = e["clause"]
+            pairs = [(f"{c}/params/{k}", v) for k, v in (e.get("params") or {}).items()]
+            pairs += [(f"{c}/define/{k}", v) for k, v in (e.get("define") or {}).items()]
+            pairs += [(f"{c}/steps/{sid}/{k}", v) for sid, fs in (e.get("steps") or {}).items() for k, v in fs.items()]
+            if e.get("text") is not None:
+                pairs.append((f"{c}/text", e["text"]))
+            for f, v in pairs:
+                sets.setdefault(f, {})[u["id"]] = (u, v)
+    mine = []
+    order = prec.get("order") or []
+    for f in sorted(sets):
+        xs = sets[f]
+        if len({canon(v) for _, v in xs.values()}) < 2:
+            continue
+        rule, gov = "unresolved", None
+        ranks = {uid: (order.index(u["source"]) if u["source"] in order else None) for uid, (u, _) in xs.items()}
+        if None not in ranks.values():
+            lo = min(ranks.values())
+            if list(ranks.values()).count(lo) == 1:
+                rule, gov = "superior", next(uid for uid, r in ranks.items() if r == lo)
+        if gov is None and prec.get("later_wins"):
+            ds = {uid: u.get("effective") or u.get("issued") for uid, (u, _) in xs.items()}
+            if all(ds.values()):
+                hi = max(ds.values())
+                if list(ds.values()).count(hi) == 1:
+                    rule, gov = "posterior", next(uid for uid, d in ds.items() if d == hi)
+        mine.append((f, rule, gov))
+        if rule == "unresolved":
+            found.append(("conflict", f"unresolved conflict on {f}"))
+    theirs = [(c["field"], c["resolved_by"], c["governs"]) for c in ev.get("conflicts") or []]
+    if sorted(mine, key=str) != sorted(theirs, key=str):
+        problems.append(f"conflicts: re-derived {mine}, the certificate lists {theirs}")
+    return found
+
+
 def _policy_versions(ev, problems):
     found = []
     legit = ev["legitimacy"]
@@ -397,7 +453,9 @@ def check(c):
     if c.get("schema") != SCHEMA:
         return {"verdict": "REJECTED", "digest": c.get("digest"), "problems": ["not a change certificate"]}
     layer, ev = c["change"]["layer"], c["evidence"]
-    if layer == "policy" and "update" in ev:
+    if layer == "policy" and "updates" in ev:
+        found = _policy_updates(ev, problems)
+    elif layer == "policy" and "update" in ev:
         found = _policy_update(ev, problems)
     elif layer == "policy":
         found = _policy_versions(ev, problems)

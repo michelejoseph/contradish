@@ -38,7 +38,7 @@ def _kinds(c):
 
 
 def test_kinds_are_the_seven():
-    assert KINDS == CC.KINDS and len(KINDS) == 7
+    assert KINDS == CC.KINDS and len(KINDS) == 8
 
 
 def test_policy_updates(world):

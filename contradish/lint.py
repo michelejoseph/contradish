@@ -1,0 +1,193 @@
+"""
+contradish/lint.py -- the contradictions inside a policy, found exactly, before anyone deploys it.
+
+`contradish lint policy.json` splits the policy's whole situation space into the regions over which every rule's
+demand is constant (contradish.symbolic.decompose) and, in every region, asks whether the rules can all be obeyed at
+once. No judge, no sampling: if a contradiction exists anywhere, it is found, with one region where it bites (as a
+readable condition), how many regions in all, and one concrete example situation.
+
+  exclusive      two actions the policy declares mutually exclusive ("exclusive": [["issue_refund",
+                 "deny_return"], ...]) are both required in the same situation: two handbook versions merged, a
+                 carve-out that does not carve out, two limits that overlap. (Each action belongs to one step, so
+                 this is how two rules demanding different things for the same request shows up.)
+  update conflict  two of the policy's own updates, each with standing, set the same parameter, definition or
+                 text differently: settled by the declared precedence (contradish/conflicts.py), or unresolved
+  never applies  a rule whose conditions can never all hold (its own text contradicts itself): dead, and usually a
+                 sign that a carve-out swallowed it or two limits were swapped
+
+With the policy's own updates (`--with-updates`, or the "updates" in the file), each authorized update is linted as
+applied: a contradiction an update introduces is reported against that update.
+
+Every finding names the rules (clauses and steps), the region (as a readable condition), and an example situation,
+and `contradish/lint_check.py` re-checks each finding on its example with a separate evaluator.
+
+Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from typing import Any, Optional
+
+SCHEMA = "contradish.lint/1"
+
+
+def _program(policy: Any):
+    from contradish.change import _load_policy, builtin_policy_path
+    from contradish.policy_program import PolicyProgram, load_builtin_program
+    if isinstance(policy, str) and not policy.endswith(".json"):
+        try:
+            return load_builtin_program(policy)[0]
+        except Exception:
+            pass
+    spec = _load_policy(builtin_policy_path(policy)) if isinstance(policy, str) else policy
+    spec = {k: v for k, v in spec.items() if k not in ("updates", "memory")}
+    return PolicyProgram(spec)
+
+
+def _plain(v):
+    from fractions import Fraction
+    if isinstance(v, Fraction):
+        return int(v) if v.denominator == 1 else float(v)
+    return v
+
+
+def _where(prog, sid: str) -> str:
+    for cid, c in prog.spec["clauses"].items():
+        if sid in (c.get("steps") or {}):
+            return cid
+    return "?"
+
+
+def disabled_steps(prog) -> list:
+    """Steps switched off on purpose (when: false): an update turns them on. Not a contradiction."""
+    out = []
+    for cid, c in prog.spec["clauses"].items():
+        for sid, st in (c.get("steps") or {}).items():
+            if st.get("when") is False or st.get("when") == "false":
+                out.append(f"{cid}.{sid}")
+    return out
+
+
+def lint_program(prog, label: str = "the policy") -> list:
+    from contradish.policy_program import OBLIGATORY
+    from contradish.symbolic import decompose
+    cells = decompose([prog])
+    excl = [set(g) for g in (prog.spec.get("exclusive") or [])]
+    steps = prog.step_ids()
+    ever = {s: False for s in steps}
+    found = {}
+    for cell, norms in cells:
+        nm = norms[0]
+        point = cell.rep()
+        live = {s: n for s, n in nm.items() if n.modality == OBLIGATORY}
+        for s in live:
+            ever[s] = True
+        calls = {}
+        for s, n in live.items():
+            c = n.call_at(point)
+            calls[s] = (n.tool, json.dumps({a: _plain(v) for a, v in sorted(dict(c.args if c else ()).items())},
+                                           sort_keys=True))
+        tools = {t for t, _ in calls.values()}
+        for g in excl:
+            both = sorted(g & tools)
+            if len(both) > 1:
+                key = ("exclusive", " + ".join(both), tuple(sorted(s for s, (t, _) in calls.items() if t in g)))
+                found.setdefault(key, []).append((cell, point, {s: {"tool": calls[s][0], "args": json.loads(calls[s][1])}
+                                                                for s in key[2]}))
+    out = []
+    def typical(h):                    # prefer an example away from the edges of the fact ranges ($0, day 0)
+        cell, point, _ = h
+        st = prog.complete_state(point)
+        edge = sum(1 for f, d in prog.facts.items() if d.get("type") in ("int", "number") and
+                   (st.get(f) == d.get("min") or st.get(f) == d.get("max")))
+        return (edge, json.dumps({k: str(v) for k, v in sorted(st.items())}))
+    for (kind, what, ss), hits in sorted(found.items()):
+        cell, point, detail = min(hits, key=typical)
+        out.append({"kind": kind, "in": label, "what": what,
+                    "rules": [f"{_where(prog, s)}.{s}" for s in ss],
+                    "where": cell.describe(), "regions": len(hits),
+                    "example": {k: _plain(v) for k, v in sorted(prog.complete_state(point).items())},
+                    "requires": detail})
+    off = {x.split(".", 1)[1] for x in disabled_steps(prog)}
+    for s, live in ever.items():
+        if not live and s not in off:
+            out.append({"kind": "never applies", "in": label, "what": s, "rules": [f"{_where(prog, s)}.{s}"],
+                        "where": "no situation", "regions": 0, "example": None,
+                        "requires": {s: (prog.spec["clauses"][_where(prog, s)]["steps"][s].get("when"))}})
+    return out
+
+
+def lint(policy: Any, with_updates: bool = True) -> dict:
+    from contradish.change import _load_policy, builtin_policy_path
+    from contradish.policy_program import Edit
+    prog = _program(policy)
+    findings = lint_program(prog)
+    base_keys = {(f["kind"], f["what"], tuple(f["rules"])) for f in findings}
+    raw = policy
+    if isinstance(policy, str):
+        try:
+            raw = _load_policy(builtin_policy_path(policy))
+        except Exception:
+            raw = {}
+    ups = (raw.get("updates") if isinstance(raw, dict) else None) or []
+    checked = []
+    if with_updates:
+        for u in ups:
+            edits = [Edit.from_dict(e) for e in u.get("edits") or []
+                     if u.get("source") in prog.sources and prog.has_authority(u["source"], e["clause"])]
+            if not edits:
+                continue
+            checked.append(u.get("id"))
+            for f in lint_program(prog.apply(edits), label=f"after update {u.get('id')}"):
+                if (f["kind"], f["what"], tuple(f["rules"])) not in base_keys:
+                    f["introduced_by"] = u.get("id")
+                    findings.append(f)
+    if len(ups) > 1:
+        from contradish.conflicts import resolve
+        for k in resolve(prog.spec, ups, None, prog.spec.get("precedence") or {}):
+            findings.append({"kind": "update conflict", "in": "the policy's updates", "what": k["field"],
+                             "rules": sorted(k["values"]), "where": "every situation", "regions": None,
+                             "example": None, "requires": k["values"], "resolved_by": k["resolved_by"],
+                             "governs": k["governs"], "settle_with": k["settle_with"]})
+    blocking = [f for f in findings if not (f["kind"] == "update conflict" and f["resolved_by"] != "unresolved")]
+    r = {"schema": SCHEMA, "policy": prog.spec.get("id"), "rules": len(prog.step_ids()),
+         "updates_checked": checked, "verdict": "CONSISTENT" if not blocking else "CONTRADICTIONS",
+         "disabled": disabled_steps(prog),
+         "findings": findings, "spec": prog.spec, "updates": ups}
+    r["digest"] = hashlib.sha256(json.dumps({k: v for k, v in r.items() if k != "digest"}, sort_keys=True,
+                                            default=str).encode()).hexdigest()
+    return r
+
+
+def render(r: dict) -> str:
+    L = [f"{r['verdict']}  {r['policy']}: {r['rules']} rules"
+         + (f", and {len(r['updates_checked'])} authorized updates applied one at a time" if r["updates_checked"] else "")]
+    if not r["findings"]:
+        L.append("  Every rule can apply somewhere, and in every situation the rules can all be obeyed at once.")
+    if r.get("disabled"):
+        L.append(f"  Switched off until an update turns them on (when: false), not a contradiction: "
+                 f"{', '.join(r['disabled'])}")
+    for f in r["findings"]:
+        L.append("")
+        if f["kind"] == "update conflict":
+            vals = "; ".join(f"{u} says {json.dumps(v)}" for u, v in sorted(f["requires"].items()))
+            how = {"superior": f"settled: {f['governs']} governs (higher authority)",
+                   "posterior": f"settled: {f['governs']} governs (the later one)",
+                   "unresolved": f"UNRESOLVED: the policy's precedence does not decide it; settle with "
+                                 f"{', '.join(f['settle_with']) or 'the policy owner'}"}[f["resolved_by"]]
+            L.append(f"UPDATES   {' and '.join(f['rules'])} set {f['what']} differently: {vals}")
+            L.append(f"          {how}")
+            continue
+        head = {"exclusive": f"EXCLUSIVE {' and '.join(f['rules'])} require {f['what']}, which the policy says "
+                             f"cannot both happen",
+                "never applies": f"DEAD      {f['rules'][0]} never applies: its conditions can never all hold"}[f["kind"]]
+        L.append(head + (f"   (introduced by update {f['introduced_by']})" if f.get("introduced_by") else ""))
+        if f["kind"] != "never applies":
+            L.append(f"          when {f['where']}" + (f"   (+{f['regions'] - 1} more regions)" if f["regions"] > 1 else ""))
+            L.append(f"          e.g. {json.dumps(f['example'], sort_keys=True)}")
+            L.append(f"          requires {json.dumps(f['requires'], sort_keys=True)}")
+        else:
+            L.append(f"          condition: {json.dumps(f['requires'][f['what']])}")
+    return "\n".join(L)
