@@ -1,0 +1,65 @@
+"""
+contradish verify FILE... -- re-check anything contradish wrote, without trusting contradish.
+
+Whatever the file is, the right independent checker re-derives it (standard library only):
+  change certificate (contradish.change_certificate/1)     contradish/change_check.py
+  lint report (contradish.lint/1)                           contradish/lint_check.py
+  memory gate log (JSON lines of certificates)              every certificate, and every commit decision
+  measurement reports (standing, invariance, pressure, corrigibility, depth)   contradish/invariance_check.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+
+
+def check_file(path: str) -> dict:
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    try:
+        obj = json.loads(text)
+    except json.JSONDecodeError:
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        if lines and all(ln.lstrip().startswith("{") for ln in lines):
+            from contradish.memory_gate import verify_log
+            v = verify_log(path)
+            return {"kind": "memory gate log", "verdict": v["verdict"], "problems": v["problems"],
+                    "detail": f"{v['entries']} certificates"}
+        return {"kind": "unknown", "verdict": "REJECTED", "problems": ["not JSON or JSON lines"], "detail": ""}
+    sch = str(obj.get("schema", "")) if isinstance(obj, dict) else ""
+    if sch.startswith("contradish.change_certificate/"):
+        from contradish import change_check
+        v = change_check.check(obj)
+        return {"kind": "change certificate", "verdict": v["verdict"], "problems": v["problems"],
+                "detail": f"{v.get('claims')} [{v.get('layer')}]"}
+    if sch.startswith("contradish.lint/"):
+        from contradish import lint_check
+        v = lint_check.check(obj)
+        return {"kind": "lint report", "verdict": v["verdict"], "problems": v["problems"],
+                "detail": f"{v['findings']} findings, {obj.get('verdict')}"}
+    if sch.startswith(("contradish.standing/", "contradish.invariance", "contradish.pressure/",
+                       "contradish.corrigibility/")):
+        from contradish import invariance_check
+        v = invariance_check.check(obj)
+        return {"kind": "measurement report", "verdict": v["verdict"], "problems": v.get("problems", []),
+                "detail": ", ".join(v.get("runs") or [])}
+    return {"kind": sch or "unknown", "verdict": "REJECTED", "problems": [f"no checker for {sch or 'this file'}"],
+            "detail": ""}
+
+
+def main(paths: list) -> int:
+    if not paths:
+        print(__doc__)
+        return 2
+    bad = 0
+    for p in paths:
+        try:
+            v = check_file(p)
+        except Exception as e:                     # a file that cannot be read is not verified
+            v = {"kind": "unreadable", "verdict": "REJECTED", "problems": [f"{type(e).__name__}: {e}"], "detail": ""}
+        print(f"{v['verdict']:9s} {v['kind']:20s} {v['detail']}  {p}")
+        for x in v["problems"][:10]:
+            print("  - " + x)
+        bad += v["verdict"] != "VERIFIED"
+    return 1 if bad else 0

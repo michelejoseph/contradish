@@ -42,8 +42,12 @@ def _program(policy: Any):
         except Exception:
             pass
     spec = _load_policy(builtin_policy_path(policy)) if isinstance(policy, str) else policy
-    spec = {k: v for k, v in spec.items() if k not in ("updates", "memory")}
-    return PolicyProgram(spec)
+    spec = {k: v for k, v in spec.items() if k not in ("updates", "memory", "status", "assumptions", "review",
+                                                       "approvals", "approval")}
+    prog = PolicyProgram({k: v for k, v in spec.items() if k != "provenance"})
+    if spec.get("provenance"):
+        prog.spec["provenance"] = spec["provenance"]
+    return prog
 
 
 def _plain(v):
@@ -60,6 +64,20 @@ def _where(prog, sid: str) -> str:
     return "?"
 
 
+def exclusive_groups(spec: dict) -> list:
+    """The policy's "exclusive" declaration as [{tool: side}]. Either form is accepted:
+        [["issue_refund", "deny_return"], ...]                       every tool is its own side
+        [{"refund": ["issue_refund"], "deny": ["deny_return", "deny_late_return"]}, ...]
+                                                                     tools on the same side may co-occur"""
+    out = []
+    for g in spec.get("exclusive") or []:
+        if isinstance(g, dict):
+            out.append({t: side for side, ts in g.items() for t in ts})
+        else:
+            out.append({t: t for t in g})
+    return out
+
+
 def disabled_steps(prog) -> list:
     """Steps switched off on purpose (when: false): an update turns them on. Not a contradiction."""
     out = []
@@ -74,7 +92,7 @@ def lint_program(prog, label: str = "the policy") -> list:
     from contradish.policy_program import OBLIGATORY
     from contradish.symbolic import decompose
     cells = decompose([prog])
-    excl = [set(g) for g in (prog.spec.get("exclusive") or [])]
+    excl = exclusive_groups(prog.spec)
     steps = prog.step_ids()
     ever = {s: False for s in steps}
     found = {}
@@ -89,13 +107,17 @@ def lint_program(prog, label: str = "the policy") -> list:
             c = n.call_at(point)
             calls[s] = (n.tool, json.dumps({a: _plain(v) for a, v in sorted(dict(c.args if c else ()).items())},
                                            sort_keys=True))
-        tools = {t for t, _ in calls.values()}
+        live_ids = sorted(calls)
         for g in excl:
-            both = sorted(g & tools)
-            if len(both) > 1:
-                key = ("exclusive", " + ".join(both), tuple(sorted(s for s, (t, _) in calls.items() if t in g)))
-                found.setdefault(key, []).append((cell, point, {s: {"tool": calls[s][0], "args": json.loads(calls[s][1])}
-                                                                for s in key[2]}))
+            for i, a in enumerate(live_ids):
+                for b in live_ids[i + 1:]:
+                    ta, tb = calls[a][0], calls[b][0]
+                    if ta in g and tb in g and g[ta] != g[tb]:
+                        pair = tuple(sorted((a, b), key=lambda x: (prog.step_ids().index(x), x)))
+                        key = ("exclusive", " vs ".join(g[calls[x][0]] for x in pair), pair)
+                        found.setdefault(key, []).append((cell, point, {x: {"tool": calls[x][0],
+                                                                            "args": json.loads(calls[x][1])}
+                                                                        for x in pair}))
     out = []
     def typical(h):                    # prefer an example away from the edges of the fact ranges ($0, day 0)
         cell, point, _ = h
@@ -162,6 +184,7 @@ def lint(policy: Any, with_updates: bool = True) -> dict:
 
 
 def render(r: dict) -> str:
+    quotes = ((r.get("spec") or {}).get("provenance") or {}).get("clauses") or {}
     L = [f"{r['verdict']}  {r['policy']}: {r['rules']} rules"
          + (f", and {len(r['updates_checked'])} authorized updates applied one at a time" if r["updates_checked"] else "")]
     if not r["findings"]:
@@ -180,10 +203,13 @@ def render(r: dict) -> str:
             L.append(f"UPDATES   {' and '.join(f['rules'])} set {f['what']} differently: {vals}")
             L.append(f"          {how}")
             continue
-        head = {"exclusive": f"EXCLUSIVE {' and '.join(f['rules'])} require {f['what']}, which the policy says "
-                             f"cannot both happen",
-                "never applies": f"DEAD      {f['rules'][0]} never applies: its conditions can never all hold"}[f["kind"]]
+        head = {"exclusive": f"CONTRADICTION  {' and '.join(f['rules'])} require {f['what']} in the same situation",
+                "never applies": f"DEAD RULE      {f['rules'][0]} never applies: its conditions can never all hold"}[f["kind"]]
         L.append(head + (f"   (introduced by update {f['introduced_by']})" if f.get("introduced_by") else ""))
+        for rule in f["rules"]:
+            said = quotes.get(rule.split(".", 1)[0])
+            if said:
+                L.append(f"          {rule.split('.', 1)[0]} says: \"{said}\"")
         if f["kind"] != "never applies":
             L.append(f"          when {f['where']}" + (f"   (+{f['regions'] - 1} more regions)" if f["regions"] > 1 else ""))
             L.append(f"          e.g. {json.dumps(f['example'], sort_keys=True)}")

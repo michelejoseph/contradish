@@ -719,11 +719,17 @@
   }
  },
  "exclusive": [
-  [
-   "issue_refund",
-   "issue_full_refund",
-   "deny_return"
-  ]
+  {
+   "refund less fees": [
+    "issue_refund"
+   ],
+   "full refund": [
+    "issue_full_refund"
+   ],
+   "denial": [
+    "deny_return"
+   ]
+  }
  ],
  "precedence": {
   "order": [

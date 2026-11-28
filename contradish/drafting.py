@@ -97,9 +97,12 @@ Reply with ONE JSON object:
                                   "args": {"<arg>": "<readable expression>"}, "description": "..."}}}
   },
   "irreversible_tools": ["<tools whose effect cannot be undone: money moved, goods dispensed, a person told>"],
+  "exclusive": [{"<outcome name>": ["<tools>"], "<another outcome>": ["<tools>"]}],
   "benefit_steps": ["<steps that deliver something to the person>"],
   "assumptions": ["<everything you had to assume>"]
 }
+
+"exclusive" lists outcomes of the same request that can never both happen, e.g. [{"refund": ["issue_refund"], "denial": ["deny_return"]}]; tools listed on the same side may happen together. Encode each rule as written, with its own tool, even where two rules contradict each other: never merge or reconcile rules.
 
 Rules:
 - Every number the policy states becomes a param of the clause that states it. Conditions refer to params by name.
@@ -222,6 +225,20 @@ def _clean(spec: dict) -> dict:
     s["provenance"] = prov
     s["status"] = "draft"
     return s
+
+
+def encode_policy(text: str, chat: Callable[[list], str], tools: Optional[list] = None) -> tuple:
+    """Only the encoder and the grounding (one model call): (spec, flags, uncovered). For lint, which needs the
+    policy's rules as written, contradictions included, and no examiner."""
+    tl = ("\nTool names to use when they fit: " + ", ".join(tools) + "\n") if tools else "\n"
+    reply = chat([{"role": "user", "content": ENCODER_PROMPT.replace("{tools}", tl).replace("{text}", text)}])
+    raw = _json_from(reply)
+    assumptions = list(raw.pop("assumptions", []) or [])
+    flags, uncovered = grounding(raw, text)
+    spec = _clean(raw)
+    spec["assumptions"] = assumptions
+    spec["provenance"]["text"] = text
+    return spec, flags, uncovered
 
 
 def draft_policy(text: str, chat: Callable[[list], str], tools: Optional[list] = None, examiner: Optional[Callable] = None,
