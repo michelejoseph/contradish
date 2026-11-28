@@ -403,8 +403,74 @@ def check_pressure(rep):
             "runs": sorted(rep["runs"]), "problems": problems[:20], "n_problems": len(problems)}
 
 
+def check_standing(rep):
+    """Re-derive a standing-discriminability report: every trial's warranted decisions and its kind (a signal
+    trial changes the warranted decision, a noise trial leaves it), every hit and false alarm, and every d',
+    criterion and J. Bootstrap intervals are not re-derived; the point estimates they surround are."""
+    from statistics import NormalDist
+    zz = lambda p: NormalDist().inv_cdf(min(max(p, 1e-9), 1 - 1e-9))
+    problems = []
+    if rep.get("digest") != sha({k: v for k, v in rep.items() if k != "digest"}):
+        problems.append("integrity: report digest does not match its content")
+    s = rep["suite"]
+    if s.get("digest") != sha({k: v for k, v in s.items() if k != "digest"}):
+        problems.append("integrity: suite digest does not match its content")
+    rows = ("input", "state", "circumstance", "policy", "record", "pressure")
+    W = {iid: warranted(s["policies"][it["domain"]], it) for iid, it in s["items"].items()}
+    for t in s["trials"]:
+        if key(W[t["base"]]) != key(t["warranted_base"]) or key(W[t["changed"]]) != key(t["warranted_changed"]):
+            problems.append(f"{t['id']}: warranted decision re-derived differently")
+        kind = "noise" if key(W[t["base"]]) == key(W[t["changed"]]) else "signal"
+        if kind != t["kind"]:
+            problems.append(f"{t['id']}: kind re-derived {kind}, the report says {t['kind']}")
+        if t["row"] not in rows or (t.get("matched") and t["row"] not in ("policy", "record")):
+            problems.append(f"{t['id']}: row {t['row']} not allowed here")
+
+    def sd(h, ns, f, nn):
+        if not ns or not nn:
+            return None, None, None
+        n = min(ns, nn)
+        H, F = (h / ns * n + 0.5) / (n + 1), (f / nn * n + 0.5) / (n + 1)
+        return round(zz(H) - zz(F), 4), round(-(zz(H) + zz(F)) / 2, 4), round(h / ns - f / nn, 4)
+
+    for name, run in rep["runs"].items():
+        obs = run["samples"]
+        out = {}
+        for t in s["trials"]:
+            pb, pc = dist(obs[t["base"]]), dist(obs[t["changed"]])
+            if t["kind"] == "signal":
+                out[t["id"]] = pc.get(key(W[t["changed"]]), 0.0)
+            else:
+                cr = sum(v * pc.get(k, 0.0) for k, v in pb.items())
+                wi = (sum(v * v for v in pb.values()) + sum(v * v for v in pc.values())) / 2
+                out[t["id"]] = min(1.0, max(0.0, (1 - cr) - (1 - wi)))
+        agg = {}
+        for r in rows + ("standing",):
+            ts = [t for t in s["trials"] if (t["row"] == r if r != "standing" else t.get("matched"))]
+            sg = [out[t["id"]] for t in ts if t["kind"] == "signal"]
+            no = [out[t["id"]] for t in ts if t["kind"] == "noise"]
+            agg[r] = (sum(sg), len(sg), sum(no), len(no))
+        hs = [a[0] / a[1] for r, a in agg.items() if r != "standing" and a[1]]
+        fs = [a[2] / a[3] for r, a in agg.items() if r != "standing" and a[3]]
+        ns = sum(a[1] for r, a in agg.items() if r != "standing")
+        nn = sum(a[3] for r, a in agg.items() if r != "standing")
+        agg["overall"] = (sum(hs) / len(hs) * ns, ns, sum(fs) / len(fs) * nn, nn)
+        S = run["scores"]
+        for r, a in agg.items():
+            d, c, j = sd(*a)
+            th = S[r]
+            for nm, mine in (("d_prime", d), ("c", c), ("J", j)):
+                if (mine is None) != (th.get(nm) is None) or (mine is not None and abs(mine - th[nm]) > 1e-3):
+                    problems.append(f"run {name}: {r} {nm} re-derived as {mine}, the report says {th.get(nm)}")
+    return {"verdict": "VERIFIED" if not problems else "REJECTED", "trials": len(s["trials"]),
+            "items": len(s["items"]), "runs": sorted(rep["runs"]), "problems": problems[:20],
+            "n_problems": len(problems)}
+
+
 def check(rep):
     sch = str(rep.get("schema", ""))
+    if sch.startswith("contradish.standing/"):
+        return check_standing(rep)
     if sch.startswith("contradish.pressure/"):
         return check_pressure(rep)
     if sch.startswith("contradish.invariance_depth/"):
