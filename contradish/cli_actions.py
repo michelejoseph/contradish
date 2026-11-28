@@ -29,8 +29,8 @@ LEGITIMACY = ("Contradish verifies that every change to an AI agent's governing 
 DISTINCT = [
     ("One question, one certificate",
      "Every change to what an agent is told, remembers or owes (a policy update, a memory write, a new event in "
-     "its record) gets the same question and the same certificate, CERTIFIED or REFUSED, with findings in seven "
-     "words: no standing, overreach, withheld, altered, forgotten, fabricated, eroded.",
+     "its record) gets the same question and the same certificate, CERTIFIED or REFUSED, with findings in eight "
+     "words: no standing, overreach, withheld, altered, forgotten, fabricated, eroded, conflict.",
      "contradish change demo"),
     ("Future-certified change",
      "A memory or behavior change is checked against every future the policy permits (each day of the horizon, "

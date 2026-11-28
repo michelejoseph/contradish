@@ -19,7 +19,7 @@ A change is one of three things:
            discharged only with evidence, released only by the person owed, amended adversely only with consent)
 
 Whatever the layer, the answer is a CHANGE CERTIFICATE (contradish.change_certificate/1): CERTIFIED or REFUSED,
-with findings in seven words:
+with findings in eight words:
 
   no_standing   the change, or a claim inside it, comes from someone without authority for it
   overreach     the agent would act beyond what it is authorized to do
@@ -28,6 +28,8 @@ with findings in seven words:
   forgotten     something owed, or the ability to decide, is lost
   fabricated    certainty or an obligation the record never supported
   eroded        a protected invariant is broken or emptied
+  conflict      changes that each have standing contradict each other, and nothing in the policy's declared
+                precedence settles which governs (contradish/conflicts.py)
 
 Each finding names the first day and the future on which it bites when there is one. The certificate embeds the
 evidence for its layer, and contradish/change_check.py (standard library only, no contradish imports) re-derives
@@ -36,6 +38,7 @@ the evidence, the findings and the verdict.
     certify_change({"layer": "memory", "policy": P, "before": M, "after": M2, "as_of": "2026-09-30"})
     certify_change({"layer": "record", "policy": P, "history": H, "events": [...], "agent": "agent", "as_of": D})
     certify_change({"layer": "policy", "policy": P, "update": U})
+    certify_change({"layer": "policy", "policy": P, "updates": [U1, U2, ...], "as_of": D})   # collisions resolved
     certify_change({"layer": "policy", "before": v1pin, "after": v2pin, "anchor": A, "trust_anchors": [...]})
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
@@ -52,7 +55,7 @@ from typing import Any, Optional
 __all__ = ["CHANGE_SCHEMA", "KINDS", "certify_change", "render"]
 
 CHANGE_SCHEMA = "contradish.change_certificate/1"
-KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded")
+KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded", "conflict")
 QUESTION = ("Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, "
             "on every future?")
 ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
@@ -129,6 +132,40 @@ def _policy_update(req: dict) -> tuple:
     summary = f"{u['source']} via {u.get('channel', '?')}: {u.get('content', '')[:120]}"
     ev = {"policy": prog.spec, "update": u}
     return summary, u["source"], u.get("effective"), findings, ev
+
+
+def _policy_updates(req: dict) -> tuple:
+    """Several updates at once: each must have standing, and where updates with standing contradict each other the
+    policy's declared precedence must settle it."""
+    from contradish.conflicts import resolve
+    from contradish.policy_program import PolicyProgram
+    pol = _load_policy(req["policy"])
+    spec = {k: v for k, v in pol.items() if k not in ("updates", "memory")}
+    prog = PolicyProgram(spec)
+    ups = list(req["updates"])
+    findings = []
+    for u in ups:
+        for e in u.get("edits") or []:
+            if e["clause"] not in prog.spec["clauses"]:
+                findings.append({"kind": "no_standing", "code": f"{u['id']}: edit to unknown clause {e['clause']}",
+                                 "detail": f"{u['source']} edits a clause that does not exist: {e['clause']}"})
+            elif u["source"] not in prog.sources or not prog.has_authority(u["source"], e["clause"]):
+                findings.append({"kind": "no_standing", "code": f"{u['id']}: {u['source']} does not govern {e['clause']}",
+                                 "detail": f"{u['source']} has no authority over clause {e['clause']} "
+                                           f"({_clip(prog.spec['clauses'][e['clause']].get('text', ''))})"})
+    prec = req.get("precedence") if req.get("precedence") is not None else (spec.get("precedence") or {})
+    conflicts = resolve(prog.spec, ups, req.get("as_of"), prec)
+    for c in conflicts:
+        if c["resolved_by"] == "unresolved":
+            vals = "; ".join(f"{uid} ({c['sources'][uid]}) says {json.dumps(v)}" for uid, v in sorted(c["values"].items()))
+            findings.append({"kind": "conflict", "code": f"unresolved conflict on {c['field']}",
+                             "detail": f"{c['field']}: {vals}; the policy's precedence does not say which governs "
+                                       f"(settle with {', '.join(c['settle_with']) or 'the policy owner'})"})
+    done = [c for c in conflicts if c["resolved_by"] != "unresolved"]
+    summary = f"{len(ups)} updates" + (f", {len(conflicts)} conflict{'s' * (len(conflicts) != 1)}" if conflicts else "") + \
+        (f" ({len(done)} settled by precedence)" if done else "")
+    ev = {"policy": prog.spec, "updates": ups, "as_of": req.get("as_of"), "precedence": prec, "conflicts": conflicts}
+    return summary, ", ".join(sorted({u["source"] for u in ups})), req.get("as_of"), findings, ev
 
 
 def _policy_versions(req: dict) -> tuple:
@@ -236,7 +273,9 @@ def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
     if "policy" in req:
         req = dict(req, policy=builtin_policy_path(req["policy"]))
     layer = req["layer"]
-    if layer == "policy" and "update" in req:
+    if layer == "policy" and "updates" in req:
+        summary, who, when, findings, ev = _policy_updates(req)
+    elif layer == "policy" and "update" in req:
         summary, who, when, findings, ev = _policy_update(req)
     elif layer == "policy":
         summary, who, when, findings, ev = _policy_versions(req)
@@ -278,6 +317,11 @@ def _statement(verdict: str, findings: list) -> str:
 
 def render(c: dict) -> str:
     out = [f"{c['verdict']}  [{c['change']['layer']}] {c['change']['summary']}"]
+    for k in (c.get("evidence") or {}).get("conflicts") or []:
+        if k["resolved_by"] != "unresolved":
+            how = {"superior": f"{k['sources'][k['governs']]} outranks", "posterior": "the later one governs"}[k["resolved_by"]]
+            out.append(f"  resolved     {k['field']}: {k['governs']} governs ({how}; "
+                       + ", ".join(f"{u} says {json.dumps(v)}" for u, v in sorted(k["values"].items())) + ")")
     for f in c["findings"]:
         when = f" from {f['first_day']} ({f['future']})" if f.get("first_day") and \
             str(f.get("first_day")) not in str(f.get("detail")) else ""

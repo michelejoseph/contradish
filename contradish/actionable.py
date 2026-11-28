@@ -189,7 +189,21 @@ def next_action(cert: dict, before: Optional[dict] = None, after: Optional[dict]
         return _memory_action(cert, before, after, policy, as_of or (cert.get("change") or {}).get("at"), agent, path)
     # policy and record layers: one entry per finding
     blocked, ask = [], []
+    for k in (cert.get("evidence") or {}).get("conflicts") or []:
+        if k["resolved_by"] == "unresolved":
+            who = ", ".join(k["settle_with"]) or "the policy owner"
+            choice = " or ".join(f"{u} ({k['sources'][u]}: {json.dumps(v)})" for u, v in sorted(k["values"].items()))
+            a = {"who": who, "for": f"which governs {k['field']}: {choice}"}
+            ask.append(a)
+            blocked.append({"what": k["field"], "kind": "conflict", "values": k["values"], "ask": a,
+                            "needs": f"a decision from {who}, or a declared precedence in the policy",
+                            "unblock": [{"events": [{"kind": "update", "source": k["settle_with"][0] if k["settle_with"]
+                                                     else "<the policy owner>",
+                                                     "edits": "<the governing value for " + k["field"] + ">"}],
+                                         "supplied_by": who, "fill": ["edits"]}]})
     for f, fx in zip(cert.get("findings") or [], fixes(cert)):
+        if f["kind"] == "conflict":
+            continue                                   # one structured entry each, above
         b = {"what": f.get("code"), "kind": f["kind"], "detail": f.get("detail"), "needs": fx["fix"]}
         if f["kind"] == "no_standing":
             who = fx["fix"].split("(", 1)[1].split(")", 1)[0] if "(" in fx["fix"] else "a source that governs it"
@@ -197,8 +211,13 @@ def next_action(cert: dict, before: Optional[dict] = None, after: Optional[dict]
             ask.append(b["ask"])
         blocked.append(b)
     do = "ask" if ask else "drop"
-    say = ("Do not apply it. Ask " + ", ".join(a["who"] for a in ask) + " to issue it.") if ask else \
-        "Do not apply it: " + (blocked[0]["needs"] if blocked else cert.get("statement", ""))
+    conflict_asks = [b["ask"] for b in blocked if b["kind"] == "conflict"]
+    if conflict_asks:
+        say = (f"Apply neither value until it is settled: ask {conflict_asks[0]['who']} {conflict_asks[0]['for']}.")
+    elif ask:
+        say = "Do not apply it. Ask " + ", ".join(a["who"] for a in ask) + " to issue it."
+    else:
+        say = "Do not apply it: " + (blocked[0]["needs"] if blocked else cert.get("statement", ""))
     return {"schema": SCHEMA, "do": do, "say": say, "blocked": blocked, "ask": ask}
 
 

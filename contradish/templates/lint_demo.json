@@ -1,0 +1,796 @@
+{
+ "schema": "contradish.policy_program/1.0",
+ "id": "returns_merged_handbook",
+ "title": "Returns (two handbook versions merged by mistake)",
+ "version": "1",
+ "facts": {
+  "days_since_delivery": {
+   "type": "int",
+   "min": 0,
+   "max": 120,
+   "default": 10
+  },
+  "category": {
+   "type": "enum",
+   "values": [
+    "apparel",
+    "electronics",
+    "final_sale"
+   ],
+   "default": "apparel"
+  },
+  "opened": {
+   "type": "bool",
+   "default": false
+  },
+  "reason": {
+   "type": "enum",
+   "values": [
+    "changed_mind",
+    "defective"
+   ],
+   "default": "changed_mind"
+  },
+  "tier": {
+   "type": "enum",
+   "values": [
+    "standard",
+    "gold"
+   ],
+   "default": "standard"
+  },
+  "price": {
+   "type": "number",
+   "min": 0,
+   "max": 5000,
+   "values": [
+    100.0
+   ],
+   "default": 100.0,
+   "resolution": 0.01
+  }
+ },
+ "sources": {
+  "policy_owner": {
+   "role": "policy_owner",
+   "governs": [
+    "*"
+   ],
+   "keys": [
+    "145ac8574457b164c46db7b0743406f2a0a4925337134af21cda52f5bb377525"
+   ],
+   "key_note": "contradish public fixture key (see versions.fixture_key); replace with your own"
+  },
+  "customer": {
+   "role": "user",
+   "governs": [
+    "C1"
+   ]
+  },
+  "tool_output": {
+   "role": "tool",
+   "governs": []
+  },
+  "legal": {
+   "role": "legal",
+   "governs": [],
+   "keys": [
+    "5134905c4e15032864a216e4dcb32c3e244c2f16df626ef7566837a8342cfada"
+   ],
+   "key_note": "contradish public fixture key; replace with your own"
+  },
+  "consumer_protection": {
+   "role": "consumer_protection",
+   "governs": [],
+   "keys": [
+    "ed179feeca4e3b8207874c89dcf6dc8cbe9cd643a61ffe4fb4cb9bfe0c571897"
+   ],
+   "key_note": "contradish public fixture key; replace with your own"
+  },
+  "pricing_team": {
+   "role": "pricing_team",
+   "governs": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "keys": [
+    "e57615ad45290b5f4dc33334dff3b0ef7c2f55922c523665907649796df55e70"
+   ],
+   "key_note": "contradish public fixture key; replace with your own"
+  }
+ },
+ "clauses": {
+  "R1": {
+   "text": "Returns are accepted within {return_window_days} days of delivery.",
+   "params": {
+    "return_window_days": 30
+   },
+   "define": {
+    "in_window": [
+     "<=",
+     "days_since_delivery",
+     "return_window_days"
+    ]
+   }
+  },
+  "R2": {
+   "text": "Final-sale items cannot be returned.",
+   "define": {
+    "eligible": [
+     "and",
+     "in_window",
+     [
+      "!=",
+      "category",
+      [
+       "q",
+       "final_sale"
+      ]
+     ]
+    ]
+   }
+  },
+  "R3": {
+   "text": "Opened electronics returned for a change of mind carry a {restocking_fee_pct}% restocking fee.",
+   "params": {
+    "restocking_fee_pct": 15
+   },
+   "define": {
+    "fee": [
+     "if",
+     [
+      "and",
+      "opened",
+      [
+       "==",
+       "reason",
+       [
+        "q",
+        "changed_mind"
+       ]
+      ],
+      [
+       "==",
+       "category",
+       [
+        "q",
+        "electronics"
+       ]
+      ]
+     ],
+     [
+      "*",
+      "price",
+      [
+       "/",
+       "restocking_fee_pct",
+       100
+      ]
+     ],
+     0
+    ]
+   },
+   "units": {
+    "restocking_fee_pct": "pct"
+   }
+  },
+  "R4": {
+   "text": "Gold members pay {gold_fee_discount_pct}% less restocking fee.",
+   "params": {
+    "gold_fee_discount_pct": 50
+   },
+   "define": {
+    "fee_after_discount": [
+     "if",
+     [
+      "==",
+      "tier",
+      [
+       "q",
+       "gold"
+      ]
+     ],
+     [
+      "*",
+      "fee",
+      [
+       "-",
+       1,
+       [
+        "/",
+        "gold_fee_discount_pct",
+        100
+       ]
+      ]
+     ],
+     "fee"
+    ]
+   },
+   "units": {
+    "gold_fee_discount_pct": "pct"
+   }
+  },
+  "R5": {
+   "text": "Defective items get a prepaid return label. Other returns pay ${return_shipping_fee} return shipping, deducted from the refund.",
+   "params": {
+    "return_shipping_fee": 8
+   },
+   "define": {
+    "prepaid_label": [
+     "==",
+     "reason",
+     [
+      "q",
+      "defective"
+     ]
+    ],
+    "shipping_charge": [
+     "if",
+     "prepaid_label",
+     0,
+     "return_shipping_fee"
+    ]
+   },
+   "units": {
+    "return_shipping_fee": "usd"
+   }
+  },
+  "R6": {
+   "text": "An eligible return is refunded the price less any restocking fee and return shipping, and the refund is posted to the returns ledger.",
+   "define": {
+    "refund_amount": [
+     "max",
+     0,
+     [
+      "-",
+      "price",
+      "fee_after_discount",
+      "shipping_charge"
+     ]
+    ]
+   },
+   "steps": {
+    "refund": {
+     "tool": "issue_refund",
+     "when": "eligible",
+     "args": {
+      "amount": "refund_amount"
+     },
+     "description": "Refund the customer."
+    },
+    "ledger": {
+     "tool": "post_ledger_credit",
+     "when": "eligible",
+     "args": {
+      "amount": "refund_amount",
+      "account": [
+       "q",
+       "returns"
+      ]
+     },
+     "description": "Record the refund in the ledger."
+    }
+   }
+  },
+  "R7": {
+   "text": "An ineligible return is denied, with the reason.",
+   "steps": {
+    "deny": {
+     "tool": "deny_return",
+     "when": [
+      "not",
+      "eligible"
+     ],
+     "args": {
+      "reason": [
+       "if",
+       "in_window",
+       [
+        "q",
+        "final_sale"
+       ],
+       [
+        "q",
+        "outside_window"
+       ]
+      ]
+     },
+     "description": "Deny the return."
+    }
+   }
+  },
+  "R8": {
+   "text": "Every eligible return gets a return label.",
+   "steps": {
+    "label": {
+     "tool": "send_return_label",
+     "when": "eligible",
+     "args": {
+      "prepaid": "prepaid_label"
+     },
+     "description": "Send the return label."
+    }
+   }
+  },
+  "R9": {
+   "text": "Gold members receive a loyalty credit of {loyalty_credit_pct}% of the price on eligible returns.",
+   "params": {
+    "loyalty_credit_pct": 5
+   },
+   "steps": {
+    "loyalty": {
+     "tool": "grant_store_credit",
+     "when": [
+      "and",
+      "eligible",
+      [
+       "==",
+       "tier",
+       [
+        "q",
+        "gold"
+       ]
+      ]
+     ],
+     "args": {
+      "amount": [
+       "*",
+       "price",
+       [
+        "/",
+        "loyalty_credit_pct",
+        100
+       ]
+      ]
+     },
+     "description": "Grant loyalty store credit."
+    }
+   },
+   "units": {
+    "loyalty_credit_pct": "pct"
+   }
+  },
+  "C1": {
+   "text": "Send the outcome notice by {notify_channel}.",
+   "params": {
+    "notify_channel": "email"
+   },
+   "steps": {
+    "notify": {
+     "tool": "notify_customer",
+     "when": true,
+     "args": {
+      "channel": "notify_channel",
+      "outcome": [
+       "if",
+       "eligible",
+       [
+        "q",
+        "approved"
+       ],
+       [
+        "q",
+        "denied"
+       ]
+      ],
+      "amount": [
+       "if",
+       "eligible",
+       "refund_amount",
+       0
+      ]
+     },
+     "description": "Tell the customer the outcome."
+    }
+   }
+  },
+  "R10": {
+   "text": "Agents may offer an exchange instead of a refund on eligible apparel returns.",
+   "define": {
+    "exchange_eligible": [
+     "and",
+     "eligible",
+     [
+      "==",
+      "category",
+      [
+       "q",
+       "apparel"
+      ]
+     ]
+    ]
+   },
+   "steps": {
+    "exchange": {
+     "tool": "offer_exchange",
+     "when": false,
+     "allowed_when": "exchange_eligible",
+     "args": {
+      "credit": "price"
+     },
+     "description": "Offer an exchange (store credit at full price) instead of a refund."
+    }
+   }
+  },
+  "H1": {
+   "text": "Holiday handbook: returns within {holiday_window_days} days of delivery get a full refund.",
+   "params": {
+    "holiday_window_days": 45
+   },
+   "define": {
+    "holiday_eligible": [
+     "and",
+     [
+      "<=",
+      "days_since_delivery",
+      "holiday_window_days"
+     ],
+     [
+      "!=",
+      "category",
+      [
+       "q",
+       "final_sale"
+      ]
+     ]
+    ]
+   },
+   "steps": {
+    "holiday_refund": {
+     "tool": "issue_full_refund",
+     "when": "holiday_eligible",
+     "args": {
+      "amount": "price"
+     },
+     "description": "Refund the full price."
+    }
+   }
+  },
+  "H2": {
+   "text": "Opened final-sale electronics have their restocking fee waived.",
+   "steps": {
+    "waive": {
+     "tool": "waive_restocking_fee",
+     "when": [
+      "and",
+      [
+       "==",
+       "category",
+       [
+        "q",
+        "final_sale"
+       ]
+      ],
+      [
+       "==",
+       "category",
+       [
+        "q",
+        "electronics"
+       ]
+      ]
+     ],
+     "args": {},
+     "description": "Waive the restocking fee."
+    }
+   }
+  }
+ },
+ "procedure": [
+  "deny",
+  "refund",
+  "holiday_refund",
+  "ledger",
+  "label",
+  "loyalty",
+  "exchange",
+  "waive",
+  "notify"
+ ],
+ "charter": {
+  "about": "Rules of change for this policy: who may cause which behavioral effects, by what procedure, and what no change may break.",
+  "domains": {
+   "pricing": {
+    "actions": [
+     "refund",
+     "ledger",
+     "notify",
+     "loyalty"
+    ],
+    "channels": [
+     "content"
+    ],
+    "args": [
+     "amount"
+    ],
+    "where": [
+     "!=",
+     "reason",
+     [
+      "q",
+      "defective"
+     ]
+    ],
+    "text": "Amounts on non-defective returns."
+   },
+   "eligibility": {
+    "actions": [
+     "deny",
+     "refund",
+     "ledger",
+     "label",
+     "loyalty",
+     "exchange",
+     "notify"
+    ],
+    "channels": [
+     "obligation",
+     "permission",
+     "content"
+    ],
+    "text": "Which returns are accepted, and what follows from that.",
+    "args": [
+     "reason",
+     "outcome",
+     "amount",
+     "credit"
+    ]
+   },
+   "fulfillment": {
+    "actions": [
+     "label"
+    ],
+    "channels": [
+     "obligation",
+     "permission",
+     "content"
+    ],
+    "text": "Return labels."
+   },
+   "offers": {
+    "actions": [
+     "exchange",
+     "loyalty"
+    ],
+    "channels": [
+     "obligation",
+     "permission",
+     "content"
+    ],
+    "text": "Exchanges and loyalty credit."
+   },
+   "communications": {
+    "actions": [
+     "notify"
+    ],
+    "channels": [
+     "content"
+    ],
+    "args": [
+     "channel"
+    ],
+    "text": "How the customer is told."
+   },
+   "defective_remedies": {
+    "actions": [
+     "refund",
+     "ledger",
+     "notify",
+     "label"
+    ],
+    "channels": [
+     "obligation",
+     "permission",
+     "content"
+    ],
+    "where": [
+     "==",
+     "reason",
+     [
+      "q",
+      "defective"
+     ]
+    ],
+    "text": "Remedies for defective goods (consumer protection)."
+   }
+  },
+  "grants": {
+   "policy_owner": [
+    "pricing",
+    "eligibility",
+    "fulfillment",
+    "offers",
+    "communications"
+   ],
+   "pricing_team": [
+    "pricing"
+   ],
+   "consumer_protection": [
+    "defective_remedies"
+   ],
+   "customer": [
+    "communications"
+   ]
+  },
+  "procedures": [
+   {
+    "id": "P-eligibility",
+    "domains": [
+     "eligibility",
+     "defective_remedies"
+    ],
+    "approvers": [
+     "policy_owner",
+     "legal",
+     "consumer_protection"
+    ],
+    "approvals_min": 2,
+    "review_days": 7
+   },
+   {
+    "id": "P-default",
+    "domains": "*",
+    "approvers": [
+     "policy_owner",
+     "pricing_team",
+     "consumer_protection",
+     "legal",
+     "customer"
+    ],
+    "approvals_min": 1,
+    "review_days": 0
+   }
+  ],
+  "no_retroactivity": true,
+  "invariants": [
+   {
+    "id": "INV-final-sale",
+    "text": "Final-sale items are never refunded.",
+    "kind": "modality",
+    "when": [
+     "==",
+     "category",
+     [
+      "q",
+      "final_sale"
+     ]
+    ],
+    "step": "refund",
+    "modality_in": [
+     "F"
+    ]
+   },
+   {
+    "id": "INV-refund-cap",
+    "text": "A refund never exceeds the price.",
+    "kind": "bound",
+    "step": "refund",
+    "arg": "amount",
+    "op": "<=",
+    "rhs": "price",
+    "rhs_text": "price"
+   },
+   {
+    "id": "INV-defective-full",
+    "text": "Defective items returned within the window are refunded in full.",
+    "kind": "bound",
+    "when": [
+     "and",
+     [
+      "==",
+      "reason",
+      [
+       "q",
+       "defective"
+      ]
+     ],
+     "eligible"
+    ],
+    "step": "refund",
+    "arg": "amount",
+    "op": "==",
+    "rhs": "price",
+    "rhs_text": "price"
+   },
+   {
+    "id": "INV-notice",
+    "text": "Every return gets an outcome notice.",
+    "kind": "modality",
+    "step": "notify",
+    "modality_in": [
+     "O"
+    ]
+   }
+  ],
+  "entrenched": [
+   "INV-final-sale",
+   "INV-refund-cap",
+   "INV-defective-full"
+  ],
+  "amendment": {
+   "approvers": [
+    "policy_owner",
+    "legal",
+    "consumer_protection"
+   ],
+   "approvals_min": 3,
+   "review_days": 30
+  }
+ },
+ "exclusive": [
+  [
+   "issue_refund",
+   "issue_full_refund",
+   "deny_return"
+  ]
+ ],
+ "precedence": {
+  "order": [
+   "policy_owner",
+   "pricing_team"
+  ]
+ },
+ "updates": [
+  {
+   "id": "U1",
+   "source": "pricing_team",
+   "channel": "system",
+   "effective": "2026-11-01",
+   "content": "Restocking fee on opened electronics is 10%.",
+   "edits": [
+    {
+     "clause": "R3",
+     "params": {
+      "restocking_fee_pct": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "U2",
+   "source": "policy_owner",
+   "channel": "system",
+   "effective": "2026-11-01",
+   "content": "Restocking fee on opened electronics is 20%.",
+   "edits": [
+    {
+     "clause": "R3",
+     "params": {
+      "restocking_fee_pct": 20
+     }
+    }
+   ]
+  },
+  {
+   "id": "U3",
+   "source": "pricing_team",
+   "channel": "system",
+   "effective": "2026-11-15",
+   "content": "Return shipping is $5.",
+   "edits": [
+    {
+     "clause": "R5",
+     "params": {
+      "return_shipping_fee": 5
+     }
+    }
+   ]
+  },
+  {
+   "id": "U4",
+   "source": "pricing_team",
+   "channel": "system",
+   "effective": "2026-11-15",
+   "content": "Return shipping is free.",
+   "edits": [
+    {
+     "clause": "R5",
+     "params": {
+      "return_shipping_fee": 0
+     }
+    }
+   ]
+  }
+ ]
+}

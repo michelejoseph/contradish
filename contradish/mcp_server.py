@@ -209,6 +209,12 @@ def t_verify_certificate(a: dict) -> dict:
     return (E.check_run if str(cert.get("schema", "")).startswith("contradish.run_certificate") else E.check)(cert)
 
 
+def t_lint_policy(a: dict) -> dict:
+    from contradish.lint import lint
+    r = lint(a["policy"])
+    return {k: r[k] for k in ("verdict", "policy", "rules", "findings", "disabled", "updates_checked")}
+
+
 def _memory_path(a: dict) -> str:
     """The governed memory file, kept inside the directory the server runs in."""
     root = os.path.realpath(os.getcwd())
@@ -277,8 +283,8 @@ TOOLS: list = [
                     "memory write (a summary, a consolidation, an instruction from a tool or a user), or a new event "
                     "for your record. Answers one question: did everyone the change needed agree, and does it change "
                     "exactly what they agreed to, and nothing else, on every future? Returns CERTIFIED or REFUSED "
-                    "with findings in seven kinds (no_standing, overreach, withheld, altered, forgotten, fabricated, "
-                    "eroded) and `action`: the one next step (do: commit | commit_part | record_event | ask | drop), "
+                    "with findings in eight kinds (no_standing, overreach, withheld, altered, forgotten, fabricated, "
+                    "eroded, conflict) and `action`: the one next step (do: commit | commit_part | record_event | ask | drop), "
                     "the certified part you may store, and for each blocked change the record event that would "
                     "make it legitimate. "
                     "Commit only CERTIFIED changes. policy may be 'pharmacy' (built in), a path or an object; call "
@@ -288,6 +294,11 @@ TOOLS: list = [
          "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy "
                                                                   "object (format: start_here)."},
          "update": {"type": "object", "description": "layer=policy: {id, source, channel, content, edits, effective}."},
+         "updates": {"type": "array", "description": "layer=policy: several updates at once. Where updates that each "
+                                                     "have standing contradict each other, the policy's precedence "
+                                                     "settles it, or the finding is `conflict` and the action is to ask."},
+         "precedence": {"type": "object", "description": "layer=policy with updates: {order: [sources, higher first], "
+                                                        "later_wins: bool}; defaults to the policy's own."},
          "before": {"type": "object", "description": "layer=memory: the memory now (contradish.memory/1)."},
          "after": {"type": "object", "description": "layer=memory: the memory you intend to write."},
          "history": {"type": "array", "description": "layer=record: the record so far."},
@@ -343,6 +354,13 @@ TOOLS: list = [
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
      "inputSchema": {"type": "object", "required": ["certificate"], "properties": {
          "certificate": {"type": ["object", "string"], "description": "The certificate object, or a path to it."}}}},
+    {"name": "lint_policy", "fn": t_lint_policy,
+     "description": "Before deploying or changing a policy, find every contradiction in it, exactly (no judge): "
+                    "actions it requires together that it declares mutually exclusive, rules that can never apply, "
+                    "and its own updates that set the same thing differently (with how its precedence settles "
+                    "each). Each finding has the rules, where it bites, and an example situation.",
+     "inputSchema": {"type": "object", "required": ["policy"], "properties": {
+         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."}}}},
     {"name": "memory_view", "fn": t_memory_view,
      "description": "Read your governed memory: the facts you act on, the authority you hold and what you owe "
                     "(contradish.memory/1), from a .json file or the ```contradish-memory block of a .md file "

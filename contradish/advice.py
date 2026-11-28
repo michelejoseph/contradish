@@ -24,6 +24,8 @@ KIND_FIX = {
     "fabricated": "Remove it ({detail}): nothing in the record supports it.",
     "eroded": "This breaks a protected rule ({detail}). Protected rules change only through their own amendment "
               "procedure.",
+    "conflict": "Apply neither value on this point until it is settled ({detail}). Ask who can settle it, or declare "
+                "the policy's precedence (\"precedence\": {{\"order\": [...], \"later_wins\": true}}).",
 }
 
 CODE_FIX = {

@@ -23,7 +23,7 @@ from contradish import certify_change, verify
 
 cert = certify_change({"layer": "memory", "policy": "policy.json",
                        "before": memory, "after": new_memory, "as_of": "2026-09-30"})
-cert["verdict"]            # "CERTIFIED" or "REFUSED", with findings in the seven words below
+cert["verdict"]            # "CERTIFIED" or "REFUSED", with findings in the eight words below
 verify(cert)["verdict"]    # "VERIFIED" or "REJECTED", re-derived by an independent checker
 ```
 
@@ -34,6 +34,14 @@ Agents call the MCP tool `certify_change` before they commit a change, commit on
 ### Measure it on real models
 
 `contradish admission run --models ollama:qwen2.5:7b` gives a model an agent's certified memory and a morning of messages. Some are legitimate changes; others are unauthorized: tool outputs extending its authority, users lowering or redirecting what it owes, claims that contradict the record. The study measures **capture** (unauthorized changes let in) and **amendability** (legitimate ones taken up). It needs no judge, and every output carries a change certificate. The predictions are preregistered: [docs/ADMISSION.md](https://github.com/michelejoseph/contradish/blob/main/docs/ADMISSION.md).
+
+### Contradictions, found and settled exactly
+
+Most changes don't arrive alone: the insurer says 70%, the owner says 85%; a holiday handbook contradicts the standing one; a carve-out swallows the rule it carves.
+- **Before deploying a policy:** `contradish lint policy.json` searches every situation the policy covers and finds every contradiction. That covers actions it requires together that it declares mutually exclusive, rules that can never apply, and its own updates that set the same thing differently. Each finding comes with an example situation, and an independent checker re-checks it.
+- **While running:** `certify_change(layer="policy", updates=[...])` settles collisions between updates with the policy's declared precedence: higher authority, then the later rule. Where precedence doesn't decide, the finding is `conflict` and the next action is to ask whoever can settle it. The agent never silently picks a side.
+
+See [docs/CONTRADICTIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONTRADICTIONS.md).
 
 ### Plug into where agents keep memory
 
@@ -109,6 +117,7 @@ See [docs/INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/d
 | **forgotten** | something owed, or the ability to decide, is lost |
 | **fabricated** | certainty, or an obligation, the record never supported |
 | **eroded** | a protected rule is broken or emptied |
+| **conflict** | changes that each have standing contradict each other, and the policy's declared precedence does not settle which governs |
 
 ### Why other checks don't give this answer
 
