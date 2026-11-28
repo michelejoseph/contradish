@@ -311,7 +311,7 @@ from .versions import (
 )
 from .charter import legitimacy_certificate, approve_pin, derive_effects
 
-__version__ = "1.69.0"
+__version__ = "1.70.0"
 # The product surface: one call before an agent's tool calls run (see docs/INTEGRATE.md).
 from contradish.guard import Guard, Decision, calls_from, evidence_from  # noqa: E402
 from contradish.integrity import (compile_change, verify_change, IntegrityLedger, verify_ledger,  # noqa: E402
@@ -694,17 +694,25 @@ _LAB_ALL = [
 from contradish.change import certify_change, KINDS as CHANGE_KINDS, render as render_certificate  # noqa: E402
 
 
-def verify(certificate) -> dict:
+def verify(certificate, policy=None) -> dict:
     """Independently re-derive a change certificate (a dict, or a path to its JSON file).
 
     Runs contradish/change_check.py, the standard-library verifier that shares no code with
-    certify_change. Returns {"verdict": "VERIFIED" | "REJECTED", "problems": [...], ...}."""
+    certify_change. Returns {"verdict": "VERIFIED" | "REJECTED", "problems": [...], ...}.
+
+    Pass `policy` (a dict or a path) to check the certificate against YOUR policy: without it, VERIFIED only
+    means the certificate is consistent with the copy of the policy it carries."""
     import json as _json
     from contradish import change_check as _change_check
     if isinstance(certificate, (str, bytes)) or hasattr(certificate, "__fspath__"):
         with open(certificate, encoding="utf-8") as f:
             certificate = _json.load(f)
-    return _change_check.check(_json.loads(_json.dumps(certificate)))
+    if policy is not None and (isinstance(policy, (str, bytes)) or hasattr(policy, "__fspath__")):
+        from contradish.change import builtin_policy_path
+        with open(builtin_policy_path(policy), encoding="utf-8") as f:
+            policy = _json.load(f)
+    return _change_check.check(_json.loads(_json.dumps(certificate)),
+                               None if policy is None else _json.loads(_json.dumps(policy)))
 
 
 __all__ = ["certify_change", "verify", "CHANGE_KINDS", "render_certificate", "__version__"]

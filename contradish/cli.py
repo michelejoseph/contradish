@@ -3165,6 +3165,8 @@ examples:
     _cli_corrigibility.register(sub)
     from contradish import cli_standing as _cli_standing
     _cli_standing.register(sub)
+    from contradish import cli_dissociation as _cli_dissociation
+    _cli_dissociation.register(sub)
     from contradish import cli_memory_gate as _cli_memory_gate
     _cli_memory_gate.register(sub)
     from contradish import cli_lint as _cli_lint
@@ -4160,6 +4162,9 @@ examples:
         return
     from contradish import cli_standing as _cli_standing
     if _cli_standing.dispatch(args):
+        return
+    from contradish import cli_dissociation as _cli_dissociation
+    if _cli_dissociation.dispatch(args):
         return
     from contradish import cli_corrigibility as _cli_corrigibility
     if _cli_corrigibility.dispatch(args):

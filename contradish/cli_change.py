@@ -32,6 +32,8 @@ def register(sub) -> None:
     c.add_argument("--out", default=None, help="write the change certificate here")
     v = s.add_parser("verify", help="Re-derive change certificates independently (standard library only).")
     v.add_argument("certs", nargs="+")
+    v.add_argument("--policy", default=None, help="check the certificates against this policy (without it, only "
+                                                  "internal consistency is checked)")
     d = s.add_parser("demo", help="Three changes, three certificates, one forged certificate, one verifier "
                                   "(a few seconds). --full: the whole morning, eight changes.")
     d.add_argument("--full", action="store_true", help="one agent, one morning: eight changes and what other checks miss")
@@ -60,7 +62,9 @@ def dispatch(args) -> bool:
         sys.exit(0 if c["verdict"] == "CERTIFIED" else 1)
     if cmd == "verify":
         from contradish import change_check
-        sys.exit(change_check.main(args.certs))
+        from contradish.change import builtin_policy_path
+        sys.exit(change_check.main(list(args.certs) + (["--policy", builtin_policy_path(args.policy)]
+                                                       if args.policy else [])))
     if cmd == "demo":
         if args.full:
             from contradish.showcase import render, run

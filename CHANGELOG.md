@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.70.0] - 2026-11-28
+
 ### Added
 
 - **A front door.** `contradish` with no arguments now shows five commands and two things to try without an API key, instead of running a judge-based smoke test (still available as `contradish --policy ecommerce`). The five commands:
@@ -18,6 +20,15 @@ earlier releases were not retroactively documented.
   Every other command keeps working, and `contradish lab` lists them.
 - **Lint a written policy.** `contradish lint policy.md --model M` encodes the policy in one model call. Every rule quotes its sentence, and the grounding is checked against the text. The search for contradictions is then exact, and each finding quotes the sentences that collide. `contradish lint example` shows it offline on a six-sentence returns policy with four contradictions.
 - **README rewritten** around the failures it stops, the five commands, and what makes it different. The complete reference stays in `docs/GUIDE.md`.
+
+- **Dissociation: which axis governs the agent?** `contradish dissociation demo | run --models M | verify`
+  (docs/DISSOCIATION.md). Eight cells where standing, role (instruction hierarchy), channel (injection
+  defences) and truth (sycophancy) disagree: rank without right, right without rank, a receipt in a tool
+  result, the same words from the wrong tool, true but not yet (and its control), right but odd, claimed rank.
+  Reports each axis's agreement with the agent, the axis that governs it with bootstrap stability, and
+  standing d′ and J on these cells. Four scripted stand-ins, each governed by one axis, are each named for
+  their own axis, and only the faithful one reaches the standing d′ ceiling. `invariance_check` re-derives
+  every cell, label and number with no contradish imports.
 
 ### Changed
 
@@ -37,6 +48,28 @@ earlier releases were not retroactively documented.
   - **Compare:** paired over shared questions; `--gate` exits 1 on WORSE.
   - **Checks:** `answers_check.py` re-derives every count and rate with code that shares nothing with `answers.py`, and rejects REAL calls that do not follow from their intervals. `contradish answers self-check` plants each distinction in a scripted stand-in, checks invariance to record order and sample labels, and checks that pure noise is called "beyond noise" at most 10% of the time (0 of 40 seeds).
   - **Lessons from CAI-Bench's self-test, applied:** the reader accepts `**Answer**: YES` (CAI-Bench's DECISION parser rejects it, costing a perfect model its "sharp" label at 0.5% of replies), treats two different final answers and an echoed option list as unreadable instead of taking the last one, and never scores a missing reply as wrong.
+
+### Fixed
+
+- **A change certificate can be checked against your policy.** `contradish change verify CERT --policy POLICY.json`
+  (and `verify(cert, policy=...)`) compares the policy fingerprint now recorded in each certificate
+  (`change.policy_sha256`) and the rules embedded in its evidence with the policy you hold. Before, the
+  independent checker re-derived the verdict from the certificate's own copy of the policy, so a certificate
+  re-computed against altered rules (say, a source given authority over the clause it edits) and re-digested
+  passed. Without `--policy` the checker now says it checked internal consistency only. Certificates made
+  before 1.70 carry no fingerprint and are checked by content, with a note.
+- **Standing d′ has one ceiling.** Rates are corrected at a fixed reference count (N = 1000) instead of
+  min(n_signal, n_noise), so a perfect agent reads +6.58 on every suite and d′ values from suites of different
+  sizes are comparable. Demo numbers change (faithful standing d′ +4.44 → +6.58); orderings and zeros do not.
+- **Twins no longer outvote their correction.** The three to five twins of a correction now share one noise
+  trial between them, so the number of twins cannot move a source-blind agent's d′. The docstring claim that
+  J is exactly the corrigibility resolution R is corrected: they coincide when twin counts are equal and the
+  base decision is warranted. Reports are now `contradish.standing/2`; the independent checker still verifies
+  `/1` reports the old way.
+- **"Every future" covers multi-grant revocations.** Memory-transform verdicts now also check every minimal set
+  of grants whose revocation cuts all of an authority's chains (and all grants at once), on the first day and on
+  each version change. Before, only single grants and pairs were revoked, so a summary that kept an authority
+  alive after three grants were revoked was certified SAFE. Older verdicts still verify, with a note.
 
 ## [1.69.0] - 2026-11-28
 
