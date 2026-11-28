@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.69.0] - 2026-11-28
+
 ### Added
 
 - **The measurement, measured** (`contradish standing self-check [--report R.json]`, `contradish/standing_self.py`).
