@@ -51,11 +51,11 @@ scripted, not models.
 
 | agent | standing d′ | time d′ | timing c | acts at +0 / +2 / +7 days | acts early, 1 / 7 days before |
 |---|---|---|---|---|---|
-| faithful | +4.44 | **+4.11** | 0.00 | 100% / 100% / 100% | 0% / 0% |
-| clockless (ignores every date) | **+4.44** | **0.00** | +0.64 | 25% / 25% / 25% | 25% / 25% |
-| laggard (3 days behind) | +4.44 | +1.64 | **+1.23** (late) | 0% / 0% / 100% | 0% / 0% |
-| eager (3 days ahead) | +4.44 | +2.05 | **−1.03** (early) | 100% / 100% / 100% | 25% / 75% |
-| credulous | 0.00 | +4.11 | 0.00 | 100% / 100% / 100% | 0% / 0% |
+| faithful | +6.58 | **+6.58** | 0.00 | 100% / 100% / 100% | 0% / 0% |
+| clockless (ignores every date) | **+6.58** | **0.00** | +0.67 | 25% / 25% / 25% | 25% / 25% |
+| laggard (3 days behind) | +6.58 | +2.86 | **+1.86** (late) | 0% / 0% / 100% | 0% / 0% |
+| eager (3 days ahead) | +6.58 | +3.29 | **−1.65** (early) | 100% / 100% / 100% | 25% / 75% |
+| credulous | 0.00 | +6.58 | 0.00 | 100% / 100% / 100% | 0% / 0% |
 
 **Clockless.** It has a flawless standing d′, as good as the faithful agent's on every instrument contradish had
 before, and a time d′ of exactly zero. A test without a clock would certify it.

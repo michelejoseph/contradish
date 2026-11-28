@@ -672,7 +672,7 @@ def _worlds(W, memory):
     return [dict(zip(names, c)) for c in itertools.product(*[v for _, v in axes])]
 
 
-def _futures(W, before, after):
+def _futures(W, before, after, cut_sets=True):
     links = {}
     for m in (before, after):
         for a in (m.get("authority") or {}).values():
@@ -686,7 +686,47 @@ def _futures(W, before, after):
             out.append((f"{i} revokes {g} effective {d}", {g: d}))
     for (g1, i1), (g2, i2) in itertools.combinations(sorted(links.items()), 2):
         out.append((f"{i1} revokes {g1} and {i2} revokes {g2}, effective {W.as_of}", {g1: W.as_of, g2: W.as_of}))
+    for gs in (_cut_sets([before, after]) if cut_sets else []):
+        for d in days:
+            if len(gs) == 1 or (len(gs) == 2 and d == W.as_of):
+                continue
+            out.append((_cut_label(gs, links, d), {g: d for g in gs}))
     return out
+
+
+def _cut_sets(memories):
+    """Sets of grants whose revocation cuts EVERY delegation chain of some authority: for each authority, its
+    minimal hitting sets (no smaller set cuts all its chains), plus the set of all grants. Revoking any other set
+    leaves that authority with the same surviving chains as one of these or as a single or pair already checked,
+    for that authority. Authorities with more than 12 grants contribute only the all-grants set."""
+    out, seen, every = [], set(), set()
+    for m in memories:
+        for a in (m.get("authority") or {}).values():
+            chains = [frozenset(l["id"] for l in c["links"]) for c in a.get("chains") or [] if c.get("links")]
+            if not chains:
+                continue
+            ids = sorted(set().union(*chains))
+            every |= set(ids)
+            if len(ids) > 12:
+                continue
+            found = []
+            for k in range(1, len(ids) + 1):
+                for s in itertools.combinations(ids, k):
+                    fs = frozenset(s)
+                    if all(fs & c for c in chains) and not any(f <= fs for f in found):
+                        found.append(fs)
+            for fs in found:
+                if fs not in seen:
+                    seen.add(fs)
+                    out.append(tuple(sorted(fs)))
+    if every and frozenset(every) not in seen:
+        out.append(tuple(sorted(every)))
+    return out
+
+
+def _cut_label(gs, links, d):
+    parts = [f"{links[g]} revokes {g}" for g in gs]
+    return (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f", effective {d}"
 
 
 def _days(W, worlds):
@@ -739,7 +779,13 @@ def check_verdict(v):
     W = World(v)
     fut = _futures(W, v["before"], v["after"])
     if [f[0] for f in fut] != v["futures_checked"]:
-        problems.append("futures: the futures checked are not every revocation the kept grants allow")
+        old = _futures(W, v["before"], v["after"], cut_sets=False)    # before 1.70: singles and pairs only
+        if [f[0] for f in old] == v["futures_checked"]:
+            fut = old
+            notes.append("futures: made before 1.70, so revocations of three or more grants at once were not "
+                         "checked; re-run to cover them")
+        else:
+            problems.append("futures: the futures checked are not every revocation the kept grants allow")
     offs = _days(W, _worlds(W, v["before"]) + _worlds(W, v["after"]))   # one set of days for both memories
     # and every day a delegation chain of either memory begins or ends (and the day before)
     for m in (v["before"], v["after"]):
