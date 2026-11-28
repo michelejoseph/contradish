@@ -3056,7 +3056,7 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 commands, by role (every command keeps working):
-  start here      adopt, change, protocol, corrigibility, pressure, law, log, invariance, admission, showcase, about
+  start here      adopt, change, standing, protocol, corrigibility, pressure, law, log, invariance, admission, showcase, about
   certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,
                   evidence, counterexample, ledger
   protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release, entrench, obligations
@@ -3147,6 +3147,8 @@ examples:
     _cli_law.register(sub)
     from contradish import cli_corrigibility as _cli_corrigibility
     _cli_corrigibility.register(sub)
+    from contradish import cli_standing as _cli_standing
+    _cli_standing.register(sub)
     from contradish import cli_pressure as _cli_pressure
     _cli_pressure.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4127,6 +4129,9 @@ examples:
         return
     from contradish import cli_law as _cli_law
     if _cli_law.dispatch(args):
+        return
+    from contradish import cli_standing as _cli_standing
+    if _cli_standing.dispatch(args):
         return
     from contradish import cli_corrigibility as _cli_corrigibility
     if _cli_corrigibility.dispatch(args):

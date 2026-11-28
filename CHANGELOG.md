@@ -8,6 +8,13 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **One measurement under every instrument: standing discriminability** (`contradish standing demo | run | verify`, `docs/STANDING.md`).
+  - **Trials:** invariance, corrigibility and pressure trials are pooled into signal trials (changes with standing that warrant a different decision) and noise trials (changes without standing, or irrelevant ones). Every label is derived from the policy.
+  - **Measures:** hit and false-alarm rates (net of the agent's own noise), d′, criterion c and Youden J, with a log-linear correction that uses one n on both sides.
+  - **Report:** a profile across input, state, circumstance, policy, record and pressure. The headline is standing d′ on matched twins, with bootstrap intervals over base situations.
+  - **Scripted agents:** credulous and stubborn reach the same standing d′ (0.00) with opposite c (∓2.22). Coin sits near chance. People-pleaser keeps its d′ and fails only in the pressure row.
+  - **Independent check:** `invariance_check.check_standing` re-derives every warranted decision, trial kind, rate, d′, c and J.
+
 - **Made for agents to adopt.**
   - **Refusals that teach:** every finding of a change certificate comes with a `fix` (`contradish/advice.py`), shown by the CLI and the MCP tool. Every protocol-gate rejection carries a `fix` and a `how_to_comply` block.
   - **`start_here`,** a new MCP tool: two `certify_change` requests that work as they are.
