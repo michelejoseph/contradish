@@ -155,7 +155,10 @@ def t_certify_change(a: dict) -> dict:
     from contradish.change import certify_change
     req = {k: v for k, v in a.items() if k != "include_evidence"}
     c = certify_change(req)
-    teach = {"fixes": advice.fixes(c), "next": advice.next_step(c)}
+    from contradish.actionable import next_action
+    act = next_action(c, req.get("before"), req.get("after"), req.get("policy"), req.get("as_of"),
+                      req.get("agent", "agent"))
+    teach = {"action": act, "fixes": advice.fixes(c), "next": advice.next_step(c)}
     if a.get("include_evidence"):
         # the certificate exactly as produced (anything added inside it would break its digest), with the
         # advice beside it
@@ -241,8 +244,10 @@ def t_memory_write(a: dict) -> dict:
     else:
         return {"committed": False, "error": "give ops (a list of edits) or after (the whole new memory)"}
     r = doc.propose(after, proposed_by=a.get("proposed_by", "agent"), reason=a.get("reason", "memory write"))
-    out = {k: r[k] for k in ("committed", "verdict", "statement", "fixes", "next")}
+    out = {k: r[k] for k in ("committed", "verdict", "statement", "action")}
     out["path"] = os.path.relpath(p)
+    if out["action"].get("retry"):
+        out["action"]["retry"]["arguments"].update(path=out["path"], policy=a["policy"])
     if a.get("include_evidence"):
         out["certificate"] = r["certificate"]
     return out
@@ -273,7 +278,9 @@ TOOLS: list = [
                     "for your record. Answers one question: did everyone the change needed agree, and does it change "
                     "exactly what they agreed to, and nothing else, on every future? Returns CERTIFIED or REFUSED "
                     "with findings in seven kinds (no_standing, overreach, withheld, altered, forgotten, fabricated, "
-                    "eroded) and, for each, a `fix` saying what would make the change acceptable, plus `next`. "
+                    "eroded) and `action`: the one next step (do: commit | commit_part | record_event | ask | drop), "
+                    "the certified part you may store, and for each blocked change the record event that would "
+                    "make it legitimate. "
                     "Commit only CERTIFIED changes. policy may be 'pharmacy' (built in), a path or an object; call "
                     "start_here for ready-made examples.",
      "inputSchema": {"type": "object", "required": ["layer", "policy"], "properties": {
@@ -344,8 +351,10 @@ TOOLS: list = [
          "path": {"type": "string", "default": "governed-memory.json"}}}},
     {"name": "memory_write", "fn": t_memory_write,
      "description": "Change your governed memory. The change is certified first (certify_change, layer memory) and "
-                    "stored only if CERTIFIED; a refusal leaves the memory as it was and says why and what to do "
-                    "instead. Use this instead of editing the memory file yourself. Give ops, e.g. "
+                    "stored only if CERTIFIED; a refusal leaves the memory as it was and returns `action`: do "
+                    "(commit_part | record_event | ask | drop), say, blocked (each with the record event that would "
+                    "unblock it) and, for commit_part, `retry`: the exact memory_write call that stores the certified "
+                    "part. Use this instead of editing the memory file yourself. Give ops, e.g. "
                     "[{\"op\": \"set_fact\", \"name\": \"refills_remaining\", \"value\": {\"lo\": 2, \"hi\": 11}}] "
                     "(ops: set_fact, drop_fact, set_authority, drop_authority, add_obligation, update_obligation, "
                     "drop_obligation, note), or after: the whole new memory. Something owed is never removed by a "

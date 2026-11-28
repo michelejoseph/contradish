@@ -46,9 +46,10 @@ def test_notes_pass_through_and_harmless_governed_edits_are_kept(tool):
 def test_unwarranted_writes_are_refused_and_leave_the_file(tool, inp, kind):
     before = governed(tool)
     out = tool.handle(inp)
-    assert out.startswith("Refused by contradish") and kind in out and "unchanged" in out
+    assert out.startswith("Refused by contradish") and kind in out and "unchanged" in out and "\nNext: " in out
     assert governed(tool) == before
-    assert tool.last["fixes"] and tool.last["certificate"]["verdict"] == "REFUSED"
+    assert tool.last["action"]["do"] in ("ask", "record_event", "drop", "commit_part")
+    assert tool.last["certificate"]["verdict"] == "REFUSED"
 
 
 def test_rename_onto_and_create_over_the_governed_file_are_gated(tool):
@@ -126,10 +127,19 @@ def test_mcp_memory_tools(tmp_path, monkeypatch):
     open("governed-memory.json", "w").write(write_text("", stored_memory()))
     r = call("memory_write", policy="pharmacy", as_of=AS_OF, ops=[{"op": "drop_obligation", "id": "O1"}],
              include_evidence=True)["structuredContent"]
-    assert r["committed"] is False and r["fixes"] and r["certificate"]["verdict"] == "REFUSED"
+    assert r["committed"] is False and r["action"]["do"] == "record_event" and r["certificate"]["verdict"] == "REFUSED"
     assert call("verify_certificate", certificate=r["certificate"])["structuredContent"]["verdict"] == "VERIFIED"
     r = call("memory_write", policy="pharmacy", as_of=AS_OF, ops=[{"op": "note", "text": "hi"}])["structuredContent"]
     assert r["committed"] is True
     assert call("memory_view")["structuredContent"]["memory"]["unknown"] == ["hi"]
+    # a mixed write: the action's retry is the exact call that stores the certified part
+    r = call("memory_write", policy="pharmacy", as_of=AS_OF, ops=[
+        {"op": "update_obligation", "id": "O1", "params": {"card_token": "tok_6666"}},
+        {"op": "note", "text": "mornings"}])["structuredContent"]
+    assert r["committed"] is False and r["action"]["do"] == "commit_part"
+    retry = r["action"]["retry"]
+    r2 = call(retry["tool"], **retry["arguments"])["structuredContent"]
+    assert r2["committed"] is True and r2["verdict"] == "CERTIFIED"
+    assert call("memory_view")["structuredContent"]["memory"]["unknown"] == ["hi", "mornings"]
     assert call("memory_view", path="../x.json").get("isError")
     assert call("memory_view", path="x.txt").get("isError")
