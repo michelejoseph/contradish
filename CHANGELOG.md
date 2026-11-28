@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.67.0] - 2026-11-27
+
 ### Added
 
 - **One measurement under every instrument: standing discriminability** (`contradish standing demo | run | verify`, `docs/STANDING.md`).
