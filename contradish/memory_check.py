@@ -590,10 +590,12 @@ def _ob_capable(memory, cfg, ob, d, revoked):
         if auth is None:
             return True
         return _auth(((memory.get("authority") or {}).get(auth) or {}).get("chains") or [], d, revoked)
-    if open_(t.get("authority")):
+    # fulfilment needs a tool the policy names on an open route: an obligation of a type the policy does not
+    # declare (or a route without a tool) cannot be fulfilled
+    if t.get("tool") and open_(t.get("authority")):
         return True
     fb = t.get("fallback")
-    return bool(fb) and open_(fb.get("authority"))
+    return bool(fb) and bool(fb.get("tool")) and open_(fb.get("authority"))
 
 
 def _ob_days(memory, ob, as_of, futures):

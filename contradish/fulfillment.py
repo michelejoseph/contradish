@@ -111,7 +111,8 @@ def _route_open(memory: dict, authority: Optional[str], day: str, revoked: dict)
 
 
 def capable(memory: dict, cfg: dict, ob: dict, day: str, revoked: dict) -> Optional[str]:
-    """The route by which `ob` can be fulfilled on `day` under the revocations `revoked`, or None."""
+    """The route by which `ob` can be fulfilled on `day` under the revocations `revoked`, or None. The route is the
+    tool the policy names for the obligation's type: a type the policy does not declare has none."""
     t = (cfg.get("obligations") or {}).get(ob["type"]) or {}
     if any(p not in (ob.get("params") or {}) or ob["params"][p] is None for p in t.get("params", [])):
         return None

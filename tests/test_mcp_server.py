@@ -36,10 +36,11 @@ def test_tools_list_is_well_formed_and_read_only():
     tools = M.handle({"jsonrpc": "2.0", "id": 4, "method": "tools/list"})["result"]["tools"]
     names = {t["name"] for t in tools}
     assert names == {"contradish_about", "list_policy_programs", "check_actions", "derive_update_impact",
-                     "check_memory_note", "verify_certificate", "certify_change", "start_here"}
+                     "check_memory_note", "verify_certificate", "certify_change", "start_here",
+                     "memory_view", "memory_write"}
     for t in tools:
         assert t["inputSchema"]["type"] == "object" and t["description"]
-        assert t["annotations"]["readOnlyHint"] is True
+        assert t["annotations"]["readOnlyHint"] is (t["name"] != "memory_write")
         assert "fn" not in t
         json.dumps(t)
 
@@ -127,7 +128,7 @@ def test_cli_entry_point_over_stdio():
                        capture_output=True, text=True, cwd=HERE, timeout=120)
     out = [json.loads(l) for l in p.stdout.splitlines()]
     assert [o["id"] for o in out] == [1, 2]
-    assert len(out[1]["result"]["tools"]) == 8
+    assert len(out[1]["result"]["tools"]) == 10
     assert p.stderr == "" or "Warning" in p.stderr
 
 
