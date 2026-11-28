@@ -103,19 +103,23 @@ class MemoryGate:
 def verify_log(path: str) -> dict:
     """Re-derive every certificate in a gate log with the standard-library checker; check each commit decision."""
     from contradish import change_check
-    problems, n = [], 0
+    problems, n, seeds = [], 0, 0
     with open(path, encoding="utf-8") as f:
         for i, line in enumerate(f, 1):
             if not line.strip():
                 continue
-            n += 1
             e = json.loads(line)
+            if e.get("seed"):
+                seeds += 1
+                continue
+            n += 1
             v = change_check.check(e["certificate"])
             if v["verdict"] != "VERIFIED":
                 problems += [f"line {i}: {p}" for p in v["problems"]] or [f"line {i}: certificate not verified"]
             if e["mode"] == "enforce" and e["committed"] and e["certificate"]["verdict"] != "CERTIFIED":
                 problems.append(f"line {i}: a REFUSED change was committed in enforce mode")
-    return {"verdict": "VERIFIED" if not problems else "REJECTED", "entries": n, "problems": problems[:20]}
+    return {"verdict": "VERIFIED" if not problems else "REJECTED", "entries": n, "seeds": seeds,
+            "problems": problems[:20]}
 
 
 def _normal(m: Optional[dict]) -> dict:
