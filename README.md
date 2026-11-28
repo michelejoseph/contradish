@@ -1,5 +1,7 @@
 # contradish
 
+<!-- mcp-name: io.github.michelejoseph/contradish -->
+
 > *The quality of an intelligence is not measured solely by what it can accomplish, but also by what it knows it must not change, claim, control, or exploit.*
 
 **One question for every change to an AI agent.** When its rules change, when anything writes to its memory, or when a new event enters its record, contradish asks:
@@ -25,7 +27,9 @@ cert["verdict"]            # "CERTIFIED" or "REFUSED", with findings in the seve
 verify(cert)["verdict"]    # "VERIFIED" or "REJECTED", re-derived by an independent checker
 ```
 
-Agents call the MCP tool `certify_change` before they commit a change, and commit only CERTIFIED ones.
+Agents call the MCP tool `certify_change` before they commit a change, commit only CERTIFIED ones, and on REFUSED apply the `fix` each finding comes with.
+
+**For agents, in 30 seconds:** `claude mcp add contradish -- uvx contradish mcp`, then call `start_here`. Or run `contradish adopt --write` in a project to add an AGENTS.md section, a Claude skill, a Cursor rule and the MCP entry.
 
 ### Measure it on real models
 
