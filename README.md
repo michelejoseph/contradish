@@ -89,6 +89,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 |---|---|---|
 | what is checked | one action or one output at a time | the **change**: what it does to every future decision, every date, every revocation |
 | who may change what | usually not modelled | **standing**: an update counts only from a source that governs that rule |
+| why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
 | contradictions | the model picks a side | **found exactly** before deployment; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
 | evidence | a score | a **certificate**, re-checkable by anyone with three standard-library files |
@@ -103,6 +104,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 ## More
 
 - [The guide](https://github.com/michelejoseph/contradish/blob/main/docs/GUIDE.md): every instrument, with commands and results.
+- [Positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md): standing against truth, rank and channel, field by field. [Dissociation](https://github.com/michelejoseph/contradish/blob/main/docs/DISSOCIATION.md): the test that names which of the four governs a model.
 - [Contradictions](https://github.com/michelejoseph/contradish/blob/main/docs/CONTRADICTIONS.md) · [Change certificates](https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md) · [Memory gate](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_GATE.md) · [Measurement](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING.md) · [Time](https://github.com/michelejoseph/contradish/blob/main/docs/TIME.md) · [MCP](https://github.com/michelejoseph/contradish/blob/main/docs/MCP.md)
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
