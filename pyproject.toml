@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contradish"
-version = "1.67.0"
+version = "1.68.0"
 description = "One question for every change to an AI agent: did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future? A judge-free change certificate, CERTIFIED or REFUSED, in seven words (no standing, overreach, withheld, altered, forgotten, fabricated, eroded), re-checkable by an independent standard-library verifier."
 readme = "README.md"
 requires-python = ">=3.9"
