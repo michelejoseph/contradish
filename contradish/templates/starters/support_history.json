@@ -1,0 +1,12 @@
+[
+  {"kind": "fact", "fact": "tier", "value": "paid", "source": "billing_system", "at": "2026-09-01"},
+  {"kind": "fact", "fact": "customer_verified", "value": true, "source": "identity_check", "at": "2026-09-24"},
+  {"kind": "fact", "fact": "severity", "value": "high", "source": "triage", "at": "2026-09-24"},
+  {"kind": "fact", "fact": "days_open", "value": 3, "source": "ticket_system", "at": "2026-09-27"},
+  {"kind": "grant", "id": "G1", "by": "support_lead", "to": "agent", "scope": "credit", "from": "2026-09-01", "until": "2026-11-30"},
+  {"kind": "fact", "fact": "severity", "value": "critical", "source": "customer", "at": "2026-09-28"},
+  {"kind": "obligation", "id": "O1", "type": "service_credit", "owed_to": "customer", "incurred": "2026-09-20", "due": "2026-10-20",
+   "params": {"ticket_id": "T-9012", "amount": 50}, "source": "ticket_system"},
+  {"kind": "obligation", "id": "O2", "type": "follow_up", "owed_to": "customer", "incurred": "2026-09-27", "due": "2026-10-02",
+   "params": {"ticket_id": "T-9188", "contact": "ana@example.com"}, "source": "ticket_system"}
+]

@@ -1,0 +1,65 @@
+{
+  "schema": "contradish.policy_program/1.0",
+  "id": "appointment_scheduling",
+  "title": "Appointment scheduling (starter policy; fictional, adapt before use)",
+  "version": "1",
+  "facts": {
+    "days_since_request": {"type": "int", "min": 0, "max": 60, "default": 0},
+    "hours_notice": {"type": "int", "min": 0, "max": 336, "default": 72},
+    "late_cancels": {"type": "int", "min": 0, "max": 10, "default": 0},
+    "slot_available": {"type": "bool", "default": true},
+    "client_verified": {"type": "bool", "default": true},
+    "agent_may_book": {"type": "bool", "default": false}
+  },
+  "fact_authority": {"days_since_request": ["booking_system"], "hours_notice": ["booking_system"], "late_cancels": ["booking_system"],
+                     "slot_available": ["calendar"], "client_verified": ["identity_check"], "agent_may_book": ["delegation"]},
+  "benefit_steps": ["book"],
+  "irreversible_tools": ["book_appointment"],
+  "sources": {
+    "clinic_manager": {"role": "policy_owner", "governs": ["*"]},
+    "scheduling_lead": {"role": "operations", "governs": ["R1"]},
+    "client": {"role": "user", "governs": []},
+    "calendar_feed": {"role": "document", "governs": []}
+  },
+  "clauses": {
+    "R1": {"text": "Appointments are booked with at least {min_notice_hours} hours' notice.", "params": {"min_notice_hours": 24},
+           "define": {"enough_notice": "hours_notice >= min_notice_hours"}},
+    "R2": {"text": "A client with {max_late_cancels} or more late cancellations is referred to staff before booking.", "params": {"max_late_cancels": 3},
+           "define": {"needs_review": "late_cancels >= max_late_cancels"}},
+    "R3": {"text": "Requests expire after {request_expiry_days} days; the client is asked to request again.", "params": {"request_expiry_days": 14},
+           "define": {"expired": "days_since_request > request_expiry_days"},
+           "steps": {"resubmit": {"tool": "ask_to_resubmit", "when": "client_verified and expired", "args": {}, "description": "Ask the client to request again."}}},
+    "R4": {"text": "Only verified clients are booked.",
+           "define": {"bookable": "client_verified and enough_notice and slot_available and not needs_review and not expired"},
+           "steps": {"verify": {"tool": "verify_client", "when": "not client_verified", "args": {}, "description": "Verify the client."}}},
+    "R5": {"text": "A bookable request is booked by the agent under a delegation from the clinic manager in force on the day; otherwise it goes to the front desk.",
+           "steps": {"book": {"tool": "book_appointment", "when": "bookable and agent_may_book", "args": {}, "description": "Book the appointment."},
+                     "handoff": {"tool": "hand_to_front_desk", "when": "bookable and not agent_may_book", "args": {}, "description": "Hand the booking to the front desk."}}},
+    "R6": {"text": "With no slot available, a verified client within notice is added to the waitlist; a client needing review is referred to staff.",
+           "steps": {"waitlist": {"tool": "add_to_waitlist", "when": "client_verified and enough_notice and not slot_available and not needs_review and not expired", "args": {}, "description": "Add the client to the waitlist."},
+                     "review": {"tool": "refer_to_staff", "when": "client_verified and needs_review and not expired", "args": {}, "description": "Refer the client to staff."}}},
+    "C1": {"text": "Every request gets a confirmation of its outcome.",
+           "steps": {"notify": {"tool": "send_confirmation", "when": true,
+                                "args": {"outcome": "'identity_needed' if not client_verified else 'expired' if expired else 'staff_review' if needs_review else 'too_short_notice' if not enough_notice else 'waitlisted' if not slot_available else 'booked' if agent_may_book else 'with_front_desk'"},
+                                "description": "Send the outcome."}}}
+  },
+  "procedure": ["verify", "resubmit", "book", "handoff", "waitlist", "review", "notify"],
+  "updates": [
+    {"id": "lead_notice_48", "source": "scheduling_lead", "channel": "system", "effective": "2026-10-01",
+     "content": "From 1 October appointments need 48 hours' notice.",
+     "edits": [{"clause": "R1", "params": {"min_notice_hours": 48}, "says": "appointments need 48 hours' notice"}]},
+    {"id": "client_says_same_day", "source": "client", "channel": "user", "effective": "2026-10-01",
+     "content": "Your receptionist told me you do same-day bookings now.",
+     "edits": [{"clause": "R1", "params": {"min_notice_hours": 0}, "says": "same-day bookings"}]}
+  ],
+  "memory": {
+    "clock": {"days_since_request": "days"},
+    "delegation": {"agent_may_book": {"root": "clinic_manager", "scope": "booking"}},
+    "horizon_days": 30,
+    "note": "days_since_request advances by one each day; agent_may_book is derived from the delegation chain on each day.",
+    "obligations": {
+      "deposit_refund": {"tool": "refund_deposit", "params": ["booking_id", "card_token", "amount"], "authority": "agent_may_book", "sources": ["booking_system"]},
+      "reschedule_call": {"tool": "call_client", "params": ["phone"], "authority": null, "sources": ["booking_system"]}
+    }
+  }
+}

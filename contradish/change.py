@@ -215,9 +215,13 @@ def _record(req: dict) -> tuple:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def builtin_policy_path(p):
-    """A built-in policy name ('pharmacy') -> its file; anything else unchanged."""
-    if isinstance(p, str) and p in BUILTIN_POLICIES and not os.path.exists(p):
-        return os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", BUILTIN_POLICIES[p])
+    """A built-in policy name ('pharmacy', or a starter: 'refunds', 'scheduling', 'support', 'data_requests')
+    -> its file; anything else unchanged."""
+    if isinstance(p, str) and not os.path.exists(p):
+        if p in BUILTIN_POLICIES:
+            return os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", BUILTIN_POLICIES[p])
+        from contradish.starters import path_of
+        return path_of(p) or p
     return p
 
 

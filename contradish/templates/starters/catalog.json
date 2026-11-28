@@ -1,0 +1,12 @@
+[
+  {"name": "pharmacy", "policy": "../memory_policy.json", "history": "../memory_history.json", "as_of": "2026-09-30",
+   "title": "Pharmacy refills", "tags": ["pharmacy", "prescription", "refill", "medication", "health", "patient", "dispense", "insurance"]},
+  {"name": "refunds", "policy": "refunds.json", "history": "refunds_history.json", "as_of": "2026-09-30",
+   "title": "Online store refunds", "tags": ["refund", "return", "returns", "ecommerce", "store", "order", "shop", "retail", "payment", "customer"]},
+  {"name": "scheduling", "policy": "scheduling.json", "history": "scheduling_history.json", "as_of": "2026-09-30",
+   "title": "Appointment scheduling", "tags": ["appointment", "booking", "schedule", "scheduling", "calendar", "clinic", "reservation", "cancel", "waitlist"]},
+  {"name": "support", "policy": "support.json", "history": "support_history.json", "as_of": "2026-09-30",
+   "title": "Customer support escalation", "tags": ["support", "ticket", "helpdesk", "escalation", "sla", "credit", "incident", "oncall", "saas"]},
+  {"name": "data_requests", "policy": "data_requests.json", "history": "data_requests_history.json", "as_of": "2026-09-30",
+   "title": "Personal-data requests", "tags": ["privacy", "data", "personal", "gdpr", "deletion", "erasure", "access", "dsar", "records"]}
+]
