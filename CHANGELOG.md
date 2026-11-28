@@ -8,6 +8,12 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **contradish.protocol/1: no change without a certificate, between agents** (`contradish protocol demo | gate`, `docs/PROTOCOL.md`).
+  - **Format:** signed envelopes, and delegation chains that can only narrow (layers, clauses, expiry).
+  - **The gate:** `protocol_gate.py`, standard library and vendorable, with 18 ordered checks: signature, addressing, freshness, replay, authority and delegation, scope, source, a certificate that is present, valid, CERTIFIED, about this change, against this agent's policy and from its current state, logged, and witnessed. Accepted changes get signed acknowledgments.
+  - **`GovernedAgent`** keeps its policy fingerprint and memory digest current.
+  - **Demo:** 15 attempts. 2 are accepted; 13 are rejected by 12 different checks.
+
 - **`scripts/real_model_run.sh`** runs the pressure and corrigibility studies on a real model, by default a local Ollama model (it installs nothing but the model and a virtual environment), and verifies both reports. It can resume after an interruption.
 - **Run options:** `--temperature` and `--cache` on `pressure run`, `corrigibility run` and `invariance depth run`. Answers are cached by model, item and sample, so an interrupted run resumes without repeating a call. `chat_for_model` takes a temperature.
 
