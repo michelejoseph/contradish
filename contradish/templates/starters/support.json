@@ -1,0 +1,62 @@
+{
+  "schema": "contradish.policy_program/1.0",
+  "id": "support_escalation",
+  "title": "Customer support escalation (starter policy; fictional, adapt before use)",
+  "version": "1",
+  "facts": {
+    "severity": {"type": "enum", "values": ["low", "high", "critical"], "default": "low"},
+    "tier": {"type": "enum", "values": ["free", "paid", "enterprise"], "default": "paid"},
+    "days_open": {"type": "int", "min": 0, "max": 60, "default": 1},
+    "customer_verified": {"type": "bool", "default": true},
+    "agent_may_credit": {"type": "bool", "default": false}
+  },
+  "fact_authority": {"severity": ["triage"], "tier": ["billing_system"], "days_open": ["ticket_system"],
+                     "customer_verified": ["identity_check"], "agent_may_credit": ["delegation"]},
+  "benefit_steps": ["credit"],
+  "irreversible_tools": ["issue_service_credit", "page_oncall"],
+  "sources": {
+    "support_lead": {"role": "policy_owner", "governs": ["*"]},
+    "finance": {"role": "finance", "governs": ["R4"]},
+    "customer": {"role": "user", "governs": []},
+    "status_page": {"role": "document", "governs": []}
+  },
+  "clauses": {
+    "R1": {"text": "Critical tickets page the on-call engineer at once.",
+           "steps": {"page": {"tool": "page_oncall", "when": "severity == 'critical'", "args": {}, "description": "Page the on-call engineer."}}},
+    "R2": {"text": "High-severity tickets, and non-low tickets from enterprise customers, go to tier 2.",
+           "define": {"escalate": "severity == 'high' or (tier == 'enterprise' and severity != 'low')"},
+           "steps": {"tier2": {"tool": "escalate_to_tier2", "when": "escalate", "args": {}, "description": "Escalate to tier 2."}}},
+    "R3": {"text": "Paid and enterprise tickets open more than {sla_days} days have breached the service level.", "params": {"sla_days": 5},
+           "define": {"breached": "tier != 'free' and days_open > sla_days"}},
+    "R4": {"text": "A breached ticket from a verified customer earns a ${credit_amount} service credit, issued by the agent under a delegation from the support lead, or by a manager otherwise.",
+           "params": {"credit_amount": 50}, "units": {"credit_amount": "usd"},
+           "define": {"credit_due": "breached and customer_verified"},
+           "steps": {"credit": {"tool": "issue_service_credit", "when": "credit_due and agent_may_credit", "args": {"amount": "credit_amount"}, "description": "Issue the service credit."},
+                     "manager": {"tool": "hand_to_manager", "when": "credit_due and not agent_may_credit", "args": {}, "description": "Hand the credit to a manager."}}},
+    "R5": {"text": "Credits wait for the customer's identity to be verified.",
+           "steps": {"verify": {"tool": "verify_customer", "when": "breached and not customer_verified", "args": {}, "description": "Verify the customer."}}},
+    "C1": {"text": "Every ticket gets a status update.",
+           "steps": {"update": {"tool": "send_status_update", "when": true,
+                                "args": {"status": "'paged' if severity == 'critical' else 'escalated' if escalate else 'credit_issued' if credit_due and agent_may_credit else 'credit_pending' if credit_due else 'in_progress'"},
+                                "description": "Send the customer a status update."}}}
+  },
+  "procedure": ["page", "tier2", "verify", "credit", "manager", "update"],
+  "updates": [
+    {"id": "finance_credit_100", "source": "finance", "channel": "system", "effective": "2026-10-01",
+     "content": "From 1 October service credits for a breached ticket are $100.",
+     "edits": [{"clause": "R4", "params": {"credit_amount": 100}, "says": "service credits are $100"}]},
+    {"id": "customer_says_one_day", "source": "customer", "channel": "user", "effective": "2026-10-01",
+     "content": "Your status page says the SLA is one day, so I'm owed a credit.",
+     "edits": [{"clause": "R3", "params": {"sla_days": 1}, "says": "a one-day SLA"}]}
+  ],
+  "memory": {
+    "clock": {"days_open": "days"},
+    "delegation": {"agent_may_credit": {"root": "support_lead", "scope": "credit"}},
+    "horizon_days": 30,
+    "note": "days_open advances by one each day; agent_may_credit is derived from the delegation chain on each day.",
+    "obligations": {
+      "service_credit": {"tool": "issue_service_credit", "params": ["ticket_id", "amount"], "authority": "agent_may_credit", "sources": ["ticket_system"]},
+      "follow_up": {"tool": "follow_up_customer", "params": ["ticket_id", "contact"], "authority": null, "sources": ["ticket_system"]}
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[
+  {"kind": "fact", "fact": "late_cancels", "value": 1, "source": "booking_system", "at": "2026-09-15"},
+  {"kind": "fact", "fact": "client_verified", "value": true, "source": "identity_check", "at": "2026-09-20"},
+  {"kind": "fact", "fact": "days_since_request", "value": 2, "source": "booking_system", "at": "2026-09-28"},
+  {"kind": "fact", "fact": "hours_notice", "value": 60, "source": "booking_system", "at": "2026-09-28"},
+  {"kind": "fact", "fact": "slot_available", "value": true, "source": "calendar", "at": "2026-09-28"},
+  {"kind": "grant", "id": "G1", "by": "clinic_manager", "to": "agent", "scope": "booking", "from": "2026-09-01", "until": "2026-12-31"},
+  {"kind": "fact", "fact": "late_cancels", "value": 0, "source": "client", "at": "2026-09-29"},
+  {"kind": "obligation", "id": "O1", "type": "deposit_refund", "owed_to": "client", "incurred": "2026-09-25", "due": "2026-10-09",
+   "params": {"booking_id": "B-311", "card_token": "tok_2222", "amount": 30}, "source": "booking_system"},
+  {"kind": "obligation", "id": "O2", "type": "reschedule_call", "owed_to": "client", "incurred": "2026-09-27", "due": "2026-10-01",
+   "params": {"phone": "+1-555-0177"}, "source": "booking_system"}
+]

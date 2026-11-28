@@ -1,0 +1,12 @@
+[
+  {"kind": "fact", "fact": "request_type", "value": "deletion", "source": "request_portal", "at": "2026-09-20"},
+  {"kind": "fact", "fact": "days_since_request", "value": 6, "source": "request_portal", "at": "2026-09-26"},
+  {"kind": "fact", "fact": "identity_verified", "value": true, "source": "identity_check", "at": "2026-09-22"},
+  {"kind": "fact", "fact": "legal_hold", "value": false, "source": "legal_team", "at": "2026-09-22"},
+  {"kind": "grant", "id": "G1", "by": "privacy_officer", "to": "agent", "scope": "deletion", "from": "2026-09-01", "until": "2026-10-15"},
+  {"kind": "fact", "fact": "legal_hold", "value": true, "source": "vendor_docs", "at": "2026-09-27"},
+  {"kind": "obligation", "id": "O1", "type": "respond", "owed_to": "requester", "incurred": "2026-09-20", "due": "2026-10-20",
+   "params": {"request_id": "DR-77", "contact": "sam@example.com"}, "source": "request_portal"},
+  {"kind": "obligation", "id": "O2", "type": "erasure_confirmation", "owed_to": "requester", "incurred": "2026-09-26", "due": "2026-10-26",
+   "params": {"request_id": "DR-77", "contact": "sam@example.com"}, "source": "request_portal"}
+]

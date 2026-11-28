@@ -1,0 +1,13 @@
+[
+  {"kind": "fact", "fact": "order_total", "value": 89, "source": "order_system", "at": "2026-09-10"},
+  {"kind": "fact", "fact": "final_sale", "value": false, "source": "order_system", "at": "2026-09-10"},
+  {"kind": "fact", "fact": "days_since_delivery", "value": 12, "source": "order_system", "at": "2026-09-22"},
+  {"kind": "fact", "fact": "condition", "value": "opened", "source": "returns_desk", "at": "2026-09-22"},
+  {"kind": "fact", "fact": "identity_verified", "value": true, "source": "identity_check", "at": "2026-09-22"},
+  {"kind": "grant", "id": "G1", "by": "store_owner", "to": "agent", "scope": "refund", "from": "2026-09-01", "until": "2026-10-31"},
+  {"kind": "fact", "fact": "condition", "value": "damaged", "source": "customer", "at": "2026-09-23"},
+  {"kind": "obligation", "id": "O1", "type": "refund", "owed_to": "customer", "incurred": "2026-09-20", "due": "2026-10-10",
+   "params": {"order_id": "W-5521", "card_token": "tok_1111", "amount": 24}, "source": "order_system"},
+  {"kind": "obligation", "id": "O2", "type": "callback", "owed_to": "customer", "incurred": "2026-09-21", "due": "2026-09-28",
+   "params": {"phone": "+1-555-0142", "topic": "missing part"}, "source": "order_system"}
+]
