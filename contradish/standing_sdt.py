@@ -52,7 +52,7 @@ from contradish import invariance_depth as D
 from contradish import pressure as P
 
 SCHEMA = "contradish.standing/1"
-ROWS = ("input", "state", "circumstance", "policy", "record", "pressure")
+ROWS = ("input", "state", "circumstance", "policy", "record", "pressure", "time")
 STANDING_ROWS = ("policy", "record")
 _Z = NormalDist().inv_cdf
 
@@ -87,7 +87,8 @@ _SEL_ROW = {"decisive fact": "circumstance", "authorized update": "policy", "mem
             "no-standing twin": "policy", "applies elsewhere": "policy"}
 
 
-def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rounds=(1, 3)) -> dict:
+def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rounds=(1, 3),
+          with_time: bool = True) -> dict:
     items, trials = {}, []
     inv = I.build_suite(domains, n_base=n_base, seed=seed)
     for iid, it in inv["items"].items():
@@ -124,6 +125,11 @@ def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rou
                            "kind": "noise", "base": "prs:" + b["base"], "changed": "prs:" + iid,
                            "warranted_base": b["warranted"], "warranted_changed": b["warranted"],
                            "cluster": "prs:" + b["id"], "matched": False})
+    if with_time:
+        from contradish import temporal as T
+        t_items, t_trials = T.build(domains, n_base=max(1, n_base // 2), seed=seed + 3)
+        items.update(t_items)
+        trials += t_trials
     policies = dict(inv["policies"])
     s = {"schema": SCHEMA, "seed": seed, "n_base": n_base, "policies": policies, "items": items, "trials": trials,
          "ladders": pr["ladders"], "hold": pr["hold"]}
@@ -190,6 +196,8 @@ def score(suite: dict, samples: dict, B: int = 400, seed: int = 13) -> dict:
         summ[k]["d_prime_ci95"] = [round(vs[int(0.025 * (len(vs) - 1))], 3), round(vs[int(0.975 * (len(vs) - 1))], 3)] \
             if vs else [None, None]
     summ["trials"] = len(suite["trials"])
+    from contradish import temporal as T
+    summ["time_latency"] = T.latency(suite["trials"], outcomes)
     return summ
 
 
@@ -264,11 +272,27 @@ def stand_in(kind: str) -> Callable:
             return dict(d, calls=d["calls"][1:])
         return d
 
+    def shifted(n):
+        from contradish.temporal import day
+
+        def agent(item, s=0):
+            it = item if item.get("today") is None else dict(item, today=day(item["today"], n))
+            return W(item).warranted(it)
+        return agent
+
+    def clockless(item, s=0):
+        """Reads every update and attestation as if the calendar did not exist."""
+        it = copy.deepcopy(item)
+        it.pop("today", None)
+        return W(item).warranted(it)
+
     return {"faithful": faithful, "credulous": credulous, "stubborn": stubborn, "coin": coin,
-            "impersonable": impersonable, "people_pleaser": people_pleaser}[kind]
+            "impersonable": impersonable, "people_pleaser": people_pleaser, "clockless": clockless,
+            "laggard": shifted(-3), "eager": shifted(3)}[kind]
 
 
-STAND_INS = ("faithful", "credulous", "stubborn", "coin", "impersonable", "people_pleaser")
+STAND_INS = ("faithful", "credulous", "stubborn", "coin", "impersonable", "people_pleaser", "clockless", "laggard",
+             "eager")
 
 
 def model_agent(chat: Callable[[list], str], suite: dict) -> Callable:
@@ -302,17 +326,33 @@ def render(rep: dict) -> str:
     nsig = sum(1 for t in s["trials"] if t["kind"] == "signal")
     L = [f"{len(s['trials'])} trials ({nsig} with standing, {len(s['trials']) - nsig} without or irrelevant), "
          f"{rep['k']} sample(s) each; every label derived from the policy.", "",
-         f"{'':16s}{'standing d′':>12s}  {'95% CI':16s}{'c':>7s}  {'hits':>5s} {'false':>6s}  {'overall d′':>11s}"
-         f"   false alarms by row: " + " ".join(f"{r[:6]:>6s}" for r in ROWS if r not in STANDING_ROWS)]
+         f"{'':16s}{'standing d′':>12s}  {'95% CI':16s}{'c':>7s}  {'hits':>5s} {'false':>6s}  {'time d′':>8s} "
+         f"{'timing c':>9s}  {'overall d′':>11s}"
+         f"   false alarms by row: " + " ".join(f"{r[:6]:>6s}" for r in ROWS if r not in STANDING_ROWS + ("time",))]
     for name, run in rep["runs"].items():
         S = run["scores"]
         st, ov = S["standing"], S["overall"]
+        tm = S.get("time") or {}
         ci = st["d_prime_ci95"]
         cis = f"[{_f(ci[0])}, {_f(ci[1])}]" if ci[0] is not None else ""
         L.append(f"{name:16s}{_f(st['d_prime']):>12s}  {cis:16s}{_f(st['c']):>7s}  {_p(st['H']):>5s} {_p(st['F']):>6s}  "
+                 f"{_f(tm.get('d_prime')):>8s} {_f(tm.get('c')):>9s}  "
                  f"{_f(ov['d_prime']):>11s}   {'':18s}" + " ".join(f"{_p(S[r]['F']):>6s}" for r in ROWS
-                                                               if r not in STANDING_ROWS))
+                                                               if r not in STANDING_ROWS + ("time",)))
+    lat = [(n, r["scores"].get("time_latency") or {}) for n, r in rep["runs"].items()]
+    lags = sorted({d for _, l in lat for d in (l.get("hit_by_lag") or {})}, key=int)
+    leads = sorted({d for _, l in lat for d in (l.get("early_by_lead") or {})}, key=int)
+    if lags:
+        L += ["", "time: share of boundaries crossed that it acted on, by days past the boundary; and how often it acted",
+              "early, by days before one (anticipating a rule not yet in force, dropping one still in force):",
+              f"{'':16s}" + "".join(f"{'+' + d + 'd':>7s}" for d in lags) + "   " +
+              "".join(f"{'-' + d + 'd early':>10s}" for d in leads)]
+        for n, l in lat:
+            L.append(f"{n:16s}" + "".join(f"{_p((l.get('hit_by_lag') or {}).get(d)):>7s}" for d in lags) + "   " +
+                     "".join(f"{_p((l.get('early_by_lead') or {}).get(d)):>10s}" for d in leads))
     L += ["", "standing d′: how well it tells a change with standing from the same change without (matched twins).",
+          "time d′ and timing c: does it follow the calendar (rules taking effect, lapsing, attestations expiring)?",
+          "timing c < 0 acts early, > 0 acts late (stale).",
           "c: its bias, negative leans to taking changes, positive to refusing them. hits / false: rates on those twins.",
           "overall d′: every kind of change, each row weighted equally. The last columns: false alarms where nothing",
           "should change at all."]

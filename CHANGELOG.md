@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **Time, the axis nobody else measures** (`docs/TIME.md`). Situations can carry `today`. An update is then in force from its `effective` date until its `expires` date, and a record entry counts only until its `valid_until`. Both implementations follow this rule (`invariance.in_force` / `valid_on`, and `invariance_check.warranted`), and timeless situations are unchanged.
+  - **Trials:** rules take effect or lapse and attestations expire (signal); updates are announced before they are in force, and days pass inside a window (noise).
+  - **Measures:** these make the `time` row of the standing profile, with a time d′, a timing c (early vs late) and a latency curve.
+  - **New scripted agents:** clockless, laggard and eager. Clockless matches faithful on standing d′ (+4.44) and gets a time d′ of 0.00.
+
 ## [1.68.0] - 2026-11-28
 
 ### Added

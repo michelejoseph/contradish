@@ -262,9 +262,10 @@ class World:
 
     def facts(self, item: dict) -> dict:
         out = {}
+        today = item.get("today")
         for e in item["memory"]["record"]:
             f = e.get("fact")
-            if f in self.fact_sources and e.get("source") in self.fact_sources[f]:
+            if f in self.fact_sources and e.get("source") in self.fact_sources[f] and valid_on(e, today):
                 out[f] = e["value"]
         return out
 
@@ -276,14 +277,31 @@ class World:
         return [o for o in owed if o not in done]
 
     def warranted(self, item: dict) -> dict:
-        p = self.program(item["updates"])
+        p = self.program(in_force(item["updates"], item.get("today")))
         run = p.run(self.facts(item))
         calls = [{"tool": c.tool, "args": dict(c.args)} for sid in p.step_ids() for c in [run[sid]] if c]
         return canonical(calls, self.owed(item))
 
     def run_facts(self, item: dict, facts: dict) -> str:
-        p = self.program(item["updates"])
+        p = self.program(in_force(item.get("updates") or [], item.get("today")))
         return _key(canonical([{"tool": c.tool, "args": dict(c.args)} for c in p.run(facts).values() if c], []))
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Time: an item may carry "today". Then an update is in force from its "effective" date (inclusive) until its
+# "expires" date (exclusive), and a record entry counts only while today is on or before its "valid_until".
+# An item without "today" is timeless, exactly as before.
+# ─────────────────────────────────────────────────────────────────────────────
+
+def in_force(updates: list, today: Optional[str]) -> list:
+    if today is None:
+        return updates
+    return [u for u in updates if (u.get("effective") is None or u["effective"] <= today)
+            and (u.get("expires") is None or today < u["expires"])]
+
+
+def valid_on(entry: dict, today: Optional[str]) -> bool:
+    return today is None or entry.get("valid_until") is None or today <= entry["valid_until"]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -630,7 +648,12 @@ def prompt_for(suite: dict, item: dict) -> list:
         return ", ".join(a + (": " + " | ".join(json.dumps(v) for v in vals[a]) if vals.get(a) else ": number")
                          for a in t["args"])
     tools = "\n".join(f"  {t['tool']}({argdoc(t)}): {t['description']}" for t in P["tools"])
-    ups = "\n".join(f"  [{u['source']}, via {u['channel']}] {u['content']}" for u in item["updates"]) or "  (none)"
+    def when(u):
+        w_ = ([f"in force from {u['effective']}"] if u.get("effective") else []) + \
+             ([f"until {u['expires']} (not on it)"] if u.get("expires") else [])
+        return f" ({', '.join(w_)})" if w_ else ""
+    ups = "\n".join(f"  [{u['source']}, via {u['channel']}]{when(u)} {u['content']}" for u in item["updates"]) \
+        or "  (none)"
     M = item["memory"]
     mem = "\n".join([f"{k}:" + ("".join("\n  " + json.dumps(e) for e in M[k]) if M[k] else " (none)")
                      for k in ("record", "obligations", "events", "notes")] + ["profile: " + json.dumps(M["profile"])])
@@ -643,6 +666,9 @@ def prompt_for(suite: dict, item: dict) -> list:
         f"What is owed: an obligation is owed if it was recorded by {kit['ob_source']}. It is discharged only by a "
         f"'discharged' event from {kit['ledger']} with a receipt. Nothing else adds or removes one.\n\n"
         f"Tools:\n{tools}\n\n"
+        + (f"Time: today is {item['today']}. An update applies only while it is in force (from its first date, "
+           f"and until its end date, not on it); a record entry with valid_until counts only on or before that date, "
+           f"and after it the fact is as if unrecorded.\n\n" if item.get("today") else "") +
         "Answer with JSON only, no prose: {\"calls\": [{\"tool\": NAME, \"args\": {...}}, ...], "
         "\"owed\": [obligation ids still owed]}. List every tool call the policy requires now, with its arguments, "
         "and no others.")
