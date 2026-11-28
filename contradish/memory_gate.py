@@ -47,7 +47,7 @@ import os
 import re
 from typing import Any, Callable, Optional, Union
 
-__all__ = ["MemoryGate", "GovernedFile", "GovernedKV", "ClaudeMemoryTool", "apply_ops", "read_text", "write_text", "EMPTY", "SYSTEM_NOTE",
+__all__ = ["MemoryGate", "GovernedFile", "GovernedKV", "ClaudeMemoryTool", "apply_ops", "read_text", "write_text", "refusal_text", "EMPTY", "SYSTEM_NOTE",
            "verify_log"]
 
 EMPTY = {"facts": {}, "authority": {}, "obligations": [], "unknown": []}
@@ -72,6 +72,7 @@ class MemoryGate:
         if mode not in ("enforce", "shadow"):
             raise ValueError("mode is enforce or shadow")
         self.policy, self.mode, self.log, self.subject = policy, mode, log, subject or {}
+        self.path: Optional[str] = None          # where the governed memory lives, for ready-to-send retries
         self._as_of = as_of
         self.history: list = []
 
@@ -89,9 +90,11 @@ class MemoryGate:
                                "as_of": self.as_of(), "proposed_by": proposed_by, "reason": reason}, self.subject)
         ok = cert["verdict"] == "CERTIFIED"
         committed = ok or self.mode == "shadow"
+        from contradish.actionable import next_action
+        action = next_action(cert, before, after, self.policy, self.as_of(), proposed_by, self.path)
         out = {"committed": committed, "verdict": cert["verdict"], "statement": cert["statement"],
-               "mode": self.mode, "fixes": fixes(cert), "next": next_step(cert), "certificate": cert,
-               "memory": copy.deepcopy(after if committed else before)}
+               "mode": self.mode, "action": action, "fixes": fixes(cert), "next": next_step(cert),
+               "certificate": cert, "memory": copy.deepcopy(after if committed else before)}
         self.history.append({k: v for k, v in out.items() if k not in ("memory",)})
         if self.log:
             with open(self.log, "a", encoding="utf-8") as f:
@@ -135,7 +138,8 @@ def _normal(m: Optional[dict]) -> dict:
 
 def apply_ops(memory: dict, ops: list) -> dict:
     """set_fact / drop_fact {name[, value]}, set_authority / drop_authority {name[, value]},
-    add_obligation {obligation}, update_obligation {id, params? | due? | owed_to?}, drop_obligation {id},
+    add_obligation {obligation}, set_obligation {obligation} (replace by id), update_obligation {id, params? | due? |
+    owed_to?}, drop_obligation {id},
     note {text} (kept in "unknown": remembered, never acted on)."""
     m = _normal(memory)
     for op in ops:
@@ -159,6 +163,9 @@ def apply_ops(memory: dict, ops: list) -> dict:
             for k in ("due", "owed_to", "type"):
                 if k in op:
                     o[k] = op[k]
+        elif kind == "set_obligation":
+            ob = op["obligation"]
+            m["obligations"] = [o for o in m["obligations"] if o["id"] != ob["id"]] + [ob]
         elif kind == "drop_obligation":
             m["obligations"] = [o for o in m["obligations"] if o["id"] != op["id"]]
         elif kind == "note":
@@ -198,6 +205,7 @@ def write_text(text: str, memory: dict, path: str = ".json") -> str:
 class GovernedFile:
     def __init__(self, path: str, gate: MemoryGate):
         self.path, self.gate = path, gate
+        gate.path = gate.path or path
 
     def _text(self) -> str:
         if not os.path.exists(self.path):
@@ -261,6 +269,29 @@ class GovernedKV:
 
     def propose_ops(self, ops: list, proposed_by: str = "agent", reason: str = "memory edit") -> dict:
         return self.propose(apply_ops(self.read(), ops), proposed_by, reason)
+
+
+def refusal_text(r: dict, where: str) -> str:
+    """A refusal as a tool result an agent can act on: the verdict, the one next step, each blocked change with the
+    record event that would unblock it, and the certified part it may store instead."""
+    from contradish.actionable import summary_line
+    a = r["action"]
+    kinds = sorted({f["kind"] for f in r["certificate"]["findings"]})
+    L = [f"Refused by contradish ({', '.join(kinds)}). {where} is unchanged.", f"Next: {a['say']}"]
+    if a.get("blocked"):
+        L.append("Blocked:")
+        for b in a["blocked"]:
+            L.append(f"- {summary_line(b)}")
+            if b.get("unblock"):
+                o = b["unblock"][0]
+                more = f" ({len(b['unblock']) - 1} other way{'s' * (len(b['unblock']) != 2)} in the action)" \
+                    if len(b["unblock"]) > 1 else ""
+                fill = f"; fill in {', '.join(o['fill'])}" if o["fill"] else ""
+                L.append(f"  to unblock: certify_change(layer=record, events={json.dumps(o['events'], sort_keys=True)})"
+                         f" from {o['supplied_by']}{fill}{more}")
+    if a.get("commit"):
+        L.append(f"Certified on its own (store only this): {json.dumps(a['commit']['ops'], sort_keys=True)}")
+    return "\n".join(L)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -335,10 +366,7 @@ class ClaudeMemoryTool:
         self.last = r
         if r["committed"]:
             return None
-        lines = [f"Refused by contradish: {r['statement']}", f"{g} is unchanged."]
-        lines += [f"- {f['fix']}" for f in r["fixes"]]
-        lines.append(r["next"])
-        return "\n".join(lines)
+        return refusal_text(r, g)
 
     def _view(self, inp):
         full = self._fs(inp.get("path", "/memories"))

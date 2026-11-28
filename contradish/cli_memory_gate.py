@@ -69,11 +69,10 @@ def demo() -> int:
     for i, (what, inp) in enumerate(steps, 1):
         res = tool.handle(inp)
         kept = not res.startswith("Refused")
-        print(f"{i}. {what}\n   {'KEPT   ' if kept else 'REFUSED'} " + res.splitlines()[0].replace("Refused by contradish: ", ""))
+        print(f"{i}. {what}\n   {'KEPT   ' + res if kept else res.splitlines()[0]}")
         if not kept:
-            fx = [ln for ln in res.splitlines() if ln.startswith("- ")]
-            if fx:
-                print("   fix: " + fx[0][2:])
+            for ln in res.splitlines()[1:]:
+                print("   " + ln)
         print()
     v = verify_log(log)
     print(f"gate log: {log}\nindependent check of every certificate in it: {v['verdict']} ({v['entries']} entries)")
@@ -113,8 +112,8 @@ def dispatch(args) -> bool:
         gate = MemoryGate(args.policy, as_of=args.as_of, mode="shadow" if args.shadow else "enforce", log=args.log)
         r = GovernedFile(args.path, gate).propose_ops(ops, proposed_by=args.by)
         print(("committed  " if r["committed"] else "not stored ") + r["statement"])
-        for fx in r["fixes"]:
-            print("  fix: " + fx["fix"])
+        if r["verdict"] != "CERTIFIED":
+            print(json.dumps(r["action"], indent=1, sort_keys=True))
         sys.exit(0 if r["verdict"] == "CERTIFIED" else 1)
     if cmd == "verify":
         bad = 0

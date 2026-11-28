@@ -8,6 +8,12 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Answers an agent can act on** (`contradish/actionable.py`, `contradish.next_action/1`). Every refusal from `MemoryGate`, MCP `memory_write` and `certify_change`, and the Claude memory tool now carries one next step:
+  - **`do`:** commit, commit_part, ask, record_event or drop, with a one-line `say`.
+  - **`commit_part`:** the certified part of the write, with its digest and a ready-to-send `retry` call.
+  - **`blocked`:** for each blocked change, the exact field, its value now and as proposed, who has standing, and the sets of record events that would unblock it.
+  - **Tested:** every unblock option, once filled in, is CERTIFIED by the record layer.
+
 - **The memory gate: the change certificate where agents keep memory** (`contradish memory-gate demo | seed | write | verify`, `docs/MEMORY_GATE.md`).
   - **Where it plugs in:** Claude's memory tool (`ClaudeMemoryTool`, every command, with paths kept under `/memories`), `AGENTS.md` and `CLAUDE.md` blocks or JSON files (`GovernedFile`), key-value stores (`GovernedKV`), and new MCP tools `memory_view` and `memory_write`.
   - **What it certifies:** each write to the governed memory, with `certify_change(layer="memory")`. In enforce mode only CERTIFIED writes are stored; shadow mode stores every write and records what enforce would have done. Refusals carry fixes worded for the agent.
