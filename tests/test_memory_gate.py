@@ -92,7 +92,8 @@ def test_shadow_mode_commits_and_records(tmp_path):
 def test_markdown_block_in_agents_md(tmp_path):
     p = str(tmp_path / "AGENTS.md")
     open(p, "w").write("# Agent\n\nBe kind.\n")
-    doc = GovernedFile(p, MemoryGate("pharmacy", as_of=AS_OF))
+    log = str(tmp_path / "md-log.jsonl")
+    doc = GovernedFile(p, MemoryGate("pharmacy", as_of=AS_OF, log=log))
     doc.seed(stored_memory())
     assert doc.read() == json.loads(json.dumps(stored_memory()))
     assert not doc.propose_ops([{"op": "update_obligation", "id": "O1", "params": {"amount": 4}}])["committed"]
@@ -100,6 +101,8 @@ def test_markdown_block_in_agents_md(tmp_path):
     text = open(p).read()
     assert text.startswith("# Agent\n\nBe kind.") and text.count("```contradish-memory") == 1
     assert read_text(text, p)["unknown"] == ["prefers mornings"]
+    v = verify_log(log)
+    assert v["verdict"] == "VERIFIED" and v["seeds"] == 1 and v["entries"] == 2
 
 
 def test_apply_ops():
