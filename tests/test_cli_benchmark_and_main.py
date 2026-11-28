@@ -515,13 +515,18 @@ def test_main_dispatches_prompt_file_to_cmd_from_prompt(monkeypatch, tmp_path):
     assert calls["name"] == "cmd_from_prompt"
 
 
-def test_main_bare_no_args_with_api_key_runs_smoke_test(monkeypatch, capsys):
-    calls = _dispatch(monkeypatch, [])
-    assert calls["name"] == "cmd_policy"
-    assert calls["args"].policy == "ecommerce"
-    assert calls["args"].app is None
-    assert calls["args"].threshold is None
-    assert "smoke test" in capsys.readouterr().out
+def test_main_bare_no_args_shows_the_front_door_even_with_an_api_key(monkeypatch, capsys):
+    # The bare command used to spend API calls on a judge-based smoke test. It now shows the five-command front
+    # door, offline; the smoke test is still reachable as `contradish --policy ecommerce`.
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    for name in _ALL_CMD_NAMES:
+        monkeypatch.setattr(cli, name, lambda args: pytest.fail("should not dispatch"))
+    monkeypatch.setattr(sys, "argv", ["contradish"])
+    with pytest.raises(SystemExit) as exc_info:
+        cli.main()
+    assert exc_info.value.code == 0
+    out = capsys.readouterr().out
+    assert "contradish lint POLICY" in out and "contradish lab" in out
 
 
 def test_main_bare_no_args_without_api_key_prints_help_and_exits_zero(monkeypatch, capsys):
@@ -534,7 +539,7 @@ def test_main_bare_no_args_without_api_key_prints_help_and_exits_zero(monkeypatc
         cli.main()
     assert exc_info.value.code == 0
     out = capsys.readouterr().out
-    assert "No API key found" in out
+    assert "no API key" in out and "contradish lint example" in out
 
 
 # Not covered (documented, not papered over): the trailing

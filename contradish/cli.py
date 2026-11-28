@@ -3047,6 +3047,20 @@ def _add_bare_mode_args(p: argparse.ArgumentParser) -> None:
 
 
 def main():
+    _argv = sys.argv[1:]
+    if not _argv or _argv in (["-h"], ["--help"]):
+        from contradish.front import FRONT
+        print(FRONT)
+        sys.exit(0)
+    if _argv[0] == "lab":
+        sys.argv = [sys.argv[0]] + (_argv[1:] or ["--help"])
+    elif _argv[0] == "verify":
+        from contradish.verify_any import main as _verify_any
+        sys.exit(_verify_any(_argv[1:]))
+    elif _argv[0] == "check":
+        sys.argv = [sys.argv[0], "change"] + (["check"] + _argv[1:] if _argv[1:] else ["demo"])
+    elif _argv[0] == "measure":
+        sys.argv = [sys.argv[0], "standing"] + _argv[1:]
     parser = argparse.ArgumentParser(
         prog="contradish",
         description=("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
@@ -3055,6 +3069,8 @@ def main():
                      "Start with: contradish about"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
+the front door (run contradish with no arguments): lint, check, memory-gate, measure, verify
+
 commands, by role (every command keeps working):
   start here      adopt, change, lint, memory-gate, standing, protocol, corrigibility, pressure, law, log, invariance, admission, showcase, about
   certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,

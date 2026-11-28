@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "contradish"
 version = "1.69.0"
-description = "One question for every change to an AI agent: did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future? A judge-free change certificate, CERTIFIED or REFUSED, in seven words (no standing, overreach, withheld, altered, forgotten, fabricated, eroded), re-checkable by an independent standard-library verifier."
+description = "Stop AI agents from quietly changing what they shouldn't. Find every contradiction in a policy before you deploy it, certify every rule change and memory write (CERTIFIED or REFUSED, with the next step), and measure models, all exactly, with no judge model, and re-checkable by anyone."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Michele Joseph", email = "michelepjoseph@gmail.com" }]
-keywords = ["ai-safety", "ai-agents", "agent-memory", "llm", "evaluation", "policy", "authorization", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp"]
+keywords = ["ai-safety", "ai-agents", "agent-memory", "llm", "evaluation", "policy", "policy-lint", "contradictions", "guardrails", "authorization", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp", "langgraph", "claude"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

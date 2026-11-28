@@ -1,7 +1,11 @@
 """
 contradish lint -- every contradiction inside a policy, found exactly, before it is deployed (docs/CONTRADICTIONS.md).
 
-  contradish lint POLICY [--out LINT.json]   POLICY: a path, or a built-in name (pharmacy, returns, refunds, ...)
+  contradish lint POLICY [--out LINT.json]   POLICY: a policy.json, or a built-in name (pharmacy, returns, ...)
+  contradish lint policy.md --model M         your WRITTEN policy: a model encodes it (one call, every rule quoting
+                                              its sentence), then the search is exact; each finding quotes the
+                                              sentences that collide
+  contradish lint example                     a written returns policy, encoded in advance (no API key)
   contradish lint demo                        a returns handbook merged from two versions, with its own updates
   contradish lint verify LINT.json            re-check every finding independently (standard library)
 
@@ -22,6 +26,8 @@ def register(sub) -> None:
     p.add_argument("target", nargs="?", help="a policy path or built-in name, 'demo', or 'verify'")
     p.add_argument("reports", nargs="*")
     p.add_argument("--out", default=None)
+    p.add_argument("--model", default=None, help="for a written policy (.md, .txt): provider:model, e.g. "
+                                                 "anthropic:claude-sonnet-4-5, openai:gpt-4.1, ollama:qwen2.5:7b")
 
 
 def dispatch(args) -> bool:
@@ -35,12 +41,41 @@ def dispatch(args) -> bool:
     if t == "verify":
         from contradish import lint_check
         sys.exit(lint_check.main(args.reports))
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
     if t == "demo":
-        t = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "lint_demo.json")
+        t = os.path.join(here, "lint_demo.json")
         print("A returns policy after two handbook versions were merged, with four updates waiting.\n")
+    if t == "example":
+        with open(os.path.join(here, "example_policy.md"), encoding="utf-8") as f:
+            print("The policy, as written:\n\n" + "".join("    " + ln for ln in f) + "\n")
+        with open(os.path.join(here, "example_policy.encoded.json"), encoding="utf-8") as f:
+            t = json.load(f)
+        print("Encoded in advance, every rule quoting its sentence (with --model, your own text is encoded live).\n")
+    elif isinstance(t, str) and t.lower().endswith((".md", ".txt", ".markdown")):
+        if not args.model:
+            print("A written policy needs a model to encode it into rules (one call), e.g.\n"
+                  f"  contradish lint {t} --model anthropic:claude-sonnet-4-5     (ANTHROPIC_API_KEY)\n"
+                  f"  contradish lint {t} --model ollama:qwen2.5:7b               (local, free)\n"
+                  "After that the search for contradictions is exact. To see it first: contradish lint example")
+            sys.exit(2)
+        from contradish.drafting import chat_for_model, encode_policy
+        with open(t, encoding="utf-8") as f:
+            text = f.read()
+        spec, flags, uncovered = encode_policy(text, chat_for_model(args.model))
+        bad = [m for lvl, where, m in flags if lvl == "error"]
+        if bad:
+            print("The encoding does not hold up against the text, so it is not linted:")
+            for m in bad[:10]:
+                print("  - " + m)
+            sys.exit(2)
+        if uncovered:
+            print(f"Not encoded ({len(uncovered)} sentence{'s' * (len(uncovered) != 1)} no rule cites): "
+                  + "; ".join(u[:60] for u in uncovered[:3]) + ("..." if len(uncovered) > 3 else "") + "\n")
+        t = spec
+        args.out = args.out or (os.path.splitext(args.target)[0] + ".lint.json")
     r = L.lint(t)
     print(L.render(r))
-    out = args.out or ("lint-demo.json" if args.target == "demo" else None)
+    out = args.out or ({"demo": "lint-demo.json", "example": "lint-example.json"}.get(args.target))
     if out:
         with open(out, "w", encoding="utf-8") as f:
             json.dump(r, f, default=str)

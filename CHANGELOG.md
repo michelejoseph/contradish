@@ -8,6 +8,21 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **A front door.** `contradish` with no arguments now shows five commands and two things to try without an API key, instead of running a judge-based smoke test (still available as `contradish --policy ecommerce`). The five commands:
+  - **`lint`**
+  - **`check`:** certify a change (`change check`; with no request, the demo).
+  - **`memory-gate`**
+  - **`measure`:** `standing`.
+  - **`verify`:** re-check any contradish file by its kind (change certificates, lint reports, memory-gate logs, measurement reports).
+
+  Every other command keeps working, and `contradish lab` lists them.
+- **Lint a written policy.** `contradish lint policy.md --model M` encodes the policy in one model call. Every rule quotes its sentence, and the grounding is checked against the text. The search for contradictions is then exact, and each finding quotes the sentences that collide. `contradish lint example` shows it offline on a six-sentence returns policy with four contradictions.
+- **README rewritten** around the failures it stops, the five commands, and what makes it different. The complete reference stays in `docs/GUIDE.md`.
+
+### Changed
+
+- **`"exclusive"` takes outcome sides,** e.g. `{"refund": [...], "denial": [...]}`, so actions on the same side may co-occur. Lint reports each colliding pair of rules once.
+
 - **Contradictions, found exactly and settled by rule** (`docs/CONTRADICTIONS.md`).
   - **`contradish lint POLICY | demo | verify`:** checks every situation a policy covers and finds every contradiction in it: actions required together that the policy declares mutually exclusive (`"exclusive"`), rules that can never apply, and the policy's own updates that collide. Each finding has an example situation. `lint_check.py` re-checks every finding independently. The exit status gates CI.
   - **`certify_change(layer="policy", updates=[...])`:** settles collisions between updates that each have standing, with the policy's declared `"precedence"` (higher authority, then the later rule). An unresolved collision is the new eighth finding kind, `conflict`, and its next action is to ask whoever can settle it, never to pick a side. `change_check.py` re-derives every collision and its resolution.

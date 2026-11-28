@@ -38,7 +38,7 @@ def demo():
 def test_lint_finds_every_planted_contradiction(demo):
     kinds = sorted((f["kind"], tuple(f["rules"])) for f in demo["findings"])
     assert ("exclusive", ("R7.deny", "H1.holiday_refund")) in kinds
-    assert ("exclusive", ("H1.holiday_refund", "R6.refund")) in kinds
+    assert ("exclusive", ("R6.refund", "H1.holiday_refund")) in kinds
     assert ("never applies", ("H2.waive",)) in kinds
     up = {f["what"]: f for f in demo["findings"] if f["kind"] == "update conflict"}
     assert up["R3/params/restocking_fee_pct"]["resolved_by"] == "superior" and up["R3/params/restocking_fee_pct"]["governs"] == "U2"

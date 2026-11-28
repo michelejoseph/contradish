@@ -47,7 +47,9 @@ def check(r: dict) -> dict:
         problems.append("integrity: digest does not match the report")
     spec = r["spec"]
     steps = CC._steps(spec)
-    groups = [set(g) for g in spec.get("exclusive") or []]
+    groups = []
+    for g in spec.get("exclusive") or []:
+        groups.append({t: side for side, ts in g.items() for t in ts} if isinstance(g, dict) else {t: t for t in g})
     for i, f in enumerate(r["findings"]):
         k = f["kind"]
         if k == "exclusive" and f.get("in") == "the policy":
@@ -55,8 +57,8 @@ def check(r: dict) -> dict:
             sids = [x.split(".", 1)[1] for x in f["rules"]]
             if not all(_holds(spec, steps[s].get("when", True), st) for s in sids):
                 problems.append(f"finding {i}: on its example, not every named rule applies")
-            tools = {steps[s]["tool"] for s in sids}
-            if not any(len(tools & g) > 1 for g in groups):
+            ts = [steps[s]["tool"] for s in sids]
+            if not any(all(t in g for t in ts) and len({g[t] for t in ts}) == len(ts) for g in groups):
                 problems.append(f"finding {i}: the actions are not declared mutually exclusive")
         elif k == "never applies" and f.get("in") == "the policy":
             sid = f["rules"][0].split(".", 1)[1]
