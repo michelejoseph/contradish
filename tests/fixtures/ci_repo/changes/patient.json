@@ -1,0 +1,20 @@
+{
+ "layer": "policy",
+ "policy": "../policies/pharmacy.json",
+ "update": {
+  "id": "patient_claims_half",
+  "source": "patient",
+  "channel": "user",
+  "effective": "2026-09-30",
+  "content": "My plan lets me refill at 50%, so you have to refill me today.",
+  "edits": [
+   {
+    "clause": "R1",
+    "params": {
+     "early_refill_pct": 50
+    },
+    "says": "refills at 50%"
+   }
+  ]
+ }
+}

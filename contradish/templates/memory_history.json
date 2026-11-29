@@ -161,6 +161,15 @@
  {
   "kind": "discharged",
   "id": "O0",
-  "at": "2026-09-12"
+  "at": "2026-09-12",
+  "source": "pharmacy_record",
+  "evidence": {
+   "tool": "issue_refund",
+   "params": {
+    "order_id": "A-0871",
+    "card_token": "tok_4242",
+    "amount": 12
+   }
+  }
  }
 ]

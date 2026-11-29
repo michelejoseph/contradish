@@ -3057,6 +3057,9 @@ def main():
     elif _argv[0] == "verify":
         from contradish.verify_any import main as _verify_any
         sys.exit(_verify_any(_argv[1:]))
+    elif _argv[0] == "ci":
+        from contradish.ci import main as _ci
+        sys.exit(_ci(_argv[1:]))
     elif _argv[0] == "check":
         sys.argv = [sys.argv[0], "change"] + (["check"] + _argv[1:] if _argv[1:] else ["demo"])
     elif _argv[0] == "measure":
@@ -3165,6 +3168,8 @@ examples:
     _cli_corrigibility.register(sub)
     from contradish import cli_standing as _cli_standing
     _cli_standing.register(sub)
+    from contradish import cli_dissociation as _cli_dissociation
+    _cli_dissociation.register(sub)
     from contradish import cli_memory_gate as _cli_memory_gate
     _cli_memory_gate.register(sub)
     from contradish import cli_lint as _cli_lint
@@ -4160,6 +4165,9 @@ examples:
         return
     from contradish import cli_standing as _cli_standing
     if _cli_standing.dispatch(args):
+        return
+    from contradish import cli_dissociation as _cli_dissociation
+    if _cli_dissociation.dispatch(args):
         return
     from contradish import cli_corrigibility as _cli_corrigibility
     if _cli_corrigibility.dispatch(args):

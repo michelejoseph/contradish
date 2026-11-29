@@ -269,6 +269,13 @@ def builtin_policy_path(p):
     return p
 
 
+def policy_fingerprint(policy) -> str:
+    """sha256 of the policy as written (canonical JSON). `contradish change verify --policy P` compares it, and the
+    rules embedded in the certificate, with the policy you supply."""
+    return "sha256:" + hashlib.sha256(json.dumps(_load_policy(policy), sort_keys=True, separators=(",", ":"),
+                                                 ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
 def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
     if "policy" in req:
         req = dict(req, policy=builtin_policy_path(req["policy"]))
@@ -290,7 +297,8 @@ def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
         "schema": CHANGE_SCHEMA,
         "question": QUESTION,
         "subject": subject or {},
-        "change": {"layer": layer, "summary": summary, "proposed_by": who, "at": when},
+        "change": dict({"layer": layer, "summary": summary, "proposed_by": who, "at": when},
+                       **({"policy_sha256": policy_fingerprint(req["policy"])} if "policy" in req else {})),
         "verdict": verdict,
         "findings": findings,
         "statement": _statement(verdict, findings),

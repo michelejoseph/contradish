@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contradish"
-version = "1.69.0"
+version = "1.72.0"
 description = "Stop AI agents from quietly changing what they shouldn't. Find every contradiction in a policy before you deploy it, certify every rule change and memory write (CERTIFIED or REFUSED, with the next step), and measure models, all exactly, with no judge model, and re-checkable by anyone."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -68,6 +68,7 @@ include = [
     "/CITATION.cff",
     "/docs",
     "/conformance",
+    "/impl",
     "/scripts",
     "/pyproject.toml",
     "/AGENTS.md",

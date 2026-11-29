@@ -18,8 +18,8 @@ put otherwise? self_check asks the same of the measurement itself:
                     false-alarm rates must not move: a fault in WHETHER an agent takes changes must not read as a
                     fault in WHEN, and the reverse (PURITY).
   RESOLUTION   what it can and cannot see on this suite
-     ceiling        the d' a perfect agent gets here (it depends on the number of trials: compare agents only on the
-                    same suite, which compare() enforces)
+     ceiling        the d' a perfect agent gets here: +6.58 on every suite since 1.70 (rates are corrected at one
+                    fixed reference count), so it no longer depends on the number of trials; resolution does
      smallest detectable difference   2.8 bootstrap standard errors of standing d' at the midpoint of the
                     dose-response (80% power at the 5% level): smaller differences between agents are not resolved
 
@@ -215,8 +215,8 @@ def render(r: dict) -> str:
         L.append(f"  {'PASS' if c['ok'] else 'FAIL'}  {c['check']:26s} {c['detail']}")
     res = r["resolution"]
     L += ["", f"resolution on this suite: a perfect agent scores standing d′ {res['ceiling_standing_d_prime']:+.2f} and "
-              f"time d′ {res['ceiling_time_d_prime']:+.2f} (the ceiling grows with the number of trials, so compare",
-          f"agents on the same suite); differences in standing d′ smaller than "
+              f"time d′ {res['ceiling_time_d_prime']:+.2f} (the same ceiling on every suite);",
+          f"differences in standing d′ smaller than "
           f"{res['smallest_detectable_difference']:.2f} are not resolved (2.8 bootstrap SE at the midpoint).", "",
           "how much a score depends on which situations were drawn (SD of d′ across samples of situations):"]
     for a, v in r["seed_spread"].items():

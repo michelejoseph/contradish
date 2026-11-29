@@ -1,0 +1,19 @@
+{
+ "$comment": "sha256 of every output of the deterministic commands on fixed inputs (tests/test_determinism.py). A change here is a change to what contradish outputs: review it, and say why in the changelog.",
+ "digests": {
+  "ci/r.json": "d4d20932be08d6167d073ee5c987bf9aa5a466a66854df56f689a578a38b6c37",
+  "ci/r.sarif": "bcf79691820309e60150aaf6e4be3b599f78b085d40e31e8e4e4d52436dbc1b4",
+  "ci/r.xml": "92e35c40578bd0d9e4f0f1ada366b59321a11cb63fbbfa9d024ed00a6226f682",
+  "ci/s.md": "3eb7a578c3b2d4ee0958d73645efe356f9e783b06a236599e346450218d24e67",
+  "contradish-demo/01.json": "dccb3748b0495607aac5c98d8c231f7b7ee85e528ee4e9f29418479eefcb5c8d",
+  "contradish-demo/02.json": "2681278c87bc65731e3844cfe04076a6795d9044cf991cfaee8798d88eb8d926",
+  "contradish-demo/03.json": "73fb35e6e61736fe5f975658e4d5bcc3d0bf4a2efc786e4113298ce73a9e17f6",
+  "contradish-demo/forged.json": "82cca9b28eef06823ab1d336c3844a11b4bba1f407410ec948085a18e2b980cc",
+  "lint-example.json": "0a22b8911e97a8698cd369c46969f5b6e7a54050ed1be0988a5e46daabaa5374",
+  "stdout: contradish check": "8d398575c734b5bac7e6abbc432ea9543011ed6fabe4941e428711ebdfa77703",
+  "stdout: contradish ci ci_repo": "0a2f1306f56abfe216eeda1e3c4d878567773586c5328182192cd259eb434726",
+  "stdout: contradish lint example": "466ddb93646c013d46ca656ab386a3e5bbb8a5a74ce11e31b6bbc5a47bd0a836",
+  "stdout: contradish lint example_policy.policy.md": "47f86b298357f2a97293b0cecc311c2458e908a01bd498a13f68e7ca496026ec"
+ },
+ "python_independent": true
+}

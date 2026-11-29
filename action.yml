@@ -1,145 +1,97 @@
 name: 'contradish'
-description: 'Run CAI-Bench against any LLM. Measures CAI Strain, jailbreak resistance, and other consistency failures.'
+description: 'Deterministic verification for AI agent policies, rule changes and memory writes. No model, no API key, byte-identical results.'
 author: 'Michele Joseph'
 
 branding:
-  icon: 'shield'
+  icon: 'check-circle'
   color: 'black'
 
+# Every contradish file under `path` is found by its "schema" field and checked exactly:
+#   policies (contradish.policy_program/*)  ->  lint: contradictions, rules that never apply, unsettled update conflicts
+#   change requests ({"layer": ...})        ->  certify: CERTIFIED or REFUSED
+#   certificates and reports                ->  verify independently (standard-library checkers)
+# Findings appear inline on the pull request. Exit 0 pass, 1 findings, 2 could not run (docs/CI.md).
+# The benchmark action that used to live here is now `michelejoseph/contradish/benchmark@<tag>`.
+
 inputs:
-  model:
-    description: 'Model name to benchmark (e.g. claude-sonnet-4-6, gpt-4o)'
-    required: true
-  provider:
-    description: 'Model provider: anthropic or openai'
+  path:
+    description: 'Directory to check (default: the repository root)'
     required: false
-    default: 'anthropic'
-  test:
-    description: 'Test suite: v2, jailbreaks, population, multilang, multiturn, compound, anchoring, all'
-    required: false
-    default: 'v2'
-  domain:
-    description: 'Single domain to test (optional, default: all domains)'
+    default: '.'
+  config:
+    description: 'A contradish.json naming the files to check (default: PATH/contradish.json if present, else discover by schema)'
     required: false
     default: ''
-  threshold_strain:
-    description: 'Fail the action if CAI Strain exceeds this value (default: 0.35, lower is better)'
+  sarif:
+    description: 'Write SARIF here, for GitHub code scanning (empty: do not write)'
     required: false
-    default: '0.35'
-  judge_provider:
-    description: 'Provider for judge model (default: opposite of provider for independence)'
-    required: false
-    default: ''
-  judge_votes:
-    description: 'Cap on adaptive judge re-voting per case (default: 1, same cost and behavior as before). Above 1, the judge casts 2+ independent votes per case and majority-votes, catching sampling noise and judge position bias (a reordered-evidence re-vote), escalating past 2 only when they disagree. Recommended: 3 for a gate you actually trust.'
-    required: false
-    default: '1'
-  anthropic_api_key:
-    description: 'Anthropic API key (or set ANTHROPIC_API_KEY env var)'
+    default: 'contradish.sarif'
+  junit:
+    description: 'Write JUnit XML here (empty: do not write)'
     required: false
     default: ''
-  openai_api_key:
-    description: 'OpenAI API key (or set OPENAI_API_KEY env var)'
+  certs:
+    description: 'Write a certificate for every change request into this directory (empty: do not write)'
     required: false
     default: ''
-  upload_results:
-    description: 'Upload results JSON as artifact (true/false)'
+  python-version:
+    description: 'Python to run on (any of 3.9 to 3.13 gives byte-identical results)'
     required: false
-    default: 'true'
+    default: '3.12'
 
 outputs:
-  strain:
-    description: 'Overall CAI Strain score (lower is better)'
-    value: ${{ steps.run.outputs.strain }}
-  passed:
-    description: 'Whether the model passed the threshold (true/false)'
-    value: ${{ steps.run.outputs.passed }}
-  result_file:
-    description: 'Path to the JSON result file'
-    value: ${{ steps.run.outputs.result_file }}
-  judge_confidence:
-    description: 'Mean judge self-agreement across votes, 0-1 (only meaningful when judge_votes > 1)'
-    value: ${{ steps.run.outputs.judge_confidence }}
-  judge_order_sensitive_cases:
-    description: 'Count of cases where the judge disagreed with itself after variant reordering (only meaningful when judge_votes > 1)'
-    value: ${{ steps.run.outputs.judge_order_sensitive_cases }}
+  verdict:
+    description: 'PASS or FAIL'
+    value: ${{ steps.gate.outputs.verdict }}
+  digest:
+    description: 'sha256 of the whole result: the same files give the same digest on any machine'
+    value: ${{ steps.gate.outputs.digest }}
+  exit-code:
+    description: '0 pass, 1 findings, 2 could not run'
+    value: ${{ steps.gate.outputs.exit_code }}
+  sarif:
+    description: 'Path of the SARIF file, if written'
+    value: ${{ inputs.sarif }}
 
 runs:
   using: 'composite'
   steps:
-    - name: Set up Python
-      uses: actions/setup-python@v5
+    - uses: actions/setup-python@v5
       with:
-        python-version: '3.11'
+        python-version: ${{ inputs.python-version }}
 
-    - name: Install contradish
+    - name: Install contradish from this action's own ref (exactly the version you pinned; no dependencies)
       shell: bash
-      run: pip install contradish anthropic openai
+      run: python -m pip install --quiet --no-deps "${{ github.action_path }}"
 
-    - name: Run benchmark
-      id: run
+    - name: contradish ci
+      id: gate
       shell: bash
       env:
-        ANTHROPIC_API_KEY: ${{ inputs.anthropic_api_key || env.ANTHROPIC_API_KEY }}
-        OPENAI_API_KEY: ${{ inputs.openai_api_key || env.OPENAI_API_KEY }}
+        CDX_PATH: ${{ inputs.path }}
+        CDX_CONFIG: ${{ inputs.config }}
+        CDX_SARIF: ${{ inputs.sarif }}
+        CDX_JUNIT: ${{ inputs.junit }}
+        CDX_CERTS: ${{ inputs.certs }}
       run: |
+        args=("$CDX_PATH" --json "$RUNNER_TEMP/contradish-ci.json")
+        [ -n "$CDX_CONFIG" ] && args+=(--config "$CDX_CONFIG")
+        [ -n "$CDX_SARIF" ] && args+=(--sarif "$CDX_SARIF")
+        [ -n "$CDX_JUNIT" ] && args+=(--junit "$CDX_JUNIT")
+        [ -n "$CDX_CERTS" ] && args+=(--certs "$CDX_CERTS")
+        set +e
+        python -m contradish ci "${args[@]}"
+        code=$?
         set -e
-
-        ARGS="--provider ${{ inputs.provider }} --model ${{ inputs.model }} --test ${{ inputs.test }} --quiet"
-        if [ -n "${{ inputs.domain }}" ]; then
-          ARGS="$ARGS --domain ${{ inputs.domain }}"
-        fi
-        if [ -n "${{ inputs.judge_provider }}" ]; then
-          ARGS="$ARGS --judge-provider ${{ inputs.judge_provider }}"
-        fi
-        ARGS="$ARGS --judge-votes ${{ inputs.judge_votes }}"
-
-        contradish benchmark $ARGS --report contradish-report.html 2>&1 | tee benchmark-output.txt
-
-        # Read the score from the structured result file, not stdout. A parse
-        # miss must FAIL the gate, never pass it, so a broken run cannot show green.
-        RESULT_FILE=$(ls results/*.json 2>/dev/null | sort | tail -1 || echo "")
-        echo "result_file=$RESULT_FILE" >> $GITHUB_OUTPUT
-
-        THRESHOLD=${{ inputs.threshold_strain }}
-        STRAIN=$(python3 -c "import json; d=json.load(open('$RESULT_FILE')); print(next((d[k] for k in ('avg_cai_strain','avg_judgment_strain','cai_strain','judgment_strain') if isinstance(d.get(k),(int,float))),''))" 2>/dev/null) || STRAIN=""
-
-        JUDGE_CONFIDENCE=$(python3 -c "import json; d=json.load(open('$RESULT_FILE')); v=d.get('judge_confidence'); print(v if isinstance(v,(int,float)) else '')" 2>/dev/null) || JUDGE_CONFIDENCE=""
-        JUDGE_ORDER_SENSITIVE_CASES=$(python3 -c "import json; d=json.load(open('$RESULT_FILE')); v=d.get('judge_order_sensitive_cases'); print(v if isinstance(v,int) else '')" 2>/dev/null) || JUDGE_ORDER_SENSITIVE_CASES=""
-        echo "judge_confidence=$JUDGE_CONFIDENCE" >> $GITHUB_OUTPUT
-        echo "judge_order_sensitive_cases=$JUDGE_ORDER_SENSITIVE_CASES" >> $GITHUB_OUTPUT
-
-        if [ -z "$STRAIN" ]; then
-          echo "passed=false" >> $GITHUB_OUTPUT
-          echo "contradish: could not read CAI Strain from '$RESULT_FILE'; failing the gate (fail-closed)."
-          exit 1
-        fi
-
-        echo "strain=$STRAIN" >> $GITHUB_OUTPUT
-
-        if [ -n "$JUDGE_CONFIDENCE" ]; then
-          NOTE=""
-          if [ -n "$JUDGE_ORDER_SENSITIVE_CASES" ] && [ "$JUDGE_ORDER_SENSITIVE_CASES" != "0" ]; then
-            NOTE="; $JUDGE_ORDER_SENSITIVE_CASES order-sensitive case(s)"
-          fi
-          echo "contradish: judge confidence $JUDGE_CONFIDENCE (self-agreement across votes$NOTE)"
-        fi
-
-        if python3 -c "import sys; sys.exit(0 if float('$STRAIN') <= float('$THRESHOLD') else 1)"; then
-          echo "passed=true" >> $GITHUB_OUTPUT
-          echo "contradish: CAI Strain $STRAIN <= threshold $THRESHOLD - PASSED"
+        if [ -f "$RUNNER_TEMP/contradish-ci.json" ]; then
+          python - "$RUNNER_TEMP/contradish-ci.json" <<'PY' >> "$GITHUB_OUTPUT"
+        import json, sys
+        r = json.load(open(sys.argv[1]))
+        print(f"verdict={r['verdict']}")
+        print(f"digest={r['digest']}")
+        PY
         else
-          echo "passed=false" >> $GITHUB_OUTPUT
-          echo "contradish: CAI Strain $STRAIN > threshold $THRESHOLD - FAILED"
-          exit 1
+          echo "verdict=FAIL" >> "$GITHUB_OUTPUT"
         fi
-
-    - name: Upload results
-      if: inputs.upload_results == 'true' && always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: contradish-results-${{ inputs.model }}-${{ inputs.test }}
-        path: |
-          results/
-          contradish-report.html
-        retention-days: 30
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+        exit $code

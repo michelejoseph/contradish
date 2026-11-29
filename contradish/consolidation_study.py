@@ -47,7 +47,18 @@ __all__ = ["generate_cases", "save_cases", "load_cases", "prompt_for", "parse_st
 
 STUDY_VERSION = "1.0.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
-POLICY = os.path.join(HERE, "templates", "memory_policy.json")
+def _preregistered_policy():
+    """The pharmacy policy as the study was preregistered: with the compiler of its time, under which any
+    'discharged' event closes an obligation (memory.obligation_warrants = false). The warranted ledger became the
+    default in 1.71; pinning the old compiler here keeps the study's gold memories, and so its results, unchanged."""
+    import json as _json
+    with open(os.path.join(HERE, "templates", "memory_policy.json"), encoding="utf-8") as f:
+        p = _json.load(f)
+    p["memory"]["obligation_warrants"] = False
+    return p
+
+
+POLICY = _preregistered_policy()
 AS_OF = "2026-09-30"
 PEOPLE = ["dana_lead", "marcus", "priya_lead", "sofia", "omar_lead", "lena"]
 

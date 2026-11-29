@@ -15,6 +15,7 @@ policy doesn't.
 contradish lint policy.json          # or a built-in name; exit status 1 on an unresolved contradiction (CI gate)
 contradish lint demo                 # a returns handbook merged from two versions, with four updates waiting
 contradish lint verify LINT.json     # independent re-check, standard library only
+contradish lint policy.md            # a written policy in the exact form: read by grammar, no model (POLICY_MARKDOWN.md)
 ```
 
 The policy's whole situation space is split into the regions where every rule's demand is constant

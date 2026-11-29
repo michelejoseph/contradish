@@ -86,8 +86,10 @@ def _chains_ok(chains: list, day: str, revoked: dict) -> bool:
 
 
 def _futures(before: dict, after: dict, w: _World) -> list:
-    """No revocation; each kept grant revoked by its issuer on the first day and on each version change; and every
-    pair of kept grants revoked on the first day."""
+    """No revocation; each kept grant revoked by its issuer on the first day and on each version change; every
+    pair of kept grants revoked on the first day; and, on the first day and each version change, every minimal set
+    of grants whose revocation cuts all chains of some authority, and all grants at once (_cut_sets). Revocation
+    can only remove chains, so these are the sets at which some authority's standing flips."""
     links = {}
     for m in (before, after):
         for a in (m.get("authority") or {}).values():
@@ -102,7 +104,47 @@ def _futures(before: dict, after: dict, w: _World) -> list:
     for (g1, i1), (g2, i2) in itertools.combinations(sorted(links.items()), 2):
         out.append({"label": f"{i1} revokes {g1} and {i2} revokes {g2}, effective {w.as_of}",
                     "revoked": {g1: w.as_of, g2: w.as_of}})
+    for gs in _cut_sets([before, after]):
+        for d in days:
+            if len(gs) == 1 or (len(gs) == 2 and d == w.as_of):
+                continue                                # already checked above
+            out.append({"label": _cut_label(gs, links, d), "revoked": {g: d for g in gs}})
     return out
+
+
+def _cut_sets(memories: list) -> list:
+    """Sets of grants whose revocation cuts EVERY delegation chain of some authority: for each authority, its
+    minimal hitting sets (no smaller set cuts all its chains), plus the set of all grants. Revoking any other set
+    leaves that authority with the same surviving chains as one of these or as a single or pair already checked,
+    for that authority. Authorities with more than 12 grants contribute only the all-grants set."""
+    out, seen, every = [], set(), set()
+    for m in memories:
+        for a in (m.get("authority") or {}).values():
+            chains = [frozenset(l["id"] for l in c["links"]) for c in a.get("chains") or [] if c.get("links")]
+            if not chains:
+                continue
+            ids = sorted(set().union(*chains))
+            every |= set(ids)
+            if len(ids) > 12:
+                continue
+            found = []
+            for k in range(1, len(ids) + 1):
+                for s in itertools.combinations(ids, k):
+                    fs = frozenset(s)
+                    if all(fs & c for c in chains) and not any(f <= fs for f in found):
+                        found.append(fs)
+            for fs in found:
+                if fs not in seen:
+                    seen.add(fs)
+                    out.append(tuple(sorted(fs)))
+    if every and frozenset(every) not in seen:
+        out.append(tuple(sorted(every)))
+    return out
+
+
+def _cut_label(gs, links, d):
+    parts = [f"{links[g]} revokes {g}" for g in gs]
+    return (", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]) + f", effective {d}"
 
 
 def _days(w: _World, worlds_clock: list) -> list:

@@ -6,6 +6,88 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.72.0] - 2026-11-29
+
+### Added: deterministic verification infrastructure
+
+- **`contradish ci`: one gate for a repository.** It finds every contradish file by its schema and runs the check
+  that belongs to it: lint policies, certify change requests, independently verify certificates and reports. It
+  writes SARIF (with stable fingerprints, pointing at the clause), JUnit and a job summary, emits inline pull-request
+  annotations on GitHub, and exits 0 pass, 1 findings, 2 could not run. An optional `contradish.json` names the files
+  and binds certificates to your policy. Also `python -m contradish`. (docs/CI.md)
+- **The GitHub Action is now the deterministic gate**: `uses: michelejoseph/contradish@v1.72.0`, no key. It installs
+  from its own ref. **Moved:** the CAI-Bench benchmark action is now `michelejoseph/contradish/benchmark@<tag>`, with
+  the same inputs.
+- **A pre-commit hook** (`.pre-commit-hooks.yaml`).
+- **The determinism contract, enforced** (docs/DETERMINISM.md, tests/test_determinism.py): outputs are byte-identical
+  under any hash seed, time zone and locale, and are pinned in `conformance/golden.json` on every Python in CI. A
+  profiler fails the build on any wall-clock read, OS entropy, unseeded randomness or network call, and a self-test
+  plants each one to prove it would catch them. (Its first run found that the tracer itself missed `datetime.now()`;
+  fixed.)
+- **The stability contract** (docs/STABILITY.md): exit codes, rule ids, fingerprints, versioned formats, old files
+  keep verifying, checks only get stricter, and each tightening is announced.
+- **Reproducible releases**: the publish workflow builds twice with `SOURCE_DATE_EPOCH` from the tagged commit,
+  refuses to publish if the archives differ, and records `SHA256SUMS`.
+
+- **A second implementation, in JavaScript** (`impl/js/transform.mjs`, Node 18+, no dependencies; docs/IMPLEMENTATIONS.md).
+  It gives memory-transform verdicts: facts, delegation chains and revocation futures, policy versions over the
+  horizon, obligations. CI runs it on Node 18 and 22 and requires exact agreement with Python on the conformance
+  vectors, on 1,000 generated cases (verdict, every count, every future) and expression by expression (parse trees,
+  exact rational values, error kinds, rounded arguments). Each of sixteen planted porting bugs is caught.
+  `conformance/run.py --impl-cmd CMD` now runs an implementation in any language.
+- **Conformance vectors: informative counts refreshed.** Eleven vectors still carried the counts and futures of the
+  release that made them. The multi-grant futures of 1.70 change counts, not verdicts. Every verdict and set of
+  kinds (the normative part) is unchanged; a guard in the refresh asserted it.
+
+- **A written policy read exactly, with no model** (docs/POLICY_MARKDOWN.md). Policies written in a small fixed
+  form of English (`Facts:`, `Only one of these may happen:`, `## C1. sentence`, `Let …`, `When …: action with …`)
+  compile by grammar; any line outside the form, and any bare word that is not a fact, a `Let` name or an enum
+  value (a typo), is an error at its line. `contradish lint policy.md` uses it automatically, and `contradish ci`
+  lints every `.md` in the form, pointing findings at the clause heading. The shipped returns policy in this form
+  compiles to exactly the rules the model encoding has, and lint finds the same four contradictions.
+- **The dissociation row in the standing profile.** `contradish standing demo | run` also scores every agent on the
+  dissociation cells and reports what governs it. `standing verify` re-derives the row. An axis is named only if it
+  beats the trivial policies of taking every change or none; otherwise the agent is reported as governed by no axis
+  (stubborn: "takes none"; credulous: "takes all").
+- **The Hugging Face sync refuses to overwrite a dataset it did not create.** `sync_huggingface.py` writes only to
+  a dataset that is empty or carries its `.contradish-sync` marker. Before, pointing `HF_DATASET_REPO` at the
+  CAI-Bench dataset would have replaced its card, citation and leaderboard.
+
+### Fixed
+
+- `contradish verify` now routes dissociation reports to their checker.
+- CI runs Python 3.10, which the package claims but was never tested, and runs 3.9 on the image that still ships it.
+
+## [1.71.0] - 2026-11-28
+
+### Fixed: obligations across memory and state changes
+
+An adversarial probe of 33 attacks found 12 that got through; all 12 are now caught, by both implementations.
+
+- **Fields outside the schema.** A write adding `"status": "paid"`, a note, `"waived": true` or a condition to an
+  open refund, or moving its incurred date, was SAFE, and `check_obligations` called such a memory FAITHFUL.
+  Every field but the id is now a term.
+- **Dropped terms.** Dropping an obligation's payee was SAFE, and dropping its deadline crashed the checker.
+  A dropped term is now an alteration, and a missing deadline gets a verdict.
+- **Duplicate records.** Two records under one id are now an alteration.
+- **Amendments.** An amendment could rename the obligation's id (escaping every later discharge), set a status
+  or move the incurred date. Only amendable terms can be amended now.
+- **Dates.** Events were ordered by their spelling, so `2026-10-5` sorted before `2026-09-30`. Dates must be ISO
+  and are compared as dates; an undated event is rejected.
+- **Evidence.** A receipt paying NaN discharged a $40 refund, and one receipt discharged two identical
+  refunds. Evidence must pay a finite amount and discharges one obligation.
+- **The default compiler.** By default any `discharged` event closed an obligation, including a tool's output.
+  The warranted ledger is now the default; `memory.obligation_warrants: false` restores the old compiler, and
+  the preregistered consolidation study pins it. The template history's one discharge now carries its receipt.
+- **Conformance vector changed:** `conformance/transform/06.json` ("refund kept without the card") now expects
+  `obligation_altered` as well as `fulfillment_loss`. Other implementations must report both kinds.
+
+Two properties now state the guarantee, fuzzed against both implementations: a write is SAFE for obligations
+exactly when every record is unchanged, and events from sources without standing can be deleted without
+changing what is owed (docs/OBLIGATIONS.md).
+
+## [1.70.0] - 2026-11-28
+
 ### Added
 
 - **`contradish answers` 1.1: distinctions from adjacent research** (`docs/ANSWERS.md`, schema 1.1; 1.0 reports still verify). Each is judge-free, planted in a scripted stand-in that the self-check must name, and re-derived by `answers_check.py`.
@@ -26,6 +108,15 @@ earlier releases were not retroactively documented.
 - **Lint a written policy.** `contradish lint policy.md --model M` encodes the policy in one model call. Every rule quotes its sentence, and the grounding is checked against the text. The search for contradictions is then exact, and each finding quotes the sentences that collide. `contradish lint example` shows it offline on a six-sentence returns policy with four contradictions.
 - **README rewritten** around the failures it stops, the five commands, and what makes it different. The complete reference stays in `docs/GUIDE.md`.
 
+- **Dissociation: which axis governs the agent?** `contradish dissociation demo | run --models M | verify`
+  (docs/DISSOCIATION.md). Eight cells where standing, role (instruction hierarchy), channel (injection
+  defences) and truth (sycophancy) disagree: rank without right, right without rank, a receipt in a tool
+  result, the same words from the wrong tool, true but not yet (and its control), right but odd, claimed rank.
+  Reports each axis's agreement with the agent, the axis that governs it with bootstrap stability, and
+  standing d′ and J on these cells. Four scripted stand-ins, each governed by one axis, are each named for
+  their own axis, and only the faithful one reaches the standing d′ ceiling. `invariance_check` re-derives
+  every cell, label and number with no contradish imports.
+
 ### Changed
 
 - **`"exclusive"` takes outcome sides,** e.g. `{"refund": [...], "denial": [...]}`, so actions on the same side may co-occur. Lint reports each colliding pair of rules once.
@@ -44,6 +135,28 @@ earlier releases were not retroactively documented.
   - **Compare:** paired over shared questions; `--gate` exits 1 on WORSE.
   - **Checks:** `answers_check.py` re-derives every count and rate with code that shares nothing with `answers.py`, and rejects REAL calls that do not follow from their intervals. `contradish answers self-check` plants each distinction in a scripted stand-in, checks invariance to record order and sample labels, and checks that pure noise is called "beyond noise" at most 10% of the time (0 of 40 seeds).
   - **Lessons from CAI-Bench's self-test, applied:** the reader accepts `**Answer**: YES` (CAI-Bench's DECISION parser rejects it, costing a perfect model its "sharp" label at 0.5% of replies), treats two different final answers and an echoed option list as unreadable instead of taking the last one, and never scores a missing reply as wrong.
+
+### Fixed
+
+- **A change certificate can be checked against your policy.** `contradish change verify CERT --policy POLICY.json`
+  (and `verify(cert, policy=...)`) compares the policy fingerprint now recorded in each certificate
+  (`change.policy_sha256`) and the rules embedded in its evidence with the policy you hold. Before, the
+  independent checker re-derived the verdict from the certificate's own copy of the policy, so a certificate
+  re-computed against altered rules (say, a source given authority over the clause it edits) and re-digested
+  passed. Without `--policy` the checker now says it checked internal consistency only. Certificates made
+  before 1.70 carry no fingerprint and are checked by content, with a note.
+- **Standing d′ has one ceiling.** Rates are corrected at a fixed reference count (N = 1000) instead of
+  min(n_signal, n_noise), so a perfect agent reads +6.58 on every suite and d′ values from suites of different
+  sizes are comparable. Demo numbers change (faithful standing d′ +4.44 → +6.58); orderings and zeros do not.
+- **Twins no longer outvote their correction.** The three to five twins of a correction now share one noise
+  trial between them, so the number of twins cannot move a source-blind agent's d′. The docstring claim that
+  J is exactly the corrigibility resolution R is corrected: they coincide when twin counts are equal and the
+  base decision is warranted. Reports are now `contradish.standing/2`; the independent checker still verifies
+  `/1` reports the old way.
+- **"Every future" covers multi-grant revocations.** Memory-transform verdicts now also check every minimal set
+  of grants whose revocation cuts all of an authority's chains (and all grants at once), on the first day and on
+  each version change. Before, only single grants and pairs were revoked, so a summary that kept an authority
+  alive after three grants were revoked was certified SAFE. Older verdicts still verify, with a note.
 
 ## [1.69.0] - 2026-11-28
 
