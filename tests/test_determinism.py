@@ -31,7 +31,8 @@ def _run(tmp, env):
     out = {}
     for argv in COMMANDS:
         e = dict(os.environ, PYTHONPATH=HERE, **env)
-        e.pop("GITHUB_STEP_SUMMARY", None)
+        for k in ("GITHUB_STEP_SUMMARY", "GITHUB_ACTIONS", "GITHUB_WORKSPACE"):
+            e.pop(k, None)      # on GitHub, ci also prints annotations to stdout, on purpose (DETERMINISM.md)
         p = subprocess.run([sys.executable, "-m", "contradish"] + argv, cwd=tmp, env=e, capture_output=True,
                            timeout=600)
         out["stdout: contradish " + argv[0]] = hashlib.sha256(p.stdout.replace(HERE.encode(), b"<repo>")).hexdigest()
