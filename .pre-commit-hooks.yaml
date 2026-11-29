@@ -1,0 +1,14 @@
+# contradish as a pre-commit hook: the same deterministic gate as the GitHub Action (docs/CI.md).
+#   repos:
+#     - repo: https://github.com/michelejoseph/contradish
+#       rev: v1.72.0
+#       hooks:
+#         - id: contradish
+- id: contradish
+  name: contradish (lint policies, certify changes, verify certificates)
+  description: Exact checks of AI agent policies, rule changes and memory writes. No model, no network.
+  entry: contradish ci
+  language: python
+  pass_filenames: false
+  files: \.json$
+  require_serial: true

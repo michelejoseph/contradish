@@ -40,7 +40,33 @@ picks. Run it on your own written policy:
 contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or ollama:qwen2.5:7b, free and local
 ```
 
-## Five commands
+## In your CI, in one step
+
+```yaml
+- uses: michelejoseph/contradish@v1.72.0      # no API key, no model, no network
+```
+
+Every policy in the repository is linted, every change request certified, every certificate re-verified. Findings
+land inline on the pull request at the clause that causes them, as SARIF for code scanning and JUnit for everything
+else. Also as a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), or
+anywhere with `contradish ci .`
+
+## Built to be infrastructure
+
+Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3.13.
+
+| | |
+|---|---|
+| **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte, under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
+| **No clock, entropy or network** | A profiler traces every call the commands make and fails the build on any wall-clock read, OS entropy, unseeded randomness or network connection. The test plants each one, to prove it would catch them. |
+| **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. |
+| **Verifiable without trusting us** | Every output is re-derived by an independent checker (about 2,500 lines in all, the largest under 1,000) that uses only the standard library and imports nothing from contradish. You can audit it, and run it without installing contradish. |
+| **Zero dependencies** | Nothing else to install, pin, scan or patch. |
+| **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |
+| **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
+| **Implementable by others** | [Conformance vectors](https://github.com/michelejoseph/contradish/tree/main/conformance) define the behaviour, so a second implementation can prove it agrees. |
+
+## Six commands
 
 | | |
 |---|---|
@@ -49,6 +75,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or o
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
 | `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
+| `contradish ci [DIR]` | All of the above on every contradish file in a repository: SARIF, JUnit, a job summary, exit 0/1/2. |
 
 Run `contradish` with no arguments for the same guide; everything else (studies, instruments, research) is under
 `contradish lab`.
