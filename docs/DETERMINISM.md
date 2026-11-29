@@ -19,6 +19,9 @@ is enforced by a named test that runs on every push, on every Python from 3.9 to
   model encodes the written policy; the search over the encoding is exact), `measure run`, `dissociation run`,
   `standing run`. Their reports record the model's raw replies, so the scoring is deterministic and re-checkable
   even though the replies are not.
+- **Where `ci` writes.** On GitHub Actions (`GITHUB_ACTIONS=true`), `ci` also prints inline annotations and appends
+  to the job summary. That is a deliberate difference of channel, not of content: the SARIF, JUnit, JSON and
+  summary files are the same bytes either way.
 - **Bootstrap intervals** in measurement reports are seeded, so they are reproducible, but they are not re-derived
   by the independent checkers.
 - **A different contradish version** may give different bytes. Any such change appears as an edit to
