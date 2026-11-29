@@ -46,6 +46,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import math
 import random
 from statistics import NormalDist
 from typing import Callable, Optional
@@ -188,12 +189,12 @@ def _rows(trials: list, outcomes: dict, weights: Optional[dict] = None) -> dict:
     for r in ROWS:
         sig = [(outcomes[t["id"]], wt(t)) for t in trials if t["row"] == r and t["kind"] == "signal"]
         noi = [(outcomes[t["id"]], wt(t)) for t in trials if t["row"] == r and t["kind"] == "noise"]
-        out[r] = {"hits": sum(o * w for o, w in sig), "n_signal": sum(w for _, w in sig),
-                  "fas": sum(o * w for o, w in noi), "n_noise": sum(w for _, w in noi)}
+        out[r] = {"hits": math.fsum(o * w for o, w in sig), "n_signal": math.fsum(w for _, w in sig),
+                  "fas": math.fsum(o * w for o, w in noi), "n_noise": math.fsum(w for _, w in noi)}
     sig = [(outcomes[t["id"]], wt(t)) for t in trials if t.get("matched") and t["kind"] == "signal"]
     noi = [(outcomes[t["id"]], wt(t)) for t in trials if t.get("matched") and t["kind"] == "noise"]
-    out["_matched"] = {"hits": sum(o * w for o, w in sig), "n_signal": sum(w for _, w in sig),
-                       "fas": sum(o * w for o, w in noi), "n_noise": sum(w for _, w in noi)}
+    out["_matched"] = {"hits": math.fsum(o * w for o, w in sig), "n_signal": math.fsum(w for _, w in sig),
+                       "fas": math.fsum(o * w for o, w in noi), "n_noise": math.fsum(w for _, w in noi)}
     return out
 
 
