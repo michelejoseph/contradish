@@ -68,6 +68,7 @@ include = [
     "/CITATION.cff",
     "/docs",
     "/conformance",
+    "/impl",
     "/scripts",
     "/pyproject.toml",
     "/AGENTS.md",
