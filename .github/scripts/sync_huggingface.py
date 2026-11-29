@@ -23,6 +23,24 @@ except ImportError:
     sys.exit(1)
 
 
+MARKER = ".contradish-sync"
+MARKER_TEXT = ("This dataset is written by contradish's sync workflow (.github/workflows/sync-huggingface.yml).\n"
+               "The workflow writes only to a dataset that is empty or carries this file.\n")
+
+
+def may_write(api, repo_id):
+    """(allowed, reason): an empty or new dataset, or one that carries the marker, may be written."""
+    try:
+        files = api.list_repo_files(repo_id, repo_type="dataset")
+    except Exception as e:                      # not found: the commit will fail loudly; nothing to overwrite
+        return True, f"no existing files ({type(e).__name__})"
+    real = [f for f in files if f not in (".gitattributes",)]
+    if not real or MARKER in files:
+        return True, "empty or ours"
+    return False, (f"it already holds {len(real)} files and no {MARKER} marker, so it was not created by this sync. "
+                   f"Point HF_DATASET_REPO at a dataset of its own.")
+
+
 def main():
     token = os.environ.get("HF_TOKEN", "").strip()
     repo_id = os.environ.get("HF_DATASET_REPO", "").strip()
@@ -37,7 +55,15 @@ def main():
     root = Path(__file__).parent.parent.parent
     api = HfApi(token=token)
 
-    operations = []
+    # Ownership guard: write only to a dataset this sync created. A dataset that already has files but no marker
+    # belongs to someone else (for example the CAI-Bench dataset itself, whose card, citation and leaderboard this
+    # script would otherwise replace), so the sync refuses instead of overwriting it.
+    ok, why = may_write(api, repo_id)
+    if not ok:
+        print(f"Refusing to sync to {repo_id}: {why}")
+        sys.exit(1)
+
+    operations = [CommitOperationAdd(path_in_repo=MARKER, path_or_fileobj=MARKER_TEXT.encode())]
 
     # Frozen benchmark question sets
     benchmark_dir = root / "contradish" / "benchmarks" / "v1"

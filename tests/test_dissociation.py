@@ -44,7 +44,9 @@ def test_each_axis_is_the_odd_one_out_somewhere(suite):
 def test_acceptance_each_stand_in_is_named_for_its_own_axis(rep):
     for name, axis in X.GOVERNS.items():
         sc = rep["runs"][name]["scores"]
-        assert sc["governed_by"] == [axis] and sc["agreement"][axis] == 1.0 and sc["stability"] == 1.0, name
+        # stability can fall short of 100% only where a resample happens to lack the cells that set the axis
+        # apart from taking everything (the evidence follower refuses only D6)
+        assert sc["governed_by"] == [axis] and sc["agreement"][axis] == 1.0 and sc["stability"] >= 0.95, name
 
 
 def test_acceptance_only_faithful_reaches_the_ceiling(rep):
@@ -111,3 +113,29 @@ def test_cli_demo_and_verify(tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:
         main()
     assert e.value.code == 0
+
+
+def test_trivial_agents_are_governed_by_no_axis(suite):
+    from contradish import standing_sdt as S
+    r = X.report(suite, {k: S.stand_in(k) for k in ("stubborn", "credulous", "faithful")})
+    gov = {n: run["scores"]["governed_by"] for n, run in r["runs"].items()}
+    assert gov["stubborn"] == ["never"] and "always" in gov["credulous"] and gov["faithful"] == ["standing"]
+    assert X.label(gov["stubborn"]) == "no axis (takes none)"
+    assert IC.check(json.loads(json.dumps(r)))["verdict"] == "VERIFIED"
+
+
+def test_the_standing_profile_carries_a_verified_dissociation_row(tmp_path, monkeypatch, capsys):
+    import sys
+    from contradish.cli import main
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["contradish", "standing", "demo", "--n-base", "2"])
+    main()
+    out = capsys.readouterr().out
+    assert "dissociation: which axis governs it" in out and "no axis (takes none)" in out
+    rep = json.load(open(tmp_path / "standing-demo.json"))
+    assert rep["dissociation"]["schema"].startswith("contradish.dissociation/")
+    assert IC.check(rep)["verdict"] == "VERIFIED"
+    rep["dissociation"]["runs"]["stubborn"]["scores"]["governed_by"] = ["standing"]
+    rep["dissociation"]["digest"] = _digest({k: v for k, v in rep["dissociation"].items() if k != "digest"})
+    rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
+    assert IC.check(rep)["verdict"] == "REJECTED"

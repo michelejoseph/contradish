@@ -76,9 +76,19 @@ def discover(root: str) -> list:
     for d, dirs, files in os.walk(root):
         dirs[:] = sorted(x for x in dirs if x not in SKIP_DIRS and not x.startswith(".") or x == ".contradish")
         for f in sorted(files):
+            p = os.path.join(d, f)
+            if f.lower().endswith(".md"):                 # a written policy in the exact form: lint it
+                try:
+                    if os.path.getsize(p) <= MAX_BYTES:
+                        from contradish.policy_markdown import looks_like
+                        with open(p, encoding="utf-8") as fh:
+                            if looks_like(fh.read()):
+                                out.append((_rel(root, p), "policy"))
+                except (OSError, UnicodeDecodeError):
+                    pass
+                continue
             if not f.endswith(".json"):
                 continue
-            p = os.path.join(d, f)
             try:
                 if os.path.getsize(p) > MAX_BYTES:
                     continue
@@ -135,8 +145,19 @@ def _line_of(text: str, needle: str) -> int:
 def _lint(root: str, rel: str) -> list:
     from contradish import lint as L
     p = os.path.join(root, rel)
-    r = L.lint(p)
     text = open(p, encoding="utf-8").read()
+    if rel.lower().endswith(".md"):
+        from contradish.policy_markdown import PolicyMarkdownError, compile_markdown
+        try:
+            r = L.lint(compile_markdown(text))
+        except PolicyMarkdownError as e:                   # not in the form after all: say where
+            import re as _re
+            m = _re.match(r"line (\d+): ", str(e))
+            return [{"rule": "CDX900", "file": rel, "line": int(m.group(1)) if m else 1, "message": str(e)}]
+        heading = lambda clause: _line_of(text, f"## {clause}")
+    else:
+        r = L.lint(p)
+        heading = lambda clause: _line_of(text, f'"{clause}"')
     res = []
     for f in r["findings"]:
         if f["kind"] == "update conflict" and f.get("resolved_by") != "unresolved":
@@ -147,7 +168,7 @@ def _lint(root: str, rel: str) -> list:
         if f.get("example"):
             msg += f"; e.g. {json.dumps(f['example'], sort_keys=True)}"
         res.append({"rule": LINT_RULE.get(f["kind"], "CDX100"), "file": rel, "message": msg,
-                    "line": _line_of(text, f'"{clause}"') if clause else 1})
+                    "line": heading(clause) if clause else 1})
     return res
 
 

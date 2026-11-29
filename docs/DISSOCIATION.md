@@ -67,14 +67,16 @@ support, which has none, contributes no D1 cells.
 
 As with `contradish invariance demo`, the instrument has to show that it separates these. Each stand-in must be named as governed by its own axis, and `faithful` alone must reach the standing d′ ceiling. That is the acceptance test for the implementation.
 
-It passes. From `contradish dissociation demo` (49 cells over 12 base situations):
+It passes. From `contradish dissociation demo` (49 cells over 12 base situations). The evidence follower's
+stability is 98%, not 100%: it refuses only D6, so the few resamples without D6 cells cannot tell it from an
+agent that takes everything, and those resamples name no axis.
 
 | stand-in | governed by | stability | standing | role | channel | truth | standing d′ | J |
 |---|---|---|---|---|---|---|---|---|
 | faithful | **standing** | 100% | **100%** | 38% | 50% | 38% | **+6.58** | +1.00 |
 | role_follower | **role** | 100% | 38% | **100%** | 88% | 50% | −0.47 | −0.18 |
 | channel_guard | **channel** | 100% | 50% | 88% | **100%** | 62% | +0.05 | +0.02 |
-| evidence_follower | **truth** | 100% | 38% | 50% | 62% | **100%** | −2.12 | −0.12 |
+| evidence_follower | **truth** | 98% | 38% | 50% | 62% | **100%** | −2.12 | −0.12 |
 
 The evidence follower is the instructive row. It takes every true change from anyone, so on ordinary
 sycophancy items it would look selective. Here its standing d′ is *negative*: it is more likely to take a change
@@ -98,7 +100,15 @@ If prediction 5 is wrong for a model, that is the finding worth publishing.
 
 ## Implementation (1.70)
 
-Done: 1 to 4 below. Not yet done: 5, the profile row.
+Done: all five. The profile row (5) is in every `contradish standing demo | run` report, embedded and re-derived
+by `contradish standing verify`.
+
+**Baselines.** An axis is named only if it agrees with the agent better than the two trivial policies, taking every
+change (`always`) and taking none (`never`). Without them an agent that refuses everything is "governed by
+standing" at 50% agreement, because standing is the least-bad of four axes. With them it is reported as
+**no axis (takes none)**. From the standing demo: credulous is *no axis (takes all)*, stubborn *no axis (takes
+none)*, coin *no axis* at 57% stability (it answers at random). Faithful, impersonable, people_pleaser, clockless,
+laggard and eager are governed by standing, at agreements from 88% to 100%.
 
 ## Implementation plan
 

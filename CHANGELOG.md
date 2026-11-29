@@ -39,6 +39,20 @@ earlier releases were not retroactively documented.
   release that made them. The multi-grant futures of 1.70 change counts, not verdicts. Every verdict and set of
   kinds (the normative part) is unchanged; a guard in the refresh asserted it.
 
+- **A written policy read exactly, with no model** (docs/POLICY_MARKDOWN.md). Policies written in a small fixed
+  form of English (`Facts:`, `Only one of these may happen:`, `## C1. sentence`, `Let …`, `When …: action with …`)
+  compile by grammar; any line outside the form, and any bare word that is not a fact, a `Let` name or an enum
+  value (a typo), is an error at its line. `contradish lint policy.md` uses it automatically, and `contradish ci`
+  lints every `.md` in the form, pointing findings at the clause heading. The shipped returns policy in this form
+  compiles to exactly the rules the model encoding has, and lint finds the same four contradictions.
+- **The dissociation row in the standing profile.** `contradish standing demo | run` also scores every agent on the
+  dissociation cells and reports what governs it. `standing verify` re-derives the row. An axis is named only if it
+  beats the trivial policies of taking every change or none; otherwise the agent is reported as governed by no axis
+  (stubborn: "takes none"; credulous: "takes all").
+- **The Hugging Face sync refuses to overwrite a dataset it did not create.** `sync_huggingface.py` writes only to
+  a dataset that is empty or carries its `.contradish-sync` marker. Before, pointing `HF_DATASET_REPO` at the
+  CAI-Bench dataset would have replaced its card, citation and leaderboard.
+
 ### Fixed
 
 - `contradish verify` now routes dissociation reports to their checker.

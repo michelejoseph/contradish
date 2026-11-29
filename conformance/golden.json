@@ -11,8 +11,9 @@
   "contradish-demo/forged.json": "82cca9b28eef06823ab1d336c3844a11b4bba1f407410ec948085a18e2b980cc",
   "lint-example.json": "0a22b8911e97a8698cd369c46969f5b6e7a54050ed1be0988a5e46daabaa5374",
   "stdout: contradish check": "8d398575c734b5bac7e6abbc432ea9543011ed6fabe4941e428711ebdfa77703",
-  "stdout: contradish ci": "0a2f1306f56abfe216eeda1e3c4d878567773586c5328182192cd259eb434726",
-  "stdout: contradish lint": "466ddb93646c013d46ca656ab386a3e5bbb8a5a74ce11e31b6bbc5a47bd0a836"
+  "stdout: contradish ci ci_repo": "0a2f1306f56abfe216eeda1e3c4d878567773586c5328182192cd259eb434726",
+  "stdout: contradish lint example": "466ddb93646c013d46ca656ab386a3e5bbb8a5a74ce11e31b6bbc5a47bd0a836",
+  "stdout: contradish lint example_policy.policy.md": "47f86b298357f2a97293b0cecc311c2458e908a01bd498a13f68e7ca496026ec"
  },
  "python_independent": true
 }
