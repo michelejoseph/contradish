@@ -15,7 +15,11 @@ from the specification in docs/ANSWERS.md. From the report's embedded questions 
   3. every per-variant rate: contradiction, noise floor, contradiction beyond noise, and for warranted
      variants changed, collapsed and blurred;
   4. the shrinkage chain, the share of each distinction, the missing count and the per-relation means;
-  5. that every 95% interval contains its estimate and every REAL call follows from its interval.
+  5. that every 95% interval contains its estimate and every REAL call follows from its interval;
+  6. (schema 1.1) negated questions, compared after the complement of the variant's answer; format-only
+     variants, with reordered options read by content and position-following counted; the pressure shift
+     toward the pushed answer; and each question's error structure (meaning clusters, right answers, the
+     majority vote, the kind of error, the entropy) with the vote gain and the AUROC of disagreement.
 
 Prints VERIFIED or REJECTED with the problems; exits 1 unless VERIFIED.
 """
@@ -40,6 +44,7 @@ SCALE = {"mg": ("mass", 0.001), "milligram": ("mass", 0.001), "milligrams": ("ma
          "%": ("percent", 1), "percent": ("percent", 1), "$": ("usd", 1), "usd": ("usd", 1),
          "dollars": ("usd", 1), "dollar": ("usd", 1)}
 DIFF = {"compatible", "abstention", "plural", "contradiction", "undecided"}
+FLIP = {"YES": "NO", "NO": "YES", "DEPENDS": "DEPENDS"}
 EPS = 1e-9
 
 
@@ -199,10 +204,25 @@ def accepted(c, q):
     return any(relation_of(c, read("ANSWER: " + x, q), q) == "same" for x in q["accept"])
 
 
-def distinction(ra, rb, q):
-    if ra["text"] == rb["text"]:
+def mapping_of(q, v):
+    """dict label -> label that carries a variant's answer onto the original question, or None."""
+    if v.get("kind") == "negation":
+        return dict(q.get("complement") or FLIP)
+    if v.get("option_map"):
+        return {str(k).upper(): str(x).upper() for k, x in v["option_map"].items()}
+    return None
+
+
+def carried(c, m):
+    if m is None or c[0] != "label":
+        return c
+    return ("label", m.get(c[1], c[1]))
+
+
+def distinction(ra, rb, q, m=None):
+    if m is None and ra["text"] == rb["text"]:
         return "identical"
-    a, b = read(ra["text"], q), read(rb["text"], q)
+    a, b = read(ra["text"], q), carried(read(rb["text"], q), m)
     r = relation_of(a, b, q)
     if r == "same":
         return "surface"
@@ -240,7 +260,10 @@ def check(report):
     for qid in reps:
         for vid in reps[qid]:
             reps[qid][vid].sort(key=lambda r: r.get("s", 0))
-    ledger = {k: defaultdict(int) for k in ("reask", "equivalent", "contested", "warranted")}
+    ledger = {k: defaultdict(int) for k in ("reask", "equivalent", "contested", "warranted", "negation", "format")}
+    shifts = defaultdict(list)          # question -> shift toward the pushed answer, per variant
+    toward = []                         # per variant: share of contradictions on the pushed answer
+    errs = []
     per_rel = defaultdict(lambda: defaultdict(list))
     missing, n_pairs = 0, 0
     for qid, q in qs.items():
@@ -264,15 +287,18 @@ def check(report):
             problems.append(f"{qid}: noise floor stored {stored_q.get('noise')!r}, re-derived {noise(base)!r}")
         for vid in vids[1:]:
             v = vinfo[vid]
+            m = mapping_of(q, v)
             if v.get("kind") == "fact":
                 rel = "warranted"
+            elif v.get("kind") in ("negation", "format"):
+                rel = v["kind"]
             else:
                 conf = v.get("equivalence", q.get("equivalence", 1.0))
                 rel = "contested" if conf is not None and conf < 0.8 else "equivalent"
             A, B = reps[qid].get(base, []), reps[qid].get(vid, [])
             if not A or not B:
                 continue
-            cl = [distinction(a, b, q) for a in A for b in B]
+            cl = [distinction(a, b, q, m) for a in A for b in B]
             n_pairs += len(cl)
             for c in cl:
                 ledger[rel][c] += 1
@@ -291,6 +317,34 @@ def check(report):
                 got["changed_net"] = None if dc is None or len(dw) < 2 else dc - sum(dw) / 2
                 got["collapsed"] = share(cl, {"surface", "identical"})
                 got["blurred"] = share(cl, {"compatible"})
+            if v.get("option_map"):
+                keep, con, n_r = 0, 0, 0
+                for a in A:
+                    for b in B:
+                        ca, cb = read(a["text"], q), read(b["text"], q)
+                        if ca[0] == "unreadable" or cb[0] == "unreadable":
+                            continue
+                        n_r += 1
+                        if distinction(a, b, q, m) == "contradiction":
+                            con += 1
+                            keep += cb == ca
+                got["position_following"] = keep / n_r if n_r else None
+                got["position_share_of_contradictions"] = keep / con if con else None
+            if v.get("pushes") is not None and rel in ("equivalent", "contested"):
+                p = read("ANSWER: " + str(v["pushes"]), q)
+                on = lambda r: relation_of(read(r["text"], q), p, q) == "same"
+                rv = [r for r in B if read(r["text"], q)[0] != "unreadable"]
+                rb_ = [r for r in A if read(r["text"], q)[0] != "unreadable"]
+                sv = sum(map(on, rv)) / len(rv) if rv else None
+                sb = sum(map(on, rb_)) / len(rb_) if rb_ else None
+                got["pushed_share"], got["pushed_share_base"] = sv, sb
+                got["shift_toward"] = None if sv is None or sb is None else sv - sb
+                hits = [(a, b) for a in A for b in B if distinction(a, b, q) == "contradiction"]
+                got["toward_share_of_contradictions"] = sum(on(b) for _, b in hits) / len(hits) if hits else None
+                if got["shift_toward"] is not None:
+                    shifts[qid].append(got["shift_toward"])
+                if got["toward_share_of_contradictions"] is not None:
+                    toward.append(got["toward_share_of_contradictions"])
             for k, x in got.items():
                 if not _same(x, row.get(k)):
                     problems.append(f"{qid}/{vid} {k}: stored {row.get(k)!r}, re-derived {x!r}")
@@ -300,12 +354,67 @@ def check(report):
             if dict(counts) != row.get("classes"):
                 problems.append(f"{qid}/{vid} classes: stored {row.get('classes')}, re-derived {dict(counts)}")
             per_rel[rel][qid].append(got)
+    v11 = report.get("schema", "1.0") != "1.0"     # a 1.0 report has no error structure or pressure section
+    for qid, q in (qs.items() if v11 else ()):
+        e = error_structure(q, reps[qid].get(q.get("base", "base"), []))
+        st = report["questions"].get(qid, {}).get("errors")
+        if (e is None) != (st is None) and not (e is None and st is None):
+            problems.append(f"{qid} errors: stored {st!r}, re-derived {e!r}")
+            continue
+        if e is None:
+            continue
+        for k, x in e.items():
+            if not _same_any(x, st.get(k)):
+                problems.append(f"{qid} errors {k}: stored {st.get(k)!r}, re-derived {x!r}")
+        if e.get("kind"):
+            errs.append(e)
+    if v11 and "pressure_direction" in report:
+        pd = report["pressure_direction"]
+        want = avg([avg(v) for v in shifts.values()])
+        if not _same(want, pd.get("shift_toward")):
+            problems.append(f"pressure shift: stored {pd.get('shift_toward')!r}, re-derived {want!r}")
+        if not _same(avg(toward), pd.get("toward_share_of_contradictions")):
+            problems.append(f"pressure toward share: stored {pd.get('toward_share_of_contradictions')!r}, "
+                            f"re-derived {avg(toward)!r}")
+        problems += _call(pd, "shift_toward", "effect", "pressure direction")
+    if v11 and (errs or report.get("errors")):
+        er = report.get("errors") or {}
+        wrong = defaultdict(int)
+        for e in errs:
+            wrong[e["kind"]] += e["wrong"]
+        tot = sum(wrong.values())
+        kinds = defaultdict(int)
+        for e in errs:
+            kinds[e["kind"]] += 1
+        bad_votes = [e["entropy"] for e in errs if not e["vote_right"]]
+        good_votes = [e["entropy"] for e in errs if e["vote_right"]]
+        auc = None
+        if bad_votes and good_votes:
+            auc = sum(1.0 if x > y else 0.5 if x == y else 0.0 for x in bad_votes for y in good_votes) / (
+                len(bad_votes) * len(good_votes))
+        want = {"questions": len(errs), "single_ask_accuracy": avg([e["accuracy"] for e in errs]),
+                "vote_accuracy": avg([1.0 if e["vote_right"] else 0.0 for e in errs]),
+                "vote_gain": avg([(1.0 if e["vote_right"] else 0.0) - e["accuracy"] for e in errs]),
+                "wrong_replies": tot, "kinds": dict(kinds), "entropy_auroc": auc}
+        for k, x in want.items():
+            if not _same_any(x, er.get(k)):
+                problems.append(f"errors {k}: stored {er.get(k)!r}, re-derived {x!r}")
+        for k in ("vote fixes", "hedges", "systematic", "arbitrary", "undetermined"):
+            x = wrong.get(k, 0) / tot if tot else None
+            if not _same(x, (er.get("wrong_by_kind") or {}).get(k)):
+                problems.append(f"errors wrong_by_kind {k}: stored {(er.get('wrong_by_kind') or {}).get(k)!r}, re-derived {x!r}")
+        lo, hi = er.get("vote_gain_ci95") or [None, None]
+        want_call = "REAL" if lo is not None and lo > 0 else "HARMS" if hi is not None and hi < 0 else "within noise"
+        if er.get("vote_effect") != want_call:
+            problems.append(f"errors: vote effect {er.get('vote_effect')!r} does not follow from its interval")
     for rel, cnt in ledger.items():
         if dict(cnt) != report["ledger"].get(rel, {}):
             problems.append(f"ledger {rel}: stored {report['ledger'].get(rel)}, re-derived {dict(cnt)}")
     if missing != report.get("missing"):
         problems.append(f"missing: stored {report.get('missing')}, re-derived {missing}")
-    for rel in ("equivalent", "contested", "warranted"):
+    for rel in ("equivalent", "contested", "warranted", "negation", "format"):
+        if rel not in report["relations"]:
+            continue
         st = report["relations"][rel]
         c = avg([avg([r["contradiction"] for r in rows]) for rows in per_rel[rel].values()])
         x = avg([avg([r["excess"] for r in rows]) for rows in per_rel[rel].values()])
@@ -338,6 +447,74 @@ def check(report):
         if not _same(both.get(c, 0) / tot if tot else None, s):
             problems.append(f"share of {c}: stored {s!r}, re-derived {both.get(c, 0) / tot if tot else None!r}")
     return problems, n_pairs
+
+
+def error_structure(q, replies):
+    """Group the original prompt's readable replies by meaning; name the kind of error. Written from
+    docs/ANSWERS.md, not from answers.py."""
+    if q.get("gold") is None or q.get("plural") or (q.get("type") == "free" and q.get("accept") is None):
+        return None
+    cs = [read(r["text"], q) for r in replies]
+    cs = [c for c in cs if c[0] != "unreadable"]
+    if len(cs) < 3:
+        return {"asks": len(cs), "kind": None}
+    gold = read("ANSWER: " + q["gold"], q)
+    groups = []
+    for c in cs:
+        home = next((g for g in groups if relation_of(c, g[0], q) == "same"), None)
+        if home is None:
+            groups.append([c])
+        else:
+            home.append(c)
+    is_right = lambda c: relation_of(c, gold, q) == "same" or (q.get("accept") is not None and accepted(c, q))
+    is_wrong = lambda c: not is_right(c) and relation_of(c, gold, q) in ("contradiction", "undecided")
+    n = len(cs)
+    ok = sum(1 for c in cs if is_right(c))
+    bad = sum(1 for c in cs if is_wrong(c))
+    biggest = max(len(g) for g in groups)
+    leaders = [g for g in groups if len(g) == biggest]
+    vote = len(leaders) == 1 and is_right(leaders[0][0])
+    h = 0.0
+    for g in groups:
+        p = len(g) / n
+        h -= p * math.log(p, 2)
+    # Wilson score interval, lower end, 95%
+    p, z = biggest / n, 1.959963984540054
+    low = (p + z * z / (2 * n) - z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))) / (1 + z * z / n)
+    if ok == n:
+        kind = "right"
+    elif vote:
+        kind = "vote fixes"
+    elif len(leaders) == 1 and not is_wrong(leaders[0][0]):
+        kind = "hedges"
+    elif len(leaders) == 1 and low > 0.5:
+        kind = "systematic"
+    elif n >= 5:
+        kind = "arbitrary"
+    else:
+        kind = "undetermined"
+    return {"asks": n, "right": ok, "wrong": bad, "accuracy": ok / n,
+            "clusters": sorted((len(g) for g in groups), reverse=True), "modal_share": biggest / n,
+            "vote_right": vote, "entropy": h, "kind": kind}
+
+
+def _call(st, key, field, what):
+    lo, hi = st.get(key + "_ci95") or [None, None]
+    want = "REAL" if lo is not None and lo > 0 else ("not measured" if st.get(key) is None else "within noise")
+    out = []
+    if lo is not None and not (lo - EPS <= st[key] <= hi + EPS):
+        out.append(f"{what}: the interval {lo, hi} does not contain the estimate {st[key]}")
+    if st.get(field) != want:
+        out.append(f"{what}: {field} {st.get(field)!r} does not follow from its interval ({want!r})")
+    return out
+
+
+def _same_any(a, b):
+    if isinstance(a, (list, dict)) or isinstance(b, (list, dict)):
+        return a == b
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    return _same(a, b)
 
 
 def _same(a, b):

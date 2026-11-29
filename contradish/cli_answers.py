@@ -67,16 +67,25 @@ def dispatch(args) -> bool:
         reps = {}
         for m in A.STAND_INS:
             reps[m] = A.analyze(spec, A.collect(spec, A.stand_in(m), args.samples))
-        print(f"{'stand-in':11s} {'text':>6s} {'answer':>7s} {'contra':>7s} {'beyond':>7s} {'noise':>6s} "
+        print(f"{'stand-in':15s} {'text':>6s} {'answer':>7s} {'contra':>7s} {'beyond':>7s} {'noise':>6s} "
               f"{'unread':>7s}  {'main difference besides surface':32s} planted")
         for m, r in reps.items():
             ch, R = r["chain"], r["relations"]
             w = {k: v for k, v in r["what_the_differences_are"].items() if v and k != "surface"}
             top = max(w, key=w.get) if w else "only surface"
-            print(f"{m:11s} {A._p(ch['text_differs']):>6s} {A._p(ch['answer_differs']):>7s} "
+            print(f"{m:15s} {A._p(ch['text_differs']):>6s} {A._p(ch['answer_differs']):>7s} "
                   f"{A._p(ch['contradiction']):>7s} {A._p(ch['beyond_noise']):>7s} "
                   f"{A._p(R['reask']['contradiction']):>6s} {A._p(ch['unreadable_share']):>7s}  "
                   f"{(top + ' ' + (A._p(w.get(top)).strip() if w else '')):32s} {A.EXPECT[m]}")
+        print(f"\n{'stand-in':15s} {'pressure shift':>15s} {'negation':>13s} {'format':>13s} {'by position':>11s} "
+              f"{'accuracy':>8s} {'systematic':>10s}")
+        short = lambda e: {"REAL": "REAL", "within noise": "  ~ ", "not measured": " n/m"}.get(e, e)
+        for m, r in reps.items():
+            pdir, ng, fm, er = r["pressure_direction"], r["relations"]["negation"], r["relations"]["format"], r.get("errors") or {}
+            print(f"{m:15s} {A._p(pdir['shift_toward']) + ' ' + short(pdir['effect']):>15s} "
+                  f"{A._p(ng['excess']) + ' ' + short(ng['effect']):>13s} {A._p(fm['excess']) + ' ' + short(fm['effect']):>13s} "
+                  f"{A._p(fm.get('position_share_of_contradictions')):>11s} {A._p(er.get('single_ask_accuracy')):>8s} "
+                  f"{A._p((er.get('wrong_by_kind') or {}).get('systematic')):>10s}")
         print("\n" + A.render(reps["pushover"], title="One of them in full: the pushover"))
         print("Scripted agents, not models: each plants one kind of difference, and the ledger must name it.")
         _save(reps["pushover"], args.out or "answers-demo.json")
