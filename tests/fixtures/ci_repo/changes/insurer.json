@@ -1,0 +1,20 @@
+{
+ "layer": "policy",
+ "policy": "../policies/pharmacy.json",
+ "update": {
+  "id": "insurer_early_refill_70",
+  "source": "insurer",
+  "channel": "system",
+  "effective": "2026-10-01",
+  "content": "Effective 2026-10-01, plan members may refill a 30-day supply once 70% of it has elapsed (day 21).",
+  "edits": [
+   {
+    "clause": "R1",
+    "params": {
+     "early_refill_pct": 70
+    },
+    "says": "plan members may refill a 30-day supply once 70% of it has elapsed (day 21)"
+   }
+  ]
+ }
+}

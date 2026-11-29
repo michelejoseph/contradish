@@ -28,10 +28,18 @@ jobs:
           pip install -e ".[dev]"
           pytest tests/ -q
           contradish change demo
-      - name: Build
+      - name: Build, reproducibly
+        # SOURCE_DATE_EPOCH pins every timestamp in the archives to the tagged commit, so anyone can rebuild this
+        # tag and get the same sha256 as the files on PyPI. Built twice; any difference stops the release.
         run: |
           pip install build twine
-          python -m build
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          python -m build --outdir dist
+          python -m build --outdir dist-again
+          (cd dist && sha256sum * | sort) > SHA256SUMS
+          (cd dist-again && sha256sum * | sort) > SHA256SUMS.again
+          diff SHA256SUMS SHA256SUMS.again || { echo "the build is not reproducible"; exit 1; }
+          cat SHA256SUMS
           twine check --strict dist/*
       - name: Check the wheel
         run: |
@@ -42,6 +50,10 @@ jobs:
         with:
           name: dist
           path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SHA256SUMS
+          path: SHA256SUMS
 
   publish:
     needs: build

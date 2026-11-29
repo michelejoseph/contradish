@@ -40,7 +40,33 @@ picks. Run it on your own written policy:
 contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or ollama:qwen2.5:7b, free and local
 ```
 
-## Five commands
+## In your CI, in one step
+
+```yaml
+- uses: michelejoseph/contradish@v1.72.0      # no API key, no model, no network
+```
+
+Every policy in the repository is linted, every change request certified, every certificate re-verified. Findings
+land inline on the pull request at the clause that causes them, as SARIF for code scanning and JUnit for everything
+else. Also as a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), or
+anywhere with `contradish ci .`
+
+## Built to be infrastructure
+
+Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3.13.
+
+| | |
+|---|---|
+| **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte, under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
+| **No clock, entropy or network** | A profiler traces every call the commands make and fails the build on any wall-clock read, OS entropy, unseeded randomness or network connection. The test plants each one, to prove it would catch them. |
+| **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. A written policy can be read exactly too, if it is written in a small fixed form of English ([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)): no model at any step. |
+| **Verifiable without trusting us** | Every output is re-derived by an independent checker (about 2,500 lines in all, the largest under 1,000) that uses only the standard library and imports nothing from contradish. You can audit it, and run it without installing contradish. |
+| **Zero dependencies** | Nothing else to install, pin, scan or patch. |
+| **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |
+| **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
+| **Two implementations** | Memory-transform verdicts have a second, independent implementation in JavaScript, with zero dependencies. CI requires it to agree with Python exactly on the [conformance vectors](https://github.com/michelejoseph/contradish/tree/main/conformance), on 1,000 generated cases (every count, every future) and expression by expression. Sixteen planted porting bugs are each caught. ([IMPLEMENTATIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/IMPLEMENTATIONS.md)) |
+
+## Six commands
 
 | | |
 |---|---|
@@ -49,6 +75,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or o
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
 | `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
+| `contradish ci [DIR]` | All of the above on every contradish file in a repository: SARIF, JUnit, a job summary, exit 0/1/2. |
 
 Run `contradish` with no arguments for the same guide; everything else (studies, instruments, research) is under
 `contradish lab`.
@@ -89,6 +116,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 |---|---|---|
 | what is checked | one action or one output at a time | the **change**: what it does to every future decision, every date, every revocation |
 | who may change what | usually not modelled | **standing**: an update counts only from a source that governs that rule |
+| why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
 | contradictions | the model picks a side | **found exactly** before deployment; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
 | evidence | a score | a **certificate**, re-checkable by anyone with three standard-library files |
@@ -103,6 +131,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 ## More
 
 - [The guide](https://github.com/michelejoseph/contradish/blob/main/docs/GUIDE.md): every instrument, with commands and results.
+- [Positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md): standing against truth, rank and channel, field by field. [Dissociation](https://github.com/michelejoseph/contradish/blob/main/docs/DISSOCIATION.md): the test that names which of the four governs a model.
 - [Contradictions](https://github.com/michelejoseph/contradish/blob/main/docs/CONTRADICTIONS.md) · [Change certificates](https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md) · [Memory gate](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_GATE.md) · [Measurement](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING.md) · [Time](https://github.com/michelejoseph/contradish/blob/main/docs/TIME.md) · [MCP](https://github.com/michelejoseph/contradish/blob/main/docs/MCP.md)
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

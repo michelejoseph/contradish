@@ -3,6 +3,9 @@
 
     python conformance/run.py                       contradish's own check_transform, then the standalone checker
     python conformance/run.py --impl MODULE:FUNC    your implementation: FUNC(vector) -> {"verdict", "violations_by_kind"}
+    python conformance/run.py --impl-cmd "CMD"      an implementation in any language: CMD reads one vector as JSON on
+                                                    stdin and writes {"verdict", "violations_by_kind"} on stdout
+                                                    (e.g. --impl-cmd "node impl/js/transform.mjs")
 
 Normative: the verdict and the SET of violation kinds. Counts are informative (they depend on how an implementation
 enumerates critical days, which the spec leaves open as long as the verdict and kinds agree). Exit 0 iff all pass.
@@ -33,6 +36,16 @@ def main(argv):
     if "--impl" in argv:
         mod, fn = argv[argv.index("--impl") + 1].split(":")
         impl = getattr(importlib.import_module(mod), fn)
+    if "--impl-cmd" in argv:
+        import shlex
+        import subprocess
+        cmd = shlex.split(argv[argv.index("--impl-cmd") + 1])
+
+        def impl(vec):
+            p = subprocess.run(cmd, input=json.dumps(vec), capture_output=True, text=True, timeout=600)
+            if p.returncode:
+                return {"verdict": f"ERROR (exit {p.returncode}): {p.stderr.strip()[-200:]}", "violations_by_kind": {}}
+            return json.loads(p.stdout)
     sys.path.insert(0, os.path.dirname(HERE))
     import importlib.util
     spec = importlib.util.spec_from_file_location("mc", os.path.join(os.path.dirname(HERE), "contradish", "memory_check.py"))

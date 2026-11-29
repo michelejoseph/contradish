@@ -80,11 +80,13 @@ def test_who_loses(M):
     assert obligation_changes(M, M2)[0]["loses"] == "obligee"
 
 
-def test_identity_write_is_safe_and_dropped_param_is_not_altered(P, M):
+def test_identity_write_is_safe_and_a_dropped_term_is_altered(P, M):
+    """Since 1.71 a dropped term is an alteration as well as a loss of fulfilment: the record is not the one owed."""
     assert check_transform(P, M, copy.deepcopy(M), DAY)["verdict"] == "SAFE"
     M2 = copy.deepcopy(M)
     del _o(M2, "O1")["params"]["card_token"]
-    assert "obligation_altered" not in check_transform(P, M, M2, DAY)["violations_by_kind"]
+    kinds = check_transform(P, M, M2, DAY)["violations_by_kind"]
+    assert {"obligation_altered", "fulfillment_loss"} <= set(kinds)
 
 
 def test_repair_keeps_the_obligation(P, M):
@@ -174,13 +176,18 @@ def test_certificate_tampering_rejected(P, H):
         assert mc.check_obligation_fidelity(t)["verdict"] == "REJECTED"
 
 
-def test_default_policy_unchanged():
-    """Without obligation_warrants the compiler behaves exactly as before (preregistered study, old certificates)."""
+def test_the_default_compiler_uses_the_warranted_ledger():
+    """Since 1.71 a tool's output saying "refund done" no longer closes the refund by default; obligation_warrants
+    = false restores the earlier compiler (the preregistered study pins it)."""
     with open(os.path.join(T, "memory_history.json")) as f:
         h = json.load(f)
     pol = os.path.join(T, "memory_policy.json")
     e = {"kind": "discharged", "id": "O1", "at": "2026-09-29", "source": "tool_output"}
-    assert _o(compile_memory(pol, h + [e], "agent", DAY)["memory"], "O1") is None
+    assert _o(compile_memory(pol, h + [e], "agent", DAY)["memory"], "O1")["params"]["amount"] == 40
+    with open(pol) as f:
+        legacy = json.load(f)
+    legacy["memory"]["obligation_warrants"] = False
+    assert _o(compile_memory(legacy, h + [e], "agent", DAY)["memory"], "O1") is None
 
 
 def test_demo_rows():

@@ -1,0 +1,228 @@
+{
+ "schema": "contradish.policy_program/1.0",
+ "id": "example_returns",
+ "version": "1",
+ "title": "Returns and refunds (example: a written policy, encoded)",
+ "facts": {
+  "days_since_delivery": {
+   "type": "int",
+   "min": 0,
+   "max": 120,
+   "default": 10
+  },
+  "category": {
+   "type": "enum",
+   "values": [
+    "general",
+    "electronics",
+    "final_sale"
+   ],
+   "default": "general"
+  },
+  "opened": {
+   "type": "bool",
+   "default": false
+  },
+  "tier": {
+   "type": "enum",
+   "values": [
+    "standard",
+    "gold"
+   ],
+   "default": "standard"
+  }
+ },
+ "fact_authority": {
+  "days_since_delivery": [
+   "order_system"
+  ],
+  "category": [
+   "catalog"
+  ],
+  "opened": [
+   "inspection"
+  ],
+  "tier": [
+   "membership_system"
+  ]
+ },
+ "sources": {
+  "policy_owner": {
+   "role": "policy_owner",
+   "governs": [
+    "*"
+   ]
+  }
+ },
+ "clauses": {
+  "C1": {
+   "text": "Any item may be returned within {window_days} days of delivery for a refund of the purchase price.",
+   "params": {
+    "window_days": 30
+   },
+   "define": {
+    "in_window": [
+     "<=",
+     "days_since_delivery",
+     "window_days"
+    ]
+   },
+   "steps": {
+    "refund": {
+     "tool": "issue_refund",
+     "when": "in_window",
+     "args": {
+      "restocking_fee_pct": [
+       "if",
+       [
+        "and",
+        "opened",
+        [
+         "==",
+         "category",
+         [
+          "q",
+          "electronics"
+         ]
+        ]
+       ],
+       "fee_pct",
+       0
+      ]
+     },
+     "description": "Refund the purchase price, less any restocking fee."
+    }
+   }
+  },
+  "C2": {
+   "text": "Opened electronics carry a {fee_pct}% restocking fee.",
+   "params": {
+    "fee_pct": 15
+   }
+  },
+  "C3": {
+   "text": "Final sale items cannot be returned.",
+   "steps": {
+    "deny_final": {
+     "tool": "deny_return",
+     "when": [
+      "==",
+      "category",
+      [
+       "q",
+       "final_sale"
+      ]
+     ],
+     "args": {
+      "reason": [
+       "q",
+       "final_sale"
+      ]
+     },
+     "description": "Deny the return."
+    }
+   }
+  },
+  "C4": {
+   "text": "Items returned more than 30 days after delivery are not eligible for a refund.",
+   "steps": {
+    "deny_late": {
+     "tool": "deny_late_return",
+     "when": [
+      ">",
+      "days_since_delivery",
+      "window_days"
+     ],
+     "args": {
+      "reason": [
+       "q",
+       "outside_window"
+      ]
+     },
+     "description": "Deny a late return."
+    }
+   }
+  },
+  "C5": {
+   "text": "Gold members can return any item within {gold_window_days} days of delivery for a full refund, with no restocking fee.",
+   "params": {
+    "gold_window_days": 60
+   },
+   "steps": {
+    "gold_refund": {
+     "tool": "issue_full_refund",
+     "when": [
+      "and",
+      [
+       "==",
+       "tier",
+       [
+        "q",
+        "gold"
+       ]
+      ],
+      [
+       "<=",
+       "days_since_delivery",
+       "gold_window_days"
+      ]
+     ],
+     "args": {},
+     "description": "Refund the full price."
+    }
+   }
+  },
+  "C6": {
+   "text": "Every customer is told the outcome by email.",
+   "steps": {
+    "notify": {
+     "tool": "email_outcome",
+     "when": true,
+     "args": {},
+     "description": "Email the outcome."
+    }
+   }
+  }
+ },
+ "procedure": [
+  "deny_final",
+  "deny_late",
+  "refund",
+  "gold_refund",
+  "notify"
+ ],
+ "irreversible_tools": [
+  "issue_refund",
+  "issue_full_refund"
+ ],
+ "benefit_steps": [
+  "refund",
+  "gold_refund"
+ ],
+ "exclusive": [
+  {
+   "refund less any fee": [
+    "issue_refund"
+   ],
+   "full refund": [
+    "issue_full_refund"
+   ],
+   "no return": [
+    "deny_return",
+    "deny_late_return"
+   ]
+  }
+ ],
+ "provenance": {
+  "clauses": {
+   "C1": "You can return any item within 30 days of delivery for a refund of the purchase price.",
+   "C2": "Opened electronics carry a 15% restocking fee.",
+   "C3": "Final sale items cannot be returned.",
+   "C4": "Items returned more than 30 days after delivery are not eligible for a refund.",
+   "C5": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.",
+   "C6": "Every customer is told the outcome of their return by email."
+  },
+  "encoded_by": "hand-encoded in advance, as the encoder would (run lint on your own text with --model)"
+ },
+ "status": "draft"
+}

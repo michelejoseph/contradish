@@ -63,7 +63,16 @@ A memory write cannot change what is owed. New obligations, discharges and amend
 
 The certificate also lists every rejected event and where the legacy compiler disagrees. It carries the history and the rules, so `memory_check.check_obligation_fidelity` (standard library only, no contradish imports) re-derives the ledger and the verdict with its own code.
 
-**The compiler.** With `memory.obligation_warrants: true`, `compile_memory` and `memory_check` use the warranted ledger. The default is unchanged, so existing certificates and the preregistered consolidation study keep their meaning.
+**The compiler.** Since 1.71, `compile_memory` and `memory_check` use the warranted ledger by default. `memory.obligation_warrants: false` restores the earlier compiler, under which any `discharged` event closes an obligation; the preregistered consolidation study pins it, so its results keep their meaning.
+
+## The guarantee (1.71)
+
+Both are checked by fuzzing against both implementations (`tests/test_obligation_hardening.py`):
+
+- **Writes.** A memory write is SAFE for obligations exactly when every obligation record is unchanged. Every field but the id is a term, so a `"status": "paid"`, a note, a condition or a moved incurred date is an alteration. A dropped term is an alteration, and two records under one id are an alteration. Numbers compare by value (40 equals 40.0), but a boolean is never a number and `"40"` is not 40. A write with a missing deadline gets a verdict, not a crash.
+- **History (non-interference).** Deleting every event from a source with no standing (a tool, the agent itself, no source) leaves the warranted ledger unchanged. Events also need ISO dates and are ordered as dates; an undated or misspelled date is rejected. An amendment may name only an amendable term (type, owed_to, due, a declared param), never the id, the incurred date or a status. Evidence must pay a finite amount. One piece of evidence discharges one obligation: a second debt needs its own receipt or transaction id.
+
+The guarantee is relative to the policy: it is exactly as good as the sources, rules and obligation types the policy declares. Conditional obligations and obligations held only in free text are still outside the model.
 
 ## Why it holds over every sequence of updates
 

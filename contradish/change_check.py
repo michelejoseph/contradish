@@ -25,6 +25,16 @@ For each layer it re-derives the embedded evidence and then the certificate's ow
 
 Findings use eight kinds: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded, conflict.
 Exit 0 iff every certificate is VERIFIED.
+
+Without a policy, VERIFIED means the certificate is internally consistent: its verdict follows from the evidence
+it carries, including the copy of the policy it was computed against. Anyone who rewrites that copy, the verdict
+and the digest together produces a consistent certificate. To check it against YOUR policy:
+
+    python change_check.py CERT.json --policy POLICY.json
+
+This compares the policy's fingerprint with the one the certificate records, and the rules embedded in the
+evidence (clauses, sources, updates, memory configuration) with the policy as written. Signed policy versions
+(layer "policy" with versions) are bound by their signatures and trust anchors instead.
 """
 
 import datetime as dt
@@ -445,7 +455,63 @@ def _record(ev, problems):
     return found
 
 
-def check(c):
+APPROVAL_FIELDS = ("status", "approval", "provenance", "assumptions", "review")   # not part of the rules
+
+
+def _rules(policy):
+    """(base spec, updates, memory configuration) as the certifier splits a policy file."""
+    spec = json.loads(json.dumps(policy))
+    updates = spec.pop("updates", []) or []
+    cfg = spec.pop("memory", {}) or {}
+    for k in APPROVAL_FIELDS + ("examples",):
+        spec.pop(k, None)
+    return spec, updates, cfg
+
+
+def _noschema(d):
+    return {k: v for k, v in (d or {}).items() if k != "schema"}
+
+
+def _canon_rules(spec):
+    """A policy's rules in the canonical form a certificate embeds: readable conditions ("days_since_fill >=
+    refill_day") become expression trees. policy_source.py is a parser with no package imports; it is loaded by
+    file like the other checkers here, and re-deriving decisions never goes through it."""
+    PS = _load("contradish_change_check_source", "policy_source.py")
+    try:
+        return _noschema(PS.compile_spec(json.loads(json.dumps(spec))))
+    except Exception as e:                                   # an unreadable policy cannot match anything
+        return {"_unreadable": str(e)}
+
+
+def bind(c, policy):
+    """Problems if certificate c was not computed against `policy` (a dict, as written)."""
+    out = []
+    layer, ev = c["change"]["layer"], c["evidence"]
+    if layer == "policy" and "update" not in ev:
+        return ["a signed policy version is bound by its signatures and trust anchors, not by --policy"]
+    rec = c["change"].get("policy_sha256")
+    fp = "sha256:" + hashlib.sha256(canon(policy).encode("utf-8")).hexdigest()
+    if rec is None:
+        out.append("policy: the certificate records no policy fingerprint (made before 1.70); checked by content only")
+    elif rec != fp:
+        out.append("policy: the certificate was computed against a different policy (fingerprint differs)")
+    base, updates, cfg = _rules(policy)
+    if layer == "policy":
+        want = {k: v for k, v in json.loads(json.dumps(policy)).items() if k not in ("updates", "memory")}
+        if _noschema(ev["policy"]) != _canon_rules(want):
+            out.append("policy: the rules embedded in the certificate are not the policy supplied")
+    else:
+        got = ev["transform"] if layer == "memory" else ev["memory_after"]
+        if _noschema(got["policy"]["base"]) != _canon_rules(base):
+            out.append("policy: the rules embedded in the certificate are not the policy supplied")
+        if got["policy"].get("updates") != updates:
+            out.append("policy: the updates embedded in the certificate are not the policy's")
+        if (got.get("memory_config") or {}) != cfg:
+            out.append("policy: the memory configuration embedded in the certificate is not the policy's")
+    return out
+
+
+def check(c, policy=None):
     problems = []
     body = {k: v for k, v in c.items() if k != "digest"}
     if c.get("digest") != sha(body):
@@ -471,22 +537,36 @@ def check(c):
     want = "CERTIFIED" if not found else "REFUSED"
     if want != c.get("verdict"):
         problems.append(f"verdict: re-derived {want}, the certificate says {c.get('verdict')}")
+    notes = []
+    if policy is not None:
+        for p in bind(c, policy):
+            (notes if "made before 1.70" in p else problems).append(p)
     return {"verdict": "VERIFIED" if not problems else "REJECTED", "digest": c.get("digest"),
             "claims": c.get("verdict"), "layer": layer, "summary": c["change"].get("summary"),
-            "kinds": sorted({k for k, _ in found}), "problems": problems}
+            "kinds": sorted({k for k, _ in found}), "problems": problems, "notes": notes,
+            "bound_to_policy": policy is not None and not problems}
 
 
 def main(argv=None):
     a = list(sys.argv[1:] if argv is None else argv)
     as_json = "--json" in a
     a = [x for x in a if x != "--json"]
+    policy = None
+    if "--policy" in a:
+        i = a.index("--policy")
+        if i + 1 >= len(a):
+            print("--policy needs a file")
+            return 2
+        with open(a[i + 1], encoding="utf-8") as f:
+            policy = json.load(f)
+        a = a[:i] + a[i + 2:]
     if not a:
         print(__doc__)
         return 2
     rs = []
     for p in a:
         with open(p, encoding="utf-8") as f:
-            rs.append(dict(check(json.load(f)), file=p))
+            rs.append(dict(check(json.load(f), policy), file=p))
     if as_json:
         print(json.dumps(rs, indent=2))
     else:
@@ -495,6 +575,10 @@ def main(argv=None):
                   f"{', '.join(r.get('kinds') or []) or '-':28s} {r['file']}")
             for p in r["problems"]:
                 print("  - " + p)
+            for p in r.get("notes") or []:
+                print("  note: " + p)
+        if policy is None:
+            print("Checked for internal consistency only. Add --policy POLICY.json to check against your policy.")
     return 0 if all(r["verdict"] == "VERIFIED" for r in rs) else 1
 
 

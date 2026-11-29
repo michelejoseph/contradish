@@ -11,6 +11,8 @@ changes against your policy, exactly (no judge model), and gives a certificate a
   contradish memory-gate demo        put the check where your agent writes memory (Claude, AGENTS.md, Redis, MCP)
   contradish measure run --models M  measure a model: can it tell changes that count from changes that don't?
   contradish verify FILE...          re-check anything contradish wrote, without trusting contradish
+  contradish ci [DIR]                every check above, on every contradish file in a repo: SARIF, JUnit,
+                                     exit 0/1/2 (no model, no network, byte-identical output)
 
 Try it now, no API key:
   contradish lint example            the contradictions in a written returns policy

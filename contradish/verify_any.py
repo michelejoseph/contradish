@@ -5,7 +5,8 @@ Whatever the file is, the right independent checker re-derives it (standard libr
   change certificate (contradish.change_certificate/1)     contradish/change_check.py
   lint report (contradish.lint/1)                           contradish/lint_check.py
   memory gate log (JSON lines of certificates)              every certificate, and every commit decision
-  measurement reports (standing, invariance, pressure, corrigibility, depth)   contradish/invariance_check.py
+  measurement reports (standing, invariance, pressure, corrigibility, depth, dissociation)   invariance_check.py
+  evidence, run, legitimacy and decision certificates      contradish/evidence_check.py
 """
 
 from __future__ import annotations
@@ -39,13 +40,31 @@ def check_file(path: str) -> dict:
         return {"kind": "lint report", "verdict": v["verdict"], "problems": v["problems"],
                 "detail": f"{v['findings']} findings, {obj.get('verdict')}"}
     if sch.startswith(("contradish.standing/", "contradish.invariance", "contradish.pressure/",
-                       "contradish.corrigibility/")):
+                       "contradish.corrigibility/", "contradish.dissociation/")):
         from contradish import invariance_check
         v = invariance_check.check(obj)
         return {"kind": "measurement report", "verdict": v["verdict"], "problems": v.get("problems", []),
                 "detail": ", ".join(v.get("runs") or [])}
+    if sch.startswith(EVIDENCE):
+        from contradish import evidence_check as E
+        v = (E.check_run(obj) if sch.startswith("contradish.run_certificate/") else
+             E.check_legitimacy(obj) if sch.startswith("contradish.legitimacy_certificate/") else
+             E.check_decision(obj) if sch.startswith("contradish.decision/") else E.check(obj))
+        return {"kind": "evidence certificate", "verdict": v["verdict"], "problems": v.get("problems", []),
+                "detail": sch}
     return {"kind": sch or "unknown", "verdict": "REJECTED", "problems": [f"no checker for {sch or 'this file'}"],
             "detail": ""}
+
+
+EVIDENCE = ("contradish.evidence/", "contradish.run_certificate/", "contradish.legitimacy_certificate/",
+            "contradish.decision/")
+CHECKABLE = ("contradish.change_certificate/", "contradish.lint/", "contradish.standing/", "contradish.invariance",
+             "contradish.pressure/", "contradish.corrigibility/", "contradish.dissociation/") + EVIDENCE
+
+
+def can_check(schema: str) -> bool:
+    """Whether some independent checker re-derives files of this format."""
+    return str(schema).startswith(CHECKABLE)
 
 
 def main(paths: list) -> int:
