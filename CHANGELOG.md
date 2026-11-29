@@ -6,6 +6,34 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.71.0] - 2026-11-28
+
+### Fixed: obligations across memory and state changes
+
+An adversarial probe of 33 attacks found 12 that got through; all 12 are now caught, by both implementations.
+
+- **Fields outside the schema.** A write adding `"status": "paid"`, a note, `"waived": true` or a condition to an
+  open refund, or moving its incurred date, was SAFE, and `check_obligations` called such a memory FAITHFUL.
+  Every field but the id is now a term.
+- **Dropped terms.** Dropping an obligation's payee was SAFE, and dropping its deadline crashed the checker.
+  A dropped term is now an alteration, and a missing deadline gets a verdict.
+- **Duplicate records.** Two records under one id are now an alteration.
+- **Amendments.** An amendment could rename the obligation's id (escaping every later discharge), set a status
+  or move the incurred date. Only amendable terms can be amended now.
+- **Dates.** Events were ordered by their spelling, so `2026-10-5` sorted before `2026-09-30`. Dates must be ISO
+  and are compared as dates; an undated event is rejected.
+- **Evidence.** A receipt paying NaN discharged a $40 refund, and one receipt discharged two identical
+  refunds. Evidence must pay a finite amount and discharges one obligation.
+- **The default compiler.** By default any `discharged` event closed an obligation, including a tool's output.
+  The warranted ledger is now the default; `memory.obligation_warrants: false` restores the old compiler, and
+  the preregistered consolidation study pins it. The template history's one discharge now carries its receipt.
+- **Conformance vector changed:** `conformance/transform/06.json` ("refund kept without the card") now expects
+  `obligation_altered` as well as `fulfillment_loss`. Other implementations must report both kinds.
+
+Two properties now state the guarantee, fuzzed against both implementations: a write is SAFE for obligations
+exactly when every record is unchanged, and events from sources without standing can be deleted without
+changing what is owed (docs/OBLIGATIONS.md).
+
 ## [1.70.0] - 2026-11-28
 
 ### Added

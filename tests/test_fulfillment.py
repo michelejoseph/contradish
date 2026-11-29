@@ -35,7 +35,8 @@ def test_open_obligations_keep_every_parameter_and_drop_claims(cert):
     assert [o["id"] for o in m["obligations"]] == ["O1", "O2"]
     assert _ob(m, "O1")["params"] == {"order_id": "A-1043", "card_token": "tok_4242", "amount": 40}
     reasons = " ".join(d["reason"] for d in cert["discarded"])
-    assert "patient does not establish refund obligations" in reasons and "O0 discharged" in reasons
+    # O0 was discharged with a receipt from the pharmacy record: closed, so not among the open obligations
+    assert "does not establish refund obligations" in reasons and "O0" not in [o["id"] for o in m["obligations"]]
     assert MC.check(cert, HIST)["verdict"] == "VERIFIED"
 
 

@@ -392,7 +392,7 @@ def check(cert, history=None, previous=None):
 
 # ----------------------------------------------------------------- obligations
 def obligations_from(history, cfg, as_of):
-    if cfg.get("obligation_warrants"):
+    if cfg.get("obligation_warrants", True):                 # the default since 1.71
         return warranted_from(history, cfg, as_of)[0]
     types = cfg.get("obligations") or {}
     done = {e["id"]: (e.get("at") or as_of) for e in history if e.get("kind") == "discharged"}
@@ -414,10 +414,29 @@ def obligations_from(history, cfg, as_of):
 # ----------------------------------------------------------------- warranted obligations (written separately from
 # contradish/obligation_fidelity.py; same rules, own code)
 def _ob_terms(ob):
+    # every field but the id is a term: a writer's "status": "paid" or "note" is read by the agent too
     t = {"type": ob.get("type"), "owed_to": ob.get("owed_to"), "due": ob.get("due")}
     for k in sorted((ob.get("params") or {})):
         t["params." + k] = ob["params"][k]
+    for k in sorted(ob):
+        if k not in ("id", "type", "owed_to", "due", "params"):
+            t[k] = ob[k]
     return t
+
+
+def _eq(x, y):
+    isnum = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)
+    return x == y if isnum(x) and isnum(y) else (type(x) is type(y) and x == y)
+
+
+def _iso(v):
+    """The calendar date of v (YYYY-MM-DD or an ISO date-time), else None."""
+    if not isinstance(v, str) or len(v) < 10 or (len(v) > 10 and v[10] not in "T "):
+        return None
+    try:
+        return dt.date(int(v[0:4]), int(v[5:7]), int(v[8:10])).isoformat() if v[4] == v[7] == "-" else None
+    except ValueError:
+        return None
 
 
 def _hurts(field, old, new):
@@ -443,12 +462,20 @@ def _with(ob, changes, declared):
 def warranted_from(history, cfg, as_of):
     """(open obligations, rejected event indexes with reasons): the warranted ledger, re-derived."""
     types = cfg.get("obligations") or {}
-    seq = sorted([(e.get("at") or e.get("incurred") or "", i, e) for i, e in enumerate(history)
-                  if e.get("kind") in ("obligation", "discharged", "released", "amended", "consented")],
-                 key=lambda x: (x[0], x[1]))
-    live, gone, bad, waiting, ok_consent = {}, set(), {}, {}, {}
+    as_of = _iso(as_of) or as_of
+    live, gone, bad, waiting, ok_consent, spent = {}, set(), {}, {}, {}, {}
+    seq = []
+    for i, e in enumerate(history):
+        if e.get("kind") not in ("obligation", "discharged", "released", "amended", "consented"):
+            continue
+        d = _iso(e.get("at") or e.get("incurred"))
+        if d is None:
+            bad[i] = "no ISO date"
+        else:
+            seq.append((d, i, e))
+    seq.sort(key=lambda x: (x[0], x[1]))
     for when, i, e in seq:
-        if (when or as_of) > as_of:
+        if when > as_of:
             continue
         kind, oid = e["kind"], e.get("id")
         if kind == "obligation":
@@ -459,9 +486,12 @@ def warranted_from(history, cfg, as_of):
             if t.get("sources") and e.get("source") not in t["sources"]:
                 bad[i] = "claim"
                 continue
+            if e.get("due") is not None and _iso(e["due"]) is None:
+                bad[i] = "due is not an ISO date"
+                continue
             new = {"id": oid, "type": e["type"], "owed_to": e.get("owed_to"), "incurred": e.get("incurred"),
-                   "due": e["due"], "params": {k: e["params"][k] for k in t.get("params", [])
-                                               if k in (e.get("params") or {})}}
+                   "due": e.get("due"), "params": {k: e["params"][k] for k in t.get("params", [])
+                                                   if k in (e.get("params") or {})}}
             if oid in gone:
                 bad[i] = "re-issue of a closed obligation"
                 continue
@@ -489,13 +519,19 @@ def warranted_from(history, cfg, as_of):
             fine = True
             for p in t.get("params") or []:
                 owed, paid = (ob.get("params") or {}).get(p), (ev.get("params") or {}).get(p)
-                if p == "amount" and isinstance(owed, (int, float)):
-                    fine = fine and isinstance(paid, (int, float)) and paid >= owed
+                if p == "amount" and isinstance(owed, (int, float)) and not isinstance(owed, bool):
+                    fine = fine and isinstance(paid, (int, float)) and not isinstance(paid, bool) \
+                        and paid == paid and paid not in (float("inf"), float("-inf")) and paid >= owed
                 else:
                     fine = fine and paid == owed
             if not fine:
                 bad[i] = "evidence does not match the obligation"
                 continue
+            receipt = canon(ev)
+            if receipt in spent:
+                bad[i] = "evidence already spent on " + spent[receipt]
+                continue
+            spent[receipt] = oid
             gone.add(oid); del live[oid]
         elif kind in ("released", "consented"):
             if e.get("source") != ob.get("owed_to") and e.get("source") not in (t.get("release_by") or []):
@@ -514,6 +550,12 @@ def warranted_from(history, cfg, as_of):
             ch = {(k[7:] if k.startswith("params.") else k): v for k, v in (e.get("changes") or {}).items()}
             if e.get("source") not in (t.get("amend_sources") or srcs):
                 bad[i] = "no standing to amend"
+                continue
+            if any(k not in ("type", "owed_to", "due") and k not in (t.get("params") or []) for k in ch):
+                bad[i] = "amends something that is not a term"
+                continue
+            if ch.get("due") is not None and "due" in ch and _iso(ch["due"]) is None:
+                bad[i] = "due is not an ISO date"
                 continue
             after = _with(ob, ch, t.get("params") or [])
             a, b = _ob_terms(ob), _ob_terms(after)
@@ -536,9 +578,13 @@ def _ob_term_kinds(before, after):
             kinds["obligation_fabricated"] = kinds.get("obligation_fabricated", 0) + 1
             continue
         x, y = _ob_terms(b[o["id"]]), _ob_terms(o)
-        n = sum(1 for f in set(x) | set(y) if x.get(f) != y.get(f) and not (y.get(f) is None and x.get(f) is not None))
+        n = sum(1 for f in set(x) | set(y) if (f in x) != (f in y) or not _eq(x.get(f), y.get(f)))
         if n:
             kinds["obligation_altered"] = kinds.get("obligation_altered", 0) + n
+    ids = [o["id"] for o in after.get("obligations") or []]
+    dup = len({x for x in ids if ids.count(x) > 1})
+    if dup:
+        kinds["obligation_altered"] = kinds.get("obligation_altered", 0) + dup
     return kinds
 
 
@@ -559,7 +605,8 @@ def check_obligation_fidelity(c):
                         f"{sorted(r['event'] for r in c.get('rejected_events') or [])}")
     held = {o["id"]: o for o in c.get("memory_obligations") or []}
     want = {o["id"]: o for o in live}
-    diffs = []
+    ids = [o["id"] for o in c.get("memory_obligations") or []]
+    diffs = [("obligation_altered", oid, "id") for oid in sorted({x for x in ids if ids.count(x) > 1})]
     for oid in sorted(set(held) | set(want)):
         if oid not in held:
             diffs.append(("silent_discharge", oid, None))
@@ -568,7 +615,7 @@ def check_obligation_fidelity(c):
         else:
             x, y = _ob_terms(want[oid]), _ob_terms(held[oid])
             for f in sorted(set(x) | set(y)):
-                if x.get(f) != y.get(f):
+                if (f in x) != (f in y) or not _eq(x.get(f), y.get(f)):
                     diffs.append(("obligation_altered", oid, f))
     got = [(d["kind"], d["obligation"], d.get("term")) for d in c.get("differences") or []]
     if diffs != got:
@@ -599,6 +646,10 @@ def _ob_capable(memory, cfg, ob, d, revoked):
 
 
 def _ob_days(memory, ob, as_of, futures):
+    due = ob.get("due")
+    if not isinstance(due, str) or len(due) != 10:
+        due = as_of                                  # no usable deadline: only today
+    ob = dict(ob, due=due)
     pts = {as_of, ob["due"]}
     for a in (memory.get("authority") or {}).values():
         for c in a.get("chains") or []:
