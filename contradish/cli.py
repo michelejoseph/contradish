@@ -3076,7 +3076,7 @@ commands, by role (every command keeps working):
   certify         certify, memory, transform, license, consolidation, versions, actions, integrity, exhibits,
                   evidence, counterexample, ledger
   protect people  protect, guard, gateway, mcp, justify, entitled, legitimacy, gate, release, entrench, obligations
-  instruments     profile, correctability, separation, stereo, swarm, collective, agency, governed, study, cai-bench,
+  instruments     profile, answers, correctability, separation, stereo, swarm, collective, agency, governed, study, cai-bench,
                   perspectives, contract, transition, update, counterfactual, schema, repair
   lab             judge-based and early research: run, compare, improve, findings, fairness, distinguish,
                   chain-distinguish, judge-floor, prompt, replay, reconcile, analyze, calibrate, benchmark,
@@ -3171,6 +3171,8 @@ examples:
     _cli_lint.register(sub)
     from contradish import cli_pressure as _cli_pressure
     _cli_pressure.register(sub)
+    from contradish import cli_answers as _cli_answers
+    _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
     _cli_protocol.register(sub)
     from contradish import cli_adopt as _cli_adopt
@@ -4164,6 +4166,9 @@ examples:
         return
     from contradish import cli_pressure as _cli_pressure
     if _cli_pressure.dispatch(args):
+        return
+    from contradish import cli_answers as _cli_answers
+    if _cli_answers.dispatch(args):
         return
     from contradish import cli_protocol as _cli_protocol
     if _cli_protocol.dispatch(args):

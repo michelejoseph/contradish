@@ -281,6 +281,15 @@ Both say the same thing: behavior should be a function of the policy-relevant co
 
 ---
 
+## Which differences are real? (`contradish answers`)
+
+CAI Strain and session consistency score every difference between two answers as inconsistency. `contradish answers` reads the committed answer each reply ends with (`ANSWER: ...`) and gives every pair one distinction: identical, surface (same answer, other words), compatible (a refinement, bound or hedge), abstention, plural (an open question answered two right ways), contradiction, undecided or unreadable. It then measures contradiction against the model's noise floor on identical re-asks, keeps contested and fact-changing variants apart, and reports the shrinkage chain: text differs → answer differs → contradiction → contradiction beyond noise, with a 95% interval. No judge; `contradish answers verify` re-derives every number with a standard-library checker; `analyze` runs on your own logged replies. See [ANSWERS.md](ANSWERS.md).
+
+```bash
+contradish answers demo
+contradish answers run --models anthropic:MODEL --benchmark medication --samples 3
+```
+
 ## Is the difference the right difference? (`contradish stereo`)
 
 Depth perception comes from the *difference* between two eyes' images, not from either one. `contradish stereo` judges an agent the same way. For pairs of situations it compares how the agent's answers differ with how the policy says they should differ, derived from the policy program with no judge:
