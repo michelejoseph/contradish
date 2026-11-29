@@ -59,7 +59,7 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 |---|---|
 | **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte, under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
 | **No clock, entropy or network** | A profiler traces every call the commands make and fails the build on any wall-clock read, OS entropy, unseeded randomness or network connection. The test plants each one, to prove it would catch them. |
-| **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. |
+| **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. A written policy can be read exactly too, if it is written in a small fixed form of English ([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)): no model at any step. |
 | **Verifiable without trusting us** | Every output is re-derived by an independent checker (about 2,500 lines in all, the largest under 1,000) that uses only the standard library and imports nothing from contradish. You can audit it, and run it without installing contradish. |
 | **Zero dependencies** | Nothing else to install, pin, scan or patch. |
 | **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |

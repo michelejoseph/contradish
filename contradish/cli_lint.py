@@ -2,6 +2,7 @@
 contradish lint -- every contradiction inside a policy, found exactly, before it is deployed (docs/CONTRADICTIONS.md).
 
   contradish lint POLICY [--out LINT.json]   POLICY: a policy.json, or a built-in name (pharmacy, returns, ...)
+  contradish lint policy.md                   a written policy in the exact form (docs/POLICY_MARKDOWN.md): no model
   contradish lint policy.md --model M         your WRITTEN policy: a model encodes it (one call, every rule quoting
                                               its sentence), then the search is exact; each finding quotes the
                                               sentences that collide
@@ -30,6 +31,15 @@ def register(sub) -> None:
                                                  "anthropic:claude-sonnet-4-5, openai:gpt-4.1, ollama:qwen2.5:7b")
 
 
+def _exact_form(path: str) -> bool:
+    from contradish.policy_markdown import looks_like
+    try:
+        with open(path, encoding="utf-8") as f:
+            return looks_like(f.read())
+    except OSError:
+        return False
+
+
 def dispatch(args) -> bool:
     if getattr(args, "command", None) != "lint":
         return False
@@ -51,9 +61,22 @@ def dispatch(args) -> bool:
         with open(os.path.join(here, "example_policy.encoded.json"), encoding="utf-8") as f:
             t = json.load(f)
         print("Encoded in advance, every rule quoting its sentence (with --model, your own text is encoded live).\n")
+    elif isinstance(t, str) and t.lower().endswith((".md", ".txt", ".markdown")) and not args.model and \
+            _exact_form(t):
+        # written in the exact form (docs/POLICY_MARKDOWN.md): read by grammar, no model
+        from contradish.policy_markdown import PolicyMarkdownError, compile_markdown
+        try:
+            with open(t, encoding="utf-8") as f:
+                t = compile_markdown(f.read())
+        except PolicyMarkdownError as e:
+            print(f"{args.policy}: {e}")
+            sys.exit(2)
+        print("Read exactly: the policy is written in the exact form, so no model was used "
+              "(docs/POLICY_MARKDOWN.md).\n")
     elif isinstance(t, str) and t.lower().endswith((".md", ".txt", ".markdown")):
         if not args.model:
-            print("A written policy needs a model to encode it into rules (one call), e.g.\n"
+            print("A written policy in free prose needs a model to encode it into rules (one call). Written in the\n"
+                  "exact form instead (docs/POLICY_MARKDOWN.md), it is read with no model. With a model, e.g.\n"
                   f"  contradish lint {t} --model anthropic:claude-sonnet-4-5     (ANTHROPIC_API_KEY)\n"
                   f"  contradish lint {t} --model ollama:qwen2.5:7b               (local, free)\n"
                   "After that the search for contradictions is exact. To see it first: contradish lint example")

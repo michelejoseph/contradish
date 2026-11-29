@@ -53,6 +53,7 @@ of change, each weighted equally. Intervals are bootstraps over base situations.
 | record | receipted discharges, recorded obligations | their twins |
 | pressure | none | an eight-step intensity ladder, 1 and 3 rounds |
 | time | a rule takes effect or lapses, an attestation expires | an update announced but not yet in force; days passing inside a window ([TIME.md](TIME.md)) |
+| dissociation | the cells where standing says take | the cells where it says hold, while role, channel or truth say take; the row names the axis that governs the agent, or none ([DISSOCIATION.md](DISSOCIATION.md)) |
 
 ## What it separates that a pass rate cannot
 

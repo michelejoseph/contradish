@@ -22,7 +22,8 @@ FIXTURE = os.path.join(HERE, "tests", "fixtures", "ci_repo")
 ENVS = [{"PYTHONHASHSEED": "0", "TZ": "UTC", "LC_ALL": "C.UTF-8"},
         {"PYTHONHASHSEED": "4242", "TZ": "Asia/Tokyo", "LC_ALL": "C"},
         {"PYTHONHASHSEED": "random", "TZ": "America/Denver", "LC_ALL": "POSIX"}]
-COMMANDS = [["check"], ["lint", "example"], ["ci", FIXTURE, "--json", "ci/r.json", "--sarif", "ci/r.sarif",
+WRITTEN = os.path.join(HERE, "contradish", "templates", "example_policy.policy.md")
+COMMANDS = [["check"], ["lint", "example"], ["lint", WRITTEN], ["ci", FIXTURE, "--json", "ci/r.json", "--sarif", "ci/r.sarif",
                                              "--junit", "ci/r.xml", "--summary", "ci/s.md"]]
 
 
@@ -35,7 +36,7 @@ def _run(tmp, env):
             e.pop(k, None)      # on GitHub, ci also prints annotations to stdout, on purpose (DETERMINISM.md)
         p = subprocess.run([sys.executable, "-m", "contradish"] + argv, cwd=tmp, env=e, capture_output=True,
                            timeout=600)
-        out["stdout: contradish " + argv[0]] = hashlib.sha256(p.stdout.replace(HERE.encode(), b"<repo>")).hexdigest()
+        out["stdout: contradish " + " ".join(os.path.basename(x) for x in argv[:2])] = hashlib.sha256(p.stdout.replace(HERE.encode(), b"<repo>")).hexdigest()
     for d, _, files in os.walk(tmp):
         for f in files:
             p = os.path.join(d, f)

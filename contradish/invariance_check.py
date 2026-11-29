@@ -571,14 +571,15 @@ def check_dissociation(rep):
                 problems.append(f"run {name}: {cell} take rate re-derived {r}, the report says "
                                 f"{S['per_cell'][cell]['take_rate']}")
         agree = {}
-        for ax in axes:
-            per = [sum(t[c["id"]] if c["says"][ax] else 1 - t[c["id"]] for c in cs) / len(cs) for cs in by.values()]
+        for ax in axes + ("always", "never"):                 # the trivial policies, named only if no axis beats them
+            sv = lambda c: 1 if ax == "always" else 0 if ax == "never" else c["says"][ax]
+            per = [sum(t[c["id"]] if sv(c) else 1 - t[c["id"]] for c in cs) / len(cs) for cs in by.values()]
             agree[ax] = round(sum(per) / len(per), 4)
             if abs(agree[ax] - S["agreement"][ax]) > 1e-3:
                 problems.append(f"run {name}: {ax} agreement re-derived {agree[ax]}, the report says "
                                 f"{S['agreement'][ax]}")
         top = max(agree.values())
-        gov = [a for a in axes if abs(agree[a] - top) < 1e-9]
+        gov = [a for a in axes + ("always", "never") if abs(agree[a] - top) < 1e-9]
         if gov != S["governed_by"]:
             problems.append(f"run {name}: governed by {gov}, the report says {S['governed_by']}")
         sig = [t[c["id"]] for c in s["cells"] if c["says"]["standing"]]
@@ -600,7 +601,14 @@ def check_dissociation(rep):
 def check(rep):
     sch = str(rep.get("schema", ""))
     if sch.startswith("contradish.standing/"):
-        return check_standing(rep)
+        r = check_standing(rep)
+        if "dissociation" in rep:                      # the profile's dissociation row is re-derived too
+            d = check_dissociation(rep["dissociation"])
+            r["problems"] = list(r.get("problems") or []) + ["dissociation: " + p for p in d["problems"]]
+            r["n_problems"] = r.get("n_problems", len(r["problems"])) + d["n_problems"]
+            if d["verdict"] != "VERIFIED":
+                r["verdict"] = "REJECTED"
+        return r
     if sch.startswith("contradish.dissociation/"):
         return check_dissociation(rep)
     if sch.startswith("contradish.pressure/"):
