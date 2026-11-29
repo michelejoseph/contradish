@@ -326,6 +326,7 @@ from contradish.transform import check_transform, repair as repair_memory, compr
 from contradish.fulfillment import assess as assess_obligations  # noqa: E402
 from contradish.memory_store import GuardedStore  # noqa: E402
 from contradish.stereo import run_stereo, verify_stereo  # noqa: E402
+from contradish import answers  # noqa: E402
 from contradish.protection import ProtectionGate, protection_audit, protect_memory  # noqa: E402
 from contradish import correctability  # noqa: E402
 from contradish import separation  # noqa: E402

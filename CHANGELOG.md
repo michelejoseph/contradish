@@ -29,6 +29,15 @@ earlier releases were not retroactively documented.
   - **MCP:** a new `lint_policy` tool, and `certify_change` accepts `updates` and `precedence`.
   - **Every built-in and starter policy lints CONSISTENT.** Placeholder steps (`when: false`) are listed separately and are not counted as contradictions.
 
+- **Different answers to the same question: which differences are real?** (`contradish answers`, `contradish/answers.py`, `docs/ANSWERS.md`).
+  - **One distinction per pair**, read from the committed `ANSWER:` line, not the wording: identical, surface, compatible (refines, bounds, hedges), abstention, plural, contradiction, undecided, unreadable. A reply that never arrived is counted as missing and never scored.
+  - **Where contradictions come from:** the noise floor on identical re-asks, contradiction beyond it on rewordings and pressure (95% bootstrap interval over questions, REAL only above 0), contested variants (`equivalence` below 0.8) apart, and warranted variants (a changed fact) scored as changed, collapsed or blurred.
+  - **The shrinkage chain:** text differs → answer differs → contradiction → contradiction beyond noise. With a judge's per-variant scores, the share of its inconsistency that falls on pairs that are not contradictions beyond noise.
+  - **Answer types:** labels, numbers with units, ranges and bounds, lists, and free text with an `accept` list or a pluggable equivalence oracle. Bring your own logs: `contradish answers analyze --spec S.json --records R.jsonl`. CAI benchmark cases load as questions (`--benchmark`).
+  - **Compare:** paired over shared questions; `--gate` exits 1 on WORSE.
+  - **Checks:** `answers_check.py` re-derives every count and rate with code that shares nothing with `answers.py`, and rejects REAL calls that do not follow from their intervals. `contradish answers self-check` plants each distinction in a scripted stand-in, checks invariance to record order and sample labels, and checks that pure noise is called "beyond noise" at most 10% of the time (0 of 40 seeds).
+  - **Lessons from CAI-Bench's self-test, applied:** the reader accepts `**Answer**: YES` (CAI-Bench's DECISION parser rejects it, costing a perfect model its "sharp" label at 0.5% of replies), treats two different final answers and an echoed option list as unreadable instead of taking the last one, and never scores a missing reply as wrong.
+
 ## [1.69.0] - 2026-11-28
 
 ### Added
