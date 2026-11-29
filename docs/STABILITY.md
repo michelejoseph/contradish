@@ -19,7 +19,7 @@ contradish follows [semantic versioning](https://semver.org) for the interfaces 
 | **Old files keep verifying** | The independent checkers accept every earlier version of a format they accept, checking it by the rules it was made under. Where an older file covered less, the checker adds a note saying what was not covered (for example certificates without a policy fingerprint, or memory verdicts without multi-grant futures). |
 | **Python API** `contradish.verify`, `certify_change`, `contradish.ci.run` | Signatures only gain optional keyword arguments within 1.x. |
 | **Determinism** | [DETERMINISM.md](DETERMINISM.md), enforced by tests on every push. |
-| **Conformance vectors** (`conformance/`) | The normative behaviour another implementation must reproduce. |
+| **Conformance vectors** (`conformance/`) | The normative behaviour another implementation must reproduce. The JavaScript implementation reproduces it ([IMPLEMENTATIONS.md](IMPLEMENTATIONS.md)). |
 
 ## Changes that are announced
 

@@ -101,3 +101,27 @@ jobs:
           VERDICT: ${{ steps.good.outputs.verdict }}
           DIGEST: ${{ steps.good.outputs.digest }}
         run: test "$VERDICT" = PASS && test "${DIGEST#sha256:}" != "$DIGEST"
+
+  javascript:
+    name: second implementation (JavaScript, node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Install contradish and pytest
+        run: pip install -e . pytest
+      - name: The conformance vectors, through the JavaScript implementation
+        run: python conformance/run.py --impl-cmd "node impl/js/transform.mjs"
+      - name: Exact agreement with Python, on generated cases and expression by expression
+        env:
+          CONTRADISH_JS_CASES: '1000'
+        run: python -m pytest -q tests/test_js_implementation.py tests/test_js_evaluator.py
