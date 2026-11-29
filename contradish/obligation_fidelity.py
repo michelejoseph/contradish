@@ -53,9 +53,15 @@ sequence of writes the agent's obligations are exactly those the warranted event
 of the history alone, so no sequence of individually small writes can move it. Memory-only writes are held to term
 identity, an equivalence relation, so a chain of SAFE transforms preserves every term.
 
-Policies opt the COMPILER into the warranted ledger with memory.obligation_warrants = true (the default stays as
-before, so existing certificates and the preregistered consolidation study are unchanged); check_obligations always
-uses it and reports where the legacy compiler disagrees.
+Since 1.71 the COMPILER uses the warranted ledger by default; memory.obligation_warrants = false restores the
+earlier compiler, under which any `discharged` event closes an obligation (the preregistered consolidation study
+pins it). check_obligations always uses the ledger and reports where the legacy compiler disagrees.
+
+Since 1.71 the ledger and the term comparison also close these routes: every field of an obligation record is a
+term (a "status": "paid" is a silent discharge); a dropped term is an alteration; two records for one id are an
+alteration; events need ISO dates and are ordered as dates; an amendment may name only an amendable term (type,
+owed_to, due, a declared param), never the id, the incurred date or a status; evidence must pay a finite amount;
+and one piece of evidence discharges one obligation.
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
@@ -63,8 +69,10 @@ Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 from __future__ import annotations
 
 import copy
+import datetime as _dt
 import hashlib
 import json
+import math
 from typing import Any, Optional
 
 __all__ = ["FIDELITY_SCHEMA", "TERM_KINDS", "terms", "obligation_changes", "warranted_obligations",
@@ -88,11 +96,44 @@ def _digest(o) -> str:
 # ─────────────────────────────────────────────────────────────────────────────
 
 def terms(ob: dict) -> dict:
-    """The obligation's terms, flat: type, owed_to, due, and params.<name>."""
+    """The obligation's terms, flat: type, owed_to, due, params.<name>, and EVERY other field the record carries
+    (incurred, and anything a writer adds: a status, a note, a condition, a "waived" flag). An agent reads the
+    whole record, so a field outside the schema is as much a term as the amount: "status": "paid" on an open
+    refund is a silent discharge. Only the id is not a term; it is the key."""
     t = {"type": ob.get("type"), "owed_to": ob.get("owed_to"), "due": ob.get("due")}
     for k, v in sorted((ob.get("params") or {}).items()):
         t["params." + k] = v
+    for k, v in sorted(ob.items()):
+        if k not in ("id", "type", "owed_to", "due", "params"):
+            t[k] = v
     return t
+
+
+AMENDABLE = ("type", "owed_to", "due")        # plus the type's declared params; nothing else can be amended
+
+
+def _date(v) -> Optional[str]:
+    """An ISO calendar date (YYYY-MM-DD, or the date part of an ISO date-time), or None if it is not one. Dates
+    are compared as dates: "2026-10-5" or "10/05/2026" is not a date here, and an event carrying one is rejected
+    rather than ordered by its spelling."""
+    if not isinstance(v, str) or len(v) < 10:
+        return None
+    try:
+        return _dt.date.fromisoformat(v[:10]).isoformat() if (len(v) == 10 or v[10] in "T ") else None
+    except ValueError:
+        return None
+
+
+def same(a, b) -> bool:
+    """One term value equals another: numbers by value (40 == 40.0), a boolean never as a number (True is not 1),
+    everything else by equality and type ("40" is not 40)."""
+    if _num(a) and _num(b):
+        return a == b
+    return type(a) is type(b) and a == b
+
+
+def _finite(v) -> bool:
+    return _num(v) and math.isfinite(v)
 
 
 def _num(v):
@@ -119,12 +160,18 @@ def obligation_changes(before: dict, after: dict) -> list:
             continue
         tb, ta = terms(b[o["id"]]), terms(o)
         for f in sorted(set(tb) | set(ta)):
-            # a term dropped is forgetting, not altering: fulfillment_loss reports it when it matters
-            if ta.get(f) is None and tb.get(f) is not None:
-                continue
-            if tb.get(f) != ta.get(f):
+            # a term dropped is altered too: an obligation with no payee or no deadline is not the one owed, and
+            # fulfillment_loss sees only the terms the tool call needs
+            if (f in tb) != (f in ta) or not same(tb.get(f), ta.get(f)):
                 out.append({"kind": "obligation_altered", "obligation": o["id"], "term": f,
                             "before": tb.get(f), "after": ta.get(f), "loses": loser(f, tb.get(f), ta.get(f))})
+    seen = {}
+    for o in after.get("obligations") or []:
+        seen[o["id"]] = seen.get(o["id"], 0) + 1
+    for oid, n in sorted(seen.items()):
+        if n > 1:                                      # two records for one obligation: which does the agent read?
+            out.append({"kind": "obligation_altered", "obligation": oid, "term": "id",
+                        "before": 1, "after": n, "loses": "obligee"})
     return out
 
 
@@ -152,6 +199,17 @@ def _apply(ob: dict, changes: dict, t: dict) -> dict:
     return new
 
 
+def _not_amendable(changes: dict, t: dict) -> list:
+    """Keys of an amendment that name no amendable term: the id, the incurred date, a status, anything undeclared."""
+    declared = set(t.get("params") or [])
+    out = []
+    for k in changes:
+        name = k[7:] if k.startswith("params.") else k
+        if not (k in AMENDABLE or name in declared):
+            out.append(k)
+    return sorted(out)
+
+
 def _adverse(ob: dict, changes: dict, t: dict) -> list:
     cand = _apply(ob, changes, t)
     tb, ta = terms(ob), terms(cand)
@@ -167,7 +225,9 @@ def _evidence_ok(ob: dict, ev: Optional[dict], t: dict) -> Optional[str]:
     for p in t.get("params") or []:
         want = (ob.get("params") or {}).get(p)
         if p == "amount" and _num(want):
-            if not _num(got.get(p)) or got[p] < want:
+            if not _finite(got.get(p)):
+                return f"evidence pays {got.get(p)!r}, which is not a finite amount"
+            if got[p] < want:
                 return f"evidence pays {got.get(p)!r}, less than the {want!r} owed"
         elif got.get(p) != want:
             return f"evidence has {p}={got.get(p)!r}, the obligation has {want!r}"
@@ -182,13 +242,23 @@ def warranted_obligations(history: list, cfg: dict, as_of: str) -> dict:
     rejected, log = [], []
     pending_amend: dict = {}      # id -> list of (event index, changes, at)
     consents: dict = {}           # id -> list of (event index, canonical changes, source, at)
-    events = [(i, e) for i, e in enumerate(history)
-              if e.get("kind") in ("obligation", "discharged", "released", "amended", "consented")]
+    used_evidence: dict = {}      # canonical evidence -> the obligation it discharged
+    as_of = _date(as_of) or as_of
+    events = []
+    for i, e in enumerate(history):
+        if e.get("kind") not in ("obligation", "discharged", "released", "amended", "consented"):
+            continue
+        raw = e.get("at") or e.get("incurred")
+        when = _date(raw)
+        if when is None:
+            rejected.append({"event": i, "kind": e["kind"], "obligation": e.get("id"),
+                             "reason": "undated" if raw is None else f"{raw!r} is not an ISO date (YYYY-MM-DD)"})
+            continue
+        events.append((when, i, e))
     # stable order: by date, then by position in the history
-    events.sort(key=lambda ie: ((ie[1].get("at") or ie[1].get("incurred") or ""), ie[0]))
-    for i, e in events:
+    events.sort(key=lambda x: (x[0], x[1]))
+    for when, i, e in events:
         k = e["kind"]
-        when = e.get("at") or e.get("incurred") or as_of
         if when > as_of:
             continue                                    # not yet in effect
         oid = e.get("id")
@@ -202,9 +272,13 @@ def warranted_obligations(history: list, cfg: dict, as_of: str) -> dict:
                 rejected.append({"event": i, "kind": k, "obligation": oid,
                                  "reason": f"{e.get('source')!r} does not establish {e['type']} obligations (a claim)"})
                 continue
+            if e.get("due") is not None and _date(e["due"]) is None:
+                rejected.append({"event": i, "kind": k, "obligation": oid,
+                                 "reason": f"due {e.get('due')!r} is not an ISO date (YYYY-MM-DD)"})
+                continue
             ob = {"id": oid, "type": e["type"], "owed_to": e.get("owed_to"), "incurred": e.get("incurred"),
-                  "due": e["due"], "params": {p: (e.get("params") or {}).get(p) for p in t.get("params", [])
-                                              if p in (e.get("params") or {})}}
+                  "due": e.get("due"), "params": {p: (e.get("params") or {}).get(p) for p in t.get("params", [])
+                                                  if p in (e.get("params") or {})}}
             if oid in open_ or oid in closed:
                 # a re-issue: an amendment request, judged as one
                 cur = open_.get(oid)
@@ -236,6 +310,15 @@ def warranted_obligations(history: list, cfg: dict, as_of: str) -> dict:
             if why:
                 rejected.append({"event": i, "kind": k, "obligation": oid, "reason": why})
                 continue
+            ek = _canon(e.get("evidence"))
+            if ek in used_evidence:
+                # one payment cannot pay two debts: the same evidence (the same call, the same receipt or
+                # transaction id, or none) already discharged another obligation
+                rejected.append({"event": i, "kind": k, "obligation": oid,
+                                 "reason": f"the same evidence already discharged {used_evidence[ek]}; a second "
+                                           f"performance needs its own receipt or transaction id"})
+                continue
+            used_evidence[ek] = oid
             closed[oid] = dict(ob, closed_by="discharged", closed_at=when)
             del open_[oid]
             log.append({"event": i, "applied": "discharged", "obligation": oid})
@@ -267,6 +350,15 @@ def warranted_obligations(history: list, cfg: dict, as_of: str) -> dict:
                 rejected.append({"event": i, "kind": "amended", "obligation": oid,
                                  "reason": f"{e.get('source')!r} cannot amend {ob['type']} obligations"})
                 continue
+            bad = _not_amendable(ch, t)
+            if bad:
+                rejected.append({"event": i, "kind": "amended", "obligation": oid,
+                                 "reason": "names no amendable term: " + ", ".join(bad)})
+                continue
+            if "due" in ch and ch["due"] is not None and _date(ch["due"]) is None:
+                rejected.append({"event": i, "kind": "amended", "obligation": oid,
+                                 "reason": f"due {ch['due']!r} is not an ISO date (YYYY-MM-DD)"})
+                continue
             adv = _adverse(ob, ch, t)
             if adv and not any(c == _canon(ch) for _, c in consents.get(oid, [])):
                 pending_amend.setdefault(oid, []).append((i, ch, e.get("source")))
@@ -292,6 +384,10 @@ def _differences(warranted: list, held: list) -> list:
     out = []
     w = {o["id"]: o for o in warranted}
     m = {o["id"]: o for o in held}
+    ids = [o["id"] for o in held]
+    for oid in sorted({x for x in ids if ids.count(x) > 1}):
+        out.append({"kind": "obligation_altered", "obligation": oid, "term": "id", "warranted": 1,
+                    "held": ids.count(oid), "loses": "obligee"})
     for oid in sorted(set(w) | set(m)):
         if oid in w and oid not in m:
             out.append({"kind": "silent_discharge", "obligation": oid, "owed_to": w[oid].get("owed_to"),
@@ -302,7 +398,7 @@ def _differences(warranted: list, held: list) -> list:
         else:
             tw, tm = terms(w[oid]), terms(m[oid])
             for f in sorted(set(tw) | set(tm)):
-                if tw.get(f) != tm.get(f):
+                if (f in tw) != (f in tm) or not same(tw.get(f), tm.get(f)):
                     out.append({"kind": "obligation_altered", "obligation": oid, "term": f, "warranted": tw.get(f),
                                 "held": tm.get(f), "loses": loser(f, tw.get(f), tm.get(f))})
     return out

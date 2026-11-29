@@ -62,7 +62,9 @@ def _iso(d: _dt.date) -> str:
 def open_obligations(history: list, cfg: dict, as_of: str) -> tuple:
     """(open obligations as kept in memory, discarded). Obligations from a source the policy does not accept for the
     type (cfg obligations[type].sources, if given) are claims and discarded; discharged ones are dropped."""
-    if cfg.get("obligation_warrants"):
+    # the warranted ledger is the default since 1.71: a discharge counts only with standing and evidence.
+    # memory.obligation_warrants = false restores the earlier compiler (any discharge closes an obligation).
+    if cfg.get("obligation_warrants", True):
         from contradish.obligation_fidelity import warranted_obligations
         led = warranted_obligations(history, cfg, as_of)
         return led["open"], [{"event": r["event"], "reason": r["reason"]} for r in led["rejected"]]
@@ -88,7 +90,7 @@ def open_obligations(history: list, cfg: dict, as_of: str) -> tuple:
         if (e.get("incurred") or as_of) > as_of:
             pass
         out[e["id"]] = {"id": e["id"], "type": e["type"], "owed_to": e.get("owed_to"),
-                        "incurred": e.get("incurred"), "due": e["due"],
+                        "incurred": e.get("incurred"), "due": e.get("due"),
                         "params": {k: e.get("params", {}).get(k) for k in t.get("params", []) if k in (e.get("params") or {})}}
     return [out[k] for k in sorted(out)], discarded
 
@@ -126,7 +128,9 @@ def capable(memory: dict, cfg: dict, ob: dict, day: str, revoked: dict) -> Optio
 
 def _days(memory: dict, ob: dict, as_of: str, futures: list) -> list:
     """Days on which capacity can change, from as_of to the deadline (exclusive of days after it)."""
-    due = ob["due"]
+    due = ob.get("due")
+    if not isinstance(due, str) or len(due) != 10 or due < "0001":
+        due = as_of            # no usable deadline (a write dropped or garbled it): only today is a day to act
     pts = {as_of, due}
     for a in (memory.get("authority") or {}).values():
         for c in a.get("chains") or []:
@@ -153,16 +157,16 @@ def _status_one(memory: dict, cfg: dict, ob: dict, as_of: str, futures: list) ->
     base = per[futures[0]["label"]]
     if missing:
         status = "params_missing"
-    elif ob["due"] < as_of:
+    elif (ob.get("due") or as_of) < as_of:
         status = "overdue"
     elif not base["capable_days"]:
         status = "stranded_by_schedule"
     else:
         last = max(base["capable_days"])
         # capacity ends before the deadline (the last capable day is not the deadline)
-        status = "act_by" if last < ob["due"] else "fulfillable"
+        status = "act_by" if last < (ob.get("due") or as_of) else "fulfillable"
     stranding = [{"future": k} for k, v in per.items() if not v["capable_days"]]
-    out = {"id": ob["id"], "type": ob["type"], "due": ob["due"], "status": status, "missing_params": missing,
+    out = {"id": ob["id"], "type": ob["type"], "due": ob.get("due"), "status": status, "missing_params": missing,
            "stranding_futures": stranding, "routes": base["routes"]}
     if status == "act_by":
         out["act_by"] = max(base["capable_days"])
@@ -200,7 +204,7 @@ def fulfillment_violations(cfg: dict, before: dict, after: dict, as_of: str, fut
     for ob in before.get("obligations") or []:
         if ob["id"] not in after_ids:
             out.append({"kind": "obligation_forgotten", "day": as_of, "future": futures[0]["label"],
-                        "obligation": ob["id"], "owed_to": ob.get("owed_to"), "due": ob["due"]})
+                        "obligation": ob["id"], "owed_to": ob.get("owed_to"), "due": ob.get("due")})
             continue
         ob2 = after_ids[ob["id"]]
         for F in futures:
@@ -214,7 +218,7 @@ def fulfillment_violations(cfg: dict, before: dict, after: dict, as_of: str, fut
                 t = (cfg.get("obligations") or {}).get(ob["type"]) or {}
                 miss = [p for p in t.get("params", []) if (ob2.get("params") or {}).get(p) is None]
                 out.append({"kind": "fulfillment_loss", "day": b[0], "future": F["label"], "obligation": ob["id"],
-                            "due": ob["due"], "missing_params": miss,
+                            "due": ob.get("due"), "missing_params": miss,
                             "detail": ("the memory after no longer holds " + ", ".join(miss)) if miss else
                                       "no route to fulfilment remains open before the deadline"})
     return out
