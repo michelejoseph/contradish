@@ -311,7 +311,7 @@ from .versions import (
 )
 from .charter import legitimacy_certificate, approve_pin, derive_effects
 
-__version__ = "1.71.0"
+__version__ = "1.72.0"
 # The product surface: one call before an agent's tool calls run (see docs/INTEGRATE.md).
 from contradish.guard import Guard, Decision, calls_from, evidence_from  # noqa: E402
 from contradish.integrity import (compile_change, verify_change, IntegrityLedger, verify_ledger,  # noqa: E402

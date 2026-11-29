@@ -6,6 +6,34 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.72.0] - 2026-11-29
+
+### Added: deterministic verification infrastructure
+
+- **`contradish ci`: one gate for a repository.** It finds every contradish file by its schema and runs the check
+  that belongs to it: lint policies, certify change requests, independently verify certificates and reports. It
+  writes SARIF (with stable fingerprints, pointing at the clause), JUnit and a job summary, emits inline pull-request
+  annotations on GitHub, and exits 0 pass, 1 findings, 2 could not run. An optional `contradish.json` names the files
+  and binds certificates to your policy. Also `python -m contradish`. (docs/CI.md)
+- **The GitHub Action is now the deterministic gate**: `uses: michelejoseph/contradish@v1.72.0`, no key. It installs
+  from its own ref. **Moved:** the CAI-Bench benchmark action is now `michelejoseph/contradish/benchmark@<tag>`, with
+  the same inputs.
+- **A pre-commit hook** (`.pre-commit-hooks.yaml`).
+- **The determinism contract, enforced** (docs/DETERMINISM.md, tests/test_determinism.py): outputs are byte-identical
+  under any hash seed, time zone and locale, and are pinned in `conformance/golden.json` on every Python in CI. A
+  profiler fails the build on any wall-clock read, OS entropy, unseeded randomness or network call, and a self-test
+  plants each one to prove it would catch them. (Its first run found that the tracer itself missed `datetime.now()`;
+  fixed.)
+- **The stability contract** (docs/STABILITY.md): exit codes, rule ids, fingerprints, versioned formats, old files
+  keep verifying, checks only get stricter, and each tightening is announced.
+- **Reproducible releases**: the publish workflow builds twice with `SOURCE_DATE_EPOCH` from the tagged commit,
+  refuses to publish if the archives differ, and records `SHA256SUMS`.
+
+### Fixed
+
+- `contradish verify` now routes dissociation reports to their checker.
+- CI runs Python 3.10, which the package claims but was never tested, and runs 3.9 on the image that still ships it.
+
 ## [1.71.0] - 2026-11-28
 
 ### Fixed: obligations across memory and state changes

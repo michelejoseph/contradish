@@ -3057,6 +3057,9 @@ def main():
     elif _argv[0] == "verify":
         from contradish.verify_any import main as _verify_any
         sys.exit(_verify_any(_argv[1:]))
+    elif _argv[0] == "ci":
+        from contradish.ci import main as _ci
+        sys.exit(_ci(_argv[1:]))
     elif _argv[0] == "check":
         sys.argv = [sys.argv[0], "change"] + (["check"] + _argv[1:] if _argv[1:] else ["demo"])
     elif _argv[0] == "measure":

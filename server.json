@@ -3,13 +3,13 @@
   "name": "io.github.michelejoseph/contradish",
   "title": "contradish",
   "description": "Certify a change to an agent's policy, memory or obligations before committing it: CERTIFIED or REFUSED, with a fix for every finding, re-checkable by an independent verifier.",
-  "version": "1.71.0",
+  "version": "1.72.0",
   "repository": {"url": "https://github.com/michelejoseph/contradish", "source": "github"},
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "contradish",
-      "version": "1.71.0",
+      "version": "1.72.0",
       "runtimeHint": "uvx",
       "transport": {"type": "stdio"},
       "packageArguments": [{"type": "positional", "value": "mcp"}]
