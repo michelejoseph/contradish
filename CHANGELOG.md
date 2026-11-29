@@ -29,6 +29,16 @@ earlier releases were not retroactively documented.
 - **Reproducible releases**: the publish workflow builds twice with `SOURCE_DATE_EPOCH` from the tagged commit,
   refuses to publish if the archives differ, and records `SHA256SUMS`.
 
+- **A second implementation, in JavaScript** (`impl/js/transform.mjs`, Node 18+, no dependencies; docs/IMPLEMENTATIONS.md).
+  It gives memory-transform verdicts: facts, delegation chains and revocation futures, policy versions over the
+  horizon, obligations. CI runs it on Node 18 and 22 and requires exact agreement with Python on the conformance
+  vectors, on 1,000 generated cases (verdict, every count, every future) and expression by expression (parse trees,
+  exact rational values, error kinds, rounded arguments). Each of sixteen planted porting bugs is caught.
+  `conformance/run.py --impl-cmd CMD` now runs an implementation in any language.
+- **Conformance vectors: informative counts refreshed.** Eleven vectors still carried the counts and futures of the
+  release that made them. The multi-grant futures of 1.70 change counts, not verdicts. Every verdict and set of
+  kinds (the normative part) is unchanged; a guard in the refresh asserted it.
+
 ### Fixed
 
 - `contradish verify` now routes dissociation reports to their checker.

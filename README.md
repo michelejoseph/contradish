@@ -64,7 +64,7 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 | **Zero dependencies** | Nothing else to install, pin, scan or patch. |
 | **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |
 | **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
-| **Implementable by others** | [Conformance vectors](https://github.com/michelejoseph/contradish/tree/main/conformance) define the behaviour, so a second implementation can prove it agrees. |
+| **Two implementations** | Memory-transform verdicts have a second, independent implementation in JavaScript, with zero dependencies. CI requires it to agree with Python exactly on the [conformance vectors](https://github.com/michelejoseph/contradish/tree/main/conformance), on 1,000 generated cases (every count, every future) and expression by expression. Sixteen planted porting bugs are each caught. ([IMPLEMENTATIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/IMPLEMENTATIONS.md)) |
 
 ## Six commands
 
