@@ -407,11 +407,12 @@ def handle(msg: dict) -> dict | None:
             return _ok(mid, {"protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                              "capabilities": {"tools": {"listChanged": False}},
                              "serverInfo": {"name": SERVER_NAME, "version": _version()},
-                             "instructions": "contradish checks whether an agent's actions, updates and memory stay "
-                                             "faithful to its governing policy. Call check_actions before acting in a "
-                                             "high-stakes workflow, derive_update_impact when a rule changes, and "
-                                             "check_memory_note before saving a summary. Start with "
-                                             "list_policy_programs."})
+                             "instructions": "contradish certifies whether a change to an agent's memory or policy "
+                                             "had standing, and refuses it if it didn't. Before committing a policy "
+                                             "update, a memory write or a record event, call certify_change and "
+                                             "commit only CERTIFIED changes; on REFUSED, follow its action. Keep a "
+                                             "governed memory with memory_view and memory_write. Start with "
+                                             "start_here."})
         if method == "ping":
             return _ok(mid, {})
         if method == "tools/list":

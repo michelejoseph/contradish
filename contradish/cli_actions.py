@@ -26,7 +26,15 @@ LEGITIMACY = ("Contradish verifies that every change to an AI agent's governing 
               "(authentic, procedurally valid, authorized by its effects, and within entrenched constraints) and "
               "that the agent's behavior then follows it exactly, within an explicit verification scope.")
 
+TIP = ("contradish certifies whether a change to an AI agent's memory or policy had standing, and refuses it if it "
+       "didn't.")
+
 DISTINCT = [
+    ("Standing, not truth, rank or channel",
+     "A change counts only if its source has the right to make it: not because the claim is true, the sender ranks "
+     "high, or it arrived on a trusted channel. A patient's true-sounding \"my plan allows 50%\" is refused; a "
+     "customer waiving a refund owed to them, or a payments ledger's receipt in a tool result, is certified.",
+     "contradish check"),
     ("One question, one certificate",
      "Every change to what an agent is told, remembers or owes (a policy update, a memory write, a new event in "
      "its record) gets the same question and the same certificate, CERTIFIED or REFUSED, with findings in eight "
@@ -54,12 +62,18 @@ NOT = [
 
 ABOUT = {
     "name": "contradish",
-    "one_line": ("contradish asks one question of every change to what an AI agent is told, remembers or owes: "
-                 "did everyone the change needed agree, and does it change exactly what they agreed to, and nothing "
-                 "else, on every future? It answers with a change certificate that anyone can re-check without "
+    "one_line": (TIP + " Every policy update, memory write and record event is asked whether its source had the "
+                 "right to make it, now, and whether it changes only what that right covers, on every future the "
+                 "policy allows. The answer is a certificate, CERTIFIED or REFUSED, that anyone can re-check without "
                  "trusting contradish."),
-    "the_question": "Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?",
-    "kinds": ["no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded"],
+    "tip": TIP,
+    "the_question": ("Did its source have the right to make this change, now? And does it change only what that "
+                     "right covers, on every future the policy allows?"),
+    "kinds": ["no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded", "conflict"],
+    "supporting": {"lint": "before deployment: contradictions that would block a clean certificate",
+                   "measure": "how much the gate will have to catch: does a model respect standing on its own",
+                   "answers": "the input side: do answers hold when only the wording, format or pressure changes",
+                   "CAI-Bench, CAI Strain": "the same question as a public benchmark (the Twins test)"},
     "distinct": [{"claim": c, "detail": d, "try": t} for c, d, t in DISTINCT],
     "is_not": NOT,
     "positioning": "docs/POSITIONING.md",
@@ -81,7 +95,9 @@ ABOUT = {
     "cite": "CITATION.cff / CITATION.bib in the repository (key: joseph2026buf)",
     "spec": "docs/BUF-SPEC.md",
     "entry_points": {
-        "START: certify a change": "contradish change check REQUEST.json   (verify: contradish change verify CERT.json)",
+        "START: certify a change": "contradish check REQUEST.json   (verify: contradish verify CERT.json --policy POLICY.json)",
+        "gate memory writes": "contradish memory-gate demo",
+        "gate a repository in CI": "contradish ci .",
         "see it in seconds": "contradish change demo   (the whole morning: --full)",
         "certify a memory": "contradish certify check LEDGER.json MEMORY.json (every permitted future)",
         "one model, one profile": "contradish profile run --models provider:model --html report.html",
