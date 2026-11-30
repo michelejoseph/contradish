@@ -8,6 +8,16 @@ earlier releases were not retroactively documented.
 
 ## [1.72.0] - 2026-11-29
 
+### Changed
+
+- **One message, everywhere: contradish certifies whether a change to an agent's memory or policy had standing, and
+  refuses it if it didn't.** The README, the CLI front door (`contradish`), `contradish about`, the PyPI
+  description, `AGENTS.md`, `llms.txt`, the MCP server's instructions and listing, the GitHub Action, and the agent
+  kit that `adopt` writes all lead with the change certificate and standing. Each now opens with `contradish check`.
+  Lint, measurement, answer consistency and CAI-Bench are presented as what they are: support for that one decision.
+  The MCP server's instructions named tools from before the change certificate; they now name `certify_change`,
+  `memory_view`, `memory_write` and `start_here`.
+
 ### Added: deterministic verification infrastructure
 
 - **`contradish answers` 1.1: distinctions from adjacent research** (`docs/ANSWERS.md`, schema 1.1; 1.0 reports still verify). Each is judge-free, planted in a scripted stand-in that the self-check must name, and re-derived by `answers_check.py`.

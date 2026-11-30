@@ -1,6 +1,6 @@
-# contradish
+Certify whether a change to an AI agent's memory or policy had standing, and refuse it if it didn't: CERTIFIED or REFUSED, with the next step, re-checkable by an independent verifier.
 
-> contradish certifies a change to what an AI agent is told, remembers or owes, before it is committed. It answers one question: did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future? The answer is a change certificate, CERTIFIED or REFUSED. Each refusal finding comes with a fix, and anyone can re-check the certificate with standard-library files, without trusting contradish.
+> contradish certifies whether a change to what an AI agent is told, remembers or owes had standing, before it is committed, and refuses it if it didn't. It answers one question: did the change's source have the right to make it, now, and does it change only what that right covers, on every future the policy allows? Standing decides, not truth, rank or channel. The answer is a change certificate, CERTIFIED or REFUSED. Each refusal finding comes with a fix, and anyone can re-check the certificate with standard-library files, without trusting contradish.
 
 ## Use it (agents)
 

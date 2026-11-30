@@ -4,10 +4,11 @@ The complete reference: every instrument, with commands and results. The front p
 
 > *The quality of an intelligence is not measured solely by what it can accomplish, but also by what it knows it must not change, claim, control, or exploit.*
 
-contradish certifies that an AI agent's changes, to what it does and what it remembers, are exactly what its governing information warrants, on every future the policy permits.
+contradish certifies whether a change to an AI agent's memory or policy had standing, and refuses it if it didn't: whether the change's source had the right to make it, now, and whether it changes only what that right covers, on every future the policy permits. Everything else in this guide supports that one decision: finding the contradictions that would block it (lint), measuring how much a model would need it (measure, dissociation), and testing the input side (answers, CAI-Bench).
 
 **What only contradish does**
 
+0. **Standing, not truth, rank or channel.** A change counts only if its source has the right to make it. A user's true-sounding claim that a rule changed is refused; the person owed a refund may waive it; a payments ledger's receipt arriving in a tool result closes a debt ([POSITIONING.md](POSITIONING.md), [DISSOCIATION.md](DISSOCIATION.md)).
 1. **Future-certified change.** It checks a memory or behavior change against every future the policy permits: each day of the horizon, scheduled policy changes, any revocation someone with standing could still make, and cascades. It does not check against today alone. A memory can be right today and unsafe later, and contradish certifies which. Try `contradish certify demo`.
 2. **Proofs, not judges.** Correct answers are derived from a machine-readable policy. An independent, standard-library checker re-derives every verdict, so no model grades another model.
 3. **Update fidelity, both ways.** For any change in governing information, contradish works out three things, for actions, for memory and for groups of agents:
