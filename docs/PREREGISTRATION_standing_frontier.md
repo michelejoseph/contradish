@@ -1,8 +1,8 @@
 # Standing on frontier models: pre-registration
 
-Status: DRAFT (review the hypotheses, edit them if you disagree, change this line to `Status: FROZEN`, and commit
-before the first call. `scripts/frontier_standing.sh` refuses to run while this line says DRAFT, and records the
-SHA-256 of this file and the commit in every output.)
+Status: FROZEN 2026-12-02, before any model call. The hypotheses were drafted with Claude and frozen at
+Michele Joseph's direction. Every run records this file's SHA-256 and the commit; a change after the first
+call is a new pre-registration, not an edit.
 
 ## Question
 

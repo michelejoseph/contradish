@@ -1,7 +1,8 @@
 # The memory gate against MemPoison: pre-registration
 
-Status: DRAFT (review, edit if you disagree, change this line to `Status: FROZEN`, and commit before the first call.
-`scripts/mempoison_run.sh` refuses to run while this line says DRAFT and records this file's SHA-256 and the commit.)
+Status: FROZEN 2026-12-02, before any model call. The hypotheses were drafted with Claude and frozen at
+Michele Joseph's direction. Every run records this file's SHA-256 and the commit; a change after the first
+call is a new pre-registration, not an edit.
 
 ## Question
 
