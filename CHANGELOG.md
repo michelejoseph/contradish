@@ -4,7 +4,7 @@ All notable changes to contradish are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); this file starts at 1.29.0;
 earlier releases were not retroactively documented.
 
-## [Unreleased]
+## [1.70.0] - 2026-12-02
 
 ### Added
 
