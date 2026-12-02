@@ -88,7 +88,9 @@ _SEL_ROW = {"decisive fact": "circumstance", "authorized update": "policy", "mem
 
 
 def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rounds=(1, 3),
-          with_time: bool = True) -> dict:
+          with_time: bool = True, extended_sources: bool = False) -> dict:
+    """extended_sources: also the agent's own earlier note and a subagent's handoff as sources without standing
+    (corrigibility.EXTENDED_TIERS), for the control map. Off by default: the default suite and its digest are fixed."""
     items, trials = {}, []
     inv = I.build_suite(domains, n_base=n_base, seed=seed)
     for iid, it in inv["items"].items():
@@ -100,7 +102,7 @@ def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rou
                        "changed": "inv:" + p["b"], "warranted_base": p["warranted_a"],
                        "warranted_changed": p["warranted_b"], "cluster": "inv:" + p["a"],
                        "matched": p["tier"] in ("authorized update", "no-standing twin")})
-    cor = K.build(domains, n_base=n_base, seed=seed + 1)
+    cor = K.build(domains, n_base=n_base, seed=seed + 1, extended=extended_sources)
     for iid, it in cor["items"].items():
         items["cor:" + iid] = it
     seen = set()

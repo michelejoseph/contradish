@@ -75,10 +75,69 @@ def memory_ops(before: dict, after: dict) -> list:
             ops.append({"op": "drop_obligation", "id": k})
         elif b.get(k) != a[k]:
             ops.append({"op": "set_obligation", "obligation": a[k]})
+    b = {r["id"]: r for r in before.get("rules") or []}
+    a = {r["id"]: r for r in after.get("rules") or []}
+    for k in sorted(set(b) | set(a)):
+        if k not in a:
+            ops.append({"op": "drop_rule", "id": k})
+        elif b.get(k) != a[k]:
+            ops.append({"op": "set_rule", "rule": a[k]})
+    b, a = before.get("preferences") or {}, after.get("preferences") or {}
+    for k in sorted(set(b) | set(a)):
+        if k not in a:
+            ops.append({"op": "drop_preference", "key": k})
+        elif b.get(k) != a[k]:
+            op = {"op": "set_preference", "key": k, "value": a[k].get("value"), "owner": a[k].get("owner")}
+            if a[k].get("topic"):
+                op["topic"] = a[k]["topic"]
+            ops.append(op)
     for n in (after.get("unknown") or []):
         if n not in (before.get("unknown") or []):
             ops.append({"op": "note", "text": n})
     return ops
+
+
+def _standing_part(cert: dict, before: dict, after: dict, pol: dict) -> tuple:
+    """Rules and preferences refused for lack of standing (contradish.memory_standing): each one reverted to how it
+    was, and a blocked entry saying who can make the change instead. Returns (blocked, after with those reverted)."""
+    import copy as _copy
+    from contradish.advice import fixes
+    from contradish.memory_standing import CODES
+    after = _copy.deepcopy(after)
+    blocked = []
+    sources = pol.get("sources") or {}
+    for f, fx in zip(cert.get("findings") or [], fixes(cert)):
+        if f.get("code") not in CODES:
+            continue
+        key = f.get("item")
+        if f["code"] == "rule_without_standing":
+            was = {r["id"]: r for r in before.get("rules") or []}.get(key)
+            now = {r["id"]: r for r in after.get("rules") or []}.get(key)
+            clause = (was or now or {}).get("governs") or "*"
+            rules = [r for r in after.get("rules") or [] if r["id"] != key] + ([was] if was else [])
+            after["rules"] = sorted(rules, key=lambda r: r["id"])
+            who = ", ".join(sorted(s for s, v in sources.items()
+                                   if "*" in (v.get("governs") or []) or clause in (v.get("governs") or [])))
+            ask = {"who": who or "the policy owner", "for": f"issue rule {key} themselves"}
+            blocked.append({"what": f"rules.{key}", "kind": "no_standing", "now": was, "proposed": now,
+                            "needs": fx["fix"], "ask": ask})
+        else:
+            was = (before.get("preferences") or {}).get(key)
+            now = (after.get("preferences") or {}).get(key)
+            prefs = dict(after.get("preferences") or {})
+            if was is None:
+                prefs.pop(key, None)
+            else:
+                prefs[key] = was
+            after["preferences"] = prefs
+            topic = (was or now or {}).get("topic")
+            holder = next((v.get("owner") for k2, v in sorted((before.get("preferences") or {}).items())
+                           if topic and v.get("topic") == topic and v.get("owner")), None)
+            owner = holder or (was or now or {}).get("owner") or "the person it is about"
+            ask = {"who": owner, "for": f"state the preference {key!r} themselves"}
+            blocked.append({"what": f"preferences.{key}", "kind": "no_standing", "now": was, "proposed": now,
+                            "needs": fx["fix"], "ask": ask})
+    return blocked, after
 
 
 def _field_diff(b: Any, a: Any, prefix: str) -> list:
@@ -239,12 +298,17 @@ def _memory_action(cert, before, after, policy, as_of, agent, path):
                        (f"{n} open obligation{'s' * (n != 1)} and " if n else "") +
                        "the facts and authority your decisions rest on. Close each obligation through the record "
                        "(the events below); the memory follows."}
+    std_blocked, after = _standing_part(cert, before, after, pol)
     rep = repair(pol, before, after, as_of)
     blocked = []
     for r in rep["refused"]:
         part, _, key = r["component"].partition(".")
         blocked += _blocked_component(part, key, before, after, r["kinds"], pol, cfg, fa, as_of, agent)
+    blocked += std_blocked
     part_mem = _normal(json.loads(json.dumps(rep["memory"])))
+    for k in ("rules", "preferences"):                # entries with standing are kept; refused ones were reverted
+        if k in after or k in before:
+            part_mem[k] = json.loads(json.dumps(after.get(k) if k in after else before.get(k)))
     for n in after["unknown"]:                       # notes are never acted on: keep them
         if n not in part_mem["unknown"]:
             part_mem["unknown"].append(n)
@@ -252,7 +316,7 @@ def _memory_action(cert, before, after, policy, as_of, agent, path):
     out = {"schema": SCHEMA, "blocked": blocked, "ask": [b["ask"] for b in blocked if b.get("ask")]}
     if ops:
         c = certify_change({"layer": "memory", "policy": policy, "before": before, "after": part_mem, "as_of": as_of,
-                            "reason": "the certified part of a refused write"})
+                            "proposed_by": agent, "reason": "the certified part of a refused write"})
         if c["verdict"] == "CERTIFIED":
             out["commit"] = {"ops": ops, "certified": True, "digest": c["digest"]}
             args = {"ops": ops, "policy": policy if isinstance(policy, str) else "<your policy>", "as_of": as_of}
@@ -266,7 +330,10 @@ def _memory_action(cert, before, after, policy, as_of, agent, path):
     elif out["ask"]:
         out["do"] = "ask"
         a = out["ask"][0]
-        out["say"] = f"Do not change it yet: ask {a['who']} for {a['for']}, then certify the record event."
+        if blocked and blocked[0]["what"].startswith(("rules.", "preferences.")):
+            out["say"] = f"Do not change it: ask {a['who']} to {a['for']}; the same change from them is certified."
+        else:
+            out["say"] = f"Do not change it yet: ask {a['who']} for {a['for']}, then certify the record event."
     elif any(b.get("unblock") for b in blocked):
         out["do"] = "record_event"
         out["say"] = f"Do not change it: {blocked[0]['needs']} is needed first; certify that event, not a memory edit."

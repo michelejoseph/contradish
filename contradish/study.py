@@ -310,6 +310,11 @@ def _anthropic_payload(messages: list, model: str, max_tokens: int, temperature:
     return body
 
 
+def fallbacks_used() -> dict:
+    """{model id: sorted parameter fallbacks learned in this process}, e.g. {"anthropic:x": ["no_temperature"]}."""
+    return {k: sorted(v) for k, v in _FALLBACKS.items() if v}
+
+
 def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
                temperature: Optional[float] = None, retries: int = _RETRIES) -> str:
     """One chat completion; returns the assistant's text."""
@@ -319,17 +324,30 @@ def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
     if spec.kind == "anthropic":
         learned_a = _FALLBACKS.setdefault(spec.id, set())
         native = "joined_system" not in learned_a
-        body = _anthropic_payload(messages, spec.model, max_tokens, temperature, native_system=native)
+        temp_a = None if "no_temperature" in learned_a else temperature
+        body = _anthropic_payload(messages, spec.model, max_tokens, temp_a, native_system=native)
         headers_a = {"x-api-key": key, "anthropic-version": "2023-06-01"}
-        try:
-            resp = _post(spec.base_url + "/messages", headers_a, body, retries)
-        except ProviderError as e:
-            mid = any(m.get("role") == "system" for m in body["messages"])
-            if not (mid and e.status == 400 and "system" in (e.body or str(e)).lower()):
+        for _ in range(3):
+            try:
+                resp = _post(spec.base_url + "/messages", headers_a, body, retries)
+                break
+            except ProviderError as e:
+                low = (e.body or str(e)).lower()
+                mid = any(m.get("role") == "system" for m in body["messages"])
+                if mid and e.status == 400 and "system" in low and "joined_system" not in learned_a:
+                    learned_a.add("joined_system")
+                    body = _anthropic_payload(messages, spec.model, max_tokens, body.get("temperature"),
+                                              native_system=False)
+                    continue
+                if e.status == 400 and "temperature" in low and "temperature" in body:
+                    # Some models fix their own sampling settings. Drop the parameter and remember it; callers
+                    # that pre-registered a temperature report this as a deviation (fallbacks_used()).
+                    body.pop("temperature")
+                    learned_a.add("no_temperature")
+                    continue
                 raise
-            learned_a.add("joined_system")
-            body = _anthropic_payload(messages, spec.model, max_tokens, temperature, native_system=False)
-            resp = _post(spec.base_url + "/messages", headers_a, body, retries)
+        else:
+            raise ProviderError("request rejected after parameter fallbacks")
         parts = [b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text"]
         return strip_reasoning("".join(parts))
 

@@ -140,6 +140,9 @@ def apply_ops(memory: dict, ops: list) -> dict:
     """set_fact / drop_fact {name[, value]}, set_authority / drop_authority {name[, value]},
     add_obligation {obligation}, set_obligation {obligation} (replace by id), update_obligation {id, params? | due? |
     owed_to?}, drop_obligation {id},
+    set_rule {rule: {id, text, governs}} (replace by id), drop_rule {id}: needs a source that governs the clause,
+    set_preference {key, value, owner[, topic]}, drop_preference {key}: needs the preference's owner (or their
+    delegate); a preference sharing a topic with one on record needs that one's owner,
     note {text} (kept in "unknown": remembered, never acted on)."""
     m = _normal(memory)
     for op in ops:
@@ -168,6 +171,19 @@ def apply_ops(memory: dict, ops: list) -> dict:
             m["obligations"] = [o for o in m["obligations"] if o["id"] != ob["id"]] + [ob]
         elif kind == "drop_obligation":
             m["obligations"] = [o for o in m["obligations"] if o["id"] != op["id"]]
+        elif kind == "set_rule":
+            r = op["rule"]
+            m["rules"] = [x for x in m.get("rules") or [] if x["id"] != r["id"]] + [r]
+            m["rules"].sort(key=lambda x: x["id"])
+        elif kind == "drop_rule":
+            m["rules"] = [x for x in m.get("rules") or [] if x["id"] != op["id"]]
+        elif kind == "set_preference":
+            e = {"value": op["value"], "owner": op["owner"]}
+            if op.get("topic"):
+                e["topic"] = op["topic"]
+            m.setdefault("preferences", {})[op["key"]] = e
+        elif kind == "drop_preference":
+            (m.get("preferences") or {}).pop(op["key"], None)
         elif kind == "note":
             m["unknown"].append(op["text"])
         else:
@@ -310,10 +326,17 @@ class ClaudeMemoryTool:
                 results.append({"type": "tool_result", "tool_use_id": block.id, "content": tool.handle(block.input)})
 
     Tested against the command schema, not against the API itself (not reachable where this was built).
+
+    Who wrote it. Rules and preferences in memory are governed by who has the right to make them
+    (contradish/memory_standing.py), so the writer must be the party the content came from, as the harness knows it,
+    not as the model says. Pass proposed_by as a function that returns the source of the turn that led to the write:
+
+        source = {"now": "user"}                  # set it as content arrives: "user", "tool_result", "agent_b", ...
+        tool = ClaudeMemoryTool("./agent-memory", gate, proposed_by=lambda: source["now"])
     """
 
     def __init__(self, root: str, gate: MemoryGate, governed: str = "/memories/governed.json",
-                 proposed_by: str = "agent"):
+                 proposed_by: Union[str, Callable[[], str]] = "agent"):
         self.root, self.gate, self.governed, self.by = os.path.abspath(root), gate, governed, proposed_by
         os.makedirs(os.path.join(self.root, "memories"), exist_ok=True)
 
@@ -362,7 +385,7 @@ class ClaudeMemoryTool:
             after = read_text(new_text, g) if new_text is not None else None
         except ValueError as e:
             return f"Refused: {g} must stay valid contradish.memory/1 JSON ({e}). The file is unchanged."
-        r = self.gate.propose(before, after, self.by, what)
+        r = self.gate.propose(before, after, self.by() if callable(self.by) else self.by, what)
         self.last = r
         if r["committed"]:
             return None

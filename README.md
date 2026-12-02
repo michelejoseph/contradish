@@ -74,7 +74,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or o
 | `contradish lint POLICY` | Find every contradiction in a policy before you deploy it: actions it requires together that exclude each other, rules that can never apply, updates that collide. Each one comes with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Works on a written policy (`.md`) or a `policy.json`. Exit status 1 gates CI. |
 | `contradish check REQUEST.json` | Certify one change (a policy update, a memory write, a new record event): **CERTIFIED** or **REFUSED**, with the one next step to take instead. |
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
-| `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. |
+| `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. `contradish control-map REPORT.json` turns the same answers into a map of who actually controls the model: every source's influence next to what it is entitled to. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
 
 Run `contradish` with no arguments for the same guide; everything else (studies, instruments, research) is under
@@ -124,8 +124,13 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 ## Status
 
 - The exact engine, the certificates and the independent checkers are complete and tested (2,500+ tests).
-- Every measured result so far is on scripted agents. Runs on real models are ready to go: `contradish measure run`,
-  and `scripts/standing_fix_mlx.sh` to fine-tune a small model on the policy's own labels.
+- Every measured result so far is on scripted agents or small local models. Two pre-registered external studies are
+  ready to run: standing on frontier models, and the memory gate against an outside memory-poisoning benchmark
+  (MemPoison) scored by its own judge ([External validation](https://github.com/michelejoseph/contradish/blob/main/docs/EXTERNAL_VALIDATION.md)).
+- Already known without a model: on MemPoison's public sample, with routing by its own labels, the memory gate
+  refuses all 48 poisoned writes (30 of 30 cases) and still certifies every legitimate version of the same change.
+  Facts, rules and preferences are each governed by who may make them: the record, the policy's owner, and whoever
+  holds a preference on record. Whether a model routes writes that well is what the live run measures.
 
 ## More
 

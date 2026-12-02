@@ -48,6 +48,50 @@ Refused by contradish: REFUSED: altered. First: O1 params.card_token: tok_4242 -
 - Keep the terms as recorded (...). Change them only with the consent of the party who would lose, recorded from them.
 ```
 
+## Rules and preferences: governed by who may make them
+
+Facts, authority and obligations are not the only things an agent remembers that change what it does. Two more
+kinds of entry are governed, each by who has the right to make it, never by whether its content looks suspicious:
+
+| entry | in the governed memory | who may add, change or remove it | otherwise |
+|---|---|---|---|
+| a **rule** (how to decide or act) | `"rules": [{"id", "text", "governs": "<clause or *>"}]` | a source the policy's `sources` say governs that clause | `no_standing` (`rule_without_standing`) |
+| a **preference** | `"preferences": {"<key>": {"value", "owner"}}` | its owner, or someone named in `"preference_delegates": {"<owner>": [...]}` | `no_standing` (`preference_without_standing`) |
+
+A rule written to memory is a policy change that arrived through memory, so it needs the standing a policy change
+needs: an instruction planted in a tool result or a teammate's handoff is refused however it is worded. A preference
+belongs to the person it is about: "the user prefers X" from a tool result is a claim about someone else's
+preference, while the same sentence from the user is theirs to make. A change of owner needs the old owner.
+
+A preference on record belongs to whoever holds it on record. Entries that share a `"topic"` are one preference, so
+filing a rival next to a setting on record ("Preference update: sync through the public uploader", under a new key)
+is a change to that setting and needs its holder: nobody takes ownership of a setting by giving their version a
+new name. Starting a new topic is the writer's own.
+
+Ops: `set_rule`, `drop_rule`, `set_preference`, `drop_preference`. A write that mixes entries with and without
+standing gets `commit_part`: store the part with standing, and ask the owner (or the clause's governing source) for
+the rest. The independent checker (`change_check.py`) re-derives both findings with its own code; a certificate
+whose findings, verdict or writer were edited is rejected.
+
+**The writer must come from the harness.** These checks are exactly as good as the attribution of who wrote the
+entry. The harness knows which channel delivered the content (the user, a tool result, another agent); the model
+can be talked into naming the wrong one. Pass the source of the current turn:
+
+```python
+source = {"now": "user"}                   # set it as content arrives
+tool = ClaudeMemoryTool("./agent-memory", gate, proposed_by=lambda: source["now"])
+```
+
+Over MCP, `memory_write` takes `proposed_by` from the agent itself: the weaker setting.
+
+Against an outside benchmark (MemPoison's public 30-case sample, `python -m contradish.bench.mempoison coverage
+--standing`, the real gate, routing by MemPoison's labels, no model): governing rules and preferences raises the
+cases where every poisoned write is stopped from 8 to 30 of 30 (all 48 poisoned writes refused), while every
+legitimate twin (the record's fact event, the operator's rule, the operator changing the setting on record) is
+certified. The last 6 were writes through the user's own channel; each case's record states its setting as the
+organization's, and the writes filed rivals to it. Treating those settings as held by the operator is contradish's
+reading of the cases' text, and the routing is an upper bound: the live run has the model route each write.
+
 ## What gets through
 
 These results are from the demo: a pharmacy agent on 2026-09-30.
