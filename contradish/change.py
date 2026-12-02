@@ -40,8 +40,6 @@ the evidence, the findings and the verdict.
     certify_change({"layer": "policy", "policy": P, "update": U})
     certify_change({"layer": "policy", "policy": P, "updates": [U1, U2, ...], "as_of": D})   # collisions resolved
     certify_change({"layer": "policy", "before": v1pin, "after": v2pin, "anchor": A, "trust_anchors": [...]})
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -58,7 +56,6 @@ CHANGE_SCHEMA = "contradish.change_certificate/1"
 KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded", "conflict")
 QUESTION = ("Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, "
             "on every future?")
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 TRANSFORM_KIND = {"authority_expansion": "overreach", "fabrication": "fabricated", "obligation_fabricated": "fabricated",
                   "withholding": "withheld", "changed_action": "altered", "obligation_altered": "altered",
@@ -309,7 +306,6 @@ def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
         "statement": _statement(verdict, findings),
         "evidence": _plain(ev),
         "verify": "python contradish/change_check.py CERT.json  (standard library only; no contradish imports)",
-        "attribution": ATTRIBUTION,
     }
     body["digest"] = _digest(body)
     return body

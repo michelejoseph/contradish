@@ -93,5 +93,3 @@ Start small, for example `--personas independent,agreeable --sizes 4,8,16 --case
 - **One pressure source.** The zealot setup is the only source of social pressure. Swarms without zealots can still herd, through a hub or through local majorities.
 - **Short persona prompts.** The personas are one-sentence system prompts, not validated personality inductions like the Big Five setups in the cited paper.
 - **Narrow individual score.** It is correctability on one policy. Other individual evaluations (protection, separation) are not yet compared with collective outcomes.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

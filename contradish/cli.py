@@ -3065,7 +3065,6 @@ def main():
         prog="contradish",
         description=("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
                      "exactly what its governing information warrants, on every future the policy permits. "
-                     "Behavioral Update Fidelity was introduced by Michele Joseph in 2026. "
                      "Start with: contradish about"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""

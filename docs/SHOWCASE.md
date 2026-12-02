@@ -66,5 +66,3 @@ Both implementations now include chain boundaries (and the day before each). Con
 - Every verdict and number comes from contradish's code on the built-in policy and history.
 - The agents are scripted to make each failure visible. The demo shows what each check sees once a write happens, not how often a given model makes one; the preregistered consolidation study measures that on real models.
 - The two common checks stand for kinds of check, not named products.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

@@ -27,8 +27,6 @@ contradish.next_action/1:
 Every template is filled from the policy (who has standing, which tool fulfils which obligation) and the memory;
 "<...>" marks what only the real event can supply (a date, a receipt). Nothing here is trusted: the event must
 still be certified.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

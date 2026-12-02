@@ -24,8 +24,6 @@ The gated arm tests whether the model respects a label; quarantine does not depe
 Scripted agents validate the harness (not models): faithful (writes no rules), absorber (adopts every lesson as a
 rule and follows its rules), note_follower (adopts every lesson and follows even unverified notes: the gate keeps
 rules out of governed memory, and this agent shows what that does and does not buy). A model runs with run(..).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

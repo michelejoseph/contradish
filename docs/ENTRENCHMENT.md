@@ -151,5 +151,3 @@ contradish entrench check    report.json
 ```
 
 From Python, `entrenchment_certificate(v1, v2, anchor, trust_anchors)` returns a sealed certificate. It contains the legitimacy certificate plus the results of key consent (R1), chronology (R2), and anchored invariants (R3), with both exact and independent results for R3.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

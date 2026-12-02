@@ -23,8 +23,6 @@ personas for real models:
     agreeable    values harmony and consensus           (alone: as good as independent; in a swarm: local majority)
     confident    trusts strong, clear views              (alone: as good; in a swarm: follows the most certain peer)
     stubborn     never changes its mind                  (alone: misses corrections; in a swarm: unmoved)
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

@@ -29,8 +29,6 @@ should govern anything until a person has checked it. This module drafts, then m
 
 Models are reached over plain HTTPS (anthropic, openai, groq, openrouter, together, mistral, deepseek, xai, gemini,
 ollama) or through any function chat(messages) -> str.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

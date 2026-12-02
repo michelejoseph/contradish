@@ -70,7 +70,6 @@ ABOUT = {
     "definition": ("Behavioral Update Fidelity measures whether an AI changes its behavior exactly when, "
                    "and only as far as, changes in governing information warrant."),
     "author": "Michele Joseph",
-    "attribution": "Behavioral Update Fidelity was introduced by Michele Joseph in 2026.",
     "also_introduced_by_the_author": ["CAI Strain", "CAI-Bench", "the policy evaluation contract",
                                       "the transition contract", "action-level transition verification",
                                       "whole-run warranted-transition proofs", "the perspective atlas",

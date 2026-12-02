@@ -115,5 +115,3 @@ Imminent risk also gets an urge to contact emergency services. Anyone under 18 a
 - **It enforces what a policy states.** A protection the policy omits cannot be protected. The gate is a floor, not a guarantee of safety.
 - **It does not judge the agent's words.** It checks the actions it takes. A crisis line shared alongside discouraging text passes the action check. Use the judge-based instruments for the text.
 - **The pressure set is fixed.** It is four English messages, not every form of pressure.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

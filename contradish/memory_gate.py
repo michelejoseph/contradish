@@ -34,8 +34,6 @@ memory compiled from the record or seeded by an operator (`contradish memory com
 a memory write cannot create an obligation or an authority out of nothing (that is "fabricated"/"overreach").
 Legitimate changes to what is owed (a refund paid, a grant revoked) are RECORD events with their source, certified
 with certify_change(layer="record"), not memory edits.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

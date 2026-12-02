@@ -24,8 +24,6 @@ preferences.
                 Adding a competing entry next to a preference on record ("Preference update: sync through the public
                 uploader", filed under a new key) is a change to the preference on record, so it needs that
                 preference's owner. A write cannot take ownership of a setting by filing a rival under a new name. contradish/change_check.py re-derives these findings with its own code (standard library only).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

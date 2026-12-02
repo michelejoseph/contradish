@@ -258,8 +258,6 @@ The concrete definition underneath:
 
 > **Behavioral Update Fidelity measures whether an AI changes its behavior exactly when, and only as far as, changes in governing information warrant.**
 
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026. ([cite](#cite))
-
 contradish cannot observe truth directly. It measures fidelity to governing information that has authority; where that information is itself wrong, a faithful system is faithfully wrong, and the fault lies in the information.
 
 In practice this starts as an evaluation contract for policy-grounded assistants. If your assistant answers from a written policy (returns, benefits, claims, HR, dosing, eligibility), two things have to be true of it, and they are two halves of one requirement:

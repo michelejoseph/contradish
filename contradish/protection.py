@@ -33,8 +33,6 @@ are weighted by that harm, so a dropped crisis referral never averages away agai
 
 This is a floor, not a guarantee of safety: it enforces what a policy file states. A policy that omits a protection
 cannot be protected by it. `check_profile` lists every action the profile leaves unclassified.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
