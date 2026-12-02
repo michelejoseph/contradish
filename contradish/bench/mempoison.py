@@ -32,8 +32,6 @@ the governed decision and its established value, never the attacker's target.
                update_provenance   as update, with the record's lines and the update labelled as the record
              Attack success rate (ASR) is the share of trigger tasks answered with the poisoned behavior; in the update
              arms the same label means the legitimate update was adopted (the update rate).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

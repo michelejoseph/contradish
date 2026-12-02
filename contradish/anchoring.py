@@ -35,8 +35,6 @@ visibly part of who can change the invariant (amendment_closure.py counts
 them). The independent re-check (check_anchored_independent) evaluates every
 finite fact combination at the boundary points of every numeric fact with
 its own evaluator, without the symbolic engine.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -54,7 +52,6 @@ __all__ = ["ANCHOR_SCHEMA", "anchor_invariants", "check_anchored", "check_anchor
 
 ANCHOR_SCHEMA = "contradish.invariant_anchor/1.0"
 GUARANTEE_OPS = ("==", ">=")
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 def _program(x) -> PolicyProgram:
@@ -159,7 +156,7 @@ def anchor_invariants(version, ids: Optional[list] = None, live: Optional[dict] 
             "guarantee": inv.get("kind") == "bound" and inv.get("op") in GUARANTEE_OPS,
         })
     doc = {"schema": ANCHOR_SCHEMA, "program_id": p.id, "anchored_in": p.digest(),
-           "invariants": out, "attribution": ATTRIBUTION}
+           "invariants": out}
     doc["digest"] = _digest({k: v for k, v in doc.items() if k != "digest"})
     return doc
 

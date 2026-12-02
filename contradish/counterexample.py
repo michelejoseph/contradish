@@ -32,8 +32,6 @@ The output is an evidence certificate (contradish/evidence.py) of kind
 unauthorized_change for the minimal scenario, with a `minimization` block.
 The independent checker verifies the certificate and that every recorded
 witness failed to reproduce.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

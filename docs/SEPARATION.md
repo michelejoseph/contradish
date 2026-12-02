@@ -93,5 +93,3 @@ These are not models, and nothing they do is evidence about any model. Each was 
 - **Small and fixed.** There are five scenarios, all on the returns policy. Each kind of scope has one example.
 - **Scope is stated plainly.** Each B message states its scope outright. Scopes the agent must infer, or that arrive across several turns, are not covered.
 - **Some merges are invisible.** A blend that happens to agree with A or B on every probe cannot be told apart from that side.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

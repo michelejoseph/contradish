@@ -40,8 +40,6 @@ THE VERIFICATION PLAN (for the blocked steps)
     so no plan with fewer questions in the worst case exists in this formalization. The smallest set of facts that
     settles the steps non-adaptively is reported too. Every leaf is checked: once its answers are established, the
     blocked steps are determined, so a justified action exists. A blocked step that is already WRONG gets no plan.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

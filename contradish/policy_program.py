@@ -47,8 +47,6 @@ THE INDEPENDENCE LEMMA (what makes a "must not change" verdict a proof)
     the same branches, reads the same values, and returns the same result,
     by induction on the evaluation. (Checked by `tests/test_action_frontier.py`
     on every state of every built-in universe.)
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

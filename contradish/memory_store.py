@@ -20,8 +20,6 @@ Layout of the governed namespace (the default codec; pass `codec=` to map your o
 
 Not tested against LangGraph itself (it is not installable in the environment this was built in); tested against a
 store with the same method signatures. Store items may be objects with .key/.value or dicts with "key"/"value".
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

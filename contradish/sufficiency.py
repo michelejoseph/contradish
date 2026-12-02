@@ -32,8 +32,6 @@ authority and taking effect later. So what must be kept can be COMPUTED.
 
 The license is exact for policies whose decisions compare each int fact with fact-free expressions (the same
 condition under which contradish's situation universe is exact); otherwise it is exact over the universe it lists.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

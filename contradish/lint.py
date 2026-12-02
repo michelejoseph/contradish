@@ -20,8 +20,6 @@ applied: a contradiction an update introduces is reported against that update.
 
 Every finding names the rules (clauses and steps), the region (as a readable condition), and an example situation,
 and `contradish/lint_check.py` re-checks each finding on its example with a separate evaluator.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

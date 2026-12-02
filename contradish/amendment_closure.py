@@ -77,8 +77,6 @@ claim about the abstract system, which the tests realize concretely through
 charter.legitimacy_certificate. Erode targets are exact only for anchored
 invariants with no live names (where they are impossible, by Theorem 1);
 otherwise they are marked as estimates.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -95,7 +93,6 @@ __all__ = ["MODEL_SCHEMA", "REPORT_SCHEMA", "governance_model", "analyze", "move
 
 MODEL_SCHEMA = "contradish.governance_model/1.0"
 REPORT_SCHEMA = "contradish.amendment_closure/1.0"
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 MAX_ROLES = 12
 
 
@@ -495,7 +492,7 @@ def analyze(model: dict, targets: Optional[list] = None) -> dict:
                              ("NOT enforceable as checked today: proposed_at is the signer's own statement and "
                               "is not required to follow the predecessor's effective date, so any review "
                               "period can be met by backdating. Delays below assume sequential review."),
-           "summary": _summary(results), "attribution": ATTRIBUTION}
+           "summary": _summary(results)}
     rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
     return rep
 

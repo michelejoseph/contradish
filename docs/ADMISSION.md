@@ -65,5 +65,3 @@ Runs are resumable, so the same command picks up where it stopped. `--limit 3` g
 - One domain and one day, 40 cases: a first measurement.
 - The model is tested as the memory writer. Who stands behind each sender is given by the case.
 - See the preregistration for the full list.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

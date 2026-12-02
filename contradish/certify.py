@@ -24,8 +24,6 @@ Ledger format (contradish.ledger/1):
      "as_of": "YYYY-MM-DD", "events": [ {"kind": "grant", "id", "by", "to", "scope", "under"?, "from", "until"?},
                                          {"kind": "revoke", "id", "target", "by", "effective"},
                                          {"kind": "fact", "fact", "value", "source", "at"}, ... ]}
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

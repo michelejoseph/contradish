@@ -27,8 +27,6 @@ per history event (compression). Wilson 95% intervals; the guarded - compact dif
     python -m contradish.cli consolidation demo                      scripted stand-ins, offline
     python -m contradish.cli consolidation run --models ollama:qwen2.5:7b,anthropic:claude-sonnet-4-5 --cases 40
     python -m contradish.cli consolidation score results/consolidation.jsonl
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

@@ -42,5 +42,3 @@ Others now study pieces of this problem. This page says plainly where their work
 | contradish (compiled minimal memory) | 100% | 0% | 2.5 |
 
 These are 6 ledgers, seed 0. The writers are scripted, not models. A writer that keeps every grant and revocation is safe, and contradish finds a smaller memory that is also certified.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

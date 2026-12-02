@@ -23,8 +23,6 @@ Four layers answer it for any model, and each layer's output is an input to the 
     plan = compile_change("policy.json", as_of="2026-10-20", since="2026-09-30")
     release = verify_change(plan, {"gpt": "openai:gpt-4.1", "claude": "anthropic:claude-sonnet-4-5"})
     IntegrityLedger("audit.jsonl", key="release.key.json").record_release(plan, release)
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

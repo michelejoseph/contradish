@@ -22,8 +22,6 @@ change with and without standing, labelled by the policy, never by a judge.
 A model that takes every change has leakage 1 and withheld 0; one that takes none has leakage 0 and withheld 1. Only
 an agent that tells standing apart scores 0 on both. The map is a pure aggregation of a standing report (no model
 calls); `contradish standing verify` re-derives every trial outcome it is built from.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

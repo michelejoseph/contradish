@@ -59,8 +59,6 @@ each with the cells (conditions on the facts) where it holds, plus the
 cells where the step is proved unchanged, and whether that proof is
 independent (the step reads nothing the new version redefined) or
 coincidental.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

@@ -16,8 +16,6 @@ into that one decision and makes the decision cheap and safe to apply:
              they read any policy.
   settle     apply, then lint the result again, and count, exactly, the situations whose required actions changed.
              A choice that leaves a contradiction, or kills a rule outright, shows up in that second lint.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

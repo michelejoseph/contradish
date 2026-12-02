@@ -44,8 +44,6 @@ policy with evidence_check.py's evaluator, not this package's).
   - a grant under a grant the memory did not keep cannot be evaluated from memory: INVALIDATED unless the history
     is supplied.
 Each revalidated certificate names the one it supersedes.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

@@ -84,5 +84,3 @@ It then re-derives the certificate's findings, as kind and code, and its verdict
 - Grants as new record events are compiled and verified, but their standing is not yet reported as a finding.
 - Standing comes from source labels and signing keys. Who stands behind them is the deployment's job.
 - The policy-version layer covers programs in the decidable fragment that `charter.py` handles.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

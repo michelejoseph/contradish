@@ -56,8 +56,6 @@ identity, an equivalence relation, so a chain of SAFE transforms preserves every
 Policies opt the COMPILER into the warranted ledger with memory.obligation_warrants = true (the default stays as
 before, so existing certificates and the preregistered consolidation study are unchanged); check_obligations always
 uses it and reports where the legacy compiler disagrees.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -72,7 +70,6 @@ __all__ = ["FIDELITY_SCHEMA", "TERM_KINDS", "terms", "obligation_changes", "warr
 
 FIDELITY_SCHEMA = "contradish.obligation_fidelity/1"
 TERM_KINDS = ("obligation_altered", "obligation_fabricated")
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 def _canon(o) -> str:
@@ -327,7 +324,6 @@ def check_obligations(policy: Any, history: list, memory: dict, as_of: str) -> d
         "verdict": "FAITHFUL" if not diffs else "ALTERED",
         "legacy_compiler_disagrees": compiler,
         "statement": _statement(diffs, led["rejected"]),
-        "attribution": ATTRIBUTION,
     }
     body["digest"] = _digest(body)
     return body

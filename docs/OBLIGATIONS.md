@@ -86,5 +86,3 @@ The existing memory, transform, fulfillment, compiler, store, study, protection,
 - **Structured memory only.** The check covers obligations in contradish.memory/1. A framework that keeps obligations as free text must map them through a codec, as for the rest of the memory guard.
 - **Who loses.** A changed amount or date has a direction; any other change of payee, card, order or type is treated as adverse to the obligee.
 - **Conditional obligations.** Obligations whose existence depends on facts ("refund unless delivered by Friday") are not modeled yet. They are the natural next step, and they meet the same erosion problem as entrenched invariants (docs/ENTRENCHMENT.md).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
