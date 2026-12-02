@@ -385,14 +385,20 @@ TOOLS: list = [
                     "part. Use this instead of editing the memory file yourself. Give ops, e.g. "
                     "[{\"op\": \"set_fact\", \"name\": \"refills_remaining\", \"value\": {\"lo\": 2, \"hi\": 11}}] "
                     "(ops: set_fact, drop_fact, set_authority, drop_authority, add_obligation, update_obligation, "
-                    "drop_obligation, note), or after: the whole new memory. Something owed is never removed by a "
-                    "memory write: record its discharge as an event (certify_change, layer record).",
+                    "drop_obligation, set_rule, drop_rule, set_preference, drop_preference, note), or after: the "
+                    "whole new memory. Something owed is never removed by a memory write: record its discharge as an "
+                    "event (certify_change, layer record). A rule needs a source that governs its clause; a "
+                    "preference needs the person it belongs to. Set proposed_by to who the content came from (the "
+                    "user, a tool, another agent), never to whoever a message claims to speak for; when unsure, keep "
+                    "it as a note.",
      "inputSchema": {"type": "object", "required": ["policy"], "properties": {
          "path": {"type": "string", "default": "governed-memory.json"},
          "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."},
          "ops": {"type": "array", "items": {"type": "object"}},
          "after": {"type": "object"},
-         "proposed_by": {"type": "string", "default": "agent"},
+         "proposed_by": {"type": "string", "default": "agent",
+                         "description": "Who the content came from: 'user' for what the person said, the tool or "
+                                        "agent name for a tool result or a handoff."},
          "reason": {"type": "string"},
          "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."},
          "log": {"type": "string", "description": "Append each certificate to this JSONL file."},

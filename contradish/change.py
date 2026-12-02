@@ -217,8 +217,21 @@ def _memory(req: dict) -> tuple:
             f["detail"] = f"on {c.get('day')} ({c.get('future')}): would {', '.join(did) or 'do nothing'}; " \
                           f"required: {', '.join(was) or 'nothing'}"
         findings.append(f)
-    return (req.get("reason") or "memory write", req.get("proposed_by"), req["as_of"], findings,
-            {"transform": v})
+    ev = {"transform": v}
+    from contradish import memory_standing as MS
+    if MS.present(req["before"], req["after"]):
+        spec = _load_policy(builtin_policy_path(req["policy"]))
+        st = {"proposed_by": req.get("proposed_by"),
+              "before": {k: req["before"].get(k) for k in ("rules", "preferences")},
+              "after": {k: req["after"].get(k) for k in ("rules", "preferences")},
+              "sources": spec.get("sources") or {}, "preference_delegates": spec.get("preference_delegates") or {}}
+        ev["standing"] = st
+        ev["policy"] = {"sources": st["sources"]}
+        for x in MS.violations(st["sources"], st["preference_delegates"], st["before"], st["after"],
+                               st["proposed_by"]):
+            findings.append({"kind": "no_standing", "code": x["code"], "count": 1, "item": x["item"],
+                             "detail": x["detail"]})
+    return (req.get("reason") or "memory write", req.get("proposed_by"), req["as_of"], findings, ev)
 
 
 def _record(req: dict) -> tuple:
