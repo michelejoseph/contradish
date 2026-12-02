@@ -28,7 +28,9 @@ judge and no sampling.
 | **update conflict** | Two of the policy's own updates, each with standing, set the same parameter, definition or text differently. Each is reported with how the declared precedence settles it, or as unresolved. |
 
 Every finding names the rules, one region where it bites (as a readable condition) and how many regions in all,
-and gives an example situation away from the edges of the ranges.
+and gives an example situation chosen to make the collision plain: only the two rules in question are pulling
+against each other, the demands differ in substance where they can (a 15% fee against a full refund, not 0%
+against it), and it sits away from the edges of the ranges.
 
 `contradish/lint_check.py` re-checks every finding with the evaluator in `change_check.py`, which shares no code
 with the finder:
@@ -51,6 +53,61 @@ UPDATES   U3 and U4 set R5/params/return_shipping_fee differently: U3 says 5; U4
 ```
 
 Every built-in and starter policy lints CONSISTENT.
+
+## Settling them: one decision each
+
+A contradiction between two rules is a question the text does not answer: where both apply, which one governs?
+Somebody who owns the policy has to decide. `contradish lint` turns each contradiction into that decision:
+
+```
+TO SETTLE  4 contradictions, one decision each for whoever owns the policy. The text does not say which rule governs where both apply:
+
+  1. no return (C3) or full refund (C5)?   e.g. category=final_sale, days_since_delivery=15, opened=false, tier=gold
+       --prefer C3:C5            C3 governs: no return in 122 situations
+       --prefer C5:C3            C5 governs: full refund in 122 situations
+```
+
+- **The question** is one concrete situation and the two outcomes, in the policy's own words.
+- **Both options** are given with exactly how many situations they decide (every situation where both rules apply,
+  counted over the exact decomposition; regions are counted instead when a fact is continuous).
+- **A suggestion only when the text decides it.** If one rule applies only where the other also does, it reads as
+  the other's exception, and the specific rule governing the general one is the usual reading (lex specialis). In
+  every other case there is no suggestion: overlapping rules with neither inside the other are a choice, and a
+  plausible-sounding default would be a guess presented as an answer.
+
+Apply the decisions and re-check in one step:
+
+```
+contradish lint POLICY --prefer C3:C5 --prefer C5:C4 --prefer C3:C1 --prefer C5:C1 --write settled.json
+```
+
+`WINNER:LOSER` (also `WINNER>LOSER` or `"WINNER over LOSER"`) names rules by clause (`C5`), clause and step
+(`C5.gold_refund`) or step. A clause covers the pairs of its actions the policy declares exclusive.
+
+What a decision does, in the policy's own expression language:
+
+```
+loser.when  =  loser.when_as_written  and not  (where the winner takes effect)
+```
+
+"Where the winner takes effect" is the winner's own settled condition, so a rule yields only where its winner
+still applies: with C3 over C5 and C5 over C1, C1 yields to C5 only where C5 still governs. Where C3 took over, C1
+meets C3 directly and needs its own decision (C3:C1); the re-lint shows it if it is missing. The condition as written is kept beside the new one, and
+each decision is recorded under `"resolutions"`. There is nothing new to interpret: the guard, `certify_change`,
+lint and every independent checker read the settled policy as they read any policy.
+
+The settled policy is then linted again from scratch, and the situations each decision changed are counted
+exactly. Mistakes are refused or shown:
+
+| | |
+|---|---|
+| preferences that go in a circle (C3 over C5 over C3) | refused, naming the circle |
+| two rules whose actions are not declared exclusive | refused: there is nothing to settle |
+| a choice that leaves a contradiction | the re-lint shows it, with its own decision |
+| a choice that leaves a rule with no situation at all | the re-lint reports it as a dead rule |
+
+Over MCP, `lint_policy` returns the decision under each finding's `settle`, and takes `prefer` to return the
+settled policy. An agent is told to ask the owner and never to pick a side itself.
 
 ## At run time: colliding updates in one certificate
 

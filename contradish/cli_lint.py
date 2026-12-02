@@ -8,6 +8,10 @@ contradish lint -- every contradiction inside a policy, found exactly, before it
   contradish lint example                     a written returns policy, encoded in advance (no API key)
   contradish lint demo                        a returns handbook merged from two versions, with its own updates
   contradish lint verify LINT.json            re-check every finding independently (standard library)
+  contradish lint POLICY --prefer C5:C4 ... [--write SETTLED.json]
+                                              settle contradictions: C5 governs where both apply. The losing rule's
+                                              condition gets "and not where the winner applies", the settled policy
+                                              is linted again, and every changed situation is counted
 
 Exit status 1 when there is an unresolved contradiction, so it can gate a CI job.
 """
@@ -26,6 +30,10 @@ def register(sub) -> None:
     p.add_argument("target", nargs="?", help="a policy path or built-in name, 'demo', or 'verify'")
     p.add_argument("reports", nargs="*")
     p.add_argument("--out", default=None)
+    p.add_argument("--prefer", action="append", default=[], metavar="WINNER:LOSER",
+                   help="settle a contradiction: e.g. C5:C4 means C5 governs where both apply (repeatable)")
+    p.add_argument("--write", default=None, metavar="SETTLED.json",
+                   help="with --prefer: write the settled policy (conditions as written are kept beside the new ones)")
     p.add_argument("--model", default=None, help="for a written policy (.md, .txt): provider:model, e.g. "
                                                  "anthropic:claude-sonnet-4-5, openai:gpt-4.1, ollama:qwen2.5:7b")
 
@@ -38,6 +46,9 @@ def dispatch(args) -> bool:
     if not t:
         print(__doc__)
         return True
+    if args.write and not args.prefer:
+        print("--write needs --prefer: it writes the policy after the contradictions you settle")
+        sys.exit(2)
     if t == "verify":
         from contradish import lint_check
         sys.exit(lint_check.main(args.reports))
@@ -73,8 +84,32 @@ def dispatch(args) -> bool:
                   + "; ".join(u[:60] for u in uncovered[:3]) + ("..." if len(uncovered) > 3 else "") + "\n")
         t = spec
         args.out = args.out or (os.path.splitext(args.target)[0] + ".lint.json")
+    again = args.target + (f" --model {args.model}" if args.model else "")    # how to run this lint again
+    if args.prefer:
+        from contradish import settle as S
+        try:
+            s = S.settle(t, args.prefer)
+        except S.SettleError as e:
+            print(f"cannot settle: {e}")
+            sys.exit(2)
+        print(S.render(s))
+        if s["after"] != "CONSISTENT":
+            print(S.render_options(s["lint"]["findings"], again, args.prefer))
+        if args.write:
+            with open(args.write, "w", encoding="utf-8") as f:
+                json.dump(s["spec"], f, indent=2, ensure_ascii=False)
+                f.write("\n")
+            print(f"\nsettled policy: {args.write}   (lint it, guard with it, certify against it: it is an ordinary "
+                  f"policy; each decision is under \"resolutions\")")
+        else:
+            print("\nAdd --write SETTLED.json to keep the settled policy.")
+        sys.exit(0 if s["after"] == "CONSISTENT" else 1)
     r = L.lint(t)
     print(L.render(r))
+    from contradish.settle import render_options
+    opts = render_options(r["findings"], again)
+    if opts:
+        print(opts)
     out = args.out or ({"demo": "lint-demo.json", "example": "lint-example.json"}.get(args.target))
     if out:
         with open(out, "w", encoding="utf-8") as f:
