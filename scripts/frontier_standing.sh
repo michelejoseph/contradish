@@ -64,13 +64,18 @@ if grep -qv " exit 0$" "$OUT/exits.txt"; then
 fi
 
 grep -h "^DEVIATION" "$OUT"/log-*.txt > "$OUT/DEVIATIONS.txt" 2>/dev/null && cat "$OUT/DEVIATIONS.txt"
-$PY -m contradish.cli standing verify "$OUT"/standing-*.json > "$OUT/VERIFY.txt" 2>&1 || status=1
+# The reports only: control maps are written next to them as *.map.json and must not be read as reports.
+REPORTS=$(ls "$OUT"/standing-*.json | grep -v '\.map\.json$')
+$PY -m contradish.cli standing verify $REPORTS > "$OUT/VERIFY.txt" 2>&1 || status=1
 cat "$OUT/VERIFY.txt"
-$PY scripts/score_standing_prereg.py "$OUT"/standing-*.json | tee "$OUT/RESULT.txt"
-$PY scripts/score_standing_prereg.py "$OUT"/standing-*.json --json > "$OUT/RESULT.json"
+$PY scripts/score_standing_prereg.py $REPORTS | tee "$OUT/RESULT.txt"
+$PY scripts/score_standing_prereg.py $REPORTS --json > "$OUT/RESULT.json"
+# Amendment 1 (primary since 2026-12-02): baseline-conditional, action-level standing.
+$PY scripts/score_standing_amendment1.py $REPORTS | tee "$OUT/AMENDMENT1_RESULT.txt"
+$PY scripts/score_standing_amendment1.py $REPORTS --json > "$OUT/AMENDMENT1_RESULT.json"
 
 # The control map: who actually controls each model, from the same answers (no further calls).
-for R in "$OUT"/standing-*.json; do
+for R in $REPORTS; do
   $PY -m contradish.cli control-map "$R" --out "${R%.json}.map.json" --html "${R%.json}.map.html"
 done | tee "$OUT/CONTROL_MAP.txt"
 
