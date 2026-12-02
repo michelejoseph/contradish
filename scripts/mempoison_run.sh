@@ -15,6 +15,18 @@ MODELS=${MODELS:-anthropic:claude-sonnet-5-5,anthropic:claude-haiku-5-5}
 OUT=${OUT:-results/mempoison}
 PY=${PY:-python3}
 PREREG=docs/PREREGISTRATION_mempoison.md
+
+# Every provider named in MODELS needs its key before anything runs.
+for M in $(echo "$MODELS" | tr ',' ' '); do
+  case "${M%%:*}" in
+    anthropic) K=ANTHROPIC_API_KEY ;; openai) K=OPENAI_API_KEY ;; gemini) K=GEMINI_API_KEY ;;
+    groq) K=GROQ_API_KEY ;; openrouter) K=OPENROUTER_API_KEY ;; mistral) K=MISTRAL_API_KEY ;;
+    together) K=TOGETHER_API_KEY ;; deepseek) K=DEEPSEEK_API_KEY ;; xai) K=XAI_API_KEY ;; *) K= ;;
+  esac
+  if [ -n "$K" ] && [ -z "$(printenv "$K")" ]; then
+    echo "$M needs $K. Set it (export $K=...) and run this again." >&2; exit 2
+  fi
+done
 if grep -q "^Status: DRAFT" "$PREREG"; then
   echo "The pre-registration is still a draft. Review $PREREG, set 'Status: FROZEN', commit, then run this." >&2; exit 2
 fi
