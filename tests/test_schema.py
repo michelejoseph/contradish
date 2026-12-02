@@ -19,8 +19,9 @@ reality:
 import json
 import sys
 
-import jsonschema
 import pytest
+
+jsonschema = pytest.importorskip("jsonschema")  # optional: pip install contradish[schema]
 
 from contradish.distinction import (
     DistinctionLossMap, DistinctionProfile, diff_distinction_reports,

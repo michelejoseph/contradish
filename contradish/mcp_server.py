@@ -211,6 +211,11 @@ def t_verify_certificate(a: dict) -> dict:
 
 def t_lint_policy(a: dict) -> dict:
     from contradish.lint import lint
+    if a.get("prefer"):
+        from contradish.settle import settle
+        s = settle(a["policy"], a["prefer"])
+        return {"verdict": s["after"], "before": s["before"], "policy": s["policy"], "decisions": s["decisions"],
+                "findings": s["remaining"], "settled_policy": s["spec"]}
     r = lint(a["policy"])
     return {k: r[k] for k in ("verdict", "policy", "rules", "findings", "disabled", "updates_checked")}
 
@@ -358,9 +363,14 @@ TOOLS: list = [
      "description": "Before deploying or changing a policy, find every contradiction in it, exactly (no judge): "
                     "actions it requires together that it declares mutually exclusive, rules that can never apply, "
                     "and its own updates that set the same thing differently (with how its precedence settles "
-                    "each). Each finding has the rules, where it bites, and an example situation.",
+                    "each). Each finding has the rules, where it bites, an example situation, and under "
+                    "'settle' the question for the policy owner and both ways to settle it. Never pick a side "
+                    "yourself: ask the owner, then call again with 'prefer' to get the settled policy, re-linted.",
      "inputSchema": {"type": "object", "required": ["policy"], "properties": {
-         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."}}}},
+         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."},
+         "prefer": {"type": "array", "items": {"type": "string"},
+                    "description": "Decisions the policy owner made, each 'WINNER:LOSER' (e.g. 'C5:C4': C5 "
+                                   "governs where both apply)."}}}},
     {"name": "memory_view", "fn": t_memory_view,
      "description": "Read your governed memory: the facts you act on, the authority you hold and what you owe "
                     "(contradish.memory/1), from a .json file or the ```contradish-memory block of a .md file "

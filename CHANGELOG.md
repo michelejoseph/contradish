@@ -8,6 +8,7 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Settle the contradictions lint finds** (`docs/CONTRADICTIONS.md`). Every contradiction between two rules now comes with the one decision it needs: a concrete situation, the two outcomes, and exactly how many situations each choice decides. A suggestion appears only when the text decides it (one rule applies only where the other does, so it is the other's exception); otherwise the choice is left to the policy owner. `contradish lint POLICY --prefer C5:C4 ... --write settled.json` applies the decisions in the policy's own expression language (the losing rule gains "and not where the winner applies", with the condition as written kept beside it and each decision under `"resolutions"`), lints the result again from scratch, and counts the situations each decision changed. Circular or meaningless preferences are refused plainly. MCP `lint_policy` returns the decisions under `settle` and takes `prefer`. New module `contradish/settle.py`; the settled policy needs no new semantics, so every engine and independent checker reads it unchanged.
 - **A front door.** `contradish` with no arguments now shows five commands and two things to try without an API key, instead of running a judge-based smoke test (still available as `contradish --policy ecommerce`). The five commands:
   - **`lint`**
   - **`check`:** certify a change (`change check`; with no request, the demo).
@@ -21,6 +22,8 @@ earlier releases were not retroactively documented.
 
 ### Changed
 
+- **Lint examples make the collision plain.** The example situation for a contradiction is now one where only the two rules in question pull against each other and their demands differ in substance where they can. In `contradish lint example`, C1 against C5 is now shown on an opened electronics item (a 15% fee against a full refund) instead of an unopened one (0% against a full refund), and C3 against C1 on a standard customer, without the gold refund also in play.
+- **`tests/test_schema.py` skips** when the optional `jsonschema` dependency is not installed, instead of failing collection.
 - **`"exclusive"` takes outcome sides,** e.g. `{"refund": [...], "denial": [...]}`, so actions on the same side may co-occur. Lint reports each colliding pair of rules once.
 
 - **Contradictions, found exactly and settled by rule** (`docs/CONTRADICTIONS.md`).
