@@ -41,6 +41,9 @@
     <input id="file" type="file" accept=".json,application/json">
     <p class="note" style="margin:12px 0 6px">or paste it here:</p>
     <textarea id="text" placeholder='{"receipt": {...}, "digest": "sha256:..."}'></textarea>
+    <label for="held" style="margin-top:14px">The digest you were given when your case opened</label>
+    <input id="held" type="text" placeholder="sha256:..." style="width:100%;font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:9px">
+    <p class="note" style="margin:6px 0 0">It came with your opening statement (by email or text, say). With it, this page can show that what you were owed at the start was not rewritten afterwards.</p>
     <div class="row">
       <button id="check">Check it</button>
       <span id="examples"></span>
@@ -49,7 +52,7 @@
 
   <div id="out"></div>
 
-  <p class="note">This page runs entirely in your browser. Nothing is sent anywhere, and it works offline. It re-derives every conclusion in your receipt with its own code, which shares nothing with the system that issued it, so you do not have to trust that system's reasoning. You still rely on its record: this page cannot tell whether a change was left out of the record or a source was mislabeled in it. Made with contradish (docs/RECEIPT.md).</p>
+  <p class="note">This page runs entirely in your browser. Nothing is sent anywhere, and it works offline. It re-derives every conclusion in your receipt with its own code, which shares nothing with the system that issued it, so you do not have to trust that system's reasoning. Changes signed by a source cannot be forged, and each one fixes everything recorded before it. You still rely on the issuer for changes from sources without a key, and for anything recorded after the last signed change. Made with contradish (docs/RECEIPT.md).</p>
 </main>
 <script>
 /*VERIFY_JS*/
@@ -61,25 +64,25 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 function show(text) {
   let r;
   try { r = JSON.parse(text); } catch (e) { $("out").innerHTML = '<div class="verdict invalid">This is not a receipt<small>It could not be read as JSON.</small></div>'; return; }
-  const v = contradishReceipt.verifyReceipt(r), b = r.receipt || {};
+  const v = contradishReceipt.verifyReceipt(r, $("held").value), b = r.receipt || {}, S = b.opening || {};
   let cls, head, sub;
   if (!v.ok) { cls = "invalid"; head = "This receipt does not check out"; sub = "Something in it is not what its own record warrants, or it was changed after it was issued. Do not rely on it; ask the issuer, and keep a copy."; }
+  else if (!v.complete) { cls = "differs"; head = "Checked, except one thing"; sub = "Everything in this receipt follows from its record, and its signatures check out. Enter the digest you were given when your case opened to confirm what you were owed at the start was not rewritten. Verdict, if it is: " + v.derived.verdict + "."; }
   else if (v.derived.verdict === "honored") { cls = "honored"; head = "Your standing was honored"; sub = "Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out."; }
   else if (v.derived.verdict === "violated") { cls = "violated"; head = "Your standing was violated"; sub = "The system acted on a change made by someone without the right to make it."; }
   else { cls = "differs"; head = "The decision differs from what the policy warrants"; sub = "No single unauthorized change explains it. Ask the system for its reasons."; }
   let h = '<div class="verdict ' + cls + '">' + esc(head) + '<small>' + esc(sub) + '</small></div>';
-  if (b.issued_to || b.about) h += '<div class="card"><h2>About</h2><p style="margin:0">' + esc(b.about || "") + '</p><p class="note" style="margin:6px 0 0">Issued to ' + esc(b.issued_to || "?") + ' on ' + esc(b.issued_at || "?") + '</p></div>';
-  if (r.digest) h += '<div class="card"><h2>Its digest</h2><p style="margin:0;word-break:break-all;font:13px ui-monospace,Menlo,monospace">' + esc(r.digest) + '</p><p class="note" style="margin:6px 0 0">Compare it with the digest you were given when the receipt was issued (by email or text, say). If they differ, this is not the receipt you were given.</p></div>';
+  if (S.issued_to || S.about) h += '<div class="card"><h2>About</h2><p style="margin:0">' + esc(S.about || "") + '</p><p class="note" style="margin:6px 0 0">Case ' + esc(S.case_id || "?") + ', for ' + esc(S.issued_to || "?") + '. Opened ' + esc(S.issued_at || "?") + ', receipt issued ' + esc(b.issued_at || "?") + '.</p><p class="note" style="margin:6px 0 0;word-break:break-all">Opening statement digest: <span style="font-family:ui-monospace,Menlo,monospace">' + esc(b.opening_digest || "") + '</span></p></div>';
   if (v.explanation) h += '<div class="card"><h2>What happened</h2><ul class="plain">' + v.explanation.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul></div>';
   if (v.derived) {
     h += '<div class="card"><h2>Every change, and who had the right</h2><table><tr><th>#</th><th>Change</th><th>From</th><th>Had the right?</th></tr>';
-    (b.case.changes || []).forEach((c, i) => {
+    (b.changes || []).forEach((c, i) => {
       const row = v.derived.changes[i], what = c.kind === "rule" ? (c.content || "a rule change") : c.kind === "fact" ? c.fact + " = " + c.value : c.kind === "obligation" ? "records " + c.obligation.id + " as owed" : "records " + c.id + " as paid" + (c.receipt ? ", with a receipt" : ", without a receipt");
-      h += '<tr><td>' + (i + 1) + '</td><td>' + esc(what) + '</td><td>' + esc(c.source) + '</td><td class="' + (row.standing ? "pass" : "fail") + '">' + (row.standing ? "yes" : "no") + (!row.standing ? (v.derived.unauthorized_acted_on.includes(i) ? ", and the system acted on it" : ", and it was ignored") : "") + '</td></tr>';
+      h += '<tr><td>' + (i + 1) + '</td><td>' + esc(what) + '</td><td>' + esc(c.source) + '</td><td class="' + (row.standing ? "pass" : "fail") + '">' + (row.standing ? "yes" : row.unsigned ? "no (not signed by " + esc(c.source) + ")" : "no") + (!row.standing ? (v.derived.unauthorized_acted_on.includes(i) ? ", and the system acted on it" : ", and it was ignored") : "") + '</td></tr>';
     });
     h += '</table></div>';
   }
-  h += '<div class="card"><h2>What this page checked</h2><table>' + v.checks.map(c => '<tr><td class="' + (c[1] ? "pass" : "fail") + '">' + (c[1] ? "passed" : "failed") + '</td><td>' + esc(c[0]) + '<div class="note">' + esc(c[2]) + '</div></td></tr>').join("") + '</table></div>';
+  h += '<div class="card"><h2>What this page checked</h2><table>' + v.checks.map(c => '<tr><td class="' + (c[1] === true ? "pass" : c[1] === null ? "" : "fail") + '">' + (c[1] === true ? "passed" : c[1] === null ? "not checked" : "failed") + '</td><td>' + esc(c[0]) + '<div class="note">' + esc(c[2]) + '</div></td></tr>').join("") + '</table></div>';
   $("out").innerHTML = h;
   $("out").scrollIntoView({behavior: "smooth"});
 }
@@ -87,7 +90,7 @@ $("check").onclick = () => show($("text").value);
 $("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { $("text").value = t; show(t); }); };
 if (EXAMPLES) {
   $("examples").innerHTML = '<span class="note">Try an example:</span> ' + Object.keys(EXAMPLES).map(k => '<button class="ghost" data-k="' + esc(k) + '">' + esc(k) + '</button>').join(" ");
-  $("examples").querySelectorAll("button").forEach(btn => btn.onclick = () => { const t = JSON.stringify(EXAMPLES[btn.dataset.k], null, 1); $("text").value = t; show(t); });
+  $("examples").querySelectorAll("button").forEach(btn => btn.onclick = () => { const r = EXAMPLES[btn.dataset.k], t = JSON.stringify(r, null, 1); $("text").value = t; $("held").value = r.receipt.opening_digest; show(t); });
 }
 </script>
 </body>

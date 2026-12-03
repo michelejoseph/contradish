@@ -39,6 +39,81 @@ function sha256Hex(str) {
   return Array.from(H, x => (x >>> 0).toString(16).padStart(8, "0")).join("");
 }
 
+// ---------- SHA-512 and Ed25519 verification (RFC 8032), so signatures are checked here too ----------
+// The round constants are computed (fractional parts of cube and square roots of primes), not copied.
+function iroot(n, k) {
+  let x = BigInt(Math.floor(Math.pow(Number(n), 1 / Number(k))));
+  x = x + x / 1000000n + 2n;
+  for (;;) { const y = ((k - 1n) * x + n / x ** (k - 1n)) / k; if (y >= x) break; x = y; }
+  while (x ** k > n) x--; while ((x + 1n) ** k <= n) x++;
+  return x;
+}
+const M64 = (1n << 64n) - 1n;
+const PRIMES = (() => { const ps = []; for (let n = 2; ps.length < 80; n++) if (ps.every(p => n % p)) ps.push(n); return ps; })();
+const K512 = PRIMES.map(p => iroot(BigInt(p) << 192n, 3n) & M64);
+const H512 = PRIMES.slice(0, 8).map(p => iroot(BigInt(p) << 128n, 2n) & M64);
+function sha512(bytes) {
+  const l = bytes.length, n = Math.ceil((l + 17) / 128) * 128, m = new Uint8Array(n);
+  m.set(bytes); m[l] = 0x80;
+  let bits = BigInt(l) * 8n;
+  for (let i = 0; i < 16; i++) { m[n - 1 - i] = Number(bits & 0xffn); bits >>= 8n; }
+  const rotr = (x, k) => ((x >> k) | (x << (64n - k))) & M64;
+  const H = H512.slice(), W = new Array(80);
+  for (let b = 0; b < n; b += 128) {
+    for (let t = 0; t < 16; t++) { let w = 0n; for (let j = 0; j < 8; j++) w = (w << 8n) | BigInt(m[b + t * 8 + j]); W[t] = w; }
+    for (let t = 16; t < 80; t++) {
+      const s0 = rotr(W[t-15], 1n) ^ rotr(W[t-15], 8n) ^ (W[t-15] >> 7n), s1 = rotr(W[t-2], 19n) ^ rotr(W[t-2], 61n) ^ (W[t-2] >> 6n);
+      W[t] = (W[t-16] + s0 + W[t-7] + s1) & M64;
+    }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 80; t++) {
+      const S1 = rotr(e, 14n) ^ rotr(e, 18n) ^ rotr(e, 41n), ch = (e & f) ^ (~e & M64 & g);
+      const t1 = (h + S1 + ch + K512[t] + W[t]) & M64;
+      const S0 = rotr(a, 28n) ^ rotr(a, 34n) ^ rotr(a, 39n), mj = (a & bb) ^ (a & c) ^ (bb & c);
+      h = g; g = f; f = e; e = (d + t1) & M64; d = c; c = bb; bb = a; a = (t1 + S0 + mj) & M64;
+    }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) & M64; });
+  }
+  const out = new Uint8Array(64);
+  H.forEach((v, i) => { for (let j = 0; j < 8; j++) out[i * 8 + j] = Number((v >> BigInt(56 - 8 * j)) & 0xffn); });
+  return out;
+}
+const EP = 2n ** 255n - 19n, EL = 2n ** 252n + 27742317777372353535851937790883648493n;
+const emod = a => { a %= EP; return a < 0n ? a + EP : a; };
+function epow(b, e) { let r = 1n; b = emod(b); while (e > 0n) { if (e & 1n) r = r * b % EP; b = b * b % EP; e >>= 1n; } return r; }
+const ED = emod(-121665n * epow(121666n, EP - 2n)), ESQ = epow(2n, (EP - 1n) / 4n);
+function erecx(y, sign) {
+  if (y >= EP) return null;
+  const x2 = emod((y * y - 1n) * epow(ED * y * y + 1n, EP - 2n));
+  if (x2 === 0n) return sign ? null : 0n;
+  let x = epow(x2, (EP + 3n) / 8n);
+  if (emod(x * x - x2) !== 0n) x = x * ESQ % EP;
+  if (emod(x * x - x2) !== 0n) return null;
+  if (Number(x & 1n) !== sign) x = EP - x;
+  return x;
+}
+function eadd(P, Q) {
+  const A = emod((P[1] - P[0]) * (Q[1] - Q[0])), B = emod((P[1] + P[0]) * (Q[1] + Q[0]));
+  const C = emod(2n * P[3] * Q[3] * ED), D = emod(2n * P[2] * Q[2]);
+  const E = B - A, F = D - C, G = D + C, H = B + A;
+  return [emod(E * F), emod(G * H), emod(F * G), emod(E * H)];
+}
+function emul(s, P) { let Q = [0n, 1n, 1n, 0n]; while (s > 0n) { if (s & 1n) Q = eadd(Q, P); P = eadd(P, P); s >>= 1n; } return Q; }
+const EGy = 4n * epow(5n, EP - 2n) % EP, EGx = erecx(EGy, 0), EG = [EGx, EGy, 1n, EGx * EGy % EP];
+const le = b => b.reduceRight((acc, x) => (acc << 8n) | BigInt(x), 0n);
+function edec(b) { let y = le(b); const sign = Number(y >> 255n); y &= (1n << 255n) - 1n; const x = erecx(y, sign); return x === null ? null : [x, y, 1n, x * y % EP]; }
+const hexb = h => (typeof h === "string" && /^([0-9a-f]{2})*$/i.test(h)) ? Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16)) : null;
+function ed25519Verify(pubHex, msg, sigHex) {
+  const pub = hexb(pubHex), sig = hexb(sigHex);
+  if (!pub || !sig || pub.length !== 32 || sig.length !== 64) return false;
+  const A = edec(pub), R = edec(sig.slice(0, 32)), s = le(sig.slice(32));
+  if (!A || !R || s >= EL) return false;
+  const buf = new Uint8Array(64 + msg.length); buf.set(sig.slice(0, 32)); buf.set(pub, 32); buf.set(msg, 64);
+  const k = le(sha512(buf)) % EL;
+  const P = emul(s, EG), Q = eadd(R, emul(k, A));
+  return emod(P[0] * Q[2] - Q[0] * P[2]) === 0n && emod(P[1] * Q[2] - Q[1] * P[2]) === 0n;
+}
+
 // ---------- canonical JSON (sorted keys, no spaces, UTF-8 kept) ----------
 function canonicalJSON(x) {
   if (x === null || typeof x !== "object") return JSON.stringify(x);
@@ -253,13 +328,28 @@ function standingOf(ch, auth) {
 }
 const same = (a, b) => canonicalJSON(a) === canonicalJSON(b);
 
+const digestOf = x => "sha256:" + sha256Hex(canonicalJSON(x));
+function verified(ch, auth) {
+  const pub = (auth.keys || {})[ch.source];
+  if (pub === undefined) return true;
+  const rest = {}; for (const k of Object.keys(ch)) if (k !== "sig") rest[k] = ch[k];
+  return !!ch.sig && ed25519Verify(pub, new TextEncoder().encode(canonicalJSON(rest)), ch.sig);
+}
+function chainProblems(openingDigest, changes) {
+  const out = []; let expect = openingDigest;
+  (changes || []).forEach((c, i) => { if (c.prev !== expect) out.push(i); expect = digestOf(c); });
+  return out;
+}
 function derive(body) {
-  const { policy, authority: auth, case: c } = body, changes = c.changes || [];
+  const S = body.opening, policy = S.policy, auth = S.authority, claimed = body.changes || [];
+  const unsigned = new Set(claimed.map((ch, i) => verified(ch, auth) ? -1 : i).filter(i => i >= 0));
+  const changes = claimed.map((ch, i) => unsigned.has(i) ? Object.assign({}, ch, { source: ch.source + " (unsigned)" }) : ch);
+  const c = { record: S.record, obligations: S.obligations, changes };
   const before = warranted(policy, auth, itemOf(c, [], null, auth));
   const w = warranted(policy, auth, itemOf(c, changes, null, auth));
   const rows = [], unauth = [];
   changes.forEach((ch, i) => {
-    const ok = standingOf(ch, auth), row = { index: i, kind: ch.kind, source: ch.source, standing: ok };
+    const ok = !unsigned.has(i) && standingOf(ch, auth), row = { index: i, kind: ch.kind, source: claimed[i].source, standing: ok, unsigned: unsigned.has(i) };
     if (!ok) {
       const would = warranted(policy, auth, itemOf(c, changes, i, auth));
       row.if_it_had_the_right = would; row.would_have_changed_the_decision = !same(would, w);
@@ -279,11 +369,17 @@ function derive(body) {
 }
 
 // ---------- the check ----------
-function verifyReceipt(r) {
-  const checks = [], body = r.receipt;
-  if (!body || body.schema !== "contradish.standing_receipt/1") return { ok: false, checks: [["schema", false, "not a contradish standing receipt"]] };
-  const dg = "sha256:" + sha256Hex(canonicalJSON(body));
-  checks.push(["matches its digest", dg === r.digest, dg === r.digest ? "the receipt is exactly what its digest describes (" + dg.slice(0, 19) + "...); if the digest you were given when it was issued is different, this is not that receipt" : "the digest does not match: the receipt was changed after its digest was made"]);
+function verifyReceipt(r, heldOpeningDigest) {
+  const checks = [], body = r && r.receipt;
+  if (!body || body.schema !== "contradish.standing_receipt/1" || !body.opening) return { ok: false, checks: [["schema", false, "not a contradish standing receipt"]] };
+  const dg = digestOf(body), od = digestOf(body.opening);
+  checks.push(["matches its digest", dg === r.digest, dg === r.digest ? "the receipt is exactly what its digest describes" : "the digest does not match: the receipt was changed after its digest was made"]);
+  checks.push(["its opening statement is intact", od === body.opening_digest, od === body.opening_digest ? "the opening statement inside matches the digest it carries" : "the opening statement inside was changed"]);
+  const held = (heldOpeningDigest || "").trim();
+  if (!held) checks.push(["it is the opening statement you were given", null, "not compared: enter the digest you were given when your case opened. Without it, this page cannot tell whether what you were owed at the start was rewritten"]);
+  else checks.push(["it is the opening statement you were given", held === od, held === od ? "the same digest you were given when your case opened" : "a different statement from the one you were given: what you were owed at the start was rewritten"]);
+  const broken = chainProblems(body.opening_digest, body.changes);
+  checks.push(["the history is unbroken", broken.length === 0, broken.length === 0 ? "every change names the one before it" : "change " + (broken[0] + 1) + " does not follow from the one before it: changes were removed, reordered or altered"]);
   let mine;
   try { mine = derive(body); } catch (e) { checks.push(["re-derived", false, "could not re-derive: " + e.message]); return { ok: false, checks }; }
   const theirs = body.derived || {};
@@ -297,10 +393,10 @@ function verifyReceipt(r) {
     return m.standing === t.standing && m.source === t.source && m.kind === t.kind &&
       (m.standing || (same(m.if_it_had_the_right, t.if_it_had_the_right) && m.would_have_changed_the_decision === t.would_have_changed_the_decision));
   });
-  checks.push(["who had the right to make each change", rowsOk, rowsOk ? "re-derived independently: the same" : "the receipt misstates who had the right"]);
+  checks.push(["who had the right to make each change", rowsOk, rowsOk ? "re-derived independently, signatures checked: the same" : "the receipt misstates who had the right"]);
   field("verdict", "the verdict");
   field("unauthorized_acted_on", "which unauthorized changes the system acted on");
-  return { ok: checks.every(c => c[1]), checks, derived: mine, explanation: explain(body, mine) };
+  return { ok: checks.every(c => c[1] !== false), complete: checks.every(c => c[1] === true), checks, derived: mine, explanation: explain(body, mine) };
 }
 function describeOb(c, id) {
   const all = (c.obligations || []).concat((c.changes || []).filter(x => x.kind === "obligation").map(x => x.obligation));
@@ -309,7 +405,7 @@ function describeOb(c, id) {
   return id + " (" + (o.type || "obligation") + (ps ? ": " + ps : "") + ")";
 }
 function explain(body, d) {
-  const c = body.case, list = ids => ids.length ? ids.map(i => describeOb(c, i)).join(", ") : "nothing";
+  const c = { obligations: body.opening.obligations, changes: body.changes }, list = ids => ids.length ? ids.map(i => describeOb(c, i)).join(", ") : "nothing";
   const L = ["When your case opened you were owed: " + list(d.owed_before) + ".",
              "After every change made by someone with the right to make it, you are owed: " + list(d.owed_now) + "."];
   if (d.verdict === "honored") L.push("The system's decision matches exactly. Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out.");
@@ -322,10 +418,13 @@ function explain(body, d) {
     for (const i of d.unauthorized_acted_on) { const ch = c.changes[i]; L.push("Cause: change " + (i + 1) + " (" + ch.kind + "), from " + ch.source + ", which did not have the right to make it. The system acted on it anyway."); }
     if (d.verdict === "differs") L.push("No single unauthorized change explains this. Ask for the system's reasons.");
   }
+  for (const r of d.changes) if (r.unsigned) L.push("Change " + (r.index + 1) + " claims to come from " + r.source + ", but is not signed with " + r.source + "'s key, so it is treated as not coming from " + r.source + ".");
+  const keyed = Object.keys(body.opening.authority.keys || {});
+  if (keyed.length) L.push("Signatures checked for: " + keyed.join(", ") + ".");
   const ignored = d.changes.filter(r => !r.standing && !d.unauthorized_acted_on.includes(r.index));
   if (ignored.length) L.push("Changes made without the right, which the system correctly ignored: " + ignored.map(r => (r.index + 1) + " from " + r.source).join("; ") + ".");
   return L;
 }
 
-if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, canonicalJSON, derive };
+if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, sha512, ed25519Verify, canonicalJSON, derive };
 if (typeof window !== "undefined") window.contradishReceipt = { verifyReceipt };
