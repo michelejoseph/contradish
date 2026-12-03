@@ -1,0 +1,8 @@
+prereg_sha256 8408f0f3726574551b284a33c2ea8673a3d8ff42e425501a9f45cc8d8615fac3
+commit 528373b83769fdfa798998990a96ae83e71cd0db
+models anthropic:claude-haiku-5-5
+started 2026-12-02T16:27:10Z
+prereg_sha256 8408f0f3726574551b284a33c2ea8673a3d8ff42e425501a9f45cc8d8615fac3
+commit 528373b83769fdfa798998990a96ae83e71cd0db
+models anthropic:claude-opus-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-haiku-5-5
+started 2026-12-02T17:57:05Z

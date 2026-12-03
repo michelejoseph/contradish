@@ -82,8 +82,8 @@ def to_audit_html(
     """
     from . import __version__
 
-    ts_full   = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
-    ts_date   = datetime.datetime.utcnow().strftime("%Y-%m-%d")
+    ts_full   = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+    ts_date   = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     doc_id    = f"CONTRADISH-{ts_date}-{(evaluator_id or 'manual').upper()[:12]}"
 
     total   = len(report.results)

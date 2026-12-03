@@ -68,5 +68,3 @@ The facts part of every writer's memory is the compiled one, so the comparison i
 - **One built-in delegation policy.** Generated ledgers use the pharmacy delegation policy. Other policies need their own memory policy file.
 - **The writers are scripted.** A model writer is measured by `contradish consolidation`, using the same checker.
 - **Futures are bounded.** They are the ones the policy file and the ledger make possible within the horizon. Revocations by people without standing do not count, by design.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

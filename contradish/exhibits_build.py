@@ -154,7 +154,6 @@ def build() -> list:
                       "`contradish evidence check` (or the standalone contradish/evidence_check.py) "
                       "re-establishes from the policy, the update and the observed calls alone. All "
                       "current exhibits come from scripted witness agents, not models."),
-            "attribution": "Behavioral Update Fidelity was introduced by Michele Joseph in 2026.",
             "exhibits": index,
         }, f, indent=2)
         f.write("\n")

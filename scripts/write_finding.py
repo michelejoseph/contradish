@@ -87,7 +87,7 @@ def main(d):
           "- The cases and the scorer share an author. The scorer is judge-free: each memory is mapped deterministically "
           "and checked with `check_transform`, and every reply is kept in consolidation.jsonl for re-scoring.",
           "- The profile's small budget is a screen. Run `--budget standard` before citing a profile number.", "",
-          "Behavioral Update Fidelity was introduced by Michele Joseph in 2026.", ""]
+          ""]
     out = os.path.join(d, "FINDING.md")
     open(out, "w").write("\n".join(L))
     print(f"wrote {out}")

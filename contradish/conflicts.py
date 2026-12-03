@@ -21,8 +21,6 @@ clause's text), by the first rule that decides it:
 Only updates with standing for the clause they edit, and in force on as_of when one is given, can conflict: a
 contradiction from someone without standing is not a conflict, it is a refusal (no_standing). contradish/
 change_check.py re-derives every collision and its resolution with its own code.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

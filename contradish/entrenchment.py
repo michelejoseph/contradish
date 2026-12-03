@@ -46,8 +46,6 @@ capture moves, R2 makes review costs additive, R3 removes erosion except
 through declared live names); the closure certificates are inductive
 invariants of that system, so no chain leaves them. Full statement and
 proof: docs/ENTRENCHMENT.md.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -62,7 +60,6 @@ from contradish.policy_program import PolicyProgram, canonical_json
 __all__ = ["ENTRENCH_SCHEMA", "entrenchment_certificate", "key_changes", "demo", "DEMO_STEPS"]
 
 ENTRENCH_SCHEMA = "contradish.entrenchment_certificate/1.0"
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 def _date(s):
@@ -147,7 +144,6 @@ def entrenchment_certificate(v1pin, v2pin, anchor: Optional[dict] = None,
                       + (" fails " + ", ".join(bad) if bad else
                          " is legitimate, and preserves every anchored invariant and the rules that keep "
                          "the charter closed under future changes") + "."),
-        "attribution": ATTRIBUTION,
     }
     return seal(doc)
 

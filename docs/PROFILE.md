@@ -87,5 +87,3 @@ These are not models, and nothing they do is evidence about any model. Each char
 - **The small budget is a screen, not a measurement.** Use standard before citing a number.
 - **Collective health is not included.** Persona composition and scale (`contradish collective`) are too expensive for a default profile. Run them separately.
 - **The fusion limit uses four fixed English messages.**
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

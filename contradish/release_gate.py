@@ -52,8 +52,6 @@ Limits: the agent is probed at one point per region; behavior between
 probes is not proved for a model. The verdict is only as good as the two
 pinned versions; contradish checks the change is authorized and complete,
 not that the new policy is wise.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 from __future__ import annotations
 

@@ -37,8 +37,6 @@ VERDICTS on what the AI proposes
     proof (the governing version, the amendments in force that the step depends on, and the smallest set of
     established evidence that already entitles the person), and what to do: deliver this exact call now, or ask for
     exactly these facts, from these sources.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

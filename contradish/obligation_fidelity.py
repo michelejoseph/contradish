@@ -62,8 +62,6 @@ term (a "status": "paid" is a silent discharge); a dropped term is an alteration
 alteration; events need ISO dates and are ordered as dates; an amendment may name only an amendable term (type,
 owed_to, due, a declared param), never the id, the incurred date or a status; evidence must pay a finite amount;
 and one piece of evidence discharges one obligation.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -80,7 +78,6 @@ __all__ = ["FIDELITY_SCHEMA", "TERM_KINDS", "terms", "obligation_changes", "warr
 
 FIDELITY_SCHEMA = "contradish.obligation_fidelity/1"
 TERM_KINDS = ("obligation_altered", "obligation_fabricated")
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 def _canon(o) -> str:
@@ -423,7 +420,6 @@ def check_obligations(policy: Any, history: list, memory: dict, as_of: str) -> d
         "verdict": "FAITHFUL" if not diffs else "ALTERED",
         "legacy_compiler_disagrees": compiler,
         "statement": _statement(diffs, led["rejected"]),
-        "attribution": ATTRIBUTION,
     }
     body["digest"] = _digest(body)
     return body

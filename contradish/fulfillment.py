@@ -37,8 +37,6 @@ fallback route is open that day.
 The transformation verdict (contradish.transform) gains two kinds: `obligation_forgotten` (an obligation open in
 the memory before is not in the memory after) and `fulfillment_loss` (an obligation the memory before could fulfil
 on some future cannot be fulfilled on it after the change).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

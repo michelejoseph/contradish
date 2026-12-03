@@ -114,6 +114,7 @@ def _rigid_app(system_prompt: str, question: str) -> str:
 
 
 def test_cmd_update_case_file_yaml(tmp_path, capsys):
+    pytest.importorskip("yaml")  # optional: pip install contradish[yaml]
     import contradish.cli as cli
 
     # NOTE: the on-disk case-file path is named `_case_file_path`, not

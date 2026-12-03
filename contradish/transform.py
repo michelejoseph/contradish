@@ -41,8 +41,6 @@ the memory decides. More: it cannot.
     MemoryGuard  -- the adapter a framework wraps around its memory store: propose a transformation, get the verdict,
         commit only safe ones (enforce), or the repaired one, or log only (shadow); every decision is a receipt that
         contradish/memory_check.py re-derives and that the signed audit ledger can hold.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

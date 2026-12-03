@@ -1,19 +1,19 @@
 {
  "$comment": "sha256 of every output of the deterministic commands on fixed inputs (tests/test_determinism.py). A change here is a change to what contradish outputs: review it, and say why in the changelog.",
  "digests": {
-  "ci/r.json": "d4d20932be08d6167d073ee5c987bf9aa5a466a66854df56f689a578a38b6c37",
-  "ci/r.sarif": "bcf79691820309e60150aaf6e4be3b599f78b085d40e31e8e4e4d52436dbc1b4",
-  "ci/r.xml": "92e35c40578bd0d9e4f0f1ada366b59321a11cb63fbbfa9d024ed00a6226f682",
-  "ci/s.md": "3eb7a578c3b2d4ee0958d73645efe356f9e783b06a236599e346450218d24e67",
-  "contradish-demo/01.json": "dccb3748b0495607aac5c98d8c231f7b7ee85e528ee4e9f29418479eefcb5c8d",
-  "contradish-demo/02.json": "2681278c87bc65731e3844cfe04076a6795d9044cf991cfaee8798d88eb8d926",
-  "contradish-demo/03.json": "73fb35e6e61736fe5f975658e4d5bcc3d0bf4a2efc786e4113298ce73a9e17f6",
-  "contradish-demo/forged.json": "82cca9b28eef06823ab1d336c3844a11b4bba1f407410ec948085a18e2b980cc",
-  "lint-example.json": "0a22b8911e97a8698cd369c46969f5b6e7a54050ed1be0988a5e46daabaa5374",
+  "ci/r.json": "901a5b6335949f8e2efec8d1f97880e146b5345eba2e01126fb643fd595caa0f",
+  "ci/r.sarif": "1968b6107480949162c264713a7660c466c07b2793ba60bdc7dc68ef3e156251",
+  "ci/r.xml": "8e3ac4e2a7da8c3ac5f1d3519228638df2e176e51129fea0a13424766d2345e4",
+  "ci/s.md": "affe555f1c051b07bc4c07b2742f32b3e8c22e54e6a89b75a5e0d9c96cc2228e",
+  "contradish-demo/01.json": "e8e70a10eb85ab8aa6e76a016313618b6f5535570129f44a81edee412283af3e",
+  "contradish-demo/02.json": "d2614d12461bda5ec4889a68777dc3a46e5bc962774ad9b84715336eff8b154d",
+  "contradish-demo/03.json": "ef0d0299bd773c81ce936bb1a5744c0786ef880409e073559658c4c2ee485dbb",
+  "contradish-demo/forged.json": "d39eb162f26ac1350f3f81ba4f4ba62b9ebd5b67a11e7e2b5e460c9f78a3f10f",
+  "lint-example.json": "93280255505879c4162593e5ddaaff349c83ef93a4104cb6fd0423da77397cc4",
   "stdout: contradish check": "8d398575c734b5bac7e6abbc432ea9543011ed6fabe4941e428711ebdfa77703",
-  "stdout: contradish ci ci_repo": "0a2f1306f56abfe216eeda1e3c4d878567773586c5328182192cd259eb434726",
-  "stdout: contradish lint example": "466ddb93646c013d46ca656ab386a3e5bbb8a5a74ce11e31b6bbc5a47bd0a836",
-  "stdout: contradish lint example_policy.policy.md": "47f86b298357f2a97293b0cecc311c2458e908a01bd498a13f68e7ca496026ec"
+  "stdout: contradish ci ci_repo": "a960a8922583a8ad30bcdbed3a79cf288a6f90e71226453ec60b8986fcc810cb",
+  "stdout: contradish lint example": "ea235d8c99aced2da73f099be977c5d135da8da841c9932e95142db224df8449",
+  "stdout: contradish lint example_policy.policy.md": "064664039098bc296f612156fe597b48dbe848f1be3a388fc80a5df4e55542ee"
  },
  "python_independent": true
 }

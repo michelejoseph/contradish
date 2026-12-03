@@ -35,8 +35,6 @@ certificate can be verified without trusting the code that produced it:
 
     python -m contradish.evidence_check certificate.json
     python contradish/evidence_check.py certificate.json   # standalone file
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -48,10 +46,9 @@ from typing import Any, Optional
 from contradish.action_frontier import ActionCaseResult, ActionFrontier, ActionTransitionResult
 from contradish.policy_program import canonical_json, digest
 
-__all__ = ["SCHEMA", "certificate", "certificates", "seal", "save", "load", "ATTRIBUTION"]
+__all__ = ["SCHEMA", "certificate", "certificates", "seal", "save", "load"]
 
 SCHEMA = "contradish.evidence/1.1"
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 def _c(call) -> Optional[dict]:
@@ -121,7 +118,6 @@ def certificate(frontier: ActionFrontier, case: ActionCaseResult, agent: str, ag
             "produced_by": _producer(),
             "created": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat(),
         },
-        "attribution": ATTRIBUTION,
     }
     return seal(doc)
 

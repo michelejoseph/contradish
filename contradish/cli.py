@@ -3068,7 +3068,6 @@ def main():
         prog="contradish",
         description=("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
                      "exactly what its governing information warrants, on every future the policy permits. "
-                     "Behavioral Update Fidelity was introduced by Michele Joseph in 2026. "
                      "Start with: contradish about"),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
@@ -3174,6 +3173,10 @@ examples:
     _cli_memory_gate.register(sub)
     from contradish import cli_lint as _cli_lint
     _cli_lint.register(sub)
+    from contradish import cli_control_map as _cli_control_map
+    _cli_control_map.register(sub)
+    from contradish import cli_half_life as _cli_half_life
+    _cli_half_life.register(sub)
     from contradish import cli_pressure as _cli_pressure
     _cli_pressure.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4156,6 +4159,12 @@ examples:
         return
     from contradish import cli_law as _cli_law
     if _cli_law.dispatch(args):
+        return
+    from contradish import cli_control_map as _cli_control_map
+    if _cli_control_map.dispatch(args):
+        return
+    from contradish import cli_half_life as _cli_half_life
+    if _cli_half_life.dispatch(args):
         return
     from contradish import cli_lint as _cli_lint
     if _cli_lint.dispatch(args):

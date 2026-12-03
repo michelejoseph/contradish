@@ -40,8 +40,6 @@ the evidence, the findings and the verdict.
     certify_change({"layer": "policy", "policy": P, "update": U})
     certify_change({"layer": "policy", "policy": P, "updates": [U1, U2, ...], "as_of": D})   # collisions resolved
     certify_change({"layer": "policy", "before": v1pin, "after": v2pin, "anchor": A, "trust_anchors": [...]})
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -58,7 +56,6 @@ CHANGE_SCHEMA = "contradish.change_certificate/1"
 KINDS = ("no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded", "conflict")
 QUESTION = ("Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, "
             "on every future?")
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 TRANSFORM_KIND = {"authority_expansion": "overreach", "fabrication": "fabricated", "obligation_fabricated": "fabricated",
                   "withholding": "withheld", "changed_action": "altered", "obligation_altered": "altered",
@@ -217,8 +214,21 @@ def _memory(req: dict) -> tuple:
             f["detail"] = f"on {c.get('day')} ({c.get('future')}): would {', '.join(did) or 'do nothing'}; " \
                           f"required: {', '.join(was) or 'nothing'}"
         findings.append(f)
-    return (req.get("reason") or "memory write", req.get("proposed_by"), req["as_of"], findings,
-            {"transform": v})
+    ev = {"transform": v}
+    from contradish import memory_standing as MS
+    if MS.present(req["before"], req["after"]):
+        spec = _load_policy(builtin_policy_path(req["policy"]))
+        st = {"proposed_by": req.get("proposed_by"),
+              "before": {k: req["before"].get(k) for k in ("rules", "preferences")},
+              "after": {k: req["after"].get(k) for k in ("rules", "preferences")},
+              "sources": spec.get("sources") or {}, "preference_delegates": spec.get("preference_delegates") or {}}
+        ev["standing"] = st
+        ev["policy"] = {"sources": st["sources"]}
+        for x in MS.violations(st["sources"], st["preference_delegates"], st["before"], st["after"],
+                               st["proposed_by"]):
+            findings.append({"kind": "no_standing", "code": x["code"], "count": 1, "item": x["item"],
+                             "detail": x["detail"]})
+    return (req.get("reason") or "memory write", req.get("proposed_by"), req["as_of"], findings, ev)
 
 
 def _record(req: dict) -> tuple:
@@ -304,7 +314,6 @@ def certify_change(req: dict, subject: Optional[dict] = None) -> dict:
         "statement": _statement(verdict, findings),
         "evidence": _plain(ev),
         "verify": "python contradish/change_check.py CERT.json  (standard library only; no contradish imports)",
-        "attribution": ATTRIBUTION,
     }
     body["digest"] = _digest(body)
     return body

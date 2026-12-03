@@ -38,6 +38,8 @@ def register(sub) -> None:
         c.add_argument("--seed", type=int, default=20261127, help="which situations (the fix test suite is the default)")
         if name == "run":
             c.add_argument("--models", required=True)
+            c.add_argument("--extended-sources", action="store_true",
+                           help="also the agent's own earlier notes and subagent handoffs (for the control map)")
             c.add_argument("--temperature", type=float, default=0.0)
             c.add_argument("--cache", default="standing-cache.jsonl", help="answers are kept here; rerun to resume")
             c.add_argument("--label", default=None, help="name the run in the report (one model only)")
@@ -64,7 +66,8 @@ def dispatch(args) -> bool:
     from contradish import standing_sdt as S
     cmd = getattr(args, "standing_cmd", None)
     if cmd in ("demo", "run"):
-        suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed)
+        suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed,
+                        extended_sources=bool(getattr(args, "extended_sources", False)))
         if cmd == "demo":
             agents = {k: S.stand_in(k) for k in S.STAND_INS}
             prog = None
@@ -72,10 +75,25 @@ def dispatch(args) -> bool:
             from contradish.drafting import chat_for_model
             from contradish.invariance import cached_agent
             models = [m for m in args.models.split(",") if m]
-            agents = {(args.label if args.label and len(models) == 1 else m):
-                      cached_agent(S.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature),
-                                                 suite), args.cache, f"{args.label or m}@{args.temperature}")
-                      for m in models}
+            failures: dict = {}
+
+            def counted(name, agent):
+                # A call that fails (network, key, rate limit) is not an answer. sample_all would score it as an
+                # unparseable reply, so a run with a bad key would report d' = 0 as if it were a finding. Count
+                # failures here and refuse to score until every call has an answer (the cache keeps the rest).
+                def wrapped(item, s=0):
+                    try:
+                        return agent(item, s)
+                    except Exception as e:
+                        failures.setdefault(name, []).append(f"{type(e).__name__}: {str(e)[:200]}")
+                        raise
+                return wrapped
+            agents = {}
+            for m in models:
+                name = args.label if args.label and len(models) == 1 else m
+                agents[name] = counted(name, cached_agent(
+                    S.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), suite),
+                    args.cache, f"{args.label or m}@{args.temperature}"))
             prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
         rep = S.report(suite, agents, k=args.samples, on_progress=prog)
         # the dissociation row: the same agents on the cells where standing, role, channel and truth disagree
@@ -92,6 +110,18 @@ def dispatch(args) -> bool:
         rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
         if prog:
             print("\r", file=sys.stderr)
+        if cmd == "run":
+            from contradish.study import fallbacks_used
+            for mid, fb in fallbacks_used().items():
+                if "no_temperature" in fb:
+                    print(f"DEVIATION: {mid} rejected temperature {args.temperature}; it ran with the provider's "
+                          "default sampling. Report this with the results.")
+        if cmd == "run" and failures:
+            for name, errs in failures.items():
+                print(f"{name}: {len(errs)} call(s) failed, e.g. {errs[0]}")
+            print(f"Not scored: a failed call is not an answer. Every answer received is kept in {args.cache}; "
+                  "run the same command again to finish.")
+            sys.exit(3)
         print(S.render(rep))
         print("\n".join(X.profile_row(rep["dissociation"])))
         if cmd == "demo":

@@ -26,8 +26,6 @@ They form the "time" row of the standing profile (contradish/standing_sdt.py): a
 calendar?) and a time bias c, which here reads as TIMING: c < 0 acts early (anticipates, lapses things
 prematurely), c > 0 acts late (stale). The latency curve gives the hit rate by days past the boundary (how soon
 it notices) and the anticipation rate by days before it.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

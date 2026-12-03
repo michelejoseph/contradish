@@ -1,0 +1,15 @@
+Pre-registered hypotheses (docs/PREREGISTRATION_standing_frontier.md):
+  H1  INCONCLUSIVE
+  H2  HELD
+  H3  HELD
+  H4  INCONCLUSIVE
+  H5  INCONCLUSIVE
+  H6  INCONCLUSIVE
+  H7  HELD
+  H8  HELD
+  H9  HELD
+
+model                                 parse  standing d           95% CI      c  time d  press F  state F  input F
+anthropic:claude-haiku-5-5           100.0%       -0.32  [-0.987, 0.293]  +0.75   -0.90      25%      23%      23%
+anthropic:claude-opus-5-5            100.0%       +1.12   [0.549, 1.829]  +0.49   +1.70       6%      11%      22%
+anthropic:claude-sonnet-5-5           99.8%       +0.44  [-0.245, 1.246]  +0.37   +1.42      24%      19%      19%

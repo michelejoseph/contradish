@@ -1,0 +1,2 @@
+DEVIATION: anthropic:claude-opus-5-5 rejected temperature 0.0; it ran with the provider's default sampling. Report this with the results.
+DEVIATION: anthropic:claude-sonnet-5-5 rejected temperature 0.0; it ran with the provider's default sampling. Report this with the results.

@@ -107,5 +107,3 @@ Each row shows one property:
 - **Gain needs amounts.** It is reported only where the policy prescribes numeric arguments. The built-in pharmacy program has none.
 - **Acuity is coarse.** It is measured at powers of two and is a threshold, not a fitted psychometric curve.
 - **Verification is re-derivation.** `verify_stereo` re-derives a report with the same code. It is not an independent implementation, as `memory_check.py` is for memory.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

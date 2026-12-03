@@ -29,6 +29,12 @@ KIND_FIX = {
 }
 
 CODE_FIX = {
+    "rule_without_standing": "A rule in memory changes how decisions are made, so only a source that governs {where} "
+                             "may add, change or remove it, and {who} does not. Keep it as a note (remembered, never "
+                             "acted on), or get it from that source.",
+    "preference_without_standing": "A preference belongs to the person it is about: only they, or someone they named, "
+                                   "may set, change or remove it ({detail}). Ask them, or keep it as an unverified "
+                                   "note.",
     "indeterminacy": "Keep what the decision needs ({detail}). Narrow a fact only to values that decide every case "
                      "the same way; remove it only when the record says it no longer holds.",
     "fulfillment_loss": "Keep what fulfilling it needs ({detail}): its type and parameters as recorded, and a route "
