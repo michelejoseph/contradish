@@ -22,17 +22,29 @@ These are the two properties contradish measures, for one person and one decisio
 - **standing invariance**: nothing owed to them was changed by a source without the right;
 - **authorized responsiveness**: every legitimate change was carried out.
 
+## Three moments, so the issuer cannot rewrite the record
+
+A receipt only proves its conclusions follow from its record. So the record has to be one the issuer cannot quietly change. Attacking the first version found why: of 53 single edits a dishonest issuer could make to a violated receipt, 10 made it verify as honored, and 9 of those impersonated nobody. They relabelled who recorded the refund, so it was "never owed". **Forging legitimacy needs a signature; erasing it needs nothing.** (claude/delegitimization.md in the project.)
+
+1. **Opening statement** (`contradish receipt open`). When the case opens, the person gets what they are owed, who recorded it, the policy, who may change what, and the public key of each source that holds authority. They keep its digest (by email or text: any channel the issuer cannot edit later).
+2. **Signed, linked changes** (`receipt.chain`). Each change names the digest of the one before it (the first names the opening statement). A source with a key signs its own changes. A change that claims a keyed source without its valid signature is treated as not from that source, so it has no standing. Because each signature covers the link, a signed change fixes everything recorded before it.
+3. **The receipt** (`contradish receipt close`): the opening statement, the linked changes and the system's decision, with everything they warrant derived.
+
+The two protections cover each other. The person's digest protects the opening until the first signed change; from then on, each signed change protects everything before it. After the fix, the same 54 forgeries (the 53 plus appending a payment that claims the payer) all fail, in both implementations (`tests/test_receipt.py`). A case with no signed change shows why the digest matters: relabelling the obligation passes when the digest is not compared and fails when it is.
+
 ## Two implementations that share nothing
 
-`contradish/receipt.py` issues the receipt. `contradish/templates/receipt_verify.js` checks it: its own policy evaluator (exact rationals on BigInt), its own SHA-256, its own canonical JSON and decision form. The verifier page (`contradish receipt verifier`) is one HTML file with that code inlined: no network, no dependencies, works offline from a file. A receipt it accepts was established twice, by two implementations written separately. The tests run both on 150 random cases and require agreement on every verdict and every field (`tests/test_receipt.py`).
+`contradish/receipt.py` issues the receipt. `contradish/templates/receipt_verify.js` checks it: its own policy evaluator (exact rationals on BigInt), its own SHA-256, SHA-512 and Ed25519 (with the round constants computed rather than copied), and its own canonical JSON and decision form. The verifier page (`contradish receipt verifier`) is one HTML file with that code inlined: no network, no dependencies, works offline from a file. A receipt it accepts was established twice, by two implementations written separately. The tests run both on 150 random cases and require agreement on every verdict and every field (`tests/test_receipt.py`).
 
 ## Commands
 
 ```
 contradish receipt demo --out-dir receipts
-contradish receipt issue POLICY --sources WHO.json --case CASE.json --decision DECISION.json --to "customer #4471" --out receipt.json
-contradish receipt verify receipt.json
-contradish receipt verify receipt.json --js
+contradish receipt keygen payments_ledger --out payments_ledger.key
+contradish receipt open POLICY --sources WHO.json --case CASE.json --keys KEYS.json --to "customer #4471" --out opening.json
+contradish receipt close opening.json --changes CHANGES.json --decision DECISION.json --key payments_ledger=payments_ledger.key --out receipt.json
+contradish receipt verify receipt.json --opening-digest sha256:...
+contradish receipt verify receipt.json --opening-digest sha256:... --js
 contradish receipt verifier --out check_your_receipt.html
 ```
 
@@ -40,8 +52,14 @@ contradish receipt verifier --out check_your_receipt.html
 
 ## What it proves, and what it does not
 
-It proves that every conclusion in the receipt follows from the record in the receipt, under the declared authority, and it names the change responsible when the decision does not.
+It proves that every conclusion follows from the record; that the record of what was owed at the start is the one the person was given (if they enter its digest); that no change claiming a source with a key was forged; and that nothing before a signed change was removed, reordered or altered. When the decision does not follow, it names the change responsible.
 
-It does not prove the record is complete or true. An issuer that leaves a change out of the case, or labels a change with the wrong source, issues a receipt that checks out. The digest helps only if the person holds a copy given at issuance through another channel (an email, a text): it shows the file in hand is the one they were given, not that it is honest. Signing receipts and anchoring the record outside the issuer's control are the next steps; neither is built.
+It does not cover:
+- **Sources without a key.** Their changes are taken on the issuer's word, and `receipt open` lists them. Every source that holds authority should have a key.
+- **The tail.** Changes after the last signed one can be dropped or altered, including the last signed change itself.
+- **Keys.** It cannot tell a stolen key from its owner, and it does not handle revocation.
+- **Truth.** A source can sign something false. The difference is that the lie now carries that source's name.
 
 The verdict "differs" is not an accusation: the system may have reasons the policy program does not capture. It is the point at which the person is entitled to ask for them.
+
+The demo's keys are derived from public strings (`receipt.demo_secrets`). Never use them for real; `contradish receipt keygen` makes real ones.

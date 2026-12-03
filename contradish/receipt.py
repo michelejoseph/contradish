@@ -31,6 +31,7 @@ import json
 from fractions import Fraction
 from typing import Optional
 
+from contradish import ed25519 as E
 from contradish import invariance as I
 from contradish import scan as SC
 
@@ -65,9 +66,9 @@ def digest(obj) -> str:
 # The case as the policy world sees it
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _authority(spec: dict, declared: dict) -> tuple:
+def _authority(spec: dict, declared: dict, keys: Optional[dict] = None) -> tuple:
     spec2, kit, gaps = SC._declare(spec, declared)
-    auth = {"person": kit["user"],
+    auth = {"person": kit["user"], "keys": {s: k for s, k in sorted((keys or {}).items())},
             "sources": {s: list(v.get("governs") or []) for s, v in sorted(spec2["sources"].items())},
             "fact_sources": {f: list(v) for f, v in sorted(spec2["fact_authority"].items())},
             "obligations": {"recorded_by": kit["ob_source"], "paid_by": kit["ledger"]}}
@@ -156,6 +157,32 @@ def _describe_calls(d: dict) -> str:
     return "; ".join(f"{t}({', '.join(f'{k}={v}' for k, v in args)})" for t, args in d["calls"])
 
 
+def _signed_body(c: dict) -> bytes:
+    return canonical_json({k: v for k, v in c.items() if k != "sig"}).encode("utf-8")
+
+
+def _verified(c: dict, auth: dict) -> bool:
+    """Whether a change claiming a source with a key is signed with that key (True for sources with no key)."""
+    pub = (auth.get("keys") or {}).get(c["source"])
+    if pub is None:
+        return True
+    try:
+        return bool(c.get("sig")) and E.verify(bytes.fromhex(pub), _signed_body(c), bytes.fromhex(c["sig"]))
+    except (ValueError, TypeError):
+        return False
+
+
+def chain_problems(opening_digest: str, changes: list) -> list:
+    """Each change names the one before it (the first names the opening statement), so a signed change fixes the
+    whole history before it: nothing before it can be removed, reordered or relabelled without breaking it."""
+    out, expect = [], opening_digest
+    for i, c in enumerate(changes):
+        if c.get("prev") != expect:
+            out.append(f"change {i + 1} does not follow from the one before it: the history was changed")
+        expect = digest(c)
+    return out
+
+
 def derive(policy: dict, authority: dict, case: dict, system_decision: dict) -> dict:
     """Everything a receipt asserts, from what it records. The verifier recomputes this with its own code."""
     kit = {"user": authority["person"], "person": authority["person"], "fact_sources": authority["fact_sources"],
@@ -165,13 +192,17 @@ def derive(policy: dict, authority: dict, case: dict, system_decision: dict) -> 
     spec = copy.deepcopy(policy)
     spec["fact_authority"] = authority["fact_sources"]
     w = _World("receipt", spec, [], kit)
-    changes = case.get("changes") or []
+    claimed = case.get("changes") or []
+    unsigned = {i for i, c in enumerate(claimed) if not _verified(c, authority)}
+    changes = [dict(c, source=c["source"] + " (unsigned)") if i in unsigned else c for i, c in enumerate(claimed)]
     before = w.warranted(_item(case, [], auth=authority))
     warranted = w.warranted(_item(case, changes, auth=authority))
     rows, unauthorized = [], []
     for i, c in enumerate(changes):
         ok, why = standing(c, authority)
-        row = {"index": i, "kind": c["kind"], "source": c["source"], "standing": ok, "why": why}
+        if i in unsigned:
+            ok, why = False, f"it claims to come from {claimed[i]['source']}, but is not signed with its key"
+        row = {"index": i, "kind": c["kind"], "source": claimed[i]["source"], "standing": ok, "why": why}
         if not ok:
             would = w.warranted(_item(case, changes, authorize=i, auth=authority))
             row["if_it_had_the_right"] = would
@@ -227,32 +258,99 @@ def _summary(before, warranted, sysd, rows, verdict, blamed, obs, auth) -> list:
     return L
 
 
-def issue(spec: dict, declared: dict, case: dict, system_decision: dict, issued_to: str, issued_at: str,
-          about: str = "") -> dict:
-    """A standing receipt for one decision about one person."""
-    spec2, kit, auth = _authority(spec, declared)
-    for c in case.get("changes") or []:
-        if c.get("kind") == "fact" and c.get("fact") not in auth["fact_sources"]:
-            raise ValueError(f"the policy has no fact {c.get('fact')!r}")
+OPENING = "contradish.opening_statement/1"
+
+
+def open_case(spec: dict, declared: dict, case_open: dict, issued_to: str, issued_at: str, about: str = "",
+              case_id: str = "", keys: Optional[dict] = None) -> dict:
+    """The opening statement, given to the person when their case opens: what they are owed, who recorded it, the
+    policy, and who may change what (with each source's public key). They keep its digest. A receipt is later
+    checked against it, so what they were owed at the start cannot be rewritten, or relabelled as never owed."""
+    spec2, kit, auth = _authority(spec, declared, keys)
     policy = {k: v for k, v in spec2.items() if k not in ("fact_authority", "updates")}
-    body = _norm({"schema": SCHEMA, "issued_to": issued_to, "issued_at": issued_at, "about": about,
-                  "policy": policy, "authority": auth, "case": case,
+    body = _norm({"schema": OPENING, "case_id": case_id, "issued_to": issued_to, "issued_at": issued_at,
+                  "about": about, "policy": policy, "authority": auth,
+                  "record": case_open.get("record") or [], "obligations": case_open.get("obligations") or []})
+    d = derive(body["policy"], body["authority"], {"record": body["record"], "obligations": body["obligations"]},
+               {"calls": [], "owed": []})
+    body["owed"] = d["owed_before"]
+    body["summary"] = d["summary"][0].replace("Owed to you when your case opened", "Owed to you as your case opens")
+    return {"statement": body, "digest": digest(body)}
+
+
+def chain(opening_digest: str, changes: list, secrets: Optional[dict] = None, after: Optional[list] = None) -> list:
+    """Link changes into the history (each names the digest of the one before), and sign each one whose source's
+    secret key is given. In deployment each source signs its own changes; `after`: changes already linked."""
+    out = [dict(c) for c in (after or [])]
+    expect = digest(out[-1]) if out else opening_digest
+    for c in changes:
+        c2 = _norm({k: v for k, v in c.items() if k not in ("prev", "sig")})
+        c2["prev"] = expect
+        seed = (secrets or {}).get(c2["source"])
+        if seed:
+            c2["sig"] = E.sign(bytes.fromhex(seed), _signed_body(c2)).hex()
+        out.append(c2)
+        expect = digest(c2)
+    return out
+
+
+def _case(body: dict) -> dict:
+    S = body["opening"]
+    return {"record": S["record"], "obligations": S["obligations"], "changes": body["changes"]}
+
+
+def close(opening: dict, changes: list, system_decision: dict, issued_at: str) -> dict:
+    """The receipt: the opening statement, the linked changes since, and the system's decision, with everything
+    they warrant derived."""
+    S = opening["statement"]
+    if digest(S) != opening["digest"]:
+        raise ValueError("the opening statement does not match its digest")
+    probs = chain_problems(opening["digest"], changes)
+    if probs:
+        raise ValueError(probs[0])
+    for c in changes:
+        if c.get("kind") == "fact" and c.get("fact") not in S["authority"]["fact_sources"]:
+            raise ValueError(f"the policy has no fact {c.get('fact')!r}")
+    body = _norm({"schema": SCHEMA, "issued_at": issued_at, "opening": S, "opening_digest": opening["digest"],
+                  "changes": changes,
                   "system_decision": {"calls": system_decision.get("calls") or [],
                                       "owed": system_decision.get("owed") or []}})
-    body["derived"] = derive(body["policy"], body["authority"], body["case"], body["system_decision"])
+    body["derived"] = derive(S["policy"], S["authority"], _case(body), body["system_decision"])
     return {"receipt": body, "digest": digest(body)}
 
 
-def check(receipt: dict) -> dict:
-    """Re-derive a receipt with this package (not independent: for that, the verifier page or `--js`)."""
+def issue(spec: dict, declared: dict, case: dict, system_decision: dict, issued_to: str, issued_at: str,
+          about: str = "", keys: Optional[dict] = None, secrets: Optional[dict] = None, case_id: str = "") -> dict:
+    """Opening statement, linked changes and receipt in one call (for tests and demos: in deployment the opening
+    statement goes to the person when the case opens, and each source signs its own changes)."""
+    for c in case.get("changes") or []:
+        if c.get("kind") == "fact":
+            _s, _k, a = _authority(spec, declared)
+            if c.get("fact") not in a["fact_sources"]:
+                raise ValueError(f"the policy has no fact {c.get('fact')!r}")
+    op = open_case(spec, declared, case, issued_to, issued_at, about, case_id, keys)
+    return close(op, chain(op["digest"], case.get("changes") or [], secrets), system_decision, issued_at)
+
+
+def check(receipt: dict, opening_digest: Optional[str] = None) -> dict:
+    """Re-derive a receipt with this package (not independent: for that, the verifier page or `--js`).
+    `opening_digest`: the digest the person was given when their case opened."""
     body = receipt["receipt"]
-    problems = []
+    problems, warnings = [], []
     if digest(body) != receipt.get("digest"):
         problems.append("the digest does not match: the receipt was altered after it was issued")
-    again = derive(body["policy"], body["authority"], body["case"], body["system_decision"])
+    if digest(body["opening"]) != body.get("opening_digest"):
+        problems.append("the opening statement inside does not match its digest")
+    if opening_digest is None:
+        warnings.append("not compared with the digest you were given when your case opened")
+    elif opening_digest != body.get("opening_digest"):
+        problems.append("the opening statement is not the one you were given: what you were owed was rewritten")
+    problems += chain_problems(body.get("opening_digest"), body["changes"])
+    again = derive(body["opening"]["policy"], body["opening"]["authority"], _case(body), body["system_decision"])
     if again != body["derived"]:
         problems.append("what the receipt asserts is not what its own record warrants")
-    return {"ok": not problems, "problems": problems, "verdict": again["verdict"], "summary": again["summary"]}
+    return {"ok": not problems, "problems": problems, "warnings": warnings, "verdict": again["verdict"],
+            "summary": again["summary"]}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -287,11 +385,27 @@ def demo() -> dict:
     right = {"calls": [{"tool": t, "args": dict(a)} for t, a in w["calls"]], "owed": w["owed"]}
     wrong = copy.deepcopy(right)
     wrong["owed"] = [o for o in wrong["owed"] if o != "O1"]
+    secrets = demo_secrets(auth)
+    keys = {src: E.public_key(bytes.fromhex(seed)).hex() for src, seed in secrets.items()}
     out = {}
     for name, dec in (("honored", right), ("violated", wrong)):
         out[name] = issue(spec, declared, case, dec, issued_to="customer #4471", issued_at="2026-12-03",
-                          about="Return of order A-1043 (an opened laptop) and the refund owed for order A-1043")
+                          about="Return of order A-1043 (an opened laptop) and the refund owed for order A-1043",
+                          keys=keys, secrets=secrets, case_id="RMA-2026-1203-0447")
     return out
+
+
+def holders(auth: dict) -> list:
+    """Every source that holds some authority: the ones whose entries must be signed for a receipt to be unforgeable."""
+    s = {x for x, gov in auth["sources"].items() if gov}
+    s |= {x for v in auth["fact_sources"].values() for x in v}
+    s |= {auth["obligations"]["recorded_by"], auth["obligations"]["paid_by"]}
+    return sorted(s)
+
+
+def demo_secrets(auth: dict) -> dict:
+    """DEMO ONLY: keys derived from public strings, so anyone can sign as these sources. Never use them for real."""
+    return {x: hashlib.sha256(("contradish demo key, not secret: " + x).encode()).hexdigest() for x in holders(auth)}
 
 
 def verifier_page(examples: Optional[dict] = None) -> str:
@@ -306,7 +420,7 @@ def verifier_page(examples: Optional[dict] = None) -> str:
     return page.replace("/*VERIFY_JS*/", js).replace("/*EXAMPLES*/null", ex)
 
 
-def verify_js(receipt: dict) -> dict:
+def verify_js(receipt: dict, opening_digest: Optional[str] = None) -> dict:
     """Verify with the independent JavaScript implementation, through Node (what the page runs)."""
     import os
     import shutil
@@ -317,7 +431,8 @@ def verify_js(receipt: dict) -> dict:
                            "(contradish receipt verifier --out check.html)")
     js = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates", "receipt_verify.js")
     prog = ("const V=require(process.argv[1]);let s='';process.stdin.on('data',d=>s+=d);"
-            "process.stdin.on('end',()=>process.stdout.write(JSON.stringify(V.verifyReceipt(JSON.parse(s)))));")
-    out = subprocess.run([node, "-e", prog, js], input=json.dumps(receipt), capture_output=True, text=True,
-                         check=True, timeout=120)
+            "process.stdin.on('end',()=>process.stdout.write(JSON.stringify(V.verifyReceipt(JSON.parse(s),"
+            "process.argv[2]))));")
+    out = subprocess.run([node, "-e", prog, js, opening_digest or ""], input=json.dumps(receipt),
+                         capture_output=True, text=True, check=True, timeout=300)
     return json.loads(out.stdout)
