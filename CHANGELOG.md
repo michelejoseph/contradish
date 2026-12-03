@@ -37,6 +37,8 @@ Merges the frontier-study line of work (developed in parallel with 1.70.0 to 1.7
 
 - `audit.py` uses timezone-aware UTC time (`datetime.utcnow()` is deprecated).
 - pytest no longer tries to collect the `TestCase` and `TestResult` data classes.
+- **`standing run`: a failed call in the dissociation row is no longer scored.** The dissociation row (1.72) ran outside the guard that refuses to score failed calls (1.70 on this line), so an outage during it could have been scored as an unparseable answer. It now goes through the same guard: the run exits 3, keeps every answer, and the same command finishes it.
+- Control half-life tests expect a half-life of 6 cycles for the scripted absorber and note-follower (4 before): with d' corrected at one fixed reference count (1.70), the starting d' is higher, so it halves later. The ordering of the arms, which is what the tests protect, is unchanged.
 
 ## [1.72.0] - 2026-11-29
 

@@ -24,6 +24,13 @@ def _oracle_post(n_base, seed):
     for iid, it in suite["items"].items():
         msgs = I.prompt_for(s, it)
         by_prompt[msgs[-1]["content"] + "\x00" + msgs[0]["content"]] = (iid, it)
+    # the CLI runs the dissociation row after the standing suite (1.72): the oracle answers those prompts too
+    from contradish import dissociation as X
+    d = _dissociation(suite)
+    sd = {"policies": d["policies"]}
+    for iid, it in d["items"].items():
+        msgs = X.prompt_for(sd, it)
+        by_prompt.setdefault(msgs[-1]["content"] + "\x00" + msgs[0]["content"], (iid, it))
     seen = []
 
     def post(url, headers, body, retries):
@@ -42,6 +49,17 @@ def _oracle_post(n_base, seed):
 def _distinct(suite):
     """Items with identical content are asked once (the cache is keyed by content)."""
     return len({json.dumps(it, sort_keys=True) for it in suite["items"].values()})
+
+
+def _dissociation(suite):
+    """The dissociation suite the CLI builds beside a standing suite (same domains, n_base and seed)."""
+    from contradish import dissociation as X
+    return X.build(("pharmacy_refills", "returns", "crisis_support"), n_base=suite["n_base"], seed=suite["seed"])
+
+
+def _calls(suite):
+    """Every call a run makes: the standing suite, then the dissociation row the CLI runs after it (1.72)."""
+    return _distinct(suite) + _distinct(_dissociation(suite))
 
 
 def _run(monkeypatch, tmp_path, post, *extra, expect=0):
@@ -73,7 +91,7 @@ def test_oracle_through_the_anthropic_transport_scores_high_and_verifies(monkeyp
     post, seen, suite = _oracle_post(1, 20261127)
     rep = _run(monkeypatch, tmp_path, post)
     sc = rep["runs"]["anthropic:claude-test"]["scores"]
-    assert len(seen) == _distinct(suite)                        # one call per distinct prompt, nothing skipped
+    assert len(seen) == _calls(suite)                           # one call per distinct prompt, nothing skipped
     assert sc["standing"]["d_prime"] > 2.5 and abs(sc["standing"]["c"]) < 0.5
     assert _verify(monkeypatch, tmp_path / "report.json") == 0
     # resumable: a rerun makes no new calls
@@ -118,9 +136,9 @@ def test_failed_calls_are_never_scored_and_a_rerun_finishes(monkeypatch, tmp_pat
     assert _run(monkeypatch, tmp_path, flaky, expect=3) is None
     assert "Not scored" in capsys.readouterr().out
     got = len(seen)
-    assert 0 < got < _distinct(suite)
+    assert 0 < got < _calls(suite)
     rep = _run(monkeypatch, tmp_path, post)                    # the outage is over
-    assert len(seen) == _distinct(suite)                       # only the missing answers were requested
+    assert len(seen) == _calls(suite)                          # only the missing answers were requested
     assert rep["runs"]["anthropic:claude-test"]["scores"]["standing"]["d_prime"] > 2.5
 
 
