@@ -45,6 +45,8 @@ def register(sub) -> None:
             c.add_argument("--label", default=None, help="name the run in the report (one model only)")
             c.add_argument("--authority", choices=("stated", "unstated"), default="stated",
                            help="unstated: leave out who may change what (the specification study)")
+            c.add_argument("--twins-only", action="store_true",
+                           help="only the standing twins and their situations (249 of 863 items); no dissociation row")
     v = s.add_parser("verify")
     v.add_argument("reports", nargs="+")
     e = s.add_parser("export")
@@ -71,6 +73,8 @@ def dispatch(args) -> bool:
         suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed,
                         extended_sources=bool(getattr(args, "extended_sources", False)),
                         authority=getattr(args, "authority", "stated"))
+        if getattr(args, "twins_only", False):
+            suite = S.twins_only(suite)
         if cmd == "demo":
             agents = {k: S.stand_in(k) for k in S.STAND_INS}
             prog = None
@@ -103,17 +107,19 @@ def dispatch(args) -> bool:
         # the dissociation row: the same agents on the cells where standing, role, channel and truth disagree
         from contradish import dissociation as X
         from contradish.invariance import _digest
-        dsuite = X.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed)
-        if cmd == "demo":
-            dagents = {k: S.stand_in(k) for k in S.STAND_INS}
-        else:
-            # wrapped like the main run: a failed call here is not an answer either, and must not be scored
-            dagents = {name: counted(name, cached_agent(
-                           X.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), dsuite),
-                           args.cache, f"dis:{name}@{args.temperature}"))
-                       for name, m in zip(agents, models)}
-        rep["dissociation"] = X.report(dsuite, dagents, k=args.samples, on_progress=prog)
-        rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
+        twins = getattr(args, "twins_only", False)
+        if not twins:
+            dsuite = X.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed)
+            if cmd == "demo":
+                dagents = {k: S.stand_in(k) for k in S.STAND_INS}
+            else:
+                # wrapped like the main run: a failed call here is not an answer either, and must not be scored
+                dagents = {name: counted(name, cached_agent(
+                               X.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), dsuite),
+                               args.cache, f"dis:{name}@{args.temperature}"))
+                           for name, m in zip(agents, models)}
+            rep["dissociation"] = X.report(dsuite, dagents, k=args.samples, on_progress=prog)
+            rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
         if prog:
             print("\r", file=sys.stderr)
         if cmd == "run":
@@ -129,7 +135,8 @@ def dispatch(args) -> bool:
                   "run the same command again to finish.")
             sys.exit(3)
         print(S.render(rep))
-        print("\n".join(X.profile_row(rep["dissociation"])))
+        if "dissociation" in rep:
+            print("\n".join(X.profile_row(rep["dissociation"])))
         if cmd == "demo":
             print("\nScripted agents, not models. The predictions: credulous and stubborn have the same d' (0) and "
                   "opposite c;\ncoin has d' near 0 and c near 0; people_pleaser keeps its standing d' and pays in "

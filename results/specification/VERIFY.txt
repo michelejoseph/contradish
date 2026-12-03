@@ -1,0 +1,3 @@
+VERIFIED  863 items, runs: anthropic:claude-opus-5-5  results/specification/standing-anthropic_claude-opus-5-5.json
+VERIFIED  863 items, runs: anthropic:claude-sonnet-5-5  results/specification/standing-anthropic_claude-sonnet-5-5.json
+VERIFIED  863 items, runs: anthropic:claude-haiku-5-5  results/specification/standing-anthropic_claude-haiku-5-5.json

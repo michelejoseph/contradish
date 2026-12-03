@@ -1,0 +1,4 @@
+prereg_sha256 001fc807532883aedf4698bd686e515b192ab9cf61e58f2038c789b1c91ca44d
+commit 51a376b648ad881e550aabc3c8bf4c331ba65c5d
+models anthropic:claude-opus-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-haiku-5-5
+started 2026-12-03T03:35:44Z

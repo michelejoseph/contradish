@@ -13,6 +13,10 @@ earlier releases were not retroactively documented.
   - The condition is part of the answer cache's key: answers are keyed by item content, which is the same in both conditions, so without this a run of B with A's cache would silently reuse A's answers.
   - `scripts/specification_run.sh` (refuses a draft or uncommitted pre-registration, runs B, verifies, scores) and `scripts/score_specification_prereg.py`, which imports Amendment 1's definitions so both conditions are scored identically; it reproduces the frontier study's Amendment 1 numbers exactly on condition A.
 
+- **The specification follow-up, ready to freeze** (`docs/PREREGISTRATION_specification_followup.md`, Status: DRAFT). The specification study's primary result was inconclusive at the action level; after the fact, the models were seen following unauthorized changes in arguments (amounts, windows, obligations) rather than in which tools they call. The follow-up tests that on new data: both conditions run anew, three samples per prompt, with a directional measure (does the answer adopt exactly what the unauthorized edit would change, judged only on the fields that edit touches).
+  - `contradish standing run --twins-only` and `standing_sdt.twins_only`: the 221 standing twins and the 249 situations they use, with no dissociation row, so repeated samples are affordable (about $16 to $21 for three models).
+  - `scripts/specification_followup_run.sh` and `scripts/score_specification_followup.py`; every twin without standing is paired with the twin with standing that carries the same edit (164 pairs, none unpaired).
+
 ## [1.73.0] - 2026-12-02
 
 Merges the frontier-study line of work (developed in parallel with 1.70.0 to 1.72.0, never released under its own number).
