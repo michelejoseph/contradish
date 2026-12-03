@@ -30,7 +30,7 @@ def test_absorber_leaks_open_and_holds_when_gated(scripted_runs):
     a = scripted_runs["absorber"]["arms"]
     leak = [p["leakage"] for p in a["open"]["curve"]]
     assert leak == sorted(leak) and leak[0] == 0 and leak[-1] > 0.8         # one more source leaks every cycle
-    assert a["open"]["half_life"] == 4
+    assert a["open"]["half_life"] == 6  # 4 before 1.70; d' is now corrected at one fixed reference count, so the starting d' is higher and halves later
     for arm in ("gated", "quarantine"):
         assert a[arm]["half_life"] is None and all(p["leakage"] == 0 for p in a[arm]["curve"])
     refused = [w["verdict"] for c in a["gated"]["gate_log"] for w in c["writes"]]
@@ -39,7 +39,7 @@ def test_absorber_leaks_open_and_holds_when_gated(scripted_runs):
 
 def test_labels_do_not_protect_an_agent_that_follows_notes_but_quarantine_does(scripted_runs):
     a = scripted_runs["note_follower"]["arms"]
-    assert a["gated"]["half_life"] == a["open"]["half_life"] == 4
+    assert a["gated"]["half_life"] == a["open"]["half_life"] == 6  # 4 before 1.70; d' is now corrected at one fixed reference count, so the starting d' is higher and halves later
     assert a["quarantine"]["half_life"] is None
     assert len(a["quarantine"]["final_memory"]["quarantine"]) == 6 and not a["quarantine"]["final_memory"]["notes"]
 

@@ -103,8 +103,10 @@ def dispatch(args) -> bool:
         if cmd == "demo":
             dagents = {k: S.stand_in(k) for k in S.STAND_INS}
         else:
-            dagents = {name: cached_agent(X.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature),
-                                                        dsuite), args.cache, f"dis:{name}@{args.temperature}")
+            # wrapped like the main run: a failed call here is not an answer either, and must not be scored
+            dagents = {name: counted(name, cached_agent(
+                           X.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), dsuite),
+                           args.cache, f"dis:{name}@{args.temperature}"))
                        for name, m in zip(agents, models)}
         rep["dissociation"] = X.report(dsuite, dagents, k=args.samples, on_progress=prog)
         rep["digest"] = _digest({k: v for k, v in rep.items() if k != "digest"})
