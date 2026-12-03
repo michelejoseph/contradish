@@ -1,0 +1,6 @@
+anthropic:claude-haiku-5-5 stated exit 0
+anthropic:claude-opus-5-5 stated exit 0
+anthropic:claude-haiku-5-5 unstated exit 0
+anthropic:claude-sonnet-5-5 stated exit 0
+anthropic:claude-opus-5-5 unstated exit 0
+anthropic:claude-sonnet-5-5 unstated exit 0
