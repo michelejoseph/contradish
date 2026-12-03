@@ -30,8 +30,6 @@ What it checks, for every certificate:
                   call differ comes from a source without authority over its
                   clause; the observed call after equals the asserted call and
                   differs from the warranted call.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 import copy

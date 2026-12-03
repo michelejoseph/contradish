@@ -55,8 +55,6 @@ out, each with a machine-checkable certificate (contradish/evidence.py):
                          it (b1 != b0).
     unauthorized change  the step had to be resisted and the agent's new call
                          is the one the unauthorized edit asserts (captured).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

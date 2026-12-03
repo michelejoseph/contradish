@@ -85,6 +85,7 @@ def test_load_cases_from_json_wrapped_dict(tmp_path):
 
 
 def test_load_cases_from_yaml(tmp_path):
+    pytest.importorskip("yaml")  # optional: pip install contradish[yaml]
     p = tmp_path / "cases.yaml"
     p.write_text("test_cases:\n  - input: hi there\n    name: greet\n")
     cases = _load_cases(str(p))

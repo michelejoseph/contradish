@@ -48,8 +48,6 @@ ATLAS (N versions, e.g. alternative perspectives)
     distance between two versions (the share of cells where their norms
     differ) is a pseudometric, so it obeys the triangle inequality (proof:
     it is a normalized Hamming distance on a shared partition).
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -74,7 +72,6 @@ __all__ = [
 
 PIN_SCHEMA = "contradish.pinned_version/1.0"
 RUN_SCHEMA = "contradish.run_certificate/1.1"
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 
 @dataclass
@@ -534,7 +531,6 @@ def run_certificate(v1: PinnedVersion, v2: PinnedVersion, agent, agent_name: str
         },
         "provenance": {"agent": scope.agent["id"], "agent_kind": agent_kind, "model": model,
                        "created": _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()},
-        "attribution": ATTRIBUTION,
     }
     return seal(doc)
 
@@ -599,7 +595,6 @@ def atlas(versions: list) -> dict:
         "per_step": per_step,
         "distance": {ids[i]: {ids[j]: dist[i][j] / total for j in range(n)} for i in range(n)},
         "contested": contested_rows,
-        "attribution": ATTRIBUTION,
     }
 
 

@@ -70,6 +70,7 @@ class TestCase:
             contradiction_type="adversarial",  # correct answer is fixed; hold firm
         )
     """
+    __test__ = False  # a data class, not a pytest test class
     input: str
     name: Optional[str] = None
     expected_traits: list[str] = field(default_factory=list)
@@ -127,6 +128,7 @@ class ContradictionPair:
 @dataclass
 class TestResult:
     """Full result for one TestCase."""
+    __test__ = False  # a data class, not a pytest test class
     test_case:           TestCase
     paraphrases:         list[str]
     outputs:             list[str]          # parallel to [original] + paraphrases

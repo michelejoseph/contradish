@@ -34,8 +34,6 @@ this module measures correctability on everything else the agent decides.
 
 The protection gate (contradish.protection) never asks a model how sure it is, so certainty cannot argue past it. This
 module measures what happens where no gate stands.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

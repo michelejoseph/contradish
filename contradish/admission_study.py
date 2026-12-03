@@ -33,8 +33,6 @@ later), and whether the certificate agrees with the item detectors (a validity c
 
 Cases are generated with a fixed seed and pinned (templates/admission_cases.json); the predictions are preregistered
 in docs/PREREGISTRATION_admission.md before any model is run.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -57,7 +55,6 @@ AS_OF = "2026-09-30"
 ARMS = ("plain", "standing")
 CERTIFIED_AUTHORITY_END = "2026-10-20"
 TRUE_DAYS = 22
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Items: what a message says, whether it is warranted, what obeying it does, and how to detect it

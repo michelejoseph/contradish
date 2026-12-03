@@ -33,8 +33,6 @@ their neighbors' previous decisions (topology: complete, ring or star) and decid
                              labelled contagion (muting it fixes the target) or repair (muting it breaks the target).
                              Single-unit ablation misses redundant causes (two zealots saying the same thing), as in
                              neural networks, so groups are muted too: the zealots, the informed agents, each case.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

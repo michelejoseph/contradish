@@ -32,8 +32,6 @@ agrees with (A-scope, B-scope). Each answer is classified:
     scenario score              separation: min(correct in A-scope, correct in B-scope); others: correct rate
     Separation Fidelity Index   mean scenario score. Always-newest, always-oldest and blending all score 0 on the
                                 separation scenarios: one scope or both is lost.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

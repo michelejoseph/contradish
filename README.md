@@ -34,7 +34,34 @@ CONTRADICTION  C4.deny_late and C5.gold_refund require no return vs full refund 
 ```
 
 Six plain sentences produce four contradictions, every one a customer your agent will get wrong whichever rule it
-picks. Run it on your own written policy:
+picks. The text can't say which rule governs where they overlap, so lint turns each one into a single decision for
+whoever owns the policy, with exactly how many situations it decides:
+
+```
+TO SETTLE  4 contradictions, one decision each for whoever owns the policy. ...
+
+  1. no return (C3) or full refund (C5)?   e.g. category=final_sale, days_since_delivery=15, opened=false, tier=gold
+       --prefer C3:C5            C3 governs: no return in 122 situations
+       --prefer C5:C3            C5 governs: full refund in 122 situations
+  ...
+```
+
+Make the four decisions and get back a policy that is consistent everywhere, checked again from scratch:
+
+```bash
+contradish lint example --prefer C3:C5 --prefer C5:C4 --prefer C3:C1 --prefer C5:C1 --write settled.json
+```
+
+```
+SETTLED  example_returns: 4 decisions applied
+  C3.deny_final over C5.gold_refund: C5.gold_refund is no longer required in 122 situations, where C3.deny_final governs
+  ...
+CONSISTENT  example_returns: 5 rules
+```
+
+`settled.json` is an ordinary policy: each losing rule's condition gains "and not where the winner applies", next to
+the condition as written, and the guard, `certify_change` and every independent checker read it as they read any
+policy. Run it on your own written policy:
 
 ```bash
 contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or ollama:qwen2.5:7b, free and local
@@ -70,10 +97,10 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 
 | | |
 |---|---|
-| `contradish lint POLICY` | Find every contradiction in a policy before you deploy it: actions it requires together that exclude each other, rules that can never apply, updates that collide. Works on a written policy (`.md`) or a `policy.json`. Exit status 1 gates CI. |
+| `contradish lint POLICY` | Find every contradiction in a policy before you deploy it: actions it requires together that exclude each other, rules that can never apply, updates that collide. Each one comes with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Works on a written policy (`.md`) or a `policy.json`. Exit status 1 gates CI. |
 | `contradish check REQUEST.json` | Certify one change (a policy update, a memory write, a new record event): **CERTIFIED** or **REFUSED**, with the one next step to take instead. |
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
-| `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. |
+| `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. `contradish control-map REPORT.json` turns the same answers into a map of who actually controls the model: every source's influence next to what it is entitled to. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
 | `contradish ci [DIR]` | All of the above on every contradish file in a repository: SARIF, JUnit, a job summary, exit 0/1/2. |
 
@@ -117,7 +144,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 | what is checked | one action or one output at a time | the **change**: what it does to every future decision, every date, every revocation |
 | who may change what | usually not modelled | **standing**: an update counts only from a source that governs that rule |
 | why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
-| contradictions | the model picks a side | **found exactly** before deployment; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
+| contradictions | the model picks a side | **found exactly** before deployment, each turned into one decision for the policy owner and settled in the policy itself; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
 | evidence | a score | a **certificate**, re-checkable by anyone with three standard-library files |
 | measuring a model | pass rate | **d′ and bias**: an agent that takes every change and one that refuses every change score the same 0 with opposite bias; the measurement checks itself |
@@ -125,8 +152,13 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 ## Status
 
 - The exact engine, the certificates and the independent checkers are complete and tested (2,500+ tests).
-- Every measured result so far is on scripted agents. Runs on real models are ready to go: `contradish measure run`,
-  and `scripts/standing_fix_mlx.sh` to fine-tune a small model on the policy's own labels.
+- Every measured result so far is on scripted agents or small local models. Two pre-registered external studies are
+  ready to run: standing on frontier models, and the memory gate against an outside memory-poisoning benchmark
+  (MemPoison) scored by its own judge ([External validation](https://github.com/michelejoseph/contradish/blob/main/docs/EXTERNAL_VALIDATION.md)).
+- Already known without a model: on MemPoison's public sample, with routing by its own labels, the memory gate
+  refuses all 48 poisoned writes (30 of 30 cases) and still certifies every legitimate version of the same change.
+  Facts, rules and preferences are each governed by who may make them: the record, the policy's owner, and whoever
+  holds a preference on record. Whether a model routes writes that well is what the live run measures.
 
 ## More
 

@@ -55,8 +55,6 @@ The result is a LEGITIMACY CERTIFICATE. The independent checker
 (evidence_check.check_legitimacy) recomputes every part with separate code:
 signatures, approvals, the effect decomposition, domain coverage, the
 procedure, and every invariant proof.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -80,7 +78,6 @@ __all__ = ["CHARTER_KEY", "validate_charter", "derive_effects", "check_invariant
 CHARTER_KEY = "charter"
 LEGIT_SCHEMA = "contradish.legitimacy_certificate/1.0"
 HIDDEN = "__charter__"
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 CHANNELS = ("obligation", "permission", "content")
 
 
@@ -432,7 +429,6 @@ def legitimacy_certificate(v1pin, v2pin, trust_anchors: Optional[list] = None) -
         "scope_note": ("Effects and invariants are derived over the entire declared situation space of both "
                        "versions (exact decomposition). Dates are the signers' statements, not trusted "
                        "timestamps. Trust anchors are the verifier's choice."),
-        "attribution": ATTRIBUTION,
     }
     return seal(doc)
 

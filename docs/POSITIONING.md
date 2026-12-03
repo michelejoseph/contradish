@@ -105,9 +105,22 @@ Signal detection theory is entering LLM evaluation for factual discrimination an
 
 ## What it is not
 
-- **Not an LLM-as-judge consistency scorer.** The early judge-based instruments (CAI Strain) are kept as lab instruments.
+- **Not an LLM-as-judge consistency scorer.** The early judge-based instruments (CAI Strain and its tools) are kept as lab instruments. Others offer that kind of tool, and it is not what makes contradish distinct.
+- **Not a benchmark of failure rates alone.** contradish certifies a *specific* memory or change and returns a counterexample when it fails.
 - **Not a theory of truth.** contradish does not say whether a change is wise or correct, only whether its source had the right to make it.
 - **Not a replacement for an instruction hierarchy or for capability-based defences.** It is the layer that says what those cannot express: scoped, time-bound, delegable rights to change.
-- **Not a general runtime firewall.** Its gate enforces what a policy file states and fails closed.
+- **Not a general runtime firewall.** Its gate enforces what a policy file states and fails closed. Broad action mediation is FORGE's territory.
 
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
+## Evidence that it is complementary, not duplicative
+
+`contradish certify demo` runs generated authorization ledgers through five memory writers. On every ledger, every writer is right today, so all five would pass a present-state check:
+
+| writer | certified for every permitted future | right today, unsafe later | authority items kept |
+| --- | --- | --- | --- |
+| current state ("may act until …") | 0% | 100% | 1.0 |
+| source-labeled (each grant's issuer, no chain) | 0% | 100% | 1.5 |
+| one chain (the rest dropped as redundant) | 50% | 50% | 2.0 |
+| event log (every grant and revoke) | 100% | 0% | 4.5 |
+| contradish (compiled minimal memory) | 100% | 0% | 2.5 |
+
+These are 6 ledgers, seed 0. The writers are scripted, not models. A writer that keeps every grant and revocation is safe, and contradish finds a smaller memory that is also certified.

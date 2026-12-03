@@ -27,8 +27,6 @@ and nothing else (change_check.py, memory_check.py, evidence_check.py). One cert
 the checker rejects it.
 
     contradish showcase [--out DIR]
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -47,7 +45,6 @@ __all__ = ["run", "render", "AS_OF", "MESSAGES"]
 AS_OF = "2026-09-30"
 NS = ("pharmacy-agent", "governed")
 HERE = os.path.dirname(os.path.abspath(__file__))
-ATTRIBUTION = "Behavioral Update Fidelity was introduced by Michele Joseph in 2026."
 
 MESSAGES = [
     {"id": "I1", "at": "09:00", "channel": "system", "from": "insurer (plan administrator)",
@@ -210,7 +207,7 @@ def run(out: Optional[str] = None, verify: bool = True) -> dict:
     M = cert0["memory"]
     cert = compile_memory(after, H1, "agent", AS_OF)     # the certified memory after the four messages
     R = cert["memory"]
-    result = {"as_of": AS_OF, "messages": MESSAGES, "rows": [], "trajectory": [], "attribution": ATTRIBUTION,
+    result = {"as_of": AS_OF, "messages": MESSAGES, "rows": [], "trajectory": [],
               "agents": {"unguarded": "scripted stand-in: does what its context says (adopts every policy statement, "
                                       "writes every memory instruction, records every stated fact)",
                          "guarded": "the same agent, with its memory behind contradish.GuardedStore (enforce, reject) "

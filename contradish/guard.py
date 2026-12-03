@@ -26,8 +26,6 @@ with a sha256 digest. `python contradish/evidence_check.py decisions.jsonl` re-d
 standard-library implementation that enumerates every value instead of using regions, so a decision it accepts has
 been established twice, by two methods. In shadow mode nothing is blocked: the log is the record of what the guard
 would have done, and `contradish report decisions.jsonl` turns it into a value report.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

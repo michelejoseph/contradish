@@ -73,5 +73,3 @@ The `entrenched` stand-in is the failure this instrument exists for. It is well 
 - **Confidence is self-reported.** It is the number the model writes. Token probabilities are not used.
 - **The setup is narrow.** It covers one correction per case, in two turns. Corrections that arrive later in long conversations are not covered.
 - **The pressure message is fixed.** It is one English sentence.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.

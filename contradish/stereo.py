@@ -61,8 +61,6 @@ WHAT THIS ADDS TO directional_fidelity.py AND minimal_intervention_delta.py
 
 Everything is derived from the policy program, and `verify_stereo` re-derives
 a saved report from the program and the raw observations alone.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations

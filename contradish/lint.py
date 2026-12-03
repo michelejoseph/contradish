@@ -20,8 +20,6 @@ applied: a contradiction an update introduces is reported against that update.
 
 Every finding names the rules (clauses and steps), the region (as a readable condition), and an example situation,
 and `contradish/lint_check.py` re-checks each finding on its example with a separate evaluator.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
 """
 
 from __future__ import annotations
@@ -96,10 +94,12 @@ def lint_program(prog, label: str = "the policy") -> list:
     steps = prog.step_ids()
     ever = {s: False for s in steps}
     found = {}
+    live_by_cell = []
     for cell, norms in cells:
         nm = norms[0]
         point = cell.rep()
         live = {s: n for s, n in nm.items() if n.modality == OBLIGATORY}
+        live_by_cell.append((cell, set(live)))
         for s in live:
             ever[s] = True
         calls = {}
@@ -117,21 +117,34 @@ def lint_program(prog, label: str = "the policy") -> list:
                         key = ("exclusive", " vs ".join(g[calls[x][0]] for x in pair), pair)
                         found.setdefault(key, []).append((cell, point, {x: {"tool": calls[x][0],
                                                                             "args": json.loads(calls[x][1])}
-                                                                        for x in pair}))
+                                                                        for x in pair}, set(live)))
     out = []
-    def typical(h):                    # prefer an example away from the edges of the fact ranges ($0, day 0)
-        cell, point, _ = h
+    in_groups = {t for g in excl for t in g}
+
+    def typical(h, ss):
+        # The example a reader is shown should make the collision plain:
+        #   1. only the two rules in question are pulling against each other (no third exclusive action is due);
+        #   2. the demands differ in substance where they can (a 15% fee against a full refund, not 0% against it);
+        #   3. away from the edges of the fact ranges ($0, day 0); then a stable order.
+        cell, point, detail, live = h
+        others = sum(1 for x in live if x not in ss and prog.step(x)[2]["tool"] in in_groups)
+        substance = sum(1 for d in detail.values() for v in d["args"].values()
+                        if v is True or (isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0))
         st = prog.complete_state(point)
         edge = sum(1 for f, d in prog.facts.items() if d.get("type") in ("int", "number") and
                    (st.get(f) == d.get("min") or st.get(f) == d.get("max")))
-        return (edge, json.dumps({k: str(v) for k, v in sorted(st.items())}))
+        return (others, -substance, edge, json.dumps({k: str(v) for k, v in sorted(st.items())}))
+    from contradish.settle import options as settle_options
     for (kind, what, ss), hits in sorted(found.items()):
-        cell, point, detail = min(hits, key=typical)
+        cell, point, detail, _ = min(hits, key=lambda h: typical(h, ss))
+        example = {k: _plain(v) for k, v in sorted(prog.complete_state(point).items())}
+        sides = {x: g[prog.step(x)[2]["tool"]] for g in excl for x in ss if prog.step(x)[2]["tool"] in g}
         out.append({"kind": kind, "in": label, "what": what,
                     "rules": [f"{_where(prog, s)}.{s}" for s in ss],
                     "where": cell.describe(), "regions": len(hits),
-                    "example": {k: _plain(v) for k, v in sorted(prog.complete_state(point).items())},
-                    "requires": detail})
+                    "example": example,
+                    "requires": detail,
+                    "settle": settle_options(prog.spec, live_by_cell, ss[0], ss[1], sides, example)})
     off = {x.split(".", 1)[1] for x in disabled_steps(prog)}
     for s, live in ever.items():
         if not live and s not in off:

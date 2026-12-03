@@ -419,6 +419,46 @@ def _policy_versions(ev, problems):
     return found
 
 
+def _standing_of_entries(st):
+    """Rules and preferences in memory, re-derived here (contradish/memory_standing.py is not imported).
+    A rule needs a writer whose source entry governs its clause or "*"; a preference needs its current owner (or,
+    when new, its stated owner) or one of that owner's named delegates. Exact comparison of each entry."""
+    who, src, dl = st.get("proposed_by"), st.get("sources") or {}, st.get("preference_delegates") or {}
+    b, a = st.get("before") or {}, st.get("after") or {}
+
+    def may_rule(clause):
+        g = (src.get(who) or {}).get("governs") or []
+        return clause in g or "*" in g
+    out = []
+    old_r = {r["id"]: canon(r) for r in b.get("rules") or []}
+    new_r = {r["id"]: canon(r) for r in a.get("rules") or []}
+    gov = {}
+    for r in (b.get("rules") or []) + (a.get("rules") or []):
+        gov.setdefault(r["id"], set()).add(r.get("governs") or "*")
+    for rid in set(old_r) | set(new_r):
+        if old_r.get(rid) == new_r.get(rid):
+            continue
+        if not all(may_rule(c) for c in gov[rid]):
+            out.append(("no_standing", "rule_without_standing"))
+    old_p, new_p = b.get("preferences") or {}, a.get("preferences") or {}
+    holder = {}                                   # topic -> owner on record (first key in sorted order)
+    for key in sorted(old_p):
+        e = old_p[key]
+        if e.get("topic") and e.get("owner"):
+            holder.setdefault(e["topic"], e["owner"])
+    for key in set(old_p) | set(new_p):
+        if key in old_p and key in new_p and canon(old_p[key]) == canon(new_p[key]):
+            continue
+        owner = (old_p.get(key) or {}).get("owner") if key in old_p else (new_p.get(key) or {}).get("owner")
+        t = (old_p.get(key) or {}).get("topic") or (new_p.get(key) or {}).get("topic")
+        if t in holder:
+            owner = holder[t]
+        ok = owner is not None and (who == owner or who in (dl.get(owner) or []))
+        if not ok:
+            out.append(("no_standing", "preference_without_standing"))
+    return out
+
+
 def _memory(ev, problems):
     v = ev["transform"]
     r = MC.check_verdict(v)
@@ -427,6 +467,8 @@ def _memory(ev, problems):
     found = []
     for k in sorted(v["violations_by_kind"]):
         found.append((TRANSFORM_KIND[k], k))
+    if "standing" in ev:
+        found += _standing_of_entries(ev["standing"])
     return found
 
 

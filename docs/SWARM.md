@@ -84,5 +84,3 @@ A run makes 1 + N ablation reruns, plus one rerun for each group, plus N/2 + 1 s
 - **Peers' facts are hidden.** A model only sees decisions. A variant that shares peers' facts, where agreement could legitimately inform, is not built.
 - **Zealots are scripted.** Their decision is fixed. A swarm made entirely of models has no zealots.
 - **Peer influence is never warranted here.** Corrections are specific to one case. Swarms that legitimately share evidence need a relay model (who may vouch for which record), which is not built.
-
-Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
