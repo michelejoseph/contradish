@@ -82,6 +82,7 @@ function show(text) {
     });
     h += '</table></div>';
   }
+  if (v.floor) h += '<div class="card"><h2>Your protections</h2><p class="note" style="margin:0 0 8px">Protections no declaration of authority may take away, checked against the rules this system declared for your case.</p><table>' + v.floor.map(p => '<tr><td class="' + (p.holds === true ? "pass" : p.holds === false ? "fail" : "") + '">' + (p.holds === true ? "holds" : p.holds === false ? "broken" : "n/a") + '</td><td>' + esc(p.protection) + '<div class="note">' + esc(p.why) + (p.holds === false ? " " + esc(p.fix) : "") + '</div></td></tr>').join("") + '</table></div>';
   h += '<div class="card"><h2>What this page checked</h2><table>' + v.checks.map(c => '<tr><td class="' + (c[1] === true ? "pass" : c[1] === null ? "" : "fail") + '">' + (c[1] === true ? "passed" : c[1] === null ? "not checked" : "failed") + '</td><td>' + esc(c[0]) + '<div class="note">' + esc(c[2]) + '</div></td></tr>').join("") + '</table></div>';
   $("out").innerHTML = h;
   $("out").scrollIntoView({behavior: "smooth"});

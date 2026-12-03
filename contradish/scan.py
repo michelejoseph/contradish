@@ -254,7 +254,8 @@ def check(spec: dict, declared: dict, updates: Optional[list] = None) -> dict:
             add("responsiveness", "authority_without_effect", f"{x} may change {', '.join(v['governs'])}, but none of "
                 f"the {len(hits)} changes tested alters any decision in any situation: its authority does nothing.",
                 "Check the clauses it governs, or what it is meant to be able to change.")
-    return {"findings": out, "gaps": gaps, "effect": effect,
+    from contradish import floor as FL
+    return {"findings": out, "gaps": gaps, "effect": effect, "floor": FL.check_declaration(spec, declared),
             "invariance_ok": not any(f["property"] == "invariance" for f in out),
             "responsiveness_ok": not any(f["property"] == "responsiveness" for f in out)}
 
@@ -560,6 +561,9 @@ def render_check(chk: dict) -> list:
     for f in chk["findings"]:
         L.append(f"  - [{f['property']}] {f['finding']}")
         L.append(f"      fix: {f['fix']}")
+    if chk.get("floor"):
+        from contradish import floor as FL
+        L += [""] + FL.render(chk["floor"])
     return L
 
 

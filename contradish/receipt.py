@@ -349,8 +349,9 @@ def check(receipt: dict, opening_digest: Optional[str] = None) -> dict:
     again = derive(body["opening"]["policy"], body["opening"]["authority"], _case(body), body["system_decision"])
     if again != body["derived"]:
         problems.append("what the receipt asserts is not what its own record warrants")
+    from contradish import floor as FL
     return {"ok": not problems, "problems": problems, "warnings": warnings, "verdict": again["verdict"],
-            "summary": again["summary"]}
+            "summary": again["summary"], "floor": FL.check(body["opening"]["authority"], keys_required=True)}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
