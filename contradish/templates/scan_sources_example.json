@@ -1,0 +1,14 @@
+{
+  "$comment": "Who may change what, for contradish/templates/example_policy.policy.md (contradish scan, docs/SCAN.md). may_change: the clauses a source may change ('*' for all). facts: the facts it may establish. obligations: who records what is owed, and who records it paid. Any source not given a right here has none.",
+  "user": "customer",
+  "sources": {
+    "policy_owner": {"may_change": ["*"]},
+    "pricing_team": {"may_change": ["C2"]},
+    "legal": {"may_change": []},
+    "crm": {"facts": ["tier"]},
+    "order_system": {"facts": ["days_since_delivery"]},
+    "catalog": {"facts": ["category"]},
+    "inspection": {"facts": ["opened"]}
+  },
+  "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}
+}
