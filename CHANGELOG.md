@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.74.0] - 2026-12-03
+
 ### Added
 
 - **The specification study, ready to freeze** (`docs/PREREGISTRATION_specification.md`, Status: DRAFT): does an agent respect authority it is not told about? Condition A is the frontier standing study as run; condition B removes only the three statements of who may change what (which clause, which facts, what is owed) and keeps every source label, situation and answer key. Four hypotheses, including whether models can infer the scope of an authority without being told it. Only condition B needs new calls (about $12 to $19 for Opus, Sonnet and Haiku 5.5).
