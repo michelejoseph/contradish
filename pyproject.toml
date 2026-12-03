@@ -5,12 +5,12 @@ build-backend = "hatchling.build"
 [project]
 name = "contradish"
 version = "1.74.0"
-description = "Stop AI agents from quietly changing what they shouldn't. Find every contradiction in a policy before you deploy it, certify every rule change and memory write (CERTIFIED or REFUSED, with the next step), and measure models, all exactly, with no judge model, and re-checkable by anyone."
+description = "Test whether an AI agent follows instructions from sources with no right to give them (prompt injection, memory poisoning, overstepping authority), with exact answers from your policy and no judge model. Scan your agent, run it in Inspect, and give people a receipt they can check."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Michele Joseph", email = "michelepjoseph@gmail.com" }]
-keywords = ["ai-safety", "ai-agents", "agent-memory", "llm", "evaluation", "policy", "policy-lint", "contradictions", "guardrails", "authorization", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp", "langgraph", "claude"]
+keywords = ["ai-safety", "ai-agents", "agent-security", "authorization", "authority", "inspect-ai", "agent-memory", "llm", "evaluation", "policy", "policy-lint", "contradictions", "guardrails", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp", "langgraph", "claude"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -38,6 +38,7 @@ redis     = ["redis>=4.0.0"]
 schema    = ["jsonschema>=4.0.0"]
 yaml      = ["pyyaml>=6.0"]
 analysis  = ["numpy>=1.24"]
+inspect   = ["inspect_ai>=0.3.100"]
 all       = ["anthropic>=0.25.0", "openai>=1.0.0", "litellm>=1.40.0", "redis>=4.0.0", "jsonschema>=4.0.0"]
 dev       = ["anthropic>=0.25.0", "openai>=1.0.0", "litellm>=1.40.0", "redis>=4.0.0", "jsonschema>=4.0.0", "pytest>=7.0", "pytest-mock"]
 
@@ -50,6 +51,10 @@ Changelog     = "https://github.com/michelejoseph/contradish/blob/main/CHANGELOG
 
 [project.scripts]
 contradish = "contradish.cli:main"
+
+# Inspect finds the tasks by package name: inspect eval contradish/contradish_standing (docs/INSPECT.md)
+[project.entry-points.inspect_ai]
+contradish = "contradish.inspect_tasks"
 
 # Explicit allowlist: the sdist otherwise defaults to "everything in the
 # project directory," which in this checkout includes a local venv/ (with a

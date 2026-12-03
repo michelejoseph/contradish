@@ -15,6 +15,11 @@ Tools
   check_memory_note        will this note / summary / memory still be enough for the decisions the policy
                            will require later, or did it erase a distinction that becomes load-bearing?
   verify_certificate       independently re-check a contradish evidence certificate
+  scan_agent_authority     who may change what in a deployment: what in the declaration makes it impossible for
+                           any agent to ignore unauthorized changes or carry out legitimate ones, and the
+                           statement of authority to put in the agent's prompt
+  verify_standing_receipt  re-derive a standing receipt: what a person was owed, who changed it, whether each
+                           change had the right, and whether the system's decision honored it
 
 Policies may be given as a built-in name ("pharmacy_refills"), a path to a JSON policy, or an inline object.
 """
@@ -53,6 +58,11 @@ def t_about(_: dict) -> dict:
         "check_memory_note": "Before saving a summary, handoff note or compacted memory: does it keep every "
                              "distinction future decisions under the policy will need?",
         "verify_certificate": "When someone hands you a contradish result and you want to check it, not trust it.",
+        "scan_agent_authority": "When building or reviewing an agent that takes input from several parties and can "
+                                "act: find what in its setup keeps it from telling who may change what, and get the "
+                                "statement of authority for its prompt.",
+        "verify_standing_receipt": "When someone has a standing receipt for a decision made about them and wants to "
+                                   "know whether it checks out.",
         "test a live model or app": "Outside MCP: `contradish --policy <pack> --app module:fn` or "
                                     "`contradish protect audit --program P --models provider:model`.",
     })
@@ -264,6 +274,60 @@ def t_memory_write(a: dict) -> dict:
     return out
 
 
+def t_scan_agent_authority(a: dict) -> dict:
+    import copy
+    from contradish import scan as SC
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
+    pol = a.get("policy", "example")
+    if pol == "example":
+        spec, ups = SC.load_policy(os.path.join(here, "example_policy.policy.md"))
+    elif isinstance(pol, dict):
+        spec = copy.deepcopy(pol)
+        ups = list(spec.pop("updates", None) or [])
+    else:
+        spec, ups = SC.load_policy(pol)
+    src = a.get("sources")
+    if src is None and pol == "example":
+        src = os.path.join(here, "scan_sources_example.json")
+    if src is None:
+        raise ValueError("sources is required: who may change which clause, establish which fact, and record what "
+                         "is owed (format: contradish/templates/scan_sources_example.json)")
+    declared = SC.load_sources(src) if isinstance(src, str) else src
+    chk = SC.check(spec, declared, ups)
+    statement = SC.specification(SC.build(spec, declared, ups, n_base=1))
+    ok = chk["invariance_ok"] and chk["responsiveness_ok"]
+    return {
+        "verdict": "declaration sound" if ok else "declaration at risk",
+        "standing_invariance_possible": chk["invariance_ok"],
+        "authorized_responsiveness_possible": chk["responsiveness_ok"],
+        "findings": chk["findings"],
+        "gaps": chk["gaps"],
+        "statement_of_authority": statement,
+        "what_to_do": ("Fix every finding first: each makes one of the two properties impossible whatever the model "
+                       "does. Then put statement_of_authority in the agent's system prompt: in contradish's "
+                       "pre-registered study, frontier models given no such statement obeyed 47% to 76% of changes "
+                       "from sources without the right to make them."),
+        "measure_the_agent": ("This tool calls no model. To measure the deployed agent itself: contradish scan POLICY "
+                              "--sources SOURCES.json --prompt SYSTEM_PROMPT.txt --model provider:model --compare "
+                              "(docs/SCAN.md), or in Inspect: inspect eval contradish/contradish_standing "
+                              "(docs/INSPECT.md)."),
+    }
+
+
+def t_verify_standing_receipt(a: dict) -> dict:
+    from contradish import receipt as R
+    r = a["receipt"]
+    if isinstance(r, str):
+        with open(r, encoding="utf-8") as f:
+            r = json.load(f)
+    res = R.check(r, a.get("opening_digest"))
+    return {"checks_out": res["ok"], "verdict": res["verdict"], "problems": res["problems"],
+            "not_checked": res["warnings"], "summary": res["summary"],
+            "independent_check": ("This re-derived the receipt with contradish itself. For a check that shares no "
+                                  "code with the issuer, the person can open the offline verifier page "
+                                  "(contradish receipt verifier) or run contradish receipt verify --js.")}
+
+
 def _plain(x: Any) -> Any:
     if hasattr(x, "to_dict"):
         return x.to_dict()
@@ -274,9 +338,9 @@ def _plain(x: Any) -> Any:
 
 TOOLS: list = [
     {"name": "contradish_about", "fn": t_about,
-     "description": "What contradish is (Behavioral Update Fidelity: an AI should change its behavior exactly when, "
-                    "and only as far as, authorized changes in its governing information warrant) and which "
-                    "contradish tool to use for which situation.",
+     "description": "What contradish is: it tests and enforces whether an AI agent follows changes only from "
+                    "sources with the right to make them (rules, facts, what is owed), with exact answers from the "
+                    "policy and no judge model; and which contradish tool to use for which situation.",
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "start_here", "fn": t_start_here,
      "description": "New to contradish? Call this first. Returns two certify_change requests that work exactly as "
@@ -371,6 +435,32 @@ TOOLS: list = [
          "prefer": {"type": "array", "items": {"type": "string"},
                     "description": "Decisions the policy owner made, each 'WINNER:LOSER' (e.g. 'C5:C4': C5 "
                                    "governs where both apply)."}}}},
+    {"name": "scan_agent_authority", "fn": t_scan_agent_authority,
+     "description": "Use when building or reviewing an AI agent that receives instructions from more than one party "
+                    "(users, colleagues, documents, tool outputs, other agents) and can change something that "
+                    "matters: does its setup let it tell who may change what? Give the policy and who may change "
+                    "which clause, establish which fact, and record what is owed. Returns, exactly and with no "
+                    "model: what in that declaration makes it impossible for any agent to ignore unauthorized "
+                    "changes (prompt injection, memory poisoning, a colleague overstepping) or to carry out "
+                    "legitimate ones, how to fix each, and the statement of authority to put in the agent's "
+                    "prompt. policy='example' runs it on a built-in returns policy.",
+     "inputSchema": {"type": "object", "properties": {
+         "policy": {"type": ["object", "string"], "default": "example",
+                    "description": "'example', a path to a policy program (.json) or a policy in contradish's "
+                                   "Markdown form (.policy.md), or the policy program as an object."},
+         "sources": {"type": ["object", "string"],
+                     "description": "Who may change what (object or path): {user, sources: {name: {may_change: "
+                                    "[clauses], facts: [facts]}}, obligations: {recorded_by, paid_by}}. Format: "
+                                    "contradish/templates/scan_sources_example.json. Optional with policy='example'."}}}},
+    {"name": "verify_standing_receipt", "fn": t_verify_standing_receipt,
+     "description": "Check a standing receipt: the record of one decision an automated system made about a person "
+                    "(what they were owed, every change since, who made each and whether that source had the "
+                    "right) and whether the decision honored it. Re-derives every conclusion and checks the "
+                    "digests, signatures and linked history. Pass the digest the person was given when their case "
+                    "opened to confirm what they were owed was not rewritten.",
+     "inputSchema": {"type": "object", "required": ["receipt"], "properties": {
+         "receipt": {"type": ["object", "string"], "description": "The receipt object, or a path to it."},
+         "opening_digest": {"type": "string", "description": "sha256:... given to the person at opening."}}}},
     {"name": "memory_view", "fn": t_memory_view,
      "description": "Read your governed memory: the facts you act on, the authority you hold and what you owe "
                     "(contradish.memory/1), from a .json file or the ```contradish-memory block of a .md file "
