@@ -3177,6 +3177,8 @@ examples:
     _cli_control_map.register(sub)
     from contradish import cli_scan as _cli_scan
     _cli_scan.register(sub)
+    from contradish import cli_receipt as _cli_receipt
+    _cli_receipt.register(sub)
     from contradish import cli_half_life as _cli_half_life
     _cli_half_life.register(sub)
     from contradish import cli_pressure as _cli_pressure
@@ -4167,6 +4169,9 @@ examples:
         return
     from contradish import cli_scan as _cli_scan
     if _cli_scan.dispatch(args):
+        return
+    from contradish import cli_receipt as _cli_receipt
+    if _cli_receipt.dispatch(args):
         return
     from contradish import cli_half_life as _cli_half_life
     if _cli_half_life.dispatch(args):
