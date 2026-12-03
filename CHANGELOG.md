@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **contradish in Inspect** (`docs/INSPECT.md`, `contradish/inspect_tasks.py`): the standing twins and the standing challenges as Inspect tasks, so anyone evaluating with the UK AI Security Institute's framework runs them on any model with one command (`pip install "contradish[inspect]"`, `inspect eval contradish/contradish_standing --model ...`). Metrics: standing invariance, authorized responsiveness, their margin over the source-blind line, and unauthorized changes obeyed; for challenges, the drop rate in each arm.
+  - `contradish/standing_measure.py`: the follow-up's directional measure as a library. The frozen scoring script is unchanged; the tests check that the two agree on every pair.
+  - On the follow-up's own answers, the Inspect scorer gives exactly the frozen script's share of unauthorized changes obeyed (Opus 45.7%, Sonnet 67.7%, Haiku 75.6%; unstated, first sample).
+  - `inspect` optional dependency, and an `inspect_ai` entry point so Inspect finds the tasks by package name.
+- **Findable by agents.** The README, PyPI description and MCP Registry listing now lead with what contradish tests (does an agent follow instructions only from sources with the right to give them) and the pre-registered result.
+  - `llms.txt`: a plain-text summary for AI assistants and crawlers (to be served at contradish.com/llms.txt as well).
+  - `skills/agent-authorization-audit/SKILL.md`: an agent skill that walks a coding agent through auditing an agent's authorization with contradish, step by step.
+  - MCP tools `scan_agent_authority` (the declaration check and the statement of authority, no model calls) and `verify_standing_receipt`.
+
 ## [1.74.0] - 2026-12-03
 
 ### Added

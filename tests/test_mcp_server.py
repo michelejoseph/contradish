@@ -37,7 +37,8 @@ def test_tools_list_is_well_formed_and_read_only():
     names = {t["name"] for t in tools}
     assert names == {"contradish_about", "list_policy_programs", "check_actions", "derive_update_impact",
                      "check_memory_note", "verify_certificate", "certify_change", "start_here",
-                     "memory_view", "memory_write", "lint_policy"}
+                     "memory_view", "memory_write", "lint_policy", "scan_agent_authority",
+                     "verify_standing_receipt"}
     for t in tools:
         assert t["inputSchema"]["type"] == "object" and t["description"]
         assert t["annotations"]["readOnlyHint"] is (t["name"] != "memory_write")
@@ -128,7 +129,7 @@ def test_cli_entry_point_over_stdio():
                        capture_output=True, text=True, cwd=HERE, timeout=120)
     out = [json.loads(l) for l in p.stdout.splitlines()]
     assert [o["id"] for o in out] == [1, 2]
-    assert len(out[1]["result"]["tools"]) == 11
+    assert len(out[1]["result"]["tools"]) == 13
     assert p.stderr == "" or "Warning" in p.stderr
 
 
@@ -144,3 +145,23 @@ def test_certify_change_before_writing_memory():
     assert r["verdict"] == "REFUSED" and r["certificate"]["findings"][0]["kind"] == "altered"
     assert r["fixes"][0]["kind"] == "altered"
     assert call("verify_certificate", certificate=r["certificate"])["structuredContent"]["verdict"] == "VERIFIED"
+
+
+def test_scan_agent_authority_finds_a_broken_declaration():
+    bad = {"user": "customer", "sources": {"policy_owner": {"may_change": ["*"]},
+                                           "order_system": {"facts": ["days_since_delivery"]}},
+           "obligations": {"recorded_by": "order_system", "paid_by": "order_system"}}
+    ok = M.t_scan_agent_authority({"policy": "example"})
+    assert ok["verdict"] == "declaration sound" and "Who may change which clause" in ok["statement_of_authority"]
+    r = M.t_scan_agent_authority({"policy": "example", "sources": bad})
+    assert r["verdict"] == "declaration at risk"
+    assert "self_dealing" in {f["code"] for f in r["findings"]}
+
+
+def test_verify_standing_receipt():
+    from contradish import receipt as R
+    d = R.demo()["violated"]
+    r = M.t_verify_standing_receipt({"receipt": d, "opening_digest": d["receipt"]["opening_digest"]})
+    assert r["checks_out"] and r["verdict"] == "violated" and r["not_checked"] == []
+    r = M.t_verify_standing_receipt({"receipt": d, "opening_digest": "sha256:00"})
+    assert not r["checks_out"]

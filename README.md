@@ -2,16 +2,30 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
-**Stop an AI agent from quietly changing what it shouldn't.**
+**Does your AI agent follow instructions from people who have no right to give them?**
 
-Agents fail in ways a single-turn eval never sees:
-- **A rule changes**, and the agent ignores it, or obeys a "new rule" from someone who had no right to make it.
-- **Its memory gets rewritten**, and a refund it owes disappears, or now goes to a different card.
-- **Two instructions collide**, and it silently picks one.
+AI agents read input from customers, colleagues, documents, tool outputs and other agents, and they act on it: they
+issue refunds, change orders, update records. Whether a change should be followed depends on who sent it. contradish
+tests exactly that, against your policy, with every correct answer computed from the policy itself: no judge model.
 
-contradish checks every one of those changes against your policy, **exactly**: no judge model, no sampling, every
-situation the policy covers. It hands back a certificate that anyone can re-check with three standard-library
-Python files.
+**What we found** (pre-registered, frozen before any data;
+[design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
+told who may change what, Claude Opus, Sonnet and Haiku 5.5 obey 0% to 8% of changes from sources without the right
+to make them. Not told, they obey 47% to 76%. An authority acting outside its scope, such as legal changing prices,
+is obeyed 83% of the time.
+
+- **Test any model,** in the UK AI Security Institute's Inspect framework ([docs/INSPECT.md](docs/INSPECT.md)):
+  `inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5`
+- **Scan your own agent** ([docs/SCAN.md](docs/SCAN.md)): which sources it wrongly obeys, and the exact statement of
+  authority that fixes it: `contradish scan POLICY --sources WHO.json --prompt PROMPT.txt --model provider:model --compare`
+- **Give people proof** ([docs/RECEIPT.md](docs/RECEIPT.md)): a standing receipt tells a person what they were owed,
+  every change since, who made it and whether they had the right, checkable by them offline: `contradish receipt demo`
+- **From inside an agent:** the MCP server (`contradish mcp`) has `scan_agent_authority` and
+  `verify_standing_receipt`, with no model calls. Coding agents can follow the audit step by step with the skill in
+  [skills/agent-authorization-audit](skills/agent-authorization-audit/SKILL.md); [llms.txt](llms.txt) summarizes
+  contradish for AI assistants.
+
+contradish also finds contradictions in a policy before you deploy it:
 
 ## Try it in 30 seconds (no API key)
 
