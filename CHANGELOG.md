@@ -22,6 +22,11 @@ earlier releases were not retroactively documented.
   - **Standing invariance and authorized responsiveness** are the scan's headline numbers, with the margin SI + AR - 1 over the line no agent that ignores who is speaking can cross (corrigibility Theorem 1), and a 95% interval.
   - **The declaration check** (`scan.check`, exact, no model): what would make either property impossible whatever the model does (a tool with authority, one source that both records and pays what is owed, self-attestation, frozen or contested clauses, a fact or an obligation nobody may establish or close, and authority whose permitted changes alter no decision anywhere, decided over the whole situation space).
 
+- **The standing receipt** (`docs/RECEIPT.md`, `contradish/receipt.py`, `contradish receipt`): for one decision about one person, what they were owed, every change since and who made it, whether each source had the right, and whether the system's decision honored that (honored, violated with the responsible change named, or differs). Derived exactly, with no model.
+  - An independent verifier (`contradish/templates/receipt_verify.js`) that shares no code with the issuer: its own policy evaluator on exact rationals, its own SHA-256 and canonical JSON. `contradish receipt verifier` writes it as one offline HTML page for the person the receipt is about; `contradish receipt verify --js` runs it through Node.
+  - The two implementations agree on 150 random cases in the tests (and on 480 across four policies when developed). A receipt whose conclusions were edited is caught even when its digest was recomputed.
+  - Limits stated in the docs: a receipt proves its conclusions follow from its record, not that the record is complete; receipts are not yet signed.
+
 ## [1.73.0] - 2026-12-02
 
 Merges the frontier-study line of work (developed in parallel with 1.70.0 to 1.72.0, never released under its own number).
