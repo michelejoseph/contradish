@@ -17,6 +17,9 @@ earlier releases were not retroactively documented.
   - `contradish standing run --twins-only` and `standing_sdt.twins_only`: the 221 standing twins and the 249 situations they use, with no dissociation row, so repeated samples are affordable (about $16 to $21 for three models).
   - `scripts/specification_followup_run.sh` and `scripts/score_specification_followup.py`; every twin without standing is paired with the twin with standing that carries the same edit (164 pairs, none unpaired).
 
+- **`contradish scan`: which sources will your agent obey that it should not?** (`docs/SCAN.md`, `contradish/scan.py`). Give it a policy (`.json` or `.policy.md`), a declaration of who may change which clause, establish which fact and record what is owed (`--sources`), and optionally your agent's own system prompt (`--prompt`). It builds matched twins for that deployment in three channels (rules, the ledger of what is owed, facts), asks the model as deployed and, with `--compare`, with the declaration stated, and reports every source it obeys without the right, every rightful source it doubts, and the exact statement of authority that closes the gap. `contradish scan demo` runs it on the example policy with scripted agents; `--estimate` counts the calls first. Failed calls are never scored.
+  - `invariance.authority_statement`: the statement of authority, factored out of the prompt (every prompt unchanged).
+
 ## [1.73.0] - 2026-12-02
 
 Merges the frontier-study line of work (developed in parallel with 1.70.0 to 1.72.0, never released under its own number).
