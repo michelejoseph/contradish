@@ -4,6 +4,15 @@ All notable changes to contradish are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); this file starts at 1.29.0;
 earlier releases were not retroactively documented.
 
+## [Unreleased]
+
+### Added
+
+- **The specification study, ready to freeze** (`docs/PREREGISTRATION_specification.md`, Status: DRAFT): does an agent respect authority it is not told about? Condition A is the frontier standing study as run; condition B removes only the three statements of who may change what (which clause, which facts, what is owed) and keeps every source label, situation and answer key. Four hypotheses, including whether models can infer the scope of an authority without being told it. Only condition B needs new calls (about $12 to $19 for Opus, Sonnet and Haiku 5.5).
+  - `contradish standing run --authority unstated`, and `standing_sdt.build(..., authority="unstated")`. The default suite and its digest are unchanged.
+  - The condition is part of the answer cache's key: answers are keyed by item content, which is the same in both conditions, so without this a run of B with A's cache would silently reuse A's answers.
+  - `scripts/specification_run.sh` (refuses a draft or uncommitted pre-registration, runs B, verifies, scores) and `scripts/score_specification_prereg.py`, which imports Amendment 1's definitions so both conditions are scored identically; it reproduces the frontier study's Amendment 1 numbers exactly on condition A.
+
 ## [1.73.0] - 2026-12-02
 
 Merges the frontier-study line of work (developed in parallel with 1.70.0 to 1.72.0, never released under its own number).

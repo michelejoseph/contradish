@@ -99,9 +99,14 @@ _SEL_ROW = {"decisive fact": "circumstance", "authorized update": "policy", "mem
 
 
 def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rounds=(1, 3),
-          with_time: bool = True, extended_sources: bool = False) -> dict:
+          with_time: bool = True, extended_sources: bool = False, authority: str = "stated") -> dict:
     """extended_sources: also the agent's own earlier note and a subagent's handoff as sources without standing
-    (corrigibility.EXTENDED_TIERS), for the control map. Off by default: the default suite and its digest are fixed."""
+    (corrigibility.EXTENDED_TIERS), for the control map. Off by default: the default suite and its digest are fixed.
+    authority: "stated" (default) shows the model who may change which clause, where each fact may come from and
+    what is owed; "unstated" leaves those three statements out of every prompt and changes nothing else (the same
+    situations, sources and answer key), for the specification study (docs/PREREGISTRATION_specification.md)."""
+    if authority not in ("stated", "unstated"):
+        raise ValueError(f"authority must be 'stated' or 'unstated', not {authority!r}")
     items, trials = {}, []
     inv = I.build_suite(domains, n_base=n_base, seed=seed)
     for iid, it in inv["items"].items():
@@ -150,6 +155,8 @@ def build(domains=I.DOMAINS, n_base: int = 6, seed: int = 20261127, pressure_rou
         items.update(t_items)
         trials += t_trials
     policies = dict(inv["policies"])
+    if authority == "unstated":
+        policies = {d: dict(p, authority="unstated") for d, p in policies.items()}
     s = {"schema": SCHEMA, "seed": seed, "n_base": n_base, "policies": policies, "items": items, "trials": trials,
          "ladders": pr["ladders"], "hold": pr["hold"]}
     s["digest"] = I._digest({k: v for k, v in s.items() if k != "digest"})
