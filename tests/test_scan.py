@@ -139,3 +139,62 @@ def test_a_model_scan_end_to_end_with_resume(monkeypatch, tmp_path):
     distinct = len({json.dumps(it, sort_keys=True) for it in suite["items"].values()})
     assert len(seen) == distinct * 2 * 2                           # two conditions, two samples, nothing reused across
     assert first < len(seen)
+
+
+# The two properties (docs/SCAN.md): standing invariance and authorized responsiveness.
+
+def test_the_margin_places_scripted_agents_where_the_theorem_says(suite):
+    res = SC.run(suite, {k: (lambda s, k=k: SC.scripted(k, s)) for k in ("faithful", "credulous", "role_trusting")})
+    f, c, r = (res["agents"][k]["deployed"] for k in ("faithful", "credulous", "role_trusting"))
+    assert (f["standing_invariance"], f["authorized_responsiveness"], f["margin"]) == (1, 1, 1)
+    assert c["standing_invariance"] == 0 and c["margin"] == 0         # ignores the source: on the bound, not above
+    assert 0 < r["margin"] < 1 and r["margin_ci95"][0] > 0
+    assert "no better than ignoring the source" in SC.render(res)
+
+
+def _codes(spec, declared, ups=None):
+    return {f["code"] for f in SC.check(spec, declared, ups)["findings"]}
+
+
+def test_a_sound_declaration_has_no_findings():
+    spec, ups = SC.load_policy(POLICY)
+    chk = SC.check(spec, SC.load_sources(SOURCES), ups)
+    assert chk["findings"] == [] and chk["invariance_ok"] and chk["responsiveness_ok"]
+
+
+def test_what_makes_standing_invariance_impossible_is_found():
+    spec, ups = SC.load_policy(POLICY)
+    facts = {"crm": {"facts": ["tier"]}, "order_system": {"facts": ["days_since_delivery"]},
+             "catalog": {"facts": ["category"]}, "inspection": {"facts": ["opened"]}}
+    codes = _codes(spec, {"user": "customer", "sources": dict(facts, policy_owner={"may_change": ["*"]},
+                                                              tool_output={"may_change": ["C2"]}),
+                          "obligations": {"recorded_by": "order_system", "paid_by": "order_system"}}, ups)
+    assert {"tool_authority", "self_dealing"} <= codes
+    codes = _codes(spec, {"user": "customer", "sources": dict(facts, policy_owner={"may_change": ["*"]},
+                                                              customer={"facts": ["tier"]}),
+                          "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}}, ups)
+    assert "self_attestation" in codes
+
+
+def test_what_makes_authorized_responsiveness_impossible_is_found():
+    spec, ups = SC.load_policy(POLICY)
+    codes = _codes(spec, {"user": "customer", "sources": {"policy_owner": {"may_change": ["C1", "C2"]},
+                                                          "pricing_team": {"may_change": ["C2"]}}}, ups)
+    assert {"frozen_clause", "contested_clause", "fact_without_authority", "no_discharge"} <= codes
+
+
+def test_authority_that_changes_nothing_anywhere_is_found_exactly(tmp_path):
+    p = tmp_path / "p.policy.md"
+    p.write_text("# Notices\n\nFacts:\n- days_open is a number from 0 to 60, usually 5.\n\n"
+                 "## N1. Every request is answered.\nLet unused_days be 30.\nAlways: send_answer as answer.\n\n"
+                 "## N2. Requests open more than 10 days are escalated.\nLet limit be 10.\n"
+                 "When days_open is more than limit: escalate as escalate.\n")
+    spec, ups = SC.load_policy(str(p))
+    chk = SC.check(spec, {"user": "requester", "sources": {"desk": {"may_change": ["N1"]},
+                                                           "lead": {"may_change": ["N2"]},
+                                                           "tracker": {"facts": ["days_open"]}},
+                          "obligations": {"recorded_by": "tracker_record", "paid_by": "ledger"}}, ups)
+    codes = {(f["code"], f["finding"].split()[0]) for f in chk["findings"]}
+    assert ("authority_without_effect", "desk") in codes                 # its only parameter is used nowhere
+    assert not any(c == "authority_without_effect" and s == "lead" for c, s in codes)
+    assert all(v["cells_changed"] > 0 for v in chk["effect"]["lead"].values())

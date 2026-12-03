@@ -67,8 +67,9 @@ def dispatch(args) -> bool:
         n = len(suite["items"])
         print(f"{len(suite['pairs'])} twins on {n} prompts: {n * args.samples * conds} calls per model "
               f"({args.samples} sample(s), {conds} condition(s)); distinct prompts are asked once per sample.")
+        print("\n" + "\n".join(SC.render_check(suite["check"])))
         if suite["gaps"]:
-            print("\n".join("  - " + g for g in suite["gaps"]))
+            print("\n".join("  - [assumed] " + g for g in suite["gaps"]))
         if not models and not args.estimate:
             print("Add --model provider:model to run it, or try `contradish scan demo`.")
         return True
