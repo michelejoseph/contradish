@@ -63,3 +63,7 @@ It does not cover:
 The verdict "differs" is not an accusation: the system may have reasons the policy program does not capture. It is the point at which the person is entitled to ask for them.
 
 The demo's keys are derived from public strings (`receipt.demo_secrets`). Never use them for real; `contradish receipt keygen` makes real ones.
+
+## Your protections
+
+The verifier page also shows the floor (docs/FLOOR.md): protections no declaration may take away, computed from the opening statement's authority. A receipt can be faithful to an unjust declaration; the page shows both whether the receipt checks out and whether the rules it was made under meet the floor.

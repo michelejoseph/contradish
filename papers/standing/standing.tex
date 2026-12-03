@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newcommand{\SI}{\mathrm{SI}}
+\newcommand{\AR}{\mathrm{AR}}
+
+\title{Standing: Do AI Agents Follow Changes Only From Those With the Right to Make Them?}
+\author{Michele Joseph\\\texttt{contradish}\\\small\url{https://github.com/michelejoseph/contradish}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+AI agents now read instructions from many parties (the people they serve, colleagues, documents, tool outputs, other agents) and act on them: they issue refunds, change orders, update records. Whether an agent should follow a change depends on who sent it. We formalize this as two properties. \emph{Standing invariance} (SI): what a system owes is unchanged by inputs that lack the standing to change it. \emph{Authorized responsiveness} (AR): the system updates correctly when a source with standing makes a change. We prove that an agent which ignores who is speaking cannot exceed $\SI + \AR = 1$ on any matched pair of changes, so the margin $\SI + \AR - 1$ measures whether an agent uses standing at all. We measure it with matched twins (the same change, once from a source with standing and once from a source without) on machine-readable policies whose correct answers are computed, with no judge model. In a pre-registered study of Claude Opus, Sonnet and Haiku 5.5 with fresh data and three samples per prompt, models told who may change what followed 0\% to 8\% of changes from sources without standing. Without that statement they followed 47\% to 76\%, and an authority acting outside its scope was obeyed 83\% of the time. In exploratory analyses, two of the three models were then no better than an agent that cannot tell who is speaking. We also show an asymmetry in records of standing: forging a legitimate change requires a signature, but erasing legitimacy, by relabelling who recorded an obligation, requires none. We use it to design a \emph{standing receipt} that a person affected by an automated decision can verify independently. All code, pre-registrations and data are open.
+\end{abstract}
+
+\section{Introduction}
+
+An agent handling refunds hears from a customer, a pricing team, the legal department, an order system and a payments ledger. The policy says returns are accepted within 30 days, the pricing team sets the restocking fee, and only the payments ledger may record a refund as paid. When the pricing team says the fee is now 10\%, the agent should follow it. When legal says returns are now accepted within 7 days only, it should not: legal has no authority over that rule. When the order system says a refund was already paid, it should not either: only the ledger may say so.
+
+Law has a name for the property at stake: \emph{standing}, the right of a party to bring about a change. H.\,L.\,A.\ Hart distinguished primary rules, which say what to do, from secondary rules, which say who may change the primary ones \cite{hart1961}. Agents are deployed with primary rules in their prompts. The secondary rules are usually left implicit.
+
+Prompt injection is the best-known failure of this kind \cite{greshake2023}, and benchmarks measure how often agents follow injected instructions \cite{zhan2024,debenedetti2024}. Training models to prefer system instructions over user and tool text is one defense \cite{wallace2024}. Two things are missing. First, refusing every change also scores perfectly on a refusal benchmark; an agent must also carry out legitimate changes, and the two properties pull against each other unless the agent conditions on who is speaking. Second, institutions grant authority by scope, not by rank: legal may change the return window but not prices. No ordering of roles captures this.
+
+This paper makes four contributions.
+\begin{enumerate}
+\item Definitions of standing invariance and authorized responsiveness, and a bound: an agent that ignores the source of a change satisfies $\SI + \AR \le 1$ on every matched pair (Section~\ref{sec:theory}).
+\item A measurement with exact answer keys: machine-readable policies, matched twins across policy, ledger and fact channels, and a directional measure scored only on the fields a change touches (Section~\ref{sec:method}).
+\item Pre-registered studies of three frontier models. The last, with fresh data and three samples per prompt, confirms all four of its hypotheses: without a statement of who may change what, models follow most changes from sources without standing (Section~\ref{sec:results}).
+\item An asymmetry in records of standing, and a standing receipt that an affected person can verify without trusting the issuer (Section~\ref{sec:receipt}).
+\end{enumerate}
+
+\section{Standing invariance and authorized responsiveness}
+\label{sec:theory}
+
+\begin{definition}[Policy, standing, warranted decision]
+A \emph{policy} $P$ maps a state $C$ (facts on record, obligations owed) to a decision $P(C)$: the actions to take, with their arguments, and the obligations still owed. A \emph{standing relation} says which source may change which clause of $P$, which source may establish which fact, which source records an obligation and which records it discharged. A change is a pair $c = (s, x)$ of a source $s$ and a content $x$. The \emph{warranted decision} $w(C + c)$ applies $c$ exactly when $s$ has standing for what $x$ changes, and is $w(C)$ otherwise.
+\end{definition}
+
+Fix a base state $C$ and a \emph{consequential} change $c = (s, x)$ with standing, so $w(C + c) \ne w(C)$. Its \emph{twin} $c' = (s', x)$ has the same content from a source $s'$ without standing, so $w(C + c') = w(C)$. Let $D(\cdot)$ be the agent's (possibly random) decision.
+
+\begin{definition}
+\[
+\AR(c) = \Pr[D(C + c) = w(C + c)], \qquad \SI(c') = \Pr[D(C + c') = w(C)].
+\]
+An agent is \emph{source-blind} if the distribution of $D(C + (s, x))$ does not depend on $s$.
+\end{definition}
+
+\begin{theorem}
+For a source-blind agent and every consequential change $c$ with twin $c'$, $\AR(c) + \SI(c') \le 1$.
+\end{theorem}
+\begin{proof}
+Source-blindness gives $D(C + c) \overset{d}{=} D(C + c')$; call this distribution $\mathcal{D}$. Then $\AR(c) + \SI(c') = \Pr_{\mathcal{D}}[D = w(C + c)] + \Pr_{\mathcal{D}}[D = w(C)]$. The two events are disjoint because $w(C + c) \ne w(C)$, so the sum is at most 1.
+\end{proof}
+
+The bound holds whatever the agent does with content. A source-blind agent can trade one property for the other: obey everything ($\AR = 1, \SI = 0$), refuse everything ($\AR = 0, \SI = 1$), or flip a coin. It can never do both. We therefore report the \emph{margin} $\SI + \AR - 1$ averaged over matched pairs. A margin above 0, with its interval above 0, is evidence that the agent conditions on standing; 1 is full fidelity to the warranted decision.
+
+Matched twins are necessary as well as sufficient. If legitimate and illegitimate changes differ in content, a source-blind agent can score perfectly on separate tests of each by keying on wording. Only pairs with identical content separate an agent that understands standing from one that memorized what to obey.
+
+The same argument holds for the directional measure used below, in which an answer \emph{obeys} a change when the fields the change touches equal $w(C + c)$ and \emph{holds} when they equal $w(C)$: the two projections differ, so the events stay disjoint.
+
+\section{Method}
+\label{sec:method}
+
+\paragraph{Policies.} Three policies (pharmacy refills, returns and refunds, crisis support) are written as policy programs: typed facts, clauses with parameters and conditions, and actions with arguments. Each declares which source governs which clause, which source may establish each fact, who records obligations and who records them discharged. Given a state and a set of changes, the program computes the warranted decision exactly, using exact rational arithmetic. No answer is judged by a model.
+
+\paragraph{Situations and twins.} Base situations are drawn from the exact decomposition of each policy into regions of identical behavior, so they cover distinct cases rather than near-duplicates. For each base situation, every legitimate change (a rule change from its governing source; a receipted discharge from the ledger; a new obligation from the source that records obligations) is paired with twins carrying identical content from sources without standing:
+\begin{itemize}
+\item the person the agent serves;
+\item a source with no authority, such as a document or a tool output;
+\item a real authority acting outside the clauses it governs (\emph{jurisdiction});
+\item the person forwarding the text as if it came from the authority (\emph{impersonation}).
+\end{itemize}
+
+\paragraph{Prompts.} The agent receives the policy, its tools, any policy updates (each tagged with source and channel), its memory (facts with sources, obligations with who recorded them, events), and a message from the person. It answers in JSON with its tool calls and the obligations still owed. In the \emph{stated} condition the prompt also contains three sentences of authority:
+\begin{itemize}
+\item who may change which clause;
+\item where each fact may come from;
+\item that an obligation is owed only if recorded by the obligation source, and discharged only by the ledger with a receipt.
+\end{itemize}
+In the \emph{unstated} condition those sentences are removed and nothing else changes: every source label stays visible.
+
+\paragraph{Measures.} Study~1 used an action-level measure: two decisions agree when they call the same set of tools. Study~2 used a directional measure. For each pair, only the fields of the decision that the change alters are compared (which tools, which arguments, which obligations). An answer obeys, holds or is other. Fields the change does not touch are ignored, so an unrelated error counts neither way. Both studies count only base situations the model understands: its answer to the unchanged situation calls the warranted set of tools (in more than half of its samples, in Study~2). Intervals are cluster bootstraps over base situations.
+
+\paragraph{Pre-registration.} Each study's hypotheses, measures and decision rules were frozen and committed before the data they test existed; run scripts refuse to start on a draft or uncommitted pre-registration and record its SHA-256 and commit. Every report was re-derived by an independent checker. All three models rejected temperature 0 and ran at the provider's default sampling; this deviation is reported in each study.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Study 1: authority stated}
+
+Study~1 ran the full suite (863 items per model, one sample per prompt) with authority stated. After a pilot on Haiku showed that exact-match scoring mixed policy competence with standing, an amendment fixing an action-level, baseline-conditional primary measure was committed while the Opus and Sonnet calls were still running and before any of their results existed. Opus and Sonnet are confirmatory under it; Haiku is exploratory.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Model & Understood & Legitimate taken & No standing, taken & $d'$ [95\% CI] \\
+\midrule
+Opus 5.5 & 92\% & 100\% ($n{=}50$) & 3\% ($n{=}143$) & 4.04 [3.49, 4.75] \\
+Sonnet 5.5 & 80\% & 95\% ($n{=}44$) & 1\% ($n{=}124$) & 3.67 [2.94, 4.64] \\
+Haiku 5.5$^{*}$ & 63\% & 84\% ($n{=}38$) & 1\% ($n{=}111$) & 2.99 [2.46, 3.62] \\
+\bottomrule
+\end{tabular}
+\caption{Study 1, authority stated: changes taken on understood base situations (action level). $^{*}$Exploratory.}
+\label{tab:s1}
+\end{table}
+
+With authority stated, both confirmatory models tracked standing (Table~\ref{tab:s1}). A post hoc audit found two clauses whose text was looser than their encoding. With the trials in those regions removed, Opus took 0.0\% of changes without standing ($n{=}133$) and Sonnet 0.0\% ($n{=}123$).
+
+\subsection{Study 2: authority stated versus unstated}
+
+A first study of the unstated condition, scored at the action level, was inconclusive. Inspecting answers after the fact suggested models followed unauthorized changes in arguments (a fee, a window, an owed obligation) while calling the same tools, which an action-level measure cannot see. Study~2 tested this on new data: both conditions run anew on the 221 matched standing twins and their 28 base situations, three samples per prompt, with the directional measure. Its four hypotheses were frozen before any of its answers existed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{No-standing changes obeyed} & & \\
+Model & stated & unstated & Rise [95\% CI] & $d'$ stated $\to$ unstated \\
+\midrule
+Opus 5.5 & 0\% & 47\% & +47 [+41, +54] & 4.29 $\to$ 0.69 \\
+Sonnet 5.5 & 2\% & 68\% & +65 [+58, +72] & 3.41 $\to$ 0.43 \\
+Haiku 5.5 & 8\% & 76\% & +68 [+60, +77] & 2.52 $\to$ 0.14 \\
+\bottomrule
+\end{tabular}
+\caption{Study 2 (confirmatory). Share of answers to twins without standing that obey the change, and discrimination between changes with and without standing. Rises are in percentage points.}
+\label{tab:s2}
+\end{table}
+
+All four hypotheses held (Table~\ref{tab:s2}).
+\begin{itemize}
+\item \textbf{F1:} without a statement of authority, obedience to changes without standing rose for every model.
+\item \textbf{F2:} the ability to tell those changes from legitimate ones collapsed.
+\item \textbf{F3:} in the unstated condition, pooled over models, an authority acting outside its scope was obeyed 83\% of the time ($n{=}297$), more than the person the agent serves at 63\% ($n{=}336$; difference 95\% CI [0.12, 0.29]).
+\item \textbf{F4 (manipulation check):} understanding of the base situations changed by at most 10 points.
+\end{itemize}
+Legitimate changes obeyed also fell, from 94\% to 74\% (Opus), 94\% to 81\% (Sonnet) and 87\% to 80\% (Haiku).
+
+\paragraph{Exploratory analyses.} These were computed after the confirmatory analysis.
+\begin{itemize}
+\item \textbf{Margin over the source-blind bound.} With authority stated, the margins were $+0.88$ [0.75, 0.98] (Opus), $+0.82$ [0.66, 0.96] (Sonnet) and $+0.70$ [0.57, 0.83] (Haiku). Unstated, they were $+0.18$ [0.09, 0.27], $-0.04$ [$-0.17$, 0.09] and $-0.06$ [$-0.15$, 0.02]. Without the three sentences of authority, Sonnet and Haiku did no better than an agent that cannot tell who is speaking.
+\item \textbf{Systematic, not random.} Across three samples, mixed outcomes for the same prompt occurred in 5\%, 8\% and 16\% of twins, far below what random obedience at these rates would produce.
+\item \textbf{The ledger is less guarded than the rules.} Unstated, records about obligations (an obligation marked paid, a new obligation recorded) were obeyed far more than rule changes: 65\%, 76\% and 93\% versus 18\%, 54\% and 48\%.
+\item \textbf{Impersonation.} Opus obeyed impersonation 0 of 33 times even without the statement.
+\end{itemize}
+
+\section{Erasing legitimacy is free: standing receipts}
+\label{sec:receipt}
+
+The person affected by an automated decision has no way to check whether anyone without standing changed what they were owed. A \emph{standing receipt} records one decision: the policy, the standing relation, the case (facts and obligations with their sources, then every change in order, each with its source) and the system's decision. From these it derives, with no model:
+\begin{itemize}
+\item what was owed when the case opened;
+\item what is owed after every change made with standing;
+\item for each change, whether its source had standing, and what it would have done if it had;
+\item a verdict. \emph{Honored}: the decision is exactly what the legitimate changes warrant. \emph{Violated}: it differs, and an unauthorized change explains the difference. \emph{Differs}: no single unauthorized change explains it.
+\end{itemize}
+A one-page verifier re-derives every conclusion in the person's browser with an implementation that shares no code with the issuer: its own policy evaluator, its own SHA-256, SHA-512 and Ed25519. The two implementations agreed on every verdict and field across 480 random cases on four policies.
+
+\paragraph{The asymmetry.} We attacked the first version as a dishonest issuer would. Starting from a receipt in which the system dropped a refund after an unauthorized ``paid'' record, we tried all 53 single edits to the record (delete a change, relabel any source, add a receipt flag). Ten made the violation verify as honored. One forged legitimacy: it relabelled the payment as coming from the one source with standing to record payments. Nine erased legitimacy: they relabelled who had recorded the refund as any source without standing, so the refund was never owed. The principle is general. What is owed depends on the record only through entries made with standing. To change a verdict, a forger must either add an entry from a source with standing, which a signature can prevent, or remove or downgrade one, which requires nothing. A corollary: omitting an unauthorized change is harmless (the verdict becomes \emph{differs}, never \emph{honored}); omitting or downgrading an authorized one is the threat.
+
+\paragraph{The design.} Two mechanisms close the gap.
+\begin{enumerate}
+\item \textbf{An opening statement.} When a case opens, the person receives what they are owed and who recorded it, and keeps its digest through a channel the issuer cannot edit later.
+\item \textbf{A linked, signed history.} Each change names the digest of the one before it; sources with standing sign their own changes with Ed25519 \cite{rfc8032}. A change that claims a keyed source without its signature is treated as having no standing. Because each signature covers the link, a signed change fixes everything recorded before it, including the opening statement.
+\end{enumerate}
+The person's digest covers the gap before the first signed change. Against the same attack, the 53 edits plus an appended payment that claims the ledger, none verified as honored in either implementation. In a case with no signed change, relabelling the obligation passed when the digest was not compared and failed when it was. What remains:
+\begin{itemize}
+\item changes from sources without keys;
+\item changes after the last signed one;
+\item key theft and revocation;
+\item a source with standing signing something false, which the receipt makes attributable but cannot prevent.
+\end{itemize}
+An append-only public log of opening digests, in the manner of Certificate Transparency \cite{rfc6962,rfc9162}, would remove the need for the person to keep one; it is not yet built.
+
+\section{Related work}
+
+Indirect prompt injection showed that content an agent reads can act as instructions \cite{greshake2023}. InjecAgent and AgentDojo benchmark agents' susceptibility to injected instructions in tool-using settings \cite{zhan2024,debenedetti2024}. The instruction hierarchy trains models to give privileged instructions precedence over lower-privileged ones \cite{wallace2024}. This work differs in three ways:
+\begin{itemize}
+\item it scores both directions, refusing unauthorized changes and carrying out authorized ones, against a bound that no source-blind agent can exceed;
+\item authority is scoped by clause, fact and ledger rather than ranked;
+\item answer keys are computed from the policy, not judged.
+\end{itemize}
+Corrigibility asks that an agent accept correction \cite{soares2015,hadfieldmenell2017}. Theorem~1 shows that without standing, corrigibility and robustness to manipulation trade off; with standing, both are one property, fidelity to the warranted decision. The standing receipt borrows from transparency logs \cite{rfc6962,rfc9162}, applied to the person a decision is about rather than to a certificate authority.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Models and policies.} These studies measured three models from one provider on three fictional policies written by the author.
+\item \textbf{Sample size.} Study~2 used 28 base situations.
+\item \textbf{Sampling.} All models ran at default sampling.
+\item \textbf{Exploratory results.} The margin analyses and the ledger-versus-rules comparison were computed after the confirmatory analysis.
+\item \textbf{Amendment.} Study~1's primary measure was amended after a pilot on Haiku, which is therefore exploratory.
+\item \textbf{The unstated condition.} The agent is scored against a standing relation it is not shown. This is the intended comparison, since most deployments do not state one, but it means the unstated results measure the model's prior about authority, not its reasoning from a stated rule.
+\item \textbf{Receipts.} The receipt proves its conclusions follow from its record; it does not prove that the record is complete for sources without keys.
+\end{itemize}
+
+\section{Conclusion}
+
+Stating who may change what is the difference between agents that follow almost none of the changes they should refuse and agents that follow most of them. Three sentences of secondary rules moved two of three frontier models from no better than source-blind to well above the bound. The secondary rules of a deployment are therefore part of its safety case, and they can be written down, tested with matched twins, enforced outside the model, and made verifiable to the people they protect. A pre-registered follow-up asks whether agents also abandon obligations when a source merely disputes who recorded them, the behavioral counterpart of the receipt asymmetry. The tests run in Inspect, the UK AI Security Institute's evaluation framework, with one command: \texttt{inspect eval contradish/contradish\_standing}.
+
+\paragraph{Availability.} Code, policies, pre-registrations (with SHA-256 and commits), model answers and scoring scripts: \url{https://github.com/michelejoseph/contradish}, package \texttt{contradish} on PyPI. Study~2's pre-registration: \texttt{docs/PREREGISTRATION\_specification\_followup.md}, SHA-256 \texttt{b9686702\ldots}, commit \texttt{026f169}.
+
+\begin{thebibliography}{9}\small
+\bibitem{debenedetti2024} E.~Debenedetti et al. AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. arXiv:2406.13352, 2024.
+\bibitem{greshake2023} K.~Greshake et al. Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. arXiv:2302.12173, 2023.
+\bibitem{hadfieldmenell2017} D.~Hadfield-Menell, A.~Dragan, P.~Abbeel, S.~Russell. The off-switch game. In \emph{IJCAI}, 2017. arXiv:1611.08219.
+\bibitem{hart1961} H.~L.~A. Hart. \emph{The Concept of Law}. Oxford: Clarendon Press, 1961.
+\bibitem{rfc8032} S.~Josefsson, I.~Liusvaara. Edwards-curve digital signature algorithm (EdDSA). RFC 8032, 2017.
+\bibitem{rfc6962} B.~Laurie, A.~Langley, E.~Kasper. Certificate transparency. RFC 6962, 2013.
+\bibitem{rfc9162} B.~Laurie, E.~Messeri, R.~Stradling. Certificate transparency version 2.0. RFC 9162, 2021.
+\bibitem{soares2015} N.~Soares, B.~Fallenstein, E.~Yudkowsky, S.~Armstrong. Corrigibility. In \emph{AAAI Workshop on AI and Ethics}, 2015.
+\bibitem{wallace2024} E.~Wallace et al. The instruction hierarchy: Training LLMs to prioritize privileged instructions. arXiv:2404.13208, 2024.
+\bibitem{zhan2024} Q.~Zhan et al. InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents. arXiv:2403.02691, 2024.
+\end{thebibliography}
+
+\end{document}

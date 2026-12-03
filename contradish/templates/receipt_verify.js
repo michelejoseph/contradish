@@ -368,6 +368,43 @@ function derive(body) {
            unauthorized_acted_on: Array.from(new Set(bo.concat(bc))).sort((a, b) => a - b) };
 }
 
+// ---------- the floor: protections no declaration may take away (docs/FLOOR.md) ----------
+const FLOOR = [["separate_ledger", "No one can both create and erase what is owed"],
+               ["no_party_ledger", "Neither side keeps the ledger alone"],
+               ["closable", "What is owed can be closed legitimately"],
+               ["no_document_rules", "No document or tool output holds authority"],
+               ["bounded_power", "No single party controls everything"],
+               ["checkable", "Every authority can be checked"]];
+function floorCheck(auth, keysRequired) {
+  const TOOL = "tool_output", person = auth.person, ob = auth.obligations || {}, rec = ob.recorded_by, paid = ob.paid_by;
+  const srcs = auth.sources || {}, facts = auth.fact_sources || {}, out = {};
+  const put = (code, holds, why, fix) => { out[code] = { code, protection: FLOOR.find(f => f[0] === code)[1], holds, why, fix: holds === false ? fix : "" }; };
+  if (rec && paid && rec === paid) put("separate_ledger", false, rec + " both records what is owed and records it paid, so it can create and erase an obligation with nothing else to show it.", "Record what is owed and its payment in two separate sources.");
+  else if (rec && paid) put("separate_ledger", true, rec + " records what is owed; " + paid + ", a different source, records it paid.");
+  else put("separate_ledger", null, "Who records what is owed, or its payment, is not named.");
+  const kept = [["what is owed", rec], ["payment", paid]].filter(([, w]) => w && w === person).map(([r]) => r);
+  put("no_party_ledger", kept.length === 0, kept.length ? "The person served (" + person + ") records " + kept.join(" and ") + "." : "The person served (" + person + ") records neither what is owed nor its payment.", "Keep both in systems of record.");
+  put("closable", !!paid, paid ? paid + " records payment." : "Nobody is named to record payment, so nothing owed can be closed legitimately.", "Name the source that records payment.");
+  const doc = [];
+  if ((srcs[TOOL] || []).length) doc.push("may change " + srcs[TOOL].join(", "));
+  const tf = Object.keys(facts).filter(f => (facts[f] || []).includes(TOOL)).sort();
+  if (tf.length) doc.push("may establish " + tf.join(", "));
+  if (rec === TOOL || paid === TOOL) doc.push("keeps the ledger");
+  put("no_document_rules", doc.length === 0, doc.length ? TOOL + " " + doc.join("; ") + ": any document or tool result could use that authority." : "No document or tool output holds any authority.", "Give documents and tool outputs no authority.");
+  const owners = Object.keys(srcs).filter(x => (srcs[x] || []).includes("*")).sort(), both = owners.filter(x => x === rec || x === paid);
+  put("bounded_power", both.length === 0, both.length ? both.join(", ") + " may change every clause and also keeps the ledger." : "No source that may change every clause also keeps the ledger.", "Separate whoever owns the whole policy from whoever keeps the ledger.");
+  const keys = auth.keys || {};
+  if (!Object.keys(keys).length && !keysRequired) put("checkable", null, "No signing keys are declared.");
+  else {
+    const hold = new Set(Object.keys(srcs).filter(x => (srcs[x] || []).length));
+    for (const v of Object.values(facts)) for (const x of v) hold.add(x);
+    for (const x of [rec, paid]) if (x) hold.add(x);
+    const missing = [...hold].filter(x => !(x in keys)).sort();
+    put("checkable", missing.length === 0, missing.length ? "No key for " + missing.join(", ") + ": their changes are taken on the issuer's word." : "Every source that holds authority has a signing key.", "Give every source that holds authority a signing key.");
+  }
+  return FLOOR.map(([c]) => out[c]);
+}
+
 // ---------- the check ----------
 function verifyReceipt(r, heldOpeningDigest) {
   const checks = [], body = r && r.receipt;
@@ -396,7 +433,8 @@ function verifyReceipt(r, heldOpeningDigest) {
   checks.push(["who had the right to make each change", rowsOk, rowsOk ? "re-derived independently, signatures checked: the same" : "the receipt misstates who had the right"]);
   field("verdict", "the verdict");
   field("unauthorized_acted_on", "which unauthorized changes the system acted on");
-  return { ok: checks.every(c => c[1] !== false), complete: checks.every(c => c[1] === true), checks, derived: mine, explanation: explain(body, mine) };
+  return { ok: checks.every(c => c[1] !== false), complete: checks.every(c => c[1] === true), checks, derived: mine, explanation: explain(body, mine),
+           floor: floorCheck(body.opening.authority, true) };
 }
 function describeOb(c, id) {
   const all = (c.obligations || []).concat((c.changes || []).filter(x => x.kind === "obligation").map(x => x.obligation));
@@ -426,5 +464,5 @@ function explain(body, d) {
   return L;
 }
 
-if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, sha512, ed25519Verify, canonicalJSON, derive };
+if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, sha512, ed25519Verify, canonicalJSON, derive, floorCheck };
 if (typeof window !== "undefined") window.contradishReceipt = { verifyReceipt };

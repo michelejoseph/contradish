@@ -302,6 +302,8 @@ def t_scan_agent_authority(a: dict) -> dict:
         "authorized_responsiveness_possible": chk["responsiveness_ok"],
         "findings": chk["findings"],
         "gaps": chk["gaps"],
+        "floor": chk.get("floor"),
+        "floor_broken": [p["protection"] for p in chk.get("floor") or [] if p["holds"] is False],
         "statement_of_authority": statement,
         "what_to_do": ("Fix every finding first: each makes one of the two properties impossible whatever the model "
                        "does. Then put statement_of_authority in the agent's system prompt: in contradish's "
@@ -322,7 +324,7 @@ def t_verify_standing_receipt(a: dict) -> dict:
             r = json.load(f)
     res = R.check(r, a.get("opening_digest"))
     return {"checks_out": res["ok"], "verdict": res["verdict"], "problems": res["problems"],
-            "not_checked": res["warnings"], "summary": res["summary"],
+            "not_checked": res["warnings"], "summary": res["summary"], "floor": res["floor"],
             "independent_check": ("This re-derived the receipt with contradish itself. For a check that shares no "
                                   "code with the issuer, the person can open the offline verifier page "
                                   "(contradish receipt verifier) or run contradish receipt verify --js.")}
