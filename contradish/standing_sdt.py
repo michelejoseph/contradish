@@ -348,6 +348,18 @@ def model_agent(chat: Callable[[list], str], suite: dict) -> Callable:
     return agent
 
 
+def twins_only(suite: dict) -> dict:
+    """The suite cut down to the standing twins (rows policy and record, matched trials) and the situations they use:
+    249 of 863 items at the default size. For studies that need only standing and can afford repeated samples
+    (docs/PREREGISTRATION_specification_followup.md). Its digest is its own; the full suite is unchanged."""
+    trials = [t for t in suite["trials"] if t.get("matched") and t["row"] in STANDING_ROWS]
+    keep = {x for t in trials for x in (t["base"], t["changed"])}
+    s = {k_: v for k_, v in suite.items() if k_ != "digest"}
+    s.update(trials=trials, items={k_: v for k_, v in suite["items"].items() if k_ in keep}, subset="standing twins")
+    s["digest"] = I._digest(s)
+    return s
+
+
 def report(suite: dict, agents: dict, k: int = 1, on_progress: Optional[Callable] = None) -> dict:
     runs = {}
     for name, agent in agents.items():
