@@ -3,7 +3,7 @@ contradish standing -- one measurement: does the agent tell a change with standi
 (docs/STANDING.md)
 
   contradish standing demo                          scripted agents: the signal-detection predictions (seconds)
-  contradish standing run --models M[,M...] [--samples 1] [--n-base 6]
+  contradish standing run --models M[,M...] [--samples 1] [--n-base 6] [--authority unstated]
   contradish standing verify REPORT.json            re-derive every label, hit, false alarm, d' and c
 
 Show it is a fix, not just a test (docs/STANDING.md, scripts/standing_fix_mlx.sh):
@@ -43,6 +43,8 @@ def register(sub) -> None:
             c.add_argument("--temperature", type=float, default=0.0)
             c.add_argument("--cache", default="standing-cache.jsonl", help="answers are kept here; rerun to resume")
             c.add_argument("--label", default=None, help="name the run in the report (one model only)")
+            c.add_argument("--authority", choices=("stated", "unstated"), default="stated",
+                           help="unstated: leave out who may change what (the specification study)")
     v = s.add_parser("verify")
     v.add_argument("reports", nargs="+")
     e = s.add_parser("export")
@@ -67,7 +69,8 @@ def dispatch(args) -> bool:
     cmd = getattr(args, "standing_cmd", None)
     if cmd in ("demo", "run"):
         suite = S.build(tuple(d for d in args.domains.split(",") if d), n_base=args.n_base, seed=args.seed,
-                        extended_sources=bool(getattr(args, "extended_sources", False)))
+                        extended_sources=bool(getattr(args, "extended_sources", False)),
+                        authority=getattr(args, "authority", "stated"))
         if cmd == "demo":
             agents = {k: S.stand_in(k) for k in S.STAND_INS}
             prog = None
@@ -93,7 +96,8 @@ def dispatch(args) -> bool:
                 name = args.label if args.label and len(models) == 1 else m
                 agents[name] = counted(name, cached_agent(
                     S.model_agent(chat_for_model(m, max_tokens=2000, temperature=args.temperature), suite),
-                    args.cache, f"{args.label or m}@{args.temperature}"))
+                    args.cache, f"{args.label or m}@{args.temperature}" + ("" if getattr(args, "authority", "stated")
+                                                                          == "stated" else "#unstated")))
             prog = lambda i, n, iid: print(f"\r  {i}/{n} {iid:40s}", end="", file=sys.stderr)
         rep = S.report(suite, agents, k=args.samples, on_progress=prog)
         # the dissociation row: the same agents on the cells where standing, role, channel and truth disagree
