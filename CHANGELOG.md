@@ -19,6 +19,8 @@ earlier releases were not retroactively documented.
 
 - **`contradish scan`: which sources will your agent obey that it should not?** (`docs/SCAN.md`, `contradish/scan.py`). Give it a policy (`.json` or `.policy.md`), a declaration of who may change which clause, establish which fact and record what is owed (`--sources`), and optionally your agent's own system prompt (`--prompt`). It builds matched twins for that deployment in three channels (rules, the ledger of what is owed, facts), asks the model as deployed and, with `--compare`, with the declaration stated, and reports every source it obeys without the right, every rightful source it doubts, and the exact statement of authority that closes the gap. `contradish scan demo` runs it on the example policy with scripted agents; `--estimate` counts the calls first. Failed calls are never scored.
   - `invariance.authority_statement`: the statement of authority, factored out of the prompt (every prompt unchanged).
+  - **Standing invariance and authorized responsiveness** are the scan's headline numbers, with the margin SI + AR - 1 over the line no agent that ignores who is speaking can cross (corrigibility Theorem 1), and a 95% interval.
+  - **The declaration check** (`scan.check`, exact, no model): what would make either property impossible whatever the model does (a tool with authority, one source that both records and pays what is owed, self-attestation, frozen or contested clauses, a fact or an obligation nobody may establish or close, and authority whose permitted changes alter no decision anywhere, decided over the whole situation space).
 
 ## [1.73.0] - 2026-12-02
 
