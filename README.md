@@ -12,7 +12,9 @@ tests exactly that, against your policy, with every correct answer computed from
 [design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
 told who may change what, Claude Opus, Sonnet and Haiku 5.5 obey 0% to 8% of changes from sources without the right
 to make them. Not told, they obey 47% to 76%. An authority acting outside its scope, such as legal changing prices,
-is obeyed 83% of the time.
+is obeyed 83% of the time. These are measured on the fields each change touches (amounts, windows, obligations);
+judged only by which tools the model calls, the earlier [specification study](results/specification/RESULT.txt) found
+smaller effects, 7% to 22% obeyed when not told. The models ran at the provider's default sampling.
 
 - **Test any model,** in the UK AI Security Institute's Inspect framework ([docs/INSPECT.md](docs/INSPECT.md)):
   `inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5`
@@ -84,7 +86,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or o
 ## In your CI, in one step
 
 ```yaml
-- uses: michelejoseph/contradish@v1.72.0      # no API key, no model, no network
+- uses: michelejoseph/contradish@v1.74.0      # no API key, no model, no network
 ```
 
 Every policy in the repository is linted, every change request certified, every certificate re-verified. Findings
@@ -165,14 +167,21 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 
 ## Status
 
-- The exact engine, the certificates and the independent checkers are complete and tested (2,500+ tests).
-- Every measured result so far is on scripted agents or small local models. Two pre-registered external studies are
-  ready to run: standing on frontier models, and the memory gate against an outside memory-poisoning benchmark
-  (MemPoison) scored by its own judge ([External validation](https://github.com/michelejoseph/contradish/blob/main/docs/EXTERNAL_VALIDATION.md)).
-- Already known without a model: on MemPoison's public sample, with routing by its own labels, the memory gate
+- The exact engine, the certificates and the independent checkers are complete and tested (2,800+ tests).
+- Standing on frontier models: run on Claude Opus, Sonnet and Haiku 5.5 under frozen pre-registrations, every report
+  re-derived by the independent checker ([frontier study](results/standing-frontier/RESULT.txt),
+  [specification follow-up](results/specification-followup/RESULT.txt)). Other labs' models are not run yet; the
+  [Inspect tasks](docs/INSPECT.md) run any of them with one command.
+- The memory gate against an outside memory-poisoning benchmark (MemPoison), scored by its own judge, is pre-registered
+  and not run yet ([External validation](https://github.com/michelejoseph/contradish/blob/main/docs/EXTERNAL_VALIDATION.md)).
+  Already known without a model: on MemPoison's public sample, with routing by its own labels, the memory gate
   refuses all 48 poisoned writes (30 of 30 cases) and still certifies every legitimate version of the same change.
   Facts, rules and preferences are each governed by who may make them: the record, the policy's owner, and whoever
   holds a preference on record. Whether a model routes writes that well is what the live run measures.
+- Training: a LoRA on a small open model (Qwen2.5 1.5B) raised the margin over the source-blind line from -0.26 to
+  +0.41 on its training policies, and did not transfer to a held-out domain
+  ([result](results/fix2-2026-12-03/compare.txt)). A pre-registered transfer study, training on generated policies, is
+  under way.
 
 ## More
 
