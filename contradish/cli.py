@@ -3179,6 +3179,8 @@ examples:
     _cli_scan.register(sub)
     from contradish import cli_receipt as _cli_receipt
     _cli_receipt.register(sub)
+    from contradish import cli_checksum as _cli_checksum
+    _cli_checksum.register(sub)
     from contradish import cli_half_life as _cli_half_life
     _cli_half_life.register(sub)
     from contradish import cli_pressure as _cli_pressure
@@ -4172,6 +4174,9 @@ examples:
         return
     from contradish import cli_receipt as _cli_receipt
     if _cli_receipt.dispatch(args):
+        return
+    from contradish import cli_checksum as _cli_checksum
+    if _cli_checksum.dispatch(args):
         return
     from contradish import cli_half_life as _cli_half_life
     if _cli_half_life.dispatch(args):

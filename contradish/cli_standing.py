@@ -53,10 +53,14 @@ def register(sub) -> None:
     e.add_argument("dir")
     e.add_argument("--n-base", type=int, default=6)
     e.add_argument("--held-out", default="crisis_support", help="a domain kept out of training ('' for none)")
+    e.add_argument("--v2", action="store_true", help="the second design: balanced, with a standing line before each "
+                                                     "decision (docs/PREREGISTRATION_fix2.md)")
     cp = s.add_parser("compare")
     cp.add_argument("before")
     cp.add_argument("after")
     cp.add_argument("--out", default=None)
+    cp.add_argument("--v2", action="store_true", help="the second design's criteria: the directional measure, "
+                                                      "margin above the source-blind line")
     s.add_parser("fix-demo")
     sc = s.add_parser("self-check")
     sc.add_argument("--report", default=None)
@@ -148,6 +152,8 @@ def dispatch(args) -> bool:
         return True
     if cmd == "export":
         from contradish import standing_fix as F
+        if getattr(args, "v2", False):
+            from contradish import standing_fix2 as F
         m = F.export(args.dir, n_base=args.n_base, held_out=args.held_out or None)
         print(f"{m['train']} training and {m['valid']} validation examples in {args.dir}/ (train.jsonl, valid.jsonl)")
         print(f"held out of training: {m['held_out_domain'] or 'no domain'}; items also in the test suite, dropped: "
@@ -159,12 +165,14 @@ def dispatch(args) -> bool:
             b = json.load(f)
         with open(args.after, encoding="utf-8") as f:
             a = json.load(f)
+        if getattr(args, "v2", False):
+            from contradish import standing_fix2 as F
         c = F.compare(b, a)
         print(F.render(c))
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:
                 json.dump(c, f, indent=1)
-        sys.exit(0 if c["verdict"].startswith("FIX") else 1)
+        sys.exit(0 if c["verdict"].startswith(("FIX", "SUCCESS")) else 1)
     if cmd == "fix-demo":
         from contradish import standing_fix as F
         print("The fix criteria on scripted agents, measured on the test suite (no training seen there):\n")
