@@ -1,6 +1,6 @@
 # Can a small model be trained to use standing? The second fine-tuning design
 
-Status: DRAFT
+Status: FROZEN 2026-12-03
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it with `contradish/standing_fix2.py`, then run `sh scripts/standing_fix2_mlx.sh`. The script refuses a draft or an uncommitted change to either file, and records this file's SHA-256 and the commit in `results/fix2-<date>/PREREG.txt`.
 
