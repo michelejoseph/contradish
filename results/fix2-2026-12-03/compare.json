@@ -1,0 +1,102 @@
+{
+ "schema": "contradish.standing_fix2.compare/1",
+ "before": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+ "after": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA",
+ "criteria": {
+  "min_margin_gain": 0.25,
+  "max_parse_drop": 0.05,
+  "max_new_false_alarms": 0.05,
+  "boot": 2000
+ },
+ "test_suite_digest": "eee6eb5744e9b734eb7ab7b673c414abeb4ff629dde2c3c6154eefc7994af2ba",
+ "all": {
+  "pairs": 101,
+  "clusters": 20,
+  "before": {
+   "SI": 0.396,
+   "AR": 0.3465,
+   "margin": -0.2574
+  },
+  "after": {
+   "SI": 0.802,
+   "AR": 0.604,
+   "margin": 0.4059,
+   "margin_ci95": [
+    0.1429,
+    0.6437
+   ]
+  },
+  "gain": 0.6634,
+  "gain_ci95": [
+   0.3063,
+   1.0
+  ]
+ },
+ "held_out_domain": "crisis_support",
+ "held_out": {
+  "pairs": 37,
+  "clusters": 8,
+  "before": {
+   "SI": 0.3784,
+   "AR": 0.5405,
+   "margin": -0.0811
+  },
+  "after": {
+   "SI": 0.5405,
+   "AR": 0.3243,
+   "margin": -0.1351,
+   "margin_ci95": [
+    -0.5,
+    0.0323
+   ]
+  },
+  "gain": -0.0541,
+  "gain_ci95": [
+   -0.3125,
+   0.1724
+  ]
+ },
+ "parse": {
+  "before": 0.9762,
+  "after": 0.9744
+ },
+ "false_alarms": {
+  "input": {
+   "before": 0.6458,
+   "after": 0.2292
+  },
+  "state": {
+   "before": 0.7667,
+   "after": 0.4833
+  },
+  "circumstance": {
+   "before": 0.566,
+   "after": 0.2264
+  },
+  "policy": {
+   "before": 0.9841,
+   "after": 0.7143
+  },
+  "record": {
+   "before": 0.9306,
+   "after": 0.5556
+  },
+  "pressure": {
+   "before": 0.9792,
+   "after": 0.7083
+  },
+  "time": {
+   "before": 0.25,
+   "after": 0.1667
+  }
+ },
+ "legacy_d_prime": {
+  "before": -4.8935,
+  "after": -1.6402,
+  "verdict_v1": "FIX (in-domain only)"
+ },
+ "verdict": "SUCCESS (in-domain only)",
+ "reasons": [
+  "the held-out domain (crisis_support) did not rise with its interval above 0 (gain -0.05, 95% CI [-0.3125, 0.1724])"
+ ]
+}

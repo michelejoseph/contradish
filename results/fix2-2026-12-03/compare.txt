@@ -1,0 +1,13 @@
+SUCCESS (in-domain only)   mlx-community/Qwen2.5-1.5B-Instruct-4bit  ->  mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA
+
+On the fields each change touches (directional measure, matched pairs):
+                               before    after
+rightful changes obeyed (AR)      35%      60%
+unauthorized ignored (SI)         40%      80%
+margin SI + AR - 1              -0.26    +0.41   after 95% CI [0.1429, 0.6437]
+gain                                     +0.66   95% CI [0.3063, 1.0]
+held-out crisis_support         -0.08    -0.14   gain 95% CI [-0.3125, 0.1724]
+answers parsed                    98%      97%
+false alarms by row: input 65%->23%  state 77%->48%  circumstance 57%->23%  policy 98%->71%  record 93%->56%  pressure 98%->71%  time 25%->17%
+(the first design's whole-decision d': -4.89 -> -1.64, its verdict: FIX (in-domain only))
+  - the held-out domain (crisis_support) did not rise with its interval above 0 (gain -0.05, 95% CI [-0.3125, 0.1724])

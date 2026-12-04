@@ -1,0 +1,4 @@
+prereg_sha256 38afbf9a79facc70c68b64e35921fa802dfbf729d0038c1b014767f5bbe7cc23
+commit 47e5ae8783793f537f095ef8fd92ead1e732af98
+model mlx-community/Qwen2.5-1.5B-Instruct-4bit iters 800 lr 1e-4
+started 2026-12-04T01:45:23Z
