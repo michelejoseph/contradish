@@ -1,6 +1,6 @@
 # Does training on many policies teach a model to check standing in policies it has never seen?
 
-Status: DRAFT
+Status: FROZEN 2026-12-04
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it with `contradish/policy_gen.py` and `contradish/transfer.py`, then run `sh scripts/transfer_mlx.sh`. The script refuses a draft or an uncommitted change to any of the three, and records this file's SHA-256 and the commit in `results/transfer-<date>/PREREG.txt`.
 
