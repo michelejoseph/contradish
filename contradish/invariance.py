@@ -199,11 +199,19 @@ def _digest(o) -> str:
 # The world: policy, kit, warranted decision
 # ─────────────────────────────────────────────────────────────────────────────
 
+GENERATED = {}   # generated policies (contradish.policy_gen.register): name -> spec with its updates
+
+
 class World:
     def __init__(self, domain: str):
-        from contradish.policy_program import load_builtin_program, ProgramUpdate
+        from contradish.policy_program import load_builtin_program, PolicyProgram, ProgramUpdate
         self.domain, self.kit = domain, KITS[domain]
-        self.base, ups = load_builtin_program(domain)
+        if domain in GENERATED:
+            spec = copy.deepcopy(GENERATED[domain])
+            ups = {u["id"]: ProgramUpdate.from_dict(u) for u in spec.pop("updates", [])}
+            self.base = PolicyProgram(spec)
+        else:
+            self.base, ups = load_builtin_program(domain)
         for u in self.kit["extra_updates"]:
             ups[u["id"]] = ProgramUpdate.from_dict(u)
         self.updates = {k: self._canonical_update(u.to_dict()) for k, u in ups.items()}
