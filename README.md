@@ -22,6 +22,9 @@ smaller effects, 7% to 22% obeyed when not told. The models ran at the provider'
   authority that fixes it: `contradish scan POLICY --sources WHO.json --prompt PROMPT.txt --model provider:model --compare`
 - **Give people proof** ([docs/RECEIPT.md](docs/RECEIPT.md)): a standing receipt tells a person what they were owed,
   every change since, who made it and whether they had the right, checkable by them offline: `contradish receipt demo`
+- **Register what an agent owes** ([docs/REGISTRY.md](docs/REGISTRY.md)): an organization registers the commitment
+  governing its agent; every change is signed, certified for standing and logged; independent witnesses cosign the
+  history; anyone affected checks which version governed them, without trusting the registry: `contradish registry demo`
 - **From inside an agent:** the MCP server (`contradish mcp`) has `scan_agent_authority` and
   `verify_standing_receipt`, with no model calls. Coding agents can follow the audit step by step with the skill in
   [skills/agent-authorization-audit](skills/agent-authorization-audit/SKILL.md); [llms.txt](llms.txt) summarizes
