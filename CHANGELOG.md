@@ -8,6 +8,14 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
+  - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.
+  - For each ungoverned tool and each granted discretion, it finds the simplest rule on recorded fields (one condition, or two joined by "and"), scored by balanced accuracy so rare choices are explained too, and flags rules on facts the policy never names.
+  - The residual is the entropy of the agent's judgment within situations the policy treats as identical.
+  - `--questions` writes a neutral sheet for the policy's owners (a rule, a granted choice, not the agent's to make, or "it depends on ...") with no recommendation.
+  - Accepts `{tool, args}` lists, OpenAI messages and Anthropic `tool_use` blocks. Decisions missing a policy fact are reported, not guessed.
+  - `contradish delegation demo` maps a synthetic month of a scripted returns agent, labeled as such. `tests/test_delegation.py` (9 tests).
+
 - **The commitment registry** (`docs/REGISTRY.md`, `contradish/registry.py`, `contradish/registry_server.py`, `contradish/registry_check.py`, `contradish registry`).
   - An organization registers the commitment governing one of its AI agents: a policy program and the keys that speak for each source of authority, signed by the organization.
   - Every later change is signed by a key bound to the source it claims, certified for standing (a change certificate) and appended to the certificate log, whether certified or refused. A refused change is public and leaves the commitment's version as it was.

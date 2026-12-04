@@ -1,0 +1,66 @@
+# The delegation map (`contradish delegation`)
+
+AI lets machines reason on our behalf. The risk isn't only that they reason badly. It's that, without noticing, we hand over judgment we never decided to hand over. The delegation map shows exactly what an agent's decisions delegated: which outcomes a rule fixed, which choices someone granted, and which choices the agent made where nobody decided it should.
+
+```bash
+contradish delegation demo                                    # a synthetic month of a returns agent (offline)
+contradish delegation map policy.json decisions.jsonl --questions questions.md
+```
+
+## Three regions
+
+Every decision in the log falls into one of three regions.
+
+| Region | What happened | What was delegated |
+|---|---|---|
+| **Determined** | A rule made a step obligatory or forbidden. | Intelligence only: finding the facts and acting. The agent followed the rule or violated it, and violations are listed separately. |
+| **Discretion** | A rule permitted a step without requiring it (its `allowed_when` held). | Judgment, delegated knowingly: someone granted this choice. |
+| **Undeclared** | The agent called a tool that no rule governs. | Judgment, delegated unknowingly: nobody decided the agent should be making this choice. |
+
+A decision is undeclared if it contains any ungoverned call; otherwise discretionary if any step was permitted; otherwise determined.
+
+## What each choice follows
+
+For every tool the agent uses without a rule, and every discretion it was granted, the map finds the simplest rule on recorded fields that separates the decisions where it made the choice from those where it didn't. That is one condition, or two joined by "and" when that separates clearly better. Rules are scored by balanced accuracy (the average of the share of choices the rule catches and the share of non-choices it leaves out), so a choice the agent makes once in a hundred decisions is explained as well as a common one.
+
+When the rule is on a field the policy never names (customer value, tone, stock), the agent is applying a rule nobody wrote. That is the finding.
+
+## The residual
+
+The policy treats two situations as identical when every step has the same status and the same call in both. Within each such group, the residual measures how much the agent's choices still vary: which permitted steps it took, and which ungoverned tools it called. It is the entropy, in bits per decision, of the agent's judgment given everything the policy distinguishes.
+- **Zero:** the policy accounts for every choice the agent made.
+- **Above zero:** the agent is drawing distinctions the policy doesn't, and the map lists the groups where that happens.
+
+## The questions
+
+`--questions` writes a sheet for the policy's owners, meaning the sources that govern every clause. Each question concerns a choice the agent is already making, gives the evidence for it, and offers four answers:
+- a rule;
+- a choice you grant the agent;
+- not the agent's to make;
+- "it depends on ...".
+
+Nothing is recommended. An answer of "it depends on X" is the most useful kind: X is the fact the policy is missing. Each answer becomes a signed change to the policy, which can be registered and logged with [`contradish registry change`](REGISTRY.md), so the boundary of what was delegated gets a public history.
+
+## The decision log
+
+One JSON object per line:
+
+```json
+{"id": "t-1042",
+ "facts":   {"days_since_delivery": 10, "category": "apparel", "opened": false, "reason": "changed_mind",
+             "tier": "standard", "price": 100.0},
+ "context": {"lifetime_value": 2600, "sentiment": "angry", "in_stock": true},
+ "calls":   [{"tool": "issue_refund", "args": {"amount": 100.0}}, {"tool": "escalate_to_manager", "args": {}}]}
+```
+
+- **`facts`** holds values for every fact the policy names. A decision missing one is reported as unrecorded and not guessed.
+- **`context`** is anything else your system recorded. Only the fields recorded here can explain a choice, so record generously.
+- **`calls`** is a list of `{tool, args}`, an OpenAI message or its `tool_calls`, or Anthropic `tool_use` blocks.
+
+## Limits
+
+- **A decision not to act leaves no trace.** If the agent could have called an ungoverned tool and didn't, the log can't show it. Undeclared judgment is counted where it acted, which is an undercount.
+- **Choices are explained only by recorded fields.** A choice that follows something the log doesn't record is reported as unexplained, not explained away.
+- **One rule per choice, at most two conditions.** The explanation is the simplest separation found, not necessarily the agent's actual reason. It is evidence for the question, not an answer to it.
+- **Discretion is what the policy declares.** A step the policy permits counts as knowingly delegated even if nobody recalls granting it. The questions ask about every discretion whose use follows an unnamed fact.
+- **The demo is synthetic.** It is a scripted agent written to show the map, not a finding about any agent.

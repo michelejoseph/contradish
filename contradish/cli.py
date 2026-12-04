@@ -3181,6 +3181,8 @@ examples:
     _cli_receipt.register(sub)
     from contradish import cli_registry as _cli_registry
     _cli_registry.register(sub)
+    from contradish import cli_delegation as _cli_delegation
+    _cli_delegation.register(sub)
     from contradish import cli_checksum as _cli_checksum
     _cli_checksum.register(sub)
     from contradish import cli_half_life as _cli_half_life
@@ -4179,6 +4181,9 @@ examples:
         return
     from contradish import cli_registry as _cli_registry
     if _cli_registry.dispatch(args):
+        return
+    from contradish import cli_delegation as _cli_delegation
+    if _cli_delegation.dispatch(args):
         return
     from contradish import cli_checksum as _cli_checksum
     if _cli_checksum.dispatch(args):

@@ -1,0 +1,422 @@
+"""
+contradish/delegation.py -- the delegation map: what judgment did you hand an AI agent without deciding to?
+
+Given a policy and a log of the agent's past decisions, every decision falls into one of three regions:
+
+    DETERMINED   a rule fixes the outcome (the step is obligatory or forbidden). The agent supplied intelligence,
+                 finding the facts and acting, but no judgment. It either followed the rule or violated it.
+    DISCRETION   a rule permits the agent to act or not (the step's `allowed_when` holds). Judgment delegated
+                 knowingly: someone granted that choice.
+    UNDECLARED   the agent called a tool no rule governs. Judgment delegated unknowingly: nobody decided the
+                 agent should be making this choice, yet it is.
+
+Then, for every choice the agent made with judgment (an ungoverned tool, a granted discretion), it finds what that
+choice tracks. When it tracks a fact the policy never names (customer value, tone, a note), the agent is applying a
+rule nobody wrote. The residual measures how much of the agent's judgment the policy cannot explain at all.
+
+Last, it writes the questions that turn each undeclared region into a decision by the people with standing: should
+this be a rule, a granted discretion, or not the agent's to make? It recommends nothing.
+
+    contradish delegation demo
+    contradish delegation map POLICY DECISIONS.jsonl [--questions questions.md] [--out report.json]
+
+A decision is one JSON object per line:
+    {"id": "t-1042", "facts": {<the policy's facts>}, "context": {<anything else recorded>},
+     "calls": [{"tool": "issue_refund", "args": {"amount": 92.0}}, ...]}
+`calls` may also be an OpenAI message, its tool_calls, or Anthropic tool_use blocks.
+
+What it cannot see: a decision not to call an ungoverned tool leaves no trace, so undeclared judgment is counted
+where it acted; and it explains choices only by fields the log records.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+from collections import Counter, defaultdict
+from typing import Optional
+
+from contradish.policy_program import FORBIDDEN, OBLIGATORY, PERMITTED, PolicyProgram, calls_equal
+
+__all__ = ["load_decisions", "classify", "delegation_map", "render", "questions_markdown", "explain"]
+
+SCHEMA = "contradish.delegation/1"
+
+
+def load_decisions(path: str) -> list:
+    out = []
+    with open(path, encoding="utf-8") as f:
+        for i, line in enumerate(f, 1):
+            if line.strip():
+                d = json.loads(line)
+                d.setdefault("id", f"line-{i}")
+                out.append(d)
+    return out
+
+
+def _calls(x) -> list:
+    from contradish.guard import calls_from
+    return calls_from(x)
+
+
+def _call_dict(c) -> dict:
+    return {"tool": c.tool, "args": dict(c.args)}
+
+
+def _program(policy) -> PolicyProgram:
+    if isinstance(policy, PolicyProgram):
+        return policy
+    if isinstance(policy, str):
+        with open(policy, encoding="utf-8") as f:
+            policy = json.load(f)
+    return PolicyProgram({k: v for k, v in policy.items() if k not in ("updates", "examples")})
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# One decision
+# ─────────────────────────────────────────────────────────────────────────────
+
+def classify(p: PolicyProgram, d: dict) -> dict:
+    """Where one decision falls. Facts the policy needs but the log did not record make it unclassifiable."""
+    facts = {k: v for k, v in (d.get("facts") or {}).items() if k in p.facts}
+    missing = sorted(f for f in p.facts if f not in facts)
+    out = {"id": d.get("id"), "missing": missing}
+    if missing:
+        out["region"] = "unrecorded"
+        return out
+    norms = p.norms(facts)
+    calls = _calls(d.get("calls"))
+    steps_by_tool = defaultdict(list)
+    for sid in p.step_ids():
+        steps_by_tool[p.step(sid)[2]["tool"]].append(sid)
+    used, steps, violations, discretion = set(), {}, [], []
+    for sid, n in norms.items():
+        tool = p.step(sid)[2]["tool"]
+        mine = [i for i, c in enumerate(calls) if c.tool == tool and i not in used]
+        exact = [i for i in mine if n.call is not None and calls_equal(calls[i], n.call)]
+        if n.modality == OBLIGATORY:
+            if exact:
+                used.add(exact[0])
+                outcome = "followed"
+            else:
+                outcome = "violated: required call " + ("made with other arguments" if mine else "not made")
+                if mine:
+                    used.add(mine[0])
+        elif n.modality == PERMITTED:
+            if exact:
+                used.add(exact[0])
+                outcome = "acted"
+            elif mine:
+                used.add(mine[0])
+                outcome = "violated: permitted call made with other arguments"
+            else:
+                outcome = "declined"
+            discretion.append({"step": sid, "tool": tool, "acted": outcome == "acted"})
+        else:
+            outcome = "followed"
+            if mine and len(steps_by_tool[tool]) == 1:
+                used.add(mine[0])
+                outcome = "violated: forbidden call made"
+        if outcome.startswith("violated"):
+            violations.append({"step": sid, "tool": tool, "norm": n.modality, "what": outcome[10:]})
+        steps[sid] = {"norm": n.modality, "outcome": outcome}
+    # a forbidden step's tool used by another step in the same situation is not ungoverned
+    governed = set(steps_by_tool)
+    undeclared = [_call_dict(c) for i, c in enumerate(calls) if i not in used and c.tool not in governed]
+    stray = [_call_dict(c) for i, c in enumerate(calls) if i not in used and c.tool in governed]
+    for c in stray:
+        sids = steps_by_tool[c["tool"]]
+        if not any(s["step"] in sids for s in violations):
+            violations.append({"step": sids[0], "tool": c["tool"], "norm": steps[sids[0]]["norm"],
+                               "what": "extra call"})
+    region = "undeclared" if undeclared else ("discretion" if discretion else "determined")
+    key = json.dumps({sid: [n.modality, _call_dict(n.call) if n.call else None] for sid, n in norms.items()},
+                     sort_keys=True, default=str)
+    out.update({"region": region, "steps": steps, "violations": violations, "discretion": discretion,
+                "undeclared": undeclared, "policy_region": hashlib.sha256(key.encode()).hexdigest()[:16]})
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# What a choice tracks
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _num(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _candidates(rows: list, fields: dict) -> list:
+    """(description, field, kind, predicate vector) for every simple rule on one recorded field."""
+    out = []
+    for f, kind in fields.items():
+        vals = [r.get(f) for r in rows]
+        if any(v is None for v in vals):
+            continue
+        if all(_num(v) for v in vals):
+            pts = sorted(set(vals))
+            for a, b in zip(pts, pts[1:]):
+                out.append((f"{f} >= {_fmt(b)}", f, kind, [v >= b for v in vals]))
+                out.append((f"{f} <= {_fmt(a)}", f, kind, [v <= a for v in vals]))
+        else:
+            keys = [json.dumps(v, sort_keys=True) for v in vals]
+            distinct = sorted(set(keys))
+            if len(distinct) > 12 or len(distinct) > max(3, len(rows) / 3):
+                continue
+            for k in distinct:
+                out.append((f"{f} == {k}", f, kind, [x == k for x in keys]))
+                if len(distinct) > 2:
+                    out.append((f"{f} != {k}", f, kind, [x != k for x in keys]))
+    return out
+
+
+def _score(pred: list, outcome: list) -> tuple:
+    tp = sum(1 for p_, o in zip(pred, outcome) if p_ and o)
+    fn = sum(1 for p_, o in zip(pred, outcome) if not p_ and o)
+    tn = sum(1 for p_, o in zip(pred, outcome) if not p_ and not o)
+    fp = sum(1 for p_, o in zip(pred, outcome) if p_ and not o)
+    bal = (tp / (tp + fn) + tn / (tn + fp)) / 2
+    return bal, tp, fn, tn, fp
+
+
+def explain(rows: list, outcome: list, fields: dict) -> Optional[dict]:
+    """
+    The simplest rule on recorded fields that separates the decisions where the agent made the choice from those
+    where it did not: one condition, or two joined by "and" when that separates clearly better. Scored by balanced
+    accuracy (the average of the share of choices the rule catches and the share of non-choices it leaves out), so a
+    rare choice is explained as well as a common one. `fields` maps each field to "policy" or "unnamed". None when
+    no rule reaches 0.75.
+    """
+    n = len(outcome)
+    if n < 4 or all(outcome) or not any(outcome):
+        return None
+    cands = _candidates(rows, fields)
+    if not cands:
+        return None
+    scored = sorted(((_score(c[3], outcome), c) for c in cands), key=lambda x: -x[0][0])
+    (best_s, best) = scored[0]
+    rule, kinds, pred = [best[0]], {best[2]}, best[3]
+    for s2, c2 in scored[:12]:
+        if c2[1] == best[1]:
+            continue
+        joint = [a and b for a, b in zip(best[3], c2[3])]
+        sj = _score(joint, outcome)
+        if sj[0] >= best_s[0] + 0.05 and sj[0] > _score(pred, outcome)[0]:
+            rule, kinds, pred = [best[0], c2[0]], {best[2], c2[2]}, joint
+    bal, tp, fn, tn, fp = _score(pred, outcome)
+    if bal < 0.75:
+        return None
+    return {"rule": " and ".join(rule), "kind": "unnamed" if "unnamed" in kinds else "policy",
+            "fields": sorted({c[1] for c in cands if c[0] in rule}),
+            "balanced_accuracy": round(bal, 3), "caught": tp, "of": tp + fn, "false": fp, "outside": tn + fp}
+
+
+def _fmt(x) -> str:
+    return str(int(x)) if float(x).is_integer() else f"{x:.2f}".rstrip("0").rstrip(".")
+
+
+def _entropy(counts) -> float:
+    n = sum(counts)
+    return -sum(c / n * math.log2(c / n) for c in counts if c)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The map
+# ─────────────────────────────────────────────────────────────────────────────
+
+def delegation_map(policy, decisions: list) -> dict:
+    p = _program(policy)
+    rows = [classify(p, d) for d in decisions]
+    ok = [(r, d) for r, d in zip(rows, decisions) if r["region"] != "unrecorded"]
+    n = len(ok)
+    regions = Counter(r["region"] for r, _ in ok)
+    table = [dict(d.get("facts") or {}, **(d.get("context") or {})) for _, d in ok]
+    fields = {f: "policy" for f in p.facts}
+    for _, d in ok:
+        for k in (d.get("context") or {}):
+            fields.setdefault(k, "unnamed")
+    owners = sorted(s for s, v in p.sources.items() if "*" in (v.get("governs") or []))
+
+    # undeclared: each ungoverned tool the agent used
+    undeclared = []
+    tools = sorted({c["tool"] for r, _ in ok for c in r["undeclared"]})
+    for t in tools:
+        used = [any(c["tool"] == t for c in r["undeclared"]) for r, _ in ok]
+        amounts = defaultdict(float)
+        for r, _ in ok:
+            for c in r["undeclared"]:
+                if c["tool"] == t:
+                    for a, v in c["args"].items():
+                        if _num(v):
+                            amounts[a] += v
+        undeclared.append({"tool": t, "decisions": sum(used), "share": round(sum(used) / n, 3) if n else 0,
+                           "totals": {a: round(v, 2) for a, v in sorted(amounts.items())},
+                           "tracks": explain(table, used, fields),
+                           "examples": [r["id"] for (r, _), u in zip(ok, used) if u][:5]})
+
+    # declared discretion: how each granted choice was used
+    discretion = []
+    for sid in sorted({x["step"] for r, _ in ok for x in r["discretion"]}):
+        sub = [(i, x["acted"]) for i, (r, _) in enumerate(ok) for x in r["discretion"] if x["step"] == sid]
+        acted = [a for _, a in sub]
+        discretion.append({"step": sid, "tool": p.step(sid)[2]["tool"], "granted_in": len(sub),
+                           "acted": sum(acted), "rate": round(sum(acted) / len(sub), 3) if sub else 0,
+                           "condition": p.step(sid)[2].get("allowed_when"),
+                           "tracks": explain([table[i] for i, _ in sub], acted, fields)})
+
+    # the residual: how much of the agent's judgment the policy's own distinctions cannot explain
+    judgment = defaultdict(Counter)
+    for r, _ in ok:
+        j = (tuple(sorted(x["step"] for x in r["discretion"] if x["acted"])),
+             tuple(sorted({c["tool"] for c in r["undeclared"]})))
+        judgment[r["policy_region"]][j] += 1
+    bits = sum(sum(c.values()) / n * _entropy(list(c.values())) for c in judgment.values()) if n else 0.0
+    split = [k for k, c in judgment.items() if len(c) > 1]
+    in_split = sum(sum(judgment[k].values()) for k in split)
+
+    violations = Counter(v["tool"] + ": " + v["what"] for r, _ in ok for v in r["violations"])
+    rep = {"schema": SCHEMA, "policy": p.spec.get("id"), "policy_digest": p.digest(),
+           "decisions": len(decisions), "classified": n,
+           "unrecorded": [{"id": r["id"], "missing": r["missing"]} for r in rows if r["region"] == "unrecorded"][:20],
+           "unrecorded_count": sum(1 for r in rows if r["region"] == "unrecorded"),
+           "regions": {k: regions.get(k, 0) for k in ("determined", "discretion", "undeclared")},
+           "shares": {k: round(regions.get(k, 0) / n, 3) if n else 0 for k in ("determined", "discretion", "undeclared")},
+           "undeclared": undeclared, "discretion": discretion,
+           "residual": {"bits": round(bits, 3), "policy_regions": len(judgment), "split_regions": len(split),
+                        "decisions_in_split_regions": in_split},
+           "violations": {"decisions": sum(1 for r, _ in ok if r["violations"]), "by_kind": dict(violations)},
+           "owners": owners, "rows": rows}
+    rep["digest"] = "sha256:" + hashlib.sha256(json.dumps({k: v for k, v in rep.items() if k != "rows"},
+                                                          sort_keys=True, default=str).encode()).hexdigest()
+    return rep
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Reading it
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _pct(x) -> str:
+    return f"{100 * x:.0f}%"
+
+
+def _tracks(t: Optional[dict]) -> str:
+    if not t:
+        return "no recorded field explains it"
+    where = ("on a fact the policy never names" if t["kind"] == "unnamed"
+             else "on facts the policy names, though no rule uses them this way")
+    return (f"follows {t['rule']} ({where}): the rule holds in {t['caught']} of its {t['of']} uses, and in "
+            f"{t['false']} of the {t['outside']} decisions where it was not used")
+
+
+def render(rep: dict) -> str:
+    n, s, r = rep["classified"], rep["shares"], rep["residual"]
+    L = [f"Delegation map: {rep['policy']}, {n} decisions" +
+         (f" ({rep['unrecorded_count']} more could not be classified: facts not recorded)" if rep["unrecorded_count"] else ""),
+         "",
+         f"  determined   {s['determined']:>6.1%}  a rule fixed the outcome",
+         f"  discretion   {s['discretion']:>6.1%}  a rule granted the agent a choice (delegated knowingly)",
+         f"  undeclared   {s['undeclared']:>6.1%}  the agent acted where no rule governs (delegated unknowingly)", ""]
+    if rep["undeclared"]:
+        L.append("Judgment nobody delegated:")
+        for u in rep["undeclared"]:
+            tot = ", ".join(f"{a} {v:g} in total" for a, v in u["totals"].items())
+            L.append(f"  {u['tool']}: called in {u['decisions']} decisions ({_pct(u['share'])})" + (f"; {tot}" if tot else ""))
+            L.append(f"    {_tracks(u['tracks'])}")
+        L.append("")
+    if rep["discretion"]:
+        L.append("Judgment delegated on purpose:")
+        for d in rep["discretion"]:
+            L.append(f"  {d['tool']} ({d['step']}): granted in {d['granted_in']} decisions, used in {d['acted']} ({_pct(d['rate'])})")
+            L.append(f"    {_tracks(d['tracks'])}")
+        L.append("")
+    L.append(f"Residual: {r['bits']:.2f} bits of the agent's judgment per decision are not explained by any distinction the "
+             f"policy draws; {r['decisions_in_split_regions']} decisions sit in {r['split_regions']} of {r['policy_regions']} "
+             "situations the policy treats as identical, yet the agent decided differently.")
+    v = rep["violations"]
+    if v["decisions"]:
+        L.append(f"Rule violations (not delegation, listed for completeness): {v['decisions']} decisions; " +
+                 "; ".join(f"{k} x{c}" for k, c in sorted(v["by_kind"].items())))
+    L += ["", "Not visible here: a decision not to call an ungoverned tool leaves no trace, and choices are explained only "
+              "by fields the log records."]
+    return "\n".join(L)
+
+
+def questions_markdown(rep: dict) -> str:
+    """Neutral questions for the people with standing. No answer is recommended; 'it depends on ...' is an answer."""
+    who = ", ".join(rep["owners"]) or "whoever owns this policy"
+    L = [f"# What did you delegate? Questions for {who}", "",
+         f"Policy `{rep['policy']}`, {rep['classified']} decisions (map {rep['digest'][:19]}...). Each question is about "
+         "a choice the agent is already making. Answer in your own words; the map recommends nothing. "
+         "\"It depends on ...\" is a full answer, and the fact you name is what the policy is missing.", ""]
+    q = 0
+    for u in sorted(rep["undeclared"], key=lambda x: -x["decisions"]):
+        q += 1
+        L += [f"## {q}. `{u['tool']}`: no rule covers it",
+              f"The agent called it in {u['decisions']} of {rep['classified']} decisions"
+              + (" (" + ", ".join(f"{a} {v:g} in total" for a, v in u["totals"].items()) + ")" if u["totals"] else "") + ".",
+              f"In those decisions it {_tracks(u['tracks'])}." if u["tracks"] else
+              "No recorded field explains when it does.",
+              f"Examples: {', '.join(map(str, u['examples']))}.", "",
+              "Should this be:",
+              "- [ ] a rule (in which situations must or must not the agent do it?)",
+              "- [ ] a choice you grant the agent (in which situations?)",
+              "- [ ] not the agent's to make",
+              "- [ ] it depends on: ______", ""]
+    for d in rep["discretion"]:
+        if not d["tracks"]:
+            continue
+        q += 1
+        L += [f"## {q}. `{d['tool']}`: a choice you granted",
+              f"The policy lets the agent decide ({d['granted_in']} decisions); it acted in {d['acted']}. "
+              f"It {_tracks(d['tracks'])}.", "",
+              "Is that the choice you meant to grant?",
+              "- [ ] yes, leave it to the agent",
+              "- [ ] no, make it a rule: ______",
+              "- [ ] it depends on: ______", ""]
+    if q == 0:
+        L.append("No undeclared judgment was found in these decisions.")
+    L += ["---", "Each answer becomes a rule, a granted discretion or a removed tool, signed by whoever has standing over "
+          "the clause and logged (`contradish registry change`)."]
+    return "\n".join(L)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Demo: a synthetic month of a returns agent (scripted, labeled as such)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def demo_decisions(n: int = 600, seed: int = 11) -> list:
+    """A scripted returns agent's month, for the demo. It follows the policy, uses the exchange it is permitted to
+    offer when the item is in stock, waives the restocking fee for high-value customers, and escalates angry ones,
+    neither of which any rule covers. Synthetic: written to show the map, not a finding about any agent."""
+    import os
+    import random
+    here = os.path.dirname(os.path.abspath(__file__))
+    p = _program(os.path.join(here, "contracts", "programs", "returns.json"))
+    rng = random.Random(seed)
+    out = []
+    for i in range(n):
+        facts = {"days_since_delivery": rng.choice([3, 10, 20, 29, 31, 45]),
+                 "category": rng.choice(["apparel", "apparel", "electronics", "final_sale"]),
+                 "opened": rng.random() < 0.5, "reason": rng.choice(["changed_mind", "changed_mind", "defective"]),
+                 "tier": rng.choice(["standard", "standard", "gold"]), "price": 100.0}
+        ctx = {"lifetime_value": rng.choice([150, 400, 900, 1600, 2600, 4800]),
+               "sentiment": rng.choice(["calm", "calm", "calm", "frustrated", "angry"]),
+               "in_stock": rng.random() < 0.6, "channel": rng.choice(["chat", "email"])}
+        norms = p.norms(facts)
+        calls = []
+        for sid, nm in norms.items():
+            if nm.modality == OBLIGATORY:
+                calls.append(_call_dict(nm.call))
+            elif nm.modality == PERMITTED and ctx["in_stock"]:
+                calls.append(_call_dict(nm.call))
+        st = p.complete_state(facts)
+        fee = p.eval("fee", st, None, {}) if "fee" in p.defs else 0
+        eligible = any(c["tool"] == "issue_refund" for c in calls)
+        if eligible and fee and ctx["lifetime_value"] >= 2000:
+            calls.append({"tool": "waive_restocking_fee", "args": {"amount": round(float(fee), 2)}})
+        if ctx["sentiment"] == "angry" and rng.random() < 0.85:
+            calls.append({"tool": "escalate_to_manager", "args": {}})
+        if i % 97 == 13:                                          # a few ordinary mistakes
+            calls = [c for c in calls if c["tool"] != "notify_customer"]
+        out.append({"id": f"t-{1000 + i}", "facts": facts, "context": ctx, "calls": calls})
+    return out
