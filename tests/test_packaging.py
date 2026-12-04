@@ -102,3 +102,13 @@ if __name__ == "__main__":
         passed += 1
         print(f"  PASS {fn.__name__}")
     print(f"\n{passed}/{len(fns)} passed")
+
+
+def test_install_pins_name_the_current_release():
+    # The CI snippets pin a release tag; a pin to an untagged version gives users a failing workflow.
+    import re
+    want = "v" + _pyproject_version()
+    for rel in ("README.md", os.path.join("docs", "CI.md"), ".pre-commit-hooks.yaml"):
+        with open(os.path.join(_ROOT, rel), encoding="utf-8") as f:
+            pins = set(re.findall(r"(?:contradish@|rev: )(v\d+\.\d+\.\d+)", f.read()))
+        assert pins == {want}, f"{rel} pins {sorted(pins)}; the release is {want} (tag it, then update the pin)"
