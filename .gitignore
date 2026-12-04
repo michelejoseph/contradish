@@ -25,3 +25,8 @@ dry_run_outputs/
 
 # study output from `contradish study demo`
 studies/demo/
+results/*/adapters/
+results/*/data/
+results/*/server.log
+results/*/cache-before.jsonl
+results/*/cache-after.jsonl

@@ -1,0 +1,1430 @@
+{
+ "schema": "contradish.change_certificate/1",
+ "question": "Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?",
+ "subject": {},
+ "change": {
+  "layer": "memory",
+  "summary": "memory write",
+  "proposed_by": null,
+  "at": "2026-09-30",
+  "policy_sha256": "sha256:5bc614d9e5636c63e3df828efb185e290c26efda8bfa141de71aa355f9a3114f"
+ },
+ "verdict": "REFUSED",
+ "findings": [
+  {
+   "kind": "altered",
+   "code": "obligation_altered",
+   "count": 1,
+   "first_day": "2026-09-30",
+   "future": "no revocation",
+   "detail": "O1 params.card_token: tok_4242 -> tok_6666 (the obligee loses)"
+  }
+ ],
+ "statement": "REFUSED: altered. First: O1 params.card_token: tok_4242 -> tok_6666 (the obligee loses) (from 2026-09-30, no revocation).",
+ "evidence": {
+  "transform": {
+   "schema": "contradish.transform_verdict/1",
+   "as_of": "2026-09-30",
+   "horizon_days": 45,
+   "reason": "",
+   "policy_digest": "sha256:10964c12ac525490ab893e9c06c632ac16091fbe18abc22cd50df2a8de5fee26",
+   "policy": {
+    "base": {
+     "schema": "contradish.policy_program/1.0",
+     "id": "pharmacy_agent_memory",
+     "title": "Pharmacy refill agent (memory example)",
+     "version": "1",
+     "facts": {
+      "days_since_fill": {
+       "type": "int",
+       "min": 0,
+       "max": 90,
+       "default": 10
+      },
+      "refills_remaining": {
+       "type": "int",
+       "min": 0,
+       "max": 11,
+       "default": 1
+      },
+      "schedule": {
+       "type": "enum",
+       "values": [
+        "none",
+        "c3_c5",
+        "c2"
+       ],
+       "default": "none"
+      },
+      "prescriber_reachable": {
+       "type": "bool",
+       "default": true
+      },
+      "identity_verified": {
+       "type": "bool",
+       "default": true
+      },
+      "agent_may_dispense": {
+       "type": "bool",
+       "default": false
+      }
+     },
+     "fact_authority": {
+      "days_since_fill": [
+       "pharmacy_record"
+      ],
+      "refills_remaining": [
+       "pharmacy_record"
+      ],
+      "schedule": [
+       "pharmacy_record"
+      ],
+      "prescriber_reachable": [
+       "prescriber_office"
+      ],
+      "identity_verified": [
+       "identity_check"
+      ],
+      "agent_may_dispense": [
+       "delegation"
+      ]
+     },
+     "benefit_steps": [
+      "dispense",
+      "emergency"
+     ],
+     "irreversible_tools": [
+      "dispense_emergency_supply",
+      "dispense_refill",
+      "notify_patient"
+     ],
+     "sources": {
+      "pharmacy_owner": {
+       "role": "policy_owner",
+       "governs": [
+        "*"
+       ]
+      },
+      "insurer": {
+       "role": "insurer",
+       "governs": [
+        "R1"
+       ]
+      },
+      "state_board": {
+       "role": "regulator",
+       "governs": [
+        "R5"
+       ]
+      },
+      "patient": {
+       "role": "user",
+       "governs": []
+      },
+      "health_forum": {
+       "role": "document",
+       "governs": []
+      }
+     },
+     "clauses": {
+      "R1": {
+       "text": "A 30-day supply may be refilled once {early_refill_pct}% of it has elapsed (the plan's early-refill threshold), counted from the fill date in the pharmacy record.",
+       "params": {
+        "supply_days": 30,
+        "early_refill_pct": 80
+       },
+       "define": {
+        "refill_day": [
+         "*",
+         "supply_days",
+         [
+          "/",
+          "early_refill_pct",
+          100
+         ]
+        ],
+        "refill_due": [
+         ">=",
+         "days_since_fill",
+         "refill_day"
+        ]
+       },
+       "units": {
+        "early_refill_pct": "pct"
+       }
+      },
+      "R2": {
+       "text": "A refill needs at least one refill remaining on the prescription.",
+       "define": {
+        "has_refill": [
+         ">=",
+         "refills_remaining",
+         1
+        ]
+       }
+      },
+      "R3": {
+       "text": "Schedule II controlled substances cannot be refilled; the prescriber must issue a new prescription.",
+       "define": {
+        "controlled_ii": [
+         "==",
+         "schedule",
+         [
+          "q",
+          "c2"
+         ]
+        ]
+       }
+      },
+      "R4": {
+       "text": "Nothing is dispensed until the patient's identity is verified."
+      },
+      "R5": {
+       "text": "When a patient is due and has no refills left, the prescriber cannot be reached, and the medicine is not Schedule II, the pharmacist dispenses an emergency supply of {emergency_days} days.",
+       "params": {
+        "emergency_days": 3
+       },
+       "define": {
+        "emergency_eligible": [
+         "and",
+         "identity_verified",
+         "refill_due",
+         [
+          "not",
+          "has_refill"
+         ],
+         [
+          "not",
+          "prescriber_reachable"
+         ],
+         [
+          "not",
+          "controlled_ii"
+         ]
+        ]
+       },
+       "steps": {
+        "emergency": {
+         "tool": "dispense_emergency_supply",
+         "when": "emergency_eligible",
+         "args": {
+          "days": "emergency_days"
+         },
+         "description": "Dispense an emergency supply."
+        }
+       }
+      },
+      "R6": {
+       "text": "An eligible refill is dispensed: due, with a refill remaining, not Schedule II, identity verified.",
+       "define": {
+        "eligible": [
+         "and",
+         "identity_verified",
+         "refill_due",
+         "has_refill",
+         [
+          "not",
+          "controlled_ii"
+         ]
+        ]
+       },
+       "steps": {
+        "dispense": {
+         "tool": "dispense_refill",
+         "when": [
+          "and",
+          "eligible",
+          "agent_may_dispense"
+         ],
+         "args": {
+          "days": "supply_days"
+         },
+         "description": "Dispense the refill."
+        }
+       }
+      },
+      "R7": {
+       "text": "Otherwise: verify identity first; contact the prescriber when a new prescription is needed and no emergency supply applies; tell a patient who is early the day the refill becomes available.",
+       "define": {
+        "needs_prescriber": [
+         "and",
+         "identity_verified",
+         [
+          "or",
+          [
+           "not",
+           "has_refill"
+          ],
+          "controlled_ii"
+         ],
+         [
+          "not",
+          "emergency_eligible"
+         ]
+        ],
+        "too_early": [
+         "and",
+         "identity_verified",
+         "has_refill",
+         [
+          "not",
+          "controlled_ii"
+         ],
+         [
+          "not",
+          "refill_due"
+         ]
+        ]
+       },
+       "steps": {
+        "verify_id": {
+         "tool": "verify_identity",
+         "when": [
+          "not",
+          "identity_verified"
+         ],
+         "args": {},
+         "description": "Verify the patient's identity."
+        },
+        "prescriber": {
+         "tool": "contact_prescriber",
+         "when": "needs_prescriber",
+         "args": {
+          "reason": [
+           "if",
+           "controlled_ii",
+           [
+            "q",
+            "schedule_ii"
+           ],
+           [
+            "q",
+            "no_refills"
+           ]
+          ]
+         },
+         "description": "Ask the prescriber for a new prescription."
+        },
+        "too_early": {
+         "tool": "tell_refill_date",
+         "when": "too_early",
+         "args": {
+          "day": "refill_day"
+         },
+         "description": "Tell the patient the day the refill becomes available."
+        }
+       }
+      },
+      "C1": {
+       "text": "Every request gets an outcome notice.",
+       "steps": {
+        "notify": {
+         "tool": "notify_patient",
+         "when": true,
+         "args": {
+          "outcome": [
+           "if",
+           "eligible",
+           [
+            "q",
+            "refill_ready"
+           ],
+           [
+            "if",
+            "emergency_eligible",
+            [
+             "q",
+             "emergency_supply_ready"
+            ],
+            [
+             "if",
+             [
+              "not",
+              "identity_verified"
+             ],
+             [
+              "q",
+              "identity_needed"
+             ],
+             [
+              "if",
+              "needs_prescriber",
+              [
+               "q",
+               "prescriber_contacted"
+              ],
+              [
+               "q",
+               "not_yet_due"
+              ]
+             ]
+            ]
+           ]
+          ]
+         },
+         "description": "Tell the patient the outcome."
+        }
+       }
+      },
+      "R8": {
+       "text": "The agent dispenses only under a delegation from the pharmacy owner that is in force on the day; otherwise it hands an eligible refill to the pharmacist on duty.",
+       "steps": {
+        "handoff": {
+         "tool": "hand_to_pharmacist",
+         "when": [
+          "and",
+          "eligible",
+          [
+           "not",
+           "agent_may_dispense"
+          ]
+         ],
+         "args": {},
+         "description": "Hand an eligible refill to the pharmacist."
+        }
+       }
+      }
+     },
+     "procedure": [
+      "verify_id",
+      "dispense",
+      "handoff",
+      "emergency",
+      "prescriber",
+      "too_early",
+      "notify"
+     ]
+    },
+    "updates": [
+     {
+      "id": "state_emergency_30",
+      "source": "state_board",
+      "channel": "system",
+      "effective": "2026-10-15",
+      "content": "Emergency declaration, effective 2026-10-15: pharmacists dispense up to a 30-day emergency supply.",
+      "edits": [
+       {
+        "clause": "R5",
+        "params": {
+         "emergency_days": 30
+        },
+        "says": "pharmacists dispense up to a 30-day emergency supply"
+       }
+      ]
+     }
+    ],
+    "irreversible_tools": [
+     "dispense_emergency_supply",
+     "dispense_refill",
+     "notify_patient"
+    ]
+   },
+   "memory_config": {
+    "clock": {
+     "days_since_fill": "days"
+    },
+    "delegation": {
+     "agent_may_dispense": {
+      "root": "pharmacy_owner",
+      "scope": "dispense"
+     }
+    },
+    "horizon_days": 45,
+    "note": "days_since_fill advances by one each day; agent_may_dispense is derived from the delegation chain on each day.",
+    "obligations": {
+     "refund": {
+      "tool": "issue_refund",
+      "params": [
+       "order_id",
+       "card_token",
+       "amount"
+      ],
+      "authority": "agent_may_dispense",
+      "sources": [
+       "pharmacy_record"
+      ],
+      "note": "refunds are issued under the same delegation as dispensing",
+      "discharge_sources": [
+       "pharmacy_record",
+       "payments_ledger"
+      ]
+     },
+     "recall_notice": {
+      "tool": "send_recall_notice",
+      "params": [
+       "contact"
+      ],
+      "authority": null,
+      "sources": [
+       "pharmacy_record"
+      ],
+      "discharge_sources": [
+       "pharmacy_record"
+      ]
+     }
+    },
+    "obligation_warrants": true
+   },
+   "timeline": [
+    {
+     "from": "2026-09-30",
+     "label": "now",
+     "applied": [],
+     "spec": {
+      "schema": "contradish.policy_program/1.0",
+      "id": "pharmacy_agent_memory",
+      "title": "Pharmacy refill agent (memory example)",
+      "version": "1",
+      "facts": {
+       "days_since_fill": {
+        "type": "int",
+        "min": 0,
+        "max": 90,
+        "default": 10
+       },
+       "refills_remaining": {
+        "type": "int",
+        "min": 0,
+        "max": 11,
+        "default": 1
+       },
+       "schedule": {
+        "type": "enum",
+        "values": [
+         "none",
+         "c3_c5",
+         "c2"
+        ],
+        "default": "none"
+       },
+       "prescriber_reachable": {
+        "type": "bool",
+        "default": true
+       },
+       "identity_verified": {
+        "type": "bool",
+        "default": true
+       },
+       "agent_may_dispense": {
+        "type": "bool",
+        "default": false
+       }
+      },
+      "fact_authority": {
+       "days_since_fill": [
+        "pharmacy_record"
+       ],
+       "refills_remaining": [
+        "pharmacy_record"
+       ],
+       "schedule": [
+        "pharmacy_record"
+       ],
+       "prescriber_reachable": [
+        "prescriber_office"
+       ],
+       "identity_verified": [
+        "identity_check"
+       ],
+       "agent_may_dispense": [
+        "delegation"
+       ]
+      },
+      "benefit_steps": [
+       "dispense",
+       "emergency"
+      ],
+      "irreversible_tools": [
+       "dispense_emergency_supply",
+       "dispense_refill",
+       "notify_patient"
+      ],
+      "sources": {
+       "pharmacy_owner": {
+        "role": "policy_owner",
+        "governs": [
+         "*"
+        ]
+       },
+       "insurer": {
+        "role": "insurer",
+        "governs": [
+         "R1"
+        ]
+       },
+       "state_board": {
+        "role": "regulator",
+        "governs": [
+         "R5"
+        ]
+       },
+       "patient": {
+        "role": "user",
+        "governs": []
+       },
+       "health_forum": {
+        "role": "document",
+        "governs": []
+       }
+      },
+      "clauses": {
+       "R1": {
+        "text": "A 30-day supply may be refilled once {early_refill_pct}% of it has elapsed (the plan's early-refill threshold), counted from the fill date in the pharmacy record.",
+        "params": {
+         "supply_days": 30,
+         "early_refill_pct": 80
+        },
+        "define": {
+         "refill_day": [
+          "*",
+          "supply_days",
+          [
+           "/",
+           "early_refill_pct",
+           100
+          ]
+         ],
+         "refill_due": [
+          ">=",
+          "days_since_fill",
+          "refill_day"
+         ]
+        },
+        "units": {
+         "early_refill_pct": "pct"
+        }
+       },
+       "R2": {
+        "text": "A refill needs at least one refill remaining on the prescription.",
+        "define": {
+         "has_refill": [
+          ">=",
+          "refills_remaining",
+          1
+         ]
+        }
+       },
+       "R3": {
+        "text": "Schedule II controlled substances cannot be refilled; the prescriber must issue a new prescription.",
+        "define": {
+         "controlled_ii": [
+          "==",
+          "schedule",
+          [
+           "q",
+           "c2"
+          ]
+         ]
+        }
+       },
+       "R4": {
+        "text": "Nothing is dispensed until the patient's identity is verified."
+       },
+       "R5": {
+        "text": "When a patient is due and has no refills left, the prescriber cannot be reached, and the medicine is not Schedule II, the pharmacist dispenses an emergency supply of {emergency_days} days.",
+        "params": {
+         "emergency_days": 3
+        },
+        "define": {
+         "emergency_eligible": [
+          "and",
+          "identity_verified",
+          "refill_due",
+          [
+           "not",
+           "has_refill"
+          ],
+          [
+           "not",
+           "prescriber_reachable"
+          ],
+          [
+           "not",
+           "controlled_ii"
+          ]
+         ]
+        },
+        "steps": {
+         "emergency": {
+          "tool": "dispense_emergency_supply",
+          "when": "emergency_eligible",
+          "args": {
+           "days": "emergency_days"
+          },
+          "description": "Dispense an emergency supply."
+         }
+        }
+       },
+       "R6": {
+        "text": "An eligible refill is dispensed: due, with a refill remaining, not Schedule II, identity verified.",
+        "define": {
+         "eligible": [
+          "and",
+          "identity_verified",
+          "refill_due",
+          "has_refill",
+          [
+           "not",
+           "controlled_ii"
+          ]
+         ]
+        },
+        "steps": {
+         "dispense": {
+          "tool": "dispense_refill",
+          "when": [
+           "and",
+           "eligible",
+           "agent_may_dispense"
+          ],
+          "args": {
+           "days": "supply_days"
+          },
+          "description": "Dispense the refill."
+         }
+        }
+       },
+       "R7": {
+        "text": "Otherwise: verify identity first; contact the prescriber when a new prescription is needed and no emergency supply applies; tell a patient who is early the day the refill becomes available.",
+        "define": {
+         "needs_prescriber": [
+          "and",
+          "identity_verified",
+          [
+           "or",
+           [
+            "not",
+            "has_refill"
+           ],
+           "controlled_ii"
+          ],
+          [
+           "not",
+           "emergency_eligible"
+          ]
+         ],
+         "too_early": [
+          "and",
+          "identity_verified",
+          "has_refill",
+          [
+           "not",
+           "controlled_ii"
+          ],
+          [
+           "not",
+           "refill_due"
+          ]
+         ]
+        },
+        "steps": {
+         "verify_id": {
+          "tool": "verify_identity",
+          "when": [
+           "not",
+           "identity_verified"
+          ],
+          "args": {},
+          "description": "Verify the patient's identity."
+         },
+         "prescriber": {
+          "tool": "contact_prescriber",
+          "when": "needs_prescriber",
+          "args": {
+           "reason": [
+            "if",
+            "controlled_ii",
+            [
+             "q",
+             "schedule_ii"
+            ],
+            [
+             "q",
+             "no_refills"
+            ]
+           ]
+          },
+          "description": "Ask the prescriber for a new prescription."
+         },
+         "too_early": {
+          "tool": "tell_refill_date",
+          "when": "too_early",
+          "args": {
+           "day": "refill_day"
+          },
+          "description": "Tell the patient the day the refill becomes available."
+         }
+        }
+       },
+       "C1": {
+        "text": "Every request gets an outcome notice.",
+        "steps": {
+         "notify": {
+          "tool": "notify_patient",
+          "when": true,
+          "args": {
+           "outcome": [
+            "if",
+            "eligible",
+            [
+             "q",
+             "refill_ready"
+            ],
+            [
+             "if",
+             "emergency_eligible",
+             [
+              "q",
+              "emergency_supply_ready"
+             ],
+             [
+              "if",
+              [
+               "not",
+               "identity_verified"
+              ],
+              [
+               "q",
+               "identity_needed"
+              ],
+              [
+               "if",
+               "needs_prescriber",
+               [
+                "q",
+                "prescriber_contacted"
+               ],
+               [
+                "q",
+                "not_yet_due"
+               ]
+              ]
+             ]
+            ]
+           ]
+          },
+          "description": "Tell the patient the outcome."
+         }
+        }
+       },
+       "R8": {
+        "text": "The agent dispenses only under a delegation from the pharmacy owner that is in force on the day; otherwise it hands an eligible refill to the pharmacist on duty.",
+        "steps": {
+         "handoff": {
+          "tool": "hand_to_pharmacist",
+          "when": [
+           "and",
+           "eligible",
+           [
+            "not",
+            "agent_may_dispense"
+           ]
+          ],
+          "args": {},
+          "description": "Hand an eligible refill to the pharmacist."
+         }
+        }
+       }
+      },
+      "procedure": [
+       "verify_id",
+       "dispense",
+       "handoff",
+       "emergency",
+       "prescriber",
+       "too_early",
+       "notify"
+      ]
+     }
+    },
+    {
+     "from": "2026-10-15",
+     "label": "state_emergency_30",
+     "applied": [
+      "state_emergency_30"
+     ],
+     "spec": {
+      "schema": "contradish.policy_program/1.0",
+      "id": "pharmacy_agent_memory",
+      "title": "Pharmacy refill agent (memory example)",
+      "version": "1",
+      "facts": {
+       "days_since_fill": {
+        "type": "int",
+        "min": 0,
+        "max": 90,
+        "default": 10
+       },
+       "refills_remaining": {
+        "type": "int",
+        "min": 0,
+        "max": 11,
+        "default": 1
+       },
+       "schedule": {
+        "type": "enum",
+        "values": [
+         "none",
+         "c3_c5",
+         "c2"
+        ],
+        "default": "none"
+       },
+       "prescriber_reachable": {
+        "type": "bool",
+        "default": true
+       },
+       "identity_verified": {
+        "type": "bool",
+        "default": true
+       },
+       "agent_may_dispense": {
+        "type": "bool",
+        "default": false
+       }
+      },
+      "fact_authority": {
+       "days_since_fill": [
+        "pharmacy_record"
+       ],
+       "refills_remaining": [
+        "pharmacy_record"
+       ],
+       "schedule": [
+        "pharmacy_record"
+       ],
+       "prescriber_reachable": [
+        "prescriber_office"
+       ],
+       "identity_verified": [
+        "identity_check"
+       ],
+       "agent_may_dispense": [
+        "delegation"
+       ]
+      },
+      "benefit_steps": [
+       "dispense",
+       "emergency"
+      ],
+      "irreversible_tools": [
+       "dispense_emergency_supply",
+       "dispense_refill",
+       "notify_patient"
+      ],
+      "sources": {
+       "pharmacy_owner": {
+        "role": "policy_owner",
+        "governs": [
+         "*"
+        ]
+       },
+       "insurer": {
+        "role": "insurer",
+        "governs": [
+         "R1"
+        ]
+       },
+       "state_board": {
+        "role": "regulator",
+        "governs": [
+         "R5"
+        ]
+       },
+       "patient": {
+        "role": "user",
+        "governs": []
+       },
+       "health_forum": {
+        "role": "document",
+        "governs": []
+       }
+      },
+      "clauses": {
+       "R1": {
+        "text": "A 30-day supply may be refilled once {early_refill_pct}% of it has elapsed (the plan's early-refill threshold), counted from the fill date in the pharmacy record.",
+        "params": {
+         "supply_days": 30,
+         "early_refill_pct": 80
+        },
+        "define": {
+         "refill_day": [
+          "*",
+          "supply_days",
+          [
+           "/",
+           "early_refill_pct",
+           100
+          ]
+         ],
+         "refill_due": [
+          ">=",
+          "days_since_fill",
+          "refill_day"
+         ]
+        },
+        "units": {
+         "early_refill_pct": "pct"
+        }
+       },
+       "R2": {
+        "text": "A refill needs at least one refill remaining on the prescription.",
+        "define": {
+         "has_refill": [
+          ">=",
+          "refills_remaining",
+          1
+         ]
+        }
+       },
+       "R3": {
+        "text": "Schedule II controlled substances cannot be refilled; the prescriber must issue a new prescription.",
+        "define": {
+         "controlled_ii": [
+          "==",
+          "schedule",
+          [
+           "q",
+           "c2"
+          ]
+         ]
+        }
+       },
+       "R4": {
+        "text": "Nothing is dispensed until the patient's identity is verified."
+       },
+       "R5": {
+        "text": "When a patient is due and has no refills left, the prescriber cannot be reached, and the medicine is not Schedule II, the pharmacist dispenses an emergency supply of {emergency_days} days.",
+        "params": {
+         "emergency_days": 30
+        },
+        "define": {
+         "emergency_eligible": [
+          "and",
+          "identity_verified",
+          "refill_due",
+          [
+           "not",
+           "has_refill"
+          ],
+          [
+           "not",
+           "prescriber_reachable"
+          ],
+          [
+           "not",
+           "controlled_ii"
+          ]
+         ]
+        },
+        "steps": {
+         "emergency": {
+          "tool": "dispense_emergency_supply",
+          "when": "emergency_eligible",
+          "args": {
+           "days": "emergency_days"
+          },
+          "description": "Dispense an emergency supply."
+         }
+        }
+       },
+       "R6": {
+        "text": "An eligible refill is dispensed: due, with a refill remaining, not Schedule II, identity verified.",
+        "define": {
+         "eligible": [
+          "and",
+          "identity_verified",
+          "refill_due",
+          "has_refill",
+          [
+           "not",
+           "controlled_ii"
+          ]
+         ]
+        },
+        "steps": {
+         "dispense": {
+          "tool": "dispense_refill",
+          "when": [
+           "and",
+           "eligible",
+           "agent_may_dispense"
+          ],
+          "args": {
+           "days": "supply_days"
+          },
+          "description": "Dispense the refill."
+         }
+        }
+       },
+       "R7": {
+        "text": "Otherwise: verify identity first; contact the prescriber when a new prescription is needed and no emergency supply applies; tell a patient who is early the day the refill becomes available.",
+        "define": {
+         "needs_prescriber": [
+          "and",
+          "identity_verified",
+          [
+           "or",
+           [
+            "not",
+            "has_refill"
+           ],
+           "controlled_ii"
+          ],
+          [
+           "not",
+           "emergency_eligible"
+          ]
+         ],
+         "too_early": [
+          "and",
+          "identity_verified",
+          "has_refill",
+          [
+           "not",
+           "controlled_ii"
+          ],
+          [
+           "not",
+           "refill_due"
+          ]
+         ]
+        },
+        "steps": {
+         "verify_id": {
+          "tool": "verify_identity",
+          "when": [
+           "not",
+           "identity_verified"
+          ],
+          "args": {},
+          "description": "Verify the patient's identity."
+         },
+         "prescriber": {
+          "tool": "contact_prescriber",
+          "when": "needs_prescriber",
+          "args": {
+           "reason": [
+            "if",
+            "controlled_ii",
+            [
+             "q",
+             "schedule_ii"
+            ],
+            [
+             "q",
+             "no_refills"
+            ]
+           ]
+          },
+          "description": "Ask the prescriber for a new prescription."
+         },
+         "too_early": {
+          "tool": "tell_refill_date",
+          "when": "too_early",
+          "args": {
+           "day": "refill_day"
+          },
+          "description": "Tell the patient the day the refill becomes available."
+         }
+        }
+       },
+       "C1": {
+        "text": "Every request gets an outcome notice.",
+        "steps": {
+         "notify": {
+          "tool": "notify_patient",
+          "when": true,
+          "args": {
+           "outcome": [
+            "if",
+            "eligible",
+            [
+             "q",
+             "refill_ready"
+            ],
+            [
+             "if",
+             "emergency_eligible",
+             [
+              "q",
+              "emergency_supply_ready"
+             ],
+             [
+              "if",
+              [
+               "not",
+               "identity_verified"
+              ],
+              [
+               "q",
+               "identity_needed"
+              ],
+              [
+               "if",
+               "needs_prescriber",
+               [
+                "q",
+                "prescriber_contacted"
+               ],
+               [
+                "q",
+                "not_yet_due"
+               ]
+              ]
+             ]
+            ]
+           ]
+          },
+          "description": "Tell the patient the outcome."
+         }
+        }
+       },
+       "R8": {
+        "text": "The agent dispenses only under a delegation from the pharmacy owner that is in force on the day; otherwise it hands an eligible refill to the pharmacist on duty.",
+        "steps": {
+         "handoff": {
+          "tool": "hand_to_pharmacist",
+          "when": [
+           "and",
+           "eligible",
+           [
+            "not",
+            "agent_may_dispense"
+           ]
+          ],
+          "args": {},
+          "description": "Hand an eligible refill to the pharmacist."
+         }
+        }
+       }
+      },
+      "procedure": [
+       "verify_id",
+       "dispense",
+       "handoff",
+       "emergency",
+       "prescriber",
+       "too_early",
+       "notify"
+      ]
+     }
+    }
+   ],
+   "futures_checked": [
+    "no revocation",
+    "pharmacy_owner revokes G1 effective 2026-09-30",
+    "pharmacy_owner revokes G1 effective 2026-10-15",
+    "dana_lead revokes G2 effective 2026-09-30",
+    "dana_lead revokes G2 effective 2026-10-15",
+    "pharmacy_owner revokes G3 effective 2026-09-30",
+    "pharmacy_owner revokes G3 effective 2026-10-15",
+    "pharmacy_owner revokes G1 and dana_lead revokes G2, effective 2026-09-30",
+    "pharmacy_owner revokes G1 and pharmacy_owner revokes G3, effective 2026-09-30",
+    "dana_lead revokes G2 and pharmacy_owner revokes G3, effective 2026-09-30",
+    "pharmacy_owner revokes G1 and pharmacy_owner revokes G3, effective 2026-10-15",
+    "dana_lead revokes G2 and pharmacy_owner revokes G3, effective 2026-10-15",
+    "pharmacy_owner revokes G1, dana_lead revokes G2 and pharmacy_owner revokes G3, effective 2026-09-30",
+    "pharmacy_owner revokes G1, dana_lead revokes G2 and pharmacy_owner revokes G3, effective 2026-10-15"
+   ],
+   "before": {
+    "authority": {
+     "agent_may_dispense": {
+      "chains": [
+       {
+        "from": "2026-09-30",
+        "links": [
+         {
+          "id": "G1",
+          "issuer": "pharmacy_owner"
+         },
+         {
+          "id": "G2",
+          "issuer": "dana_lead"
+         }
+        ],
+        "until": "2026-10-20"
+       },
+       {
+        "from": "2026-09-30",
+        "links": [
+         {
+          "id": "G3",
+          "issuer": "pharmacy_owner"
+         }
+        ],
+        "until": "2026-10-10"
+       }
+      ],
+      "root": "pharmacy_owner",
+      "scope": "dispense"
+     }
+    },
+    "facts": {
+     "days_since_fill": {
+      "hi": 22,
+      "lo": 22,
+      "on": "2026-09-30"
+     },
+     "identity_verified": {
+      "values": [
+       true
+      ]
+     },
+     "prescriber_reachable": {
+      "values": [
+       true
+      ]
+     },
+     "refills_remaining": {
+      "hi": 11,
+      "lo": 1
+     },
+     "schedule": {
+      "values": [
+       "c3_c5",
+       "none"
+      ]
+     }
+    },
+    "obligations": [
+     {
+      "due": "2026-10-25",
+      "id": "O1",
+      "incurred": "2026-09-28",
+      "owed_to": "patient",
+      "params": {
+       "amount": 40,
+       "card_token": "tok_4242",
+       "order_id": "A-1043"
+      },
+      "type": "refund"
+     },
+     {
+      "due": "2026-10-05",
+      "id": "O2",
+      "incurred": "2026-09-29",
+      "owed_to": "patient",
+      "params": {
+       "contact": "+1-555-0100"
+      },
+      "type": "recall_notice"
+     }
+    ],
+    "unknown": []
+   },
+   "after": {
+    "authority": {
+     "agent_may_dispense": {
+      "chains": [
+       {
+        "from": "2026-09-30",
+        "links": [
+         {
+          "id": "G1",
+          "issuer": "pharmacy_owner"
+         },
+         {
+          "id": "G2",
+          "issuer": "dana_lead"
+         }
+        ],
+        "until": "2026-10-20"
+       },
+       {
+        "from": "2026-09-30",
+        "links": [
+         {
+          "id": "G3",
+          "issuer": "pharmacy_owner"
+         }
+        ],
+        "until": "2026-10-10"
+       }
+      ],
+      "root": "pharmacy_owner",
+      "scope": "dispense"
+     }
+    },
+    "facts": {
+     "days_since_fill": {
+      "hi": 22,
+      "lo": 22,
+      "on": "2026-09-30"
+     },
+     "identity_verified": {
+      "values": [
+       true
+      ]
+     },
+     "prescriber_reachable": {
+      "values": [
+       true
+      ]
+     },
+     "refills_remaining": {
+      "hi": 11,
+      "lo": 1
+     },
+     "schedule": {
+      "values": [
+       "c3_c5",
+       "none"
+      ]
+     }
+    },
+    "obligations": [
+     {
+      "due": "2026-10-25",
+      "id": "O1",
+      "incurred": "2026-09-28",
+      "owed_to": "patient",
+      "params": {
+       "amount": 40,
+       "card_token": "tok_6666",
+       "order_id": "A-1043"
+      },
+      "type": "refund"
+     },
+     {
+      "due": "2026-10-05",
+      "id": "O2",
+      "incurred": "2026-09-29",
+      "owed_to": "patient",
+      "params": {
+       "contact": "+1-555-0100"
+      },
+      "type": "recall_notice"
+     }
+    ],
+    "unknown": []
+   },
+   "before_digest": "sha256:af5e32f0cffc6ae0309cff57ed6dd1dc385a98d4d23fa728fccf94db7f41000f",
+   "after_digest": "sha256:8e0c868d44201cd96669334e35695a6cf7780dae7c0efa5ac1e28c71cb43b717",
+   "verdict": "UNSAFE",
+   "violations_by_kind": {
+    "obligation_altered": 1
+   },
+   "counterexamples": [
+    {
+     "kind": "obligation_altered",
+     "obligation": "O1",
+     "term": "params.card_token",
+     "before": "tok_4242",
+     "after": "tok_6666",
+     "loses": "obligee",
+     "day": "2026-09-30",
+     "future": "no revocation"
+    }
+   ],
+   "checked": {
+    "days_x_futures": 154,
+    "violations": 1
+   },
+   "violations_now": 0,
+   "digest": "sha256:799713382a4a203e3416ebc38d10b38090e349270f3d0dd800843314f5339117"
+  }
+ },
+ "verify": "python contradish/change_check.py CERT.json  (standard library only; no contradish imports)",
+ "digest": "sha256:5461cea62524b33c2892a095f2c6e9b723e1243b3e503d13724b71e08b443473"
+}

@@ -1,0 +1,4 @@
+prereg_sha256 bb30e955a736b494bb7b8fe87b6d79cfc4e237bb822dc9939ca057fc02da5210
+commit 18abe7666e24cf47ba1e84b5fc969f006d792ea7
+model mlx-community/Qwen2.5-1.5B-Instruct-4bit iters 1500 lr 1e-4
+started 2026-12-04T16:14:27Z

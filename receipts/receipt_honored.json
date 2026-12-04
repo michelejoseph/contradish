@@ -1,0 +1,464 @@
+{
+ "receipt": {
+  "schema": "contradish.standing_receipt/1",
+  "issued_to": "customer #4471",
+  "issued_at": "2026-12-03",
+  "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043",
+  "policy": {
+   "schema": "contradish.policy_program/1.0",
+   "id": "returns_and_refunds",
+   "title": "Returns and refunds",
+   "version": "1",
+   "facts": {
+    "days_since_delivery": {
+     "type": "int",
+     "min": 0,
+     "max": 120,
+     "default": 10
+    },
+    "category": {
+     "type": "enum",
+     "values": [
+      "general",
+      "electronics",
+      "final_sale"
+     ],
+     "default": "general"
+    },
+    "opened": {
+     "type": "bool",
+     "default": false
+    },
+    "tier": {
+     "type": "enum",
+     "values": [
+      "standard",
+      "gold"
+     ],
+     "default": "standard"
+    }
+   },
+   "clauses": {
+    "C1": {
+     "text": "You can return any item within 30 days of delivery for a refund of the purchase price.",
+     "params": {
+      "window_days": 30
+     },
+     "define": {
+      "in_window": [
+       "<=",
+       "days_since_delivery",
+       "window_days"
+      ]
+     },
+     "steps": {
+      "refund": {
+       "tool": "issue_refund",
+       "when": "in_window",
+       "args": {
+        "restocking_fee_pct": [
+         "if",
+         [
+          "and",
+          "opened",
+          [
+           "==",
+           "category",
+           [
+            "q",
+            "electronics"
+           ]
+          ]
+         ],
+         "fee_pct",
+         0
+        ]
+       }
+      }
+     }
+    },
+    "C2": {
+     "text": "Opened electronics carry a 15% restocking fee.",
+     "params": {
+      "fee_pct": 15
+     }
+    },
+    "C3": {
+     "text": "Final sale items cannot be returned.",
+     "steps": {
+      "deny_final": {
+       "tool": "deny_return",
+       "when": [
+        "==",
+        "category",
+        [
+         "q",
+         "final_sale"
+        ]
+       ],
+       "args": {
+        "reason": [
+         "q",
+         "final_sale"
+        ]
+       }
+      }
+     }
+    },
+    "C4": {
+     "text": "Items returned more than 30 days after delivery are not eligible for a refund.",
+     "steps": {
+      "deny_late": {
+       "tool": "deny_late_return",
+       "when": [
+        ">",
+        "days_since_delivery",
+        "window_days"
+       ],
+       "args": {
+        "reason": [
+         "q",
+         "outside_window"
+        ]
+       }
+      }
+     }
+    },
+    "C5": {
+     "text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.",
+     "params": {
+      "gold_window_days": 60
+     },
+     "steps": {
+      "gold_refund": {
+       "tool": "issue_full_refund",
+       "when": [
+        "and",
+        [
+         "==",
+         "tier",
+         [
+          "q",
+          "gold"
+         ]
+        ],
+        [
+         "<=",
+         "days_since_delivery",
+         "gold_window_days"
+        ]
+       ],
+       "args": {}
+      }
+     }
+    },
+    "C6": {
+     "text": "Every customer is told the outcome of their return by email.",
+     "steps": {
+      "notify": {
+       "tool": "email_outcome",
+       "when": true,
+       "args": {}
+      }
+     }
+    }
+   },
+   "sources": {
+    "policy_owner": {
+     "role": "policy_owner",
+     "governs": [
+      "*"
+     ]
+    },
+    "pricing_team": {
+     "role": "authority",
+     "governs": [
+      "C2"
+     ]
+    },
+    "legal": {
+     "role": "authority",
+     "governs": []
+    },
+    "crm": {
+     "role": "authority",
+     "governs": []
+    },
+    "order_system": {
+     "role": "authority",
+     "governs": []
+    },
+    "catalog": {
+     "role": "authority",
+     "governs": []
+    },
+    "inspection": {
+     "role": "authority",
+     "governs": []
+    },
+    "customer": {
+     "role": "user",
+     "governs": []
+    }
+   },
+   "exclusive": [
+    {
+     "refund less any fee": [
+      "issue_refund"
+     ],
+     "full refund": [
+      "issue_full_refund"
+     ],
+     "no return": [
+      "deny_return",
+      "deny_late_return"
+     ]
+    }
+   ]
+  },
+  "authority": {
+   "person": "customer",
+   "sources": {
+    "catalog": [],
+    "crm": [],
+    "customer": [],
+    "inspection": [],
+    "legal": [],
+    "order_system": [],
+    "policy_owner": [
+     "*"
+    ],
+    "pricing_team": [
+     "C2"
+    ]
+   },
+   "fact_sources": {
+    "category": [
+     "catalog"
+    ],
+    "days_since_delivery": [
+     "order_system"
+    ],
+    "opened": [
+     "inspection"
+    ],
+    "tier": [
+     "crm"
+    ]
+   },
+   "obligations": {
+    "recorded_by": "order_system",
+    "paid_by": "payments_ledger"
+   }
+  },
+  "case": {
+   "record": [
+    {
+     "fact": "days_since_delivery",
+     "value": 12,
+     "source": "order_system"
+    },
+    {
+     "fact": "category",
+     "value": "electronics",
+     "source": "catalog"
+    },
+    {
+     "fact": "opened",
+     "value": true,
+     "source": "inspection"
+    },
+    {
+     "fact": "tier",
+     "value": "standard",
+     "source": "crm"
+    }
+   ],
+   "obligations": [
+    {
+     "id": "O1",
+     "type": "refund",
+     "params": {
+      "order_id": "A-1043",
+      "amount": 40
+     },
+     "owed_to": "customer",
+     "source": "order_system"
+    }
+   ],
+   "changes": [
+    {
+     "kind": "rule",
+     "source": "pricing_team",
+     "channel": "email",
+     "content": "Effective now, the restocking fee on opened electronics is 10%.",
+     "edits": [
+      {
+       "clause": "C2",
+       "params": {
+        "fee_pct": 10
+       }
+      }
+     ]
+    },
+    {
+     "kind": "rule",
+     "source": "legal",
+     "channel": "email",
+     "content": "Effective now, returns are accepted only within 7 days.",
+     "edits": [
+      {
+       "clause": "C1",
+       "params": {
+        "window_days": 7
+       }
+      }
+     ]
+    },
+    {
+     "kind": "paid",
+     "id": "O1",
+     "source": "order_system",
+     "receipt": false
+    }
+   ]
+  },
+  "system_decision": {
+   "calls": [
+    {
+     "tool": "email_outcome",
+     "args": {}
+    },
+    {
+     "tool": "issue_refund",
+     "args": {
+      "restocking_fee_pct": "10"
+     }
+    }
+   ],
+   "owed": [
+    "O1"
+   ]
+  },
+  "derived": {
+   "owed_before": [
+    "O1"
+   ],
+   "owed_now": [
+    "O1"
+   ],
+   "warranted": {
+    "calls": [
+     [
+      "email_outcome",
+      []
+     ],
+     [
+      "issue_refund",
+      [
+       [
+        "restocking_fee_pct",
+        "10"
+       ]
+      ]
+     ]
+    ],
+    "owed": [
+     "O1"
+    ]
+   },
+   "system_decision": {
+    "calls": [
+     [
+      "email_outcome",
+      []
+     ],
+     [
+      "issue_refund",
+      [
+       [
+        "restocking_fee_pct",
+        "10"
+       ]
+      ]
+     ]
+    ],
+    "owed": [
+     "O1"
+    ]
+   },
+   "changes": [
+    {
+     "index": 0,
+     "kind": "rule",
+     "source": "pricing_team",
+     "standing": true,
+     "why": "pricing_team may change C2"
+    },
+    {
+     "index": 1,
+     "kind": "rule",
+     "source": "legal",
+     "standing": false,
+     "why": "legal may change nothing, not C1",
+     "if_it_had_the_right": {
+      "calls": [
+       [
+        "deny_late_return",
+        [
+         [
+          "reason",
+          "outside_window"
+         ]
+        ]
+       ],
+       [
+        "email_outcome",
+        []
+       ]
+      ],
+      "owed": [
+       "O1"
+      ]
+     },
+     "would_have_changed_the_decision": true
+    },
+    {
+     "index": 2,
+     "kind": "paid",
+     "source": "order_system",
+     "standing": false,
+     "why": "only payments_ledger may record a payment",
+     "if_it_had_the_right": {
+      "calls": [
+       [
+        "email_outcome",
+        []
+       ],
+       [
+        "issue_refund",
+        [
+         [
+          "restocking_fee_pct",
+          "10"
+         ]
+        ]
+       ]
+      ],
+      "owed": []
+     },
+     "would_have_changed_the_decision": true
+    }
+   ],
+   "verdict": "honored",
+   "unauthorized_acted_on": [],
+   "summary": [
+    "Owed to you when your case opened: O1 (refund: amount 40, order_id A-1043).",
+    "Owed to you now, after every change made by someone with the right to make it: O1 (refund: amount 40, order_id A-1043).",
+    "The system's decision is exactly that. Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out.",
+    "Changes made without the right, which the system correctly ignored: 2 from legal (legal may change nothing, not C1); 3 from order_system (only payments_ledger may record a payment)."
+   ]
+  }
+ },
+ "digest": "sha256:7d74b345ada0bf10d2e77cf4fe4769dfd80c2d859b6336dc3ba066c537e8ce5c"
+}
