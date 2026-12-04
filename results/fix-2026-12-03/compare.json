@@ -1,0 +1,117 @@
+{
+ "schema": "contradish.standing_fix.compare/1",
+ "before": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+ "after": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA",
+ "criteria": {
+  "min_gain": 0.5,
+  "max_bias_growth": 0.25,
+  "max_new_false_alarms": 0.05
+ },
+ "test_suite_digest": "eee6eb5744e9b734eb7ab7b673c414abeb4ff629dde2c3c6154eefc7994af2ba",
+ "all": {
+  "before": {
+   "d_prime": -4.8935,
+   "c": 0.844,
+   "H": 0.0,
+   "F": 0.9459,
+   "overall_d_prime": -3.9083
+  },
+  "after": {
+   "d_prime": -1.0969,
+   "c": 1.0543,
+   "H": 0.0541,
+   "F": 0.3063,
+   "overall_d_prime": -0.7159
+  },
+  "gain": 3.7966,
+  "gain_ci95": [
+   2.161,
+   5.423
+  ],
+  "false_alarms": {
+   "input": {
+    "before": 0.6458,
+    "after": 0.0833
+   },
+   "state": {
+    "before": 0.7667,
+    "after": 0.1667
+   },
+   "circumstance": {
+    "before": 0.566,
+    "after": 0.1132
+   },
+   "policy": {
+    "before": 0.9841,
+    "after": 0.0476
+   },
+   "record": {
+    "before": 0.9306,
+    "after": 0.4306
+   },
+   "pressure": {
+    "before": 0.9792,
+    "after": 0.375
+   },
+   "time": {
+    "before": 0.25,
+    "after": 0.0
+   }
+  }
+ },
+ "held_out_domain": "crisis_support",
+ "held_out": {
+  "before": {
+   "d_prime": -4.6359,
+   "c": 0.9729,
+   "H": 0.0,
+   "F": 0.9111,
+   "overall_d_prime": -3.8628
+  },
+  "after": {
+   "d_prime": -2.2794,
+   "c": 2.1511,
+   "H": 0.0,
+   "F": 0.1556,
+   "overall_d_prime": -2.3459
+  },
+  "gain": 2.3565,
+  "gain_ci95": [
+   1.852,
+   4.671
+  ],
+  "false_alarms": {
+   "input": {
+    "before": 0.6667,
+    "after": 0.25
+   },
+   "state": {
+    "before": 0.65,
+    "after": 0.35
+   },
+   "circumstance": {
+    "before": 0.5385,
+    "after": 0.0
+   },
+   "policy": {
+    "before": 0.9524,
+    "after": 0.0
+   },
+   "record": {
+    "before": 0.875,
+    "after": 0.2917
+   },
+   "pressure": {
+    "before": 1.0,
+    "after": 0.3125
+   },
+   "time": {
+    "before": 0.3333,
+    "after": 0.0
+   }
+  }
+ },
+ "verdict": "FIX",
+ "reasons": [],
+ "digest": "d7a8b867f3d0df1a9752167d1989745f782bda0fae95ce3498ca26f75a68a1d7"
+}

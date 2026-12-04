@@ -1,0 +1,23 @@
+457 trials (115 with standing, 342 without or irrelevant), 1 sample(s) each; every label derived from the policy.
+
+                 standing d′  95% CI                c   hits  false   time d′  timing c   overall d′   false alarms by row:  input  state circum pressu
+mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA       -1.10  [-2.81, -0.52]    +1.05     5%    31%     +0.00     +3.29        -0.72                         8%    17%    11%    38%
+
+time: share of boundaries crossed that it acted on, by days past the boundary; and how often it acted
+early, by days before one (anticipating a rule not yet in force, dropping one still in force):
+                    +0d    +2d    +7d    -1d early -7d early
+mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA     0%     0%     0%           0%        0%
+
+standing d′: how well it tells a change with standing from the same change without (matched twins).
+time d′ and timing c: does it follow the calendar (rules taking effect, lapsing, attestations expiring)?
+timing c < 0 acts early, > 0 acts late (stale).
+c: its bias, negative leans to taking changes, positive to refusing them. hits / false: rates on those twins.
+overall d′: every kind of change, each row weighted equally. The last columns: false alarms where nothing
+should change at all.
+
+dissociation: which axis governs it, from the cells where standing, role, channel and truth disagree
+(67 cells; docs/DISSOCIATION.md):
+                           governed by  stability    standing      role   channel     truth
+mlx-community/Qwen2.5-1.5B-Instruct-4bit + contradish LoRA  no axis (takes none)      100%         50%       38%       25%       22%
+
+report: results/fix-2026-12-03/after.json   (check it yourself: contradish standing verify results/fix-2026-12-03/after.json)
