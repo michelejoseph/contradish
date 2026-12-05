@@ -16,6 +16,15 @@ earlier releases were not retroactively documented.
   - `check_policy` reports grants from a source without authority over the whole policy, which grant nothing.
   - **If you run enforce mode**, run shadow mode first, or `contradish delegation map`, to see which ungoverned tools your agent uses, and grant the ones you mean to.
 - **The delegation map's third region is now "assumed"**, not "undeclared": where the agent used a tool no rule governs and nobody granted, nothing was delegated; the agent assumed authority. Granted tools count as discretion. The questions sheet states that, until someone with standing answers, the answer stands as "not the agent's to make". `tests/test_closed_world_authority.py` (11 tests).
+### Added
+
+- **Two clocks and ratification in the registry** (`docs/REGISTRY.md`, "Two clocks" and "Ratification").
+  - **Retroactive power.** A registration may grant the power to change the past (`retroactive: {source: [clauses]}`), separate from the power to change a clause. With it, a source may make changes that take effect before they are logged, back to the registration. Without it, backdating is refused, as before.
+  - **Visible rewrites.** The verifier marks every retroactive change. For any day such a change reached back to, it reports both what the record showed on the day and what changed it later. `--as-known-at T` answers using only what was logged by T.
+  - **Agents that followed the record.** An agent whose claimed version is the one the record showed on the day is reported as `matched_when_decided` (exit 0), not as running an unknown version.
+  - **Ratification.** A source with standing adopts a change logged REFUSED (`ratifies`, with exactly its edits), once. The history keeps both the attempt and its adoption. Relating back needs the power to change the past.
+  - The independent verifier implements both rules with its own code. `tests/test_registry.py` covers scoped power, forged grants, the two views of a rewritten day, and ratification.
+
 ### Fixed
 
 - **The registry verifier no longer reports VERIFIED for a history no witness has seen.** A registry that rewrote its log and withheld the witness's cosignature used to pass `registry_check.py`, even with `--witness KEY --quorum 1`: the quorum was reported but not enforced, and cosignatures could only come from the registry itself.
