@@ -134,8 +134,9 @@ def _now() -> str:
 
 
 class CertLog:
-    def __init__(self, path: str):
+    def __init__(self, path: str, clock=None):
         self.path = path
+        self.clock = clock or _now          # the time written into leaves and checkpoints (injectable for tests)
         with open(os.path.join(path, "log.json"), encoding="utf-8") as f:
             self.meta = json.load(f)
         self.entries = _read_jsonl(os.path.join(path, "entries.jsonl"))
@@ -144,7 +145,7 @@ class CertLog:
 
     # -- creation --------------------------------------------------------------
     @staticmethod
-    def create(path: str, seed: Optional[bytes] = None) -> "CertLog":
+    def create(path: str, seed: Optional[bytes] = None, clock=None) -> "CertLog":
         os.makedirs(os.path.join(path, "certs"), exist_ok=True)
         seed = seed or ed25519.generate_seed()
         pub = ed25519.public_key(seed).hex()
@@ -160,7 +161,7 @@ class CertLog:
             pass
         for name in ("entries.jsonl", "checkpoints.jsonl"):
             open(os.path.join(path, name), "a").close()
-        log = CertLog(path)
+        log = CertLog(path, clock)
         log.checkpoint()
         return log
 
@@ -211,7 +212,7 @@ class CertLog:
                 "seq": (prev["seq"] + 1) if prev else 0,
                 "prev": leaf_hash(prev).hex() if prev else None,
                 "cert_digest": cert["digest"], "verdict": cert["verdict"], "layer": cert["change"]["layer"],
-                "state": state_of(cert), "logged_at": _now()}
+                "state": state_of(cert), "logged_at": self.clock()}
         with open(os.path.join(self.path, "entries.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(leaf, sort_keys=True) + "\n")
         if publish:
@@ -224,7 +225,7 @@ class CertLog:
 
     def checkpoint(self) -> dict:
         body = {"schema": SCHEMA + "/checkpoint", "log_id": self.meta["log_id"], "size": self.size,
-                "root": root(self._hashes).hex(), "timestamp": _now()}
+                "root": root(self._hashes).hex(), "timestamp": self.clock()}
         cp = dict(body, signature=ed25519.sign(self._seed(), CHECKPOINT_PREFIX + canon(body)).hex())
         with open(os.path.join(self.path, "checkpoints.jsonl"), "a", encoding="utf-8") as f:
             f.write(json.dumps(cp, sort_keys=True) + "\n")

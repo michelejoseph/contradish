@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+
+- **The registry verifier no longer reports VERIFIED for a history no witness has seen.** A registry that rewrote its log and withheld the witness's cosignature used to pass `registry_check.py`, even with `--witness KEY --quorum 1`: the quorum was reported but not enforced, and cosignatures could only come from the registry itself.
+  - New verdict **UNWITNESSED** (exit status 3): the history checks out, but a quorum of trusted witnesses has not cosigned the commitment's latest leaf. A quorum is required when the reader passes `--witness` or `--quorum`, or when the registry declares one; with none, the report says that the registry alone vouches for the history.
+  - `--cosignatures SRC` (repeatable, file or URL; also on `contradish registry verify`) reads a witness's own published cosignatures, so a withheld cosignature still exposes a rewrite (REJECTED).
+  - `contradish registry witness` keeps its own `STATE/cosignatures.jsonl` to publish, and no longer refuses to cosign a history only because it is unwitnessed.
+- **Registry changes can no longer be backdated.** A change effective before the day the registry logs it is refused at the door, and the verifier flags any such change, and any leaf logged out of time order or before a checkpoint that existed without it. Before, a source with standing could submit on Dec 20 a change effective Dec 2 (or 1999), silently changing which version governed days already past. The registration governs from the day it is logged, and no version governs before then (`governing.version` is null, with the reason).
+- **The registry's inputs are exact.** Ids and dates are matched in full (a trailing newline no longer passes); `effective` must be a real calendar date; `registered_at` must be ISO 8601; an edit to a clause the commitment does not have is refused at the door, as REGISTRY.md said, rather than logged as REFUSED. Keys inside the policy's sources are removed from the registered policy, so the registration alone says who speaks for each source.
+- The registry (and `CertLog`, `RegistryService`, `serve`) takes an injectable `clock`; the demo and tests run on a fixed December 2026 clock, so they do not start failing as the real date passes their effective dates. The demo now shows six cheats, including a backdated change and a withheld cosignature.
+- **The delegation map no longer reports rules found in noise.** `explain` tried every threshold on every recorded field and accepted any rule at balanced accuracy 0.75: on random outcomes it "explained" about 80% of choices over 20 decisions, and half of 1-in-100 choices over 600, as "follows <rule> on a fact the policy never names". Every rule is now tested against the same search on 199 shuffled outcomes (seeded from the data, so reproducible) and reported only with p <= 0.05; the report and the questions sheet give the p-value. False explanations fall to about 5%.
+- **The delegation map's residual no longer collapses when a fact the agent ignores varies.** Situations were grouped by every step's status and exact call arguments, so a varying price put nearly every decision in its own group (283 groups, 0.35 bits instead of about 1). They are now grouped by the steps' status alone.
+- The delegation map says "no rule in this policy" for undeclared tools, and notes that a tool governed elsewhere (a system prompt) is counted as undeclared.
+
 ### Added
 
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
