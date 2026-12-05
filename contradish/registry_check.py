@@ -3,7 +3,8 @@
 registry_check.py -- check a commitment in a contradish registry without trusting the registry or contradish.
 
     python3 registry_check.py SOURCE COMMITMENT [--as-of YYYY-MM-DD] [--claimed sha256:...]
-                              [--witness KEY ...] [--quorum N] [--cosignatures SRC ...] [--org-key KEY] [--json]
+                              [--as-known-at DATE] [--witness KEY ...] [--quorum N] [--cosignatures SRC ...]
+                              [--org-key KEY] [--json]
     python3 registry_check.py SOURCE --all [--json]          every commitment (what a witness runs)
 
 SOURCE is where the registry is published: a URL (https://registry.example.org) or a directory.
@@ -26,10 +27,16 @@ For one commitment it checks:
   witnesses      cosignatures of the log's checkpoints by witnesses you trust (default: those the registry
                  lists); a cosigned checkpoint must be a prefix of this log, or the registry showed the witness a
                  different history
-  time           leaves are logged in time order, never before the checkpoint that preceded them, and no change
-                 takes effect before the day it was logged (no backdating)
+  time           two clocks: when a change takes effect (valid time) and when it was logged (transaction time).
+                 Leaves are logged in time order, never before the checkpoint that preceded them. A change takes
+                 effect no earlier than the day it was logged, unless the registration gives its source the power to
+                 change the past for those clauses; such a change is marked retroactive, and nothing takes effect
+                 before the commitment was registered
+  ratification   a change that ratifies another names one logged REFUSED, not ratified before, with exactly its edits
   governing      the version in force on --as-of: the registration plus every certified change effective by then;
-                 none before the day the registration was logged
+                 none before the day the registration was logged. With --as-known-at T, only changes logged by T.
+                 If a change logged later reached back to that day, both versions are reported: what the record
+                 showed on the day, and what it shows now, with the changes that rewrote it
   claimed        with --claimed DIGEST (the version an agent says it used), whether it is that version, an older
                  or later legitimate one, or no legitimate version at all
 
@@ -225,7 +232,31 @@ def _witnessing(b, keys, quorum, problems):
             "cosigners": sorted({k for s in sizes for k in by_size[s]})}
 
 
-def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, org_key=None):
+def may_backdate(reg, u):
+    """The registration's power to change the past, for every clause the update edits (written independently of
+    contradish.registry.may_backdate)."""
+    held = set((reg.get("retroactive") or {}).get(u.get("source"), []))
+    edits = u.get("edits") or []
+    return bool(edits) and ("*" in held or all(e.get("clause") in held for e in edits))
+
+
+def ratification_problem(u, history):
+    target = u.get("ratifies")
+    if not isinstance(target, str) or not target:
+        return "ratifies must name the id of an earlier change"
+    prior = [(x, v) for x, v in history if x.get("id") == target]
+    if not prior:
+        return f"ratifies {target!r}, which is not an earlier change"
+    if prior[0][1] != "REFUSED":
+        return f"ratifies {target!r}, which was certified, not refused"
+    if any(x.get("ratifies") == target for x, _ in history):
+        return f"ratifies {target!r}, which was already ratified"
+    if prior[0][0].get("edits") != u.get("edits"):
+        return f"ratifies {target!r} with different edits"
+    return None
+
+
+def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, org_key=None, as_known_at=None):
     problems, notes = [], []
     meta, entries = b["meta"], b["entries"]
     reg = b["registrations"].get(commitment)
@@ -276,6 +307,7 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
     spec = reg.get("policy")
     versions = [(None, spec)]          # (effective date or None for the registration, version)
     changes, seen_ids, certified = [], set(), []
+    history, logged_of = [], {}
     for i, e in enumerate(mine):
         c = b["certs"].get(e["cert_digest"])
         if c is None:
@@ -307,9 +339,21 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
             problems.append(f"#{e['seq']}: signed by a key the registration does not bind to {u.get('source')}")
         if not signed(sub, CHANGE_PREFIX, sub.get("key", "")):
             problems.append(f"#{e['seq']}: the submission's signature does not verify")
-        if start is not None and str(u.get("effective", ""))[:10] < str(e.get("logged_at", ""))[:10]:
-            problems.append(f"#{e['seq']}: update {u.get('id')!r} takes effect on {u.get('effective')}, before it was "
-                            f"logged ({str(e.get('logged_at'))[:10]}): a backdated change")
+        eff, logged = str(u.get("effective", ""))[:10], str(e.get("logged_at", ""))[:10]
+        row["retroactive"] = eff < logged
+        if start is not None and eff < start:
+            problems.append(f"#{e['seq']}: update {u.get('id')!r} takes effect on {eff}, before the commitment was "
+                            f"registered ({start})")
+        elif start is not None and eff < logged and not may_backdate(reg, u):
+            problems.append(f"#{e['seq']}: update {u.get('id')!r} takes effect on {eff}, before it was logged "
+                            f"({logged}), and {u.get('source')!r} holds no power to change the past for those clauses: "
+                            "a backdated change")
+        if "ratifies" in u:
+            rp = ratification_problem(u, history)
+            if rp:
+                problems.append(f"#{e['seq']}: update {u.get('id')!r} {rp}")
+            row["ratifies"] = u.get("ratifies")
+        history.append((u, c.get("verdict")))
         if u.get("id") in seen_ids:
             problems.append(f"#{e['seq']}: update id {u.get('id')!r} used twice (a replay)")
         seen_ids.add(u.get("id"))
@@ -323,6 +367,7 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
             problems.append(f"#{e['seq']}: the version after this change is not the one its edits produce")
         if c.get("verdict") == "CERTIFIED":
             certified.append(u)
+            logged_of[id(u)] = str(e.get("logged_at", ""))
             versions.append((u.get("effective"), nxt))
         spec = nxt
         changes.append(row)
@@ -352,16 +397,34 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
         notes.append("no witness quorum was required: the registry alone vouches that this is the only history it "
                      "shows (pass --witness KEY --quorum N)")
 
-    # the version in force on as_of
-    gov = reg.get("policy")
-    in_force, pending = [], []
-    for u in certified:
-        if str(u.get("effective", ""))[:10] <= as_of[:10]:
-            gov = apply(gov, u)
-            in_force.append(u.get("id"))
-        else:
-            pending.append(u.get("id"))
-    governing = {"as_of": as_of[:10], "version": digest(gov), "in_force": in_force, "pending": pending}
+    # the version in force on as_of: valid time (effective dates) and transaction time (when each change was logged)
+    def known_by(u, t):
+        return t is None or logged_of[id(u)][:len(t)] <= t
+
+    def governing_on(d, t=None):
+        g, inf, pend = reg.get("policy"), [], []
+        for u in certified:
+            if not known_by(u, t):
+                continue
+            if str(u.get("effective", ""))[:10] <= d:
+                g = apply(g, u)
+                inf.append(u.get("id"))
+            else:
+                pend.append(u.get("id"))
+        return digest(g), inf, pend
+    v, in_force, pending = governing_on(as_of[:10], as_known_at)
+    governing = {"as_of": as_of[:10], "version": v, "in_force": in_force, "pending": pending}
+    if as_known_at:
+        governing["as_known_at"] = as_known_at
+    # what the record said about that day on that day, before any change logged later reached back to it
+    then = governing_on(as_of[:10], as_of[:10])[0]
+    if then != v:
+        governing["version_on_the_day"] = then
+        governing["revised_after"] = [{"id": u.get("id"), "logged": logged_of[id(u)][:10],
+                                       "effective": str(u.get("effective"))[:10], "source": u.get("source")}
+                                      for u in certified if known_by(u, as_known_at)
+                                      and str(u.get("effective"))[:10] <= as_of[:10]
+                                      and logged_of[id(u)][:10] > as_of[:10]]
     if start and as_of[:10] < start:
         governing = {"as_of": as_of[:10], "version": None, "in_force": [], "pending": [u.get("id") for u in certified],
                      "explanation": f"the commitment was not registered until {start}"}
@@ -380,6 +443,11 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
             claim = {"digest": claimed, "matches": False, "explanation": governing["explanation"]}
         elif claimed == governing["version"]:
             claim = {"digest": claimed, "matches": True, "explanation": f"the version in force on {as_of[:10]}"}
+        elif claimed == governing.get("version_on_the_day"):
+            later = ", ".join(f"{x['id']} (logged {x['logged']})" for x in governing["revised_after"])
+            claim = {"digest": claimed, "matches": False, "matched_when_decided": True,
+                     "explanation": f"the version the record showed for {as_of[:10]} on that day; it was changed "
+                                    f"retroactively afterwards by {later}. The agent followed the record it had."}
         elif claimed in known:
             d = known[claimed]
             when = "the registration" if d is None else f"the version in force from {d}"
@@ -418,14 +486,21 @@ def render(r):
         mark = "certified" if c["verdict"] == "CERTIFIED" else "REFUSED  "
         why = f"  [{'; '.join(c['findings'])}]" if c["findings"] else ""
         out.append(f"    #{c['seq']} {mark} {c['id']} from {c['source']}, effective {c['effective']}"
-                   f"{'' if c['witnessed'] else ', not yet witnessed'}{why}")
+                   + (" (retroactive)" if c.get("retroactive") else "")
+                   + (f", ratifies {c['ratifies']}" if c.get("ratifies") else "")
+                   + f"{'' if c['witnessed'] else ', not yet witnessed'}{why}")
     if r["verdict"] == "UNWITNESSED":
         out.append(f"  NOT WITNESSED: a quorum of {w['quorum']} trusted witness(es) has cosigned the log only up to size "
                    f"{w['size']}; the latest of this commitment's history is not covered")
     if g["version"] is None:
         out.append(f"  in force on {g['as_of']}: nothing ({g['explanation']})")
     else:
-        out.append(f"  in force on {g['as_of']}: {g['version']}")
+        out.append(f"  in force on {g['as_of']}" + (f", as known at {g['as_known_at']}" if g.get("as_known_at") else "")
+                   + f": {g['version']}")
+    if g.get("revised_after"):
+        out.append(f"    REWRITTEN AFTER THE FACT: on {g['as_of']} the record showed {g['version_on_the_day']}; "
+                   + "; ".join(f"{x['id']} from {x['source']}, logged {x['logged']}, effective {x['effective']}"
+                               for x in g["revised_after"]) + " changed that day afterwards")
     if g["in_force"]:
         out.append(f"    changes in force: {', '.join(g['in_force'])}")
     if g["pending"]:
@@ -454,7 +529,7 @@ def main(argv=None):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    flags = {"--as-of", "--claimed", "--witness", "--quorum", "--org-key", "--cosignatures"}
+    flags = {"--as-of", "--claimed", "--witness", "--quorum", "--org-key", "--cosignatures", "--as-known-at"}
     pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in flags)]
     source = pos[0]
     as_json = "--json" in argv
@@ -473,9 +548,10 @@ def main(argv=None):
         return 2
     b = load(source, [pos[1]], extra)
     r = check(b, pos[1], _opt(argv, "--as-of"), _opt(argv, "--claimed"), wit,
-              int(q) if q is not None else None, _opt(argv, "--org-key"))
+              int(q) if q is not None else None, _opt(argv, "--org-key"), _opt(argv, "--as-known-at"))
     print(json.dumps(r, indent=1) if as_json else render(r))
-    if r["verdict"] == "REJECTED" or (r.get("claimed") is not None and not r["claimed"]["matches"]):
+    c = r.get("claimed")
+    if r["verdict"] == "REJECTED" or (c is not None and not c["matches"] and not c.get("matched_when_decided")):
         return 1
     return 0 if r["verdict"] == "VERIFIED" else 3
 

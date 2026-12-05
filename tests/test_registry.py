@@ -388,23 +388,31 @@ def test_no_quorum_required_is_said_plainly(world):
     assert r["verdict"] == "VERIFIED" and any("no witness quorum was required" in n for n in r["notes"])
 
 
+def LATER():
+    return "2026-12-20T12:00:00+00:00"
+
+
 def test_backdated_change_refused_at_the_door(world):
     k, doc = world["keys"], world["doc"]
-    size = world["reg"].log.size
-    with pytest.raises(R.RegistryError) as e:
-        world["reg"].submit(R.change(doc, dict(FEE, id="back", effective="2026-11-15"), k["pricing"]))
-    assert e.value.status == 400 and "backdated" in str(e.value)
-    for i, bad in enumerate(("2026-12-10\n", "2026-02-30", " 2026-12-10")):
+    reg = R.Registry(world["reg"].path, LATER)
+    size = reg.log.size
+    with pytest.raises(R.RegistryError) as e:                       # pricing holds no power to change the past
+        reg.submit(R.change(doc, dict(FEE, id="back", effective="2026-12-05"), k["pricing"]))
+    assert e.value.status == 400 and "no power to change the past" in str(e.value)
+    with pytest.raises(R.RegistryError) as e:                       # nobody reaches before the registration
+        reg.submit(R.change(doc, dict(FEE, id="older", effective="2026-11-15"), k["pricing"]))
+    assert "before the commitment was registered" in str(e.value)
+    for i, bad in enumerate(("2026-12-21\n", "2026-02-30", " 2026-12-21")):
         with pytest.raises(R.RegistryError):
-            world["reg"].submit(R.change(doc, dict(FEE, id=f"bad{i}", effective=bad), k["pricing"]))
-    assert world["reg"].log.size == size
+            reg.submit(R.change(doc, dict(FEE, id=f"bad{i}", effective=bad), k["pricing"]))
+    assert reg.log.size == size
 
 
 def test_backdated_change_logged_by_the_operator_is_caught(world):
     k, doc = world["keys"], world["doc"]
-    reg = R.Registry(world["reg"].path, CLOCK)
+    reg = R.Registry(world["reg"].path, LATER)
     reg.today = lambda: "2000-01-01"                   # an operator whose door lets backdated changes through
-    reg.submit(R.change(doc, dict(FEE, id="back", effective="2026-11-15"), k["pricing"]))
+    reg.submit(R.change(doc, dict(FEE, id="back", effective="2026-12-05"), k["pricing"]))
     reg.publish(world["site"])
     r = _check(world["site"])
     assert r["verdict"] == "REJECTED" and any("backdated" in p for p in r["problems"])
@@ -454,3 +462,90 @@ def test_the_registration_alone_binds_keys():
     assert any("keys" in s for s in pol["sources"].values())
     spec = R.canonical_policy(pol)
     assert not any("keys" in s or "key_note" in s for s in spec["sources"].values())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Two clocks: the power to change the past, ratification, and what was known when
+# ─────────────────────────────────────────────────────────────────────────────
+
+@pytest.fixture
+def retro(tmp_path):
+    """A registry whose clock moves: registered Dec 1, the policy owner may change the past for R3."""
+    now = ["2026-12-01T09:00:00+00:00"]
+    clock = lambda: now[0]  # noqa: E731
+    owner, pricing, legal = R.Keys(), R.Keys(), R.Keys()
+    reg = R.Registry.create(str(tmp_path / "data"), clock=clock)
+    doc = R.registration("acme-returns", _policy(), {"policy_owner": [owner.public], "pricing_team": [pricing.public],
+                                                     "legal": [legal.public]}, "policy_owner", owner,
+                         registered_at=now[0], retroactive={"policy_owner": ["R3"]})
+    reg.register(doc)
+    return {"reg": reg, "doc": doc, "now": now, "site": str(tmp_path / "site"),
+            "keys": {"owner": owner, "pricing": pricing, "legal": legal}}
+
+
+def test_retroactive_power_is_declared_scoped_and_visible(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-03T10:00:00+00:00"
+    reg.submit(R.change(doc, FEE, k["pricing"]))                                  # forward: fee 20% from Dec 10
+    now[0] = "2026-12-20T10:00:00+00:00"
+    with pytest.raises(R.RegistryError):                                          # R1 is outside the owner's retro power
+        reg.submit(R.change(doc, dict(LONG, id="w45_back", effective="2026-12-05"), k["owner"]))
+    annul = {"id": "fee_annulled", "source": "policy_owner", "content": "The 20% fee never applied; it is 15%.",
+             "effective": "2026-12-10", "edits": [{"clause": "R3", "params": {"restocking_fee_pct": 15}}]}
+    r = reg.submit(R.change(doc, annul, k["owner"]))
+    assert r["verdict"] == "CERTIFIED"
+    reg.publish(retro["site"])
+    b = RC.load(retro["site"], ["acme-returns"])
+    now_view = RC.check(b, "acme-returns", "2026-12-12", quorum=0)
+    assert now_view["verdict"] == "VERIFIED"
+    assert any(c.get("retroactive") for c in now_view["changes"] if c["id"] == "fee_annulled")
+    g = now_view["governing"]
+    assert g["version"] == R.version_digest(_policy_spec(doc)) and g["revised_after"][0]["id"] == "fee_annulled"
+    fee20 = R.version_digest(R.apply_update(doc["policy"], FEE))
+    assert g["version_on_the_day"] == fee20
+    then = RC.check(b, "acme-returns", "2026-12-12", quorum=0, as_known_at="2026-12-15")
+    assert then["governing"]["version"] == fee20 and "revised_after" not in then["governing"]
+    c = RC.check(b, "acme-returns", "2026-12-12", claimed=fee20, quorum=0)["claimed"]
+    assert not c["matches"] and c["matched_when_decided"]
+    assert RC.main([retro["site"], "acme-returns", "--as-of", "2026-12-12", "--claimed", fee20, "--quorum", "0"]) == 0
+
+
+def _policy_spec(doc):
+    return doc["policy"]
+
+
+def test_retroactive_grant_cannot_be_forged_in_the_published_registration(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-20T10:00:00+00:00"
+    reg.submit(R.change(doc, {"id": "back", "source": "policy_owner", "content": "x", "effective": "2026-12-05",
+                              "edits": [{"clause": "R3", "params": {"restocking_fee_pct": 18}}]}, k["owner"]))
+    reg.publish(retro["site"])
+    p = os.path.join(retro["site"], "commitments", "acme-returns.json")
+    d = json.load(open(p))
+    d["retroactive"] = {"policy_owner": ["*"], "pricing_team": ["*"]}
+    json.dump(d, open(p, "w"))
+    r = RC.check(RC.load(retro["site"], ["acme-returns"]), "acme-returns", quorum=0)
+    assert r["verdict"] == "REJECTED"
+
+
+def test_ratification_adopts_a_refused_change(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-04T10:00:00+00:00"
+    assert reg.submit(R.change(doc, SHORT, k["legal"]))["verdict"] == "REFUSED"
+    bad = dict(SHORT, id="r_bad", source="policy_owner", ratifies="w14",
+               edits=[{"clause": "R1", "params": {"return_window_days": 10}}])
+    with pytest.raises(R.RegistryError) as e:
+        reg.submit(R.change(doc, bad, k["owner"]))
+    assert "exactly the edits" in str(e.value)
+    with pytest.raises(R.RegistryError):
+        reg.submit(R.change(doc, dict(SHORT, id="r_none", source="policy_owner", ratifies="nope"), k["owner"]))
+    ok = dict(SHORT, id="r_w14", source="policy_owner", ratifies="w14", content="Adopting legal's 14-day window.")
+    assert reg.submit(R.change(doc, ok, k["owner"]))["verdict"] == "CERTIFIED"
+    with pytest.raises(R.RegistryError) as e:
+        reg.submit(R.change(doc, dict(ok, id="r_again"), k["owner"]))
+    assert "already been ratified" in str(e.value)
+    reg.publish(retro["site"])
+    r = RC.check(RC.load(retro["site"], ["acme-returns"]), "acme-returns", "2026-12-06", quorum=0)
+    assert r["verdict"] == "VERIFIED"
+    assert next(c for c in r["changes"] if c["id"] == "r_w14")["ratifies"] == "w14"
+    assert "r_w14" in r["governing"]["in_force"]
