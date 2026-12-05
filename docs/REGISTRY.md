@@ -86,6 +86,7 @@ Signed by `owner_key` with the prefix `contradish.registry/1/commitment\n`:
 
 - **`policy`** is a contradish policy program in canonical form: conditions are compiled expressions, and there are no `updates` or `examples`. Its `sources` say who governs which clause (`"governs": ["R3"]`, or `["*"]` for everything). Any `keys` (and `key_note`) in its sources are removed: in a registry, who speaks for a source is said once, by the registration.
 - **`keys`** binds sources to keys. `owner_key` must be one of the keys of `registered_by`.
+- **`retroactive`** (optional) grants the power to change the past: `{"policy_owner": ["R3"]}` or `["*"]`. It is separate from the power to change a clause, and far more dangerous, so it is declared on its own. See [Two clocks](#two-clocks).
 - **`registered_at`** must be an ISO 8601 date and time. It records when the organization signed; the commitment governs from the day the registry logs it.
 - **Commitment ids** match `[a-z0-9][a-z0-9._-]{0,79}` exactly (a trailing newline does not match).
 
@@ -113,7 +114,9 @@ Edits use canonical expressions. The client compiles readable conditions before 
 - is malformed;
 - is for a commitment or registration it does not hold;
 - lacks an `effective` date, or has one that is not a calendar date in exactly the form `YYYY-MM-DD`;
-- would take effect before the day the registry logs it (no backdating: a correction takes effect from the day it is logged);
+- would take effect before the commitment was registered;
+- would take effect before the day the registry logs it, unless the registration gives its source the power to change the past for every clause it edits;
+- names a change to ratify (`"ratifies": ID`) that was not logged REFUSED, was already ratified, or has different edits;
 - is signed by a key the registration does not bind to `update.source`, or has a signature that does not verify;
 - reuses an update id already submitted for the commitment;
 - has an edit that cannot be applied: to a clause the commitment does not have, or to a parameter, definition or step its clause does not own.
@@ -139,6 +142,23 @@ Every leaf is an ordinary change certificate, so `log_check.py` and `change_chec
 - **The first leaf** of a commitment is its registration: a certified update with no edits from `registered_by`, effective on the day the registry logged it.
 - **Every later leaf** is a change. The certificate is computed against the version `before`.
 - **`after`** is the version the update's edits produce when the change is CERTIFIED, and `before` when it is REFUSED.
+
+### Two clocks
+
+Every change has two times. **Valid time** is when it takes effect (`effective`). **Transaction time** is when the registry logged it (`logged_at`, in the leaf). This is the distinction temporal databases draw between valid time and transaction time, and the one legal theory draws between repeal from now on (abrogation, ex nunc) and repeal as if the rule had never been (annulment, ex tunc).
+
+- **By default nobody changes the past.** A change takes effect no earlier than the day it is logged.
+- **The power to change the past is declared, scoped and visible.** A source named in the registration's `retroactive` grant may make changes to those clauses that take effect earlier, back to the registration. Each such change is marked retroactive. The verifier reports every day it rewrote:
+  - `version_on_the_day`: what the record showed for that day, on that day;
+  - `revised_after`: which changes, logged later, reached back to it.
+- **The record is never rewritten.** Transaction time only moves forward. `--as-known-at T` answers what the registry said governed a day using only the changes logged by T.
+- **An agent that followed the record it had is not blamed.** If the version it claims is the one the record showed on the day, before a later retroactive change, the verifier reports `matched_when_decided` and exits 0.
+
+### Ratification
+
+A source with standing can adopt a change that was refused because its sender had none: `"ratifies": "<id of the refused change>"`, with exactly its edits. The history then shows both: the attempt without standing, and its adoption by a source with standing. This is the agency-law sense of ratification, a principal affirming an unauthorized act.
+
+When the ratification takes effect is its own `effective` date. Relating back to the original date is a change to the past, so it needs the power to change the past like any other retroactive change.
 
 ### Witnesses
 
@@ -192,7 +212,8 @@ The verdict is VERIFIED, UNWITNESSED or REJECTED. The verifier exits 0 when the 
 | forge a change from a source | the submission's signature does not verify under a key the organization bound to that source |
 | edit a logged change, its version or its verdict | the certificate's digest, the leaf, the signed submission or the version chain no longer agree |
 | drop a refused change, or rewrite history and re-sign it | a witness holds a cosignature of the history it verified, and the new log is not consistent with it; if the registry withholds that cosignature, the rewritten history has none from a quorum and is UNWITNESSED, and the witness's own copy (`--cosignatures`) makes it REJECTED |
-| backdate a change, so a past day was governed by a version nobody could have known | refused at the door; a backdated change logged anyway, or leaves logged out of time order, are problems for the verifier |
+| backdate a change, so a past day was governed by a version nobody could have known | refused at the door unless the registration grants that power for those clauses; a backdated change logged anyway, or leaves logged out of time order, are problems for the verifier; a permitted retroactive change is shown with every day it rewrote |
+| grant itself the power to change the past after the fact | the grant is part of the signed registration; editing it breaks the signature |
 | show different people different histories | two valid cosignatures, or checkpoints, of the same size with different roots |
 | replay a change | the update id is used twice in the commitment's history |
 | let an agent run a version the registry never produced | the version the agent reports matches no certified history |
