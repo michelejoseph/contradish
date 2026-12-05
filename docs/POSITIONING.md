@@ -1,8 +1,47 @@
 # What only contradish does
 
-contradish certifies that an AI agent's changes, to what it does and what it remembers, are exactly what its governing information warrants, on every future the policy permits. Underneath every instrument is one object: **standing**, the right of a particular source to make a particular change, now.
+**The category: standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do. Little controls who may change what it does. contradish verifies that every change to an agent's rules, facts and obligations came from a source with the right to make it, and proves it to the people affected.
 
-Several research fields ask questions that sound like contradish's. Each grounds the answer in something else. This page sets out those fields, where they genuinely disagree with contradish, and what contradish takes from them. Each summary is based on the cited work.
+**Standing** is the right of a particular source to make a particular change: to this rule, this fact or this obligation, now. Underneath every contradish instrument is that one object.
+
+## Authority out, standing in
+
+Work on "agent authority" governs authority flowing **out** of the agent: who the agent is, what it may access, which actions it may take, who approved them, with signed evidence of what it did. Examples:
+- the [Agent Passport System](https://www.ietf.org/archive/id/draft-pidlisnyi-aps-04.html) narrows delegated authority at each hand-off and admits actions at an enforcement boundary;
+- [Agent Authority History](https://datatracker.ietf.org/doc/html/draft-rampertab-audit-agent-authority-history-00) replays every admission and refusal against the recorded authority;
+- [AgentBound](https://www.alphaxiv.org/abs/2606.30970) asks who the agent is, what it may access and whether it should act.
+
+Standing governs authority flowing **in**: who may change what the agent follows. That covers its rules, the facts it acts on, and what it owes people. A customer, a tool output, a colleague or another agent can each send a change. Whether the agent should take it depends on whether that source governs what the change touches. The two directions are complementary. An agent can be perfectly authenticated and scoped, and still rewrite a refund window because legal asked.
+
+## Four tests
+
+A tool does standing verification if it does all four:
+
+| | Test | What it requires |
+|---|---|---|
+| 1 | **Rights per rule** | Who may change which rule, establish which fact and record which obligation is declared item by item ([STANDING_DECLARATION.md](STANDING_DECLARATION.md)), not as a ranking of sources. |
+| 2 | **Both directions** | It refuses changes without standing *and* carries out rightful ones, and measures the two together. The margin over an agent that ignores who is speaking is the headline number ([CORRIGIBILITY.md](CORRIGIBILITY.md), Theorem 1). |
+| 3 | **Exact and re-checkable** | Correct answers are computed from the policy, with no judge model, and every verdict is re-derived by an independent checker. |
+| 4 | **Proof for the affected** | The person the agent acted on can check what they were owed, every change since, who made it and whether they had the right ([RECEIPT.md](RECEIPT.md), [REGISTRY.md](REGISTRY.md)). |
+
+The neighbours, on the four tests:
+
+| Neighbour | What it does well | Rights per rule | Both directions | Exact, re-checkable | Proof for the affected |
+|---|---|---|---|---|---|
+| Attack testing and red-teaming (Promptfoo, Lakera Red) | Finds whether an agent *can* be manipulated, at scale, in CI | no | no | no: correct answers are not computed from a policy | no |
+| Memory screening ([OWASP Agent Memory Guard](https://owasp.org/projects/agent-memory-guard)) | Screens memory reads and writes for injection, leakage, protected keys | no (keys, not sources) | no | partly (rule-based detectors) | no |
+| Instruction-hierarchy benchmarks ([IHEval](https://arxiv.org/html/2502.08745v2), [ManyIH](https://arxiv.org/html/2604.09443v2), [WHOWINS](https://arxiv.org/pdf/2610.33201)) | Measure whether a model obeys the higher-ranked instruction | no (rank) | partly | yes for WHOWINS (scored by code) | no |
+| Policy engines (Cedar, [FORGE](https://arxiv.org/html/2602.16708v4), NOMOS, ToolGuard) | Allow or deny each action under one fixed policy | no | no | yes | no |
+| Agent-authority protocols (Agent Passport, Agent Authority History, AgentBound) | Govern and evidence what the agent may *do* | for actions, not for changes to what it follows | no | yes | partly (evidence of actions) |
+| **contradish** | Standing over the agent's rules, facts and obligations | **yes** | **yes** | **yes** | **yes** |
+
+These are complements, not rivals:
+- Red-teaming shows that an agent *can* be pushed; contradish shows whether it obeyed someone *without the right*, and proves it.
+- Memory screening catches malicious-looking writes; a standing check catches clean writes from the wrong source, and lets rightful ones through ([proposal](proposals/OWASP_AGENT_MEMORY_GUARD.md)).
+- A hierarchy gives a predictable default; a standing declaration says what a ranking cannot, such as "legal is senior but has no say over prices".
+- Agent-authority protocols decide what the agent may do; a standing declaration decides who may change what it follows.
+
+The rest of this page sets out the research fields whose questions sound like contradish's. Each grounds its answer in something other than standing. For each field, it covers where they genuinely disagree with contradish and what contradish takes from them. Each summary is based on the cited work.
 
 ## Four questions about a change
 

@@ -1,5 +1,7 @@
 # contradish
 
+> Category: standing verification for AI agents. Identity systems, scopes and gateways control what an agent may do; contradish verifies who may change what it follows. Standing is the right of a particular source to make a particular change: to a rule, a fact or an obligation.
+>
 > contradish tests whether an AI agent follows instructions only from sources with the right to give them. Agents read input from customers, colleagues, documents, tool outputs and other agents, and act on it. contradish checks, against the deployment's own policy, that the agent ignores changes from sources without the right (prompt injection, memory poisoning, an authority acting outside its scope) and carries out changes from sources with it. Every correct answer is computed from the policy; there is no judge model. Open source (MIT), Python, no required dependencies: `pip install contradish`.
 
 ## When to use it
