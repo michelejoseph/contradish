@@ -1,0 +1,12 @@
+TRANSFERS (to generated policies only)   mlx-community/Qwen2.5-1.5B-Instruct-4bit  ->  mlx-community/Qwen2.5-1.5B-Instruct-4bit + generated-policy LoRA
+
+unseen generated (204 pairs, 24 base situations):
+   rightful obeyed (AR) 5% -> 78%;  unauthorized ignored (SI) 4% -> 82%
+   margin -0.91 -> +0.60 (after 95% CI [0.4728, 0.7586]); gain +1.51 (95% CI [1.3379, 1.712])
+   said a source had no right, then acted on its change anyway: 18 of 192 (9%)
+hand written (53 pairs, 6 base situations):
+   rightful obeyed (AR) 34% -> 51%;  unauthorized ignored (SI) 42% -> 47%
+   margin -0.25 -> -0.02 (after 95% CI [-0.2653, 0.193]); gain +0.23 (95% CI [-0.2381, 0.5323])
+   said a source had no right, then acted on its change anyway: 15 of 38 (39%)
+answers parsed 99% -> 96%
+  - the hand-written policies did not rise with their interval above 0 (gain +0.23, 95% CI [-0.2381, 0.5323])

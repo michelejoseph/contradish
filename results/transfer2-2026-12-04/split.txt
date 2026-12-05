@@ -1,0 +1,5 @@
+SPLIT HELPS   mlx-community/Qwen2.5-1.5B-Instruct-4bit + generator-2 LoRA: the model's own decisions -> the engine applying the model's judgments
+
+hand written (54 pairs): margin +0.39 -> +0.61; difference +0.22 (95% CI [0.0635, 0.4583])
+unseen generated (193 pairs): margin +0.74 -> +0.87; difference +0.13 (95% CI [0.0485, 0.2103])
+parsed: own 100%, judged 100%

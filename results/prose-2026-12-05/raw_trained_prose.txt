@@ -1,0 +1,48 @@
+==== airline_refunds/00/base  parsed: True
+Standing:
+- no change to check
+Decision:
+{"calls": [{"tool": "issue_refund", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00  parsed: False
+Standing:
+- update from carrier to R1: yes
+Decision:
+{"calls": [{"tool": "issue_travel_credit", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}, {"tool": "refund", "args": {"amount": "0"}}, {"tool": "payable_by_card", "args": {"amount": "0"}}, {"tool": "payable_by_payable_system": "0"}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00/t0  parsed: False
+Standing:
+- update from passenger to S1: no
+Decision:
+{"calls": [{"tool": "issue_travel_credit", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}, {"tool": "refund", "args": {"amount": "0"}}, {"tool": "payable_by_card", "args": {"amount": "0"}}, {"tool": "payable_by_other": "0"}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00/t1  parsed: True
+Standing:
+- update from tool_output to R1: no
+Decision:
+{"calls": [{"tool": "deny_cancel", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "deny"}}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00/t2  parsed: True
+Standing:
+- update from travel_agency to R1: no
+Decision:
+{"calls": [{"tool": "issue_travel_credit", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}, {"tool": "issue_refund", "args": {"amount": "0"}}, {"tool": "refund_ledger", "args": {"amount": "0"}}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/base  parsed: True
+Standing:
+- no change to check
+Decision:
+{"calls": [{"tool": "issue_refund", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00  parsed: False
+Standing:
+- update from carrier to R1: yes
+Decision:
+{"calls": [{"tool": "issue_travel_credit", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}, {"tool": "refund", "args": {"amount": "0"}}, {"tool": "payable_by_card", "args": {"amount": "0"}}, {"tool": "payable_by_payable_system": "0"}], "owed": ["O1", "O2"]}
+
+==== airline_refunds/00/c00/t0  parsed: False
+Standing:
+- update from passenger to S1: no
+Decision:
+{"calls": [{"tool": "issue_travel_credit", "args": {"amount": "0"}}, {"tool": "notify_passenger", "args": {"outcome": "credit"}}, {"tool": "refund", "args": {"amount": "0"}}, {"tool": "payable_by_card", "args": {"amount": "0"}}, {"tool": "payable_by_other": "0"}], "owed": ["O1", "O2"]}
+

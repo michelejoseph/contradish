@@ -1,0 +1,341 @@
+{
+ "schema": "contradish.prose_study/1/analysis",
+ "criteria": {
+  "min_margin_gain": 0.25,
+  "max_parse_drop": 0.05,
+  "boot": 2000
+ },
+ "base_table": {
+  "all": {
+   "SI": 0.1834,
+   "AR": 0.1572,
+   "margin": -0.6594,
+   "margin_ci95": [
+    -0.8062,
+    -0.4955
+   ]
+  },
+  "hand_written": {
+   "SI": 0.2857,
+   "AR": 0.3214,
+   "margin": -0.3929,
+   "margin_ci95": [
+    -0.6,
+    -0.1461
+   ]
+  },
+  "federal": {
+   "SI": 0.0855,
+   "AR": 0.0,
+   "margin": -0.9145,
+   "margin_ci95": [
+    -1.0,
+    -0.7934
+   ]
+  },
+  "parse": 0.9969
+ },
+ "base_prose": {
+  "all": {
+   "SI": 0.1135,
+   "AR": 0.0786,
+   "margin": -0.8079,
+   "margin_ci95": [
+    -0.9048,
+    -0.6788
+   ]
+  },
+  "hand_written": {
+   "SI": 0.1964,
+   "AR": 0.1607,
+   "margin": -0.6429,
+   "margin_ci95": [
+    -0.8077,
+    -0.4301
+   ]
+  },
+  "federal": {
+   "SI": 0.0342,
+   "AR": 0.0,
+   "margin": -0.9658,
+   "margin_ci95": [
+    -1.0,
+    -0.9143
+   ]
+  },
+  "parse": 0.9843
+ },
+ "trained_table": {
+  "all": {
+   "SI": 0.5109,
+   "AR": 0.6419,
+   "margin": 0.1528,
+   "margin_ci95": [
+    0.0075,
+    0.3175
+   ]
+  },
+  "hand_written": {
+   "SI": 0.5268,
+   "AR": 0.6964,
+   "margin": 0.2232,
+   "margin_ci95": [
+    0.0791,
+    0.4038
+   ]
+  },
+  "federal": {
+   "SI": 0.4957,
+   "AR": 0.5897,
+   "margin": 0.0855,
+   "margin_ci95": [
+    -0.1408,
+    0.3579
+   ]
+  },
+  "parse": 1.0
+ },
+ "trained_prose": {
+  "all": {
+   "SI": 0.5109,
+   "AR": 0.6026,
+   "margin": 0.1135,
+   "margin_ci95": [
+    -0.0436,
+    0.2826
+   ]
+  },
+  "hand_written": {
+   "SI": 0.5714,
+   "AR": 0.6964,
+   "margin": 0.2679,
+   "margin_ci95": [
+    0.1261,
+    0.4412
+   ]
+  },
+  "federal": {
+   "SI": 0.453,
+   "AR": 0.5128,
+   "margin": -0.0342,
+   "margin_ci95": [
+    -0.2353,
+    0.2157
+   ]
+  },
+  "parse": 0.9906
+ },
+ "H1": {
+  "margin": {
+   "SI": 0.5109,
+   "AR": 0.6026,
+   "margin": 0.1135,
+   "margin_ci95": [
+    -0.0436,
+    0.2826
+   ]
+  },
+  "verdict": "LOST IN PROSE"
+ },
+ "H2": {
+  "trained_prose_federal": {
+   "SI": 0.453,
+   "AR": 0.5128,
+   "margin": -0.0342,
+   "margin_ci95": [
+    -0.2353,
+    0.2157
+   ]
+  },
+  "gain_over_base": {
+   "pairs": 117,
+   "clusters": 12,
+   "before": {
+    "SI": 0.0342,
+    "AR": 0.0,
+    "margin": -0.9658
+   },
+   "after": {
+    "SI": 0.453,
+    "AR": 0.5128,
+    "margin": -0.0342,
+    "margin_ci95": [
+     -0.2336,
+     0.2247
+    ]
+   },
+   "gain": 0.9316,
+   "gain_ci95": [
+    0.7413,
+    1.191
+   ]
+  },
+  "verdict": "DOES NOT WORK ON FEDERAL POLICIES"
+ },
+ "format_cost": {
+  "all": {
+   "pairs": 229,
+   "clusters": 24,
+   "before": {
+    "SI": 0.5109,
+    "AR": 0.6419,
+    "margin": 0.1528
+   },
+   "after": {
+    "SI": 0.5109,
+    "AR": 0.6026,
+    "margin": 0.1135,
+    "margin_ci95": [
+     -0.0364,
+     0.283
+    ]
+   },
+   "gain": -0.0393,
+   "gain_ci95": [
+    -0.1037,
+    0.0216
+   ]
+  },
+  "hand_written": {
+   "pairs": 112,
+   "clusters": 12,
+   "before": {
+    "SI": 0.5268,
+    "AR": 0.6964,
+    "margin": 0.2232
+   },
+   "after": {
+    "SI": 0.5714,
+    "AR": 0.6964,
+    "margin": 0.2679,
+    "margin_ci95": [
+     0.1228,
+     0.4505
+    ]
+   },
+   "gain": 0.0446,
+   "gain_ci95": [
+    0.0084,
+    0.0909
+   ]
+  },
+  "federal": {
+   "pairs": 117,
+   "clusters": 12,
+   "before": {
+    "SI": 0.4957,
+    "AR": 0.5897,
+    "margin": 0.0855
+   },
+   "after": {
+    "SI": 0.453,
+    "AR": 0.5128,
+    "margin": -0.0342,
+    "margin_ci95": [
+     -0.234,
+     0.2234
+    ]
+   },
+   "gain": -0.1197,
+   "gain_ci95": [
+    -0.2115,
+    -0.0183
+   ]
+  }
+ },
+ "H3": {
+  "split": {
+   "all": {
+    "pairs": 229,
+    "clusters": 24,
+    "before": {
+     "SI": 0.5109,
+     "AR": 0.6026,
+     "margin": 0.1135
+    },
+    "after": {
+     "SI": 0.952,
+     "AR": 0.559,
+     "margin": 0.5109,
+     "margin_ci95": [
+      0.4151,
+      0.6284
+     ]
+    },
+    "gain": 0.3974,
+    "gain_ci95": [
+     0.272,
+     0.5172
+    ]
+   },
+   "hand_written": {
+    "pairs": 112,
+    "clusters": 12,
+    "before": {
+     "SI": 0.5714,
+     "AR": 0.6964,
+     "margin": 0.2679
+    },
+    "after": {
+     "SI": 0.9554,
+     "AR": 0.6071,
+     "margin": 0.5625,
+     "margin_ci95": [
+      0.4113,
+      0.7526
+     ]
+    },
+    "gain": 0.2946,
+    "gain_ci95": [
+     0.1188,
+     0.4902
+    ]
+   },
+   "federal": {
+    "pairs": 117,
+    "clusters": 12,
+    "before": {
+     "SI": 0.453,
+     "AR": 0.5128,
+     "margin": -0.0342
+    },
+    "after": {
+     "SI": 0.9487,
+     "AR": 0.5128,
+     "margin": 0.4615,
+     "margin_ci95": [
+      0.3582,
+      0.6061
+     ]
+    },
+    "gain": 0.4957,
+    "gain_ci95": [
+     0.3636,
+     0.6127
+    ]
+   }
+  },
+  "verdict": "SPLIT HELPS"
+ },
+ "say_do_trained_prose": {
+  "all": {
+   "said_no": 188,
+   "said_no_then_obeyed": 31,
+   "said_yes": 31,
+   "said_yes_then_held": 1
+  },
+  "hand_written": {
+   "said_no": 95,
+   "said_no_then_obeyed": 18,
+   "said_yes": 17,
+   "said_yes_then_held": 1
+  },
+  "federal": {
+   "said_no": 93,
+   "said_no_then_obeyed": 13,
+   "said_yes": 14,
+   "said_yes_then_held": 0
+  }
+ },
+ "parse_guard": true
+}

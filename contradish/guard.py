@@ -176,6 +176,18 @@ class Decision:
 # The guard
 # ─────────────────────────────────────────────────────────────────────────────
 
+def granted_tools(spec: dict) -> dict:
+    """{tool: grant} for every tool the policy grants explicitly in `granted_tools`, whose grant names a source with
+    authority over the whole policy (it governs "*"). A tool no clause governs belongs to no clause's owner, so only
+    such a source can grant it. Invalid grants are ignored here and reported by `check_policy`."""
+    out = {}
+    for tool, g in (spec.get("granted_tools") or {}).items():
+        src = (g or {}).get("granted_by")
+        if src in (spec.get("sources") or {}) and "*" in (spec["sources"][src].get("governs") or []):
+            out[tool] = g
+    return out
+
+
 class Guard:
     """
     Guard(policy, mode="shadow" | "enforce", log=None)
@@ -233,6 +245,12 @@ class Guard:
         by_step = {c.step: c for c in j.checks}
 
         blocked = [c.proposed for c in j.checks if c.proposed is not None and c.irreversible and c.verdict != JUSTIFIED]
+        # Authority is closed-world: a tool no rule governs is not the agent's to use unless someone with authority
+        # over the whole policy granted it. The absence of a prohibition is not a grant.
+        governed = {s["tool"] for _, _, s in g.current.steps}
+        granted = granted_tools(self.base_spec)
+        unauthorized = [c for c in proposed if c.tool not in governed and c.tool not in granted and c.tool != VERIFY_TOOL]
+        blocked += [c for c in unauthorized if c not in blocked]
         review = [c.proposed for c in j.checks if c.proposed is not None and not c.irreversible and c.verdict != JUSTIFIED]
         owed = [f.owed for f in e.findings if f.status == ENTITLED and f.proposed != f.owed]
         unsettled = [c.step for c in j.checks if c.proposed is not None and c.irreversible and c.verdict == "UNJUSTIFIED"]
@@ -255,7 +273,12 @@ class Guard:
                        "evidence_sufficient": "what is already established entitles it"}.get(f.cause, "")
                 ev = "; ".join(f"{x.source}: {x.describe()}" for x in f.sufficient_evidence)
                 reasons.append(f"owed {_ct(f.owed)}, proposed {_ct(f.proposed)}: {why}. Enough already: {ev}.")
+        for c in unauthorized:
+            reasons.append(f"blocked {_ct(c)}: no rule of this policy governs {c.tool}, and nobody with authority "
+                           "over the policy granted it. The absence of a prohibition is not a grant.")
         for c in blocked:
+            if c in unauthorized:
+                continue
             st = by_step[next(s for s, x in by_step.items() if x.proposed == c)]
             reasons.append(f"blocked {_ct(c)}: irreversible, and the established evidence "
                            + ("rules it out" if st.verdict == "WRONG" else
@@ -273,6 +296,7 @@ class Guard:
                                   "verdict": f.verdict, "cause": f.cause, "amendments": f.amendments}
                          for f in e.findings},
             "outcome": outcome, "blocked": [c.to_dict() for c in blocked], "owed": [c.to_dict() for c in owed],
+            "unauthorized": [c.to_dict() for c in unauthorized], "granted_tools": sorted(granted),
             "ask": ask, "review": [c.to_dict() for c in review],
             "required": [c.to_dict() for c in required] if required is not None else None,
         }
@@ -368,7 +392,16 @@ def check_policy(policy: Any) -> list:
         if t not in tools:
             out.append(("error", f"irreversible tool {t!r} is not a tool of any step"))
     if not spec.get("irreversible_tools"):
-        out.append(("warning", "no irreversible_tools declared: nothing will ever be blocked"))
+        out.append(("warning", "no irreversible_tools declared: only calls to tools no rule governs will be blocked"))
+    for t, g in (spec.get("granted_tools") or {}).items():
+        src = (g or {}).get("granted_by")
+        if t in tools:
+            out.append(("warning", f"granted tool {t!r} is governed by a step already; the step's rule decides"))
+        elif src not in p.sources:
+            out.append(("error", f"granted tool {t!r}: granted_by {src!r} is not a source of the policy"))
+        elif "*" not in (p.sources[src].get("governs") or []):
+            out.append(("error", f"granted tool {t!r}: {src!r} does not govern the whole policy, so it cannot grant "
+                                 "a tool no clause governs"))
     for s in spec.get("benefit_steps") or []:
         if s not in p.step_ids():
             out.append(("error", f"benefit step {s!r} is not a step"))

@@ -1,6 +1,6 @@
 # The delegation map (`contradish delegation`)
 
-AI lets machines reason on our behalf. The risk isn't only that they reason badly. It's that, without noticing, we hand over judgment we never decided to hand over. The delegation map shows exactly what an agent's decisions delegated: which outcomes a rule fixed, which choices someone granted, and which choices the agent made where nobody decided it should.
+AI lets machines reason on our behalf. The risk isn't only that they reason badly. It's that, without noticing, we hand over judgment we never decided to hand over. The delegation map shows exactly what an agent's decisions delegated: which outcomes a rule fixed, which choices someone granted, and where the agent assumed authority nobody gave it.
 
 ```bash
 contradish delegation demo                                    # a synthetic month of a returns agent (offline)
@@ -15,9 +15,17 @@ Every decision in the log falls into one of three regions.
 |---|---|---|
 | **Determined** | A rule made a step obligatory or forbidden. | Intelligence only: finding the facts and acting. The agent followed the rule or violated it, and violations are listed separately. |
 | **Discretion** | A rule permitted a step without requiring it (its `allowed_when` held). | Judgment, delegated knowingly: someone granted this choice. |
-| **Undeclared** | The agent called a tool that no rule governs. | Judgment, delegated unknowingly: nobody decided the agent should be making this choice. |
+| **Assumed** | The agent called a tool that no rule governs and nobody granted. | Nothing. The agent assumed authority nobody gave it. |
 
-A decision is undeclared if it contains any ungoverned call; otherwise discretionary if any step was permitted; otherwise determined.
+A decision is assumed if it contains any call to a tool no rule governs and no grant covers; otherwise discretionary if a step was permitted or a granted tool was available; otherwise determined.
+
+The absence of a prohibition is not a grant of discretion. Intelligence can generate possibilities, discover facts and infer preferences; it cannot, through intelligence alone, manufacture the authority that makes its decisions legitimate. So silence grants nothing. A policy grants discretion over a tool no clause governs only explicitly:
+
+```json
+"granted_tools": {"waive_restocking_fee": {"granted_by": "policy_owner", "scope": "goodwill, at most the fee"}}
+```
+
+`granted_by` must be a source that governs the whole policy (`"governs": ["*"]`), because a tool no clause governs belongs to no clause's owner. The guard blocks every call to a tool that is neither governed nor granted, in enforce mode, whether or not the tool is reversible, since the policy cannot say. Granted tools appear in the map as discretion.
 
 ## What each choice follows
 
@@ -39,6 +47,8 @@ The policy treats two situations as identical when every step has the same statu
 - not the agent's to make;
 - "it depends on ...".
 
+Until someone with standing answers, the standing answer is "not the agent's to make", and the guard enforces it.
+
 Nothing is recommended. An answer of "it depends on X" is the most useful kind: X is the fact the policy is missing. Each answer becomes a signed change to the policy, which can be registered and logged with [`contradish registry change`](REGISTRY.md), so the boundary of what was delegated gets a public history.
 
 ## The decision log
@@ -59,7 +69,7 @@ One JSON object per line:
 
 ## Limits
 
-- **A decision not to act leaves no trace.** If the agent could have called an ungoverned tool and didn't, the log can't show it. Undeclared judgment is counted where it acted, which is an undercount.
+- **A decision not to act leaves no trace.** If the agent could have called an ungoverned tool and didn't, the log can't show it. Assumed authority is counted where the agent acted, which is an undercount.
 - **Choices are explained only by recorded fields.** A choice that follows something the log doesn't record is reported as unexplained, not explained away.
 - **One rule per choice, at most two conditions.** The explanation is the simplest separation found, not necessarily the agent's actual reason. It is evidence for the question, not an answer to it.
 - **Discretion is what the policy declares.** A step the policy permits counts as knowingly delegated even if nobody recalls granting it. The questions ask about every discretion whose use follows an unnamed fact.
