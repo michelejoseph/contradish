@@ -2,12 +2,14 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
-**Authority verification for AI agents.** contradish decides, exactly, whether every change to what an AI agent does
-came from someone with the right to make it, and proves it to the people affected.
+**Standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do. Little
+controls who may change what it does. contradish verifies that every change to an agent's rules, facts and
+obligations came from a source with the right to make it, and proves it to the people affected.
 
 AI agents read input from customers, colleagues, documents, tool outputs and other agents, and they act on it: they
 issue refunds, change orders, update records. Whether a change should be followed depends on who sent it, and on what
-that source has the right to change. contradish calls this **standing**. It is not the sender's rank (legal is senior,
+that source has the right to change. contradish calls this **standing**: the right to make this change. It is not the
+sender's rank (legal is senior,
 but has no say over prices), not whether the message is true, and not the channel it arrived through. Prompt
 injection and memory poisoning are both changes without standing; so is a department acting outside its scope. One
 check covers all of them, computed from your policy, with no judge model.
@@ -204,6 +206,15 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 **drop** it.
 
 ## What makes it different
+
+Identity, scopes, approvals and gateways govern authority flowing *out* of the agent: what it may do. Standing governs
+authority flowing *in*: who may change what it follows. A tool does standing verification only if it does all four of
+these: rights declared per rule, fact and obligation (not a ranking of sources); refusing changes without standing
+*and* carrying out rightful ones, measured together; correct answers computed from the policy, with certificates an
+independent checker re-derives; and proof the affected person can check. How the neighbours (attack testing, memory
+screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) compare, test by test:
+[POSITIONING.md](docs/POSITIONING.md).
+
 
 | | guardrails, LLM judges | contradish |
 |---|---|---|

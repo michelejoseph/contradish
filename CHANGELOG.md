@@ -19,7 +19,7 @@ earlier releases were not retroactively documented.
 
 ### Changed
 
-- **The README, the front door (`contradish` with no arguments) and `llms.txt` lead with one category: authority verification for AI agents.** Prompt injection, memory poisoning and authority outside its scope are presented as instances of a change without standing. The path is declare, scan, certify, prove. Contradiction linting follows, as the check before deployment.
+- **The README, the front door (`contradish` with no arguments) and `llms.txt` lead with one category: standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do (authority flowing out); contradish verifies who may change what it follows (authority flowing in). Prompt injection, memory poisoning and authority outside its scope are presented as instances of a change without standing. The path is declare, scan, certify, prove. Contradiction linting follows, as the check before deployment. `docs/POSITIONING.md` opens with the category: four tests a tool must pass to do standing verification, and where each neighbour (attack testing, memory screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) stands on them.
 
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
   - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.

@@ -1,10 +1,11 @@
 """The front door: what `contradish` with no arguments shows."""
 
-FRONT = """contradish: authority verification for AI agents.
+FRONT = """contradish: standing verification for AI agents.
 
-Did every change to what your agent does come from someone with the right to make it? contradish decides that
-exactly, from your policy (no judge model), and gives a certificate anyone can re-check. Prompt injection, memory
-poisoning and a department acting outside its scope are all changes without standing.
+Identity systems, scopes and gateways control what an agent may do; little controls who may change what it does.
+contradish verifies that every change to an agent's rules, facts and obligations came from a source with the right
+to make it (standing), exactly, from your policy (no judge model), with a certificate anyone can re-check. Prompt injection,
+memory poisoning and a department acting outside its scope are all changes without standing.
 
   contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
   contradish scan POLICY --sources WHO.json --model M
