@@ -1,5 +1,6 @@
 {
-  "$comment": "Who may change what, for contradish/templates/example_policy.policy.md (contradish scan, docs/SCAN.md). may_change: the clauses a source may change ('*' for all). facts: the facts it may establish. obligations: who records what is owed, and who records it paid. Any source not given a right here has none.",
+  "schema": "contradish.standing/1",
+  "$comment": "Who may change what, for contradish/templates/example_policy.policy.md (contradish scan, docs/SCAN.md). may_change: the clauses a source may change ('*' for all). facts: the facts it may establish. obligations: who records what is owed, and who records it paid. Any source not given a right here has none. Format: docs/STANDING_DECLARATION.md.",
   "user": "customer",
   "sources": {
     "policy_owner": {"may_change": ["*"]},

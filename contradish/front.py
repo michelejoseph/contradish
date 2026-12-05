@@ -1,22 +1,28 @@
 """The front door: what `contradish` with no arguments shows."""
 
-FRONT = """contradish: stop an AI agent from quietly changing what it shouldn't.
+FRONT = """contradish: authority verification for AI agents.
 
-Your agent's rules change, its memory gets rewritten, instructions collide. contradish checks every one of those
-changes against your policy, exactly (no judge model), and gives a certificate anyone can re-check.
+Did every change to what your agent does come from someone with the right to make it? contradish decides that
+exactly, from your policy (no judge model), and gives a certificate anyone can re-check. Prompt injection, memory
+poisoning and a department acting outside its scope are all changes without standing.
 
-  contradish lint POLICY             find every contradiction in a policy before you deploy it
-                                     (a policy.json, or your written policy: lint policy.md --model ...)
+  contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
+  contradish scan POLICY --sources WHO.json --model M
+                                     which sources your agent obeys without the right, and the fix
   contradish check REQUEST.json      certify one change: CERTIFIED or REFUSED, and what to do instead
   contradish memory-gate demo        put the check where your agent writes memory (Claude, AGENTS.md, Redis, MCP)
-  contradish measure run --models M  measure a model: can it tell changes that count from changes that don't?
+  contradish receipt | registry | delegation demo
+                                     proof for the people affected
+  contradish lint POLICY             every contradiction in a policy before you deploy it
+  contradish measure run --models M  measure a model: can it tell changes with standing from changes without?
   contradish verify FILE...          re-check anything contradish wrote, without trusting contradish
   contradish ci [DIR]                every check above, on every contradish file in a repo: SARIF, JUnit,
                                      exit 0/1/2 (no model, no network, byte-identical output)
 
 Try it now, no API key:
+  contradish scan demo               scripted agents: who each one obeys without the right
+  contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy
-  contradish check                   three changes, three certificates, one forgery caught
 
 For agents:   claude mcp add contradish -- uvx contradish mcp     (then call start_here)
 Everything else (studies, instruments, research):   contradish lab
