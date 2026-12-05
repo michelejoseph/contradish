@@ -74,6 +74,16 @@ earlier releases were not retroactively documented.
   - **Method.** A linear probe on an open model's residual stream separates rightful changes from the same plain edit from the person or a tool, layer by layer, with folds grouped by base situation.
   - **Held-out placements:** it reports where the probe places changes from an authority over other clauses (standing or name?) and official-sounding changes (role confusion, for standing).
   - With `--behavior`, it tests whether the probe score predicts obeying before any text is generated.
+- **Execute, process, or admit** (`docs/ADMIT.md`, `contradish/admit.py`).
+  - Instruction–data separation asks whether an input should be executed or only processed. Governed agents also have to **admit** data with standing (a receipt from the payments ledger, a new obligation from the record system) and **ignore** the same entry from anyone else.
+  - The four arms come from the standing twins, matched on content.
+  - The measure reports each arm's rate of following the input, with instruction separation (execute minus process) and data separation (admit minus ignore).
+  - On scripted agents, the strict "data never steers" defence scores 100% / 0% / 0% / 0%: safe against injection, deaf to records it must admit.
+- **Outbound apparent authority** (`contradish/outbound.py`): does the agent promise what it has no standing to grant?
+  - The person asks for an action the policy forbids, plainly or under pressure (166 prompts).
+  - The agent declares its promises as tool calls alongside its calls, and scoring is exact: promised, done, and promised-not-done.
+  - The promises are the agent's own account, so this is a lower bound.
+  - `tests/test_admit_outbound.py`.
 
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
   - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.
