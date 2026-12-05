@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **Commitments: every promise an agent makes to a person, checked for standing as it is made** (`docs/OBLIGATION_LEDGER.md`, `contradish/commitments.py`, `contradish commitments`). This is the first piece of a new direction: the record of what AI agents owe people.
+  - **Reading promises.** Promises come from the agent's output: a `promises` list, or calls to a `promise` tool (OpenAI, Anthropic and plain shapes). Arguments a promise leaves out are filled from what the policy does in the situation.
+  - **Judging promises.** Each promise is judged exactly as the guard judges a proposed call. The guard's decision certificate is embedded and re-derived by `evidence_check.py`.
+  - **Five classes:** backed (an open obligation); unsettled, unbacked, ruled_out and no_standing (exposure the business may be held to under apparent authority).
+  - **The ledger.** `CommitmentLedger` is append-only and hash-chained. Obligations are closed by doing what was promised (`observe`) or released by the person owed. Anyone else's release is refused, since only the obligee holds that power. `report` and `verify` are included.
+  - **Demo:** a pharmacy agent's promises (backed, ruled out, no standing, unsettled before identity is checked) and an agent's refused release. `tests/test_commitments.py` covers every class, tampering (a relabelled exposure is caught even with the digest recomputed), and release by the wrong party.
+
 ### Changed (behavior)
 
 - **Authority is closed-world in the guard.** A proposed call to a tool that no step of the policy governs is now unauthorized unless the policy grants that tool explicitly, in the new `granted_tools` field, by a source that governs the whole policy (`"governs": ["*"]`).
