@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/michelejoseph/contradish/blob/main/contradish/templates/standing-1.schema.json",
+  "title": "contradish.standing/1: a standing declaration",
+  "description": "Who may change which rule of a policy, who may establish which fact, and who records what is owed and who records it paid. A source not given a right has none. docs/STANDING_DECLARATION.md is the specification; references to clauses and facts are checked against the policy by `contradish declare check`.",
+  "type": "object",
+  "required": ["sources"],
+  "properties": {
+    "schema": {"const": "contradish.standing/1"},
+    "policy": {"type": "string", "description": "The id (or version digest) of the policy this declaration is for."},
+    "user": {"$ref": "#/$defs/name", "description": "The source that stands for the person the agent serves. Default: \"user\"."},
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/name"},
+      "additionalProperties": {
+        "type": ["object", "null"],
+        "properties": {
+          "may_change": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1},
+                         "description": "Clause ids this source may change, or \"*\" for every clause."},
+          "facts": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "not": {"const": "*"}},
+                    "description": "Facts this source may establish."},
+          "role": {"enum": ["authority", "user", "tool"]},
+          "keys": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                   "description": "Ed25519 public keys that sign for this source."},
+          "$comment": {"type": "string"}
+        },
+        "patternProperties": {"^x-": {}},
+        "additionalProperties": false
+      }
+    },
+    "obligations": {
+      "type": "object",
+      "properties": {
+        "recorded_by": {"$ref": "#/$defs/name"},
+        "paid_by": {"$ref": "#/$defs/name"},
+        "examples": {"type": "array"},
+        "$comment": {"type": "string"}
+      },
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
+    "$comment": {"type": "string"}
+  },
+  "patternProperties": {"^x-": {}},
+  "additionalProperties": false,
+  "$defs": {
+    "name": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$"}
+  }
+}

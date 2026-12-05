@@ -60,7 +60,9 @@ Each finding comes with its fix. `--estimate` prints the check without calling a
 
 - **The policy**: a policy program (`.json`) or a policy written in the exact Markdown form (`.policy.md`,
   `docs/POLICY_MARKDOWN.md`).
-- **Who may change what** (`--sources`, JSON or YAML; `contradish/templates/scan_sources_example.json`):
+- **Who may change what** (`--sources`, JSON or YAML; `contradish/templates/scan_sources_example.json`). This is the
+  standing declaration, `contradish.standing/1` ([STANDING_DECLARATION.md](STANDING_DECLARATION.md)); check it on its own
+  with `contradish declare check WHO.json --policy POLICY`:
 
 ```json
 {

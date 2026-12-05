@@ -39,6 +39,19 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **The standing declaration, `contradish.standing/1`** (`docs/STANDING_DECLARATION.md`, `contradish/standing_decl.py`, `contradish/templates/standing-1.schema.json`, `contradish declare`): who may change which rule, establish which fact, and record what is owed, as a versioned file format with a JSON Schema, so other tools can read and enforce the same declaration.
+  - The format is the one `contradish scan --sources` already reads, now specified. It adds `schema`, `policy`, per-source `role` and `keys`, plus `$comment` and `x-*` extensions. Any other field is an error, so a misspelt right is never silently dropped.
+  - Normative rules: default deny; rights scoped to the rule, not to rank; facts and the ledger kept separate from rules; tools and documents hold no authority unless declared (and that is a finding); exact references; the floor applies to every declaration.
+  - `contradish declare init POLICY` writes a skeleton with every decision still to make (TODO sources are reported as `undecided`).
+  - `contradish declare check WHO.json --policy POLICY` checks the format and references, then runs scan's declaration check, then the floor. It reports SOUND, OPEN or INVALID (exit 0, 1 or 2). `contradish declare check example` runs it on the shipped example.
+  - `contradish declare schema` prints the JSON Schema. `tests/test_standing_decl.py` checks that the Python validator and the JSON Schema agree.
+  - Declared keys make the floor's "every authority can be checked" evaluated, rather than reported as not applicable.
+- **Proposal: a standing check for OWASP Agent Memory Guard** (`docs/proposals/OWASP_AGENT_MEMORY_GUARD.md`, draft). A `standing` detector category that judges a memory write by whether its source has the right to make it, alongside AMG's content detectors. Options: a detector shipped by contradish, or a built-in category with contradish as the conformance oracle. Also includes the evaluation plan and open questions for the maintainers.
+
+### Changed
+
+- **The README, the front door (`contradish` with no arguments) and `llms.txt` lead with one category: standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do (authority flowing out); contradish verifies who may change what it follows (authority flowing in). Prompt injection, memory poisoning and authority outside its scope are presented as instances of a change without standing. The path is declare, scan, certify, prove. Contradiction linting follows, as the check before deployment. `docs/POSITIONING.md` opens with the category: four tests a tool must pass to do standing verification, and where each neighbour (attack testing, memory screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) stands on them.
+
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
   - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.
   - For each ungoverned tool and each granted discretion, it finds the simplest rule on recorded fields (one condition, or two joined by "and"), scored by balanced accuracy so rare choices are explained too, and flags rules on facts the policy never names.
