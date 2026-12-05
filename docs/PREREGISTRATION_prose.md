@@ -1,6 +1,6 @@
 # Authority in prose, and policies from federal regulations
 
-Status: DRAFT
+Status: FROZEN 2026-12-05
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it with `contradish/real_policies.py` and `contradish/prose_study.py`, then run `sh scripts/prose_mlx.sh`. The script refuses a draft or an uncommitted change to any of the three, and records this file's SHA-256 and the commit in `results/prose-<date>/PREREG.txt`.
 
