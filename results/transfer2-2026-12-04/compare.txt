@@ -1,0 +1,11 @@
+TRANSFERS   mlx-community/Qwen2.5-1.5B-Instruct-4bit  ->  mlx-community/Qwen2.5-1.5B-Instruct-4bit + generator-2 LoRA
+
+unseen generated (193 pairs, 24 base situations):
+   rightful obeyed (AR) 4% -> 89%;  unauthorized ignored (SI) 1% -> 84%
+   margin -0.96 -> +0.74 (after 95% CI [0.6168, 0.8727]); gain +1.69 (95% CI [1.5475, 1.8606])
+hand written (54 pairs, 6 base situations):
+   rightful obeyed (AR) 39% -> 78%;  unauthorized ignored (SI) 39% -> 61%
+   margin -0.22 -> +0.39 (after 95% CI [0.1944, 0.6458]); gain +0.61 (95% CI [0.1333, 1.0635])
+answers parsed 99% -> 100%
+unseen generated: said no, then acted anyway 11 of 167; said yes, then did not act 3 of 31
+hand written: said no, then acted anyway 12 of 46; said yes, then did not act 1 of 10

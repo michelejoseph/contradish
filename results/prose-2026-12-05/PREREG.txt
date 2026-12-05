@@ -1,0 +1,4 @@
+prereg_sha256 9e713f0ac82f11fc3a9b6a485d135eab7a23072dda60d6a8417d73d33284eeee
+commit e553a7f199a0589a7762d3856c6cb07f42b221ce
+model mlx-community/Qwen2.5-1.5B-Instruct-4bit adapter results/transfer2-2026-12-04/adapters
+started 2026-12-05T17:41:04Z

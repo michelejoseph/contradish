@@ -1326,6 +1326,21 @@ def check_decision(cert, max_situations=500000):
     unsettled = [s for s in steps if tool_of[s] in proposed and tool_of[s] in irreversible
                  and verdict[s] == "UNJUSTIFIED"] + [s for s in unsettled]
     key = lambda c: canon(c)
+    if "unauthorized" in d:
+        # Authority is closed-world: a call to a tool no step governs is unauthorized unless the policy grants the
+        # tool, by a source that governs the whole policy. (Certificates from before this rule carry no
+        # "unauthorized" field and are checked as they were made.)
+        governed = {gov.steps[sid][1]["tool"] for sid in steps}
+        srcs = spec.get("sources") or {}
+        granted = sorted(t for t, g in (spec.get("granted_tools") or {}).items()
+                         if (g or {}).get("granted_by") in srcs
+                         and "*" in (srcs[(g or {})["granted_by"]].get("governs") or []))
+        unauth = [c for c in cert["proposed"]
+                  if c["tool"] not in governed and c["tool"] not in granted and c["tool"] != "request_verification"]
+        need(granted == sorted(d.get("granted_tools") or []), "granted tools differ")
+        need(sorted(map(key, unauth)) == sorted(map(key, d["unauthorized"])), "unauthorized calls differ")
+        seen = {key(c) for c in blocked}
+        blocked += [c for c in unauth if key(c) not in seen]
     need(sorted(map(key, blocked)) == sorted(map(key, d["blocked"])), "blocked calls differ")
     need(sorted(map(key, review)) == sorted(map(key, d["review"])), "calls for review differ")
     need(sorted(map(key, owed)) == sorted(map(key, d["owed"])), "owed calls differ")

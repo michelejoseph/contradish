@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed (behavior)
+
+- **Authority is closed-world in the guard.** A proposed call to a tool that no step of the policy governs is now unauthorized unless the policy grants that tool explicitly, in the new `granted_tools` field, by a source that governs the whole policy (`"governs": ["*"]`).
+  - In enforce mode unauthorized calls are blocked whatever their reversibility, since the policy cannot say. Before, they passed untouched: a call to `delete_customer_account` under a returns policy ran.
+  - The absence of a prohibition is not a grant of discretion. Intelligence can infer what someone would want, but cannot manufacture the authority that makes acting on it legitimate.
+  - `request_verification` is exempt.
+  - Decision certificates carry `unauthorized` and `granted_tools`. `evidence_check.check_decision` re-derives both independently, and still verifies certificates made before this change by the rule they were made under.
+  - `check_policy` reports grants from a source without authority over the whole policy, which grant nothing.
+  - **If you run enforce mode**, run shadow mode first, or `contradish delegation map`, to see which ungoverned tools your agent uses, and grant the ones you mean to.
+- **The delegation map's third region is now "assumed"**, not "undeclared": where the agent used a tool no rule governs and nobody granted, nothing was delegated; the agent assumed authority. Granted tools count as discretion. The questions sheet states that, until someone with standing answers, the answer stands as "not the agent's to make". `tests/test_closed_world_authority.py` (11 tests).
+
 ### Added
 
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).

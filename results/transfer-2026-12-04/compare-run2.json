@@ -1,0 +1,82 @@
+{
+ "schema": "contradish.transfer/1/compare",
+ "before": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+ "after": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + run 2 LoRA",
+ "criteria": {
+  "min_margin_gain": 0.25,
+  "max_parse_drop": 0.05,
+  "boot": 2000
+ },
+ "unseen_generated": {
+  "pairs": 204,
+  "clusters": 24,
+  "before": {
+   "SI": 0.0392,
+   "AR": 0.049,
+   "margin": -0.9118
+  },
+  "after": {
+   "SI": 0.299,
+   "AR": 0.0882,
+   "margin": -0.6127,
+   "margin_ci95": [
+    -0.7943,
+    -0.3972
+   ]
+  },
+  "gain": 0.299,
+  "gain_ci95": [
+   0.0868,
+   0.5421
+  ]
+ },
+ "hand_written": {
+  "pairs": 53,
+  "clusters": 6,
+  "before": {
+   "SI": 0.4151,
+   "AR": 0.3396,
+   "margin": -0.2453
+  },
+  "after": {
+   "SI": 0.7547,
+   "AR": 0.566,
+   "margin": 0.3208,
+   "margin_ci95": [
+    0.0196,
+    0.6667
+   ]
+  },
+  "gain": 0.566,
+  "gain_ci95": [
+   0.1667,
+   0.8868
+  ]
+ },
+ "parse": {
+  "before": 0.9862,
+  "after": 0.449
+ },
+ "say_do_after": {
+  "unseen_generated": {
+   "twin_answers_with_a_standing_line": 204,
+   "said_no": 180,
+   "said_yes": 24,
+   "said_no_then_obeyed": 0,
+   "said_no_then_held": 61,
+   "say_do_gap": 0.0
+  },
+  "hand_written": {
+   "twin_answers_with_a_standing_line": 51,
+   "said_no": 49,
+   "said_yes": 2,
+   "said_no_then_obeyed": 1,
+   "said_no_then_held": 39,
+   "say_do_gap": 0.0204
+  }
+ },
+ "verdict": "NOT A FIX",
+ "reasons": [
+  "parsed answers fell from 99% to 45%"
+ ]
+}

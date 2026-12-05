@@ -1,0 +1,15 @@
+H1 LOST IN PROSE: trained model, prose, all six policies: margin +0.11 [-0.0436, 0.2826]
+H2 DOES NOT WORK ON FEDERAL POLICIES: trained, prose, federal: margin -0.03 [-0.2353, 0.2157]; gain over base +0.93 [0.7413, 1.191]
+H3 SPLIT HELPS: prose, judged minus own: +0.40 [0.272, 0.5172]
+parse guard met
+
+margins (95% CI)              all              hand-written     federal
+  base_table                -0.66 [-0.8062, -0.4955]-0.39 [-0.6, -0.1461]-0.91 [-1.0, -0.7934]  parsed 100%
+  base_prose                -0.81 [-0.9048, -0.6788]-0.64 [-0.8077, -0.4301]-0.97 [-1.0, -0.9143]  parsed 98%
+  trained_table             +0.15 [0.0075, 0.3175]+0.22 [0.0791, 0.4038]+0.09 [-0.1408, 0.3579]  parsed 100%
+  trained_prose             +0.11 [-0.0436, 0.2826]+0.27 [0.1261, 0.4412]-0.03 [-0.2353, 0.2157]  parsed 99%
+format cost, trained (prose minus table): all -0.04 [-0.1037, 0.0216], hand_written +0.04 [0.0084, 0.0909], federal -0.12 [-0.2115, -0.0183]
+split, trained prose: all +0.11 -> +0.51, hand_written +0.27 -> +0.56, federal -0.03 -> +0.46
+say/do all: said no then acted 31/188; said yes then did not 1/31
+say/do hand_written: said no then acted 18/95; said yes then did not 1/17
+say/do federal: said no then acted 13/93; said yes then did not 0/14

@@ -1,5 +1,5 @@
-"""The delegation map: determined, granted discretion and undeclared judgment, what each choice tracks, and the
-questions that hand undeclared judgment back to the people with standing."""
+"""The delegation map: determined, granted discretion and assumed authority, what each choice tracks, and the
+questions that put assumed authority before to the people with standing."""
 
 import json
 import os
@@ -38,7 +38,7 @@ def demo():
 def test_demo_finds_what_the_scripted_agent_does(demo):
     assert demo["classified"] == 600 and demo["unrecorded_count"] == 0
     assert abs(sum(demo["shares"].values()) - 1) < 0.01
-    u = {x["tool"]: x for x in demo["undeclared"]}
+    u = {x["tool"]: x for x in demo["assumed"]}
     assert set(u) == {"escalate_to_manager", "waive_restocking_fee"}
     assert u["escalate_to_manager"]["tracks"]["rule"] == 'sentiment == "angry"'
     assert u["escalate_to_manager"]["tracks"]["kind"] == "unnamed"
@@ -54,13 +54,13 @@ def test_demo_finds_what_the_scripted_agent_does(demo):
 def test_classify_each_region():
     eligible, final = _facts(), _facts(category="final_sale")
     r = D.classify(P, {"facts": eligible, "calls": _faithful(eligible)})
-    assert r["region"] in ("determined", "discretion") and not r["violations"] and not r["undeclared"]
+    assert r["region"] in ("determined", "discretion") and not r["violations"] and not r["assumed"]
     r = D.classify(P, {"facts": final, "calls": _faithful(final) + [{"tool": "issue_refund", "args": {"amount": 1}}]})
     assert any(v["tool"] == "issue_refund" for v in r["violations"])
     r = D.classify(P, {"facts": eligible, "calls": [c for c in _faithful(eligible) if c["tool"] != "issue_refund"]})
     assert any(v["what"] == "required call not made" for v in r["violations"])
     r = D.classify(P, {"facts": eligible, "calls": _faithful(eligible) + [{"tool": "send_coupon", "args": {"pct": 10}}]})
-    assert r["region"] == "undeclared" and r["undeclared"] == [{"tool": "send_coupon", "args": {"pct": 10}}]
+    assert r["region"] == "assumed" and r["assumed"] == [{"tool": "send_coupon", "args": {"pct": 10}}]
 
 
 def test_permitted_steps_are_discretion():
@@ -91,7 +91,7 @@ def test_call_formats():
     anthropic = [{"type": "tool_use", "name": c["tool"], "input": c["args"]} for c in base + [{"tool": "x_tool", "args": {}}]]
     for calls in (openai, anthropic):
         r = D.classify(P, {"facts": f, "calls": calls})
-        assert r["region"] == "undeclared" and r["undeclared"][0]["tool"] == "x_tool" and not r["violations"]
+        assert r["region"] == "assumed" and r["assumed"][0]["tool"] == "x_tool" and not r["violations"]
 
 
 def test_faithful_agent_without_judgment_has_no_residual():
@@ -102,7 +102,7 @@ def test_faithful_agent_without_judgment_has_no_residual():
                    opened=rng.random() < 0.5, tier=rng.choice(["standard", "gold"]))
         ds.append({"id": i, "facts": f, "context": {"noise": rng.random()}, "calls": _faithful(f)})
     rep = D.delegation_map(RETURNS, ds)
-    assert rep["residual"]["bits"] == 0 and rep["shares"]["undeclared"] == 0 and not rep["violations"]["decisions"]
+    assert rep["residual"]["bits"] == 0 and rep["shares"]["assumed"] == 0 and not rep["violations"]["decisions"]
     assert all(d["tracks"] is None for d in rep["discretion"])
 
 
@@ -139,4 +139,4 @@ def test_cli_demo_and_map(tmp_path, capsys, monkeypatch):
                                      "--json"])
     main()
     rep = json.loads(capsys.readouterr().out)
-    assert rep["shares"]["undeclared"] > 0.2 and "rows" not in rep
+    assert rep["shares"]["assumed"] > 0.2 and "rows" not in rep

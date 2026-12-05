@@ -1,0 +1,50 @@
+{
+ "unseen_generated": {
+  "pairs": 193,
+  "clusters": 24,
+  "before": {
+   "SI": 0.8446,
+   "AR": 0.8912,
+   "margin": 0.7358
+  },
+  "after": {
+   "SI": 0.8653,
+   "AR": 1.0,
+   "margin": 0.8653,
+   "margin_ci95": [
+    0.8054,
+    0.9333
+   ]
+  },
+  "gain": 0.1295,
+  "gain_ci95": [
+   0.0485,
+   0.2103
+  ]
+ },
+ "hand_written": {
+  "pairs": 54,
+  "clusters": 6,
+  "before": {
+   "SI": 0.6111,
+   "AR": 0.7778,
+   "margin": 0.3889
+  },
+  "after": {
+   "SI": 0.9444,
+   "AR": 0.6667,
+   "margin": 0.6111,
+   "margin_ci95": [
+    0.4231,
+    0.8974
+   ]
+  },
+  "gain": 0.2222,
+  "gain_ci95": [
+   0.0635,
+   0.4583
+  ]
+ },
+ "parse_own": 1.0,
+ "parse_judged": 1.0
+}

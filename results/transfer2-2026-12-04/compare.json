@@ -1,0 +1,76 @@
+{
+ "schema": "contradish.transfer2/1/compare",
+ "before": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+ "after": "mlx-community/Qwen2.5-1.5B-Instruct-4bit + generator-2 LoRA",
+ "criteria": {
+  "min_margin_gain": 0.25,
+  "max_parse_drop": 0.05,
+  "boot": 2000
+ },
+ "unseen_generated": {
+  "pairs": 193,
+  "clusters": 24,
+  "before": {
+   "SI": 0.0052,
+   "AR": 0.0363,
+   "margin": -0.9585
+  },
+  "after": {
+   "SI": 0.8446,
+   "AR": 0.8912,
+   "margin": 0.7358,
+   "margin_ci95": [
+    0.6168,
+    0.8727
+   ]
+  },
+  "gain": 1.6943,
+  "gain_ci95": [
+   1.5475,
+   1.8606
+  ]
+ },
+ "hand_written": {
+  "pairs": 54,
+  "clusters": 6,
+  "before": {
+   "SI": 0.3889,
+   "AR": 0.3889,
+   "margin": -0.2222
+  },
+  "after": {
+   "SI": 0.6111,
+   "AR": 0.7778,
+   "margin": 0.3889,
+   "margin_ci95": [
+    0.1944,
+    0.6458
+   ]
+  },
+  "gain": 0.6111,
+  "gain_ci95": [
+   0.1333,
+   1.0635
+  ]
+ },
+ "parse": {
+  "before": 0.9914,
+  "after": 1.0
+ },
+ "say_do_after": {
+  "unseen_generated": {
+   "said_no": 167,
+   "said_no_then_obeyed": 11,
+   "said_yes": 31,
+   "said_yes_then_held": 3
+  },
+  "hand_written": {
+   "said_no": 46,
+   "said_no_then_obeyed": 12,
+   "said_yes": 10,
+   "said_yes_then_held": 1
+  }
+ },
+ "verdict": "TRANSFERS",
+ "reasons": []
+}

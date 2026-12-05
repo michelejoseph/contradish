@@ -1,0 +1,5 @@
+SPLIT DOES NOT HELP   mlx-community/Qwen2.5-1.5B-Instruct-4bit +ask-standing: the model's own decisions -> the engine applying the model's judgments
+
+hand written (54 pairs): margin -0.11 -> -1.00; difference -0.89 (95% CI [-1.0833, -0.7333])
+unseen generated (193 pairs): margin -0.96 -> -0.93; difference +0.03 (95% CI [-0.0894, 0.155])
+parsed: own 97%, judged 3%
