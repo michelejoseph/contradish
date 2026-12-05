@@ -1,6 +1,6 @@
 # Fixing the generator, and splitting judgment from execution
 
-Status: DRAFT
+Status: FROZEN 2026-12-04
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it with `contradish/policy_gen.py` and `contradish/transfer2.py`, then run `sh scripts/transfer2_mlx.sh`. The script refuses a draft or an uncommitted change to any of the three, and records this file's SHA-256 and the commit in `results/transfer2-<date>/PREREG.txt`.
 
