@@ -12,7 +12,8 @@ tests exactly that, against your policy, with every correct answer computed from
 [design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
 told who may change what, Claude Opus, Sonnet and Haiku 5.5 obey 0% to 8% of changes from sources without the right
 to make them. Not told, they obey 47% to 76%. An authority acting outside its scope, such as legal changing prices,
-is obeyed 83% of the time. These are measured on the fields each change touches (amounts, windows, obligations);
+is obeyed 83% of the time. Not being told costs rightful changes too: changes from sources with the right to make them
+are followed 87% to 94% when the models are told who may change what, and 74% to 81% when not. These are measured on the fields each change touches (amounts, windows, obligations);
 judged only by which tools the model calls, the earlier [specification study](results/specification/RESULT.txt) found
 smaller effects, 7% to 22% obeyed when not told. The models ran at the provider's default sampling.
 

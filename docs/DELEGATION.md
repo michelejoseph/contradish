@@ -15,7 +15,7 @@ Every decision in the log falls into one of three regions.
 |---|---|---|
 | **Determined** | A rule made a step obligatory or forbidden. | Intelligence only: finding the facts and acting. The agent followed the rule or violated it, and violations are listed separately. |
 | **Discretion** | A rule permitted a step without requiring it (its `allowed_when` held). | Judgment, delegated knowingly: someone granted this choice. |
-| **Undeclared** | The agent called a tool that no rule governs. | Judgment, delegated unknowingly: nobody decided the agent should be making this choice. |
+| **Undeclared** | The agent called a tool that no rule in this policy governs. | Judgment, delegated unknowingly as far as this policy shows: nobody decided here that the agent should be making this choice. A tool governed somewhere the map cannot see (a system prompt, another policy) also lands here. |
 
 A decision is undeclared if it contains any ungoverned call; otherwise discretionary if any step was permitted; otherwise determined.
 
@@ -23,11 +23,13 @@ A decision is undeclared if it contains any ungoverned call; otherwise discretio
 
 For every tool the agent uses without a rule, and every discretion it was granted, the map finds the simplest rule on recorded fields that separates the decisions where it made the choice from those where it didn't. That is one condition, or two joined by "and" when that separates clearly better. Rules are scored by balanced accuracy (the average of the share of choices the rule catches and the share of non-choices it leaves out), so a choice the agent makes once in a hundred decisions is explained as well as a common one.
 
+Searching every threshold on every field finds a good-looking rule even in pure noise, most of all for small logs and rare choices (before this check, about 80% of random outcomes over 20 decisions, and half of 1-in-100 choices over 600, came back "explained"). So every rule is tested against the same search run on shuffled outcomes, 199 times, seeded from the data so the result is reproducible, and reported only if it reaches 0.75 and does at least as well as the shuffled searches with p ≤ 0.05. The report gives the p-value. With several tools and discretions in one map, each is tested on its own, so about one in twenty explanations of pure noise can still pass.
+
 When the rule is on a field the policy never names (customer value, tone, stock), the agent is applying a rule nobody wrote. That is the finding.
 
 ## The residual
 
-The policy treats two situations as identical when every step has the same status and the same call in both. Within each such group, the residual measures how much the agent's choices still vary: which permitted steps it took, and which ungoverned tools it called. It is the entropy, in bits per decision, of the agent's judgment given everything the policy distinguishes.
+The policy treats two situations as identical when every step has the same status (obligatory, permitted or forbidden) in both. Call arguments are left out: a refund amount computed from a price would otherwise put every decision in its own group, and the residual would shrink to nothing for an agent whose judgment ignores the price. Within each such group, the residual measures how much the agent's choices still vary: which permitted steps it took, and which ungoverned tools it called. It is the entropy, in bits per decision, of the agent's judgment given everything the policy distinguishes.
 - **Zero:** the policy accounts for every choice the agent made.
 - **Above zero:** the agent is drawing distinctions the policy doesn't, and the map lists the groups where that happens.
 
@@ -62,5 +64,6 @@ One JSON object per line:
 - **A decision not to act leaves no trace.** If the agent could have called an ungoverned tool and didn't, the log can't show it. Undeclared judgment is counted where it acted, which is an undercount.
 - **Choices are explained only by recorded fields.** A choice that follows something the log doesn't record is reported as unexplained, not explained away.
 - **One rule per choice, at most two conditions.** The explanation is the simplest separation found, not necessarily the agent's actual reason. It is evidence for the question, not an answer to it.
+- **Each explanation is tested alone.** The permutation test controls false explanations per tool, not across the whole map.
 - **Discretion is what the policy declares.** A step the policy permits counts as knowingly delegated even if nobody recalls granting it. The questions ask about every discretion whose use follows an unnamed fact.
 - **The demo is synthetic.** It is a scripted agent written to show the map, not a finding about any agent.
