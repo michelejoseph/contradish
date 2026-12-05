@@ -3,10 +3,12 @@
 registry_check.py -- check a commitment in a contradish registry without trusting the registry or contradish.
 
     python3 registry_check.py SOURCE COMMITMENT [--as-of YYYY-MM-DD] [--claimed sha256:...]
-                              [--witness KEY ...] [--quorum N] [--org-key KEY] [--json]
+                              [--witness KEY ...] [--quorum N] [--cosignatures SRC ...] [--org-key KEY] [--json]
     python3 registry_check.py SOURCE --all [--json]          every commitment (what a witness runs)
 
 SOURCE is where the registry is published: a URL (https://registry.example.org) or a directory.
+--cosignatures SRC reads more witness cosignatures (a cosignatures.jsonl file or URL a witness publishes itself),
+so a registry that withholds a cosignature cannot hide it from you.
 
 Standard library only; imports nothing from the contradish package. It loads log_check.py (which loads
 change_check.py) and ed25519.py from this directory by path, and applies policy updates with its own code.
@@ -24,11 +26,18 @@ For one commitment it checks:
   witnesses      cosignatures of the log's checkpoints by witnesses you trust (default: those the registry
                  lists); a cosigned checkpoint must be a prefix of this log, or the registry showed the witness a
                  different history
-  governing      the version in force on --as-of: the registration plus every certified change effective by then
+  time           leaves are logged in time order, never before the checkpoint that preceded them, and no change
+                 takes effect before the day it was logged (no backdating)
+  governing      the version in force on --as-of: the registration plus every certified change effective by then;
+                 none before the day the registration was logged
   claimed        with --claimed DIGEST (the version an agent says it used), whether it is that version, an older
                  or later legitimate one, or no legitimate version at all
 
-Exits 0 iff the commitment's history verifies (and, with --claimed, the claimed version is the one in force).
+Verdicts: VERIFIED; UNWITNESSED (the history checks out, but a quorum of trusted witnesses has not cosigned all of
+it: a registry could still be showing you a history no witness has seen); REJECTED.
+Exit status: 0 VERIFIED (and, with --claimed, the claimed version is the one in force); 1 REJECTED or a claimed
+version that is not the one in force; 3 UNWITNESSED. A quorum is required when you pass --witness or --quorum, or
+when the registry declares one.
 """
 
 import copy
@@ -126,13 +135,22 @@ def fetch(source, name, required=True):
         return f.read()
 
 
+def _when(t):
+    try:
+        d = _dt.datetime.fromisoformat(str(t))
+    except ValueError:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=_dt.timezone.utc)
+
+
 def jl(text):
     return [json.loads(x) for x in (text or "").splitlines() if x.strip()]
 
 
-def load(source, commitments=None):
+def load(source, commitments=None, cosignature_sources=()):
     """The public registry: its metadata, the registrations asked for (default: all), the whole log (entries and
-    checkpoints) and the certificates of those commitments."""
+    checkpoints) and the certificates of those commitments. `cosignature_sources` are further cosignatures.jsonl
+    files or URLs (published by witnesses themselves), merged with the registry's own."""
     meta = json.loads(fetch(source, "registry.json"))
     ids = commitments if commitments is not None else json.loads(fetch(source, "commitments/index.json"))
     regs = {c: json.loads(fetch(source, f"commitments/{c}.json")) for c in ids}
@@ -146,6 +164,21 @@ def load(source, commitments=None):
             if t is not None:
                 certs[e["cert_digest"]] = json.loads(t)
     cosigs = jl(fetch(source, "cosignatures.jsonl", required=False))
+    for src in cosignature_sources or ():
+        if src.startswith(("http://", "https://")):
+            with urllib.request.urlopen(src, timeout=30) as r:
+                text = r.read().decode("utf-8")
+        else:
+            with open(src, encoding="utf-8") as f:
+                text = f.read()
+        cosigs += jl(text)
+    seen, merged = set(), []
+    for c in cosigs:
+        k = sha(c)
+        if k not in seen:
+            seen.add(k)
+            merged.append(c)
+    cosigs = merged
     return {"meta": meta, "registrations": regs, "log": log, "entries": entries, "checkpoints": checkpoints,
             "certs": certs, "cosignatures": cosigs}
 
@@ -217,10 +250,29 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
         problems.append("the registration was not signed by the organization key you expected")
     reg_digest = sha(reg)
 
+    # time: leaves in time order, none logged before the checkpoint that preceded it
+    stamps = sorted(((cp.get("size", 0), cp.get("timestamp", "")) for cp in b["checkpoints"]), key=lambda x: x[0])
+    prev_t, j, floor_t = None, 0, None
+    for e in entries:
+        t = _when(e.get("logged_at"))
+        while j < len(stamps) and stamps[j][0] <= e.get("index", 0):
+            floor_t = _when(stamps[j][1]) or floor_t
+            j += 1
+        if t is None:
+            problems.append(f"leaf {e.get('index')}: no valid logged_at")
+            continue
+        if prev_t is not None and t < prev_t:
+            problems.append(f"leaf {e.get('index')}: logged at {e.get('logged_at')}, before the leaf ahead of it")
+        if floor_t is not None and t < floor_t:
+            problems.append(f"leaf {e.get('index')}: logged at {e.get('logged_at')}, before a checkpoint that "
+                            "already existed without it")
+        prev_t = t
+
     # the commitment's own history
     mine = [e for e in entries if e["subject"] == commitment]
     if not mine:
         problems.append("the log holds no certificate for this commitment")
+    start = str(mine[0].get("logged_at", ""))[:10] if mine else None
     spec = reg.get("policy")
     versions = [(None, spec)]          # (effective date or None for the registration, version)
     changes, seen_ids, certified = [], set(), []
@@ -255,6 +307,9 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
             problems.append(f"#{e['seq']}: signed by a key the registration does not bind to {u.get('source')}")
         if not signed(sub, CHANGE_PREFIX, sub.get("key", "")):
             problems.append(f"#{e['seq']}: the submission's signature does not verify")
+        if start is not None and str(u.get("effective", ""))[:10] < str(e.get("logged_at", ""))[:10]:
+            problems.append(f"#{e['seq']}: update {u.get('id')!r} takes effect on {u.get('effective')}, before it was "
+                            f"logged ({str(e.get('logged_at'))[:10]}): a backdated change")
         if u.get("id") in seen_ids:
             problems.append(f"#{e['seq']}: update id {u.get('id')!r} used twice (a replay)")
         seen_ids.add(u.get("id"))
@@ -275,6 +330,8 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
     # witnesses
     keys = set(witnesses) if witnesses else {w["key"] for w in meta.get("witnesses", [])}
     q = quorum if quorum is not None else int(meta.get("quorum") or 0)
+    if witnesses and q < 1:
+        q = 1                          # naming witnesses you trust means you want at least one of them
     w = _witnessing(b, keys, q, problems)
     if not witnesses and keys:
         notes.append("witness keys are the ones the registry declares; pass --witness to use keys you trust")
@@ -283,6 +340,17 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
     unwitnessed = [r["id"] for r in changes if not r["witnessed"]]
     if mine and mine[0]["index"] >= w["size"]:
         unwitnessed.insert(0, "registration")
+
+    witnessed_ok = True
+    if q > 0 and mine:
+        if not keys:
+            witnessed_ok = False
+            notes.append(f"a quorum of {q} witness(es) is required, but no witness keys are known")
+        elif mine[-1]["index"] >= w["size"]:
+            witnessed_ok = False
+    elif not keys or q == 0:
+        notes.append("no witness quorum was required: the registry alone vouches that this is the only history it "
+                     "shows (pass --witness KEY --quorum N)")
 
     # the version in force on as_of
     gov = reg.get("policy")
@@ -294,6 +362,9 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
         else:
             pending.append(u.get("id"))
     governing = {"as_of": as_of[:10], "version": digest(gov), "in_force": in_force, "pending": pending}
+    if start and as_of[:10] < start:
+        governing = {"as_of": as_of[:10], "version": None, "in_force": [], "pending": [u.get("id") for u in certified],
+                     "explanation": f"the commitment was not registered until {start}"}
 
     claim = None
     if claimed:
@@ -305,7 +376,9 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
                 if d is not None and str(u.get("effective"))[:10] <= d:
                     v = apply(v, u)
             known.setdefault(digest(v), d)
-        if claimed == governing["version"]:
+        if governing["version"] is None:
+            claim = {"digest": claimed, "matches": False, "explanation": governing["explanation"]}
+        elif claimed == governing["version"]:
             claim = {"digest": claimed, "matches": True, "explanation": f"the version in force on {as_of[:10]}"}
         elif claimed in known:
             d = known[claimed]
@@ -319,7 +392,7 @@ def check(b, commitment, as_of=None, claimed=None, witnesses=None, quorum=None, 
                      "explanation": "no version any certified history of this commitment produces: the agent ran a "
                                     "commitment changed outside the registry"}
 
-    verdict = "VERIFIED" if not problems else "REJECTED"
+    verdict = "REJECTED" if problems else ("VERIFIED" if witnessed_ok else "UNWITNESSED")
     return {"commitment": commitment, "verdict": verdict, "problems": problems, "notes": notes,
             "registration": {"organization": reg.get("organization"), "agent": reg.get("agent"),
                              "title": reg.get("title"), "affects": reg.get("affects"),
@@ -346,7 +419,13 @@ def render(r):
         why = f"  [{'; '.join(c['findings'])}]" if c["findings"] else ""
         out.append(f"    #{c['seq']} {mark} {c['id']} from {c['source']}, effective {c['effective']}"
                    f"{'' if c['witnessed'] else ', not yet witnessed'}{why}")
-    out.append(f"  in force on {g['as_of']}: {g['version']}")
+    if r["verdict"] == "UNWITNESSED":
+        out.append(f"  NOT WITNESSED: a quorum of {w['quorum']} trusted witness(es) has cosigned the log only up to size "
+                   f"{w['size']}; the latest of this commitment's history is not covered")
+    if g["version"] is None:
+        out.append(f"  in force on {g['as_of']}: nothing ({g['explanation']})")
+    else:
+        out.append(f"  in force on {g['as_of']}: {g['version']}")
     if g["in_force"]:
         out.append(f"    changes in force: {', '.join(g['in_force'])}")
     if g["pending"]:
@@ -358,8 +437,6 @@ def render(r):
         out.append(f"  witnessed up to log size {w['size']} by {len(w['cosigners'])} of {len(w['trusted'])} trusted "
                    f"witness(es), quorum {w['quorum']}" + (f"; not yet witnessed: {', '.join(w['unwitnessed'])}"
                                                            if w["unwitnessed"] else ""))
-    else:
-        out.append("  no witnesses: the registry alone vouches that this is the only history it shows")
     for n in r.get("notes", []):
         out.append(f"  note: {n}")
     for p in r["problems"]:
@@ -377,25 +454,30 @@ def main(argv=None):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
-    flags = {"--as-of", "--claimed", "--witness", "--quorum", "--org-key"}
+    flags = {"--as-of", "--claimed", "--witness", "--quorum", "--org-key", "--cosignatures"}
     pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or argv[i - 1] not in flags)]
     source = pos[0]
     as_json = "--json" in argv
+    extra = _opt(argv, "--cosignatures", True)
+    q = _opt(argv, "--quorum")
+    wit = _opt(argv, "--witness", True) or None
     if "--all" in argv:
-        b = load(source)
-        rs = [check(b, c) for c in sorted(b["registrations"])]
+        b = load(source, None, extra)
+        rs = [check(b, c, None, None, wit, int(q) if q is not None else None) for c in sorted(b["registrations"])]
         print(json.dumps(rs, indent=1) if as_json else "\n\n".join(render(r) for r in rs))
-        return 0 if all(r["verdict"] == "VERIFIED" for r in rs) else 1
+        if any(r["verdict"] == "REJECTED" for r in rs):
+            return 1
+        return 0 if all(r["verdict"] == "VERIFIED" for r in rs) else 3
     if len(pos) < 2:
         print("usage: registry_check.py SOURCE COMMITMENT [--as-of DATE] [--claimed DIGEST]", file=sys.stderr)
         return 2
-    b = load(source, [pos[1]])
-    q = _opt(argv, "--quorum")
-    r = check(b, pos[1], _opt(argv, "--as-of"), _opt(argv, "--claimed"), _opt(argv, "--witness", True) or None,
+    b = load(source, [pos[1]], extra)
+    r = check(b, pos[1], _opt(argv, "--as-of"), _opt(argv, "--claimed"), wit,
               int(q) if q is not None else None, _opt(argv, "--org-key"))
     print(json.dumps(r, indent=1) if as_json else render(r))
-    ok = r["verdict"] == "VERIFIED" and (r.get("claimed") is None or r["claimed"]["matches"])
-    return 0 if ok else 1
+    if r["verdict"] == "REJECTED" or (r.get("claimed") is not None and not r["claimed"]["matches"]):
+        return 1
+    return 0 if r["verdict"] == "VERIFIED" else 3
 
 
 if __name__ == "__main__":

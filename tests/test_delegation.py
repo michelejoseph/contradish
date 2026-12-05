@@ -140,3 +140,44 @@ def test_cli_demo_and_map(tmp_path, capsys, monkeypatch):
     main()
     rep = json.loads(capsys.readouterr().out)
     assert rep["shares"]["undeclared"] > 0.2 and "rows" not in rep
+
+
+def test_explain_does_not_find_rules_in_noise():
+    """Thresholds on many fields fit noise; the permutation test keeps false explanations near ALPHA."""
+    found = 0
+    for t in range(60):
+        rng = random.Random(100 + t)
+        rows = [{f"c{j}": rng.choice([100, 200, 300, 400, 500, 600]) for j in range(6)} for _ in range(12)]
+        out = [rng.random() < 0.3 for _ in rows]
+        found += D.explain(rows, out, {k: "unnamed" for k in rows[0]}) is not None
+    assert found <= 8                                     # about 5% expected; before the test, about 80%
+    for t in range(40):                                   # rare choices in a large log
+        rng = random.Random(500 + t)
+        rows = [{f"c{j}": rng.choice([100, 200, 300, 400, 500, 600]) for j in range(6)} for _ in range(300)]
+        out = [rng.random() < 0.02 for _ in rows]
+        out[0] = True
+        found += D.explain(rows, out, {k: "unnamed" for k in rows[0]}) is not None
+    assert found <= 12
+
+
+def test_explanations_carry_their_p_value_and_are_reproducible():
+    rng = random.Random(9)
+    rows = [{"v": rng.choice([100, 900]), "k": rng.choice(["a", "b"])} for _ in range(80)]
+    out = [r["v"] == 900 for r in rows]
+    a = D.explain(rows, out, {"v": "unnamed", "k": "unnamed"})
+    assert a["rule"] == "v >= 900" and a["p_value"] <= D.ALPHA and a["permutations"] == D.PERMUTATIONS
+    assert D.explain(rows, out, {"v": "unnamed", "k": "unnamed"}) == a
+
+
+def test_a_fact_the_agent_ignores_does_not_split_situations():
+    """Call amounts follow the price; the policy's distinctions, and so the residual, must not."""
+    rng = random.Random(4)
+    ds = []
+    for i in range(300):
+        f = _facts(days_since_delivery=rng.choice([3, 20, 45]), category=rng.choice(["apparel", "electronics"]),
+                   price=round(rng.uniform(20, 300), 2))
+        calls = _faithful(f) + ([{"tool": "escalate_to_manager", "args": {}}] if rng.random() < 0.5 else [])
+        ds.append({"id": i, "facts": f, "calls": calls})
+    rep = D.delegation_map(RETURNS, ds)
+    assert rep["residual"]["policy_regions"] <= 12
+    assert rep["residual"]["bits"] > 0.8                  # a coin flip in every situation: about 1 bit
