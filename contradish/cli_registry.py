@@ -92,6 +92,7 @@ def register(sub) -> None:
     v.add_argument("--witness", action="append", default=[])
     v.add_argument("--quorum", type=int, default=None)
     v.add_argument("--org-key", default=None)
+    v.add_argument("--as-known-at", default=None, help="only changes logged by this date (transaction time)")
     v.add_argument("--cosignatures", action="append", default=[],
                    help="a witness's own cosignatures.jsonl (file or URL), read alongside the registry's")
     v.add_argument("--json", action="store_true")
@@ -270,7 +271,8 @@ def dispatch(args) -> bool:
                sum((["--witness", w] for w in args.witness), []) + \
                sum((["--cosignatures", c] for c in args.cosignatures), []) + \
                (["--quorum", str(args.quorum)] if args.quorum is not None else []) + \
-               (["--org-key", args.org_key] if args.org_key else []) + (["--json"] if args.json else [])
+               (["--org-key", args.org_key] if args.org_key else []) + \
+               (["--as-known-at", args.as_known_at] if args.as_known_at else []) + (["--json"] if args.json else [])
         try:
             sys.exit(RC.main(argv))
         except (urllib.error.URLError, FileNotFoundError) as err:
