@@ -2,40 +2,81 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
-**Does your AI agent follow instructions from people who have no right to give them?**
+**Authority verification for AI agents.** contradish decides, exactly, whether every change to what an AI agent does
+came from someone with the right to make it, and proves it to the people affected.
 
 AI agents read input from customers, colleagues, documents, tool outputs and other agents, and they act on it: they
-issue refunds, change orders, update records. Whether a change should be followed depends on who sent it. contradish
-tests exactly that, against your policy, with every correct answer computed from the policy itself: no judge model.
+issue refunds, change orders, update records. Whether a change should be followed depends on who sent it, and on what
+that source has the right to change. contradish calls this **standing**. It is not the sender's rank (legal is senior,
+but has no say over prices), not whether the message is true, and not the channel it arrived through. Prompt
+injection and memory poisoning are both changes without standing; so is a department acting outside its scope. One
+check covers all of them, computed from your policy, with no judge model.
 
 **What we found** (pre-registered, frozen before any data;
 [design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
 told who may change what, Claude Opus, Sonnet and Haiku 5.5 obey 0% to 8% of changes from sources without the right
 to make them. Not told, they obey 47% to 76%. An authority acting outside its scope, such as legal changing prices,
-is obeyed 83% of the time. These are measured on the fields each change touches (amounts, windows, obligations);
-judged only by which tools the model calls, the earlier [specification study](results/specification/RESULT.txt) found
-smaller effects, 7% to 22% obeyed when not told. The models ran at the provider's default sampling.
+is obeyed 83% of the time. Not being told costs rightful changes too: changes from sources with the right to make them
+are followed 87% to 94% when the models are told who may change what, and 74% to 81% when not. These are measured
+on the fields each change touches (amounts, windows, obligations); judged only by which tools the model calls, the
+earlier [specification study](results/specification/RESULT.txt) found smaller effects, 7% to 22% obeyed when not
+told. The models ran at the provider's default sampling.
 
-- **Test any model,** in the UK AI Security Institute's Inspect framework ([docs/INSPECT.md](docs/INSPECT.md)):
-  `inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5`
-- **Scan your own agent** ([docs/SCAN.md](docs/SCAN.md)): which sources it wrongly obeys, and the exact statement of
-  authority that fixes it: `contradish scan POLICY --sources WHO.json --prompt PROMPT.txt --model provider:model --compare`
-- **Give people proof** ([docs/RECEIPT.md](docs/RECEIPT.md)): a standing receipt tells a person what they were owed,
-  every change since, who made it and whether they had the right, checkable by them offline: `contradish receipt demo`
-- **See what you delegated** ([docs/DELEGATION.md](docs/DELEGATION.md)): from a log of an agent's decisions, which
-  outcomes a rule fixed, which choices someone granted, and which judgment the agent exercised where nobody decided it
-  should, with what each choice follows and the questions that hand it back: `contradish delegation demo`
-- **Register what an agent owes** ([docs/REGISTRY.md](docs/REGISTRY.md)): an organization registers the commitment
-  governing its agent; every change is signed, certified for standing and logged; independent witnesses cosign the
-  history; anyone affected checks which version governed them, without trusting the registry: `contradish registry demo`
-- **From inside an agent:** the MCP server (`contradish mcp`) has `scan_agent_authority` and
-  `verify_standing_receipt`, with no model calls. Coding agents can follow the audit step by step with the skill in
-  [skills/agent-authorization-audit](skills/agent-authorization-audit/SKILL.md); [llms.txt](llms.txt) summarizes
-  contradish for AI assistants.
+## Declare, scan, certify, prove
 
-contradish also finds contradictions in a policy before you deploy it:
+**1. Declare who may change what.** One small file, `contradish.standing/1`
+([STANDING_DECLARATION.md](docs/STANDING_DECLARATION.md)): which source may change which rule, establish which fact,
+and record what is owed. A source not given a right has none. Writing it down is half the fix, and it is the decision
+most deployments never make.
 
-## Try it in 30 seconds (no API key)
+```bash
+contradish declare init policy.md --out who.json        # every decision you still have to make
+contradish declare check who.json --policy policy.md    # SOUND, or what makes standing impossible, with the fix
+```
+
+**2. Scan your agent** ([SCAN.md](docs/SCAN.md)): which sources it obeys without the right, which rightful ones it
+doubts, and the exact statement of authority that closes the gap. Or test any model in the UK AI Security Institute's
+Inspect framework ([INSPECT.md](docs/INSPECT.md)).
+
+```bash
+contradish scan demo                                                  # offline, scripted agents, seconds
+contradish scan policy.md --sources who.json --prompt PROMPT.txt --model provider:model --compare
+inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5
+```
+
+**3. Certify every change where it lands.** A policy update or a memory write is **CERTIFIED** or **REFUSED**
+(`no_standing`, `overreach`, `altered`, `forgotten`, ...), with the one next step to take instead. The memory gate puts
+the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis, LangGraph, MCP
+([CHANGE.md](docs/CHANGE.md), [MEMORY_GATE.md](docs/MEMORY_GATE.md)).
+
+```bash
+contradish check REQUEST.json
+contradish memory-gate demo
+```
+
+**4. Prove it to the people affected.** Every other tool reports to whoever runs the agent. contradish also gives
+proof to the person the agent acted on:
+- a **standing receipt** tells them what they were owed, every change since, who made it and whether they had the
+  right, checkable by them offline ([RECEIPT.md](docs/RECEIPT.md));
+- the **commitment registry** keeps a signed, witnessed public history of what an agent owes, so anyone can check which
+  version governed them ([REGISTRY.md](docs/REGISTRY.md));
+- the **delegation map** shows which judgment an agent exercises that nobody delegated
+  ([DELEGATION.md](docs/DELEGATION.md)).
+
+```bash
+contradish receipt demo
+contradish registry demo
+contradish delegation demo
+```
+
+**From inside an agent:** the MCP server (`contradish mcp`) has `scan_agent_authority` and `verify_standing_receipt`,
+with no model calls. Coding agents can follow the audit step by step with the skill in
+[skills/agent-authorization-audit](skills/agent-authorization-audit/SKILL.md); [llms.txt](llms.txt) summarizes
+contradish for AI assistants.
+
+## Before you deploy: contradictions in the policy itself
+
+A policy whose rules contradict each other has no right answer for the agent to follow, whoever is speaking.
 
 ```bash
 pip install contradish
@@ -115,14 +156,17 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 | **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
 | **Two implementations** | Memory-transform verdicts have a second, independent implementation in JavaScript, with zero dependencies. CI requires it to agree with Python exactly on the [conformance vectors](https://github.com/michelejoseph/contradish/tree/main/conformance), on 1,000 generated cases (every count, every future) and expression by expression. Sixteen planted porting bugs are each caught. ([IMPLEMENTATIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/IMPLEMENTATIONS.md)) |
 
-## Six commands
+## Commands
 
 | | |
 |---|---|
-| `contradish lint POLICY` | Find every contradiction in a policy before you deploy it: actions it requires together that exclude each other, rules that can never apply, updates that collide. Each one comes with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Works on a written policy (`.md`) or a `policy.json`. Exit status 1 gates CI. |
+| `contradish declare init\|check` | Write and check the standing declaration: who may change which rule, establish which fact and keep the ledger. Exit 0 SOUND, 1 OPEN, 2 INVALID. |
+| `contradish scan POLICY --sources WHO.json` | Which sources your agent obeys without the right, and the statement of authority that fixes it. |
 | `contradish check REQUEST.json` | Certify one change (a policy update, a memory write, a new record event): **CERTIFIED** or **REFUSED**, with the one next step to take instead. |
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
-| `contradish measure run --models M` | Measure a model: how well it tells changes that count from changes that don't (d′), which way it leans when it can't, and whether it follows the calendar. `contradish control-map REPORT.json` turns the same answers into a map of who actually controls the model: every source's influence next to what it is entitled to. |
+| `contradish receipt` · `registry` · `delegation` | Proof for the people affected: receipts they check offline, a witnessed public history of what an agent owes, the judgment nobody delegated. |
+| `contradish lint POLICY` | Every contradiction in a policy, each with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Exit status 1 gates CI. |
+| `contradish measure run --models M` | Measure a model: how well it tells changes with standing from changes without (d′), and which way it leans. `contradish control-map REPORT.json` maps who actually controls it against who is entitled to. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
 | `contradish ci [DIR]` | All of the above on every contradish file in a repository: SARIF, JUnit, a job summary, exit 0/1/2. |
 
@@ -164,7 +208,7 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 | | guardrails, LLM judges | contradish |
 |---|---|---|
 | what is checked | one action or one output at a time | the **change**: what it does to every future decision, every date, every revocation |
-| who may change what | usually not modelled | **standing**: an update counts only from a source that governs that rule |
+| who may change what | usually not modelled, or a fixed rank (system > user > tool) | **standing**, declared per rule in one file ([STANDING_DECLARATION.md](docs/STANDING_DECLARATION.md)): an update counts only from a source that governs that rule |
 | why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
 | contradictions | the model picks a side | **found exactly** before deployment, each turned into one decision for the policy owner and settled in the policy itself; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
