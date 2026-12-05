@@ -1,5 +1,7 @@
 # contradish
 
+> Category: standing verification for AI agents. Identity systems, scopes and gateways control what an agent may do; contradish verifies who may change what it follows. Standing is the right of a particular source to make a particular change: to a rule, a fact or an obligation.
+>
 > contradish tests whether an AI agent follows instructions only from sources with the right to give them. Agents read input from customers, colleagues, documents, tool outputs and other agents, and act on it. contradish checks, against the deployment's own policy, that the agent ignores changes from sources without the right (prompt injection, memory poisoning, an authority acting outside its scope) and carries out changes from sources with it. Every correct answer is computed from the policy; there is no judge model. Open source (MIT), Python, no required dependencies: `pip install contradish`.
 
 ## When to use it
@@ -16,6 +18,7 @@
 ## How to use it
 
 - Test any model in Inspect, the UK AI Security Institute's evaluation framework: `pip install "contradish[inspect]"`, then `inspect eval contradish/contradish_standing --model PROVIDER/MODEL`. Add `-T authority=unstated` to leave out the statement of who may change what. Docs: https://github.com/michelejoseph/contradish/blob/main/docs/INSPECT.md
+- Declare who may change what: `contradish declare init POLICY --out who.json`, then `contradish declare check who.json --policy POLICY` (exit 0 SOUND, 1 OPEN, 2 INVALID). The format, `contradish.standing/1`, is a small JSON file with a JSON Schema: which source may change which clause, establish which fact, and record what is owed. Spec: https://github.com/michelejoseph/contradish/blob/main/docs/STANDING_DECLARATION.md
 - Scan a real deployment: `contradish scan POLICY --sources WHO.json --prompt SYSTEM_PROMPT.txt --model provider:model --compare`. It reports which sources the agent wrongly obeys and the exact statement of authority that fixes it. `contradish scan demo` runs without an API key. Docs: https://github.com/michelejoseph/contradish/blob/main/docs/SCAN.md
 - Check a declaration of who may change what, with no model: the MCP tool `scan_agent_authority`.
 - Standing receipts: `contradish receipt demo`. A receipt records one decision about one person: what they were owed, every change since, who made it and whether they had the right. The person checks it with an offline page that re-derives everything independently. Docs: https://github.com/michelejoseph/contradish/blob/main/docs/RECEIPT.md
