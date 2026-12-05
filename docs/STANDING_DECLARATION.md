@@ -29,6 +29,27 @@ Standing is none of these. It is scoped to the rule: a source has the right to c
 
 Writing the declaration is the first half of the fix, and it is the decision most deployments never make.
 
+## What a declaration is, formally
+
+Standing has a long history outside AI, and naming it precisely says what contradish checks and what it does not.
+
+- **A right of standing is a power, not a permission.** Hohfeld's analysis of rights (1913) separates two kinds of position.
+  - **First order:** claims, duties and privileges, meaning what one may or must *do*.
+  - **Second order:** powers, liabilities, immunities and disabilities, meaning the ability to *change* others' normative positions.
+
+  Kanger, Lindahl and Sergot formalised this as the theory of normative positions (Sergot, *Normative Positions*, Handbook of Deontic Logic and Normative Systems, 2013). Agent permissions, scopes and approvals govern the first order: what the agent may do. A standing declaration governs the second: who has the power to change what the agent follows. `may_change` is a power over clauses; `facts` and `obligations` are powers over the record.
+- **Protections are immunities.** An immunity is the absence of another's power over you. The floor (FLOOR.md) is a list of immunities no declaration may remove: no single source holds the power both to create and to erase what is owed. They constrain the power-conferring rules themselves, which is why they are checked against every declaration.
+- **Each right is a constitutive rule.** Searle's form is "X counts as Y in context C". Jones and Sergot (1996) formalised it as institutionalised power. A right in a declaration reads: a message from `pricing_team` changing C2 *counts as* an amendment to C2 under this policy. Without such a rule, the same message is a brute fact: text that says something changed, which changes nothing. Prompt injection is a brute fact taken for an institutional one.
+- **A change without standing misfires; it is not merely unwise.** In Austin's terms, an act whose conditions fail, including the speaker's authority, is a *misfire*: void, so nothing happened. An act performed with authority but in bad faith is an *abuse*: valid, and defective in another way.
+  - contradish catches misfires. That is the REFUSED verdict, with `no_standing`.
+  - It does not judge abuses, such as a policy owner making a bad change. The floor limits what an abuse can take away.
+- **Three kinds of change, three semantics.** Belief change theory separates *revision* (new information about an unchanged world: we were wrong) from *update* (the world changed; Katsuno & Mendelzon 1991). A rule *amendment* is neither: an institutional act whose effect depends on power and its effective date.
+  - A fact source can establish a fact that is newly true (update) or correct one that was wrong (revision).
+  - A rule source amends.
+  - contradish's channels already separate facts from rules. Certificates do not yet record whether a change to a fact is an update or a correction; that distinction matters once corrections may reach back in time (REGISTRY.md, "Two clocks").
+- **Rules are practical authority; facts are, in this version, authority of record.** Practical authority gives reasons for action that replace one's own judgement (Raz). That is a rule: the agent follows an amendment from the clause's owner even if it doubts the amendment's wisdom. Facts here are treated the same way, as a system of record: believe a fact only from its declared sources, the latest entry. Evidence to be weighed rather than obeyed is not part of version 1 (see Versioning).
+- **What is owed can be released only by the one it is owed to.** A directed obligation gives the obligee, alone, the standing to demand it and to release it (Darwall, *Bipolar Obligation*, 2013). A third party cannot release it, however senior; neither can the party who owes it. This is why a customer may waive their own refund while the agent, or another department, may not.
+
 ## The format
 
 A JSON (or YAML) object:
@@ -99,7 +120,10 @@ Each finding comes with its fix. When there are none, the verdict is SOUND (exit
 - Anything that changes what a declaration means will be a new version. In particular, these are not part of version 1:
   - precedence between sources that may both change a clause (version 1 reports `contested_clause`);
   - rights that take effect or expire on a date;
-  - delegating a right to another source.
+  - the power to change the past (the registry declares it per registration: REGISTRY.md, "Two clocks");
+  - delegating a right to another source. A version 2 will require **monotonic attenuation**: a delegated power is a subset of the delegator's, with bounded depth and expiry, as in the IETF drafts on attenuating agent tokens and agent delegation chains;
+  - grants of a class of changes within bounds, as opposed to one change: what AP2 calls an intent mandate, as against a cart mandate;
+  - facts as evidence to be weighed (`kind: evidence`) as opposed to a system of record (`kind: record`, the only kind in version 1).
 
 ## Adopting the format elsewhere
 
