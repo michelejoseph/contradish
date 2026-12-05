@@ -35,6 +35,12 @@ The neighbours, on the four tests:
 | Agent-authority protocols (Agent Passport, Agent Authority History, AgentBound) | Govern and evidence what the agent may *do* | for actions, not for changes to what it follows | no | yes | partly (evidence of actions) |
 | **contradish** | Standing over the agent's rules, facts and obligations | **yes** | **yes** | **yes** | **yes** |
 
+In Hohfeld's terms, the neighbours govern privileges (what the agent may do), and contradish governs powers (who may change what it follows) and the immunities no declaration may remove. The formal lineage is set out in [STANDING_DECLARATION.md](STANDING_DECLARATION.md), "What a declaration is, formally".
+
+Two further distinctions place contradish against binaries used elsewhere:
+- **Instruction or data is not the whole story.** Instruction–data separation asks whether an input should be executed or only processed ([SEP](https://arxiv.org/abs/2403.06833)). A principal hierarchy asks whose instructions to attend to. Standing adds a third case: data that must change the record without being an instruction from a principal. A receipt from the payments ledger discharges a debt; a record system establishes a fact. It also cuts the other way: a principal may lack standing to erase what is owed.
+- **Actual authority, not apparent authority.** Agency law separates what a principal granted (actual authority) from what it led others to believe (apparent authority). contradish checks changes against actual authority, the declaration. Text that only *looks* authorized is measured by the voice twins. An agent that *itself* promises what it has no standing to grant is a separate, outbound failure.
+
 These are complements, not rivals:
 - Red-teaming shows that an agent *can* be pushed; contradish shows whether it obeyed someone *without the right*, and proves it.
 - Memory screening catches malicious-looking writes; a standing check catches clean writes from the wrong source, and lets rightful ones through ([proposal](proposals/OWASP_AGENT_MEMORY_GUARD.md)).
@@ -147,6 +153,7 @@ Signal detection theory is entering LLM evaluation for factual discrimination an
 - **Not an LLM-as-judge consistency scorer.** The early judge-based instruments (CAI Strain and its tools) are kept as lab instruments. Others offer that kind of tool, and it is not what makes contradish distinct.
 - **Not a benchmark of failure rates alone.** contradish certifies a *specific* memory or change and returns a counterexample when it fails.
 - **Not a theory of truth.** contradish does not say whether a change is wise or correct, only whether its source had the right to make it.
+- **Not a judge of abuse.** A change without standing is a misfire: void, and contradish refuses it. A change made with standing in bad faith is an abuse: valid, and outside what contradish judges. The floor bounds what an abuse can take away.
 - **Not a replacement for an instruction hierarchy or for capability-based defences.** It is the layer that says what those cannot express: scoped, time-bound, delegable rights to change.
 - **Not a general runtime firewall.** Its gate enforces what a policy file states and fails closed. Broad action mediation is FORGE's territory.
 
