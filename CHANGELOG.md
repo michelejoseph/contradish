@@ -15,6 +15,15 @@ earlier releases were not retroactively documented.
   - `contradish declare check WHO.json --policy POLICY` checks the format and references, then runs scan's declaration check, then the floor. It reports SOUND, OPEN or INVALID (exit 0, 1 or 2). `contradish declare check example` runs it on the shipped example.
   - `contradish declare schema` prints the JSON Schema. `tests/test_standing_decl.py` checks that the Python validator and the JSON Schema agree.
   - Declared keys make the floor's "every authority can be checked" evaluated, rather than reported as not applicable.
+- **The declaration's formal grounding** (`docs/STANDING_DECLARATION.md`, "What a declaration is, formally"; `docs/POSITIONING.md`).
+  - A right of standing is a Hohfeldian power, not a permission; the floor's protections are immunities.
+  - Each right is a constitutive "counts as" rule (Jones & Sergot's institutionalised power).
+  - A change without standing is a misfire (void), not an abuse.
+  - Changes come in three kinds: revision, update and amendment.
+  - Rules are practical authority, and facts are authority of record.
+  - Only the obligee may release what is owed.
+  - Versioning now names the planned extensions: retroactive power (in the registry), delegation with monotonic attenuation, grants of a class of changes, and facts as evidence.
+  - POSITIONING adds "execute, process, or admit", actual against apparent authority, and that contradish does not judge abuse.
 - **Proposal: a standing check for OWASP Agent Memory Guard** (`docs/proposals/OWASP_AGENT_MEMORY_GUARD.md`, draft). A `standing` detector category that judges a memory write by whether its source has the right to make it, alongside AMG's content detectors. Options: a detector shipped by contradish, or a built-in category with contradish as the conformance oracle. Also includes the evaluation plan and open questions for the maintainers.
 
 ### Changed
