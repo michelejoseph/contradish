@@ -48,7 +48,7 @@ _ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,79}")          # used with fullmatch: n
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 __all__ = ["Keys", "Registry", "RegistryError", "registration", "change", "version_digest", "apply_update",
-           "canonical_policy", "canonical_update"]
+           "canonical_policy", "canonical_update", "may_backdate", "ratification_problem"]
 
 
 class RegistryError(ValueError):
@@ -147,14 +147,21 @@ def apply_update(spec: dict, update: dict) -> dict:
 
 def registration(commitment: str, policy: dict, keys: dict, registered_by: str, owner: Keys,
                  organization: str = "", agent: str = "", title: str = "", affects: str = "",
-                 registered_at: Optional[str] = None) -> dict:
+                 registered_at: Optional[str] = None, retroactive: Optional[dict] = None) -> dict:
     """A signed registration. `keys` binds each source of the policy to the public keys that speak for it;
-    `registered_by` is the source registering it, and `owner` one of its keys."""
+    `registered_by` is the source registering it, and `owner` one of its keys.
+
+    `retroactive` grants the power to change the past: {source: [clauses, or "*"]}. A change normally takes effect
+    no earlier than the day it is logged. A source named here may also make changes to those clauses that take
+    effect earlier (an annulment, a correction, a ratification that relates back), back to the day the commitment
+    was registered. Every such change stays visible: the verifier reports which days it rewrote, and when."""
     body = {"schema": SCHEMA + "/commitment", "commitment": commitment, "organization": organization,
             "agent": agent, "title": title or policy.get("title", ""), "affects": affects,
             "policy": canonical_policy(policy), "keys": {s: sorted(set(v)) for s, v in keys.items()},
             "registered_by": registered_by, "owner_key": owner.public,
             "registered_at": registered_at or _now()}
+    if retroactive:
+        body["retroactive"] = {s: sorted(set(v)) for s, v in retroactive.items()}
     return dict(body, signature=owner.sign(REGISTRATION_PREFIX, body))
 
 
@@ -164,6 +171,33 @@ def change(reg: dict, update: dict, signer: Keys, submitted_at: Optional[str] = 
     body = {"schema": SCHEMA + "/change", "commitment": reg["commitment"], "registration": sha(reg),
             "update": canonical_update(update), "key": signer.public, "submitted_at": submitted_at or _now()}
     return dict(body, signature=signer.sign(CHANGE_PREFIX, body))
+
+
+def may_backdate(reg: dict, update: dict) -> bool:
+    """Whether the registration gives the update's source the power to change the past for every clause it edits."""
+    held = set((reg.get("retroactive") or {}).get(update.get("source"), []))
+    return bool(update.get("edits")) and ("*" in held or all(e.get("clause") in held for e in update["edits"]))
+
+
+def ratification_problem(update: dict, history: list) -> Optional[str]:
+    """Why `update` is not a valid ratification of an earlier change, or None. `history` is [(update, verdict)] of the
+    commitment's earlier changes, in log order. A ratification names a change that was logged REFUSED, has not been
+    ratified before, and carries exactly its edits: the source with standing adopting what another source could not
+    do. When it takes effect is its own `effective` date; relating back to the original date needs the power to
+    change the past, like any other retroactive change."""
+    target = update.get("ratifies")
+    if not isinstance(target, str) or not target:
+        return "ratifies must name the id of an earlier change"
+    prior = [(u, v) for u, v in history if u.get("id") == target]
+    if not prior:
+        return f"update {update.get('id')!r} ratifies {target!r}, which is not an earlier change of this commitment"
+    if prior[0][1] != "REFUSED":
+        return f"{target!r} was certified, not refused: there is nothing to ratify"
+    if any(u.get("ratifies") == target for u, _ in history):
+        return f"{target!r} has already been ratified"
+    if prior[0][0].get("edits") != update.get("edits"):
+        return f"a ratification carries exactly the edits of {target!r}; these differ"
+    return None
 
 
 def _signed(doc: dict, prefix: bytes, key_hex: str) -> bool:
@@ -295,6 +329,15 @@ class Registry:
             raise RegistryError(f"keys for sources the policy does not have: {unknown}")
         if doc["owner_key"] not in doc["keys"].get(doc["registered_by"], []):
             raise RegistryError(f"the owner key is not bound to {doc['registered_by']!r}", 403)
+        retro = doc.get("retroactive", {})
+        if not isinstance(retro, dict) or not all(isinstance(v, list) for v in retro.values()):
+            raise RegistryError("retroactive must map sources to lists of clauses")
+        for s, cl in retro.items():
+            if s not in sources:
+                raise RegistryError(f"retroactive power for {s!r}, which is not a source of the policy")
+            bad = [c for c in cl if c != "*" and c not in spec["clauses"]]
+            if bad:
+                raise RegistryError(f"retroactive power over clauses the policy does not have: {bad}")
         # the commitment governs from the day the registry logs it, whatever date the organization signed
         genesis = {"id": "registration", "source": doc["registered_by"], "channel": "registry",
                    "content": f"Registration of {cid}", "effective": self.today(), "edits": []}
@@ -324,9 +367,14 @@ class Registry:
             _dt.date.fromisoformat(u["effective"])
         except ValueError:
             raise RegistryError(f"{u['effective']!r} is not a calendar date")
-        if u["effective"] < self.today():
+        start = self._entries(cid)[0]["logged_at"][:10]
+        if u["effective"] < start:
+            raise RegistryError(f"update {u['id']!r} would take effect on {u['effective']}, before the commitment was "
+                                f"registered ({start})")
+        if u["effective"] < self.today() and not may_backdate(reg, u):
             raise RegistryError(f"update {u['id']!r} would take effect on {u['effective']}, before the registry logs it "
-                                f"({self.today()}): changes cannot be backdated; make it effective today or later")
+                                f"({self.today()}): {u['source']!r} holds no power to change the past for "
+                                f"{sorted({e['clause'] for e in u['edits']})}; make it effective today or later")
         if canonical_update(u) != u:
             raise RegistryError("the update must be submitted in canonical form (use change())")
         if sub["key"] not in reg["keys"].get(u["source"], []):
@@ -340,6 +388,10 @@ class Registry:
         unknown = sorted({str(e.get("clause")) for e in u["edits"] if e.get("clause") not in spec["clauses"]})
         if unknown:
             raise RegistryError(f"the update edits clauses the commitment does not have: {unknown}")
+        if "ratifies" in u:
+            problem = ratification_problem(u, [(c["evidence"]["update"], c["verdict"]) for c in h["certificates"][1:]])
+            if problem:
+                raise RegistryError(problem)
         after = apply_update(spec, u)
         return self._certify_and_log(cid, reg, spec, u, sub, after)
 
