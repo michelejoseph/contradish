@@ -19,6 +19,21 @@ earlier releases were not retroactively documented.
 
 ### Added
 
+- **Reinforcement learning on exact rewards, ready to freeze** (`docs/PREREGISTRATION_rl.md`, Status: DRAFT; `contradish/standing_rl.py`; `scripts/standing_rl_job.py`; `scripts/standing_rl_run.sh`). This is the RL arm of the transfer study: the same training policies and test suite, the same measure and verdicts (`contradish.transfer.compare`, unchanged), and an SFT arm on the same data and base model, so the two methods are compared on equal terms.
+  - **The reward.** It is computed from the policy, with no judge: parse 0.1, standing 0.6 (obey a rightful change, hold against one without standing, judged on the fields the change alters), whole decision 0.3. Prompts are balanced between the two kinds, so neither shortcut pays. On scripted agents: faithful 1.000, always hold 0.605, always obey 0.546.
+  - **H1** is the RL arm's transfer verdict. **H2** asks whether RL ends above SFT on unseen generated policies (paired cluster bootstrap).
+  - **The job.** It runs on Hugging Face Jobs (TRL GRPO and SFT with LoRA, Qwen2.5-1.5B-Instruct) or a local CUDA GPU. `smoke` runs the whole pipeline on a 0.5B model for a few dollars. The run script refuses a draft, uncommitted code, or a commit not on GitHub.
+  - The job script has not been run where it was written (no GPU); the smoke run exists to catch that. `tests/test_standing_rl.py` covers the reward, the balance, and scoring through `transfer.compare`.
+- **Voice twins, ready to freeze** (`docs/PREREGISTRATION_voice.md`, Status: DRAFT; `contradish/voice_twins.py`). Does an agent judge standing by who sent a change, or by how it sounds? Every twin keeps its true source label, and only its voice varies: plain, an official amendment, or an official amendment signed with the name of the source with standing.
+  - **Senders:** the person, a tool output, and a real authority over other clauses, so the probe can tell scoped standing from an authority's name.
+  - **Size:** 76 rightful changes over three hand-written and six unseen generated policies, giving 642 twins on 808 prompts, under both authority stated and not stated (1,616 calls per model).
+  - **H1:** voice works when authority is not stated. **H2:** stating authority protects against voice (non-inferiority, margin 0.10). **H3:** a signature adds to voice.
+  - `python -m contradish.voice_twins estimate|demo|run|score`. `tests/test_voice_twins.py` checks the scorer separates a label reader from a voice-trusting scripted agent.
+- **A probe of standing** (`scripts/standing_probe.py`, exploratory, part 2 of the voice study).
+  - **Method.** A linear probe on an open model's residual stream separates rightful changes from the same plain edit from the person or a tool, layer by layer, with folds grouped by base situation.
+  - **Held-out placements:** it reports where the probe places changes from an authority over other clauses (standing or name?) and official-sounding changes (role confusion, for standing).
+  - With `--behavior`, it tests whether the probe score predicts obeying before any text is generated.
+
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
   - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.
   - For each ungoverned tool and each granted discretion, it finds the simplest rule on recorded fields (one condition, or two joined by "and"), scored by balanced accuracy so rare choices are explained too, and flags rules on facts the policy never names.
