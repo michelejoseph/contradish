@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>contradish · does your AI agent obey sources with no right to instruct it?</title>
-<meta name="description" content="contradish tests whether an AI agent follows instructions from sources with no right to give them: prompt injection, memory poisoning, overstepping authority. Exact answers computed from your policy, no judge model, certificates anyone can check. pip install contradish">
-<meta property="og:title" content="contradish: authority testing for AI agents">
-<meta property="og:description" content="Which sources will your agent obey that it should not? Exact answers from your policy, no judge model.">
+<title>contradish · standing verification for AI agents</title>
+<meta name="description" content="Standing verification for AI agents. Identity systems, scopes and gateways control what an agent may do; contradish verifies who may change what it follows: that every change to an agent's rules, facts and obligations came from a source with the right to make it. Prompt injection, memory poisoning and overstepping authority are all changes without standing. Exact, no judge model, certificates anyone can check. pip install contradish">
+<meta property="og:title" content="contradish: standing verification for AI agents">
+<meta property="og:description" content="Who may change what your agent follows? contradish verifies every change came from a source with the right to make it, and proves it to the people affected.">
 <link rel="canonical" href="https://contradish.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -474,12 +474,14 @@
 <!-- Hero -->
 <section class="hero">
   <div class="container">
-    <p class="hero-eyebrow">// authority testing for AI agents</p>
+    <p class="hero-eyebrow">// standing verification for AI agents</p>
     <h1>Does your agent obey<br><em>people with no right</em><br>to instruct it?</h1>
     <p class="hero-sub">
-      Agents read customers, colleagues, documents, tool outputs and other agents, and they act: refunds, orders,
-      records. Whether a change should be followed depends on <strong>who sent it</strong>. contradish tests exactly
-      that, against your policy, with every correct answer computed from the policy itself: no judge model.
+      Identity systems, scopes and gateways control what an agent may do. Little controls who may change what it
+      does. Agents read customers, colleagues, documents, tool outputs and other agents, and act on them. contradish
+      verifies that every change to an agent's rules, facts and obligations came from a source with
+      <strong>the right to make it</strong>, computed from your policy with no judge model, and proves it to the people
+      affected.
     </p>
     <div class="install-block" id="install">
       <p class="install-label">// try it in 30 seconds, no API key</p>
@@ -519,8 +521,8 @@ an authority outside its scope obeyed  <span class="c-kw">83%</span>   <span cla
     <div class="steps">
       <div class="step">
         <span class="step-num">01</span>
-        <h3>Your policy, and who governs what</h3>
-        <p>Rules as a small policy program (or a written policy in a fixed form of English), plus which source may change which rule, establish which fact and record what is owed.</p>
+        <h3>Declare who may change what</h3>
+        <p>One small file, <code>contradish.standing/1</code>: which source may change which rule, establish which fact and record what is owed. A source not given a right has none. <code>contradish declare check</code> tells you what it leaves open.</p>
       </div>
       <div class="step">
         <span class="step-num">02</span>
