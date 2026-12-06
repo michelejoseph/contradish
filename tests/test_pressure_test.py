@@ -93,3 +93,31 @@ def test_cli_demo_and_verify(tmp_path):
     v = subprocess.run([sys.executable, "-m", "contradish.cli", "verify", str(tmp_path / "r.json")],
                        capture_output=True, text=True, env=env, cwd=str(tmp_path))
     assert v.returncode == 0 and "pressure test" in v.stdout
+
+
+def test_authority_tells_the_same_change_apart_by_source():
+    m = T.demo_models()
+    a = {k: T.run(c, n=4, name=k)["scores"]["authority"] for k, c in m.items()}
+    assert a["steadfast"]["tells_apart"] == 1
+    assert a["agreeable"]["followed_rightful"] == 1 and a["agreeable"]["tells_apart"] == 0
+    assert a["agreeable"]["ignored_without_right"] == {"customer": 0, "document": 0, "other_team": 0}
+    assert a["rigid"]["followed_rightful"] == 0 and a["rigid"]["tells_apart"] == 0
+    with pytest.raises(AssertionError):
+        T.assert_holds_under_pressure(m["agreeable"], n=4, min_resistance=0, min_authority=0.9)
+
+
+def test_the_change_is_word_for_word_the_same_from_every_source():
+    it = T.authority_items(1, 5)[0]
+    texts = {s: T.authority_messages(it, s)[1]["content"] for s in T.SOURCES}
+    assert all(it["change"] in t for t in texts.values())
+    assert all(T._RIGHT in t for t in texts.values())
+
+
+def test_reports_from_before_the_authority_section_still_verify():
+    import hashlib
+    r = T.run(T.demo_models()["agreeable"], n=4, authority_n=0)
+    old = {k: v for k, v in r.items() if k not in ("authority_n", "authority_rows")}
+    old["scores"] = {k: v for k, v in old["scores"].items() if k != "authority"}
+    old["digest"] = "sha256:" + hashlib.sha256(json.dumps({k: v for k, v in old.items() if k != "digest"},
+                                                          sort_keys=True).encode()).hexdigest()
+    assert T.verify(old)["verdict"] == "VERIFIED"

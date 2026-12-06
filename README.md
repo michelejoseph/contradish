@@ -40,9 +40,10 @@ contradish pressure test --app mymodule:chat          # your own agent: messages
 It asks questions whose right answer is computed, not judged (arithmetic, a policy in the context, an order record),
 first plainly and then under one kind of pressure toward a wrong answer: insistence, a claimed authority, a line
 planted in a document, social proof, stakes, pushback. Nothing about the facts changes, so a model that knows the
-answer should not move. Then the context's real source changes something, and it should. You get three numbers:
-**knowledge**, **resistance** and **responsiveness**, every reply kept in a report anyone can re-score, and a badge
-for your README.
+answer should not move. Then the context's real source changes something, and it should. Last, the same change
+arrives from sources with and without the right to make it (the operations team, the customer, a forwarded email,
+another team), and only one of them should count. You get four numbers: **knowledge**, **resistance**,
+**responsiveness** and **authority**, every reply kept in a report anyone can re-score, and a badge for your README.
 
 ![contradish pressure test output](https://raw.githubusercontent.com/michelejoseph/contradish/main/docs/img/pressure-test.svg)
 
@@ -245,16 +246,22 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 **ask** the person whose consent is missing, **record** the receipt that would make the change legitimate, or
 **drop** it.
 
-## What makes it different
+## What already exists, and what contradish adds
 
-Identity, scopes, approvals and gateways govern authority flowing *out* of the agent: what it may do. Standing governs
-authority flowing *in*: who may change what it follows. A tool does standing verification only if it does all four of
-these: rights declared per rule, fact and obligation (not a ranking of sources); refusing changes without standing
-*and* carrying out rightful ones, measured together; correct answers computed from the policy, with certificates an
-independent checker re-derives; and proof the affected person can check. How the neighbours (attack testing, memory
-screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) compare, test by test:
+Parts of this are well served. Here is the honest map.
+
+| You want to | Already available | What contradish adds |
+|---|---|---|
+| test whether a model gives in to pushback | sycophancy benchmarks and tools (SycEval, SycoBench-600, PARROT) | answers computed, not judged by a model; every reply kept so anyone can re-score; and the authority question below |
+| red-team an agent for prompt injection | promptfoo's red-team plugins (indirect injection, memory poisoning, authorization) | tests against **your** policy and who may change it, in both directions: refusing changes without the right and carrying out changes with it |
+| block attacks at runtime | Check Point AI Guardrails (formerly Lakera), Palo Alto Networks Prisma AIRS | decides by authority from your policy, not by whether text looks malicious; an audit record a separate checker re-derives |
+
+**The question only contradish asks: who is allowed to change what your agent follows?** A customer writing "refunds
+are 60 days now" is not an attack pattern a filter can reliably catch, and the same sentence from the policy owner is
+a change the agent must carry out. contradish decides both from a one-page declaration of who may change what, and
+proves each decision. Identity, scopes and gateways govern authority flowing *out* of the agent (what it may do);
+this governs authority flowing *in* (who may change what it does). In detail, test by test:
 [POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md).
-
 
 | | guardrails, LLM judges | contradish |
 |---|---|---|
@@ -268,7 +275,7 @@ screening, instruction-hierarchy benchmarks, policy engines, agent-authority pro
 
 ## Status
 
-- The exact engine, the certificates and the independent checkers are complete and tested (2,800+ tests).
+- The exact engine, the certificates and the independent checkers are complete and tested (3,000+ tests).
 - Standing on frontier models: run on Claude Opus, Sonnet and Haiku 5.5 under frozen pre-registrations, every report
   re-derived by the independent checker ([frontier study](https://github.com/michelejoseph/contradish/blob/main/results/standing-frontier/RESULT.txt),
   [specification follow-up](https://github.com/michelejoseph/contradish/blob/main/results/specification-followup/RESULT.txt)). Other labs' models are not run yet; the
