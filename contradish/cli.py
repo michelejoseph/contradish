@@ -3173,6 +3173,8 @@ examples:
     _cli_memory_gate.register(sub)
     from contradish import cli_lint as _cli_lint
     _cli_lint.register(sub)
+    from contradish import cli_resolution as _cli_resolution
+    _cli_resolution.register(sub)
     from contradish import cli_control_map as _cli_control_map
     _cli_control_map.register(sub)
     from contradish import cli_scan as _cli_scan
@@ -4203,6 +4205,9 @@ examples:
         return
     from contradish import cli_lint as _cli_lint
     if _cli_lint.dispatch(args):
+        return
+    from contradish import cli_resolution as _cli_resolution
+    if _cli_resolution.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):
