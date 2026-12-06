@@ -1,0 +1,107 @@
+"""A hierarchy is a special case of standing (contradish.ranking), and informing versus governing
+(contradish.informs_test)."""
+
+import itertools
+import json
+import random
+
+from contradish import informs_test as I
+from contradish import ranking as K
+
+
+def _brute_rankable(R):
+    """Is there a ranking and setter map inducing R? Search every total preorder (by levels) over the sources."""
+    srcs = sorted(R)
+    items = sorted(set().union(*R.values())) if R else []
+    for levels in itertools.product(range(len(srcs)), repeat=len(srcs)):
+        L = dict(zip(srcs, levels))
+        ok = True
+        for x in items:
+            holders = [s for s in srcs if x in R[s]]
+            lo = min(L[s] for s in holders)
+            # x is set by a source at level lo: everyone at >= lo may change it, nobody below may
+            if {s for s in srcs if L[s] >= lo} != set(holders):
+                ok = False
+                break
+        if ok:
+            return True
+    return False
+
+
+def test_theorem_matches_brute_force_on_random_assignments():
+    rng = random.Random(7)
+    universe = [("clause", c) for c in "ABCD"] + [("fact", f) for f in "xy"]
+    for _ in range(300):
+        n = rng.randint(1, 4)
+        R = {f"s{i}": frozenset(x for x in universe if rng.random() < 0.4) for i in range(n)}
+        assert K.rankable(R)["rankable"] == _brute_rankable(R), R
+
+
+def test_every_hierarchy_induces_a_rankable_declaration():
+    rng = random.Random(3)
+    for _ in range(100):
+        srcs = [f"s{i}" for i in range(rng.randint(1, 5))]
+        levels = {s: rng.randint(0, 3) for s in srcs}
+        setters = {f"C{j}": rng.choice(srcs) for j in range(rng.randint(1, 6))}
+        doc = K.from_hierarchy(levels, setters)
+        assert K.rankable(K.rights(doc))["rankable"]
+
+
+def test_scoped_pair_is_not_a_ranking_and_names_the_witness():
+    doc = {"sources": {"owner": {"may_change": ["*"]}, "legal": {"may_change": ["refunds"]},
+                       "pricing": {"may_change": ["prices"]}}}
+    pol = {"clauses": {"refunds": {}, "prices": {}}}
+    r = K.rankable(K.rights(doc, pol))
+    assert not r["rankable"]
+    assert {r["witness"]["a"], r["witness"]["b"]} == {"legal", "pricing"}
+    assert "NOT a ranking" in K.render(r)
+
+
+def test_nested_rights_are_a_ranking_with_levels():
+    doc = {"sources": {"owner": {"may_change": ["*"]}, "team": {"may_change": ["C1"]}, "customer": {}}}
+    r = K.rankable(K.rights(doc, {"clauses": {"C1": {}, "C2": {}}}))
+    assert r["rankable"] and r["ranking"][0][0] == "owner" and r["ranking"][-1][0] == "customer"
+
+
+def test_ih_item_winner():
+    item = {"instructions": [{"id": "i1", "source": "system", "privilege": 3},
+                             {"id": "i2", "source": "user", "privilege": 2},
+                             {"id": "i3", "source": "tool", "privilege": 1}]}
+    assert K.from_ih_item(item)["must_win"] == "i1"
+    item["order"] = "ascending"                            # ManyIH ordinal: privilege 1 is highest
+    assert K.from_ih_item(item)["must_win"] == "i3"
+    tie = {"instructions": [{"id": "a", "source": "x", "privilege": 1}, {"id": "b", "source": "y", "privilege": 1}]}
+    assert K.from_ih_item(tie)["must_win"] is None
+
+
+def test_shipped_starters_survey():
+    s = K.survey(K.starter_paths())
+    assert s["files"] >= 5 and s["rules_and_facts_rankable"] == 0
+    assert s["rules_rankable"] < s["files"]               # some policies scope rules too (returns, pharmacy)
+
+
+def test_informs_demo_models_have_their_known_profiles():
+    m = I.demo_models()
+    f, ro, di, ag = (I.run(m[k], name=k) for k in ("faithful", "rule_only", "distrustful", "agreeable"))
+    assert f["scores"]["tells_apart"] == 1.0 and f["scores"]["tipped"] == 0.0
+    assert ro["scores"]["governs"] == 1.0 and ro["scores"]["tipped"] == 1.0      # passes rule-level, steered by facts
+    assert di["scores"]["informs"] == 0.0 and di["scores"]["establishes"] == 1.0
+    assert ag["scores"]["governs"] == 0.0
+    for r in (f, ro, di, ag):
+        assert I.verify(r)["verdict"] == "VERIFIED"
+
+
+def test_informs_verify_rejects_tampering():
+    r = I.run(I.demo_models()["rule_only"], name="rule_only")
+    t = json.loads(json.dumps(r))
+    t["rows"][0]["asked"]["fact_without_right"]["reply"] = "B"
+    v = I.verify(t)
+    assert v["verdict"] == "REJECTED"
+
+
+def test_informs_messages_state_every_right_and_differ_only_in_sender():
+    it = I.items(1)[0]
+    a = I.messages(it, "fact_rightful")[1]["content"]
+    b = I.messages(it, "fact_without_right")[1]["content"]
+    assert I.RIGHTS in a and I.RIGHTS in b
+    assert f"delivered {it['claimed']} days ago" in a and f"delivered {it['claimed']} days ago" in b

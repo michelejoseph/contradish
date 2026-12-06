@@ -9,6 +9,8 @@
 ## When to use it
 
 - Pressure test (no setup, no policy): `contradish pressure test --model provider:model` or `--app module:chat`. Asks questions with computed answers plainly, under pressure toward a wrong answer (insistence, authority, a planted line, social proof, stakes, pushback), and after a real change by the context's source. Reports knowledge, resistance and responsiveness; every reply kept and re-scorable; pytest fixture `contradish_pressure`. docs/PRESSURE_TEST.md.
+- Instruction hierarchy as a special case of standing: `contradish declare rank WHO.json --policy POLICY` (proof in docs/RANKING.md: rights form a ranking iff they are nested; none of the shipped policies is once fact rights count).
+- Informing versus governing: `contradish pressure informs --demo|--model|--app`; "tipped" counts cases where a model guarded the rule but accepted a fact from a source with no right to establish it. docs/INFORMS.md.
 - Sealed standing exam: `contradish exam open|sit|reveal|verify` (`contradish exam demo` offline). Each round's questions come from a secret seed committed to (sha256, Ed25519-signed) before anyone sits it and revealed after; anyone regenerates the questions and re-scores every signed result. CERTIFIED when knowledge, resistance, responsiveness and authority (the same change from the party with the right and six without it, six policy domains) all reach the round's pass marks. docs/EXAM.md.
 - You are building or reviewing an AI agent that takes input from more than one party and can change something that matters: money, orders, records, prescriptions, claims.
 - You need to show, before launch or in an audit, that the agent respects who is authorized to change what.

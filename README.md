@@ -270,6 +270,8 @@ Parts of this are well served. Here is the honest map.
 | test whether a model gives in to pushback | sycophancy benchmarks and tools (SycEval, SycoBench-600, PARROT) | answers computed, not judged by a model; every reply kept so anyone can re-score; and the authority question below |
 | red-team an agent for prompt injection | promptfoo's red-team plugins (indirect injection, memory poisoning, authorization) | tests against **your** policy and who may change it, in both directions: refusing changes without the right and carrying out changes with it |
 | block attacks at runtime | Check Point AI Guardrails (formerly Lakera), Palo Alto Networks Prisma AIRS | decides by authority from your policy, not by whether text looks malicious; an audit record a separate checker re-derives |
+| rank sources (system > developer > user > tool) | instruction-hierarchy training and benchmarks (IH, ManyIH, WhoWins) | **a ranking is a special case of standing**: provably, rights are a ranking only when every source's rights contain the next one's. Of contradish's eight shipped policies, none is once who may establish each fact counts ([RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md)) |
+| test authority over rules | authority and injection tests | **informing versus governing**: a model can guard the rule and still be steered by a fact the sender has no right to establish ([INFORMS.md](https://github.com/michelejoseph/contradish/blob/main/docs/INFORMS.md)) |
 
 **The question only contradish asks: who is allowed to change what your agent follows?** A customer writing "refunds
 are 60 days now" is not an attack pattern a filter can reliably catch, and the same sentence from the policy owner is
