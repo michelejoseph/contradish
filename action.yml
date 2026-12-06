@@ -1,5 +1,5 @@
 name: 'contradish'
-description: 'Deterministic verification for AI agent policies, rule changes and memory writes. No model, no API key, byte-identical results.'
+description: 'Check AI agents act on what they know, not on pressure from sources without authority. No model, no API key.'
 author: 'Michele Joseph'
 
 branding:

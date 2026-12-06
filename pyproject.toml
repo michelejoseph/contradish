@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "contradish"
 version = "1.74.0"
-description = "Test whether an AI agent follows instructions from sources with no right to give them (prompt injection, memory poisoning, overstepping authority), with exact answers from your policy and no judge model. Scan your agent, run it in Inspect, and give people a receipt they can check."
+description = "Every AI answer reflects both what the model knows and what its environment pressures it to accept; contradish measures the difference. For AI agents: test, block instructions from sources without authority, and prove every decision. From your policy, no AI judge."
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
