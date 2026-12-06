@@ -426,7 +426,6 @@ def cmd_about(args) -> None:
     print()
     print(info["principle"])
     print(info["definition"])
-    print(info["attribution"])
     print()
     print(f"version     {__version__}")
     print(f"author      {info['author']}")
@@ -673,7 +672,8 @@ def cmd_exhibits(args) -> None:
         print(f"\n  independent check: {r['verdict']}")
         for x in r["problems"] + r["notes"]:
             print(f"    - {x}")
-        print(f"\n  {cert['attribution']}")
+        if cert.get("attribution"):
+            print(f"\n  {cert['attribution']}")
         print(f"  file: {os.path.join(EXHIBITS_DIR, e['file'])}")
         return
     if args.exhibits_cmd == "verify":

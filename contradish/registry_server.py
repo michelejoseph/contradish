@@ -42,19 +42,21 @@ MAX_BODY = 2 * 1024 * 1024
 
 
 class RegistryService:
-    def __init__(self, data_dir: str, site_dir: Optional[str] = None, registration_token: Optional[str] = None):
+    def __init__(self, data_dir: str, site_dir: Optional[str] = None, registration_token: Optional[str] = None,
+                 clock=None):
         self.data_dir = data_dir
+        self.clock = clock
         self.site_dir = site_dir or os.path.join(data_dir, "site")
         self.token = registration_token
         self.lock = threading.Lock()
         with self.lock:
-            Registry(data_dir).publish(self.site_dir)
+            Registry(data_dir, clock).publish(self.site_dir)
 
     def _write(self, fn):
         with self.lock:
-            reg = Registry(self.data_dir)
+            reg = Registry(self.data_dir, self.clock)
             out = fn(reg)
-            reg = Registry(self.data_dir)
+            reg = Registry(self.data_dir, self.clock)
             reg.publish(self.site_dir)
             return out
 
@@ -185,8 +187,8 @@ def make_handler(svc: RegistryService):
 
 
 def serve(data_dir: str, host: str = "127.0.0.1", port: int = 8080, site_dir: Optional[str] = None,
-          registration_token: Optional[str] = None) -> ThreadingHTTPServer:
-    svc = RegistryService(data_dir, site_dir, registration_token)
+          registration_token: Optional[str] = None, clock=None) -> ThreadingHTTPServer:
+    svc = RegistryService(data_dir, site_dir, registration_token, clock)
     httpd = ThreadingHTTPServer((host, port), make_handler(svc))
     httpd.service = svc
     return httpd

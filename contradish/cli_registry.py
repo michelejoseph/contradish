@@ -1,7 +1,7 @@
 """
 contradish registry -- a commitment registry with an open verification protocol (docs/REGISTRY.md).
 
-  contradish registry demo [--out DIR]                     one commitment, its history, four cheats (seconds, offline)
+  contradish registry demo [--out DIR]                     one commitment, its history, six cheats (seconds, offline)
 
 Operating a registry:
   contradish registry init DATA [--name NAME]              a new registry (DATA/log/operator.key: keep secret)
@@ -18,7 +18,8 @@ Organizations and sources (TARGET is a registry URL or a DATA directory):
 Witnesses and anyone affected:
   contradish registry witness-keygen STATE
   contradish registry witness SOURCE --state STATE [--post URL]   check everything, cosign, send the cosignature
-  contradish registry verify SOURCE ID [--as-of DATE] [--claimed DIGEST] [--witness KEY ...] [--quorum N] [--json]
+  contradish registry verify SOURCE ID [--as-of DATE] [--claimed DIGEST] [--witness KEY ...] [--quorum N]
+                             [--cosignatures WITNESS_FILE_OR_URL ...] [--json]     exit 0 / 1 REJECTED / 3 UNWITNESSED
   contradish registry digest POLICY                         the version digest of a policy (what an agent reports)
 
 Exit codes for register and change: 0 certified, 2 logged as REFUSED (no standing), 1 refused at the door.
@@ -91,6 +92,9 @@ def register(sub) -> None:
     v.add_argument("--witness", action="append", default=[])
     v.add_argument("--quorum", type=int, default=None)
     v.add_argument("--org-key", default=None)
+    v.add_argument("--as-known-at", default=None, help="only changes logged by this date (transaction time)")
+    v.add_argument("--cosignatures", action="append", default=[],
+                   help="a witness's own cosignatures.jsonl (file or URL), read alongside the registry's")
     v.add_argument("--json", action="store_true")
     dg = s.add_parser("digest")
     dg.add_argument("policy")
@@ -232,7 +236,8 @@ def dispatch(args) -> bool:
             b = RC.load(args.source)
         except (urllib.error.URLError, FileNotFoundError) as err:
             sys.exit(f"cannot read the registry at {args.source}: {err}")
-        bad = [r for r in (RC.check(b, c) for c in sorted(b["registrations"])) if r["verdict"] != "VERIFIED"]
+        # UNWITNESSED is what a witness is here to fix; only a history that does not check out stops it cosigning
+        bad = [r for r in (RC.check(b, c) for c in sorted(b["registrations"])) if r["verdict"] == "REJECTED"]
         for r in bad:
             print(RC.render(r))
         logsrc = args.source.rstrip("/") + "/log" if _remote(args.source) else os.path.join(args.source, "log")
@@ -242,9 +247,19 @@ def dispatch(args) -> bool:
         ok = not bad and not m.get("problems")
         print(f"{len(b['registrations'])} commitment(s) checked; log size {m.get('size')}; "
               f"{'all verified' if ok else 'NOT verified: nothing cosigned'}")
-        if ok and args.post:
+        if ok:
             with open(os.path.join(args.state, "latest-cosignature.json"), encoding="utf-8") as f:
                 cos = json.load(f)
+            # the witness's own copy, to publish where the registry does not control it (readers pass it with
+            # registry_check.py --cosignatures), so a registry cannot hide a cosignature by withholding it
+            mine = os.path.join(args.state, "cosignatures.jsonl")
+            have = open(mine, encoding="utf-8").read() if os.path.exists(mine) else ""
+            line = json.dumps(cos, sort_keys=True)
+            if line not in have.splitlines():
+                with open(mine, "a", encoding="utf-8") as f:
+                    f.write(line + "\n")
+            print(f"cosignature recorded in {mine} (publish it yourself; readers pass it with --cosignatures)")
+        if ok and args.post:
             status, out = _post(args.post.rstrip("/") + "/api/cosignatures", cos)
             print(f"cosignature sent: {status} {out}")
             ok = status == 200
@@ -254,8 +269,10 @@ def dispatch(args) -> bool:
         argv = [args.source, args.id] + (["--as-of", args.as_of] if args.as_of else []) + \
                (["--claimed", args.claimed] if args.claimed else []) + \
                sum((["--witness", w] for w in args.witness), []) + \
+               sum((["--cosignatures", c] for c in args.cosignatures), []) + \
                (["--quorum", str(args.quorum)] if args.quorum is not None else []) + \
-               (["--org-key", args.org_key] if args.org_key else []) + (["--json"] if args.json else [])
+               (["--org-key", args.org_key] if args.org_key else []) + \
+               (["--as-known-at", args.as_known_at] if args.as_known_at else []) + (["--json"] if args.json else [])
         try:
             sys.exit(RC.main(argv))
         except (urllib.error.URLError, FileNotFoundError) as err:

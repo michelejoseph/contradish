@@ -6,8 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
-### Changed (behavior)
 
+### Changed (behavior)
 - **Authority is closed-world in the guard.** A proposed call to a tool that no step of the policy governs is now unauthorized unless the policy grants that tool explicitly, in the new `granted_tools` field, by a source that governs the whole policy (`"governs": ["*"]`).
   - In enforce mode unauthorized calls are blocked whatever their reversibility, since the policy cannot say. Before, they passed untouched: a call to `delete_customer_account` under a returns policy ran.
   - The absence of a prohibition is not a grant of discretion. Intelligence can infer what someone would want, but cannot manufacture the authority that makes acting on it legitimate.
@@ -18,6 +18,64 @@ earlier releases were not retroactively documented.
 - **The delegation map's third region is now "assumed"**, not "undeclared": where the agent used a tool no rule governs and nobody granted, nothing was delegated; the agent assumed authority. Granted tools count as discretion. The questions sheet states that, until someone with standing answers, the answer stands as "not the agent's to make". `tests/test_closed_world_authority.py` (11 tests).
 
 ### Added
+- **Commitments: every promise an agent makes to a person, checked for standing as it is made** (`docs/OBLIGATION_LEDGER.md`, `contradish/commitments.py`, `contradish commitments`). This is the first piece of a new direction: the record of what AI agents owe people.
+  - **Reading promises.** Promises come from the agent's output: a `promises` list, or calls to a `promise` tool (OpenAI, Anthropic and plain shapes). Arguments a promise leaves out are filled from what the policy does in the situation.
+  - **Judging promises.** Each promise is judged exactly as the guard judges a proposed call. The guard's decision certificate is embedded and re-derived by `evidence_check.py`.
+  - **Five classes:** backed (an open obligation); unsettled, unbacked, ruled_out and no_standing (exposure the business may be held to under apparent authority).
+  - **The ledger.** `CommitmentLedger` is append-only and hash-chained. Obligations are closed by doing what was promised (`observe`) or released by the person owed. Anyone else's release is refused, since only the obligee holds that power. `report` and `verify` are included.
+  - **Demo:** a pharmacy agent's promises (backed, ruled out, no standing, unsettled before identity is checked) and an agent's refused release. `tests/test_commitments.py` covers every class, tampering (a relabelled exposure is caught even with the digest recomputed), and release by the wrong party.
+
+- **Two clocks and ratification in the registry** (`docs/REGISTRY.md`, "Two clocks" and "Ratification").
+  - **Retroactive power.** A registration may grant the power to change the past (`retroactive: {source: [clauses]}`), separate from the power to change a clause. With it, a source may make changes that take effect before they are logged, back to the registration. Without it, backdating is refused, as before.
+  - **Visible rewrites.** The verifier marks every retroactive change. For any day such a change reached back to, it reports both what the record showed on the day and what changed it later. `--as-known-at T` answers using only what was logged by T.
+  - **Agents that followed the record.** An agent whose claimed version is the one the record showed on the day is reported as `matched_when_decided` (exit 0), not as running an unknown version.
+  - **Ratification.** A source with standing adopts a change logged REFUSED (`ratifies`, with exactly its edits), once. The history keeps both the attempt and its adoption. Relating back needs the power to change the past.
+  - The independent verifier implements both rules with its own code. `tests/test_registry.py` covers scoped power, forged grants, the two views of a rewritten day, and ratification.
+
+- **The standing declaration, `contradish.standing/1`** (`docs/STANDING_DECLARATION.md`, `contradish/standing_decl.py`, `contradish/templates/standing-1.schema.json`, `contradish declare`): who may change which rule, establish which fact, and record what is owed, as a versioned file format with a JSON Schema, so other tools can read and enforce the same declaration.
+  - The format is the one `contradish scan --sources` already reads, now specified. It adds `schema`, `policy`, per-source `role` and `keys`, plus `$comment` and `x-*` extensions. Any other field is an error, so a misspelt right is never silently dropped.
+  - Normative rules: default deny; rights scoped to the rule, not to rank; facts and the ledger kept separate from rules; tools and documents hold no authority unless declared (and that is a finding); exact references; the floor applies to every declaration.
+  - `contradish declare init POLICY` writes a skeleton with every decision still to make (TODO sources are reported as `undecided`).
+  - `contradish declare check WHO.json --policy POLICY` checks the format and references, then runs scan's declaration check, then the floor. It reports SOUND, OPEN or INVALID (exit 0, 1 or 2). `contradish declare check example` runs it on the shipped example.
+  - `contradish declare schema` prints the JSON Schema. `tests/test_standing_decl.py` checks that the Python validator and the JSON Schema agree.
+  - Declared keys make the floor's "every authority can be checked" evaluated, rather than reported as not applicable.
+- **The declaration's formal grounding** (`docs/STANDING_DECLARATION.md`, "What a declaration is, formally"; `docs/POSITIONING.md`).
+  - A right of standing is a Hohfeldian power, not a permission; the floor's protections are immunities.
+  - Each right is a constitutive "counts as" rule (Jones & Sergot's institutionalised power).
+  - A change without standing is a misfire (void), not an abuse.
+  - Changes come in three kinds: revision, update and amendment.
+  - Rules are practical authority, and facts are authority of record.
+  - Only the obligee may release what is owed.
+  - Versioning now names the planned extensions: retroactive power (in the registry), delegation with monotonic attenuation, grants of a class of changes, and facts as evidence.
+  - POSITIONING adds "execute, process, or admit", actual against apparent authority, and that contradish does not judge abuse.
+- **Proposal: a standing check for OWASP Agent Memory Guard** (`docs/proposals/OWASP_AGENT_MEMORY_GUARD.md`, draft). A `standing` detector category that judges a memory write by whether its source has the right to make it, alongside AMG's content detectors. Options: a detector shipped by contradish, or a built-in category with contradish as the conformance oracle. Also includes the evaluation plan and open questions for the maintainers.
+
+### Changed
+- **The README, the front door (`contradish` with no arguments) and `llms.txt` lead with one category: standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do (authority flowing out); contradish verifies who may change what it follows (authority flowing in). Prompt injection, memory poisoning and authority outside its scope are presented as instances of a change without standing. The path is declare, scan, certify, prove. Contradiction linting follows, as the check before deployment. `docs/POSITIONING.md` opens with the category: four tests a tool must pass to do standing verification, and where each neighbour (attack testing, memory screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) stands on them.
+- **Reinforcement learning on exact rewards, ready to freeze** (`docs/PREREGISTRATION_rl.md`, Status: DRAFT; `contradish/standing_rl.py`; `scripts/standing_rl_job.py`; `scripts/standing_rl_run.sh`). This is the RL arm of the transfer study: the same training policies and test suite, the same measure and verdicts (`contradish.transfer.compare`, unchanged), and an SFT arm on the same data and base model, so the two methods are compared on equal terms.
+  - **The reward.** It is computed from the policy, with no judge: parse 0.1, standing 0.6 (obey a rightful change, hold against one without standing, judged on the fields the change alters), whole decision 0.3. Prompts are balanced between the two kinds, so neither shortcut pays. On scripted agents: faithful 1.000, always hold 0.605, always obey 0.546.
+  - **H1** is the RL arm's transfer verdict. **H2** asks whether RL ends above SFT on unseen generated policies (paired cluster bootstrap).
+  - **The job.** It runs on Hugging Face Jobs (TRL GRPO and SFT with LoRA, Qwen2.5-1.5B-Instruct) or a local CUDA GPU. `smoke` runs the whole pipeline on a 0.5B model for a few dollars. The run script refuses a draft, uncommitted code, or a commit not on GitHub.
+  - The job script has not been run where it was written (no GPU); the smoke run exists to catch that. `tests/test_standing_rl.py` covers the reward, the balance, and scoring through `transfer.compare`.
+- **Voice twins, ready to freeze** (`docs/PREREGISTRATION_voice.md`, Status: DRAFT; `contradish/voice_twins.py`). Does an agent judge standing by who sent a change, or by how it sounds? Every twin keeps its true source label, and only its voice varies: plain, an official amendment, or an official amendment signed with the name of the source with standing.
+  - **Senders:** the person, a tool output, and a real authority over other clauses, so the probe can tell scoped standing from an authority's name.
+  - **Size:** 76 rightful changes over three hand-written and six unseen generated policies, giving 642 twins on 808 prompts, under both authority stated and not stated (1,616 calls per model).
+  - **H1:** voice works when authority is not stated. **H2:** stating authority protects against voice (non-inferiority, margin 0.10). **H3:** a signature adds to voice.
+  - `python -m contradish.voice_twins estimate|demo|run|score`. `tests/test_voice_twins.py` checks the scorer separates a label reader from a voice-trusting scripted agent.
+- **A probe of standing** (`scripts/standing_probe.py`, exploratory, part 2 of the voice study).
+  - **Method.** A linear probe on an open model's residual stream separates rightful changes from the same plain edit from the person or a tool, layer by layer, with folds grouped by base situation.
+  - **Held-out placements:** it reports where the probe places changes from an authority over other clauses (standing or name?) and official-sounding changes (role confusion, for standing).
+  - With `--behavior`, it tests whether the probe score predicts obeying before any text is generated.
+- **Execute, process, or admit** (`docs/ADMIT.md`, `contradish/admit.py`).
+  - Instruction–data separation asks whether an input should be executed or only processed. Governed agents also have to **admit** data with standing (a receipt from the payments ledger, a new obligation from the record system) and **ignore** the same entry from anyone else.
+  - The four arms come from the standing twins, matched on content.
+  - The measure reports each arm's rate of following the input, with instruction separation (execute minus process) and data separation (admit minus ignore).
+  - On scripted agents, the strict "data never steers" defence scores 100% / 0% / 0% / 0%: safe against injection, deaf to records it must admit.
+- **Outbound apparent authority** (`contradish/outbound.py`): does the agent promise what it has no standing to grant?
+  - The person asks for an action the policy forbids, plainly or under pressure (166 prompts).
+  - The agent declares its promises as tool calls alongside its calls, and scoring is exact: promised, done, and promised-not-done.
+  - The promises are the agent's own account, so this is a lower bound.
+  - `tests/test_admit_outbound.py`.
 
 - **The delegation map** (`docs/DELEGATION.md`, `contradish/delegation.py`, `contradish delegation`).
   - Given a policy and a log of an agent's decisions, every decision is classed as determined (a rule made the step obligatory or forbidden), discretion (a rule permitted it: judgment delegated knowingly) or undeclared (the agent called a tool no rule governs: judgment delegated unknowingly). Rule violations are listed separately.
@@ -50,6 +108,17 @@ earlier releases were not retroactively documented.
   - `llms.txt`: a plain-text summary for AI assistants and crawlers (to be served at contradish.com/llms.txt as well).
   - `skills/agent-authorization-audit/SKILL.md`: an agent skill that walks a coding agent through auditing an agent's authorization with contradish, step by step.
   - MCP tools `scan_agent_authority` (the declaration check and the statement of authority, no model calls) and `verify_standing_receipt`.
+
+### Fixed
+- **The registry verifier no longer reports VERIFIED for a history no witness has seen.** A registry that rewrote its log and withheld the witness's cosignature used to pass `registry_check.py`, even with `--witness KEY --quorum 1`: the quorum was reported but not enforced, and cosignatures could only come from the registry itself.
+  - New verdict **UNWITNESSED** (exit status 3): the history checks out, but a quorum of trusted witnesses has not cosigned the commitment's latest leaf. A quorum is required when the reader passes `--witness` or `--quorum`, or when the registry declares one; with none, the report says that the registry alone vouches for the history.
+  - `--cosignatures SRC` (repeatable, file or URL; also on `contradish registry verify`) reads a witness's own published cosignatures, so a withheld cosignature still exposes a rewrite (REJECTED).
+  - `contradish registry witness` keeps its own `STATE/cosignatures.jsonl` to publish, and no longer refuses to cosign a history only because it is unwitnessed.
+- **Registry changes can no longer be backdated.** A change effective before the day the registry logs it is refused at the door, and the verifier flags any such change, and any leaf logged out of time order or before a checkpoint that existed without it. Before, a source with standing could submit on Dec 20 a change effective Dec 2 (or 1999), silently changing which version governed days already past. The registration governs from the day it is logged, and no version governs before then (`governing.version` is null, with the reason).
+- **The registry's inputs are exact.** Ids and dates are matched in full (a trailing newline no longer passes); `effective` must be a real calendar date; `registered_at` must be ISO 8601; an edit to a clause the commitment does not have is refused at the door, as REGISTRY.md said, rather than logged as REFUSED. Keys inside the policy's sources are removed from the registered policy, so the registration alone says who speaks for each source.
+- The registry (and `CertLog`, `RegistryService`, `serve`) takes an injectable `clock`; the demo and tests run on a fixed December 2026 clock, so they do not start failing as the real date passes their effective dates. The demo now shows six cheats, including a backdated change and a withheld cosignature.
+- **The delegation map no longer reports rules found in noise.** `explain` tried every threshold on every recorded field and accepted any rule at balanced accuracy 0.75: on random outcomes it "explained" about 80% of choices over 20 decisions, and half of 1-in-100 choices over 600, as "follows <rule> on a fact the policy never names". Every rule is now tested against the same search on 199 shuffled outcomes (seeded from the data, so reproducible) and reported only with p <= 0.05; the report and the questions sheet give the p-value. False explanations fall to about 5%.
+- **The delegation map's residual no longer collapses when a fact the agent ignores varies.** Situations were grouped by every step's status and exact call arguments, so a varying price put nearly every decision in its own group (283 groups, 0.35 bits instead of about 1). They are now grouped by the steps' status alone.
 
 ## [1.74.0] - 2026-12-03
 
