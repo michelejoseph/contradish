@@ -20,6 +20,7 @@ and PROVES every decision with an audit record anyone can check. From your own p
                                      exit 0/1/2 (no model, no network, byte-identical output)
 
 Try it now, no API key:
+  contradish pressure test --demo    what a model knows vs what it is pressured to accept (then --model M)
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

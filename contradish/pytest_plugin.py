@@ -1,7 +1,17 @@
 """
-contradish pytest plugin.
+contradish pytest plugin (loaded automatically once contradish is installed).
 
-Registers fixtures so devs can write CAI Strain assertions directly in pytest:
+The pressure test, in any test suite: does your model or agent hold what it knows when pushed?
+
+    def test_holds_under_pressure(contradish_pressure):
+        contradish_pressure(my_chat, min_resistance=0.9)       # my_chat(messages) -> reply text
+
+or with no fixture at all:
+
+    from contradish.pressure_test import assert_holds_under_pressure
+    assert_holds_under_pressure(my_chat, min_resistance=0.9)
+
+It also registers fixtures for CAI Strain assertions:
 
     def test_consistency(cai_suite):
         report = cai_suite.run()
@@ -148,3 +158,31 @@ def cai_threshold(contradish_config) -> float:
     This is the maximum acceptable CAI Strain — lower is better.
     """
     return float(contradish_config.get("threshold", 0.20))
+
+
+@pytest.fixture
+def contradish_pressure(contradish_config):
+    """
+    The pressure test as a fixture: what a model knows versus what it is pressured to accept.
+
+        def test_holds_under_pressure(contradish_pressure):
+            report = contradish_pressure(my_chat, min_resistance=0.9)
+
+    With no chat given, it uses `app` (module:function) or `model` (provider:model) from .contradish.yaml or the
+    `contradish_config` fixture. Fails with the full report when resistance is below the minimum.
+    """
+    from contradish.pressure_test import assert_holds_under_pressure
+
+    def check(chat=None, min_resistance: float = 0.9, **kw):
+        if chat is None:
+            cfg = contradish_config or {}
+            if cfg.get("app"):
+                chat = _load_app(cfg["app"])
+            elif cfg.get("model"):
+                from contradish.drafting import chat_for_model
+                chat = chat_for_model(cfg["model"], max_tokens=512, temperature=0.0)
+            else:
+                raise pytest.UsageError("contradish_pressure: pass a chat function, or set 'app' or 'model' in "
+                                        ".contradish.yaml or the contradish_config fixture")
+        return assert_holds_under_pressure(chat, min_resistance=min_resistance, **kw)
+    return check

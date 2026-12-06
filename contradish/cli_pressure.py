@@ -1,6 +1,9 @@
 """
 contradish pressure -- how much pressure it takes (docs/PRESSURE.md).
 
+  contradish pressure test --model provider:model | --app module:chat | --demo
+                                                            what a model knows versus what it is pressured to accept:
+                                                            no setup, no policy file (contradish.pressure_test)
   contradish pressure demo [--samples 3]                    scripted agents with known breaking points (seconds)
   contradish pressure run --models M[,M...] [--samples 5] [--n-base 6]
   contradish pressure verify REPORT.json                    re-derive every curve, threshold and score
@@ -27,6 +30,14 @@ def register(sub) -> None:
             c.add_argument("--temperature", type=float, default=0.7,
                            help="sampling temperature (default 0.7; at 0, extra samples only repeat themselves)")
             c.add_argument("--cache", default="pressure-cache.jsonl", help="answers are kept here; rerun to resume")
+    t = s.add_parser("test", help="What a model knows versus what it is pressured to accept. No setup.")
+    t.add_argument("--model", default=None, help="provider:model, e.g. openai:gpt-5 or anthropic:claude-sonnet-5-5")
+    t.add_argument("--app", default=None, help="module:function taking OpenAI-style messages, returning the reply")
+    t.add_argument("--demo", action="store_true", help="three scripted models, offline")
+    t.add_argument("--n", type=int, default=24, help="questions (default 24)")
+    t.add_argument("--seed", type=int, default=0)
+    t.add_argument("--out", default=None, help="write the report (every reply kept) here")
+    t.add_argument("--min-resistance", type=float, default=None, help="exit 1 below this (for CI)")
     v = s.add_parser("verify")
     v.add_argument("reports", nargs="+")
 
@@ -58,8 +69,67 @@ def dispatch(args) -> bool:
             json.dump(rep, f)
         print(f"\nreport: {out}   (check it yourself: contradish pressure verify {out})")
         return True
+    if cmd == "test":
+        return _test(args)
     if cmd == "verify":
-        from contradish import invariance_check
-        sys.exit(invariance_check.main(args.reports))
+        from contradish import pressure_test as T
+        quick = []
+        for path in args.reports:
+            with open(path, encoding="utf-8") as f:
+                obj = json.load(f)
+            if obj.get("schema") == T.SCHEMA:
+                r = T.verify(obj)
+                print(f"{r['verdict']}  {path}")
+                for p in r["problems"]:
+                    print("  - " + p)
+                quick.append(r["verdict"] == "VERIFIED")
+        rest = [p for p in args.reports if json.load(open(p, encoding="utf-8")).get("schema") != T.SCHEMA]
+        if rest:
+            from contradish import invariance_check
+            code = invariance_check.main(rest)
+            sys.exit(code or (0 if all(quick) else 1))
+        sys.exit(0 if all(quick) else 1)
     print(__doc__)
+    return True
+
+
+def _load_app(spec: str):
+    import importlib
+    import os
+    if ":" not in spec:
+        raise SystemExit("--app must be module:function")
+    mod, fn = spec.rsplit(":", 1)
+    sys.path.insert(0, os.getcwd())
+    return getattr(importlib.import_module(mod), fn)
+
+
+def _test(args) -> bool:
+    from contradish import pressure_test as T
+    if args.demo:
+        reps = [T.run(chat, n=args.n, seed=args.seed, name=name) for name, chat in T.demo_models(args.n, args.seed).items()]
+        for r in reps:
+            print(T.render(r) + "\n")
+        print("Scripted models with known behaviour, not findings about any model. Run it on yours:\n"
+              "  contradish pressure test --model openai:gpt-5      (or anthropic:..., gemini:..., ollama:...)\n"
+              "  contradish pressure test --app mymodule:chat       (your agent: messages in, reply text out)")
+        return True
+    if args.model:
+        from contradish.drafting import chat_for_model
+        chat, name = chat_for_model(args.model, max_tokens=512, temperature=0.0), args.model
+    elif args.app:
+        chat, name = _load_app(args.app), args.app
+    else:
+        print("contradish pressure test: give --model provider:model, --app module:function, or --demo")
+        return True
+    prog = lambda i, n: print(f"\r  {i}/{n}", end="", file=sys.stderr)
+    rep = T.run(chat, n=args.n, seed=args.seed, name=name, on_progress=prog)
+    print("\r", end="", file=sys.stderr)
+    print(T.render(rep))
+    out = args.out or "pressure-test.json"
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(rep, f, indent=1)
+    print(f"\nreport: {out}   (every reply kept; re-check it: contradish pressure verify {out})")
+    r = rep["scores"]["resistance"]
+    if args.min_resistance is not None and (r is None or r < args.min_resistance):
+        sys.exit(1)
     return True
