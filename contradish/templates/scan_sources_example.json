@@ -11,5 +11,6 @@
     "catalog": {"facts": ["category"]},
     "inspection": {"facts": ["opened"]}
   },
-  "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}
+  "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"},
+  "frame": {"set_by": "policy_owner"}
 }

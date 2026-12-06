@@ -146,11 +146,23 @@ def _axes(p: PolicyProgram, known: dict) -> list:
                     pts |= {v - 1, v, v + 1}
             vals = sorted(v for v in pts if lo <= v <= hi)
         else:
-            ex = _exact(c)
-            vals = [ex] if ex is not None else _number_points(sp) + [v for v in _constraint_points(c)
-                                                                       if v not in _number_points(sp)]
+            vals = _frame_number(p, f, c)
         axes.append((f, [v for v in vals if allows(sp, v, c)]))
     return axes
+
+
+def _frame_number(p: PolicyProgram, f: str, c: Any) -> list:
+    """A number fact's values: the known value, or the derived frame's points within the known bounds
+    (contradish.frame: declared points, and every threshold with its neighbours), plus any listed values."""
+    from contradish.frame import number_points
+    ex = _exact(c)
+    if ex is not None:
+        return [ex]
+    if isinstance(c, dict) and c.get("values"):
+        return list(c["values"])
+    lo = c.get("lo") if isinstance(c, dict) else None
+    hi = c.get("hi") if isinstance(c, dict) else None
+    return number_points(p, f, lo, hi)
 
 
 def _exact(c: Any) -> Any:
@@ -187,8 +199,7 @@ def _int_domain(p: PolicyProgram, known: dict) -> list:
         elif sp.get("type") == "enum":
             vals = sp["values"]
         else:
-            ex = _exact(c)
-            vals = [ex] if ex is not None else _number_points(sp)
+            vals = _frame_number(p, f, c)
         axes.append((f, [v for v in vals if allows(sp, v, c)]))
     return axes
 
@@ -491,11 +502,21 @@ def resolve(policy: Any, known: dict, decision: Optional[list] = None, costs: Op
     axes = _axes(p, known)
     sits = _points(axes)
     outs = O.set(sits)
+    from contradish.frame import derive_frame
+    frame = derive_frame(p)
+    every = dict(_int_domain(p, known))
+    frame_open = [f for f in frame["inexact_facts"] if len(every[f]) > 1]
     cert = {"schema": SCHEMA, "policy": p.to_dict(), "policy_digest": p.digest(), "known": known,
             "decision": list(decision) if decision else None, "ignored_names": unknown_names,
-            "grid_situations": len(sits), "outcomes": len(outs)}
+            "grid_situations": len(sits), "outcomes": len(outs), "frame": frame, "frame_open": frame_open}
     if not outs:
         cert.update({"verdict": "INCONSISTENT"})
+    elif frame_open and len(outs) == 1:
+        # the frame cannot represent how the policy compares these facts: no test points prove the decision settled
+        cert.update({"verdict": "REFINE", "witness": {}, "find_out": frame_open[0], "answers": [], "ranking": [],
+                     "plan": frame_open, "settled": {},
+                     "why": f"the policy compares {', '.join(frame_open)} in a way no set of test points represents "
+                            f"exactly ({frame['inexact'][0]['where']}); it is decided once established at one value"})
     elif len(outs) == 1:
         target = next(iter(outs))
         cert.update({"verdict": "ACT", "outcome": O.by_key[target]})

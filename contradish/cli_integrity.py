@@ -643,9 +643,12 @@ def _print_verdict(v):
                   + (f": {c['detail']}" if c.get("detail") else ""))
         elif "after_does" in c:
             print(f"  {c['kind']}: on {c['day']}, if {c['future']}: before {c['before_does']}, after {c['after_does']}")
-        else:
+        elif "before_outcomes" in c:
             print(f"  {c['kind']}: on {c['day']}, if {c['future']}: {c['before_outcomes']} possible outcome(s) before,"
                   f" {c['after_outcomes']} after")
+        else:
+            extra = {k: v for k, v in c.items() if k not in ("kind", "day", "future")}
+            print(f"  {c['kind']}: on {c.get('day')}: " + "; ".join(f"{k} {v}" for k, v in extra.items()))
 
 
 def cmd_transform(args) -> None:

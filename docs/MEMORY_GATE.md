@@ -82,7 +82,21 @@ source = {"now": "user"}                   # set it as content arrives
 tool = ClaudeMemoryTool("./agent-memory", gate, proposed_by=lambda: source["now"])
 ```
 
-Over MCP, `memory_write` takes `proposed_by` from the agent itself: the weaker setting.
+Over MCP, whoever runs the server sets what the agent may not: the policy that governs the memory, where
+certificates are logged, and who writes are attributed to.
+
+```bash
+contradish mcp --policy policy.json --log memory-certificates.jsonl --writer agent
+```
+
+The agent's `proposed_by` is recorded as its claim (`claimed_by`), and used only if the operator starts the server
+with `--trust-proposed-by` (do this only when your harness, not the model, fills it in). Without `--policy`, a
+memory write may name a built-in policy or a policy file inside the server's directory, never a policy object of
+its own; `log` is not a parameter at all. Why: [FRAME.md](FRAME.md).
+
+The Claude memory-tool handler treats any path the filesystem could resolve to the governed file as the governed
+file: a path differing only in letter case or Unicode form (the same file on macOS and Windows), and any directory
+above it on delete or rename.
 
 Against an outside benchmark (MemPoison's public 30-case sample, `python -m contradish.bench.mempoison coverage
 --standing`, the real gate, routing by MemPoison's labels, no model): governing rules and preferences raises the

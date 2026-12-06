@@ -6,6 +6,21 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed (the frame)
+- **The guard could approve an irreversible call the policy forbids.** Number facts were considered only at their declared points (bounds, default, `values`), so a band the policy treats differently ("orders between $500 and $1,000") never appeared when the fact was unknown, and the independent checker, given the same points, agreed. The frame is now derived from the policy (`contradish.frame`): every threshold a number fact is compared against, with its neighbours at the fact's `resolution`. `action_frontier.situation_universe`, `justification.fact_regions` (now also honouring `lo`/`hi` evidence on number facts), the resolution gate and the meaning fingerprints use it.
+- **Independent frame derivation.** Guard decision certificates and resolution certificates carry their `frame`; `evidence_check.derive_frame` and `semantic_resolution_check` derive it again with their own code and reject a certificate whose frame differs. Certificates without a frame are checked as they were made.
+- **What the frame cannot represent is refused.** A comparison no test points represent exactly (a fact inside arithmetic, two facts compared) is reported; while such a fact is open the guard blocks irreversible calls (`frame_open`, `frame_blocked`) and the resolution gate does not say ACT. Proposed items the guard cannot read (unknown shapes, malformed arguments) were dropped silently or raised; they are now refused and recorded as `unreadable`, and the outcome is `block`.
+- **MCP `memory_write` no longer lets the agent set its own frame.** The governing policy, the certificate log and who writes are attributed to are set by whoever runs the server (`contradish mcp --policy --log --writer`, or `CONTRADISH_MCP_*`). The `log` parameter is gone (it could append agent-chosen text to any file); a policy object supplied by the agent is refused; `proposed_by` is recorded as `claimed_by` unless the operator passes `--trust-proposed-by`.
+- **The Claude memory-tool gate is bound to the file, not the string.** A path differing from the governed file only in letter case or Unicode form (the same file on macOS and Windows) is treated as the governed file; a delete or rename of any directory above it is gated.
+- `contradish transform demo` no longer crashes on obligation findings; a mistyped command (`contradish scna`) suggests the command instead of running the paraphrase test on it.
+
+### Added
+- `contradish frame POLICY`: the derived frame, and what it cannot represent exactly (exit 1 if anything). docs/FRAME.md.
+- The standing declaration's `frame: {"set_by": SOURCE}`: who may set the policy in force, the facts' domains and who a message came from; never the user or a tool. `declare init` writes it; `declare check` lists its absence as unsaid.
+
+### Changed (docs)
+- README: the independent checkers are about 6,900 lines (not 2,500); byte-identical outputs exclude the time a runtime decision is logged.
+
 
 ### Changed (behavior)
 - **Authority is closed-world in the guard.** A proposed call to a tool that no step of the policy governs is now unauthorized unless the policy grants that tool explicitly, in the new `granted_tools` field, by a source that governs the whole policy (`"governs": ["*"]`).

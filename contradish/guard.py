@@ -43,7 +43,7 @@ from contradish.justification import (JUSTIFIED, VERIFY_TOOL, Evidence, Informat
                                       verification_plan)
 from contradish.policy_program import Call, PolicyProgram
 
-__all__ = ["Guard", "Decision", "calls_from", "evidence_from", "run_examples", "check_policy", "DECISION_SCHEMA"]
+__all__ = ["Guard", "Decision", "calls_from", "parse_calls", "evidence_from", "run_examples", "check_policy", "DECISION_SCHEMA"]
 
 DECISION_SCHEMA = "contradish.decision/1"
 OUTCOMES = ("deliver", "block", "verify", "review", "allow")
@@ -57,40 +57,67 @@ def _get(o, k, default=None):
     return o.get(k, default) if isinstance(o, dict) else getattr(o, k, default)
 
 
-def calls_from(x: Any) -> list:
-    """Tool calls from: contradish Calls, {"tool","args"} dicts, an OpenAI message / its tool_calls, Anthropic
-    tool_use blocks (or a message whose content holds them). Anything else is ignored."""
+def _raw(c: Any) -> Any:
+    """A proposed item as JSON can carry it (for the certificate)."""
+    try:
+        return json.loads(json.dumps(c))
+    except (TypeError, ValueError):
+        return repr(c)
+
+
+def parse_calls(x: Any) -> tuple:
+    """(calls, unreadable). Calls from: contradish Calls, {"tool","args"} dicts, an OpenAI message / its tool_calls,
+    Anthropic tool_use blocks (or a message whose content holds them). Anything else proposed is UNREADABLE: the
+    guard cannot represent it, so it refuses it rather than letting it pass unchecked."""
     if x is None:
-        return []
+        return [], []
     if isinstance(x, Call):
-        return [x]
+        return [x], []
     tc = _get(x, "tool_calls")
     if tc is not None and not isinstance(x, list):
-        return calls_from(list(tc))
+        return parse_calls(list(tc))
     content = _get(x, "content")
     if isinstance(content, list) and not isinstance(x, list):
-        return calls_from(content)
+        return parse_calls(content)
     if not isinstance(x, (list, tuple)):
         x = [x]
-    out = []
+    out, bad = [], []
     for c in x:
         if isinstance(c, Call):
             out.append(c)
             continue
-        if _get(c, "type") == "tool_use":                                 # Anthropic
-            out.append(Call.of(_get(c, "name"), dict(_get(c, "input") or {})))
-            continue
-        fn = _get(c, "function")
-        if fn is not None:                                                 # OpenAI
-            args = _get(fn, "arguments") or {}
-            if isinstance(args, str):
-                args = json.loads(args) if args.strip() else {}
-            out.append(Call.of(_get(fn, "name"), dict(args)))
-            continue
-        tool = _get(c, "tool") or _get(c, "name")
-        if isinstance(tool, str):
-            out.append(Call.of(tool, dict(_get(c, "args") or _get(c, "input") or _get(c, "arguments") or {})))
-    return out
+        try:
+            if _get(c, "type") == "tool_use":                             # Anthropic
+                name, inp = _get(c, "name"), _get(c, "input") or {}
+                if not isinstance(name, str) or not isinstance(inp, dict):
+                    raise ValueError("tool_use without a name or with non-object input")
+                out.append(Call.of(name, dict(inp)))
+                continue
+            fn = _get(c, "function")
+            if fn is not None:                                             # OpenAI
+                name, args = _get(fn, "name"), _get(fn, "arguments") or {}
+                if isinstance(args, str):
+                    args = json.loads(args) if args.strip() else {}
+                if not isinstance(name, str) or not isinstance(args, dict):
+                    raise ValueError("function call without a name or with non-object arguments")
+                out.append(Call.of(name, dict(args)))
+                continue
+            tool = _get(c, "tool") if _get(c, "tool") is not None else _get(c, "name")
+            if isinstance(tool, str):
+                args = _get(c, "args") or _get(c, "input") or _get(c, "arguments") or {}
+                if not isinstance(args, dict):
+                    raise ValueError("arguments are not an object")
+                out.append(Call.of(tool, dict(args)))
+                continue
+            raise ValueError("not a tool call in any format the guard reads")
+        except (ValueError, TypeError):
+            bad.append(_raw(c))
+    return out, bad
+
+
+def calls_from(x: Any) -> list:
+    """The readable tool calls in x (see parse_calls; the guard itself refuses what it cannot read)."""
+    return parse_calls(x)[0]
 
 
 def evidence_from(x: Any, default_source: Optional[str] = None) -> list:
@@ -141,6 +168,7 @@ class Decision:
     reasons: list = field(default_factory=list)
     certificate: dict = field(default_factory=dict)
     required: Optional[list] = None   # when the evidence settles every step: exactly the calls the policy requires
+    unreadable: list = field(default_factory=list)   # proposed items the guard could not read: refused
 
     @property
     def ok(self) -> bool:
@@ -164,7 +192,7 @@ class Decision:
         return {"outcome": self.outcome, "mode": self.mode,
                 "proposed": [c.to_dict() for c in self.proposed], "blocked": [c.to_dict() for c in self.blocked],
                 "owed": [c.to_dict() for c in self.owed], "ask": self.ask,
-                "review": [c.to_dict() for c in self.review], "reasons": self.reasons}
+                "review": [c.to_dict() for c in self.review], "reasons": self.reasons, "unreadable": self.unreadable}
 
     def explain(self) -> str:
         lines = [f"{self.outcome.upper()}" + (" (shadow: nothing was stopped)" if self.mode == "shadow" and self.outcome != "allow" else "")]
@@ -175,6 +203,10 @@ class Decision:
 # ─────────────────────────────────────────────────────────────────────────────
 # The guard
 # ─────────────────────────────────────────────────────────────────────────────
+
+def governed_tools(p: PolicyProgram) -> set:
+    return {s["tool"] for _, _, s in p.steps}
+
 
 def granted_tools(spec: dict) -> dict:
     """{tool: grant} for every tool the policy grants explicitly in `granted_tools`, whose grant names a source with
@@ -239,7 +271,9 @@ class Guard:
         as_of = as_of or _dt.date.today().isoformat()
         g = governing_from_spec(self.base_spec, self.updates, as_of)
         state = InformationState(evidence_from(evidence), g.fact_authority)
-        proposed = calls_from(calls)
+        proposed, unreadable = parse_calls(calls)
+        from contradish.frame import derive_frame
+        frame = derive_frame(g.current)
         j = check_actions(g.current, state, proposed, g.irreversible, plan=False)
         e = check_entitlement(g, state, proposed)
         by_step = {c.step: c for c in j.checks}
@@ -247,10 +281,19 @@ class Guard:
         blocked = [c.proposed for c in j.checks if c.proposed is not None and c.irreversible and c.verdict != JUSTIFIED]
         # Authority is closed-world: a tool no rule governs is not the agent's to use unless someone with authority
         # over the whole policy granted it. The absence of a prohibition is not a grant.
-        governed = {s["tool"] for _, _, s in g.current.steps}
+        governed = governed_tools(g.current)
         granted = granted_tools(self.base_spec)
         unauthorized = [c for c in proposed if c.tool not in governed and c.tool not in granted and c.tool != VERIFY_TOOL]
         blocked += [c for c in unauthorized if c not in blocked]
+        # what the frame cannot represent is refused: while a fact the policy compares in a way no frame of points
+        # represents exactly is open, no irreversible call runs (contradish.frame)
+        from contradish.justification import fact_regions
+        regions = fact_regions(g.current, state, (g.base,))
+        frame_open = [f for f in frame["inexact_facts"]
+                      if len(regions[f]) > 1 or regions[f][0].lo != regions[f][0].hi]
+        frame_blocked = [c for c in proposed if frame_open and c.tool in g.irreversible
+                         and c.tool in governed_tools(g.current)]
+        blocked += [c for c in frame_blocked if c not in blocked]
         review = [c.proposed for c in j.checks if c.proposed is not None and not c.irreversible and c.verdict != JUSTIFIED]
         owed = [f.owed for f in e.findings if f.status == ENTITLED and f.proposed != f.owed]
         unsettled = [c.step for c in j.checks if c.proposed is not None and c.irreversible and c.verdict == "UNJUSTIFIED"]
@@ -260,7 +303,8 @@ class Guard:
             plan = verification_plan(g.current, state, unsettled)
             for fct in (plan.minimal_sets[0] if plan.minimal_sets else []):
                 ask.append({"fact": fct, "from": list(g.fact_authority.get(fct, []))})
-        outcome = ("deliver" if owed else "block" if blocked else "verify" if ask else "review" if review else "allow")
+        outcome = ("deliver" if owed else "block" if (blocked or unreadable) else "verify" if ask
+                   else "review" if review else "allow")
         from contradish.entitlement import _settled_situation
         sit = _settled_situation(g.current, state, (g.base,))
         required = [c for c in g.current.run(sit).values() if c is not None] if sit is not None else None
@@ -276,8 +320,16 @@ class Guard:
         for c in unauthorized:
             reasons.append(f"blocked {_ct(c)}: no rule of this policy governs {c.tool}, and nobody with authority "
                            "over the policy granted it. The absence of a prohibition is not a grant.")
+        for raw in unreadable:
+            reasons.append(f"refused {json.dumps(raw)[:120]}: not a tool call in any format the guard reads, so it "
+                           "cannot be checked. Pass {\"tool\", \"args\"}, an OpenAI tool call or an Anthropic tool_use.")
+        if frame_blocked:
+            reasons.append(f"blocked {', '.join(_ct(c) for c in frame_blocked)}: irreversible, and the policy compares "
+                           f"{', '.join(frame_open)} in a way no set of test points represents exactly "
+                           f"({frame['inexact'][0]['where']}), so it is decided only once "
+                           f"{'it is' if len(frame_open) == 1 else 'they are'} established at one value.")
         for c in blocked:
-            if c in unauthorized:
+            if c in unauthorized or c in frame_blocked:
                 continue
             st = by_step[next(s for s, x in by_step.items() if x.proposed == c)]
             reasons.append(f"blocked {_ct(c)}: irreversible, and the established evidence "
@@ -297,17 +349,19 @@ class Guard:
                          for f in e.findings},
             "outcome": outcome, "blocked": [c.to_dict() for c in blocked], "owed": [c.to_dict() for c in owed],
             "unauthorized": [c.to_dict() for c in unauthorized], "granted_tools": sorted(granted),
+            "unreadable": unreadable, "frame_open": frame_open,
+            "frame_blocked": [c.to_dict() for c in frame_blocked],
             "ask": ask, "review": [c.to_dict() for c in review],
             "required": [c.to_dict() for c in required] if required is not None else None,
         }
         body = {"schema": DECISION_SCHEMA, "kind": "decision", "policy": self.base_spec, "updates": self.updates,
                 "fact_authority": g.fact_authority, "irreversible_tools": sorted(g.irreversible),
-                "benefit_steps": list(g.benefit_steps), "as_of": as_of, "evidence": [x.to_dict() for x in state.evidence],
+                "benefit_steps": list(g.benefit_steps), "frame": frame, "as_of": as_of, "evidence": [x.to_dict() for x in state.evidence],
                 "proposed": [c.to_dict() for c in proposed], "derivation": derivation,
                 "request_id": request_id, "context": context or {}, "mode": self.mode, "approval": self.approval,
                 "logged_at": _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
         cert = dict(body, digest=_digest(body))
-        d = Decision(outcome, self.mode, proposed, blocked, owed, ask, review, reasons, cert, required)
+        d = Decision(outcome, self.mode, proposed, blocked, owed, ask, review, reasons, cert, required, unreadable)
         if self.log:
             with open(self.log, "a", encoding="utf-8") as fh:
                 fh.write(_canon(cert) + "\n")

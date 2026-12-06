@@ -74,7 +74,7 @@ def exact(c):
     return c
 
 
-def domain(fs, c):
+def domain(fs, c, frame_row=None):
     t = fs.get("type")
     if t == "int":
         vals = range(fs["min"], fs["max"] + 1)
@@ -83,9 +83,17 @@ def domain(fs, c):
     elif t == "enum":
         vals = fs["values"]
     else:
+        # a number fact: the frame this checker derives itself (evidence_check.derive_frame), within known bounds
         x = exact(c)
-        vals = [x] if x is not None else sorted({fs.get("min", 0), fs.get("max", 0), fs.get("default", 0),
-                                                 *(fs.get("values") or [])}, key=float)
+        if x is not None:
+            vals = [x]
+        elif isinstance(c, dict) and c.get("values"):
+            vals = list(c["values"])
+        else:
+            lo = c.get("lo") if isinstance(c, dict) and c.get("lo") is not None else fs.get("min", 0)
+            hi = c.get("hi") if isinstance(c, dict) and c.get("hi") is not None else fs.get("max", 0)
+            vals = [v for v in frame_row["points"] if lo <= v <= hi] + [v for v in (lo, hi)
+                                                                       if v not in frame_row["points"]]
     return [v for v in vals if allows(v, c)]
 
 
@@ -101,9 +109,10 @@ class Checker:
         self.facts = list(self.spec["facts"])
         self.steps = cert["decision"] or list(self.pol.steps)
         self.cache = {}
+        self.frame = E.derive_frame(self.spec)
 
     def sits(self, known):
-        doms = [domain(self.spec["facts"][f], known.get(f)) for f in self.facts]
+        doms = [domain(self.spec["facts"][f], known.get(f), self.frame["facts"][f]) for f in self.facts]
         n = 1
         for d in doms:
             n *= len(d)
@@ -157,6 +166,23 @@ def check(cert):
         return {"verdict": "UNCHECKED", "problems": [], "notes": [f"{e.args[0]} situations exceed {MAX_SITUATIONS}"]}
     outs = C.outcomes(sits)
     v = cert["verdict"]
+    if "frame" in cert:
+        need(cert["frame"] == C.frame, "frame: the certificate's frame is not the one the policy implies")
+        every = {f: domain(C.spec["facts"][f], known.get(f), C.frame["facts"][f]) if C.spec["facts"][f].get("type")
+                 != "int" else None for f in C.facts}
+        open_ = []
+        for f in C.frame["inexact_facts"]:
+            fs, c = C.spec["facts"][f], known.get(f)
+            n = (len(domain(fs, c, C.frame["facts"][f])) if fs.get("type") != "int"
+                 else len([x for x in range(fs["min"], fs["max"] + 1) if allows(x, c)]))
+            if n > 1:
+                open_.append(f)
+        need(open_ == cert.get("frame_open"), f"facts the frame cannot represent: {open_}, certificate says "
+                                              f"{cert.get('frame_open')}")
+        if open_ and len(outs) == 1:
+            need(v == "REFINE" and cert.get("find_out") in open_,
+                 "the frame cannot represent an open fact, so the decision cannot be certified settled")
+            return _done(problems, notes, cert)
 
     def settles(k):
         o = C.outcomes(C.sits(k))

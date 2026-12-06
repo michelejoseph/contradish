@@ -1203,6 +1203,140 @@ def _verdict(cert, problems, notes):
 
 # ------------------------------------------------------- runtime decisions (contradish.guard)
 
+# ----------------------------------------------------------- the frame, derived again from the policy
+
+_CMP = ("<", "<=", ">", ">=", "==", "!=")
+
+
+def _plainq(x):
+    from fractions import Fraction
+    if isinstance(x, bool) or not _num(x):
+        return x
+    q = _ex(x)
+    return int(q) if q.denominator == 1 else float(q)
+
+
+def _frame_reads(pol, e, seen=None):
+    """Every fact an expression reads, through definitions (this module's own walk)."""
+    seen = set() if seen is None else seen
+    out = set()
+    if isinstance(e, str) and e in pol.table:
+        cid, kind, v = pol.table[e]
+        if kind == "fact":
+            out.add(e)
+        elif kind == "def" and e not in seen:
+            seen.add(e)
+            out |= _frame_reads(pol, v, seen)
+    elif isinstance(e, list) and e and e[0] != "q":
+        for x in e[1:]:
+            out |= _frame_reads(pol, x, seen)
+    return out
+
+
+def _frame_sites(pol):
+    for cid, c in pol.spec["clauses"].items():
+        for n, v in (c.get("define") or {}).items():
+            yield "definition " + n, v
+    for sid, (cid, st) in pol.steps.items():
+        for k in ("when", "allowed_when"):
+            if k in st:
+                yield "step %s (%s)" % (sid, k), st[k]
+        for a, x in (st.get("args") or {}).items():
+            yield "step %s argument %s" % (sid, a), x
+
+
+def _frame_cmps(e):
+    if isinstance(e, list) and e and e[0] != "q":
+        if e[0] in _CMP and len(e) == 3:
+            yield e
+        for x in e[1:]:
+            for c in _frame_cmps(x):
+                yield c
+
+
+def derive_frame(spec):
+    """The frame of a policy, derived here without contradish: per numeric fact, the values it is compared against;
+    for number facts, the points kept (bounds, default, declared values, each threshold and its neighbours at the
+    fact's resolution); and the comparisons no frame of points can represent exactly. Must equal the producer's."""
+    from fractions import Fraction
+    pol = Policy(spec)
+    facts = spec.get("facts", {})
+    numeric = {f for f, fs in facts.items() if fs.get("type") in ("int", "number")}
+    th = {f: set() for f in numeric}
+    inexact = []
+    for where, e in _frame_sites(pol):
+        for c in _frame_cmps(e):
+            ra, rb = _frame_reads(pol, c[1]), _frame_reads(pol, c[2])
+            for x, other, ro in ((c[1], c[2], rb), (c[2], c[1], ra)):
+                if isinstance(x, str) and x in numeric and not ro:
+                    v = pol.value(other, {}, (set(), set()))
+                    if _num(v):
+                        th[x].add(_ex(v))
+            num = (ra | rb) & numeric
+            if not num:
+                continue
+            direct = ((isinstance(c[1], str) and c[1] in facts and not rb)
+                      or (isinstance(c[2], str) and c[2] in facts and not ra))
+            if not direct:
+                inexact.append({"where": where, "comparison": json.dumps(c), "facts": sorted(ra | rb)})
+    out = {}
+    for f, fs in facts.items():
+        t = fs.get("type")
+        row = {"type": t}
+        if t in ("int", "number"):
+            row["thresholds"] = [_plainq(x) for x in sorted(th[f])]
+        if t == "number":
+            r = Fraction(str(fs["resolution"])) if fs.get("resolution") else Fraction(1, 100)
+            lo, hi = Fraction(str(fs.get("min", 0))), Fraction(str(fs.get("max", 0)))
+            pts = {lo, hi} | {Fraction(str(v)) for v in fs.get("values") or []}
+            if "default" in fs:
+                pts.add(Fraction(str(fs["default"])))
+            for x in th[f]:
+                pts |= {x - r, x, x + r}
+            row["resolution"] = _plainq(r)
+            row["points"] = [_plainq(x) for x in sorted(x for x in pts if lo <= x <= hi)]
+        out[f] = row
+    inexact.sort(key=lambda c: (c["where"], c["comparison"]))
+    fr = {"schema": "contradish.frame/1", "facts": out, "inexact": inexact, "exact": not inexact,
+          "inexact_facts": sorted({f for c in inexact for f in c["facts"]})}
+    fr["digest"] = "sha256:" + hashlib.sha256(json.dumps(fr, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return fr
+
+
+def _frame_domain(spec, frame, fact, evid):
+    """A number fact's values under the derived frame: the frame's points within the bounds the evidence leaves."""
+    exact = [e["value"] for e in evid if "value" in e]
+    if exact:
+        return [exact[0]]
+    fs = spec["facts"][fact]
+    lo, hi = fs.get("min", 0), fs.get("max", 0)
+    for e in evid:
+        lo = max(lo, e["lo"]) if e.get("lo") is not None else lo
+        hi = min(hi, e["hi"]) if e.get("hi") is not None else hi
+    return [v for v in frame["facts"][fact]["points"] if lo <= v <= hi] + \
+        [v for v in (lo, hi) if v not in frame["facts"][fact]["points"] and lo <= v <= hi]
+
+
+def _readable_call(c):
+    """Whether this checker can read a proposed item as a tool call (the guard refuses what it cannot read)."""
+    if not isinstance(c, dict):
+        return False
+    if c.get("type") == "tool_use":
+        return isinstance(c.get("name"), str)
+    fn = c.get("function")
+    if isinstance(fn, dict):
+        a = fn.get("arguments")
+        if isinstance(a, str) and a.strip():
+            try:
+                return isinstance(json.loads(a), dict) and isinstance(fn.get("name"), str)
+            except ValueError:
+                return False
+        return isinstance(fn.get("name"), str) and (a is None or isinstance(a, dict) or a == "")
+    tool = c.get("tool") if c.get("tool") is not None else c.get("name")
+    args = c.get("args") or c.get("input") or c.get("arguments") or {}
+    return isinstance(tool, str) and isinstance(args, dict)
+
+
 def _domain(spec, fact, evid):
     """Every value the established evidence allows for one fact. Ints: every integer, not regions."""
     fs = spec["facts"][fact]
@@ -1272,7 +1406,17 @@ def check_decision(cert, max_situations=500000):
         if e["source"] in auth.get(e["fact"], []):
             est.setdefault(e["fact"], []).append(e)
     facts = list(spec["facts"])
-    domains = [_domain(spec, f, est.get(f, [])) for f in facts]
+    frame = None
+    if "frame" in cert:
+        # the frame, derived again here from the governing version: a certificate computed in a frame other than
+        # the one the policy implies is rejected, whatever its verdicts say
+        frame = derive_frame(gov.spec)
+        need(cert["frame"] == frame,
+             "frame: the certificate's frame is not the one the policy implies "
+             f"(derived {frame['digest']}, certificate {cert['frame'].get('digest')})")
+    domains = [_frame_domain(spec, frame, f, est.get(f, []))
+               if frame is not None and spec["facts"][f].get("type") == "number"
+               else _domain(spec, f, est.get(f, [])) for f in facts]
     size = _prod([len(x) for x in domains])
     if size > max_situations:
         notes.append(f"NOT CHECKED: {size} situations exceed the limit of {max_situations}")
@@ -1341,6 +1485,18 @@ def check_decision(cert, max_situations=500000):
         need(sorted(map(key, unauth)) == sorted(map(key, d["unauthorized"])), "unauthorized calls differ")
         seen = {key(c) for c in blocked}
         blocked += [c for c in unauth if key(c) not in seen]
+    if frame is not None:
+        # what the frame cannot represent is refused: an irreversible call while a fact compared in a way no frame of
+        # points represents exactly is still open
+        open_inexact = [f for f in frame["inexact_facts"] if len(domains[facts.index(f)]) > 1]
+        fb = [] if not open_inexact else [proposed[tool_of[s]] for s in steps
+                                          if tool_of[s] in proposed and tool_of[s] in irreversible]
+        need(sorted(open_inexact) == sorted(d.get("frame_open") or []), "facts the frame cannot represent differ")
+        need(sorted(map(key, fb)) == sorted(map(key, d.get("frame_blocked") or [])), "calls refused by the frame differ")
+        seen = {key(c) for c in blocked}
+        blocked += [c for c in fb if key(c) not in seen]
+        for raw in d.get("unreadable") or []:
+            need(not _readable_call(raw), f"a proposed item the guard could not read is readable: {raw}")
     need(sorted(map(key, blocked)) == sorted(map(key, d["blocked"])), "blocked calls differ")
     need(sorted(map(key, review)) == sorted(map(key, d["review"])), "calls for review differ")
     need(sorted(map(key, owed)) == sorted(map(key, d["owed"])), "owed calls differ")
@@ -1365,7 +1521,9 @@ def check_decision(cert, max_situations=500000):
                 need(a["from"] == list(auth.get(a["fact"], [])), f"ask {a['fact']}: wrong sources")
     else:
         need(not asked, "facts asked for, though nothing is unsettled")
-    outcome = ("deliver" if owed else "block" if blocked else "verify" if asked else "review" if review else "allow")
+    unreadable = bool(d.get("unreadable"))
+    outcome = ("deliver" if owed else "block" if (blocked or unreadable) else "verify" if asked
+               else "review" if review else "allow")
     need(outcome == d["outcome"], f"outcome: {outcome} by enumeration, certificate says {d['outcome']}")
 
     # 7. the required calls, when the evidence settles every step
