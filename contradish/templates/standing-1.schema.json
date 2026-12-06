@@ -29,6 +29,14 @@
         "additionalProperties": false
       }
     },
+    "frame": {
+      "type": "object",
+      "description": "Who may set the frame: the policy in force, the facts' domains, who a message came from, where governed memory lives. Never the user or a tool (docs/FRAME.md).",
+      "properties": {"set_by": {"$ref": "#/$defs/name"}, "$comment": {"type": "string"}},
+      "required": ["set_by"],
+      "patternProperties": {"^x-": {}},
+      "additionalProperties": false
+    },
     "obligations": {
       "type": "object",
       "properties": {

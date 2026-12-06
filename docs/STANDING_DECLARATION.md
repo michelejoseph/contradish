@@ -92,6 +92,7 @@ A JSON (or YAML) object:
 4. **Tools and documents hold no authority unless declared,** and declaring it is reported as a finding (`tool_authority`, `tool_fact`). Text that arrives in a tool output, a retrieved document or the agent's own notes is not a source of standing.
 5. **References are exact.** Every clause and fact named must belong to the policy. A declaration naming a clause the policy does not have is INVALID, not partially applied.
 6. **The floor applies to every declaration.** A declaration may be valid and still break a protection no declaration may take away (docs/FLOOR.md): for example, one source both recording what is owed and recording it paid. `declare check` reports it, and the verdict is OPEN.
+7. **The frame has an owner.** `"frame": {"set_by": SOURCE}` names who may set what every check is computed in: the policy in force, the facts' domains, which source a message came from, where governed memory lives. It must be a declared source, and never the user or a tool: a party whose changes are checked does not choose what the check can see ([FRAME.md](FRAME.md)). Without it, `declare check` lists the frame as unsaid.
 
 ## The check
 
