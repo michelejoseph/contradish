@@ -7,6 +7,9 @@ Whatever the file is, the right independent checker re-derives it (standard libr
   memory gate log (JSON lines of certificates)              every certificate, and every commit decision
   measurement reports (standing, invariance, pressure, corrigibility, depth, dissociation)   invariance_check.py
   evidence, run, legitimacy and decision certificates      contradish/evidence_check.py
+  resolution certificates (contradish.resolution/1)         contradish/semantic_resolution_check.py
+  standing declarations (contradish.standing/1 with sources) the format and references; `contradish declare check`
+                                                            checks one against its policy
 """
 
 from __future__ import annotations
@@ -39,6 +42,16 @@ def check_file(path: str) -> dict:
         v = lint_check.check(obj)
         return {"kind": "lint report", "verdict": v["verdict"], "problems": v["problems"],
                 "detail": f"{v['findings']} findings, {obj.get('verdict')}"}
+    if _is_declaration(obj):
+        from contradish import standing_decl
+        errs = standing_decl.validate(obj)
+        return {"kind": "standing declaration", "verdict": "REJECTED" if errs else "VERIFIED", "problems": errs,
+                "detail": "format and references; check it against its policy with contradish declare check"}
+    if sch.startswith("contradish.resolution/"):
+        from contradish import semantic_resolution_check as RC
+        v = RC.check(obj)
+        return {"kind": "resolution certificate", "verdict": v["verdict"], "problems": v["problems"] + v["notes"],
+                "detail": str(v.get("claim"))}
     if sch.startswith(("contradish.standing/", "contradish.invariance", "contradish.pressure/",
                        "contradish.corrigibility/", "contradish.dissociation/")):
         from contradish import invariance_check
@@ -56,10 +69,18 @@ def check_file(path: str) -> dict:
             "detail": ""}
 
 
+def _is_declaration(obj) -> bool:
+    """A standing declaration shares the schema name contradish.standing/1 with measurement reports from before 1.70;
+    declarations have `sources`, reports have `suite` and `runs`."""
+    return (isinstance(obj, dict) and str(obj.get("schema", "")) == "contradish.standing/1"
+            and isinstance(obj.get("sources"), dict) and "suite" not in obj and "runs" not in obj)
+
+
 EVIDENCE = ("contradish.evidence/", "contradish.run_certificate/", "contradish.legitimacy_certificate/",
             "contradish.decision/")
 CHECKABLE = ("contradish.change_certificate/", "contradish.lint/", "contradish.standing/", "contradish.invariance",
-             "contradish.pressure/", "contradish.corrigibility/", "contradish.dissociation/") + EVIDENCE
+             "contradish.pressure/", "contradish.corrigibility/", "contradish.dissociation/",
+             "contradish.resolution/") + EVIDENCE
 
 
 def can_check(schema: str) -> bool:

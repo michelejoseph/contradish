@@ -167,6 +167,7 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 | `contradish check REQUEST.json` | Certify one change (a policy update, a memory write, a new record event): **CERTIFIED** or **REFUSED**, with the one next step to take instead. |
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
 | `contradish receipt` · `registry` · `delegation` | Proof for the people affected: receipts they check offline, a witnessed public history of what an agent owes, the authority an agent assumed. |
+| `contradish resolve demo` · `meaning demo` | Before acting: ACT if nothing the agent cannot rule out would change the decision, else the one fact to find out, with a certificate checked independently. An instruction's meaning as the few situations that separate its readings ([RESOLUTION.md](docs/RESOLUTION.md)). |
 | `contradish lint POLICY` | Every contradiction in a policy, each with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Exit status 1 gates CI. |
 | `contradish measure run --models M` | Measure a model: how well it tells changes with standing from changes without (d′), and which way it leans. `contradish control-map REPORT.json` maps who actually controls it against who is entitled to. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
