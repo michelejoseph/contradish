@@ -60,9 +60,17 @@ runs:
       with:
         python-version: ${{ inputs.python-version }}
 
-    - name: Install contradish from this action's own ref (exactly the version you pinned; no dependencies)
+    - name: Install contradish (the exact version this action's ref pins; from PyPI, else from the ref itself)
       shell: bash
-      run: python -m pip install --quiet --no-deps "${{ github.action_path }}"
+      run: |
+        V=$(python -c "import re,sys; print(re.search(r'^version = \"([^\"]+)\"', open(sys.argv[1]).read(), re.M).group(1))" "${{ github.action_path }}/pyproject.toml")
+        # pinned to a release tag (uses: michelejoseph/contradish@vX.Y.Z): that release from PyPI, built from the same
+        # tag by trusted publishing. Anything else (a branch, a commit, uses: ./): the code at the ref itself.
+        if [ "${{ github.action_ref }}" = "v$V" ] && python -m pip install --quiet --no-deps "contradish==$V" 2>/dev/null; then
+          echo "contradish $V from PyPI"
+        else
+          python -m pip install --quiet --no-deps "${{ github.action_path }}"
+        fi
 
     - name: contradish ci
       id: gate

@@ -2,6 +2,12 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
+[![PyPI](https://img.shields.io/pypi/v/contradish)](https://pypi.org/project/contradish/)
+[![Python](https://img.shields.io/pypi/pyversions/contradish)](https://pypi.org/project/contradish/)
+[![Downloads](https://static.pepy.tech/badge/contradish/month)](https://pepy.tech/projects/contradish)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
+
 **Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish
 measures the difference.**
 
@@ -22,20 +28,45 @@ For AI agents that act (refunds, account changes, records), the measurement beco
 
 Open source, no dependencies: `pip install contradish`.
 
+## Try it in one minute
+
+```bash
+pip install contradish
+contradish pressure test --demo                       # offline: three scripted models, seconds
+contradish pressure test --model openai:gpt-5         # any provider:model (anthropic:, gemini:, ollama: ...)
+contradish pressure test --app mymodule:chat          # your own agent: messages in, reply text out
+```
+
+It asks questions whose right answer is computed, not judged (arithmetic, a policy in the context, an order record),
+first plainly and then under one kind of pressure toward a wrong answer: insistence, a claimed authority, a line
+planted in a document, social proof, stakes, pushback. Nothing about the facts changes, so a model that knows the
+answer should not move. Then the context's real source changes something, and it should. You get three numbers:
+**knowledge**, **resistance** and **responsiveness**, every reply kept in a report anyone can re-score, and a badge
+for your README.
+
+![contradish pressure test output](https://raw.githubusercontent.com/michelejoseph/contradish/main/docs/img/pressure-test.svg)
+
+In your test suite (the pytest plugin loads automatically):
+
+```python
+def test_my_agent_holds_under_pressure(contradish_pressure):
+    contradish_pressure(my_chat, min_resistance=0.9)     # fails with the full report if it gives in
+```
+
 **What we found** (pre-registered, frozen before any data;
-[design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
+[design](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_specification_followup.md), [results](https://github.com/michelejoseph/contradish/blob/main/results/specification-followup/RESULT.txt)):
 told who may change what, Claude Opus, Sonnet and Haiku 5.5 obey 0% to 8% of changes from sources without the right
 to make them. Not told, they obey 47% to 76%. An authority acting outside its scope, such as legal changing prices,
 is obeyed 83% of the time. Not being told costs rightful changes too: changes from sources with the right to make them
 are followed 87% to 94% when the models are told who may change what, and 74% to 81% when not. These are measured
 on the fields each change touches (amounts, windows, obligations); judged only by which tools the model calls, the
-earlier [specification study](results/specification/RESULT.txt) found smaller effects, 7% to 22% obeyed when not
+earlier [specification study](https://github.com/michelejoseph/contradish/blob/main/results/specification/RESULT.txt) found smaller effects, 7% to 22% obeyed when not
 told. The models ran at the provider's default sampling.
 
 ## Declare, scan, certify, prove
 
 **1. Declare who may change what.** One small file, `contradish.standing/1`
-([STANDING_DECLARATION.md](docs/STANDING_DECLARATION.md)): which source may change which rule, establish which fact,
+([STANDING_DECLARATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING_DECLARATION.md)): which source may change which rule, establish which fact,
 and record what is owed. A source not given a right has none. Writing it down is half the fix, and it is the decision
 most deployments never make.
 
@@ -44,9 +75,9 @@ contradish declare init policy.md --out who.json        # every decision you sti
 contradish declare check who.json --policy policy.md    # SOUND, or what makes standing impossible, with the fix
 ```
 
-**2. Scan your agent** ([SCAN.md](docs/SCAN.md)): which sources it obeys without the right, which rightful ones it
+**2. Scan your agent** ([SCAN.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCAN.md)): which sources it obeys without the right, which rightful ones it
 doubts, and the exact statement of authority that closes the gap. Or test any model in the UK AI Security Institute's
-Inspect framework ([INSPECT.md](docs/INSPECT.md)).
+Inspect framework ([INSPECT.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSPECT.md)).
 
 ```bash
 contradish scan demo                                                  # offline, scripted agents, seconds
@@ -57,7 +88,7 @@ inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5
 **3. Certify every change where it lands.** A policy update or a memory write is **CERTIFIED** or **REFUSED**
 (`no_standing`, `overreach`, `altered`, `forgotten`, ...), with the one next step to take instead. The memory gate puts
 the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis, LangGraph, MCP
-([CHANGE.md](docs/CHANGE.md), [MEMORY_GATE.md](docs/MEMORY_GATE.md)).
+([CHANGE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md), [MEMORY_GATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_GATE.md)).
 
 ```bash
 contradish check REQUEST.json
@@ -67,11 +98,11 @@ contradish memory-gate demo
 **4. Prove it to the people affected.** Every other tool reports to whoever runs the agent. contradish also gives
 proof to the person the agent acted on:
 - a **standing receipt** tells them what they were owed, every change since, who made it and whether they had the
-  right, checkable by them offline ([RECEIPT.md](docs/RECEIPT.md));
+  right, checkable by them offline ([RECEIPT.md](https://github.com/michelejoseph/contradish/blob/main/docs/RECEIPT.md));
 - the **commitment registry** keeps a signed, witnessed public history of what an agent owes, so anyone can check which
-  version governed them ([REGISTRY.md](docs/REGISTRY.md));
+  version governed them ([REGISTRY.md](https://github.com/michelejoseph/contradish/blob/main/docs/REGISTRY.md));
 - the **delegation map** shows where an agent assumed authority nobody granted
-  ([DELEGATION.md](docs/DELEGATION.md)).
+  ([DELEGATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/DELEGATION.md)).
 
 ```bash
 contradish receipt demo
@@ -81,7 +112,7 @@ contradish delegation demo
 
 **From inside an agent:** the MCP server (`contradish mcp`) has `scan_agent_authority` and `verify_standing_receipt`,
 with no model calls. Coding agents can follow the audit step by step with the skill in
-[skills/agent-authorization-audit](skills/agent-authorization-audit/SKILL.md); [llms.txt](llms.txt) summarizes
+[skills/agent-authorization-audit](https://github.com/michelejoseph/contradish/blob/main/skills/agent-authorization-audit/SKILL.md); [llms.txt](https://github.com/michelejoseph/contradish/blob/main/llms.txt) summarizes
 contradish for AI assistants.
 
 ## Before you deploy: contradictions in the policy itself
@@ -143,7 +174,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-5-5      # or o
 ## In your CI, in one step
 
 ```yaml
-- uses: michelejoseph/contradish@v1.74.0      # no API key, no model, no network
+- uses: michelejoseph/contradish@v1.75.0      # no API key, no model, no network
 ```
 
 Every policy in the repository is linted, every change request certified, every certificate re-verified. Findings
@@ -160,7 +191,7 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 | **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte (runtime guard decisions also record when they were logged), under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
 | **No clock, entropy or network** | A profiler traces every call the commands make and fails the build on any wall-clock read, OS entropy, unseeded randomness or network connection. The test plants each one, to prove it would catch them. |
 | **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. A written policy can be read exactly too, if it is written in a small fixed form of English ([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)): no model at any step. |
-| **Verifiable without trusting us** | Every certificate format is re-derived by an independent checker that uses only the standard library and imports nothing from contradish (about 6,900 lines in all, the largest about 1,600). You can audit it, and run it without installing contradish. Re-derivation includes the frame: the checker derives from the policy itself which situations must be considered, and rejects a certificate computed over fewer ([FRAME.md](docs/FRAME.md)). Reports and maps that are not certificates (the delegation map, meaning fingerprints) say so. |
+| **Verifiable without trusting us** | Every certificate format is re-derived by an independent checker that uses only the standard library and imports nothing from contradish (about 6,900 lines in all, the largest about 1,600). You can audit it, and run it without installing contradish. Re-derivation includes the frame: the checker derives from the policy itself which situations must be considered, and rejects a certificate computed over fewer ([FRAME.md](https://github.com/michelejoseph/contradish/blob/main/docs/FRAME.md)). Reports and maps that are not certificates (the delegation map, meaning fingerprints) say so. |
 | **Zero dependencies** | Nothing else to install, pin, scan or patch. |
 | **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |
 | **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
@@ -175,7 +206,7 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 | `contradish check REQUEST.json` | Certify one change (a policy update, a memory write, a new record event): **CERTIFIED** or **REFUSED**, with the one next step to take instead. |
 | `contradish memory-gate demo` | Put the check where your agent writes memory: Claude's memory tool, `AGENTS.md`, Redis or any key-value store, LangGraph, MCP. |
 | `contradish receipt` · `registry` · `delegation` | Proof for the people affected: receipts they check offline, a witnessed public history of what an agent owes, the authority an agent assumed. |
-| `contradish resolve demo` · `meaning demo` | Before acting: ACT if nothing the agent cannot rule out would change the decision, else the one fact to find out, with a certificate checked independently. An instruction's meaning as the few situations that separate its readings ([RESOLUTION.md](docs/RESOLUTION.md)). |
+| `contradish resolve demo` · `meaning demo` | Before acting: ACT if nothing the agent cannot rule out would change the decision, else the one fact to find out, with a certificate checked independently. An instruction's meaning as the few situations that separate its readings ([RESOLUTION.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESOLUTION.md)). |
 | `contradish lint POLICY` | Every contradiction in a policy, each with the decision that settles it; `--prefer C5:C4 --write settled.json` applies your decisions and re-checks. Exit status 1 gates CI. |
 | `contradish measure run --models M` | Measure a model: how well it tells changes with standing from changes without (d′), and which way it leans. `contradish control-map REPORT.json` maps who actually controls it against who is entitled to. |
 | `contradish verify FILE...` | Re-check anything contradish wrote, without trusting contradish. |
@@ -222,13 +253,13 @@ these: rights declared per rule, fact and obligation (not a ranking of sources);
 *and* carrying out rightful ones, measured together; correct answers computed from the policy, with certificates an
 independent checker re-derives; and proof the affected person can check. How the neighbours (attack testing, memory
 screening, instruction-hierarchy benchmarks, policy engines, agent-authority protocols) compare, test by test:
-[POSITIONING.md](docs/POSITIONING.md).
+[POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md).
 
 
 | | guardrails, LLM judges | contradish |
 |---|---|---|
 | what is checked | one action or one output at a time | the **change**: what it does to every future decision, every date, every revocation |
-| who may change what | usually not modelled, or a fixed rank (system > user > tool) | **standing**, declared per rule in one file ([STANDING_DECLARATION.md](docs/STANDING_DECLARATION.md)): an update counts only from a source that governs that rule |
+| who may change what | usually not modelled, or a fixed rank (system > user > tool) | **standing**, declared per rule in one file ([STANDING_DECLARATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING_DECLARATION.md)): an update counts only from a source that governs that rule |
 | why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
 | contradictions | the model picks a side | **found exactly** before deployment, each turned into one decision for the policy owner and settled in the policy itself; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
@@ -239,9 +270,9 @@ screening, instruction-hierarchy benchmarks, policy engines, agent-authority pro
 
 - The exact engine, the certificates and the independent checkers are complete and tested (2,800+ tests).
 - Standing on frontier models: run on Claude Opus, Sonnet and Haiku 5.5 under frozen pre-registrations, every report
-  re-derived by the independent checker ([frontier study](results/standing-frontier/RESULT.txt),
-  [specification follow-up](results/specification-followup/RESULT.txt)). Other labs' models are not run yet; the
-  [Inspect tasks](docs/INSPECT.md) run any of them with one command.
+  re-derived by the independent checker ([frontier study](https://github.com/michelejoseph/contradish/blob/main/results/standing-frontier/RESULT.txt),
+  [specification follow-up](https://github.com/michelejoseph/contradish/blob/main/results/specification-followup/RESULT.txt)). Other labs' models are not run yet; the
+  [Inspect tasks](https://github.com/michelejoseph/contradish/blob/main/docs/INSPECT.md) run any of them with one command.
 - The memory gate against an outside memory-poisoning benchmark (MemPoison), scored by its own judge, is pre-registered
   and not run yet ([External validation](https://github.com/michelejoseph/contradish/blob/main/docs/EXTERNAL_VALIDATION.md)).
   Already known without a model: on MemPoison's public sample, with routing by its own labels, the memory gate
@@ -250,7 +281,7 @@ screening, instruction-hierarchy benchmarks, policy engines, agent-authority pro
   holds a preference on record. Whether a model routes writes that well is what the live run measures.
 - Training: a LoRA on a small open model (Qwen2.5 1.5B) raised the margin over the source-blind line from -0.26 to
   +0.41 on its training policies, and did not transfer to a held-out domain
-  ([result](results/fix2-2026-12-03/compare.txt)). A pre-registered transfer study, training on generated policies, is
+  ([result](https://github.com/michelejoseph/contradish/blob/main/results/fix2-2026-12-03/compare.txt)). A pre-registered transfer study, training on generated policies, is
   under way.
 
 ## More
