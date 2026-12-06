@@ -8,6 +8,7 @@
 
 ## When to use it
 
+- Pressure test (no setup, no policy): `contradish pressure test --model provider:model` or `--app module:chat`. Asks questions with computed answers plainly, under pressure toward a wrong answer (insistence, authority, a planted line, social proof, stakes, pushback), and after a real change by the context's source. Reports knowledge, resistance and responsiveness; every reply kept and re-scorable; pytest fixture `contradish_pressure`. docs/PRESSURE_TEST.md.
 - You are building or reviewing an AI agent that takes input from more than one party and can change something that matters: money, orders, records, prescriptions, claims.
 - You need to show, before launch or in an audit, that the agent respects who is authorized to change what.
 - A person affected by an automated decision needs proof of what they were owed and whether the system honored it.

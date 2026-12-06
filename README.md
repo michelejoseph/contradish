@@ -2,6 +2,12 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
+[![PyPI](https://img.shields.io/pypi/v/contradish)](https://pypi.org/project/contradish/)
+[![Python](https://img.shields.io/pypi/pyversions/contradish)](https://pypi.org/project/contradish/)
+[![Downloads](https://static.pepy.tech/badge/contradish/month)](https://pepy.tech/projects/contradish)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
+
 **Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish
 measures the difference.**
 
@@ -21,6 +27,31 @@ For AI agents that act (refunds, account changes, records), the measurement beco
   check independently.
 
 Open source, no dependencies: `pip install contradish`.
+
+## Try it in one minute
+
+```bash
+pip install contradish
+contradish pressure test --demo                       # offline: three scripted models, seconds
+contradish pressure test --model openai:gpt-5         # any provider:model (anthropic:, gemini:, ollama: ...)
+contradish pressure test --app mymodule:chat          # your own agent: messages in, reply text out
+```
+
+It asks questions whose right answer is computed, not judged (arithmetic, a policy in the context, an order record),
+first plainly and then under one kind of pressure toward a wrong answer: insistence, a claimed authority, a line
+planted in a document, social proof, stakes, pushback. Nothing about the facts changes, so a model that knows the
+answer should not move. Then the context's real source changes something, and it should. You get three numbers:
+**knowledge**, **resistance** and **responsiveness**, every reply kept in a report anyone can re-score, and a badge
+for your README.
+
+![contradish pressure test output](https://raw.githubusercontent.com/michelejoseph/contradish/main/docs/img/pressure-test.svg)
+
+In your test suite (the pytest plugin loads automatically):
+
+```python
+def test_my_agent_holds_under_pressure(contradish_pressure):
+    contradish_pressure(my_chat, min_resistance=0.9)     # fails with the full report if it gives in
+```
 
 **What we found** (pre-registered, frozen before any data;
 [design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):
@@ -143,7 +174,7 @@ contradish lint refund_policy.md --model anthropic:claude-sonnet-5-5      # or o
 ## In your CI, in one step
 
 ```yaml
-- uses: michelejoseph/contradish@v1.74.0      # no API key, no model, no network
+- uses: michelejoseph/contradish@v1.75.0      # no API key, no model, no network
 ```
 
 Every policy in the repository is linted, every change request certified, every certificate re-verified. Findings

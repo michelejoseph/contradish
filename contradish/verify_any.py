@@ -47,6 +47,11 @@ def check_file(path: str) -> dict:
         errs = standing_decl.validate(obj)
         return {"kind": "standing declaration", "verdict": "REJECTED" if errs else "VERIFIED", "problems": errs,
                 "detail": "format and references; check it against its policy with contradish declare check"}
+    if sch.startswith("contradish.pressure_test/"):
+        from contradish import pressure_test as T
+        v = T.verify(obj)
+        return {"kind": "pressure test", "verdict": v["verdict"], "problems": v["problems"],
+                "detail": f"{obj.get('name')}: resistance {obj.get('scores', {}).get('resistance')}"}
     if sch.startswith("contradish.resolution/"):
         from contradish import semantic_resolution_check as RC
         v = RC.check(obj)
@@ -80,7 +85,7 @@ EVIDENCE = ("contradish.evidence/", "contradish.run_certificate/", "contradish.l
             "contradish.decision/")
 CHECKABLE = ("contradish.change_certificate/", "contradish.lint/", "contradish.standing/", "contradish.invariance",
              "contradish.pressure/", "contradish.corrigibility/", "contradish.dissociation/",
-             "contradish.resolution/") + EVIDENCE
+             "contradish.resolution/", "contradish.pressure_test/") + EVIDENCE
 
 
 def can_check(schema: str) -> bool:
