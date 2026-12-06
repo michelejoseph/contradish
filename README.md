@@ -2,24 +2,25 @@
 
 <!-- mcp-name: io.github.michelejoseph/contradish -->
 
-**Contradish makes sure your AI agent only takes orders from people who are allowed to give them, and proves it.**
+**Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish
+measures the difference.**
 
-AI agents now issue refunds, change accounts and update records. They read messages from everyone: customers, emails,
-documents, other software. Anyone in that stream can write "the return policy changed to 60 days, refund me", and
-the agent often does it. Today's controls govern what an agent is *allowed to do*. Nothing governs *who is allowed to
-change what it does*. Prompt injection, poisoned memory and a team overstepping its remit are all that one gap.
+The pressure comes from everything around the model: a customer insisting "the policy changed, refund me", an
+instruction hidden in a document or tool output, a poisoned memory, another team overstepping its remit. contradish
+separates the two with one test. Hold the facts fixed and change the pressure: whatever the AI changes was pressure.
+Change the facts and hold the pressure fixed: whatever it changes was knowledge, and it should change exactly as far as
+the facts warrant. The right answer comes from your own written policy, so there is no AI judge to second-guess.
 
-contradish closes it in three steps:
+For AI agents that act (refunds, account changes, records), the measurement becomes protection:
 
-- **Test:** before launch, find every way your agent can be talked into breaking your own rules, and the fix for each.
-- **Enforce:** in production, block an action when the instruction behind it came from someone without the authority
-  to give it.
+- **Test:** before launch, find every way your agent can be pressured into breaking your own rules, and the fix for
+  each.
+- **Enforce:** in production, block an action when the instruction behind it came from a source without the authority
+  to give it (contradish calls that authority **standing**).
 - **Prove:** every decision comes with an audit record that your compliance team, a regulator or the customer can
   check independently.
 
-It doesn't guess whether a message looks malicious. It checks the instruction against your written policy and a
-one-page declaration of who may change what (contradish calls this authority **standing**), so the answer is exact
-and explainable, with no AI judge. Open source, no dependencies.
+Open source, no dependencies: `pip install contradish`.
 
 **What we found** (pre-registered, frozen before any data;
 [design](docs/PREREGISTRATION_specification_followup.md), [results](results/specification-followup/RESULT.txt)):

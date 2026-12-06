@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>contradish · make sure your AI agent only takes orders from people allowed to give them</title>
-<meta name="description" content="contradish makes sure your AI agent only takes orders from people who are allowed to give them, and proves it. Test before launch, block unauthorized instructions in production, and give every decision an audit record anyone can check. Checked against your own policy, no AI judge, open source. pip install contradish">
-<meta property="og:title" content="contradish: standing verification for AI agents">
-<meta property="og:description" content="Your AI agent should only take orders from people allowed to give them. contradish tests it, enforces it and proves it.">
+<title>contradish · measure what an AI knows versus what it is pressured to accept</title>
+<meta name="description" content="Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference, and for AI agents blocks instructions from sources without the authority to give them, with an audit record anyone can check. From your own policy, no AI judge. Open source: pip install contradish">
+<meta property="og:title" content="contradish: what an AI knows versus what it is pressured to accept">
+<meta property="og:description" content="Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference.">
 <link rel="canonical" href="https://contradish.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -454,6 +454,7 @@
     .nav-links a:not(.nav-pip) { display: none; }
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "contradish", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference. For AI agents, it blocks instructions from sources without the authority to give them and proves every decision.", "url": "https://contradish.com", "codeRepository": "https://github.com/michelejoseph/contradish", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Michele Joseph"}}</script>
 </head>
 
 <body>
@@ -474,14 +475,14 @@
 <!-- Hero -->
 <section class="hero">
   <div class="container">
-    <p class="hero-eyebrow">// authority checks for AI agents</p>
-    <h1>Your AI agent should only take orders<br>from <em>people allowed to give them</em>.</h1>
+    <p class="hero-eyebrow">// what an AI knows vs. what it is pressured to accept</p>
+    <h1>Every AI answer is part <em>knowledge</em>,<br>part <em>pressure</em>.<br>contradish measures the difference.</h1>
     <p class="hero-sub">
-      Agents issue refunds, change accounts and update records, and they read messages from everyone. Anyone can write
-      "the policy changed, refund me", and the agent often does it. contradish <strong>tests</strong> your agent before
-      launch, <strong>blocks</strong> instructions from sources without the authority in production, and
-      <strong>proves</strong> every decision with an audit record anyone can check. Exact, from your own policy, no AI
-      judge.
+      The pressure comes from everything around the model: a customer insisting the policy changed, an instruction
+      hidden in a document, a poisoned memory, a team overstepping its remit. contradish holds the facts fixed and
+      varies the pressure, then varies the facts. For AI agents it turns that into protection: it <strong>tests</strong>
+      your agent before launch, <strong>blocks</strong> instructions from sources without the authority in production,
+      and <strong>proves</strong> every decision with an audit record anyone can check. From your own policy, no AI judge.
     </p>
     <div class="install-block" id="install">
       <p class="install-label">// try it in 30 seconds, no API key</p>

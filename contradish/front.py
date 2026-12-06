@@ -1,10 +1,10 @@
 """The front door: what `contradish` with no arguments shows."""
 
-FRONT = """contradish: make sure your AI agent only takes orders from people allowed to give them, and prove it.
+FRONT = """contradish: every AI answer reflects both what the model knows and what its environment pressures it to
+accept. contradish measures the difference.
 
-Agents read messages from everyone and act on them. contradish TESTS your agent before launch, BLOCKS instructions
-from sources without the authority in production, and PROVES every decision with an audit record anyone can check.
-Exact, from your own policy and a one-page declaration of who may change what (its "standing"), with no AI judge.
+For AI agents it TESTS your agent before launch, BLOCKS instructions from sources without the authority to give them,
+and PROVES every decision with an audit record anyone can check. From your own policy, no AI judge.
 
   contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
   contradish scan POLICY --sources WHO.json --model M
