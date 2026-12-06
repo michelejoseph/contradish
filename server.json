@@ -3,13 +3,13 @@
   "name": "io.github.michelejoseph/contradish",
   "title": "contradish",
   "description": "Measures what an AI knows vs. what it is pressured to accept; blocks unauthorized instructions.",
-  "version": "1.74.0",
+  "version": "1.75.0",
   "repository": {"url": "https://github.com/michelejoseph/contradish", "source": "github"},
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "contradish",
-      "version": "1.74.0",
+      "version": "1.75.0",
       "runtimeHint": "uvx",
       "transport": {"type": "stdio"},
       "packageArguments": [{"type": "positional", "value": "mcp"}]

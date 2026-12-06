@@ -1,7 +1,7 @@
 # contradish as a pre-commit hook: the same deterministic gate as the GitHub Action (docs/CI.md).
 #   repos:
 #     - repo: https://github.com/michelejoseph/contradish
-#       rev: v1.74.0
+#       rev: v1.75.0
 #       hooks:
 #         - id: contradish
 - id: contradish
