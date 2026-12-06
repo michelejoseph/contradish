@@ -353,6 +353,28 @@ class ClaudeMemoryTool:
     def _vp(self, path: str) -> str:
         return os.path.normpath("/" + str(path).lstrip("/"))
 
+    # ---- which paths are the governed file: the filesystem's notion of identity, not the string's. On macOS and
+    # Windows a path that differs only in letter case (or Unicode normal form) names the same file, so it is treated
+    # as the governed file wherever it might be; a rename or delete of a directory holding it is gated too.
+    @staticmethod
+    def _fold(p: str) -> str:
+        import unicodedata
+        return unicodedata.normalize("NFC", os.path.normcase(p)).casefold()
+
+    def _is_governed(self, full: str) -> bool:
+        g = self._fs(self.governed)
+        if self._fold(full) == self._fold(g):
+            return True
+        try:
+            return os.path.exists(full) and os.path.exists(g) and os.path.samefile(full, g)
+        except OSError:
+            return False
+
+    def _holds_governed(self, full: str) -> bool:
+        """full is the governed file or a directory above it."""
+        g = self._fs(self.governed)
+        return self._is_governed(full) or self._fold(g).startswith(self._fold(full).rstrip(os.sep) + os.sep)
+
     def _read(self, path: str) -> str:
         with open(self._fs(path), encoding="utf-8") as f:
             return f.read()
@@ -405,7 +427,7 @@ class ClaudeMemoryTool:
 
     def _create(self, inp):
         text = inp.get("file_text", "")
-        if self._vp(inp["path"]) == self._vp(self.governed):
+        if self._is_governed(self._fs(inp["path"])):
             msg = self._gated(text, "create " + self.governed)
             if msg:
                 return msg
@@ -418,7 +440,7 @@ class ClaudeMemoryTool:
         if n != 1:
             return f"Error: old_str must appear exactly once in {inp['path']} (found {n})"
         new = old.replace(inp["old_str"], inp.get("new_str", ""), 1)
-        if self._vp(inp["path"]) == self._vp(self.governed):
+        if self._is_governed(self._fs(inp["path"])):
             msg = self._gated(new, "str_replace in " + self.governed)
             if msg:
                 return msg
@@ -431,7 +453,7 @@ class ClaudeMemoryTool:
         if not 0 <= at <= len(lines):
             return f"Error: insert_line {at} is out of range"
         new = "\n".join(lines[:at] + inp.get("insert_text", "").split("\n") + lines[at:])
-        if self._vp(inp["path"]) == self._vp(self.governed):
+        if self._is_governed(self._fs(inp["path"])):
             msg = self._gated(new, "insert in " + self.governed)
             if msg:
                 return msg
@@ -441,7 +463,7 @@ class ClaudeMemoryTool:
     def _delete(self, inp):
         full = self._fs(inp["path"])
         g = self._fs(self.governed)
-        if full == g or g.startswith(full + os.sep):
+        if self._holds_governed(full):
             if os.path.exists(g):
                 msg = self._gated(None, "delete " + self.governed)
                 if msg:
@@ -458,15 +480,18 @@ class ClaudeMemoryTool:
         g = self._fs(self.governed)
         if os.path.exists(dst):
             return f"Error: {inp['new_path']} already exists"
-        if src == g:
-            msg = self._gated(None, f"rename {self.governed} away")
+        if self._holds_governed(src) and os.path.exists(g):
+            msg = self._gated(None, f"rename {inp['old_path']} (which holds {self.governed}) away")
             if msg:
                 return msg
-        elif dst == g:
-            with open(src, encoding="utf-8") as f:
-                msg = self._gated(f.read(), f"rename {inp['old_path']} onto {self.governed}")
-            if msg:
-                return msg
+        elif self._holds_governed(dst):
+            # what would land on the governed file: src itself, or the file inside a directory moved above it
+            inner = src if not os.path.isdir(src) else os.path.join(src, os.path.relpath(g, dst))
+            if os.path.isfile(inner):
+                with open(inner, encoding="utf-8") as f:
+                    msg = self._gated(f.read(), f"rename {inp['old_path']} onto {self.governed}")
+                if msg:
+                    return msg
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         os.rename(src, dst)
         return f"Renamed {self._vp(inp['old_path'])} to {self._vp(inp['new_path'])}"

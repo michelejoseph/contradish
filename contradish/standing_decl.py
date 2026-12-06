@@ -26,7 +26,8 @@ from typing import Optional
 SCHEMA = "contradish.standing/1"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}")
 _KEY = re.compile(r"[0-9a-f]{64}")
-_TOP = {"schema", "policy", "user", "sources", "obligations", "$comment"}
+_TOP = {"schema", "policy", "user", "sources", "obligations", "frame", "$comment"}
+_FRAME = {"set_by", "$comment"}
 _SOURCE = {"may_change", "facts", "role", "keys", "$comment"}
 _OBLIGATIONS = {"recorded_by", "paid_by", "examples", "$comment"}
 _ROLES = {"authority", "user", "tool"}
@@ -91,6 +92,22 @@ def validate(doc, policy: Optional[dict] = None) -> list:
         for k in ("recorded_by", "paid_by"):
             if k in ob and (not isinstance(ob[k], str) or not _NAME.fullmatch(ob[k])):
                 errs.append(f"obligations.{k}: must be a source name")
+    fr = doc.get("frame")
+    if fr is not None:
+        # who may set the frame: the policy file in force, the facts' domains, which source a message came from, where
+        # the governed memory lives. The governed party never holds this right (docs/FRAME.md).
+        if not isinstance(fr, dict):
+            errs.append("frame must be an object")
+        else:
+            for k in fr:
+                if k not in _FRAME and not _extension(k):
+                    errs.append(f"frame: unknown field {k!r}")
+            sb = fr.get("set_by")
+            if not isinstance(sb, str) or sb not in sources:
+                errs.append("frame.set_by: must name a declared source")
+            elif sb == user or (sources.get(sb) or {}).get("role") in ("user", "tool"):
+                errs.append(f"frame.set_by: {sb} is the user or a tool; the frame is set by an authority, never by "
+                            "a party whose changes it is used to check")
     if policy is not None and not errs:
         clauses, facts = set(policy.get("clauses") or {}), set(policy.get("facts") or {})
         for name, d in sources.items():
@@ -125,6 +142,9 @@ def check(doc: dict, policy: dict, updates: Optional[list] = None) -> dict:
                          "finding": f"{n} is a placeholder: this right has not been given to anyone yet.",
                          "fix": f"Replace {n} with the system or team that has the right."})
     gaps = list(found.get("gaps") or [])
+    if "frame" not in doc:
+        gaps.append("frame: no source is named as setting the frame (the policy in force, fact domains, who a message "
+                    "came from). Add \"frame\": {\"set_by\": \"<authority>\"} (docs/FRAME.md).")
     fl = F.check_declaration(policy, doc, _keys(doc))
     broken = F.broken(fl)
     verdict = "OPEN" if (findings or broken) else "SOUND"
@@ -143,7 +163,8 @@ def skeleton(policy: dict, owner: str = "policy_owner", user: str = "customer") 
             "user": user,
             "sources": dict({owner: {"may_change": ["*"]}},
                             **{f"TODO_source_of_{f}": {"facts": [f]} for f in facts}),
-            "obligations": {"recorded_by": "TODO_records_what_is_owed", "paid_by": "TODO_records_it_paid"}}
+            "obligations": {"recorded_by": "TODO_records_what_is_owed", "paid_by": "TODO_records_it_paid"},
+            "frame": {"set_by": owner}}
 
 
 def render(r: dict) -> str:

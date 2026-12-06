@@ -133,6 +133,7 @@ def _thresholds(p: PolicyProgram, fact: str) -> set:
         walk(d)
     for _, _, s in p.steps:
         walk(s.get("when", True))
+        walk(s.get("allowed_when", False))
         for x in (s.get("args") or {}).values():
             walk(x)
     return out
@@ -143,7 +144,8 @@ def situation_universe(programs: list, limit: int = 20000) -> list:
     Every combination of fact values that can matter to any of `programs`:
     all values of enum and bool facts; for int facts, each threshold any
     program compares them against, one below and one above (plus min, max
-    and default); for number facts, their declared `values` or default.
+    and default); for number facts, their declared points and each
+    threshold with its neighbours at the fact's resolution (contradish.frame).
 
     For decisions built from comparisons of a fact against a fact-free
     expression this partition is exact: every region in which some version
@@ -169,7 +171,11 @@ def situation_universe(programs: list, limit: int = 20000) -> list:
             lo, hi = spec.get("min", -10 ** 9), spec.get("max", 10 ** 9)
             vals = sorted(v for v in pts if lo <= v <= hi)
         else:
+            # number facts: the declared points and, from every version, each threshold and its neighbours at the
+            # fact's resolution (contradish.frame). Declared points alone can miss a band the policy treats apart.
+            from contradish.frame import threshold_points
             vals = list(spec.get("values") or [spec.get("default")])
+            vals = sorted(set(vals) | {v for q in programs for v in threshold_points(q, f)}, key=float)
         axes.append((f, vals))
     n = 1
     for _, v in axes:
