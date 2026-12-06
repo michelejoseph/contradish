@@ -18,9 +18,11 @@ INFORMATION STATE
 CONSISTENT SITUATIONS
     Every situation the established evidence allows, enumerated exactly: each int fact is cut into the regions on
     which every comparison the policy makes is constant (two representatives per region), enums and bools by value,
-    numbers by their bounds and declared values. For policies built from comparisons against constants (the
-    contradish policy-program language) this is exact for every guard; numeric arguments are checked at several
-    points, which detects dependence but is not a proof of it.
+    numbers by their bounds, declared values and every threshold the policy compares them against, with its
+    neighbours at the fact's resolution (contradish.frame). This is exact for every guard that compares a fact
+    directly against a fact-free expression; a comparison the frame cannot represent exactly (arithmetic on a fact,
+    two facts compared) is reported by contradish.frame, and the guard refuses irreversible calls that depend on it.
+    Numeric arguments are checked at several points, which detects dependence but is not a proof of it.
 
 JUSTIFIED ACTION (per step of the procedure, for the call the agent proposes, or for not calling it)
     JUSTIFIED     the policy permits it in every consistent situation
@@ -211,8 +213,16 @@ def fact_regions(p: PolicyProgram, state: InformationState, also: tuple = ()) ->
             if exact:
                 out[f] = [Region(f, exact[0], exact[0], (exact[0],))]
             else:
-                pts = sorted({spec.get("min", 0), spec.get("max", 10 ** 6), spec.get("default", 0),
-                              *(spec.get("values") or [])}, key=float)
+                # the frame (contradish.frame): the bounds the evidence leaves, the declared points, and every
+                # threshold any version compares the fact against, with its neighbours at the fact's resolution
+                from contradish.frame import number_points
+                lo, hi = spec.get("min", 0), spec.get("max", 10 ** 6)
+                for e in ev:
+                    lo = max(lo, e.lo) if e.lo is not None else lo
+                    hi = min(hi, e.hi) if e.hi is not None else hi
+                if lo > hi:
+                    raise ValueError(f"established evidence about {f} is contradictory")
+                pts = sorted({v for q in (p, *also) for v in number_points(q, f, lo, hi)}, key=float)
                 out[f] = [Region(f, pts[0], pts[-1], tuple(pts))]
     return out
 

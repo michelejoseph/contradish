@@ -61,6 +61,11 @@ def register(sub) -> None:
     st.add_argument("--seed", type=int, default=0)
     st.add_argument("--out", default=None)
 
+    fr = sub.add_parser("frame", help="The frame a policy's verdicts are computed in, derived from the policy, and "
+                                      "what it cannot represent exactly (docs/FRAME.md)")
+    fr.add_argument("policy", help="a policy program file, or a built-in name")
+    fr.add_argument("--json", action="store_true")
+
     m = sub.add_parser("meaning", help="An instruction's meaning as its characteristic counterfactuals: detect "
                                        "changes in meaning, and find which reading a reader holds (docs/RESOLUTION.md)")
     ms = m.add_subparsers(dest="meaning_cmd")
@@ -89,6 +94,12 @@ def dispatch(args) -> bool:
     if cmd == "meaning":
         _meaning(args)
         return True
+    if cmd == "frame":
+        from contradish.frame import derive_frame, render
+        from contradish.policy_program import load_program
+        fr = derive_frame(load_program(_policy(args.policy)))
+        print(json.dumps(fr, indent=1) if args.json else render(fr))
+        sys.exit(0 if fr["exact"] else 1)
     return False
 
 

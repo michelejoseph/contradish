@@ -52,6 +52,8 @@ def test_format_errors_are_named(policy):
         (dict(_example(), obligations={"recorded_by": 3}), "obligations.recorded_by"),
     ]
     for doc, msg in bad:
+        if (doc.get("frame") or {}).get("set_by") not in (doc.get("sources") or {}):
+            doc = {k: v for k, v in doc.items() if k != "frame"}       # these cases test other fields
         errs = S.validate(doc, spec)
         assert any(msg in e for e in errs), (msg, errs)
         assert S.check(doc, spec)["verdict"] == "INVALID"

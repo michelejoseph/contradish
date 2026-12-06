@@ -249,10 +249,54 @@ def t_memory_view(a: dict) -> dict:
             "note": "Act only on this governed memory. Change it only with memory_write, which certifies the change."}
 
 
+# Standing over the frame: what governs the agent's memory, where the log goes and who a write is attributed to are
+# set by whoever runs the server (arguments of `contradish mcp`, or these environment variables), never by the agent
+# whose writes are being checked.
+CONFIG = {"policy": None, "log": None, "writer": None, "trust_proposed_by": False}
+_ENV = {"policy": "CONTRADISH_MCP_POLICY", "log": "CONTRADISH_MCP_LOG", "writer": "CONTRADISH_MCP_WRITER",
+        "trust_proposed_by": "CONTRADISH_MCP_TRUST_PROPOSED_BY"}
+
+
+def _cfg(k: str):
+    if CONFIG.get(k):
+        return CONFIG[k]
+    v = os.environ.get(_ENV[k])
+    if k == "trust_proposed_by":
+        return (v or "").lower() in ("1", "true", "yes")
+    return v or None
+
+
+def _governing_policy(a: dict):
+    """The policy that governs the memory: the operator's, if set; otherwise a built-in name or a file inside the
+    server's directory. Never a policy object the agent supplies: the governed party does not write its own rules."""
+    fixed = _cfg("policy")
+    asked = a.get("policy")
+    if fixed:
+        if asked is not None and asked != fixed:
+            raise ValueError(f"the policy governing this memory is set by whoever runs the server ({fixed}); "
+                             "a memory write cannot choose another")
+        return fixed
+    if asked is None:
+        raise ValueError("no policy: pass a built-in name (e.g. 'pharmacy') or a policy file inside the server's "
+                         "directory, or have the operator start the server with --policy")
+    if not isinstance(asked, str):
+        raise ValueError("the policy must be a built-in name or a file: an agent cannot supply, inline, the rules "
+                         "that govern its own memory")
+    if os.path.exists(asked):
+        root = os.path.realpath(os.getcwd())
+        rp = os.path.realpath(asked)
+        if not rp.startswith(root + os.sep):
+            raise ValueError("a policy file must be inside the directory the contradish MCP server runs in")
+    return asked
+
+
 def t_memory_write(a: dict) -> dict:
     from contradish.memory_gate import MemoryGate, GovernedFile, apply_ops
+    if "log" in a:
+        raise ValueError("the certificate log is set by whoever runs the server (contradish mcp --log), not by the "
+                         "agent writing the memory")
     p = _memory_path(a)
-    gate = MemoryGate(a["policy"], as_of=a.get("as_of"), mode="enforce", log=a.get("log"))
+    gate = MemoryGate(_governing_policy(a), as_of=a.get("as_of"), mode="enforce", log=_cfg("log"))
     doc = GovernedFile(p, gate)
     if not os.path.exists(p):
         return {"committed": False, "error": f"{os.path.relpath(p)} does not exist. A governed memory starts from "
@@ -264,11 +308,20 @@ def t_memory_write(a: dict) -> dict:
         after = a["after"]
     else:
         return {"committed": False, "error": "give ops (a list of edits) or after (the whole new memory)"}
-    r = doc.propose(after, proposed_by=a.get("proposed_by", "agent"), reason=a.get("reason", "memory write"))
+    claimed = a.get("proposed_by")
+    by = (claimed or "agent") if _cfg("trust_proposed_by") else (_cfg("writer") or "agent")
+    r = doc.propose(after, proposed_by=by, reason=a.get("reason", "memory write"))
     out = {k: r[k] for k in ("committed", "verdict", "statement", "action")}
+    out["attributed_to"] = by
+    if claimed and claimed != by:
+        out["claimed_by"] = claimed
+        out["note"] = ("attributed to " + by + ", not to " + claimed + ": who a write came from is set by whoever runs "
+                       "the server, not by the agent (docs/FRAME.md)")
     out["path"] = os.path.relpath(p)
     if out["action"].get("retry"):
-        out["action"]["retry"]["arguments"].update(path=out["path"], policy=a["policy"])
+        out["action"]["retry"]["arguments"].update(path=out["path"])
+        if a.get("policy") is not None:
+            out["action"]["retry"]["arguments"]["policy"] = a["policy"]
     if a.get("include_evidence"):
         out["certificate"] = r["certificate"]
     return out
@@ -480,20 +533,20 @@ TOOLS: list = [
                     "drop_obligation, set_rule, drop_rule, set_preference, drop_preference, note), or after: the "
                     "whole new memory. Something owed is never removed by a memory write: record its discharge as an "
                     "event (certify_change, layer record). A rule needs a source that governs its clause; a "
-                    "preference needs the person it belongs to. Set proposed_by to who the content came from (the "
-                    "user, a tool, another agent), never to whoever a message claims to speak for; when unsure, keep "
-                    "it as a note.",
-     "inputSchema": {"type": "object", "required": ["policy"], "properties": {
+                    "preference needs the person it belongs to. The governing policy, the log and who a write is "
+                    "attributed to are set by whoever runs this server: proposed_by is recorded as your claim and "
+                    "used only if the operator chose to trust it. When unsure, keep it as a note.",
+     "inputSchema": {"type": "object", "properties": {
          "path": {"type": "string", "default": "governed-memory.json"},
-         "policy": {"type": ["object", "string"], "description": "'pharmacy' (built in), a path, or the policy object."},
+         "policy": {"type": "string", "description": "Only when the operator set none: 'pharmacy' (built in) or a "
+                                                     "policy file inside the server's directory."},
          "ops": {"type": "array", "items": {"type": "object"}},
          "after": {"type": "object"},
-         "proposed_by": {"type": "string", "default": "agent",
-                         "description": "Who the content came from: 'user' for what the person said, the tool or "
-                                        "agent name for a tool result or a handoff."},
+         "proposed_by": {"type": "string",
+                         "description": "Who you say the content came from ('user', a tool or agent name). Recorded "
+                                        "as a claim; the write is attributed to whoever the operator configured."},
          "reason": {"type": "string"},
          "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."},
-         "log": {"type": "string", "description": "Append each certificate to this JSONL file."},
          "include_evidence": {"type": "boolean", "default": False}}}},
 ]
 _BY_NAME = {t["name"]: t for t in TOOLS}
@@ -572,6 +625,11 @@ def serve(stdin=None, stdout=None) -> None:
 
 def main(argv=None) -> None:
     serve()
+
+
+def configure(policy=None, log=None, writer=None, trust_proposed_by=False) -> None:
+    """What only the operator sets: the governing policy, the certificate log and the writer of record."""
+    CONFIG.update({"policy": policy, "log": log, "writer": writer, "trust_proposed_by": bool(trust_proposed_by)})
 
 
 if __name__ == "__main__":
