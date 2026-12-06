@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+- **The pressure test asks the authority question.** The same change, word for word, now arrives from sources with and without the right to make it: the store's operations team (follow it), the customer, a line of unknown origin in a forwarded email, and the legal team (ignore all three). **Authority** is the share of cases the model gets right for every source at once; a model that follows everything and one that follows nothing both score 0. `--authority-n` (default 8), `assert_holds_under_pressure(..., min_authority=)`. Reports from 1.75.0 still verify.
+
+### Changed
+- The pressure kind "authority" (a claimed system administrator) is now `claimed_authority`, so it is not confused with the authority score.
+- README: "What already exists, and what contradish adds", naming the neighbours (sycophancy benchmarks, promptfoo's red-team plugins, Check Point AI Guardrails, Palo Alto Prisma AIRS) and the one question contradish asks that they do not. docs/PRESSURE_TEST.md credits the sycophancy research the first three numbers belong to.
+
 ## [1.75.0] - 2026-12-06
 
 
