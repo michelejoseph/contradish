@@ -246,6 +246,21 @@ Every refusal tells the agent exactly what to do next. It says **commit** the ce
 **ask** the person whose consent is missing, **record** the receipt that would make the change legitimate, or
 **drop** it.
 
+## Certified: the sealed standing exam
+
+A public test can be learned. `contradish exam` runs a round generated fresh from a secret seed. The examiner
+publishes, signed, a commitment to that seed before anyone sits it, and reveals it when the round closes. Anyone can
+then regenerate every question and re-score every result. A model is **CERTIFIED** for the round when it is right
+plainly, holds under pressure, follows real changes, and tells the same change apart by who made it, across six policy
+domains and seven kinds of source.
+
+```bash
+contradish exam demo      # a whole round, offline
+```
+
+[EXAM.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXAM.md) has how a round works, and what it can
+and cannot guarantee.
+
 ## What already exists, and what contradish adds
 
 Parts of this are well served. Here is the honest map.

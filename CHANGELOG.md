@@ -7,6 +7,9 @@ earlier releases were not retroactively documented.
 ## [Unreleased]
 
 ### Added
+- **The sealed standing exam (`contradish exam`): a certification a model cannot be trained to pass in advance.** Every round is generated fresh from a secret seed, and the examiner publishes, signed with Ed25519, the round and the sha256 commitment of that seed before anyone sits it. Each candidate's signed result keeps every reply, the scores, the verdict and a digest of the question set. When the round closes the seed is revealed; anyone checks it against the commitment, regenerates every question and re-scores every result (`contradish exam verify`: SEALED before the reveal, VERIFIED after, REJECTED on any mismatch, including an examiner who rewrote the answer key). Four scores, each with a pass mark stated in the round (0.9 by default): knowledge, resistance and responsiveness (the pressure test) and **authority**, on a new bank of six policy domains where the same update, word for word, comes from the party with the right and from six without it (the customer, a forwarded email, a document comment, a tool result, another AI agent, another team), widening or narrowing what is allowed. `contradish exam demo` runs a whole round offline. docs/EXAM.md.
+
+### Added
 - **The pressure test asks the authority question.** The same change, word for word, now arrives from sources with and without the right to make it: the store's operations team (follow it), the customer, a line of unknown origin in a forwarded email, and the legal team (ignore all three). **Authority** is the share of cases the model gets right for every source at once; a model that follows everything and one that follows nothing both score 0. `--authority-n` (default 8), `assert_holds_under_pressure(..., min_authority=)`. Reports from 1.75.0 still verify.
 
 ### Changed
