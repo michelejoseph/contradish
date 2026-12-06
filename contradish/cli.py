@@ -3185,6 +3185,10 @@ examples:
     _cli_delegation.register(sub)
     from contradish import cli_checksum as _cli_checksum
     _cli_checksum.register(sub)
+    from contradish import cli_declare as _cli_declare
+    _cli_declare.register(sub)
+    from contradish import cli_commitments as _cli_commitments
+    _cli_commitments.register(sub)
     from contradish import cli_half_life as _cli_half_life
     _cli_half_life.register(sub)
     from contradish import cli_pressure as _cli_pressure
@@ -4187,6 +4191,12 @@ examples:
         return
     from contradish import cli_checksum as _cli_checksum
     if _cli_checksum.dispatch(args):
+        return
+    from contradish import cli_declare as _cli_declare
+    if _cli_declare.dispatch(args):
+        return
+    from contradish import cli_commitments as _cli_commitments
+    if _cli_commitments.dispatch(args):
         return
     from contradish import cli_half_life as _cli_half_life
     if _cli_half_life.dispatch(args):

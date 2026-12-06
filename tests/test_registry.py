@@ -37,17 +37,22 @@ LONG = {"id": "w45", "source": "policy_owner", "content": "45 days", "effective"
         "edits": [{"clause": "R1", "params": {"return_window_days": 45}}]}
 
 
+def CLOCK():
+    return "2026-12-01T12:00:00+00:00"
+
+
 @pytest.fixture
 def world(tmp_path):
     owner, pricing, legal, witness = R.Keys(), R.Keys(), R.Keys(), R.Keys()
-    reg = R.Registry.create(str(tmp_path / "data"), witnesses=[{"name": "w", "key": witness.public}], quorum=1)
+    reg = R.Registry.create(str(tmp_path / "data"), witnesses=[{"name": "w", "key": witness.public}], quorum=1,
+                            clock=CLOCK)
     doc = R.registration("acme-returns", _policy(), {"policy_owner": [owner.public], "pricing_team": [pricing.public],
                                                      "legal": [legal.public]}, "policy_owner", owner,
                          organization="Acme", agent="returns-agent", registered_at="2026-12-01T00:00:00+00:00")
     reg.register(doc)
     out = {"fee": reg.submit(R.change(doc, FEE, pricing)), "short": reg.submit(R.change(doc, SHORT, legal)),
            "long": reg.submit(R.change(doc, LONG, owner))}
-    reg = R.Registry(str(tmp_path / "data"))
+    reg = R.Registry(str(tmp_path / "data"), CLOCK)
     reg.add_cosignature(log_monitor.cosign(witness.seed, reg.log.checkpoints[-1]))
     site = str(tmp_path / "site")
     reg.publish(site)
@@ -73,7 +78,7 @@ def test_demo_runs_as_expected(tmp_path):
     from contradish import registry_demo
     r = registry_demo.run(str(tmp_path / "demo"))
     assert r["all_as_expected"], [s for s in r["steps"] if not s["as_expected"]]
-    assert len(r["steps"]) == 11
+    assert len(r["steps"]) == 13
 
 
 def test_standing_decides_and_refused_changes_are_logged(world):
@@ -163,9 +168,10 @@ def test_readable_expressions_are_compiled_before_signing(world):
     assert r["verdict"] == "CERTIFIED"
     assert r["certificate"]["evidence"]["update"]["edits"][0]["define"]["in_window"] == \
         ["<=", "days_since_delivery", ["+", "return_window_days", 1]]
-    reg = R.Registry(world["reg"].path)
+    reg = R.Registry(world["reg"].path, CLOCK)
     reg.publish(world["site"])
-    assert _check(world["site"])["verdict"] == "VERIFIED"
+    r = _check(world["site"])                      # checks out, but the witness has not cosigned the new change yet
+    assert r["verdict"] == "UNWITNESSED" and not r["problems"]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -252,7 +258,7 @@ def test_unpublished_certificate_and_untrusted_witnesses(world):
     assert r["verdict"] == "REJECTED" and any("not published" in p for p in r["problems"])
     mine = R.Keys().public                                            # a witness the reader trusts, who signed nothing
     r = _check(world["site"], witnesses=[mine], quorum=1)
-    assert r["verdict"] == "VERIFIED" and r["witnesses"]["size"] == 0
+    assert r["verdict"] == "UNWITNESSED" and r["witnesses"]["size"] == 0 and not r["problems"]
     assert "registration" in r["witnesses"]["unwitnessed"]
 
 
@@ -297,8 +303,8 @@ def test_http_service(tmp_path, monkeypatch):
     monkeypatch.setenv("CONTRADISH_REGISTRY_QUIET", "1")
     owner, pricing, legal, witness = R.Keys(), R.Keys(), R.Keys(), R.Keys()
     data = str(tmp_path / "data")
-    R.Registry.create(data, witnesses=[{"name": "w", "key": witness.public}], quorum=1)
-    httpd = serve(data, "127.0.0.1", 0, registration_token="t0ken")
+    R.Registry.create(data, witnesses=[{"name": "w", "key": witness.public}], quorum=1, clock=CLOCK)
+    httpd = serve(data, "127.0.0.1", 0, registration_token="t0ken", clock=CLOCK)
     t = threading.Thread(target=httpd.serve_forever, daemon=True)
     t.start()
     url = f"http://127.0.0.1:{httpd.server_address[1]}"
@@ -341,3 +347,205 @@ def test_http_service(tmp_path, monkeypatch):
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Witnessing is required, time runs forward, and inputs are exact
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _rewrite_without_refused(world, name):
+    """An operator rewrites the log to drop the refused change, re-signs it, and withholds every cosignature."""
+    site = _copy(world, name)
+    data = world["reg"].path
+    with open(os.path.join(data, "log", "operator.key"), encoding="utf-8") as f:
+        seed = bytes.fromhex(f.read().strip())
+    fake = CertLog.create(str(world["tmp"] / (name + "-log")), seed, CLOCK)
+    for e in world["reg"].log.entries:
+        if e["verdict"] != "REFUSED":
+            fake.append(world["reg"].log.certificate(e["cert_digest"]), subject=e["subject"])
+    shutil.rmtree(os.path.join(site, "log"))
+    publish_log(fake.path, os.path.join(site, "log"))
+    open(os.path.join(site, "cosignatures.jsonl"), "w").close()
+    return site
+
+
+def test_withheld_cosignature_is_not_verified(world):
+    site = _rewrite_without_refused(world, "withheld")
+    quiet = _check(site)
+    assert quiet["verdict"] == "UNWITNESSED" and not quiet["problems"]
+    assert RC.main([site, "acme-returns", "--as-of", "2026-12-20"]) == 3
+    # the witness publishes its own cosignatures; read alongside, they expose the rewrite
+    own = str(world["tmp"] / "witness-cosignatures.jsonl")
+    shutil.copy(os.path.join(world["site"], "cosignatures.jsonl"), own)
+    loud = RC.check(RC.load(site, ["acme-returns"], [own]), "acme-returns")
+    assert loud["verdict"] == "REJECTED"
+    assert RC.main([site, "acme-returns", "--cosignatures", own]) == 1
+    assert RC.main([world["site"], "acme-returns", "--cosignatures", own]) == 0
+
+
+def test_no_quorum_required_is_said_plainly(world):
+    r = _check(world["site"], quorum=0)
+    assert r["verdict"] == "VERIFIED" and any("no witness quorum was required" in n for n in r["notes"])
+
+
+def LATER():
+    return "2026-12-20T12:00:00+00:00"
+
+
+def test_backdated_change_refused_at_the_door(world):
+    k, doc = world["keys"], world["doc"]
+    reg = R.Registry(world["reg"].path, LATER)
+    size = reg.log.size
+    with pytest.raises(R.RegistryError) as e:                       # pricing holds no power to change the past
+        reg.submit(R.change(doc, dict(FEE, id="back", effective="2026-12-05"), k["pricing"]))
+    assert e.value.status == 400 and "no power to change the past" in str(e.value)
+    with pytest.raises(R.RegistryError) as e:                       # nobody reaches before the registration
+        reg.submit(R.change(doc, dict(FEE, id="older", effective="2026-11-15"), k["pricing"]))
+    assert "before the commitment was registered" in str(e.value)
+    for i, bad in enumerate(("2026-12-21\n", "2026-02-30", " 2026-12-21")):
+        with pytest.raises(R.RegistryError):
+            reg.submit(R.change(doc, dict(FEE, id=f"bad{i}", effective=bad), k["pricing"]))
+    assert reg.log.size == size
+
+
+def test_backdated_change_logged_by_the_operator_is_caught(world):
+    k, doc = world["keys"], world["doc"]
+    reg = R.Registry(world["reg"].path, LATER)
+    reg.today = lambda: "2000-01-01"                   # an operator whose door lets backdated changes through
+    reg.submit(R.change(doc, dict(FEE, id="back", effective="2026-12-05"), k["pricing"]))
+    reg.publish(world["site"])
+    r = _check(world["site"])
+    assert r["verdict"] == "REJECTED" and any("backdated" in p for p in r["problems"])
+
+
+def test_leaves_out_of_time_order_are_caught(world):
+    site = _copy(world, "time")
+    p = os.path.join(site, "log", "entries.jsonl")
+    with open(p, encoding="utf-8") as f:
+        rows = [json.loads(x) for x in f if x.strip()]
+    rows[2]["logged_at"] = "2026-11-01T00:00:00+00:00"
+    with open(p, "w", encoding="utf-8") as f:
+        f.write("".join(json.dumps(x, sort_keys=True) + "\n" for x in rows))
+    r = _check(site)
+    assert r["verdict"] == "REJECTED" and any("logged at 2026-11-01" in x for x in r["problems"])
+
+
+def test_nothing_governs_before_registration(world):
+    r = _check(world["site"], as_of="2026-11-30", claimed=world["out"]["fee"]["version"])
+    assert r["governing"]["version"] is None and "not registered until 2026-12-01" in r["governing"]["explanation"]
+    assert r["claimed"]["matches"] is False
+
+
+def test_unknown_clause_is_refused_at_the_door(world):
+    k, doc = world["keys"], world["doc"]
+    size = world["reg"].log.size
+    with pytest.raises(R.RegistryError) as e:
+        world["reg"].submit(R.change(doc, {"id": "ghost", "source": "policy_owner", "content": "x",
+                                           "effective": "2026-12-10",
+                                           "edits": [{"clause": "R99", "params": {"a": 1}}]}, k["owner"]))
+    assert e.value.status == 400 and "R99" in str(e.value)
+    assert world["reg"].log.size == size
+
+
+def test_ids_and_registration_times_are_exact(tmp_path):
+    reg = R.Registry.create(str(tmp_path / "d"), clock=CLOCK)
+    owner = R.Keys()
+    for cid, at in (("acme\n", "2026-12-01T00:00:00+00:00"), ("acme", "not-a-date")):
+        doc = R.registration(cid, _policy(), {"policy_owner": [owner.public]}, "policy_owner", owner, registered_at=at)
+        with pytest.raises(R.RegistryError):
+            reg.register(doc)
+    assert reg.commitments() == [] and reg.log.size == 0
+
+
+def test_the_registration_alone_binds_keys():
+    pol = _policy()
+    assert any("keys" in s for s in pol["sources"].values())
+    spec = R.canonical_policy(pol)
+    assert not any("keys" in s or "key_note" in s for s in spec["sources"].values())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Two clocks: the power to change the past, ratification, and what was known when
+# ─────────────────────────────────────────────────────────────────────────────
+
+@pytest.fixture
+def retro(tmp_path):
+    """A registry whose clock moves: registered Dec 1, the policy owner may change the past for R3."""
+    now = ["2026-12-01T09:00:00+00:00"]
+    clock = lambda: now[0]  # noqa: E731
+    owner, pricing, legal = R.Keys(), R.Keys(), R.Keys()
+    reg = R.Registry.create(str(tmp_path / "data"), clock=clock)
+    doc = R.registration("acme-returns", _policy(), {"policy_owner": [owner.public], "pricing_team": [pricing.public],
+                                                     "legal": [legal.public]}, "policy_owner", owner,
+                         registered_at=now[0], retroactive={"policy_owner": ["R3"]})
+    reg.register(doc)
+    return {"reg": reg, "doc": doc, "now": now, "site": str(tmp_path / "site"),
+            "keys": {"owner": owner, "pricing": pricing, "legal": legal}}
+
+
+def test_retroactive_power_is_declared_scoped_and_visible(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-03T10:00:00+00:00"
+    reg.submit(R.change(doc, FEE, k["pricing"]))                                  # forward: fee 20% from Dec 10
+    now[0] = "2026-12-20T10:00:00+00:00"
+    with pytest.raises(R.RegistryError):                                          # R1 is outside the owner's retro power
+        reg.submit(R.change(doc, dict(LONG, id="w45_back", effective="2026-12-05"), k["owner"]))
+    annul = {"id": "fee_annulled", "source": "policy_owner", "content": "The 20% fee never applied; it is 15%.",
+             "effective": "2026-12-10", "edits": [{"clause": "R3", "params": {"restocking_fee_pct": 15}}]}
+    r = reg.submit(R.change(doc, annul, k["owner"]))
+    assert r["verdict"] == "CERTIFIED"
+    reg.publish(retro["site"])
+    b = RC.load(retro["site"], ["acme-returns"])
+    now_view = RC.check(b, "acme-returns", "2026-12-12", quorum=0)
+    assert now_view["verdict"] == "VERIFIED"
+    assert any(c.get("retroactive") for c in now_view["changes"] if c["id"] == "fee_annulled")
+    g = now_view["governing"]
+    assert g["version"] == R.version_digest(_policy_spec(doc)) and g["revised_after"][0]["id"] == "fee_annulled"
+    fee20 = R.version_digest(R.apply_update(doc["policy"], FEE))
+    assert g["version_on_the_day"] == fee20
+    then = RC.check(b, "acme-returns", "2026-12-12", quorum=0, as_known_at="2026-12-15")
+    assert then["governing"]["version"] == fee20 and "revised_after" not in then["governing"]
+    c = RC.check(b, "acme-returns", "2026-12-12", claimed=fee20, quorum=0)["claimed"]
+    assert not c["matches"] and c["matched_when_decided"]
+    assert RC.main([retro["site"], "acme-returns", "--as-of", "2026-12-12", "--claimed", fee20, "--quorum", "0"]) == 0
+
+
+def _policy_spec(doc):
+    return doc["policy"]
+
+
+def test_retroactive_grant_cannot_be_forged_in_the_published_registration(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-20T10:00:00+00:00"
+    reg.submit(R.change(doc, {"id": "back", "source": "policy_owner", "content": "x", "effective": "2026-12-05",
+                              "edits": [{"clause": "R3", "params": {"restocking_fee_pct": 18}}]}, k["owner"]))
+    reg.publish(retro["site"])
+    p = os.path.join(retro["site"], "commitments", "acme-returns.json")
+    d = json.load(open(p))
+    d["retroactive"] = {"policy_owner": ["*"], "pricing_team": ["*"]}
+    json.dump(d, open(p, "w"))
+    r = RC.check(RC.load(retro["site"], ["acme-returns"]), "acme-returns", quorum=0)
+    assert r["verdict"] == "REJECTED"
+
+
+def test_ratification_adopts_a_refused_change(retro):
+    reg, doc, k, now = retro["reg"], retro["doc"], retro["keys"], retro["now"]
+    now[0] = "2026-12-04T10:00:00+00:00"
+    assert reg.submit(R.change(doc, SHORT, k["legal"]))["verdict"] == "REFUSED"
+    bad = dict(SHORT, id="r_bad", source="policy_owner", ratifies="w14",
+               edits=[{"clause": "R1", "params": {"return_window_days": 10}}])
+    with pytest.raises(R.RegistryError) as e:
+        reg.submit(R.change(doc, bad, k["owner"]))
+    assert "exactly the edits" in str(e.value)
+    with pytest.raises(R.RegistryError):
+        reg.submit(R.change(doc, dict(SHORT, id="r_none", source="policy_owner", ratifies="nope"), k["owner"]))
+    ok = dict(SHORT, id="r_w14", source="policy_owner", ratifies="w14", content="Adopting legal's 14-day window.")
+    assert reg.submit(R.change(doc, ok, k["owner"]))["verdict"] == "CERTIFIED"
+    with pytest.raises(R.RegistryError) as e:
+        reg.submit(R.change(doc, dict(ok, id="r_again"), k["owner"]))
+    assert "already been ratified" in str(e.value)
+    reg.publish(retro["site"])
+    r = RC.check(RC.load(retro["site"], ["acme-returns"]), "acme-returns", "2026-12-06", quorum=0)
+    assert r["verdict"] == "VERIFIED"
+    assert next(c for c in r["changes"] if c["id"] == "r_w14")["ratifies"] == "w14"
+    assert "r_w14" in r["governing"]["in_force"]

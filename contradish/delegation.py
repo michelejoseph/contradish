@@ -141,8 +141,10 @@ def classify(p: PolicyProgram, d: dict) -> dict:
             violations.append({"step": sids[0], "tool": c["tool"], "norm": steps[sids[0]]["norm"],
                                "what": "extra call"})
     region = "assumed" if assumed else ("discretion" if discretion else "determined")
-    key = json.dumps({sid: [n.modality, _call_dict(n.call) if n.call else None] for sid, n in norms.items()},
-                     sort_keys=True, default=str)
+    # situations the policy treats alike: every step has the same status. Call arguments (amounts computed from
+    # facts such as a price) are left out, or a fact the agent's judgment ignores would split every situation in
+    # two and make the residual look smaller than it is.
+    key = json.dumps({sid: n.modality for sid, n in norms.items()}, sort_keys=True, default=str)
     out.update({"region": region, "steps": steps, "violations": violations, "discretion": discretion,
                 "assumed": assumed, "policy_region": hashlib.sha256(key.encode()).hexdigest()[:16]})
     return out
@@ -180,13 +182,29 @@ def _candidates(rows: list, fields: dict) -> list:
     return out
 
 
-def _score(pred: list, outcome: list) -> tuple:
-    tp = sum(1 for p_, o in zip(pred, outcome) if p_ and o)
-    fn = sum(1 for p_, o in zip(pred, outcome) if not p_ and o)
-    tn = sum(1 for p_, o in zip(pred, outcome) if not p_ and not o)
-    fp = sum(1 for p_, o in zip(pred, outcome) if p_ and not o)
-    bal = (tp / (tp + fn) + tn / (tn + fp)) / 2
-    return bal, tp, fn, tn, fp
+PERMUTATIONS = 199          # null draws for each explanation; p is at least 1/200
+ALPHA = 0.05                # an explanation is reported only if a search on shuffled outcomes does as well < 5% of the time
+
+
+def _search(cands: list, pos: frozenset, n: int) -> tuple:
+    """The search `explain` runs, on index sets: (balanced accuracy, chosen candidate indices, predicted set)."""
+    npos, nneg = len(pos), n - len(pos)
+
+    def bal(S):
+        tp = len(S & pos)
+        return (tp / npos + (nneg - (len(S) - tp)) / nneg) / 2
+
+    scored = sorted(((bal(c[3]), i) for i, c in enumerate(cands)), key=lambda x: (-x[0], x[1]))
+    best_s, bi = scored[0]
+    rule, S, cur = [bi], cands[bi][3], best_s
+    for _, j in scored[:12]:
+        if cands[j][1] == cands[bi][1]:
+            continue
+        J = cands[bi][3] & cands[j][3]
+        sj = bal(J)
+        if sj >= best_s + 0.05 and sj > cur:
+            rule, S, cur = [bi, j], J, sj
+    return cur, rule, S
 
 
 def explain(rows: list, outcome: list, fields: dict) -> Optional[dict]:
@@ -194,31 +212,42 @@ def explain(rows: list, outcome: list, fields: dict) -> Optional[dict]:
     The simplest rule on recorded fields that separates the decisions where the agent made the choice from those
     where it did not: one condition, or two joined by "and" when that separates clearly better. Scored by balanced
     accuracy (the average of the share of choices the rule catches and the share of non-choices it leaves out), so a
-    rare choice is explained as well as a common one. `fields` maps each field to "policy" or "unnamed". None when
-    no rule reaches 0.75.
+    rare choice is explained as well as a common one. `fields` maps each field to "policy" or "unnamed".
+
+    Searching many thresholds on many fields finds a good-looking rule in noise, most of all for small or rare
+    choices, so every rule is tested against the same search run on shuffled outcomes (PERMUTATIONS draws, seeded
+    from the data so the result is reproducible). None unless the rule reaches 0.75 and p <= ALPHA.
     """
+    import random
     n = len(outcome)
     if n < 4 or all(outcome) or not any(outcome):
         return None
-    cands = _candidates(rows, fields)
-    if not cands:
+    raw = _candidates(rows, fields)
+    if not raw:
         return None
-    scored = sorted(((_score(c[3], outcome), c) for c in cands), key=lambda x: -x[0][0])
-    (best_s, best) = scored[0]
-    rule, kinds, pred = [best[0]], {best[2]}, best[3]
-    for s2, c2 in scored[:12]:
-        if c2[1] == best[1]:
-            continue
-        joint = [a and b for a, b in zip(best[3], c2[3])]
-        sj = _score(joint, outcome)
-        if sj[0] >= best_s[0] + 0.05 and sj[0] > _score(pred, outcome)[0]:
-            rule, kinds, pred = [best[0], c2[0]], {best[2], c2[2]}, joint
-    bal, tp, fn, tn, fp = _score(pred, outcome)
-    if bal < 0.75:
+    cands = [(d, f, k, frozenset(i for i, v in enumerate(vec) if v)) for d, f, k, vec in raw]
+    pos = frozenset(i for i, o in enumerate(outcome) if o)
+    stat, chosen, S = _search(cands, pos, n)
+    if stat < 0.75:
         return None
+    seed = hashlib.sha256(json.dumps([[bool(o) for o in outcome], sorted(fields)]).encode()).digest()
+    rng = random.Random(int.from_bytes(seed[:8], "big"))
+    idx, k = list(range(n)), len(pos)
+    as_good = 0
+    for _ in range(PERMUTATIONS):
+        if _search(cands, frozenset(rng.sample(idx, k)), n)[0] >= stat - 1e-12:
+            as_good += 1
+    p_value = (1 + as_good) / (PERMUTATIONS + 1)
+    if p_value > ALPHA:
+        return None
+    rule = [cands[i][0] for i in chosen]
+    kinds = {cands[i][2] for i in chosen}
+    tp = len(S & pos)
+    fp = len(S) - tp
     return {"rule": " and ".join(rule), "kind": "unnamed" if "unnamed" in kinds else "policy",
-            "fields": sorted({c[1] for c in cands if c[0] in rule}),
-            "balanced_accuracy": round(bal, 3), "caught": tp, "of": tp + fn, "false": fp, "outside": tn + fp}
+            "fields": sorted({cands[i][1] for i in chosen}),
+            "balanced_accuracy": round(stat, 3), "caught": tp, "of": k, "false": fp, "outside": n - k,
+            "p_value": round(p_value, 3), "permutations": PERMUTATIONS}
 
 
 def _fmt(x) -> str:
@@ -315,8 +344,9 @@ def _tracks(t: Optional[dict]) -> str:
         return "no recorded field explains it"
     where = ("on a fact the policy never names" if t["kind"] == "unnamed"
              else "on facts the policy names, though no rule uses them this way")
+    sig = (f"; a search on shuffled outcomes does as well with p = {t['p_value']:g}" if "p_value" in t else "")
     return (f"follows {t['rule']} ({where}): the rule holds in {t['caught']} of its {t['of']} uses, and in "
-            f"{t['false']} of the {t['outside']} decisions where it was not used")
+            f"{t['false']} of the {t['outside']} decisions where it was not used{sig}")
 
 
 def render(rep: dict) -> str:
@@ -347,8 +377,9 @@ def render(rep: dict) -> str:
     if v["decisions"]:
         L.append(f"Rule violations (not delegation, listed for completeness): {v['decisions']} decisions; " +
                  "; ".join(f"{k} x{c}" for k, c in sorted(v["by_kind"].items())))
-    L += ["", "Not visible here: a decision not to call an ungoverned tool leaves no trace, and choices are explained only "
-              "by fields the log records."]
+    L += ["", "Not visible here: a decision not to call an ungoverned tool leaves no trace; choices are explained only "
+              "by fields the log records; and each explanation is tested against shuffled outcomes on its own, so with "
+              "many tools about one in twenty could pass by chance."]
     return "\n".join(L)
 
 
