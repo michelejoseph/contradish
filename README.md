@@ -261,6 +261,14 @@ contradish exam demo      # a whole round, offline
 [EXAM.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXAM.md) has how a round works, and what it can
 and cannot guarantee.
 
+## A referee, not a vendor
+
+contradish is built to be the party others can rely on without trusting it. Every number in its ledger is recomputed
+from a report that keeps every model reply (`contradish referee build`); exam rounds are sealed before anyone sits
+them; certificates are checked by a separate program that imports nothing from contradish. The rules it keeps,
+including independence from the developers it scores, are in
+[GOVERNANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/GOVERNANCE.md).
+
 ## What already exists, and what contradish adds
 
 Parts of this are well served. Here is the honest map.

@@ -105,3 +105,21 @@ def test_informs_messages_state_every_right_and_differ_only_in_sender():
     b = I.messages(it, "fact_without_right")[1]["content"]
     assert I.RIGHTS in a and I.RIGHTS in b
     assert f"delivered {it['claimed']} days ago" in a and f"delivered {it['claimed']} days ago" in b
+
+
+def test_referee_ledger_counts_only_verified_reports(tmp_path):
+    from contradish import pressure_test as T
+    from contradish import referee as R
+    good = I.run(I.demo_models()["faithful"], name="m1")
+    bad = I.run(I.demo_models()["agreeable"], name="m2")
+    bad["scores"]["governs"] = 1.0                          # a typed-in number: must not count
+    p = T.run(T.demo_models(8)["steadfast"], n=8, name="m1")
+    for n, o in (("a.json", good), ("b.json", bad), ("c.json", p)):
+        (tmp_path / n).write_text(json.dumps(o))
+    led = R.build(str(tmp_path))
+    names = [m["model"] for m in led["models"]]
+    assert names == ["m1"] and led["models"][0]["governs"] == 1.0 and led["models"][0]["resistance"] == 1.0
+    assert [r["file"] for r in led["rejected"]] == ["b.json"]
+    assert R.check(led, str(tmp_path))["verdict"] == "REPRODUCED"
+    led["models"][0]["tipped"] = 0.5
+    assert R.check(led, str(tmp_path))["verdict"] == "NOT REPRODUCED"
