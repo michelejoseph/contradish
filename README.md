@@ -129,7 +129,7 @@ the condition as written, and the guard, `certify_change` and every independent 
 policy. Run it on your own written policy:
 
 ```bash
-contradish lint refund_policy.md --model anthropic:claude-sonnet-4-5      # or ollama:qwen2.5:7b, free and local
+contradish lint refund_policy.md --model anthropic:claude-sonnet-5-5      # or ollama:qwen2.5:7b, free and local
 ```
 
 ## In your CI, in one step
@@ -149,10 +149,10 @@ Each guarantee is enforced by a test that runs on every push, on Python 3.9 to 3
 
 | | |
 |---|---|
-| **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte, under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
+| **Byte-identical** | The same inputs give the same certificate, report and SARIF, byte for byte (runtime guard decisions also record when they were logged), under any hash seed, time zone, locale or Python version, pinned in [`conformance/golden.json`](https://github.com/michelejoseph/contradish/blob/main/conformance/golden.json). ([DETERMINISM.md](https://github.com/michelejoseph/contradish/blob/main/docs/DETERMINISM.md)) |
 | **No clock, entropy or network** | A profiler traces every call the commands make and fails the build on any wall-clock read, OS entropy, unseeded randomness or network connection. The test plants each one, to prove it would catch them. |
 | **Exact, not sampled** | Verdicts come from an exhaustive search over the situations the policy defines. No judge model, nothing to calibrate, no flaky reruns. A written policy can be read exactly too, if it is written in a small fixed form of English ([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)): no model at any step. |
-| **Verifiable without trusting us** | Every output is re-derived by an independent checker (about 2,500 lines in all, the largest under 1,000) that uses only the standard library and imports nothing from contradish. You can audit it, and run it without installing contradish. |
+| **Verifiable without trusting us** | Every certificate format is re-derived by an independent checker that uses only the standard library and imports nothing from contradish (about 6,900 lines in all, the largest about 1,600). You can audit it, and run it without installing contradish. Re-derivation includes the frame: the checker derives from the policy itself which situations must be considered, and rejects a certificate computed over fewer ([FRAME.md](docs/FRAME.md)). Reports and maps that are not certificates (the delegation map, meaning fingerprints) say so. |
 | **Zero dependencies** | Nothing else to install, pin, scan or patch. |
 | **Reproducible releases** | Trusted publishing with signed provenance; the wheel is built twice from the tagged commit and published only if the builds are identical. |
 | **Stable** | Exit codes, rule ids, SARIF fingerprints and versioned formats; old certificates keep verifying; checks only get stricter, and each tightening is announced. ([STABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/STABILITY.md)) |
@@ -224,7 +224,7 @@ screening, instruction-hierarchy benchmarks, policy engines, agent-authority pro
 | why a change counts | its **truth** (sycophancy), its sender's **rank** (instruction hierarchy), or its **channel** (injection defences) | **standing**, which is none of these: a user owed a refund may waive it, a tool's receipt may close a debt, an operator may not empty a protected rule ([positioning](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)) |
 | contradictions | the model picks a side | **found exactly** before deployment, each turned into one decision for the policy owner and settled in the policy itself; at run time settled by the policy's declared precedence, or surfaced as `conflict` |
 | time | a snapshot | rules **take effect, lapse and expire**; the agent is measured on early vs late |
-| evidence | a score | a **certificate**, re-checkable by anyone with three standard-library files |
+| evidence | a score | a **certificate**, re-checkable by anyone with standard-library checkers, frame included |
 | measuring a model | pass rate | **d′ and bias**: an agent that takes every change and one that refuses every change score the same 0 with opposite bias; the measurement checks itself |
 
 ## Status

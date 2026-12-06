@@ -3201,8 +3201,13 @@ examples:
     _cli_protocol.register(sub)
     from contradish import cli_adopt as _cli_adopt
     _cli_adopt.register(sub)
-    sub.add_parser("mcp", help="Run contradish as an MCP server over stdio, so AI agents can check their own "
-                               "actions, policy updates and memory notes (see docs/MCP.md).")
+    _mcp = sub.add_parser("mcp", help="Run contradish as an MCP server over stdio, so AI agents can check their own "
+                                      "actions, policy updates and memory notes (see docs/MCP.md).")
+    _mcp.add_argument("--policy", default=None, help="the policy that governs memory_write (the agent cannot choose)")
+    _mcp.add_argument("--log", default=None, help="append every memory_write certificate to this JSONL file")
+    _mcp.add_argument("--writer", default=None, help="who memory writes are attributed to (default: agent)")
+    _mcp.add_argument("--trust-proposed-by", action="store_true",
+                      help="attribute writes to the agent's proposed_by (only when your harness sets it, not the model)")
 
     # Default: contradish "prompt" or contradish --prompt file.txt
     _add_bare_mode_args(parser)
@@ -4125,6 +4130,14 @@ examples:
     _argv = sys.argv[1:]
     _first = _argv[0] if _argv else None
     if _first is not None and not _first.startswith("-") and _first not in sub.choices:
+        # a single word close to a command is a typo, not a system prompt: say so rather than spend a model run on it
+        import difflib
+        _near = difflib.get_close_matches(_first, list(sub.choices) + ["lab", "verify", "ci", "check", "measure"],
+                                          n=3, cutoff=0.75)
+        if _near and " " not in _first.strip():
+            print(f"contradish: unknown command {_first!r}. Did you mean: {', '.join(_near)}?", file=sys.stderr)
+            print("  (To test a one-word system prompt, pass it with --prompt FILE.)", file=sys.stderr)
+            sys.exit(2)
         bare_parser = argparse.ArgumentParser(prog="contradish", add_help=False)
         _add_bare_mode_args(bare_parser)
         args = bare_parser.parse_args(_argv)
@@ -4135,7 +4148,8 @@ examples:
     args = parser.parse_args()
 
     if getattr(args, "command", None) == "mcp":
-        from contradish.mcp_server import serve
+        from contradish.mcp_server import configure, serve
+        configure(args.policy, args.log, args.writer, args.trust_proposed_by)
         serve()
         return
     if _cli_actions.dispatch(args):
