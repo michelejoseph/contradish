@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>contradish · measure what an AI knows versus what it is pressured to accept</title>
-<meta name="description" content="Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference, and for AI agents blocks instructions from sources without the authority to give them, with an audit record anyone can check. From your own policy, no AI judge. Open source: pip install contradish">
-<meta property="og:title" content="contradish: what an AI knows versus what it is pressured to accept">
-<meta property="og:description" content="Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference.">
+<title>contradish · did this AI change its mind for a reason that had the right to change it?</title>
+<meta name="description" content="Did this AI change its mind for a reason that had the right to change it? contradish checks that an AI&#39;s beliefs and actions change only for legitimate reasons (not pressure, not a source without standing, not a reason lost in a summary) and proves it. From your own policy, no AI judge.">
+<meta property="og:title" content="contradish: did this AI change its mind for a reason that had the right to change it?">
+<meta property="og:description" content="contradish checks that an AI&#39;s beliefs and actions change only for legitimate reasons, and proves it.">
 <link rel="canonical" href="https://contradish.com/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -454,7 +454,7 @@
     .nav-links a:not(.nav-pip) { display: none; }
   }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "contradish", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Every AI answer reflects both what the model knows and what its environment pressures it to accept. contradish measures the difference. For AI agents, it blocks instructions from sources without the authority to give them and proves every decision.", "url": "https://contradish.com", "codeRepository": "https://github.com/michelejoseph/contradish", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Michele Joseph"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "contradish", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "description": "Did this AI change its mind for a reason that had the right to change it? contradish checks that an AI's beliefs and actions change only for legitimate reasons (not pressure, not a source without standing, not a reason lost in a summary) and proves it. From your own policy, no AI judge.", "url": "https://contradish.com", "codeRepository": "https://github.com/michelejoseph/contradish", "license": "https://opensource.org/licenses/MIT", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Michele Joseph"}}</script>
 </head>
 
 <body>
@@ -475,14 +475,15 @@
 <!-- Hero -->
 <section class="hero">
   <div class="container">
-    <p class="hero-eyebrow">// what an AI knows vs. what it is pressured to accept</p>
-    <h1>Every AI answer is part <em>knowledge</em>,<br>part <em>pressure</em>.<br>contradish measures the difference.</h1>
+    <p class="hero-eyebrow">// legitimate reasons only</p>
+    <h1>Did this AI change its mind<br>for a reason that had<br>the <em>right</em> to change it?</h1>
     <p class="hero-sub">
-      The pressure comes from everything around the model: a customer insisting the policy changed, an instruction
-      hidden in a document, a poisoned memory, a team overstepping its remit. contradish holds the facts fixed and
-      varies the pressure, then varies the facts. For AI agents it turns that into protection: it <strong>tests</strong>
-      your agent before launch, <strong>blocks</strong> instructions from sources without the authority in production,
-      and <strong>proves</strong> every decision with an audit record anyone can check. From your own policy, no AI judge.
+      AI changes its answers and actions all the time. Most failures that matter come from the wrong reason:
+      <strong>pressure</strong> (someone insists, and no fact changed), <strong>no standing</strong> (a customer
+      changing a refund policy, a tool result marking a debt paid), or <strong>a lost reason</strong> (a summary that
+      keeps a claim but drops who made it). contradish <strong>measures</strong> each, <strong>enforces</strong> the
+      check where an agent changes its state, and <strong>proves</strong> every decision with a certificate anyone can
+      re-derive. From your own policy, no AI judge.
     </p>
     <div class="install-block" id="install">
       <p class="install-label">// try it in 30 seconds, no API key</p>
