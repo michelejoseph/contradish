@@ -316,6 +316,16 @@ def fallbacks_used() -> dict:
     return {k: sorted(v) for k, v in _FALLBACKS.items() if v}
 
 
+# Why the last reply ended (the provider's stop_reason / finish_reason) and its raw text before strip_reasoning, per
+# thread. Callers that keep evidence record it: an empty or cut-off note is then explained, not guessed at.
+import threading as _threading
+_LAST = _threading.local()
+
+
+def last_reply() -> dict:
+    return dict(getattr(_LAST, "info", {}) or {})
+
+
 def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
                temperature: Optional[float] = None, retries: int = _RETRIES) -> str:
     """One chat completion; returns the assistant's text."""
@@ -350,6 +360,8 @@ def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
         else:
             raise ProviderError("request rejected after parameter fallbacks")
         parts = [b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text"]
+        _LAST.info = {"stop": resp.get("stop_reason"), "blocks": [b.get("type") for b in resp.get("content", [])],
+                      "chars": len("".join(parts))}
         return strip_reasoning("".join(parts))
 
     headers = {"authorization": f"Bearer {key}"} if key else {}
@@ -384,7 +396,9 @@ def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
     choices = resp.get("choices") or []
     if not choices:
         raise ProviderError(f"no choices in response: {json.dumps(resp)[:300]}")
-    return strip_reasoning(choices[0].get("message", {}).get("content") or "")
+    raw = choices[0].get("message", {}).get("content") or ""
+    _LAST.info = {"stop": choices[0].get("finish_reason"), "chars": len(raw)}
+    return strip_reasoning(raw)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

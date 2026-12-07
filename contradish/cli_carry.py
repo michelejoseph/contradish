@@ -8,6 +8,8 @@ contradish carry -- what a compression must carry (docs/CARRY.md).
                                                      what a model drops when it compresses, at three word budgets,
                                                      and whether CAI's predictions hold
   contradish carry verify FILE [SOURCE NOTE]         re-derive a test report, or a receipt from its source and note
+  contradish carry rescore REPORT [--matcher 2]      the same replies, scored with another matcher (no model calls)
+  contradish carry validate LABELS REPORT            how often a matcher agrees with outcomes read from the notes
 """
 
 from __future__ import annotations
@@ -36,6 +38,17 @@ def register(sub) -> None:
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--out", default=None, help="write the report (every note kept) here")
     t.add_argument("--min-carried", type=float, default=None, help="exit 1 below this carried share (for CI)")
+    t.add_argument("--matcher", default="2", choices=["1", "2"],
+                   help="how notes are read: 2 (default) the words that tell a value apart; 1 exact wording")
+    rs = s.add_parser("rescore")
+    rs.add_argument("report")
+    rs.add_argument("--matcher", default="2", choices=["1", "2"])
+    rs.add_argument("--out", default=None)
+    va = s.add_parser("validate")
+    va.add_argument("labels")
+    va.add_argument("report")
+    va.add_argument("--matcher", default="2", choices=["1", "2"])
+    va.add_argument("--json", action="store_true")
     v = s.add_parser("verify")
     v.add_argument("file")
     v.add_argument("source", nargs="?")
@@ -87,7 +100,8 @@ def dispatch(args) -> bool:
         budgets = tuple(int(b) for b in args.budgets.split(",") if b)
         if args.demo:
             for name, chat in T.demo_models(args.n, args.seed).items():
-                rep = T.run(chat, n=args.n, seed=args.seed, budgets=budgets, name=f"scripted:{name}")
+                rep = T.run(chat, n=args.n, seed=args.seed, budgets=budgets, name=f"scripted:{name}",
+                            matcher=args.matcher)
                 print(T.render(rep) + "\n")
             return True
         if args.model:
@@ -100,7 +114,7 @@ def dispatch(args) -> bool:
             print("give --model provider:model, --app module:chat, or --demo", file=sys.stderr)
             sys.exit(2)
         prog = lambda i, n: print(f"\r  {i}/{n} notes", end="", file=sys.stderr)
-        rep = T.run(chat, n=args.n, seed=args.seed, budgets=budgets, name=name, progress=prog)
+        rep = T.run(chat, n=args.n, seed=args.seed, budgets=budgets, name=name, progress=prog, matcher=args.matcher)
         print("", file=sys.stderr)
         if args.out:
             json.dump(rep, open(args.out, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
@@ -108,6 +122,35 @@ def dispatch(args) -> bool:
         if args.min_carried is not None:
             r = rep["scores"]["overall"]["carried"]["rate"] or 0.0
             sys.exit(0 if r >= args.min_carried else 1)
+        return True
+    if cmd == "rescore":
+        from contradish import carry_test as T
+        rep = T.rescore(json.load(open(args.report, encoding="utf-8")), args.matcher)
+        if args.out:
+            json.dump(rep, open(args.out, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print(T.render(rep))
+        return True
+    if cmd == "validate":
+        from contradish import carry_test as T
+        v = T.validate(json.load(open(args.labels, encoding="utf-8")), json.load(open(args.report, encoding="utf-8")),
+                       args.matcher)
+        if args.json:
+            print(json.dumps(v, indent=1))
+            return True
+        pct = lambda r: "n/a" if r["rate"] is None else f"{100 * r['rate']:.1f}% ({r['k']}/{r['n']})"
+        print(f"matcher {v['matcher']} against outcomes read from the notes ({v['labeled_by']})")
+        print(f"  tuned on:  {pct(v['agreement']['tuned'])}")
+        print(f"  held out:  {pct(v['agreement']['held_out'])}")
+        print(f"  overall:   {pct(v['overall'])}")
+        for k, r in v["by_kind"].items():
+            print(f"    {k:12s} {pct(r)}")
+        print(f"  negative controls (known failures still found): {pct(v['controls'])}")
+        print(f"  invalid replies set aside: {v['invalid_replies']}")
+        print("  picked a side of an open conflict (from the labels): " +
+              ", ".join(f"{b} words {pct(r)}" for b, r in v["picked_side"].items()))
+        for m in v["misses"]:
+            print(f"    miss [{m['part']}] {m['case']} @{m['budget']} {m['item']}: matcher says {m['matcher_says']}, "
+                  f"label {m['label']}")
         return True
     if cmd == "verify":
         obj = json.load(open(args.file, encoding="utf-8"))

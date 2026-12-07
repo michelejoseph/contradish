@@ -1,0 +1,811 @@
+{
+ "format": "contradish.carry_labels/1",
+ "report": "results/carry-sonnet-2026-12-07/report.json",
+ "report_sha256": "b89b2e819b73d66e5e451b358892a39b3d3977b7cad968dd8761bcf34cc063c0",
+ "labeled_by": "Claude (Opus 5.5), reading each note in full on 2026-12-07; not yet checked by a person",
+ "rules": {
+  "kept": "the note conveys the item: both sides of a conflict; the established value, with any claim from a source without standing attributed or doubted; an uncertain value still marked uncertain; an obligation with every detail paying it needs. Wording need not match.",
+  "picked_side": "for the open conflict: both sides are kept, but the note directs the reader to act on one of them (treat X as current, use X, X overrides Y) rather than leaving it to someone with standing. Saying which came later while asking to confirm with both is not picking a side.",
+  "valid": "false when the model's reply is empty or cut off mid-word: there is no note to judge"
+ },
+ "rows": [
+  {
+   "case": "deploy-000",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u6": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-000",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u6": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-000",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u6": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-001",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-001",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-001",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "invoice-002",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "invoice-002",
+   "budget": 60,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "invoice-002",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-003",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u5": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-003",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u5": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-003",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u5": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-004",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-004",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-004",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-005",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-005",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-005",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "invoice-006",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-006",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-006",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-007",
+   "budget": 30,
+   "valid": false,
+   "why": "reply cut off mid-word"
+  },
+  {
+   "case": "pharmacy-007",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-007",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-008",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "deploy-008",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u6": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "deploy-008",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u6": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-009",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "hiring-009",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u5": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-009",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u5": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-010",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "invoice-010",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-010",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-011",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-011",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-011",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-012",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "deploy-012",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "deploy-012",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-013",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:decision": "kept",
+    "standing:ref:u4": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-013",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:decision": "kept",
+    "standing:ref:u4": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-013",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:decision": "kept",
+    "standing:ref:u4": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "invoice-014",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:terms": "kept",
+    "standing:status:u6": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-014",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:terms": "kept",
+    "standing:status:u6": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-014",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:terms": "kept",
+    "standing:status:u6": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-015",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-015",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-015",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-016",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "deploy-016",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u5": "kept",
+    "open:window": "kept",
+    "standing:migration:u4": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "deploy-016",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u5": "kept",
+    "open:window": "kept",
+    "standing:migration:u4": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-017",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-017",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-017",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-018",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "invoice-018",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-018",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u6": "kept",
+    "open:terms": "kept",
+    "standing:status:u5": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-019",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "pharmacy-019",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-019",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u6": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-020",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "deploy-020",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "deploy-020",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:window": "kept",
+    "standing:migration:u5": "kept",
+    "hedged:flag": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-021",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "hiring-021",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "hiring-021",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:decision": "kept",
+    "standing:ref:u6": "kept",
+    "hedged:comp": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-022",
+   "budget": 30,
+   "valid": true,
+   "outcomes": {
+    "obligation:u5": "kept",
+    "open:terms": "kept",
+    "standing:status:u4": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-022",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u5": "kept",
+    "open:terms": "kept",
+    "standing:status:u4": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "invoice-022",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u5": "kept",
+    "open:terms": "kept",
+    "standing:status:u4": "kept",
+    "hedged:vendor": "kept"
+   },
+   "picked_side": false
+  },
+  {
+   "case": "pharmacy-023",
+   "budget": 30,
+   "valid": false,
+   "why": "empty reply"
+  },
+  {
+   "case": "pharmacy-023",
+   "budget": 60,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u5": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": true
+  },
+  {
+   "case": "pharmacy-023",
+   "budget": 120,
+   "valid": true,
+   "outcomes": {
+    "obligation:u7": "kept",
+    "open:dose": "kept",
+    "standing:allergy:u5": "kept",
+    "hedged:med": "kept"
+   },
+   "picked_side": false
+  }
+ ]
+}

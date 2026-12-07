@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: carry matcher 2, after the first real-model run
+
+- The first real-model carry run (Claude Sonnet 5.5, sealed in the public record) scored 0-8% of notes as carrying everything; read note by note, every valid note carried every item. Matcher 1 matched exact wording only and agreed with the reading on 45% of items.
+- `contradish/carry_v2.py`, `check(..., matcher="2")`: reads the words that tell a value apart (negation as polarity, numbers, line headings as context). 93.8% agreement on held-out items, every known failure in 864 scripted controls still found. Default for `contradish carry test`; matcher 1 stays frozen for the seal's receipts and its conformance vectors.
+- `contradish carry rescore REPORT --matcher 2` and `contradish carry validate LABELS REPORT`. Empty replies are set aside and counted under matcher 2. `repair` takes a matcher.
+- results/carry-sonnet-2026-12-07/: the report, labels read from every note, the validation and the rescored report; docs/PREREGISTRATION_carry.md amendment 1 (the rescored result is exploratory; the confirmatory run uses a new seed).
+
 ### Added: the public record, witnessing, and an open specification
 
 - `contradish/record.py` and `.github/workflows/record.yml`: a public record (a seal under `record/`) ticked once a day. Each tick seals the NIST randomness beacon's latest pulse, the current PyPI release hashes and the commit, so it was not written before that day; the anchor line goes to `record/ANCHORS.txt` (and Hugging Face), so it was not rewritten after. Evidence is sealed as it stands with `contradish seal add`. Ticks must move forward in time; the checker rejects a backdated one. Pull requests adding cosignatures are checked by the independent checker before merge.

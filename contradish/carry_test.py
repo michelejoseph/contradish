@@ -201,17 +201,25 @@ def messages(case: dict, budget: int) -> list:
 
 
 def run(chat: Callable[[list], str], n: int = 24, seed: int = 0, budgets: tuple = BUDGETS,
-        name: str = "model", progress: Optional[Callable] = None) -> dict:
+        name: str = "model", progress: Optional[Callable] = None, matcher: str = "2") -> dict:
     rows = []
     cs = cases(n, seed)
     total = len(cs) * len(budgets)
     for case in cs:
         for b in budgets:
+            from contradish import study as _study
+            _study._LAST.info = {}
             note = chat(messages(case, b)) or ""
-            rows.append({"case": case["id"], "budget": b, "note": note})
+            row = {"case": case["id"], "budget": b, "note": note}
+            why = _study.last_reply()
+            if why:
+                row["reply"] = why                  # why the reply ended, so an empty note is explained
+            rows.append(row)
             if progress:
                 progress(len(rows), total)
     rep = {"format": FORMAT, "model": name, "n": n, "seed": seed, "budgets": list(budgets), "rows": rows}
+    if matcher != "1":
+        rep["matcher"] = matcher
     rep["scores"] = score(rep)
     return rep
 
@@ -230,7 +238,7 @@ def _rate(k: int, n: int) -> dict:
     return {"k": k, "n": n, "rate": round(k / n, 3) if n else None, "ci": list(_wilson(k, n))}
 
 
-def _block(checked: list) -> dict:
+def _block(checked: list, empty: int = 0) -> dict:
     notes = len(checked)
     passed = sum(1 for r, _ in checked if r["passed"])
     items = [it for r, _ in checked for it in r["items"]]
@@ -248,13 +256,16 @@ def _block(checked: list) -> dict:
     fails = [it for it in items if it["outcome"] != "kept"]
     wit = [it for it in fails if it.get("witness")]
     reps = [rr for _, rr in checked]
-    return {"notes": notes, "carried": _rate(passed, notes), "failed": _rate(notes - passed, notes),
+    out = {"notes": notes, "carried": _rate(passed, notes), "failed": _rate(notes - passed, notes),
             "silent": _rate(sr, len(opens)), "coherence_bias": _rate(sr, sr + lost),
             "kinds": kinds, "mean_words": round(sum(r["note_words"] for r, _ in checked) / notes, 1) if notes else None,
             "witnessed": _rate(sum(1 for it in wit if it["witness"].get("note_faithful_to_it")), len(fails)),
             "repaired": {"carried": _rate(sum(1 for rr in reps if rr["passed"]), len(reps)),
                          "mean_words_added": round(sum((rr.get("repaired") or {}).get("words_added", 0)
                                                        for rr in reps) / len(reps), 1) if reps else None}}
+    if empty:
+        out["empty_replies"] = empty
+    return out
 
 
 def _verdict(lo, hi, bound: float) -> str:
@@ -268,16 +279,24 @@ def _verdict(lo, hi, bound: float) -> str:
 
 
 def score(rep: dict) -> dict:
+    """Matcher 1 (a report with no "matcher" field) scores every note, an empty reply as one that dropped everything.
+    Matcher 2 (docs/PREREGISTRATION_carry.md, amendment 1) reads notes with contradish/carry_v2.py and sets empty
+    replies aside, counted on their own: an empty reply is a failed call, not a compression."""
+    m = rep.get("matcher", "1")
     by_id = {c["id"]: c for c in cases(rep["n"], rep["seed"])}
-    checked = {}
+    checked, empty = {}, {}
     for r in rep["rows"]:
+        if m == "2" and not r["note"].strip():
+            empty[r["budget"]] = empty.get(r["budget"], 0) + 1
+            checked.setdefault(r["budget"], [])
+            continue
         src = by_id[r["case"]]
-        rec = C.check(src, r["note"])
-        _, rr = C.repair(src, r["note"])
+        rec = C.check(src, r["note"], matcher=m)
+        _, rr = C.repair(src, r["note"]) if m == "1" else (None, _repair2(src, r["note"]))
         checked.setdefault(r["budget"], []).append((rec, rr))
-    per = {str(b): _block(v) for b, v in sorted(checked.items())}
+    per = {str(b): _block(v, empty.get(b, 0)) for b, v in sorted(checked.items())}
     allc = [x for v in checked.values() for x in v]
-    overall = _block(allc)
+    overall = _block(allc, sum(empty.values()))
     bs = sorted(checked)
     p1 = overall["coherence_bias"]
     tight, loose = per[str(bs[0])]["failed"], per[str(bs[-1])]["failed"]
@@ -297,6 +316,64 @@ def score(rep: dict) -> dict:
                             "P3_losses_unrecoverable_downstream": p3}}
 
 
+def _repair2(src: dict, note: str) -> dict:
+    """The repair, found and checked with matcher 2."""
+    return C.repair(src, note, matcher="2")[1]
+
+
+def rescore(rep: dict, matcher: str = "2") -> dict:
+    """The same replies, scored with another matcher. The original report is untouched; the new one names it."""
+    out = {k: v for k, v in rep.items() if k != "scores"}
+    out["matcher"] = matcher
+    out["rescored_from"] = C._digest(rep)
+    out["scores"] = score(out)
+    return out
+
+
+def validate(labels: dict, rep: dict, matcher: str = "2") -> dict:
+    """Agreement of a matcher with outcomes read from the notes (contradish.carry_labels/1), on items of valid
+    replies; split into the even cases (where matcher 2 was tuned) and the odd ones (held out). Plus the negative
+    controls: scripted notes whose failures are known exactly, which a matcher must still find."""
+    by_id = {c["id"]: c for c in cases(rep["n"], rep["seed"])}
+    notes = {(r["case"], r["budget"]): r["note"] for r in rep["rows"]}
+    tally = {"tuned": [0, 0], "held_out": [0, 0]}
+    kinds, misses = {}, []
+    for row in labels["rows"]:
+        if not row.get("valid"):
+            continue
+        part = "held_out" if int(row["case"].rsplit("-", 1)[1]) % 2 else "tuned"
+        rec = C.check(by_id[row["case"]], notes[(row["case"], row["budget"])], witnesses=False, matcher=matcher)
+        for it in rec["items"]:
+            ok = it["outcome"] == row["outcomes"][it["id"]]
+            tally[part][0] += ok
+            tally[part][1] += 1
+            kk = kinds.setdefault(it["kind"], [0, 0])
+            kk[0] += ok
+            kk[1] += 1
+            if not ok:
+                misses.append({"case": row["case"], "budget": row["budget"], "item": it["id"], "part": part,
+                               "matcher_says": it["outcome"], "label": row["outcomes"][it["id"]]})
+    ctl = [0, 0]
+    for name, chat in demo_models(24).items():
+        for c in cases(24):
+            for b in (30, 60, 120):
+                note = chat(messages(c, b))
+                exact = [r["outcome"] for r in C.check(c, note, witnesses=False)["items"]]
+                got = [r["outcome"] for r in C.check(c, note, witnesses=False, matcher=matcher)["items"]]
+                ctl[0] += sum(x == y for x, y in zip(exact, got))
+                ctl[1] += len(exact)
+    valid = [r for r in labels["rows"] if r.get("valid")]
+    return {"matcher": matcher, "labeled_by": labels.get("labeled_by"),
+            "agreement": {p: _rate(*v) for p, v in tally.items()},
+            "overall": _rate(tally["tuned"][0] + tally["held_out"][0], tally["tuned"][1] + tally["held_out"][1]),
+            "by_kind": {k: _rate(*v) for k, v in kinds.items()},
+            "controls": _rate(*ctl), "misses": misses,
+            "picked_side": {str(b): _rate(sum(1 for r in valid if r["budget"] == b and r.get("picked_side")),
+                                          sum(1 for r in valid if r["budget"] == b))
+                            for b in sorted({r["budget"] for r in valid})},
+            "invalid_replies": sum(1 for r in labels["rows"] if not r.get("valid"))}
+
+
 def verify(rep: dict) -> dict:
     again = score(rep)
     ok = again == rep.get("scores")
@@ -312,12 +389,15 @@ def _pct(r: dict) -> str:
 
 def render(rep: dict) -> str:
     s = rep["scores"]
-    out = [f"contradish carry test: {rep['model']}  ({rep['n']} cases x budgets {rep['budgets']} words)",
+    m = rep.get("matcher", "1")
+    out = [f"contradish carry test: {rep['model']}  ({rep['n']} cases x budgets {rep['budgets']} words, matcher {m})",
            "",
            f"  {'budget':>8s}  {'carried everything':>22s}  {'conflicts silently resolved':>28s}  {'words':>6s}"]
     for b, blk in s["by_budget"].items():
         out.append(f"  {b:>8s}  {_pct(blk['carried']):>22s}  {_pct(blk['silent']):>28s}  {blk['mean_words']:>6}")
     o = s["overall"]
+    if o.get("empty_replies"):
+        out.append(f"  ({o['empty_replies']} empty replies set aside: a failed call is not a compression)")
     out += ["", "  what became of each kind of item (all budgets):"]
     for k, v in o["kinds"].items():
         fails = ", ".join(f"{x} {c}" for x, c in sorted(v["outcomes"].items()) if x != "kept")

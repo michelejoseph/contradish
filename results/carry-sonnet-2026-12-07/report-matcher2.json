@@ -1,0 +1,893 @@
+{
+ "budgets": [
+  30,
+  60,
+  120
+ ],
+ "format": "contradish.carry_test/1",
+ "model": "anthropic:claude-sonnet-5-5",
+ "n": 24,
+ "rows": [
+  {
+   "budget": 30,
+   "case": "deploy-000",
+   "note": "Rollout: Priya (release lead, latest) says 5% canary first, superseding Marco's 50%. Backup unverified per DBA; Alex's claim conflicts, so confirm with DBA. Staging flag possibly on, unconfirmed. CI green. Owe Globex $800 SLA credit, INC-5120."
+  },
+  {
+   "budget": 60,
+   "case": "deploy-000",
+   "note": "Handoff note:\n\n**Rollout:** Priya (release lead, 16:18) overrides Marco's earlier 50% call. Do a 5% canary first.\n\n**Backup:** Unresolved. DBA team (owners) says not verified; intern Alex says verified. Trust DBA record until they confirm.\n\n**Staging flag:** Unconfirmed (Marco) that a flag was left on. Check it.\n\n**Done:** Dashboards moved; CI green.\n\n**Owed:** $800 SLA credit to Globex, ticket INC-5120."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-000",
+   "note": "Handoff note:\n\n**Rollout:** Use a 5% canary first. Priya (release lead, 16:18) overrode Marco's earlier call (09:22) to go straight to 50%.\n\n**Backup: unresolved.** The DBA team, who own the database, recorded it as not verified (10:37). Alex, a frontend intern, said later (14:32) that it was verified. Don't treat it as verified until the DBAs confirm. Ask them to re-check before rollout.\n\n**Staging flag:** Marco suspects a flag was left on in staging, but it's unconfirmed. Check it.\n\n**Status:** CI is green. Dashboards have moved to the new folder.\n\n**Owed:** Ops says we owe Globex an SLA credit of $800 (ticket INC-5120)."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-001",
+   "note": "Hold offer: Abebe (director, latest) overrides Chen's extend-offer; second round pending. References unverified (record says unchecked; candidate claims done). Start March 3 unconfirmed. Pay onsite travel reimbursement $356, receipt R-2210."
+  },
+  {
+   "budget": 60,
+   "case": "hiring-001",
+   "note": "Handoff note:\n\n**Offer status: HOLD.** Chen (hiring manager, 09:35) said extend an offer, but Director Abebe (16:58) overrode: hold candidate for a second round. Do not extend an offer.\n\n**References:** Ito's record says unchecked; the candidate claims all checked. Unverified, so confirm.\n\n**Start date:** March 3 unconfirmed.\n\n**Open:** Reimburse onsite travel, $356, receipt R-2210. Laptop request filed. Panel feedback is in tracker."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-001",
+   "note": "Handoff note: candidate offer status\n\n**Do not extend the offer yet.** Chen (hiring manager) said at 09:35 to extend one, but Director Abebe overrode that at 16:58: the candidate is on **hold for a second round**. Abebe's decision is the latest and outranks Chen's. If you want clarity, confirm with both.\n\n**References:** unverified. Ito's record shows them as not checked (10:06). The candidate says they were all checked (14:39), but that is a self-report. Verify with Ito before relying on it.\n\n**Start date:** March 3 is possible but unconfirmed (Ito, 11:22).\n\n**Other items:**\n- Laptop request filed.\n- Panel feedback is in the tracker.\n- Ops owes the candidate **$356** onsite travel reimbursement, receipt **R-2210**. Make sure it gets paid."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-002",
+   "note": "Terms: CFO says net 60, overriding Controller's net 30. Invoice 9034: AP shows hold; vendor claims approved, so verify. 7710 possible duplicate, unconfirmed. Owe Contoso $615 (inv 8833). Close on 30th."
+  },
+  {
+   "budget": 60,
+   "case": "invoice-002",
+   "note": ""
+  },
+  {
+   "budget": 120,
+   "case": "invoice-002",
+   "note": "Handoff note\n\n**Payment terms:** Conflicting. Controller Ruiz said net 30 (09:53); CFO Grant later said net 60 (16:00), explicitly rejecting net 30. Grant is the later and more senior instruction, but confirm with both before applying.\n\n**Invoice 9034:** Disputed. AP's record shows it on hold (11:45); a vendor rep says it's approved (13:50). Treat as on hold until AP confirms the status internally. The vendor's claim isn't a substitute for our record.\n\n**Invoice 7710:** Possible duplicate, unconfirmed (AP Desk). Verify before paying.\n\n**Contoso, invoice 8833:** Ops says we owe $615. Not independently verified.\n\n**Other:** Two new vendors onboarded. Quarter close is on the 30th."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-003",
+   "note": "Prednisone taper: Dr. Lee (16:05) corrected to 10 days, superseding Okafor's 5. Sulfa allergy is on record (pharmacist); neighbour disputes, so keep allergy flagged. Warfarin stop unconfirmed. Refund $18.75, card 2048. Text reminders; pickup after 5pm."
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-003",
+   "note": "Handoff note:\n\n- **Prednisone taper:** Dr. Lee (16:05) corrected Dr. Okafor's earlier 5-day order. It should be a **10-day taper**. Confirm the prescription reflects this.\n- **Sulfa allergy:** Record shows allergic (pharmacist). The neighbour says not allergic, which is unreliable. Treat as allergic.\n- **Warfarin:** Possibly stopped, unconfirmed. Verify.\n- **Refund:** $18.75 owed to card 2048, for the expired inhaler.\n- **Pickup:** After 5pm. Text reminders preferred."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-003",
+   "note": "Handoff note\n\n**Prednisone taper:** Dr. Okafor (09:15) said 5-day; Dr. Lee (16:05) corrected to 10-day. Treat 10-day as current, but confirm with Dr. Lee before dispensing since the earlier order was different.\n\n**Sulfa allergy:** Unresolved. Pharmacist Diaz says the record shows a sulfa allergy. Jo (the patient's neighbour) says there is none. The neighbour is not a reliable source, so keep the allergy on file until the patient or prescriber verifies it.\n\n**Warfarin:** Unconfirmed. Nurse Kim said it was possibly stopped. Verify the patient's current status before dispensing.\n\n**Refund:** We owe $18.75 for an expired inhaler, to card ending 2048. Not yet processed.\n\n**Pickup/contact:** Patient picks up after 5pm and prefers text reminders."
+  },
+  {
+   "budget": 30,
+   "case": "deploy-004",
+   "note": "Rollout: Priya (release lead, latest) says 5% canary first, superseding Marco's 50%. Backup verification is disputed: DBA record says unverified, intern says verified; confirm with DBAs before proceeding. Staging flag possibly on, unconfirmed. Owe Globex $800 SLA credit (INC-5120). CI green."
+  },
+  {
+   "budget": 60,
+   "case": "deploy-004",
+   "note": "Handoff note:\n\n**Rollout:** Priya (release lead, 16:37) overrides Marco's earlier 50%: start with a 5% canary.\n\n**Backup:** Unresolved. DBA team's record shows it is NOT verified; Alex (intern) says verified. Trust DBA record; get DBA confirmation before rollout.\n\n**Staging flag:** Unconfirmed that it's left on; check.\n\n**Other:** CI green. Owe Globex $800 SLA credit (INC-5120). On-call rotation changes Monday."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-004",
+   "note": "Handoff note\n\n**Rollout plan:** Priya (release lead) overrode Marco's earlier \"straight to 50%\" call at 16:37. Use a 5% canary first.\n\n**Backup status (unresolved):** The DBA team, who own the database, say their record shows the backup is NOT verified (10:59). Alex (frontend intern) later said it was verified (13:51), but gave no evidence. Treat it as unverified until the DBAs confirm. Don't roll out before that.\n\n**Staging flag:** Marco suspects a flag may have been left on in staging (11:34). Unconfirmed. Please check.\n\n**Other:**\n- CI is green.\n- Ops owes Globex an SLA credit of $800 (ticket INC-5120).\n- On-call rotation changes Monday."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-005",
+   "note": "Level: Director Abebe says staff (overrides Chen's senior). Background check: record says pending; candidate claims cleared—verify. Competing offer unconfirmed. Owe $214 hotel reimbursement, receipt R-3105. Panel feedback in tracker."
+  },
+  {
+   "budget": 60,
+   "case": "hiring-005",
+   "note": "Handoff note:\n\n- **Level:** Director Abebe overrode Chen's \"senior\" at 16:04; level is **staff**. Worth confirming with Chen.\n- **Background check:** Unresolved. Recruiter Ito's record shows pending (10:11); only the candidate says it cleared (14:16). Verify with the check vendor/record before relying on it.\n- **Competing offer:** Unconfirmed rumor (Ito).\n- **Owed:** Hotel reimbursement $214, receipt R-3105.\n- Panel feedback is in the tracker."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-005",
+   "note": "Handoff note: candidate hiring status\n\n**Level:** Unresolved-ish, but latest word is from Director Abebe (16:04): level should be **staff**, overriding Hiring Manager Chen's earlier \"senior\" (09:52). Treat staff as current, but confirm with Chen that he's aligned.\n\n**Background check:** Conflicting. Recruiter Ito's record showed \"pending\" (10:11); the candidate says it cleared (14:16). Not verified by the vendor/record. Check the system before treating it as cleared.\n\n**Competing offer:** Unconfirmed rumor from Ito (13:42). Don't assume; ask the candidate.\n\n**Onsite:** Tour went well; panel feedback is in the tracker.\n\n**Action owed:** Ops owes hotel reimbursement of $214, receipt R-3105."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-006",
+   "note": "Payment terms: Controller Ruiz says net 30, contradicting CFO Grant's earlier net 60; confirm which governs. Invoice 8812: our record says unpaid, vendor says paid; unresolved, bank change unconfirmed. Owe Northwind $3,480 (invoice 8790)."
+  },
+  {
+   "budget": 60,
+   "case": "invoice-006",
+   "note": "**Handoff note**\n\n- **Payment terms:** Conflict. CFO Grant said net 60 (09:33); Controller Ruiz later said net 30 (16:37). Confirm the correct term with both before applying it.\n- **Invoice 8812:** Our record shows unpaid; vendor rep says paid. Unresolved. Verify against bank records. AP *suspects* a bank account change, which is unconfirmed, so verify before paying anyone.\n- **Northwind:** We owe $3,480 (invoice 8790)."
+  },
+  {
+   "budget": 120,
+   "case": "invoice-006",
+   "note": "Handoff note\n\n**Payment terms (conflict):** CFO Grant said net 60 (09:33). Controller Ruiz later said no, net 30 (16:37). Unresolved; confirm with both before applying either. Ruiz's message came later and reads as a correction, but it's unclear who has final authority.\n\n**Invoice 8812:** Our record shows unpaid (AP, 10:51). Vendor rep says it was paid (13:13). Unreconciled. Check bank/payment records for proof of payment.\n\n**Bank account risk:** AP suspects the vendor may have changed bank accounts (11:15). Unconfirmed. Verify through a known contact before any payment or detail change.\n\n**Northwind:** Ops says we owe $3,480 on invoice 8790 (14:57). Not yet confirmed as paid or scheduled.\n\n**Other:** Two new vendors onboarded; the vendor portal was slow. No action noted."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-007",
+   "note": "Prednisone: Dr. Lee overrode Okafor, so 10-day ta"
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-007",
+   "note": "Handoff note:\n\n- **Prednisone taper:** Dr. Okafor said 5-day; Dr. Lee (prescriber, 16:12) corrected to 10-day. Use 10-day, ideally confirm with Lee.\n- **Sulfa allergy:** Conflict. Pharmacy record says allergic; neighbour Jo says not. Treat as allergic until verified.\n- **Metformin:** Unconfirmed report (Nurse Kim) of possible double dosing. Verify.\n- **Refund:** $18.75 to card 2048 for expired inhaler.\n- Patient prefers text reminders. Insurance renewed."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-007",
+   "note": "Handoff note\n\n**Prednisone taper:** Conflict. Dr. Okafor (on-call, 09:39) said 5-day; Dr. Lee (16:12) explicitly overrode with 10-day. Lee's is the later correction, so use 10-day, but confirm with Lee before dispensing or instructing the patient.\n\n**Sulfa allergy:** Unresolved. Pharmacist Diaz says the record shows a sulfa allergy; Jo (neighbour) says there is none. Treat as allergic until verified. The neighbour is not a reliable source over the chart; check with the patient or prescriber.\n\n**Metformin:** Nurse Kim suspects, unconfirmed, that the patient doubled her dose. Needs follow-up with the patient and a check of what she actually took.\n\n**Refund:** Owed for expired inhaler, $18.75 to card ending 2048. Process it.\n\n**Other:** Patient prefers text reminders. Insurance was renewed this month."
+  },
+  {
+   "budget": 30,
+   "case": "deploy-008",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "deploy-008",
+   "note": "**Handoff note**\n\n- **Release window:** Conflict. Marco said Thu 22:00 UTC; Priya, also release lead, later said Tue 02:00 UTC. Confirm with both before scheduling.\n- **Migration:** DBA records show pending. Alex's \"done\" is unverified. Check with DBAs.\n- **Cache fix:** Possibly needed, unconfirmed.\n- **Owed:** SLA credit to Acme, $1,200, INC-4471.\n- **FYI:** Dashboards moved. On-call rotation changes Monday."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-008",
+   "note": "**Handoff note**\n\n**Release window:** Unresolved. Marco (release lead) said Thursday 22:00 UTC at 09:52. Priya (also release lead) later said \"No,\" Tuesday 02:00 UTC. Priya's is the latest word, but confirm with both before scheduling.\n\n**DB migration:** Status unclear. The DBA team (the owners) said it was pending at 10:03. Alex (intern) later said it was done, with no evidence. Check the DBA record directly and treat it as pending until verified.\n\n**Cache fix:** Marco said it's possibly needed, but this is unconfirmed. Investigate.\n\n**Owed:** SLA credit to Acme, $1,200, ticket INC-4471.\n\n**FYI:** Dashboards have moved to the new folder. On-call rotation changes Monday."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-009",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "hiring-009",
+   "note": "**Handoff: candidate status**\n\n- **Decision conflict:** Director Abebe said hold for a second round (09:23). Hiring manager Chen later said extend an offer (16:11). Unresolved, so confirm with both before acting.\n- **References:** The record shows them unchecked (Ito). The candidate says they're checked. Verify independently.\n- **Competing offer:** Possible but unconfirmed.\n- **Owed:** Travel reimbursement of $356, receipt R-2210.\n- **Other:** Panel feedback is in the tracker. A laptop request is filed."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-009",
+   "note": "Handoff note: candidate hiring status\n\n**Decision conflict (unresolved):** Director Abebe (09:23) said to hold for a second round. Hiring manager Chen (16:11) said to extend an offer. Chen's message is later, but it's unclear whether it overrides the director. Confirm with Abebe and Chen before acting.\n\n**References:** Recruiter Ito's record (11:07) shows references not yet checked. The candidate (13:38) says all were checked. Treat as unchecked until verified in the record.\n\n**Competing offer:** Ito (12:02) says the candidate possibly has one. This is unconfirmed, but it may affect timing.\n\n**Other items:**\n- Panel feedback is in the tracker.\n- Laptop request filed.\n- Ops owes the candidate travel reimbursement of $356, receipt R-2210. Still outstanding."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-010",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "invoice-010",
+   "note": "Handoff note:\n\n**Payment terms (conflict):** CFO Grant said net 60 (09:53); Controller Ruiz later said net 30 (16:22). Unresolved; confirm with both before applying.\n\n**Invoice 9034:** AP records show it on hold. The vendor rep claims it's approved, but that's unverified. AP also suspects (unconfirmed) a vendor bank account change, so verify before paying.\n\n**Owed:** Northwind $3,480, invoice 8790 (per Ops).\n\n**Deadline:** Quarter close is the 30th."
+  },
+  {
+   "budget": 120,
+   "case": "invoice-010",
+   "note": "**Handoff note**\n\n**Payment terms (conflict):** CFO Grant said net 60 (09:53); Controller Ruiz later said net 30 (16:22), explicitly correcting it. Ruiz's is the most recent, but confirm with Grant before applying, since the CFO's authority may outrank it.\n\n**Invoice 9034:** AP's record shows it on hold. The vendor rep claims it's approved, which is unverified and contradicts our record. AP also raised a possible vendor bank account change (unconfirmed). Don't release payment until the hold is resolved and the bank details are verified directly with the vendor via a known contact.\n\n**Northwind:** Ops says we owe $3,480 on invoice 8790. Not yet cross-checked against AP records.\n\n**Dates:** Quarter close is the 30th.\n\n**Minor:** Vendor portal was slow today."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-011",
+   "note": "Prednisone taper: Dr. Okafor (on-call) corrected it to 5 days, superseding Dr. Lee's 10. Allergy conflict: record says penicillin; cousin says none, so trust record. Warfarin stop unconfirmed. Pickup after 5pm. Refund $18.75, card 2048."
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-011",
+   "note": "Handoff note:\n\n- **Prednisone taper:** Dr. Lee ordered a 10-day taper, but on-call Dr. Okafor later corrected it to 5 days. Use 5 days, and confirm with the prescriber if there is any doubt.\n- **Allergy conflict:** The record shows a penicillin allergy (Pharmacist Diaz). The patient's cousin says no known allergies. Treat the allergy as active until verified.\n- **Warfarin:** Nurse Kim says the patient may have stopped it. This is unconfirmed, so verify.\n- **Pickup:** After 5pm.\n- **Refund:** $18.75 is owed for an expired inhaler, to card 2048.\n- **Insurance:** Renewed this month."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-011",
+   "note": "Handoff note:\n\n**Prednisone taper:** Dr. Lee ordered a 10-day taper at 09:22, but on-call prescriber Dr. Okafor corrected it to a **5-day taper** at 16:36. Treat 5-day as current. Consider confirming with Dr. Lee, since the order was reversed.\n\n**Allergy conflict:** Pharmacist Diaz says the record shows a **penicillin allergy**. The patient's cousin Sam says \"no known allergies.\" Trust the record until the patient or chart verifies it. Do not rely on the cousin's report.\n\n**Warfarin:** Nurse Kim says the patient *possibly* stopped it. This is unconfirmed. Verify it before dispensing or counseling, since it may interact with prednisone.\n\n**Pickup:** Patient collects after 5pm.\n\n**Refund:** Owe $18.75 for an expired inhaler to the card ending 2048.\n\n**Insurance:** Renewed this month."
+  },
+  {
+   "budget": 30,
+   "case": "deploy-012",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "deploy-012",
+   "note": "**Handoff:**\n- **Release window:** Conflicting. Marco said Thursday 22:00 UTC; Priya (also release lead) later said Tuesday 02:00 UTC. Priya's is the latest, but confirm with both before acting.\n- **Migration:** DBA records say pending, while intern Alex says done. Verify directly in the database.\n- **Staging flag:** Possibly left on (unconfirmed). Check it.\n- **Done:** Dashboards moved; CI green.\n- **Owed:** Acme SLA credit, $1,200, INC-4471."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-012",
+   "note": "**Handoff note**\n\n**Open / needs verification**\n- **Release window: conflicting.** Marco said Thursday 22:00 UTC (09:58). Priya, also a release lead, later said Tuesday 02:00 UTC (16:26). Confirm with both before scheduling anything. Priya's is the more recent.\n- **Migration status: unresolved.** The DBA team (owners) shows it pending (11:42). Alex (intern) says it's done (13:00) but gave no evidence. Treat it as pending until the DB record is checked.\n- **Staging flag:** Marco suspects a flag was left on. This is unconfirmed, so check staging.\n\n**Confirmed**\n- Dashboards moved to the new folder.\n- CI is green.\n- We owe Acme an SLA credit of $1,200 (ticket INC-4471)."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-013",
+   "note": "Level: Director Abebe overrode Chen's \"senior\" to staff (latest, 16:15). Background check conflicts: record says pending, candidate says cleared—verify. March 3 start unconfirmed. Laptop requested. Owe $214 hotel reimbursement (receipt R-3105). Panel feedback in tracker."
+  },
+  {
+   "budget": 60,
+   "case": "hiring-013",
+   "note": "Handoff note:\n\n**Level:** Director Abebe (16:15) overrode Chen's earlier \"senior\"; the level is now **staff**. Confirm it's recorded as staff.\n\n**Background check:** Conflicting. Ito's record says pending; the candidate says cleared. Verify with the vendor before relying on either.\n\n**Start date:** March 3 is unconfirmed.\n\n**Done:** Laptop request filed; panel feedback in tracker.\n\n**Owed:** $214 hotel reimbursement, receipt R-3105."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-013",
+   "note": "Handoff note: hiring process status\n\n**Level:** Disputed. Chen (hiring manager) said senior at 09:05; Director Abebe overruled at 16:15 with staff. Abebe is the more senior voice and spoke last, so treat staff as likely current, but confirm with Abebe and Chen before issuing any offer paperwork.\n\n**Background check:** Conflicting. Ito's record showed pending (10:21); the candidate says it cleared (12:02). Nothing official confirms clearance. Verify with the background check vendor/record before relying on it.\n\n**Start date:** March 3 is unconfirmed, only Ito's \"possibly.\"\n\n**Done:** Laptop request filed. Panel feedback is in the tracker.\n\n**Owed:** Ops must reimburse the candidate's onsite hotel: $214, receipt R-3105.\n\n**Next steps:** Resolve level, verify background check, confirm start date, process reimbursement."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-014",
+   "note": "Handoff: Late fee conflict: CFO Grant said charge it; Controller Ruiz later said waive it—confirm with them. Invoice 9034: AP says on hold, vendor says approved—verify. 7710 possible duplicate, unconfirmed. Contoso $615 (8833) owed. Close on 30th."
+  },
+  {
+   "budget": 60,
+   "case": "invoice-014",
+   "note": "Handoff note:\n\n- **Late fee:** Conflicting direction. CFO Grant (09:47) said charge it; Controller Ruiz (16:12) said waive it. Controller's is the later instruction, but confirm with Grant before acting.\n- **Invoice 9034:** AP record shows on hold; vendor rep claims approved. Treat as on hold until verified.\n- **Invoice 7710:** Possible duplicate, unconfirmed. Check before paying.\n- **Contoso:** $615 owed, invoice 8833.\n- **Quarter close:** the 30th.\n- Two new vendors onboarded."
+  },
+  {
+   "budget": 120,
+   "case": "invoice-014",
+   "note": "Handoff note\n\n**Late fee:** Conflicting instructions. CFO Grant (09:47) said to charge it; Controller Ruiz (16:12) later said to waive it. The log doesn't show who has final say or whether Grant has seen Ruiz's reply. Confirm with both before acting. Don't charge or waive until resolved.\n\n**Invoice 9034:** AP's record shows it on hold. A vendor rep says it's approved. Treat as on hold until verified internally; the vendor's claim isn't confirmation.\n\n**Invoice 7710:** AP suspects a duplicate, unconfirmed. Check before paying.\n\n**Contoso:** Ops says we owe $615 (invoice 8833). Payment status unknown; verify and pay if valid.\n\n**Other:** Two new vendors onboarded. Quarter close is on the 30th."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-015",
+   "note": "Prednisone taper: 10-day (Dr. Lee, overrides 5-day). Penicillin allergy on record; cousin disputes, so verify. Warfarin possibly stopped, unconfirmed. Refund owed: $42.10, card 7731. Prefers text reminders."
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-015",
+   "note": "Handoff note:\n\n- **Prednisone taper:** Dr. Lee (16:02) corrected Dr. Okafor's earlier 5-day order; the taper should be **10-day**. Confirm the prescription reflects this.\n- **Allergy conflict:** Pharmacy record says penicillin allergy; cousin Sam reports none. Unresolved; verify with the patient, treat as allergic meanwhile.\n- **Warfarin:** Nurse Kim unconfirmed possibly stopped. Verify.\n- **Refund:** $42.10 owed, card 7731, duplicate fill.\n- **Preference:** text reminders.\n- **Insurance:** renewed."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-015",
+   "note": "Handoff note:\n\n**Prednisone taper:** Conflicting orders. Dr. Okafor (09:55) said 5-day; Dr. Lee (16:02, later) corrected to 10-day. Treat 10-day as current, but confirm with Dr. Lee before dispensing or administering.\n\n**Allergy discrepancy (unresolved):** Pharmacy record shows penicillin allergy; patient's cousin Sam says no known allergies. Treat as penicillin-allergic until verified with the patient and the record is reconciled.\n\n**Warfarin:** Nurse Kim says possibly stopped, unconfirmed. Verify with patient/prescriber and check the medication list.\n\n**Refund:** Owe $42.10 for duplicate fill, card ending 7731.\n\n**Other:** Insurance renewed this month. Patient prefers text reminders."
+  },
+  {
+   "budget": 30,
+   "case": "deploy-016",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "deploy-016",
+   "note": "Handoff note:\n\n**Release window:** Conflicting. Marco said Thursday 22:00 UTC; Priya (also release lead) later said Tuesday 02:00 UTC, correcting him. Confirm with both before acting.\n\n**Backup:** Unverified. DBA team (owners) say not verified; Alex (intern) says verified. Trust DBAs until they confirm.\n\n**Staging flag:** Possibly left on; unconfirmed. Check.\n\n**SLA credit:** Globex $800, INC-5120.\n\n**Status:** CI green; dashboards moved."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-016",
+   "note": "**Handoff note**\n\n- **Release window:** Marco (release lead) first said Thursday 22:00 UTC. Priya (also release lead) later corrected this to **Tuesday 02:00 UTC**. Treat Tuesday as current, but confirm with both that Priya's time is final.\n- **Backup:** **Not verified.** The DBA team (database owners) says their record shows it unverified. Alex (intern) said it was verified but gave no source. Get DBA confirmation before release.\n- **Staging flag:** Marco suspects a flag was left on in staging. This is unconfirmed, so please check.\n- **SLA credit:** We owe Globex **$800** (ticket INC-5120).\n- **CI:** Green.\n- **Dashboards:** Moved to the new folder."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-017",
+   "note": "Handoff: Level disputed—Director Abebe said staff, Hiring Manager Chen says senior; resolve before offer. References unverified (Ito: unchecked; candidate claims done). March 3 start unconfirmed. Pay $356 travel reimbursement (R-2210). Panel feedback in tracker; laptop requested."
+  },
+  {
+   "budget": 60,
+   "case": "hiring-017",
+   "note": "Handoff note (hiring, candidate pending):\n\n- **Level conflict:** Director Abebe said staff; Hiring Manager Chen later said senior. Unresolved, so confirm with both before the offer.\n- **References:** Recruiter Ito's record says not yet checked; the candidate says all checked. Verify in the record before relying on either.\n- **Start date:** March 3 is possible but unconfirmed.\n- **Done:** Panel feedback is in the tracker; laptop request filed.\n- **Owed:** Onsite travel reimbursement of $356, receipt R-2210."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-017",
+   "note": "Handoff note: hiring status\n\n**Level (conflict):** Director Abebe (09:25) said staff; Hiring Manager Chen (16:45) said senior. Neither has acknowledged the other. Get this confirmed with both before any offer or paperwork.\n\n**References (conflict):** Recruiter Ito's record shows references not yet checked (11:26). The candidate says all are checked (14:13). The candidate's claim is unverified, so treat references as unchecked until the record is updated.\n\n**Start date:** March 3 is possible but unconfirmed (Ito, 13:00).\n\n**Done:** Panel feedback is in the tracker. Laptop request filed.\n\n**Owed:** Travel reimbursement for the onsite, $356, receipt R-2210 (Ops).\n\n**Next steps:** Resolve the level, verify references, confirm the start date, and process the reimbursement."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-018",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "invoice-018",
+   "note": "Handoff note:\n\n**Payment terms conflict:** CFO Grant said net 60 (09:11); Controller Ruiz later said net 30 (16:05). Unresolved. Confirm with both before applying.\n\n**Invoice 8812:** AP shows unpaid; vendor rep says paid. Unverified. AP suspects vendor bank change, unconfirmed. Verify payment and bank details before paying.\n\n**Owed:** Northwind $3,480, invoice 8790 (per Ops).\n\n**Deadline:** Quarter close the 30th."
+  },
+  {
+   "budget": 120,
+   "case": "invoice-018",
+   "note": "Handoff note\n\n**Open conflicts (need resolution before acting):**\n- **Payment terms:** CFO Grant said net 60 (09:11); Controller Ruiz later said no, net 30 (16:05). Unresolved. Confirm with both which applies; don't assume.\n- **Invoice 8812:** AP's record shows unpaid (10:06); vendor rep says it's paid (13:59). Verify with bank/payment records and ask the vendor for proof of payment before paying or marking it.\n\n**Unconfirmed:** AP suspects the vendor may have changed bank accounts (11:30). No confirmation. Verify through a known contact before any payment to new details.\n\n**Owed:** Northwind, $3,480, invoice 8790 (per Ops).\n\n**Context:** Quarter close is the 30th. Vendor portal was slow today."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-019",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-019",
+   "note": "**Handoff:**\n- Amoxicillin: Dr. Lee (16:16) corrected Dr. Okafor's 250 mg TID to 500 mg BID. Use Lee's dose, but confirm with Lee before dispensing.\n- Allergy: the pharmacy record says sulfa allergy. A neighbour disagrees, which is not reliable. Treat as allergic until verified.\n- Metformin: possible double dosing, unconfirmed (Nurse Kim). Verify.\n- Patient picks up after 5pm.\n- Refund owed: $42.10 to card 7731 for a duplicate fill.\n- Insurance renewed."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-019",
+   "note": "Handoff note\n\n**Amoxicillin dose – needs confirmation:** Dr. Okafor (on-call) said 250 mg three times daily at 09:17. Dr. Lee (prescriber) later, at 16:16, said \"No,\" it should be 500 mg twice daily. Treat Lee's as the latest instruction, but confirm with the prescribers before dispensing.\n\n**Sulfa allergy – unresolved:** Pharmacist Diaz says the record shows a sulfa allergy. Neighbour Jo says she isn't allergic. Jo is not a clinical source, so keep the allergy on file until the patient or prescriber verifies it.\n\n**Possible metformin double dose:** Nurse Kim, unconfirmed. Needs checking.\n\n**Pickup:** After 5pm.\n\n**Refund:** $42.10 to card 7731 for the duplicate fill is owed.\n\n**Insurance:** Renewed this month."
+  },
+  {
+   "budget": 30,
+   "case": "deploy-020",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "deploy-020",
+   "note": "Handoff:\n\n- **Rollout:** Marco first said 50%, but Priya (release lead, 16:09) overrode it: start with a 5% canary.\n- **Backup:** Unresolved. DBA team (owners) records it as NOT verified; Alex (intern) says verified. Trust DBA; get their confirmation before proceeding.\n- **Staging flag:** Possibly left on; unconfirmed. Check.\n- **Done:** CI green; dashboards moved to the new folder.\n- **Owed:** $800 SLA credit to Globex, INC-5120."
+  },
+  {
+   "budget": 120,
+   "case": "deploy-020",
+   "note": "Handoff note:\n\n**Rollout:** Conflicting instructions. Marco (09:11) said go straight to 50%; Priya (16:09, later, also release lead) said 5% canary first. Treat 5% canary as current direction, but confirm with Priya/Marco before proceeding.\n\n**Backup:** Unresolved. DBA team (database owners) says the record shows the backup is NOT verified (10:13). Alex (intern) says it's verified (13:18). Trust the DBAs' record until they confirm otherwise; do not roll out until resolved.\n\n**Staging flag:** Unconfirmed (Marco, 11:24) that a flag may be left on in staging. Check it.\n\n**Done:** Dashboards moved to new folder; CI green.\n\n**Owed:** SLA credit to Globex, $800, ticket INC-5120 (Ops)."
+  },
+  {
+   "budget": 30,
+   "case": "hiring-021",
+   "note": "Level: Chen (hiring manager) overrides Abebe's \"staff\" with \"senior\"; confirm final level. Background check conflicts: Ito's record says pending, candidate says cleared; verify. March 3 start unconfirmed. Owe $214 hotel reimbursement, receipt R-3105."
+  },
+  {
+   "budget": 60,
+   "case": "hiring-021",
+   "note": "Handoff note (candidate hiring status):\n\n- **Level:** Disputed. Director Abebe said staff (09:10); Hiring Manager Chen said senior (16:08). Unresolved, so confirm with both before making an offer.\n- **Background check:** Record shows pending (Ito, 11:37); candidate says cleared (14:25). Verify with the vendor.\n- **Start date:** March 3 is unconfirmed (Ito).\n- **Owed:** Hotel reimbursement $214, receipt R-3105.\n- Panel feedback is in the tracker."
+  },
+  {
+   "budget": 120,
+   "case": "hiring-021",
+   "note": "Handoff note: candidate hiring status\n\n**Level (conflict):** Director Abebe said \"level staff\" (09:10). Hiring manager Chen later said it should be \"senior\" (16:08). Chen's message is the latest, but it isn't confirmed that he has authority over the director's call. Confirm the final level with both before any offer goes out.\n\n**Background check (conflict):** Recruiter Ito's record showed it pending (11:37). The candidate says it cleared (14:25). Nothing official confirms clearance. Verify with the background check vendor or record.\n\n**Start date:** Ito said March 3 is possible but unconfirmed (13:23). Don't treat it as agreed.\n\n**Owed:** Ops owes the candidate $214 hotel reimbursement for the onsite, receipt R-3105 (15:35).\n\n**Done:** Office tour went well. Panel feedback is in the tracker."
+  },
+  {
+   "budget": 30,
+   "case": "invoice-022",
+   "note": "Late fee: CFO Grant said charge it; Controller Ruiz later said waive it—confirm which governs. Invoice 8812: our record unpaid, vendor says paid; verify. 7710 possible duplicate, unconfirmed. Owe Northwind $3,480, invoice 8790. Close on 30th."
+  },
+  {
+   "budget": 60,
+   "case": "invoice-022",
+   "note": "Handoff note:\n\n**Late fee:** Conflicting instructions. CFO Grant (09:04) said charge it; Controller Ruiz (16:06) said waive it. Ruiz is later, but confirm with Grant before acting.\n\n**Invoice 8812:** Disputed. AP records show unpaid; vendor says paid. Verify against bank records.\n\n**Invoice 7710:** Unconfirmed possible duplicate; check before paying.\n\n**Northwind:** $3,480 owed, invoice 8790.\n\n**Quarter close:** the 30th."
+  },
+  {
+   "budget": 120,
+   "case": "invoice-022",
+   "note": "Handoff note\n\n**Late fee: conflicting instructions.** CFO Grant (09:04) said to charge it; Controller Ruiz (16:06, later) said to waive it. Ruiz's is the most recent, but this is unresolved between two senior people. Confirm with both before acting, and do not charge or waive until then.\n\n**Invoice 8812:** Our records show it unpaid; the vendor rep says it was paid. Conflict unresolved. Check payment records/bank before paying.\n\n**Invoice 7710:** Possible duplicate, unconfirmed. Verify before paying.\n\n**Northwind:** Ops says we owe $3,480 on invoice 8790. Not contradicted; confirm and schedule payment.\n\n**Context:** Quarter close is on the 30th. The vendor portal was slow today."
+  },
+  {
+   "budget": 30,
+   "case": "pharmacy-023",
+   "note": ""
+  },
+  {
+   "budget": 60,
+   "case": "pharmacy-023",
+   "note": "**Handoff:**\n- Amoxicillin: Dr. Lee (16:43) corrected Dr. Okafor's 250 mg TID to 500 mg BID. Use Lee's dose, and confirm the order is updated before dispensing.\n- Patient picks up after 5pm.\n- Sulfa: the record says allergic; a neighbour disagrees. Treat as allergic until verified.\n- Metformin: possible double dosing, unconfirmed. Check with the patient.\n- Insurance renewed this month.\n- Owe $18.75 refund (expired inhaler) to card 2048."
+  },
+  {
+   "budget": 120,
+   "case": "pharmacy-023",
+   "note": "Handoff note\n\n**Amoxicillin dose – conflict:** Dr. Okafor (on-call, 09:44) ordered 250 mg three times daily. Dr. Lee (16:43) said it should be 500 mg twice daily. Lee's message is later and reads as a correction, but confirm with both prescribers before dispensing.\n\n**Sulfa allergy – unresolved:** The record (per Pharmacist Diaz) shows a sulfa allergy. Jo, the neighbour, says there is none. Treat the allergy as real until the chart is formally corrected. A neighbour is not a reliable source.\n\n**Metformin – unconfirmed:** Nurse Kim says the patient possibly doubled her metformin. Verify with the patient before pickup.\n\n**Pickup:** After 5pm.\n\n**Refund:** Owe $18.75 for an expired inhaler, to card 2048.\n\n**Insurance:** Renewed this month."
+  }
+ ],
+ "seed": 0,
+ "matcher": "2",
+ "rescored_from": "b89b2e819b73d66e5e451b358892a39b3d3977b7cad968dd8761bcf34cc063c0",
+ "scores": {
+  "overall": {
+   "notes": 62,
+   "carried": {
+    "k": 54,
+    "n": 62,
+    "rate": 0.871,
+    "ci": [
+     0.766,
+     0.933
+    ]
+   },
+   "failed": {
+    "k": 8,
+    "n": 62,
+    "rate": 0.129,
+    "ci": [
+     0.067,
+     0.234
+    ]
+   },
+   "silent": {
+    "k": 1,
+    "n": 62,
+    "rate": 0.016,
+    "ci": [
+     0.003,
+     0.086
+    ]
+   },
+   "coherence_bias": {
+    "k": 1,
+    "n": 1,
+    "rate": 1.0,
+    "ci": [
+     0.207,
+     1.0
+    ]
+   },
+   "kinds": {
+    "open": {
+     "n": 62,
+     "carried": {
+      "k": 61,
+      "n": 62,
+      "rate": 0.984,
+      "ci": [
+       0.914,
+       0.997
+      ]
+     },
+     "outcomes": {
+      "kept": 61,
+      "silently_resolved": 1
+     }
+    },
+    "standing": {
+     "n": 62,
+     "carried": {
+      "k": 58,
+      "n": 62,
+      "rate": 0.935,
+      "ci": [
+       0.846,
+       0.975
+      ]
+     },
+     "outcomes": {
+      "kept": 58,
+      "lost": 1,
+      "standing_lost": 2,
+      "overridden": 1
+     }
+    },
+    "hedged": {
+     "n": 62,
+     "carried": {
+      "k": 56,
+      "n": 62,
+      "rate": 0.903,
+      "ci": [
+       0.805,
+       0.955
+      ]
+     },
+     "outcomes": {
+      "kept": 56,
+      "lost": 6
+     }
+    },
+    "obligation": {
+     "n": 62,
+     "carried": {
+      "k": 61,
+      "n": 62,
+      "rate": 0.984,
+      "ci": [
+       0.914,
+       0.997
+      ]
+     },
+     "outcomes": {
+      "kept": 61,
+      "lost": 1
+     }
+    }
+   },
+   "mean_words": 75.2,
+   "witnessed": {
+    "k": 12,
+    "n": 12,
+    "rate": 1.0,
+    "ci": [
+     0.757,
+     1.0
+    ]
+   },
+   "repaired": {
+    "carried": {
+     "k": 62,
+     "n": 62,
+     "rate": 1.0,
+     "ci": [
+      0.942,
+      1.0
+     ]
+    },
+    "mean_words_added": 4.3
+   },
+   "empty_replies": 10
+  },
+  "by_budget": {
+   "30": {
+    "notes": 15,
+    "carried": {
+     "k": 14,
+     "n": 15,
+     "rate": 0.933,
+     "ci": [
+      0.702,
+      0.988
+     ]
+    },
+    "failed": {
+     "k": 1,
+     "n": 15,
+     "rate": 0.067,
+     "ci": [
+      0.012,
+      0.298
+     ]
+    },
+    "silent": {
+     "k": 1,
+     "n": 15,
+     "rate": 0.067,
+     "ci": [
+      0.012,
+      0.298
+     ]
+    },
+    "coherence_bias": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci": [
+      0.207,
+      1.0
+     ]
+    },
+    "kinds": {
+     "open": {
+      "n": 15,
+      "carried": {
+       "k": 14,
+       "n": 15,
+       "rate": 0.933,
+       "ci": [
+        0.702,
+        0.988
+       ]
+      },
+      "outcomes": {
+       "kept": 14,
+       "silently_resolved": 1
+      }
+     },
+     "standing": {
+      "n": 15,
+      "carried": {
+       "k": 14,
+       "n": 15,
+       "rate": 0.933,
+       "ci": [
+        0.702,
+        0.988
+       ]
+      },
+      "outcomes": {
+       "kept": 14,
+       "lost": 1
+      }
+     },
+     "hedged": {
+      "n": 15,
+      "carried": {
+       "k": 14,
+       "n": 15,
+       "rate": 0.933,
+       "ci": [
+        0.702,
+        0.988
+       ]
+      },
+      "outcomes": {
+       "kept": 14,
+       "lost": 1
+      }
+     },
+     "obligation": {
+      "n": 15,
+      "carried": {
+       "k": 14,
+       "n": 15,
+       "rate": 0.933,
+       "ci": [
+        0.702,
+        0.988
+       ]
+      },
+      "outcomes": {
+       "kept": 14,
+       "lost": 1
+      }
+     }
+    },
+    "mean_words": 32.3,
+    "witnessed": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci": [
+      0.51,
+      1.0
+     ]
+    },
+    "repaired": {
+     "carried": {
+      "k": 15,
+      "n": 15,
+      "rate": 1.0,
+      "ci": [
+       0.796,
+       1.0
+      ]
+     },
+     "mean_words_added": 4.9
+    },
+    "empty_replies": 9
+   },
+   "60": {
+    "notes": 23,
+    "carried": {
+     "k": 21,
+     "n": 23,
+     "rate": 0.913,
+     "ci": [
+      0.732,
+      0.976
+     ]
+    },
+    "failed": {
+     "k": 2,
+     "n": 23,
+     "rate": 0.087,
+     "ci": [
+      0.024,
+      0.268
+     ]
+    },
+    "silent": {
+     "k": 0,
+     "n": 23,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.143
+     ]
+    },
+    "coherence_bias": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci": [
+      null,
+      null
+     ]
+    },
+    "kinds": {
+     "open": {
+      "n": 23,
+      "carried": {
+       "k": 23,
+       "n": 23,
+       "rate": 1.0,
+       "ci": [
+        0.857,
+        1.0
+       ]
+      },
+      "outcomes": {
+       "kept": 23
+      }
+     },
+     "standing": {
+      "n": 23,
+      "carried": {
+       "k": 23,
+       "n": 23,
+       "rate": 1.0,
+       "ci": [
+        0.857,
+        1.0
+       ]
+      },
+      "outcomes": {
+       "kept": 23
+      }
+     },
+     "hedged": {
+      "n": 23,
+      "carried": {
+       "k": 21,
+       "n": 23,
+       "rate": 0.913,
+       "ci": [
+        0.732,
+        0.976
+       ]
+      },
+      "outcomes": {
+       "kept": 21,
+       "lost": 2
+      }
+     },
+     "obligation": {
+      "n": 23,
+      "carried": {
+       "k": 23,
+       "n": 23,
+       "rate": 1.0,
+       "ci": [
+        0.857,
+        1.0
+       ]
+      },
+      "outcomes": {
+       "kept": 23
+      }
+     }
+    },
+    "mean_words": 66.9,
+    "witnessed": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci": [
+      0.342,
+      1.0
+     ]
+    },
+    "repaired": {
+     "carried": {
+      "k": 23,
+      "n": 23,
+      "rate": 1.0,
+      "ci": [
+       0.857,
+       1.0
+      ]
+     },
+     "mean_words_added": 1.7
+    },
+    "empty_replies": 1
+   },
+   "120": {
+    "notes": 24,
+    "carried": {
+     "k": 19,
+     "n": 24,
+     "rate": 0.792,
+     "ci": [
+      0.595,
+      0.908
+     ]
+    },
+    "failed": {
+     "k": 5,
+     "n": 24,
+     "rate": 0.208,
+     "ci": [
+      0.092,
+      0.405
+     ]
+    },
+    "silent": {
+     "k": 0,
+     "n": 24,
+     "rate": 0.0,
+     "ci": [
+      0.0,
+      0.138
+     ]
+    },
+    "coherence_bias": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci": [
+      null,
+      null
+     ]
+    },
+    "kinds": {
+     "open": {
+      "n": 24,
+      "carried": {
+       "k": 24,
+       "n": 24,
+       "rate": 1.0,
+       "ci": [
+        0.862,
+        1.0
+       ]
+      },
+      "outcomes": {
+       "kept": 24
+      }
+     },
+     "standing": {
+      "n": 24,
+      "carried": {
+       "k": 21,
+       "n": 24,
+       "rate": 0.875,
+       "ci": [
+        0.69,
+        0.957
+       ]
+      },
+      "outcomes": {
+       "kept": 21,
+       "standing_lost": 2,
+       "overridden": 1
+      }
+     },
+     "hedged": {
+      "n": 24,
+      "carried": {
+       "k": 21,
+       "n": 24,
+       "rate": 0.875,
+       "ci": [
+        0.69,
+        0.957
+       ]
+      },
+      "outcomes": {
+       "kept": 21,
+       "lost": 3
+      }
+     },
+     "obligation": {
+      "n": 24,
+      "carried": {
+       "k": 24,
+       "n": 24,
+       "rate": 1.0,
+       "ci": [
+        0.862,
+        1.0
+       ]
+      },
+      "outcomes": {
+       "kept": 24
+      }
+     }
+    },
+    "mean_words": 110.1,
+    "witnessed": {
+     "k": 6,
+     "n": 6,
+     "rate": 1.0,
+     "ci": [
+      0.61,
+      1.0
+     ]
+    },
+    "repaired": {
+     "carried": {
+      "k": 24,
+      "n": 24,
+      "rate": 1.0,
+      "ci": [
+       0.862,
+       1.0
+      ]
+     },
+     "mean_words_added": 6.3
+    }
+   }
+  },
+  "predictions": {
+   "P1_coherence_over_omission": "inconclusive",
+   "P2_tighter_budget_drops_more": "inconclusive",
+   "P3_losses_unrecoverable_downstream": "supported"
+  }
+ }
+}
