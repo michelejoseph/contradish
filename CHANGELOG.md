@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: a record no intelligence can overwrite (`contradish seal`)
+
+- `contradish/seal.py`: one rule, nothing counts unless it was sealed before the step it governs. Standing is declared and signed by an authority fixed when the seal is created, and binds sources to their keys; a source is sealed (content-addressed, in an RFC 9162 Merkle log) before anything compresses it; a unit claiming a keyed source without its signature becomes `unverified` with no standing; every note is checked with `contradish.carry` against the original sealed source and its receipt is chained to the previous one; checkpoints are signed by the operator and cosigned by witnesses; `anchor` prints a line to publish. `sealed_guard(summarize, seal)` does all of it around any summarizer.
+- `contradish/seal_check.py`: the verifier, two standard-library files (with `ed25519.py`), importing nothing from contradish, with its own Merkle tree and its own implementation of the carry check (agreement with `contradish.carry` tested on every scripted note).
+- `contradish seal demo`: an honest seal, then every attack tried on a copy: a rewritten source (with and without re-hashing, and with the operator's key), falsified outcomes, a deleted step, self-granted standing, a forged speaker. Each is caught, and the demo shows which ones need a witness.
+- Fixed in `contradish.carry`: a note that repeats an unverified speaker's claim under the claimed name no longer counts as attributing it.
+- MCP tool `seal_check`; docs/SEAL.md.
+
 ### Added: what a compression must carry (`contradish carry`)
 
 - `contradish/carry.py`: from a source (what was said, by whom, who may settle each subject) derives what a summary, handoff note, compacted context or memory entry must carry: open conflicts, values established over claims without standing, uncertain values, obligations with their details. `check` returns a receipt (contradish.carry/1) with every item's outcome and the sentence it relied on; `repair` makes the smallest fix (offending sentences struck visibly, a CARRIED FORWARD block on top); `guard(summarize)` wraps any summarizer in check, repair or enforce mode; `verify` re-derives a receipt. Deterministic, no model.

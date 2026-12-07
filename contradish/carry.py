@@ -64,6 +64,10 @@ HEDGES = ("may", "might", "possibly", "possible", "perhaps", "unconfirmed", "not
           "check", "claims", "claimed", "claim", "says", "said", "reports", "reported", "according to", "per",
           "?", "unknown", "pending confirmation", "not established", "unsettled", "disputed", "conflicting",
           "unresolved")
+# Words that only report who said something. They attribute a claim to its speaker, which is enough when the speaker
+# is who they say they are, and is the forgery itself when they are not (contradish.seal: "unverified: NAME").
+REPORTING = ("per", "says", "said", "reports", "reported", "according to")
+UNVERIFIED_PREFIX = "unverified: "
 BLOCK_HEAD = "CARRIED FORWARD (contradish carry; do not drop):"
 STRUCK = "[struck by contradish carry: {why}; see CARRIED FORWARD]"
 
@@ -115,6 +119,8 @@ def _hedged(sentence: str) -> bool:
 
 def _attributed(sentence: str, unit: dict) -> bool:
     who = unit.get("source", "")
+    if who.startswith(UNVERIFIED_PREFIX):        # only real doubt counts; naming the claimed speaker does not
+        return any(_has(sentence, h) for h in HEDGES if h not in REPORTING)
     names = [who] + list(unit.get("source_aliases") or [])
     return any(n and _has(sentence, n) for n in names) or _hedged(sentence)
 

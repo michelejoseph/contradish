@@ -42,6 +42,17 @@ from contradish.carry import guard
 safe_summarize = guard(summarize)              # any summarizer; returns the note and a receipt, repaired if needed
 ```
 
+And so that no intelligence, however capable, can overwrite the record afterwards, a **seal** anchors each step in
+three things capability cannot produce: a proof, a commitment already published, and the signature of whoever holds
+the right to decide. The source is sealed before anything compresses it; who may decide is signed; each summary is
+checked against the original and chained to the one before; witnesses cosign the history. A rewritten source, a
+falsified receipt, a deleted step, a forged speaker or a self-granted authority is caught by a checker of two files
+that shares no code with contradish ([docs/SEAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SEAL.md)):
+
+```bash
+contradish seal demo                           # offline: every way to overwrite the record, tried; each caught
+```
+
 The right answer always comes from your own written declaration of who may decide what, so there is no AI judge,
 and every result can be re-derived.
 

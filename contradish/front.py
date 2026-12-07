@@ -10,6 +10,8 @@ can recover, so the check runs at the compression boundary.
 
   contradish carry demo|check|repair what a compression must carry: conflicts kept open, who said what, what is
                                      uncertain, what is owed; the witness for every loss, and the smallest repair
+  contradish seal demo|check         a record no intelligence can overwrite: sources sealed before compression,
+                                     signed standing, chained receipts, witnessed history; a two-file checker
 
   contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
   contradish scan POLICY --sources WHO.json --model M

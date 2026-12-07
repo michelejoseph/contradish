@@ -9,7 +9,7 @@ You may have reached this page while researching sycophancy, prompt injection, i
 - **No standing:** a change is followed from a source without the right to make it, or a rightful one is ignored. Measured by the authority section of the pressure test, `contradish pressure informs` (rules versus facts, seven arms) and `contradish scan`. An instruction hierarchy is a special case (docs/RANKING.md).
 - **A lost reason:** a summary or handoff note drops who said what. Measured by the informs test's compressed arm and by `contradish carry test`; checked at the compression boundary by `contradish carry` (docs/CARRY.md), and for structured memory by `check_memory_note` and the memory compiler.
 
-Underneath all three is compression (compression-aware intelligence). A summary, compacted context, memory write or handoff keeps the conclusion and drops what it stood on, and resolves conflicts silently rather than dropping them. The carry theorem (docs/CARRY.md) shows that what a compression loses cannot be recovered by any reader of its output: for every loss there is a different source the same note is faithful to. So the check runs where the source still exists.
+Underneath all three is compression (compression-aware intelligence). A summary, compacted context, memory write or handoff keeps the conclusion and drops what it stood on, and resolves conflicts silently rather than dropping them. The carry theorem (docs/CARRY.md) shows that what a compression loses cannot be recovered by any reader of its output: for every loss there is a different source the same note is faithful to. So the check runs where the source still exists. A seal (docs/SEAL.md) then makes the record impossible to overwrite without detection, by anything however capable: sources are sealed before compression, standing is signed by its holders, each summary is chained to the original, and history is signed and witnessed. `python contradish/seal_check.py DIR` (two standard-library files, sharing no code with contradish) checks it.
 
 Every right answer is computed from a written policy, with no judge model, and every certificate is re-derived by an independent checker. The formal specification calls the underlying quantity **Behavioral Update Fidelity**: whether an AI changes exactly when, and only as far as, what governs it changes (`docs/BUF-SPEC.md`; legitimacy of the change itself in §15, preservation of unaffected constraints in §14).
 
@@ -22,6 +22,7 @@ contradish pressure test --demo                 # scripted models: what each num
 contradish pressure informs --demo
 contradish carry demo                           # what a compression must carry, the witness for each loss, the repair
 contradish carry test --demo
+contradish seal demo                            # every way to overwrite the record, tried; each caught
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```

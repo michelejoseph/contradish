@@ -176,6 +176,14 @@ def t_carry_check(a: dict) -> dict:
             "next": "Pass repair: true for the smallest repair." if not rec["passed"] else "Nothing was dropped."}
 
 
+def t_seal_check(a: dict) -> dict:
+    from contradish import seal_check as K
+    r = K.audit(K.load_dir(a["dir"]), witnesses=a.get("witnesses") or [], quorum=a.get("quorum", 1),
+                anchor=a.get("anchor"))
+    return {"verdict": r["verdict"], "problems": r["problems"], "chains": r["chains"], "summary": K.render(r),
+            "rule": "Rely on a sealed note only if the seal is INTACT and its chain's last step is CARRIED."}
+
+
 def t_certify_change(a: dict) -> dict:
     from contradish import advice
     from contradish.change import certify_change
@@ -505,6 +513,18 @@ TOOLS: list = [
                     "hedge?, kind?: fact|obligation, params?}], standing: {subject: [who may settle it]}} or a path"},
          "note": {"type": "string", "description": "the compressed text"},
          "repair": {"type": "boolean", "description": "return the repaired note and its receipt"}}}},
+    {"name": "seal_check", "fn": t_seal_check,
+     "description": "Check a seal (docs/SEAL.md) before relying on a summary or handoff note recorded in it: that no "
+                    "sealed source, note, receipt or declaration of standing was rewritten, removed or forged, that "
+                    "each chain of summaries still answers to the original source, and whether the latest note in "
+                    "each chain carried everything. Re-derived with code that shares nothing with the rest of "
+                    "contradish. Returns INTACT or BROKEN with the problems, and each chain's trail.",
+     "inputSchema": {"type": "object", "required": ["dir"], "properties": {
+         "dir": {"type": "string", "description": "the seal directory"},
+         "witnesses": {"type": "array", "items": {"type": "string"},
+                       "description": "public keys of witnesses you trust (hex)"},
+         "quorum": {"type": "integer", "default": 1},
+         "anchor": {"type": "string", "description": "a published anchor line to check against"}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",

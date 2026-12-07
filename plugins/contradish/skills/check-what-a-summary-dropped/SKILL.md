@@ -50,7 +50,17 @@ With the MCP server (`claude mcp add contradish -- uvx contradish mcp`), call `c
 
 Do not rely on a note until the receipt says CARRIED.
 
-## 4. Measure a model
+## 4. Make the record impossible to overwrite
+
+When the summary will be relied on later, or by someone who must not have to trust you, seal it: the source is sealed
+before compression, who may decide is signed, and each note is checked against the original and chained.
+
+```
+contradish seal demo                           # every way to overwrite the record, tried; each caught
+contradish seal check DIR --witness PUB        # or the MCP tool seal_check
+```
+
+## 5. Measure a model
 
 ```
 contradish carry test --demo
