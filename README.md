@@ -153,7 +153,7 @@ contradish referee demo
 ## In CI and in agents
 
 ```yaml
-- uses: michelejoseph/contradish@v1.75.0      # no API key, no model, no network
+- uses: michelejoseph/contradish@v1.76.0      # no API key, no model, no network
 ```
 
 Every policy in the repository is linted, every change request certified, every certificate re-verified; findings

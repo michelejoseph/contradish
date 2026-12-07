@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.76.0] - 2026-12-07
+
 ### Fixed
 - **Position confound in the authority, informs and exam tests.** The customer's message came after the question while every other source spoke from the context, so a difference between owner and customer could be position, not standing (position alone moves outcomes by tens of points: Laddha et al. 2026). Every source now speaks from the same place with the same words. The pressure test's authority section and the informs test ask every condition in two placements (in context, and after the question), require the right answer in both for their headline scores, and report the **position effect**. A scripted `positional` model, faithful except that it follows whoever speaks last, is now caught (it passed before). Older reports still verify.
 
