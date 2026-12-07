@@ -11,8 +11,16 @@ contradish seal -- a record no intelligence can overwrite (docs/SEAL.md).
                                                          check a note against the sealed source and seal the receipt
   contradish seal cosign DIR --key WITNESS.key           a witness cosigns the latest checkpoint
   contradish seal anchor DIR                             the line to publish where others keep copies
-  contradish seal check DIR [--witness PUB ...] [--anchor LINE]
+  contradish seal check DIR|URL [--witness PUB ...] [--anchor LINE]
                                                          seal_check.py: shares no code with contradish
+
+  The public record (docs/RECORD.md):
+  contradish seal witness URL|DIR --key WITNESS.key      check the record, check it extends what you cosigned last
+                                                         time, cosign; prints the cosignature to send
+  contradish seal accept DIR COSIGNATURE.json|-          add a witness's cosignature (checked first)
+  contradish seal add DIR FILE --label L                 seal a piece of evidence as it stands now
+  contradish seal tick DIR [--date YYYY-MM-DD]           the daily entry and anchor line (run by a schedule)
+  contradish seal init-record DIR --key OPERATOR.key     create a public record whose key is kept as a secret
 """
 
 from __future__ import annotations
@@ -61,6 +69,23 @@ def register(sub) -> None:
     ck.add_argument("--quorum", type=int, default=1)
     ck.add_argument("--anchor", default=None)
     ck.add_argument("--json", action="store_true")
+    w = s.add_parser("witness")
+    w.add_argument("source", help="the record's URL (e.g. raw GitHub files) or a local directory")
+    w.add_argument("--key", required=True, help="your witness secret key file (contradish seal keys NAME)")
+    w.add_argument("--state", default=None, help="where to remember what you cosigned (default: next to the key)")
+    ac = s.add_parser("accept")
+    ac.add_argument("dir")
+    ac.add_argument("cosignature")
+    ad = s.add_parser("add")
+    ad.add_argument("dir")
+    ad.add_argument("file")
+    ad.add_argument("--label", required=True)
+    tk = s.add_parser("tick")
+    tk.add_argument("dir")
+    tk.add_argument("--date", default=None)
+    ir = s.add_parser("init-record")
+    ir.add_argument("dir")
+    ir.add_argument("--key", required=True)
 
 
 def _key(path: str) -> str:
@@ -71,6 +96,14 @@ def dispatch(args) -> bool:
     if getattr(args, "command", None) != "seal":
         return False
     from contradish import seal as S
+    try:
+        return _dispatch(args, S)
+    except S.SealError as e:
+        print(f"refused: {e}", file=sys.stderr)
+        sys.exit(2)
+
+
+def _dispatch(args, S) -> bool:
     cmd = getattr(args, "seal_cmd", None)
     if cmd in (None, "demo"):
         from contradish import seal_demo as D
@@ -130,9 +163,51 @@ def dispatch(args) -> bool:
     if cmd == "anchor":
         print(S.anchor(S.Seal(args.dir)))
         return True
+    if cmd == "witness":
+        from contradish import seal_witness as W
+        out = W.witness(args.source, _key(args.key), args.state or W.default_state(args.key))
+        if out["verdict"] == "COSIGNED":
+            print(json.dumps(out["cosignature"], sort_keys=True))
+            print(f"cosigned {out['size']} entries (daily record {out.get('first_tick')} to {out.get('last_tick')}). "
+                  f"Send the line above to the operator: a pull request adding it to record/cosignatures.jsonl.",
+                  file=sys.stderr)
+            return True
+        print("REFUSED: " + "; ".join(out["problems"]), file=sys.stderr)
+        sys.exit(1)
+    if cmd == "accept":
+        raw = sys.stdin.read() if args.cosignature == "-" else (
+            open(args.cosignature, encoding="utf-8").read() if not args.cosignature.lstrip().startswith("{")
+            else args.cosignature)
+        seal = S.Seal(args.dir)
+        for line in raw.splitlines():
+            if line.strip():
+                c = seal.accept_cosignature(json.loads(line))
+                print(f"accepted: witness {c['witness'][:16]}... cosigned size {c['size']}")
+        return True
+    if cmd == "add":
+        with open(args.file, encoding="utf-8") as f:
+            text = f.read()
+        try:
+            content = json.loads(text)
+        except ValueError:
+            content = text
+        e = S.Seal(args.dir).seal_evidence(args.label, content, about={"file": args.file.split("/")[-1]})
+        print(f"sealed {args.label!r} at entry {e['index']}")
+        return True
+    if cmd == "tick":
+        from contradish import record as R
+        out = R.daily(args.dir, args.date)
+        print(out["anchor"])
+        return True
+    if cmd == "init-record":
+        from contradish import record as R
+        seal = R.init(args.dir, _key(args.key))
+        print(f"public record {seal.meta['seal_id']} created in {args.dir}. Keep {args.key} as a secret "
+              f"(CONTRADISH_RECORD_KEY); never commit it.")
+        return True
     if cmd == "check":
         from contradish import seal_check as K
-        r = K.audit(K.load_dir(args.dir), witnesses=args.witness, quorum=args.quorum, anchor=args.anchor)
+        r = K.audit(K.load(args.dir), witnesses=args.witness, quorum=args.quorum, anchor=args.anchor)
         print(json.dumps(r, indent=1) if args.json else K.render(r))
         sys.exit(0 if r["verdict"] == "INTACT" else 1)
     return True

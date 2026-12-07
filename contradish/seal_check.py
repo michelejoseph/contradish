@@ -6,7 +6,7 @@ ed25519.py (RFC 8032, standard library only), loaded by path; the Merkle tree is
 written again here, from docs/CARRY.md, so a bug in contradish.carry cannot vouch for itself. Copy the two files
 anywhere and run:
 
-    python seal_check.py SEAL_DIR [--witness KEY_HEX ...] [--quorum N] [--anchor "contradish.seal/1 ..."] [--json]
+    python seal_check.py SEAL_DIR_OR_URL [--witness KEY_HEX ...] [--quorum N] [--anchor "contradish.seal/1 ..."] [--json]
 
 INTACT only if all of these hold:
   history     every checkpoint is signed by the seal's operator key and its root is the Merkle root of the first
@@ -291,7 +291,7 @@ def audit(b, witnesses=(), quorum=1, anchor=None):
             if n > len(entries) or mth(hashes[:n]).hex() != r:
                 probs.append("the published anchor (size %d) is not part of this history" % n)
     ref = {leaf_hash(e).hex(): e for e in entries}
-    chains, last = {}, {}
+    chains, last, last_tick = {}, {}, None
     for i, e in enumerate(entries):
         if e.get("index") != i:
             probs.append("entry %d: its index says %s (entries were reordered or removed)" % (i, e.get("index")))
@@ -312,6 +312,11 @@ def audit(b, witnesses=(), quorum=1, anchor=None):
             st = ref.get(body.get("standing_ref"))
             if st is None or st["index"] >= i or st["kind"] != "standing":
                 probs.append("entry %d: the source does not name an earlier sealed declaration of standing" % i)
+        elif e["kind"] == "tick":
+            if last_tick is not None and not body.get("date", "") > last_tick:
+                probs.append("entry %d: the daily tick for %s does not come after %s (backdated)"
+                             % (i, body.get("date"), last_tick))
+            last_tick = body.get("date", "")
         elif e["kind"] == "receipt":
             s = ref.get(body.get("source_ref"))
             if s is None or s["index"] >= i or s["kind"] != "source":
@@ -332,8 +337,50 @@ def audit(b, witnesses=(), quorum=1, anchor=None):
                 probs.append("entry %d: the recorded outcomes do not re-derive from the sealed note and source" % i)
             chains.setdefault(ch, []).append({"index": i, "passed": all(o == "kept" for _, o in again),
                                               "dropped": [x for x, o in again if o != "kept"]})
+    kinds = {}
+    for e in entries:
+        kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
     return {"verdict": "INTACT" if not probs else "BROKEN", "problems": probs, "entries": len(entries),
-            "chains": chains}
+            "chains": chains, "kinds": kinds, "first_tick": _first_tick(entries, objs), "last_tick": last_tick,
+            "witnessed_by": sorted({c["witness"] for c in b.get("cosignatures", []) if c.get("witness") in witnesses})}
+
+
+def _first_tick(entries, objs):
+    for e in entries:
+        if e["kind"] == "tick":
+            return (objs.get(e["digest"]) or {}).get("date")
+    return None
+
+
+def _get(url):
+    import urllib.request
+    with urllib.request.urlopen(url, timeout=60) as r:
+        return r.read().decode("utf-8")
+
+
+def load_url(base):
+    """The same bundle as load_dir, fetched from where the record is published (for example raw GitHub files)."""
+    base = base.rstrip("/") + "/"
+
+    def jl(n):
+        try:
+            return [json.loads(x) for x in _get(base + n).splitlines() if x.strip()]
+        except Exception:
+            return []
+    meta = json.loads(_get(base + "seal.json"))
+    entries = jl("entries.jsonl")
+    objs = {}
+    for e in entries:
+        try:
+            objs[e["digest"]] = json.loads(_get(base + "objects/" + e["digest"] + ".json"))
+        except Exception:
+            pass
+    return {"seal": meta, "entries": entries, "checkpoints": jl("checkpoints.jsonl"),
+            "cosignatures": jl("cosignatures.jsonl"), "objects": objs}
+
+
+def load(source):
+    return load_url(source) if source.startswith(("http://", "https://")) else load_dir(source)
 
 
 def load_dir(path):
@@ -358,6 +405,10 @@ def load_dir(path):
 
 def render(r):
     out = ["seal: " + r["verdict"] + " (%d entries)" % r["entries"]]
+    if r.get("first_tick"):
+        out.append("  daily record from %s to %s" % (r["first_tick"], r["last_tick"]))
+    if r.get("witnessed_by"):
+        out.append("  cosigned by %d witness(es) you trust" % len(r["witnessed_by"]))
     for ch, steps in r["chains"].items():
         trail = " -> ".join(("CARRIED" if s["passed"] else "DROPPED " + ",".join(s["dropped"])) for s in steps)
         out.append("  chain %s: %s" % (ch, trail))
@@ -383,7 +434,7 @@ def main(argv=None):
             anchor = a.pop(0)
         elif f == "--json":
             as_json = True
-    r = audit(load_dir(path), witnesses=wit, quorum=quorum, anchor=anchor)
+    r = audit(load(path), witnesses=wit, quorum=quorum, anchor=anchor)
     print(json.dumps(r, indent=1) if as_json else render(r))
     return 0 if r["verdict"] == "INTACT" else 1
 

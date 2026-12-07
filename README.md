@@ -53,6 +53,12 @@ that shares no code with contradish ([docs/SEAL.md](https://github.com/michelejo
 contradish seal demo                           # offline: every way to overwrite the record, tried; each caught
 ```
 
+The formats are an open specification ([docs/SPEC-seal-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-seal-1.md))
+with conformance vectors: build your own implementation and prove it compatible. What cannot be copied is history.
+The [public record](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md) gains a sealed entry every
+day and seals results as they stand, so none can be backdated or quietly withdrawn. Anyone can witness it in one
+command: `contradish seal witness <record URL> --key my-witness.key`.
+
 The right answer always comes from your own written declaration of who may decide what, so there is no AI judge,
 and every result can be re-derived.
 

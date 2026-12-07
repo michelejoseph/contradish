@@ -227,6 +227,41 @@ class Seal:
                              prev=None if prev is None else self.ref(prev))
         return note, entry, self.proof(entry)
 
+    def seal_evidence(self, label: str, content, about: Optional[dict] = None) -> dict:
+        """Seal a piece of evidence as it stands now (a model's report, a release's hashes, a dataset's manifest).
+        From this moment it cannot be changed, backdated or quietly withdrawn without the record showing it."""
+        body = {"kind": "evidence", "label": label, "content": content}
+        if about:
+            body["about"] = about
+        return self._append("evidence", body, label=label)
+
+    def tick(self, date: str, observed: Optional[dict] = None) -> dict:
+        """The record's daily entry. `observed`: values nobody could know in advance (a public randomness beacon,
+        the latest release's hashes), which prove the entry was not written BEFORE that day; publishing its anchor
+        proves it was not written AFTER. Dates strictly increase."""
+        last = self.latest("tick")
+        if last is not None and self.body(last)["date"] >= date:
+            raise SealError(f"the record already has a tick for {self.body(last)['date']}")
+        body = {"kind": "tick", "date": date, "observed": observed or {},
+                "previous_anchor": anchor(self)}
+        return self._append("tick", body, date=date)
+
+    def accept_cosignature(self, cosig: dict) -> dict:
+        """Add a witness's cosignature after checking it signs a checkpoint this record actually issued."""
+        match = [cp for cp in self.checkpoints if (cp["seal_id"], cp["size"], cp["root"]) ==
+                 (cosig.get("seal_id"), cosig.get("size"), cosig.get("root"))]
+        if not match:
+            raise SealError("that cosignature is for a checkpoint this record never issued")
+        msg = {"seal_id": cosig["seal_id"], "size": cosig["size"], "root": cosig["root"]}
+        try:
+            ok = ed25519.verify(bytes.fromhex(cosig["witness"]), P_COSIG + canon(msg), bytes.fromhex(cosig["signature"]))
+        except (KeyError, ValueError, TypeError):
+            ok = False
+        if not ok:
+            raise SealError("the cosignature does not verify under the witness key it names")
+        self.add_cosignature(cosig)
+        return cosig
+
     def proof(self, entry: dict) -> dict:
         cp = self.checkpoints[-1]
         return {"schema": SCHEMA + "/proof", "public_key": self.meta["public_key"], "leaf": entry,
