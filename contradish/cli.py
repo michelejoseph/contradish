@@ -3207,6 +3207,8 @@ examples:
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
     _cli_org.register(sub)
+    from contradish import cli_authority as _cli_authority
+    _cli_authority.register(sub)
     from contradish import cli_answers as _cli_answers
     _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4252,6 +4254,9 @@ examples:
         return
     from contradish import cli_org as _cli_org
     if _cli_org.dispatch(args):
+        return
+    from contradish import cli_authority as _cli_authority
+    if _cli_authority.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):
