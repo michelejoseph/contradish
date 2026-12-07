@@ -1,1 +1,2 @@
 {"date": "2026-12-07", "digest": "87ee2390bcd850a0dc260818ea152662ebe0fbd9c333d2563d518a1eecf13409", "index": 0, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T19:15:26+00:00"}
+{"digest": "7084428921ac7fc629f3b4da51d72678bac32f02b5850010918b04cb4b861764", "index": 1, "kind": "evidence", "label": "carry test: claude-sonnet-5-5", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T19:26:26+00:00"}
