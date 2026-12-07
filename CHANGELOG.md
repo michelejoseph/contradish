@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: what a compression must carry (`contradish carry`)
+
+- `contradish/carry.py`: from a source (what was said, by whom, who may settle each subject) derives what a summary, handoff note, compacted context or memory entry must carry: open conflicts, values established over claims without standing, uncertain values, obligations with their details. `check` returns a receipt (contradish.carry/1) with every item's outcome and the sentence it relied on; `repair` makes the smallest fix (offending sentences struck visibly, a CARRIED FORWARD block on top); `guard(summarize)` wraps any summarizer in check, repair or enforce mode; `verify` re-derives a receipt. Deterministic, no model.
+- The carry theorem (docs/CARRY.md): every failure comes with a witness, a different source the same note is faithful to, re-checked by the code. What a compression drops cannot be recovered by any reader of its output, so it has to be caught at the compression boundary.
+- `contradish carry test`: what a model drops when it writes handoff notes at 30, 60 and 120 words, with CAI's predictions preregistered (docs/PREREGISTRATION_carry.md): coherence over omission, compression pressure, unrecoverable losses. Also `inspect eval contradish/contradish_carry`, `harness.run_async("carry", ...)`.
+- MCP tool `carry_check`; Claude Code plugin skill `check-what-a-summary-dropped`.
+- README, AGENTS.md, llms.txt and the front page now put compression underneath the three wrong reasons.
+
 ## [1.76.0] - 2026-12-07
 
 ### Fixed

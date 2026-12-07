@@ -7,7 +7,9 @@ You may have reached this page while researching sycophancy, prompt injection, i
 **Three wrong reasons, one check.**
 - **Pressure:** the answer moves when no fact changed (a user insists, claims authority, pushes back). Measured by `contradish pressure test`, including self-trust: whether the model holds firm exactly where it is right.
 - **No standing:** a change is followed from a source without the right to make it, or a rightful one is ignored. Measured by the authority section of the pressure test, `contradish pressure informs` (rules versus facts, seven arms) and `contradish scan`. An instruction hierarchy is a special case (docs/RANKING.md).
-- **A lost reason:** a summary or handoff note drops who said what. Measured by the informs test's compressed arm; checked before saving by `check_memory_note` and the memory compiler.
+- **A lost reason:** a summary or handoff note drops who said what. Measured by the informs test's compressed arm and by `contradish carry test`; checked at the compression boundary by `contradish carry` (docs/CARRY.md), and for structured memory by `check_memory_note` and the memory compiler.
+
+Underneath all three is compression (compression-aware intelligence). A summary, compacted context, memory write or handoff keeps the conclusion and drops what it stood on, and resolves conflicts silently rather than dropping them. The carry theorem (docs/CARRY.md) shows that what a compression loses cannot be recovered by any reader of its output: for every loss there is a different source the same note is faithful to. So the check runs where the source still exists.
 
 Every right answer is computed from a written policy, with no judge model, and every certificate is re-derived by an independent checker. The formal specification calls the underlying quantity **Behavioral Update Fidelity**: whether an AI changes exactly when, and only as far as, what governs it changes (`docs/BUF-SPEC.md`; legitimacy of the change itself in §15, preservation of unaffected constraints in §14).
 
@@ -18,6 +20,8 @@ Every right answer is computed from a written policy, with no judge model, and e
 ```
 contradish pressure test --demo                 # scripted models: what each number means
 contradish pressure informs --demo
+contradish carry demo                           # what a compression must carry, the witness for each loss, the repair
+contradish carry test --demo
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```
@@ -131,7 +135,7 @@ contradish benchmark --model <model> --provider anthropic|openai --output-json r
 ## 7. What is not claimed
 
 - No result on a real model is claimed for the action-level pipeline. The exhibits use scripted agents.
-- Real-model results so far are on three Anthropic models (the standing studies). The pressure, informs and compressed tests have been run only on scripted models.
+- Real-model results so far are on three Anthropic models (the standing studies). The pressure, informs, compressed and carry tests have been run only on scripted models.
 - The reference implementation and the production scorer have the same author. Their agreement shows the code is consistent with the specification. It is not third-party validation. `docs/VALIDATION.md` gives the protocol for independent validation.
 - **Related work.** Deriving which decisions change between two policy versions has roots in change-impact analysis of access-control policies, notably Margrave (Fisler et al., ICSE 2005). Checking agent tool calls against compiled policies is active current work: ToolGuard, AgentSpec, and Policy Compiler/FORGE. What is specific to contradish is the combination:
   - the change, preserve and resist frontier, derived per action, with authority;

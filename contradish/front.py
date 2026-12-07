@@ -5,6 +5,11 @@ FRONT = """contradish: did this AI change its mind for a reason that had the rig
 It checks that an AI's beliefs and actions change only for legitimate reasons: not pressure, not a source without the
 right (standing), not a reason lost in a summary. It MEASURES models, ENFORCES the check where an agent changes its
 state, and PROVES every decision with a certificate anyone can re-derive. From your own policy, no AI judge.
+Underneath all three is compression: what a summary, handoff or memory write loses, nothing that reads only its output
+can recover, so the check runs at the compression boundary.
+
+  contradish carry demo|check|repair what a compression must carry: conflicts kept open, who said what, what is
+                                     uncertain, what is owed; the witness for every loss, and the smallest repair
 
   contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
   contradish scan POLICY --sources WHO.json --model M
@@ -21,6 +26,7 @@ state, and PROVES every decision with a certificate anyone can re-derive. From y
 
 Try it now, no API key:
   contradish pressure test --demo    what a model knows vs what it is pressured to accept (then --model M)
+  contradish carry test --demo       what a model drops when it compresses, at three word budgets
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

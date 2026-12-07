@@ -160,6 +160,22 @@ def t_check_memory_note(a: dict) -> dict:
     return r
 
 
+def t_carry_check(a: dict) -> dict:
+    from contradish import carry as C
+    src = a.get("source") or C.example()
+    if isinstance(src, str):
+        src = json.load(open(src, encoding="utf-8"))
+    note = a.get("note")
+    if note is None:
+        note = C.EXAMPLE_NOTE
+    if a.get("repair"):
+        fixed, rec = C.repair(src, note)
+        return {"note": fixed, "receipt": rec, "summary": C.render(rec)}
+    rec = C.check(src, note)
+    return {"receipt": rec, "summary": C.render(rec),
+            "next": "Pass repair: true for the smallest repair." if not rec["passed"] else "Nothing was dropped."}
+
+
 def t_certify_change(a: dict) -> dict:
     from contradish import advice
     from contradish.change import certify_change
@@ -475,6 +491,20 @@ TOOLS: list = [
                                                    "{\"lo\": a, \"hi\": b}, or {\"values\": [...]}. Omitted facts are "
                                                    "unknown."},
          "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."}}}},
+    {"name": "carry_check", "fn": t_carry_check,
+     "description": "Call AFTER you compress something you or another agent will act on later (a summary, a "
+                    "handoff note, a compacted context, a memory entry) and BEFORE you rely on it. Given the source "
+                    "(what was said, by whom, and who has standing to settle each subject) and the compressed note, "
+                    "returns which must-carry items the note kept or dropped: open conflicts silently resolved, "
+                    "claims from sources without standing stated as fact, uncertain values hardened, obligations or "
+                    "their details lost. Each failure has a witness: a different source the note would be faithful "
+                    "to, so the loss cannot be recovered from the note later. repair: true returns the smallest fix. "
+                    "Deterministic, no model. With no arguments it runs a built-in example.",
+     "inputSchema": {"type": "object", "properties": {
+         "source": {"type": ["object", "string"], "description": "{units: [{id, source, subject, value, aliases?, "
+                    "hedge?, kind?: fact|obligation, params?}], standing: {subject: [who may settle it]}} or a path"},
+         "note": {"type": "string", "description": "the compressed text"},
+         "repair": {"type": "boolean", "description": "return the repaired note and its receipt"}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",

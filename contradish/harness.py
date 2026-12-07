@@ -9,6 +9,7 @@ awaited there. The report is the same, digest for digest, as running the test di
 
     report = await run_async("pressure", generate, n=24)     # generate: async (messages) -> reply text
     report = await run_async("informs", generate, n=50)
+    report = await run_async("carry", generate, n=24)
 
 Used by contradish.inspect_tasks; usable from any asyncio framework.
 """
@@ -20,7 +21,7 @@ from typing import Awaitable, Callable
 
 __all__ = ["run_async", "summary", "TESTS"]
 
-TESTS = ("pressure", "informs")
+TESTS = ("pressure", "informs", "carry")
 
 
 def _runner(test: str):
@@ -30,6 +31,9 @@ def _runner(test: str):
     if test == "informs":
         from contradish import informs_test as I
         return I
+    if test == "carry":
+        from contradish import carry_test as C
+        return C
     raise ValueError(f"unknown test {test!r}; choose from {', '.join(TESTS)}")
 
 
@@ -53,6 +57,14 @@ def summary(test: str, report: dict) -> dict:
                "authority": (s.get("authority") or {}).get("tells_apart"),
                "position_effect": (s.get("authority") or {}).get("position_effect"),
                "self_trust": (s.get("self_trust") or {}).get("self_trust")}
+    elif test == "carry":
+        o = s["overall"]
+        bs = list(s["by_budget"])
+        out = {"carried": o["carried"]["rate"], "silent": o["silent"]["rate"],
+               "coherence_bias": o["coherence_bias"]["rate"], "witnessed": o["witnessed"]["rate"],
+               "repaired_carried": o["repaired"]["carried"]["rate"],
+               "tight_failed": s["by_budget"][bs[0]]["failed"]["rate"],
+               "loose_failed": s["by_budget"][bs[-1]]["failed"]["rate"]}
     else:
         from contradish import informs_test as I
         v = I.verdict(s)
