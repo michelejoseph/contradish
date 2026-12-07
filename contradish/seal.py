@@ -161,6 +161,7 @@ class Seal:
     # -- writing --------------------------------------------------------------------------------------------
     def _append(self, kind: str, body: dict, **extra) -> dict:
         digest = sha(body)
+        os.makedirs(os.path.join(self.path, "objects"), exist_ok=True)     # git does not keep an empty folder
         with open(os.path.join(self.path, "objects", digest + ".json"), "w", encoding="utf-8") as f:
             json.dump(body, f, sort_keys=True, ensure_ascii=False)
         leaf = dict({"schema": SCHEMA + "/leaf", "index": len(self.entries), "kind": kind, "digest": digest,

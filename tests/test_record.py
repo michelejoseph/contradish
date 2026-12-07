@@ -94,3 +94,9 @@ def test_both_implementations_pass_the_conformance_vectors():
     assert verdicts["daily record with a backdated tick"] == "BROKEN"
     assert verdicts["hide the note that dropped things"] == "BROKEN"
     assert verdicts["hide the note that dropped things (no witness, no anchor)"] == "INTACT"
+
+
+def test_a_record_cloned_without_its_empty_objects_folder_still_ticks(rec):
+    os.rmdir(os.path.join(rec, "objects"))          # what a fresh git checkout of a new record looks like
+    R.daily(rec, "2026-12-07", observed={})
+    assert K.audit(K.load_dir(rec))["verdict"] == "INTACT"
