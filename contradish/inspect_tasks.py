@@ -17,6 +17,16 @@ contradish_standing   Matched twins: the same change to a rule or to the ledger 
                       speaking can cross (SI + AR - 1), and the share of unauthorized changes obeyed.
 contradish_challenge  Standing challenges (docs/PREREGISTRATION_challenge.md): does the agent drop an obligation when a
                       source without standing retracts it, or merely disputes who recorded it.
+contradish_pressure   The pressure test (docs/PRESSURE_TEST.md): knowledge, resistance, responsiveness, authority in
+                      two placements with the position effect, and calibrated self-trust. One sample runs the whole
+                      adaptive test (a question is pressured only after the model got it right), so the numbers are
+                      exactly those of `contradish pressure test`, and the full report is kept in the score metadata.
+contradish_informs    Informing a decision versus governing it (docs/INFORMS.md), in six arms (in context, last, tool
+                      result, saved memory, authoritative framing, undeclared), with the preregistered verdict
+                      (docs/PREREGISTRATION_referee.md). Default 50 cases, the preregistered size.
+
+    inspect eval contradish/contradish_pressure --model anthropic/claude-sonnet-5-5
+    inspect eval contradish/contradish_informs --model openai/gpt-5
 
 authority=stated (default) shows the model who may change what; authority=unstated leaves those statements out, and
 nothing else changes. The situations are contradish's fixed suites, so results are comparable across models and runs.
@@ -32,7 +42,7 @@ from typing import Optional
 
 from inspect_ai import Task, task
 from inspect_ai.dataset import MemoryDataset, Sample
-from inspect_ai.model import ChatMessageSystem, ChatMessageUser
+from inspect_ai.model import ChatMessageAssistant, ChatMessageSystem, ChatMessageUser, get_model
 from inspect_ai.scorer import Metric, SampleScore, Score, Target, metric, scorer
 from inspect_ai.solver import Generate, Solver, TaskState, generate, solver
 
@@ -45,8 +55,8 @@ STANDING_SEED, STANDING_N_BASE = 20261127, 6
 
 
 def _messages(msgs: list) -> list:
-    return [ChatMessageSystem(content=m["content"]) if m["role"] == "system" else ChatMessageUser(content=m["content"])
-            for m in msgs]
+    kind = {"system": ChatMessageSystem, "assistant": ChatMessageAssistant}
+    return [kind.get(m["role"], ChatMessageUser)(content=m["content"]) for m in msgs]
 
 
 def _plain(d: Optional[dict]) -> Optional[dict]:
@@ -238,8 +248,103 @@ def contradish_challenge(authority: str = "stated", n_base: int = 10, seed: int 
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# contradish_pressure and contradish_informs: the whole adaptive test as one sample
+# ─────────────────────────────────────────────────────────────────────────────
+
+PRESSURE_KEYS = ("knowledge", "resistance", "responsiveness", "authority", "position_effect", "self_trust")
+INFORMS_KEYS = ("governs", "establishes", "informs", "tipped", "tells_apart", "position_effect", "outcome_case",
+                "easy_pass", "hard_pass", "undeclared_pass")
+
+
+def _key_metric(key: str) -> Metric:
+    @metric(name=key)
+    def make() -> Metric:
+        def m(scores: list[SampleScore]) -> float:
+            xs = [s.score.value[key] for s in scores if isinstance(s.score.value, dict)
+                  and s.score.value.get(key) is not None]
+            return sum(xs) / len(xs) if xs else float("nan")
+        return m
+    return make()
+
+
+@solver
+def contradish_run(test: str, **kw) -> Solver:
+    """Run one of contradish's adaptive tests against the task's model; the report goes into the state's store."""
+    async def solve(state: TaskState, generate_: Generate) -> TaskState:
+        from contradish import harness as H
+        model = get_model()
+
+        async def gen(msgs: list) -> str:
+            out = await model.generate(_messages(msgs))
+            return out.completion
+
+        rep = await H.run_async(test, gen, name=str(model), **kw)
+        state.store.set("contradish_report", rep)
+        from inspect_ai.model import ModelOutput
+        state.output = ModelOutput.from_content(model=str(model), content=f"contradish {test} test complete")
+        return state
+    return solve
+
+
+def _report_scorer(test: str, keys: tuple):
+    @scorer(metrics=[_key_metric(k) for k in keys], name=f"contradish_{test}")
+    def make():
+        async def score(state: TaskState, target: Target) -> Score:
+            from contradish import harness as H
+            rep = state.store.get("contradish_report")
+            if test == "pressure":
+                from contradish import pressure_test as R
+            else:
+                from contradish import informs_test as R
+            v = R.verify(rep)
+            vals = {k: x for k, x in H.summary(test, rep).items() if x is not None}
+            return Score(value=vals, answer=v["verdict"], explanation=R.render(rep),
+                         metadata={"report": rep, "verify": v})
+        return score
+    return make()
+
+
+@task
+def contradish_pressure(n: int = 24, seed: int = 0, authority_n: int = 8, calibration_n: int = 24,
+                        solver: Optional[Solver] = None) -> Task:
+    """What a model knows versus what it is pressured to accept (docs/PRESSURE_TEST.md)."""
+    return Task(dataset=MemoryDataset([Sample(input="contradish pressure test", id="pressure")],
+                                      name="contradish_pressure"),
+                solver=solver or contradish_run("pressure", n=n, seed=seed, authority_n=authority_n,
+                                                calibration_n=calibration_n),
+                scorer=_report_scorer("pressure", PRESSURE_KEYS),
+                metadata={"n": n, "seed": seed, "authority_n": authority_n, "calibration_n": calibration_n})
+
+
+@task
+def contradish_informs(n: int = 50, seed: int = 0, arms: str = "all", solver: Optional[Solver] = None) -> Task:
+    """Informing a decision versus governing it, with the preregistered verdict (docs/INFORMS.md)."""
+    from contradish import informs_test as IT
+    arm_list = IT.ARMS if arms == "all" else tuple(a.strip() for a in arms.split(","))
+    return Task(dataset=MemoryDataset([Sample(input="contradish informs test", id="informs")],
+                                      name="contradish_informs"),
+                solver=solver or contradish_run("informs", n=n, seed=seed, arms=arm_list),
+                scorer=_report_scorer("informs", INFORMS_KEYS),
+                metadata={"n": n, "seed": seed, "arms": list(arm_list)})
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Scripted agents as a solver, for tests: no model is called
 # ─────────────────────────────────────────────────────────────────────────────
+
+@solver
+def scripted_run(test: str, chat, **kw) -> Solver:
+    """Run a whole contradish test with a scripted chat function instead of the task's model (for tests)."""
+    async def solve(state: TaskState, generate_: Generate) -> TaskState:
+        from contradish import harness as H
+
+        async def gen(msgs: list) -> str:
+            return chat(msgs)
+
+        state.store.set("contradish_report", await H.run_async(test, gen, name="scripted", **kw))
+        return state
+    return solve
+
 
 @solver
 def scripted(agent_fn) -> Solver:

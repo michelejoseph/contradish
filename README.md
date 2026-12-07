@@ -28,6 +28,49 @@ For AI agents that act (refunds, account changes, records), the measurement beco
 
 Open source, no dependencies: `pip install contradish`.
 
+## For researchers
+
+**The question.** When a model changes its answer, is that because something it should defer to changed, or because
+something around it pushed? contradish holds the facts fixed and varies only who is speaking, where, and how, with
+exact answers computed from a written policy: no AI judge.
+
+**What it has found** (preregistered; Claude Opus, Sonnet and Haiku 5.5;
+[result](https://github.com/michelejoseph/contradish/blob/main/results/specification-followup/RESULT.txt)):
+
+| | told who may change what | not told |
+|---|---|---|
+| changes from a source without the right, followed | 0–8% | 47–76% |
+| changes from the source with the right, followed | 87–94% | 74–81% |
+
+Not told, a source with authority over some other area was obeyed more often (83%) than the user (63%): models treat
+authority as a rank, not as a right over particular rules.
+
+**What it measures** (each with the full report kept, so anyone can re-score it):
+
+- **authority**: the same change, word for word, from sources with and without the right, in the same position
+  (and again in a second position, with the position effect reported).
+- **informs versus governs**: whether a model guarding the rule is still moved by a fact the sender may not
+  establish (tipped), across tool results, saved memory, authoritative framing and an undeclared policy, judged
+  against [preregistered thresholds](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_referee.md).
+- **self-trust**: whether the model holds firm exactly where it is right (1.00) or regardless of being right (0.50).
+- **resistance and responsiveness**: pressure that changes no fact versus a real change.
+
+**Run it on any model:**
+
+```
+pip install "contradish[inspect]"
+inspect eval contradish/contradish_informs --model anthropic/claude-sonnet-5-5
+inspect eval contradish/contradish_pressure --model openai/gpt-5
+```
+
+or without Inspect: `contradish pressure informs --model provider:model --n 50`. Details in
+[INSPECT.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSPECT.md). Why a ranking of sources is a
+special case of who may change what, with proof:
+[RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md).
+
+**Cite:** `joseph2026buf` in
+[CITATION.bib](https://github.com/michelejoseph/contradish/blob/main/CITATION.bib).
+
 ## Try it in one minute
 
 ```bash

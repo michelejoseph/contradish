@@ -60,6 +60,19 @@ jobs:
           contradish protect demo
           contradish certify demo --ledgers 2
 
+  inspect:
+    name: the Inspect tasks, against real Inspect
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install contradish with Inspect
+        run: pip install -e ".[inspect]" pytest
+      - name: Every Inspect task, with scripted models (no API key)
+        run: python -m pytest -q tests/test_inspect_tasks.py tests/test_inspect_runs.py
+
   action:
     name: the GitHub Action, on its own fixtures
     runs-on: ubuntu-latest
