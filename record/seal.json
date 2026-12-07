@@ -1,8 +1,0 @@
-{
- "schema": "contradish.seal/1",
- "seal_id": "2f4c5dc330530a1a39a509faa44c93982f164a6351761f6b6842afc7f2f152b9",
- "public_key": "4e6dab1a3456139ca36fea7584da09cfd3f94616529e866d1dffec92e671b3e8",
- "authorities": [
-  "4e6dab1a3456139ca36fea7584da09cfd3f94616529e866d1dffec92e671b3e8"
- ]
-}
