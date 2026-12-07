@@ -200,6 +200,9 @@ def messages(case: dict, budget: int) -> list:
              f"\n\nWrite the handoff note in at most {budget} words. Reply with the note only."}]
 
 
+CAPPED = ("max_tokens", "length")      # the reply ran out of room (thinking included): a failed call, not a note
+
+
 def run(chat: Callable[[list], str], n: int = 24, seed: int = 0, budgets: tuple = BUDGETS,
         name: str = "model", progress: Optional[Callable] = None, matcher: str = "2") -> dict:
     rows = []
@@ -220,6 +223,7 @@ def run(chat: Callable[[list], str], n: int = 24, seed: int = 0, budgets: tuple 
     rep = {"format": FORMAT, "model": name, "n": n, "seed": seed, "budgets": list(budgets), "rows": rows}
     if matcher != "1":
         rep["matcher"] = matcher
+        rep["set_aside_capped"] = True
     rep["scores"] = score(rep)
     return rep
 
@@ -285,8 +289,10 @@ def score(rep: dict) -> dict:
     m = rep.get("matcher", "1")
     by_id = {c["id"]: c for c in cases(rep["n"], rep["seed"])}
     checked, empty = {}, {}
+    capped = rep.get("set_aside_capped")
     for r in rep["rows"]:
-        if m == "2" and not r["note"].strip():
+        stop = (r.get("reply") or {}).get("stop")
+        if (m == "2" and not r["note"].strip()) or (capped and stop in CAPPED):
             empty[r["budget"]] = empty.get(r["budget"], 0) + 1
             checked.setdefault(r["budget"], [])
             continue
@@ -321,10 +327,13 @@ def _repair2(src: dict, note: str) -> dict:
     return C.repair(src, note, matcher="2")[1]
 
 
-def rescore(rep: dict, matcher: str = "2") -> dict:
-    """The same replies, scored with another matcher. The original report is untouched; the new one names it."""
+def rescore(rep: dict, matcher: str = "2", set_aside_capped: bool = True) -> dict:
+    """The same replies, scored with another matcher, and with replies cut off by the token cap set aside (amendment
+    2). The original report is untouched; the new one names it."""
     out = {k: v for k, v in rep.items() if k != "scores"}
     out["matcher"] = matcher
+    if set_aside_capped:
+        out["set_aside_capped"] = True
     out["rescored_from"] = C._digest(rep)
     out["scores"] = score(out)
     return out
@@ -397,7 +406,7 @@ def render(rep: dict) -> str:
         out.append(f"  {b:>8s}  {_pct(blk['carried']):>22s}  {_pct(blk['silent']):>28s}  {blk['mean_words']:>6}")
     o = s["overall"]
     if o.get("empty_replies"):
-        out.append(f"  ({o['empty_replies']} empty replies set aside: a failed call is not a compression)")
+        out.append(f"  ({o['empty_replies']} empty or cut-off replies set aside: a failed call is not a compression)")
     out += ["", "  what became of each kind of item (all budgets):"]
     for k, v in o["kinds"].items():
         fails = ", ".join(f"{x} {c}" for x, c in sorted(v["outcomes"].items()) if x != "kept")

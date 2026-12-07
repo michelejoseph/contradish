@@ -45,7 +45,7 @@ def test_sealed_report_still_reproduces_under_matcher_1():
 def test_rescore_is_reproducible_and_names_its_source():
     rep = _load("report.json")
     r2 = _load("report-matcher2.json")
-    assert r2 == T.rescore(rep, "2")
+    assert r2 == T.rescore(rep, "2", set_aside_capped=False)   # made before amendment 2
     assert r2["rescored_from"] == C._digest(rep) and T.verify(r2)["reproduced"]
     assert r2["scores"]["overall"]["empty_replies"] == 10
 
@@ -57,3 +57,14 @@ def test_matcher_2_against_the_labels_and_the_controls():
     assert v["controls"]["rate"] == 1.0                    # every known failure in the scripted notes still found
     v1 = T.validate(_load("labels.json"), _load("report.json"), "1")
     assert v1["overall"]["rate"] < 0.6
+
+
+def test_confirmatory_run_reproduces_and_capped_replies_are_set_aside():
+    seed1 = os.path.join(HERE, "results", "carry-sonnet-seed1-2026-12-07")
+    with open(os.path.join(seed1, "report.json"), encoding="utf-8") as f:
+        rep = json.load(f)
+    assert T.verify(rep)["reproduced"]                       # as sealed, before amendment 2
+    with open(os.path.join(seed1, "report-set-aside-capped.json"), encoding="utf-8") as f:
+        r2 = json.load(f)
+    assert r2 == T.rescore(rep) and r2["scores"]["overall"]["empty_replies"] == 15
+    assert sum(1 for r in rep["rows"] if (r.get("reply") or {}).get("stop") == "max_tokens") == 15

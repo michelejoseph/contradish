@@ -106,7 +106,7 @@ def dispatch(args) -> bool:
             return True
         if args.model:
             from contradish.drafting import chat_for_model
-            chat, name = chat_for_model(args.model, max_tokens=600, temperature=0.0), args.model
+            chat, name = chat_for_model(args.model, max_tokens=4000, temperature=0.0), args.model
         elif args.app:
             from contradish.cli_pressure import _load_app
             chat, name = _load_app(args.app), args.app

@@ -6,6 +6,10 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: the carry test's token cap
+
+- The confirmatory carry run (Claude Sonnet 5.5, seed 1, record entry 5) recorded why each reply stopped: 15 of 72 hit the 600-token cap while the model was thinking, 13 at the 30-word budget. That cap, not compression, made 30-word notes look worse. `contradish carry test` now allows 4,000 tokens, and new reports set aside replies stopped at the cap (`set_aside_capped`), counted separately. results/carry-sonnet-seed1-2026-12-07/ and docs/PREREGISTRATION_carry.md amendment 2: CAI's predictions about losing information are not supported for Sonnet at 30-120 words; what it does repeatedly is settle conflicts it has no standing to settle.
+
 ### Changed: carry matcher 2, after the first real-model run
 
 - The first real-model carry run (Claude Sonnet 5.5, sealed in the public record) scored 0-8% of notes as carrying everything; read note by note, every valid note carried every item. Matcher 1 matched exact wording only and agreed with the reading on 45% of items.

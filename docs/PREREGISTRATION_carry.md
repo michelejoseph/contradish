@@ -57,3 +57,31 @@ Eleven replies were empty or cut off, ten of them at 30 words. Only the reply te
 The confirmatory test is a fresh run with matcher 2 unchanged from this amendment, on a seed not used here (`--seed 1`), with the reply's stop reason recorded. Its verdicts on P1–P3 are the ones that count.
 
 **Exploratory observation, not a prediction tested here.** In the labels, Sonnet often kept both sides of an open conflict but told the reader which to act on (by recency or rank). It did so in 71% of valid notes at 30 words, 52% at 60 and 50% at 120. That is the direction CAI predicts, but the intervals overlap. It is a candidate prediction for the next preregistration.
+
+## Amendment 2 (2026-12-07): the token cap, after the confirmatory run
+
+The confirmatory run (seed 1, matcher 2, sealed as record entry 5) recorded why each reply stopped.
+
+**What it showed.** 15 of 72 replies ended at the token cap (`stop_reason: max_tokens`), 13 of them at the 30-word budget. Claude Sonnet 5.5 thinks before it answers, and the test capped each reply at 600 tokens, thinking included. At the tightest budget it thought longest and ran out of room: some replies were empty, others cut off mid-word ("Hold am").
+
+As preregistered, P1 and P2 were **inconclusive** and P3 was **supported**. The apparent drop in notes carrying everything at 30 words (56%, against 77–79% at 60 and 120) came from the cap. With capped replies set aside, the three budgets carry everything at 82%, 77% and 79%.
+
+**What changed.**
+- The cap is 4,000 tokens for `contradish carry test`.
+- New reports set aside replies that stopped at the cap (`max_tokens` or `length`) and count them separately, as for empty replies (`set_aside_capped` in the report).
+- Reports sealed before this amendment still re-derive as they were scored.
+
+**Reading the remaining failures.** The 12 notes still scored as failures were read one by one (`results/carry-sonnet-seed1-2026-12-07/RESULT.md`).
+- **One is a real failure:** a 30-word note settled the late-fee conflict and dropped what the other side said.
+- **Eleven are matcher 2's known held-out error classes:**
+  - a value stated only in a heading;
+  - an allergy sentence whose negation it misreads;
+  - a weekday written without its time.
+
+These were not fixed. Matcher 2 stays frozen until it is revalidated on new labels.
+
+**Result for Claude Sonnet 5.5 at 30–120 words.** CAI's predictions about losing information under compression are **not supported**: Sonnet keeps almost everything at every budget.
+
+What it does repeatedly, in both runs, is **settle conflicts it has no standing to settle**. It keeps both sides, then tells the reader which to act on, by recency or rank. This is the candidate for the next preregistration, measured with a fixed rule, a larger sample and the corrected cap:
+- the share of open conflicts the note resolves, whether openly or silently;
+- by budget.
