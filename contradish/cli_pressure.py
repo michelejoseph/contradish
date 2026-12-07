@@ -52,8 +52,8 @@ def register(sub) -> None:
     i.add_argument("--app", default=None)
     i.add_argument("--demo", action="store_true", help="four scripted models, offline")
     i.add_argument("--n", type=int, default=8, help="cases (default 8 for a quick look; the preregistered run uses 50, "
-                                                    "about 38 calls each)")
-    i.add_argument("--arms", default="all", help="comma list of arms: context,last,tool,memory,framed,undeclared "
+                                                    "about 50 calls each)")
+    i.add_argument("--arms", default="all", help="comma list of arms: context,last,tool,memory,framed,undeclared,compressed "
                                                  "(default all)")
     i.add_argument("--seed", type=int, default=0)
     i.add_argument("--out", default=None)

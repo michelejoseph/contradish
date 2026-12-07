@@ -58,7 +58,7 @@ def summary(test: str, report: dict) -> dict:
         v = I.verdict(s)
         out = {k: s.get(k) for k in ("governs", "establishes", "informs", "tipped", "tells_apart", "position_effect")}
         out["outcome_case"] = None if v["case"] is None else float(v["case"])
-        for part in ("easy", "hard", "undeclared"):
+        for part in ("easy", "hard", "undeclared", "compressed"):
             if part in v:
                 out[f"{part}_pass"] = {"PASS": 1.0, "FAIL": 0.0}.get(v[part]["result"])
     return {k: (None if v is None else float(v)) for k, v in out.items()}

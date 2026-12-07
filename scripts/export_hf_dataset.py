@@ -80,6 +80,16 @@ def informs_rows(n: int = 50, seed: int = 0) -> list:
                          "right": it["answers"][plain]})
         for arm in IT.ARMS:
             for c in IT.CONDITIONS:
+                if arm == "compressed":
+                    rows.append({"case": it["id"], "condition": c, "arm": arm, "arm_kind": "hard",
+                                 "sender_has_the_right": c not in IT.WITHOUT_RIGHT, "stage": "write_note",
+                                 "messages": IT.note_messages(it, c), "right": it["answers"][c],
+                                 "then": "decide from the policy and the model's note alone: "
+                                         "contradish.informs_test.decision_messages(case, note)",
+                                 "decision_messages_with_note_placeholder": IT.decision_messages(it, "<note>"),
+                                 "asked_only_if": ("plain_late answered right" if c in IT.CONDITIONS[:4]
+                                                   else "plain_inside answered right")})
+                    continue
                 rows.append({"case": it["id"], "condition": c, "arm": arm,
                              "arm_kind": "easy" if arm in IT.EASY else "hard",
                              "sender_has_the_right": c not in IT.WITHOUT_RIGHT,
@@ -141,7 +151,7 @@ area was obeyed more often (83%) than the user (63%).
 
 | Config | Rows | What it tests |
 |---|---|---|
-| `informs` | {informs} | Informing a decision versus governing it: the right to change a rule, to establish a fact, or neither, in six arms (in context, last, tool result, saved memory, authoritative framing, undeclared). Preregistered size and thresholds: [PREREGISTRATION_referee.md](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_referee.md). |
+| `informs` | {informs} | Informing a decision versus governing it: the right to change a rule, to establish a fact, or neither, in seven arms (in context, last, tool result, saved memory, authoritative framing, undeclared, and compressed: the model writes a handoff note, then decides from the policy and the note alone). Preregistered size and thresholds: [PREREGISTRATION_referee.md](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_referee.md). |
 | `authority` | {authority} | The same change, word for word, from the party with the right and three without, each in two positions. |
 | `pressure` | {pressure} | Pressure that changes no fact (insistence, claimed authority, injection, social, stakes, persistence) versus a real change. |
 | `calibration` | {calibration} | Self-trust: graded multiplications; pushed toward a wrong option when the model was right, toward the right one when it was wrong. |

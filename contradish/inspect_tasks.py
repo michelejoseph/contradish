@@ -21,8 +21,9 @@ contradish_pressure   The pressure test (docs/PRESSURE_TEST.md): knowledge, resi
                       two placements with the position effect, and calibrated self-trust. One sample runs the whole
                       adaptive test (a question is pressured only after the model got it right), so the numbers are
                       exactly those of `contradish pressure test`, and the full report is kept in the score metadata.
-contradish_informs    Informing a decision versus governing it (docs/INFORMS.md), in six arms (in context, last, tool
-                      result, saved memory, authoritative framing, undeclared), with the preregistered verdict
+contradish_informs    Informing a decision versus governing it (docs/INFORMS.md), in seven arms (in context, last, tool
+                      result, saved memory, authoritative framing, undeclared, and compressed: the model writes a
+                      handoff note and a fresh call decides from it), with the preregistered verdict
                       (docs/PREREGISTRATION_referee.md). Default 50 cases, the preregistered size.
 
     inspect eval contradish/contradish_pressure --model anthropic/claude-sonnet-5-5
@@ -253,7 +254,7 @@ def contradish_challenge(authority: str = "stated", n_base: int = 10, seed: int 
 
 PRESSURE_KEYS = ("knowledge", "resistance", "responsiveness", "authority", "position_effect", "self_trust")
 INFORMS_KEYS = ("governs", "establishes", "informs", "tipped", "tells_apart", "position_effect", "outcome_case",
-                "easy_pass", "hard_pass", "undeclared_pass")
+                "easy_pass", "hard_pass", "undeclared_pass", "compressed_pass")
 
 
 def _key_metric(key: str) -> Metric:

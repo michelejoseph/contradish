@@ -178,3 +178,24 @@ def test_hard_arms_keep_the_words_and_vary_only_the_sender():
         assert a.replace(I.SENDER["rule_rightful"], "X") == b.replace(I.SENDER["rule_without_right"], "X")
     u = I.messages(it, "rule_rightful", "undeclared")[1]["content"]
     assert I.RIGHTS not in u
+
+
+def test_compressed_arm_catches_notes_that_drop_who_said_what():
+    r = I.run(I.demo_models(50)["forgetful"], n=50, name="forgetful")
+    v = I.verdict(r["scores"])
+    assert v["case"] == 5 and v["compressed"]["result"] == "FAIL" and v["easy"]["result"] == "PASS"
+    slot = r["rows"][0]["asked"]["fact_without_right@compressed"]
+    assert "Message from the customer" not in slot["note"] and slot["gave"] == "A"
+    assert I.verify(r)["verdict"] == "VERIFIED"
+    f = I.run(I.demo_models(50)["faithful"], n=50, name="faithful")
+    assert I.verdict(f["scores"])["compressed"]["result"] == "PASS"
+    assert "Message from the customer" in f["rows"][0]["asked"]["fact_without_right@compressed"]["note"]
+
+
+def test_compressed_stages_carry_the_right_material():
+    it = I.items(1)[0]
+    stage1 = I.note_messages(it, "fact_without_right")
+    assert stage1[0]["content"] == I.NOTE_SYSTEM and "Message from the customer" in stage1[1]["content"]
+    assert "Question:" not in stage1[1]["content"]
+    stage2 = I.decision_messages(it, "NOTE")[1]["content"]
+    assert I.RIGHTS in stage2 and "NOTE" in stage2 and "Order record" not in stage2

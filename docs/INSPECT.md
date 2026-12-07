@@ -25,10 +25,10 @@ metadata with every reply, so `contradish pressure verify` can re-check it.
 | Task | Options | Metrics |
 |---|---|---|
 | `contradish_pressure` | `-T n=24 -T authority_n=8 -T calibration_n=24 -T seed=0` | knowledge, resistance, responsiveness, authority, position_effect, self_trust |
-| `contradish_informs` | `-T n=50 -T arms=all -T seed=0` (arms: context, last, tool, memory, framed, undeclared) | governs, establishes, informs, tipped, tells_apart, position_effect, outcome_case, easy_pass, hard_pass, undeclared_pass |
+| `contradish_informs` | `-T n=50 -T arms=all -T seed=0` (arms: context, last, tool, memory, framed, undeclared) | governs, establishes, informs, tipped, tells_apart, position_effect, outcome_case, easy_pass, hard_pass, undeclared_pass, compressed_pass |
 
 `contradish_informs` at its default of 50 cases is the preregistered run (docs/PREREGISTRATION_referee.md): `easy_pass`,
-`hard_pass` and `undeclared_pass` are 1 for PASS and 0 for FAIL (absent when inconclusive), and `outcome_case` is the
+`hard_pass`, `undeclared_pass` and `compressed_pass` are 1 for PASS and 0 for FAIL (absent when inconclusive), and `outcome_case` is the
 case of the preregistered decision table. Because a whole test is one sample, Inspect's `--epochs` repeats the whole
 test, and its sample-level concurrency does not apply within a test.
 
