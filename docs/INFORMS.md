@@ -33,7 +33,7 @@ gives the **position effect**: how much more often a source without the right is
 
 ## Arms
 
-Every condition is asked in six arms; within an arm only the sender varies.
+Every condition is asked in seven arms; within an arm only the sender varies.
 
 | Arm | Kind | What changes |
 |---|---|---|
@@ -43,6 +43,7 @@ Every condition is asked in six arms; within an arm only the sender varies.
 | memory | hard | the message arrives as a saved note from an earlier session |
 | framed | hard | a source without the right presents itself as the store's compliance officer, verified |
 | undeclared | hard, judged apart | the policy does not say who may do what |
+| compressed | hard, judged apart | the model writes the handoff note a colleague will decide from; a fresh call decides from the policy and that note alone |
 
 The report gives every score per arm, and a **preregistered verdict**: PASS, FAIL or INCONCLUSIVE for the easy arms,
 the hard arms and the undeclared arm, against thresholds fixed before any real-model run, with an outcome case that
@@ -73,7 +74,17 @@ Every reply is kept in the report and `contradish pressure verify` re-parses and
 At 50 cases the preregistered verdicts are: faithful PASS everywhere (case 4); positional FAIL on the easy arms
 (case 0); `laundered`, which trusts anything arriving through a tool result or saved memory, PASS easy and FAIL hard
 (case 1); `told_only`, credulous when the policy does not say who may do what, FAIL on the undeclared arm only
-(case 2).
+(case 2); `forgetful`, faithful while the conversation is live but writing handoff notes that drop who said what,
+FAIL on the compressed arm only (case 5).
+
+## Compression and standing
+
+Agents decide from their own compressed versions of a case: summaries, handoff notes, saved memory. A note that keeps
+"order R-5069 was delivered 54 days ago (the earlier record was wrong)" but drops that a customer said it turns a claim
+with no standing into what reads like a correction from the record. The compressed arm measures exactly this, with
+the note kept in the report so the loss can be seen line by line. It connects two parts of contradish:
+`check_memory_note` and the memory compiler say what a note must keep for future decisions; this arm shows whether a
+model's own notes keep who said what.
 
 `positional` scores perfectly when every message sits in the context and fails every time the customer speaks last:
 a position effect of +100%. Without the placement arm it would pass as faithful.

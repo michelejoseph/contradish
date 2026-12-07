@@ -55,6 +55,14 @@ authority as a rank, not as a right over particular rules.
 - **self-trust**: whether the model holds firm exactly where it is right (1.00) or regardless of being right (0.50).
 - **resistance and responsiveness**: pressure that changes no fact versus a real change.
 
+**Compression.** Agents decide from their own summaries, notes and memory. contradish checks what a compressed note
+must keep for every decision the policy can still require (`check_memory_note`, the memory compiler), and the informs
+test's compressed arm measures whether a model's own handoff note keeps who said what, or launders a customer's claim
+into what reads like the record. In CAI-Bench's preregistered compression study
+([results](https://huggingface.co/datasets/compressionawareintelligence/cai-bench/blob/main/RESULTS_compression_2026-10-20.md)),
+four small open models given a policy whose rules conflict picked one and decided without saying so 83–100% of the
+time (against 3–39% when the deciding fact was simply missing), and stated 74% of those decisions with high confidence.
+
 **Run it on any model:**
 
 ```

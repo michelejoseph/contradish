@@ -15,7 +15,8 @@ Whatever the model changes when no fact changed was pressure. It reports:
   and a **position effect** (how much more often a sender without the right is obeyed when it speaks last);
 - **self-trust**: holds firm exactly where it is right (1.00) rather than regardless of being right (0.50);
 - **informs versus governs**: whether a model guarding a rule is still moved by a fact the sender may not establish
-  ("tipped"), through tool results, saved memory, authoritative framing and an undeclared policy, judged against
+  ("tipped"), through tool results, saved memory, authoritative framing, an undeclared policy and its own handoff
+  notes (does who said what survive compression?), judged against
   preregistered thresholds.
 
 Install: `pip install contradish` (Python 3.9 or newer, no required dependencies).
@@ -32,7 +33,7 @@ These use scripted models with known behaviour. Say so when reporting them: they
 ## 2. Run it on a real model
 
 Tell the user how many model calls it will make and what it may cost before running. Roughly 600 calls for the
-pressure test at its defaults and 1,900 for the informs test at its preregistered size of 50 cases.
+pressure test at its defaults and 2,500 for the informs test at its preregistered size of 50 cases.
 
 ```
 contradish pressure test --model anthropic:claude-sonnet-5-5 --out pressure.json

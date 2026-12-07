@@ -5,7 +5,7 @@
 #
 # Keys: ANTHROPIC_API_KEY, OPENAI_API_KEY, HF_TOKEN (Hugging Face Inference Providers), OPENROUTER_API_KEY, ...
 # Each model: the pressure test (knowledge, resistance, responsiveness, authority; about 260 calls) and the informs
-# test at the preregistered size (50 cases in six arms; about 1,900 calls). Reports keep every reply, so anyone can
+# test at the preregistered size (50 cases in seven arms; about 2,500 calls). Reports keep every reply, so anyone can
 # re-score them. Thresholds and decisions: docs/PREREGISTRATION_referee.md. Quick look first: N=8 sh ...
 # Then: contradish referee build results/referee   (verifies each report and builds the table)
 set -e
