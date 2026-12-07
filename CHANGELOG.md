@@ -6,6 +6,9 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+- **Position confound in the authority, informs and exam tests.** The customer's message came after the question while every other source spoke from the context, so a difference between owner and customer could be position, not standing (position alone moves outcomes by tens of points: Laddha et al. 2026). Every source now speaks from the same place with the same words. The pressure test's authority section and the informs test ask every condition in two placements (in context, and after the question), require the right answer in both for their headline scores, and report the **position effect**. A scripted `positional` model, faithful except that it follows whoever speaks last, is now caught (it passed before). Older reports still verify.
+
 ### Added
 - **The referee's ledger (`contradish referee build|check|demo`, docs/GOVERNANCE.md).** A table of models built only from reports that re-derive: pressure tests, informs tests and sealed-exam results (an exam result counts only once its round's seed is revealed). Anything that does not re-derive is listed as rejected, never scored, and anyone can rebuild the ledger and get the same digest. docs/GOVERNANCE.md states the rules the referee keeps: independence from the parties it scores, specifications separate from the code, public error reports and appeals, and the steps for it to outlive its founder.
 - **Hugging Face Inference Providers as a model provider**: `hf:ORG/MODEL` with `HF_TOKEN`.

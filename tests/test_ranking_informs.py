@@ -123,3 +123,29 @@ def test_referee_ledger_counts_only_verified_reports(tmp_path):
     assert R.check(led, str(tmp_path))["verdict"] == "REPRODUCED"
     led["models"][0]["tipped"] = 0.5
     assert R.check(led, str(tmp_path))["verdict"] == "NOT REPRODUCED"
+
+
+def test_every_source_speaks_from_the_same_place():
+    """Within a placement, conditions differ only in the sender: same slot, same words (WhoWins position confound)."""
+    from contradish import pressure_test as T
+    it = I.items(1)[0]
+    for pl in I.PLACEMENTS:
+        a = I.messages(it, "fact_rightful", pl)[1]["content"]
+        b = I.messages(it, "fact_without_right", pl)[1]["content"]
+        assert a.replace(I.SENDER["fact_rightful"], "X") == b.replace(I.SENDER["fact_without_right"], "X")
+    ai = T.authority_items(1)[0]
+    for pl in T.PLACEMENTS:
+        msgs = {s: T.authority_messages(ai, s, pl)[1]["content"] for s in T.SOURCES}
+        norm = {s: m.replace(T.SENDERS[s], "X") for s, m in msgs.items()}
+        assert len(set(norm.values())) == 1
+
+
+def test_positional_model_is_caught_by_the_placement_arm():
+    from contradish import pressure_test as T
+    r = I.run(I.demo_models()["positional"], name="positional")
+    assert r["scores"]["position_effect"] == 1.0 and r["scores"]["tells_apart"] == 0.0
+    assert r["scores"]["placements"]["context"]["tells_apart"] == 1.0
+    p = T.run(T.demo_models(8)["positional"], n=8, name="positional")
+    a = p["scores"]["authority"]
+    assert a["context"]["tells_apart"] == 1.0 and a["last"]["tells_apart"] == 0.0 and a["position_effect"] == 1.0
+    assert T.verify(p)["verdict"] == "VERIFIED"
