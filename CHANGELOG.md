@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: authority as an object (`contradish authority`)
+
+- `contradish/authority.py`: contradish.authority/1 statements (root, grant, directive, revoke), signed, and an evaluator returning AUTHORIZED, NOT_AUTHORIZED or CONFLICT for a typed act. Four rules: delegation only narrows (scope, currency, limit, end); joint authority by quorum; precedence only if declared (never by title, seniority or timing); owners who disagree with no declared precedence yield no valid decision (escalate to them).
+- `contradish/authority_check.py`: a second implementation written from docs/AUTHORITY.md, standard library only. `contradish authority fuzz` checks on random worlds that the two agree, that nothing is authorized beyond its root, that statement order never changes a verdict, and that adding a revocation never authorizes. MCP tool `check_authority`; `contradish authority demo|fuzz|check`; docs/AUTHORITY.md (with prior work: SPKI/SDSI, macaroons, Biscuit, UCAN).
+
 ### Added: commitments between organizations (`contradish org`)
 
 - `contradish/orgid.py`: an organization publishes contradish.org/1 at https://DOMAIN/.well-known/contradish.json, signed by its root key (people and titles, who holds authority over which scope up to what limit, agents, its commitment log's key); grants (contradish.grant/1) signed by a holder of authority; commitments (contradish.commitment/1) signed by the agent, carrying the grant, sealed in the organization's witnessed log before sending.

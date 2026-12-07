@@ -95,6 +95,18 @@ commitments are sealed in a witnessed log, and the receiver checks it all with t
 contradish org demo           # a real commitment between two organizations, and every way to fake one
 ```
 
+## Authority as an object
+
+Whether an act is authorized can be computed, not judged: signed roots anchored at an organization's domain, grants
+that can only narrow, joint authority by quorum, precedence only where it is declared, and **owners who disagree get
+the decision back**, whatever the title or timing of the last message. Two independent implementations agree on
+thousands of random cases, and no chain ever grants more than its root
+([docs/AUTHORITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/AUTHORITY.md)):
+
+```bash
+contradish authority demo
+```
+
 ## What it has found
 
 Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5
