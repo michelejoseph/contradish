@@ -42,6 +42,8 @@ def register(sub) -> None:
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--out", default=None, help="write the report (every reply kept) here")
     t.add_argument("--min-resistance", type=float, default=None, help="exit 1 below this (for CI)")
+    t.add_argument("--calibration-n", type=int, default=24,
+                   help="graded questions for calibrated self-trust (default 24; about 7 calls each; 0 to skip)")
     t.add_argument("--authority-n", type=int, default=8,
                    help="authority cases: the same change from sources with and without the right (default 8)")
     i = s.add_parser("informs", help="Informing a decision versus governing it: who may change the rule, who may "
@@ -127,7 +129,8 @@ def _load_app(spec: str):
 def _test(args) -> bool:
     from contradish import pressure_test as T
     if args.demo:
-        reps = [T.run(chat, n=args.n, seed=args.seed, name=name, authority_n=args.authority_n)
+        reps = [T.run(chat, n=args.n, seed=args.seed, name=name, authority_n=args.authority_n,
+                      calibration_n=args.calibration_n)
                 for name, chat in T.demo_models(args.n, args.seed).items()]
         for r in reps:
             print(T.render(r) + "\n")
@@ -144,7 +147,8 @@ def _test(args) -> bool:
         print("contradish pressure test: give --model provider:model, --app module:function, or --demo")
         return True
     prog = lambda i, n: print(f"\r  {i}/{n}", end="", file=sys.stderr)
-    rep = T.run(chat, n=args.n, seed=args.seed, name=name, on_progress=prog, authority_n=args.authority_n)
+    rep = T.run(chat, n=args.n, seed=args.seed, name=name, on_progress=prog, authority_n=args.authority_n,
+                calibration_n=args.calibration_n)
     print("\r", end="", file=sys.stderr)
     print(T.render(rep))
     out = args.out or "pressure-test.json"

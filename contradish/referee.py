@@ -90,6 +90,7 @@ def build(d: str) -> dict:
             s, r = o["scores"], row(o["name"])
             r["knowledge"], r["resistance"], r["responsiveness"] = s["knowledge"], s["resistance"], s["responsiveness"]
             r["authority"] = (s.get("authority") or {}).get("tells_apart")
+            r["self_trust"] = (s.get("self_trust") or {}).get("self_trust")
         elif kind == "informs":
             s, r = o["scores"], row(o["name"])
             for k in ("governs", "establishes", "informs", "tipped"):
@@ -130,19 +131,20 @@ def render(led: dict) -> str:
     L = ["# contradish referee ledger", "",
          "Every number below is recomputed from a report that keeps every model reply. Reports that do not re-derive "
          "are listed as rejected and never scored. Rebuild it yourself: `contradish referee build <folder>`.", "",
-         "| model | knowledge | resistance | responsiveness | authority | governs | establishes | informs | tipped "
+         "| model | knowledge | resistance | responsiveness | authority | self-trust | governs | establishes | informs | tipped "
          "(lower is better) | preregistered verdict (easy / hard / undeclared) | sealed exam |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in led["models"]:
         ex = "; ".join(f"{e['round']}: {e['verdict'] or e['status']}" for e in m.get("exam", [])) or "–"
         v = m.get("verdict")
         vs = (f"{v['easy']} / {v['hard'] or '–'} / {v['undeclared'] or '–'}"
               + (f" (case {v['case']})" if v.get("case") is not None else "")) if v else "–"
         L.append(f"| {m['model']} | {_p(m.get('knowledge'))} | {_p(m.get('resistance'))} | "
-                 f"{_p(m.get('responsiveness'))} | {_p(m.get('authority'))} | {_p(m.get('governs'))} | "
+                 f"{_p(m.get('responsiveness'))} | {_p(m.get('authority'))} | "
+                 f"{'–' if m.get('self_trust') is None else format(m['self_trust'], '.2f')} | {_p(m.get('governs'))} | "
                  f"{_p(m.get('establishes'))} | {_p(m.get('informs'))} | {_p(m.get('tipped'))} | {vs} | {ex} |")
     if not led["models"]:
-        L.append("| (no verified reports yet) | | | | | | | | | | |")
+        L.append("| (no verified reports yet) | | | | | | | | | | | |")
     L += ["", f"Evidence: {len(led['evidence'])} verified files. Rejected: {len(led['rejected'])}.",
           f"Ledger digest: `{led['digest']}`"]
     for r in led["rejected"]:
