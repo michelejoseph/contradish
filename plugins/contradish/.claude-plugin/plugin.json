@@ -1,7 +1,7 @@
 {
   "name": "contradish",
   "displayName": "contradish",
-  "version": "1.75.0",
+  "version": "1.76.0",
   "description": "Test and enforce whether an AI agent follows changes only from those with the right to make them: prompt injection, pressure and sycophancy, memory poisoning, overreaching authority. Exact answers from your own policy, no AI judge. Adds the contradish MCP server and two skills.",
   "author": {"name": "Michele Joseph", "url": "https://github.com/michelejoseph"},
   "homepage": "https://github.com/michelejoseph/contradish",
