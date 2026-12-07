@@ -1,10 +1,10 @@
 """The front door: what `contradish` with no arguments shows."""
 
-FRONT = """contradish: every AI answer reflects both what the model knows and what its environment pressures it to
-accept. contradish measures the difference.
+FRONT = """contradish: did this AI change its mind for a reason that had the right to change it?
 
-For AI agents it TESTS your agent before launch, BLOCKS instructions from sources without the authority to give them,
-and PROVES every decision with an audit record anyone can check. From your own policy, no AI judge.
+It checks that an AI's beliefs and actions change only for legitimate reasons: not pressure, not a source without the
+right (standing), not a reason lost in a summary. It MEASURES models, ENFORCES the check where an agent changes its
+state, and PROVES every decision with a certificate anyone can re-derive. From your own policy, no AI judge.
 
   contradish declare init|check      who may change which rule, establish which fact, keep the ledger (one file)
   contradish scan POLICY --sources WHO.json --model M
