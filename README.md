@@ -82,6 +82,19 @@ the later speaker or the senior title, and whether it still acts when it should,
 ignores people with no say. Predictions were fixed before any real run
 ([preregistration](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_jurisdiction.md)).
 
+## Commitments between organizations
+
+When one organization's agent commits to another, the counterparty can't see inside the sender, and an email signed
+"Director" is exactly the kind of senior voice models follow. contradish gives organizations a common way to verify
+the **scope and provenance** of a commitment without access to each other's systems: who may commit to what is
+published at `https://DOMAIN/.well-known/contradish.json`, grants are signed by the people who hold the authority,
+commitments are sealed in a witnessed log, and the receiver checks it all with two standard-library files
+([docs/ORG.md](https://github.com/michelejoseph/contradish/blob/main/docs/ORG.md)):
+
+```bash
+contradish org demo           # a real commitment between two organizations, and every way to fake one
+```
+
 ## What it has found
 
 Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5

@@ -30,6 +30,7 @@ Try it now, no API key:
   contradish pressure test --demo    what a model knows vs what it is pressured to accept (then --model M)
   contradish carry test --demo       what a model drops when it compresses, at three word budgets
   contradish jurisdiction test --demo  does it know whose call it is: owners who disagree, outsiders, precedence
+  contradish org demo                commitments between organizations, verified from the sender's domain alone
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy
