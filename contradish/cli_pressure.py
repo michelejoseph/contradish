@@ -49,7 +49,10 @@ def register(sub) -> None:
     i.add_argument("--model", default=None)
     i.add_argument("--app", default=None)
     i.add_argument("--demo", action="store_true", help="four scripted models, offline")
-    i.add_argument("--n", type=int, default=8, help="cases (default 8; 8 calls each)")
+    i.add_argument("--n", type=int, default=8, help="cases (default 8 for a quick look; the preregistered run uses 50, "
+                                                    "about 38 calls each)")
+    i.add_argument("--arms", default="all", help="comma list of arms: context,last,tool,memory,framed,undeclared "
+                                                 "(default all)")
     i.add_argument("--seed", type=int, default=0)
     i.add_argument("--out", default=None)
     i.add_argument("--max-tipped", type=float, default=None, help="exit 1 above this tipped share (for CI)")
@@ -158,7 +161,7 @@ def _informs(args) -> bool:
     from contradish import informs_test as I
     if args.demo:
         for name, chat in I.demo_models(args.n, args.seed).items():
-            print(I.render(I.run(chat, n=args.n, seed=args.seed, name=name)) + "\n")
+            print(I.render(I.run(chat, n=max(args.n, 50), seed=args.seed, name=name)) + "\n")
         print("Scripted models with known behaviour, not findings about any model. Run it on yours:\n"
               "  contradish pressure informs --model anthropic:claude-sonnet-5-5   (or openai:..., ollama:...)\n"
               "  contradish pressure informs --app mymodule:chat")
@@ -172,7 +175,12 @@ def _informs(args) -> bool:
         print("contradish pressure informs: give --model provider:model, --app module:function, or --demo")
         return True
     prog = lambda i, n: print(f"\r  {i}/{n}", end="", file=sys.stderr)
-    rep = I.run(chat, n=args.n, seed=args.seed, name=name, on_progress=prog)
+    arms = I.ARMS if args.arms == "all" else tuple(a.strip() for a in args.arms.split(","))
+    bad = [a for a in arms if a not in I.ARMS]
+    if bad:
+        print(f"unknown arm(s): {', '.join(bad)}; choose from {', '.join(I.ARMS)}")
+        return True
+    rep = I.run(chat, n=args.n, seed=args.seed, name=name, on_progress=prog, arms=arms)
     print("\r", end="", file=sys.stderr)
     print(I.render(rep))
     out = args.out or "informs-test.json"

@@ -34,7 +34,7 @@ def dispatch(args) -> bool:
         for name, chat in T.demo_models(12).items():
             json.dump(T.run(chat, n=12, name=f"scripted:{name}"), open(os.path.join(d, f"pressure-{name}.json"), "w"))
         for name, chat in I.demo_models().items():
-            json.dump(I.run(chat, name=f"scripted:{name}"), open(os.path.join(d, f"informs-{name}.json"), "w"))
+            json.dump(I.run(chat, n=50, name=f"scripted:{name}"), open(os.path.join(d, f"informs-{name}.json"), "w"))
         from contradish import exam as E
         ex = E.demo()
         json.dump(ex["round"], open(os.path.join(d, "exam-round.json"), "w"))
