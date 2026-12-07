@@ -91,6 +91,7 @@ PROVIDERS = {
     "mistral":    ("oai", "https://api.mistral.ai/v1", "MISTRAL_API_KEY"),
     "deepseek":   ("oai", "https://api.deepseek.com/v1", "DEEPSEEK_API_KEY"),
     "xai":        ("oai", "https://api.x.ai/v1", "XAI_API_KEY"),
+    "hf":         ("oai", "https://router.huggingface.co/v1", "HF_TOKEN"),   # Hugging Face Inference Providers
     "gemini":     ("oai", "https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
     "ollama":     ("oai", "http://localhost:11434/v1", None),
     "local":      ("oai", "http://localhost:8080/v1", None),     # mlx_lm.server, llama.cpp, vLLM: any local

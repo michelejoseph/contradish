@@ -30,3 +30,4 @@ results/*/data/
 results/*/server.log
 results/*/cache-before.jsonl
 results/*/cache-after.jsonl
+hf-dataset/

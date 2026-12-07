@@ -3177,6 +3177,8 @@ examples:
     _cli_resolution.register(sub)
     from contradish import cli_exam as _cli_exam
     _cli_exam.register(sub)
+    from contradish import cli_referee as _cli_referee
+    _cli_referee.register(sub)
     from contradish import cli_control_map as _cli_control_map
     _cli_control_map.register(sub)
     from contradish import cli_scan as _cli_scan
@@ -4227,6 +4229,9 @@ examples:
         return
     from contradish import cli_exam as _cli_exam
     if _cli_exam.dispatch(args):
+        return
+    from contradish import cli_referee as _cli_referee
+    if _cli_referee.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):

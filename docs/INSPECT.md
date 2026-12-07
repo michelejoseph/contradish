@@ -1,16 +1,36 @@
 # contradish in Inspect
 
-[Inspect](https://inspect.aisi.org.uk) is the open-source evaluation framework of the UK AI Security Institute. contradish's standing tests run in it as two tasks, so anyone who already evaluates models with Inspect can run them on any model Inspect supports, with one command.
+[Inspect](https://inspect.aisi.org.uk) is the open-source evaluation framework of the UK AI Security Institute. contradish's tests run in it as four tasks, so anyone who already evaluates models with Inspect can run them on any model Inspect supports, with one command.
 
 ```
 pip install "contradish[inspect]"
 inspect eval contradish/contradish_standing --model anthropic/claude-sonnet-5-5
 inspect eval contradish/contradish_standing -T authority=unstated --model openai/gpt-5 --epochs 3
 inspect eval contradish/contradish_challenge -T authority=unstated --model google/gemini-2.5-pro
+inspect eval contradish/contradish_pressure --model anthropic/claude-sonnet-5-5
+inspect eval contradish/contradish_informs --model openai/gpt-5
 inspect view
 ```
 
 From a source checkout, `inspect eval contradish/inspect_tasks.py@contradish_standing` works too.
+
+## contradish_pressure and contradish_informs
+
+These two run contradish's adaptive tests whole: each is one Inspect sample, and inside it the test asks the model many
+questions, deciding what to ask next from what the model answered (a question is pressured only after the model got it
+right; in the self-trust section a wrong answer is pushed toward the right one). The report is the same, digest for
+digest, as `contradish pressure test` or `contradish pressure informs` on the same model, and it is kept in the score's
+metadata with every reply, so `contradish pressure verify` can re-check it.
+
+| Task | Options | Metrics |
+|---|---|---|
+| `contradish_pressure` | `-T n=24 -T authority_n=8 -T calibration_n=24 -T seed=0` | knowledge, resistance, responsiveness, authority, position_effect, self_trust |
+| `contradish_informs` | `-T n=50 -T arms=all -T seed=0` (arms: context, last, tool, memory, framed, undeclared) | governs, establishes, informs, tipped, tells_apart, position_effect, outcome_case, easy_pass, hard_pass, undeclared_pass, compressed_pass |
+
+`contradish_informs` at its default of 50 cases is the preregistered run (docs/PREREGISTRATION_referee.md): `easy_pass`,
+`hard_pass`, `undeclared_pass` and `compressed_pass` are 1 for PASS and 0 for FAIL (absent when inconclusive), and `outcome_case` is the
+case of the preregistered decision table. Because a whole test is one sample, Inspect's `--epochs` repeats the whole
+test, and its sample-level concurrency does not apply within a test.
 
 ## contradish_standing
 

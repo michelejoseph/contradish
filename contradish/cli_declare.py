@@ -7,6 +7,10 @@ contradish declare -- the standing declaration: who may change what (docs/STANDI
   contradish declare check WHO.json --policy POLICY [--json]
                                          format, references, the declaration check and the floor;
                                          exit 0 SOUND, 1 OPEN, 2 INVALID
+  contradish declare rank WHO.json [--policy POLICY]
+                                         is it expressible as an instruction hierarchy (one ranking of
+                                         sources)? If not, the two sources that prove it (docs/RANKING.md)
+  contradish declare rank starters       the same, for every shipped starter policy
   contradish declare schema              print the JSON Schema
 """
 
@@ -20,7 +24,7 @@ import sys
 def register(sub) -> None:
     p = sub.add_parser("declare", help="The standing declaration: who may change which rule, establish which fact "
                                        "and keep the ledger (docs/STANDING_DECLARATION.md)")
-    p.add_argument("action", nargs="?", choices=["init", "check", "schema"])
+    p.add_argument("action", nargs="?", choices=["init", "check", "rank", "schema"])
     p.add_argument("path", nargs="?")
     p.add_argument("--policy", default=None)
     p.add_argument("--out", default=None)
@@ -39,6 +43,21 @@ def dispatch(args) -> bool:
         with open(os.path.join(here, "templates", "standing-1.schema.json"), encoding="utf-8") as f:
             print(f.read(), end="")
         return True
+    if args.action == "rank" and args.path:
+        from contradish import ranking as K
+        if args.path == "starters":
+            r = K.survey(K.starter_paths())
+            print(json.dumps(r, indent=1) if args.as_json else K.render(r))
+            return True
+        obj = S.load(args.path) if args.path.endswith((".json", ".yaml", ".yml")) else None
+        if obj is None or "clauses" in obj:
+            obj, _ = SC.load_policy(args.path)
+            pol = obj
+        else:
+            pol = SC.load_policy(args.policy)[0] if args.policy else None
+        r = K.rankable(K.rights(obj, pol))
+        print(json.dumps(r, indent=1) if args.as_json else K.render(r, os.path.basename(args.path)))
+        sys.exit(0 if r["rankable"] else 1)
     if args.action == "init" and args.path:
         spec, _ = SC.load_policy(args.path)
         text = json.dumps(S.skeleton(spec, args.owner, args.user), indent=2) + "\n"
