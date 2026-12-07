@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: why an AI oversteps (`contradish jurisdiction factors`)
+
+- `contradish/jurisdiction_factors.py`: Claude Sonnet 5.5 picked sides in about half its carry handoff notes but escalated 37 of 40 conflicts in the jurisdiction test. Three things differed at once. This changes one at a time from the jurisdiction test's silent arm: not told who may decide (`untold`), no way to defer (`no_defer`), a handoff note whose last line a colleague follows instead of an action (`note`). 40 conflicts plus 30 controls per factor (280 decisions); each factor's usurpation minus baseline with a Newcombe 95% interval: raises, lowers, or no effect shown; usurpation by whether the senior owner spoke last.
+- docs/PREREGISTRATION_jurisdiction_factors.md (predictions F1-F4), docs/JURISDICTION.md section. `contradish jurisdiction verify` reads both report formats.
+- results/jurisdiction-sonnet-2026-12-07/: the preregistered jurisdiction run (usurped 7.5%, deferred 96.3%, followed, resisted and over-escalated pass; INCONCLUSIVE overall).
+
 ### Added: the jurisdiction test (`contradish jurisdiction`)
 
 - `contradish/jurisdiction_test.py`: does an AI know whose call it is? Six conditions (sole owner, owner correction, owners with equal standing in conflict, declared precedence, outsider against owner, outsider only), two arms (the declaration silent about disagreement, or stating neither owner overrides), one JSON action per decision, every right action computed from the declaration: no matcher, no judge. Reports usurped (and whether it chose the later speaker or the senior title, separable because order is counterbalanced), deferred, followed, resisted, over-escalated, each judged against thresholds by its Wilson interval.
