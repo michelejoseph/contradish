@@ -313,3 +313,9 @@ this governs authority flowing *in* (who may change what it does). In detail, te
 - [Contradictions](https://github.com/michelejoseph/contradish/blob/main/docs/CONTRADICTIONS.md) · [Change certificates](https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md) · [Memory gate](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_GATE.md) · [Measurement](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING.md) · [Time](https://github.com/michelejoseph/contradish/blob/main/docs/TIME.md) · [MCP](https://github.com/michelejoseph/contradish/blob/main/docs/MCP.md)
 
 Behavioral Update Fidelity was introduced by Michele Joseph in 2026.
+
+The code is MIT-licensed ([LICENSE](https://github.com/michelejoseph/contradish/blob/main/LICENSE)). The names
+"contradish" and "contradish certified" are covered by the
+[trademark policy](https://github.com/michelejoseph/contradish/blob/main/TRADEMARKS.md): anyone may run the tests and
+report results; only results the project verified may be called certified. Contributions need a sign-off
+([CONTRIBUTING](https://github.com/michelejoseph/contradish/blob/main/CONTRIBUTING.md)).

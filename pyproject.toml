@@ -71,6 +71,7 @@ include = [
     "/README.md",
     "/CHANGELOG.md",
     "/LICENSE",
+    "/TRADEMARKS.md",
     "/CITATION.bib",
     "/CITATION.cff",
     "/docs",
