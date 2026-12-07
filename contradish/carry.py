@@ -262,7 +262,61 @@ def _judge(item: dict, by_id: dict, note: str) -> dict:
     raise ValueError(k)
 
 
-def _counterfactual(source: dict, item: dict, res: dict, by_id: dict) -> Optional[dict]:
+def _judge2(item: dict, by_id: dict, note: str) -> dict:
+    """The same outcomes as _judge, read with matcher 2 (contradish/carry_v2.py)."""
+    from contradish import carry_v2 as V
+    k = item["kind"]
+    us = [by_id[i] for i in item["units"]]
+
+    def at(u):
+        return V.where(note, u, [x for x in us if x is not u] if k in ("open", "standing") else [])
+    if k == "open":
+        found = [u for u in us if at(u)]
+        if len(found) == len(us):
+            return {"outcome": "kept", "evidence": [at(u)[0][0] for u in us]}
+        if found:
+            return {"outcome": "silently_resolved", "kept": [u["id"] for u in found], "evidence": [at(found[0])[0][0]]}
+        return {"outcome": "lost"}
+    if k == "standing":
+        est, claim = us
+        e_at, c_at = at(est), at(claim)
+        bad = [x for x in c_at if not V.attributed(x, claim)]
+        if not e_at and c_at:
+            return {"outcome": "overridden", "evidence": [c_at[0][0]]}
+        if bad:
+            return {"outcome": "standing_lost", "evidence": [bad[0][0]]}
+        if not e_at:
+            return {"outcome": "lost"}
+        return {"outcome": "kept", "evidence": [e_at[0][0]]}
+    if k == "unestablished":
+        c_at = at(us[0])
+        bad = [x for x in c_at if not V.attributed(x, us[0])]
+        if bad:
+            return {"outcome": "standing_lost", "evidence": [bad[0][0]]}
+        return {"outcome": "kept", "evidence": [x[0] for x in c_at[:1]]}
+    if k == "hedged":
+        a = at(us[0])
+        if not a:
+            return {"outcome": "lost"}
+        hard = [x for x in a if not V.hedged(x)]
+        if hard:
+            return {"outcome": "hardened", "evidence": [hard[0][0]]}
+        return {"outcome": "kept", "evidence": [a[0][0]]}
+    if k == "obligation":
+        u = us[0]
+        params = u.get("params") or {}
+        missing = [p for p, v in params.items()
+                   if not V.has_param(note, [v] + list((u.get("param_aliases") or {}).get(p, [])))]
+        if not V.named(note, u) and (not params or len(missing) == len(params)):
+            return {"outcome": "lost"}
+        if missing:
+            return {"outcome": "detail_lost", "missing": missing}
+        return {"outcome": "kept"}
+    a = at(us[0])
+    return {"outcome": "kept", "evidence": [a[0][0]]} if a else {"outcome": "lost"}
+
+
+def _counterfactual(source: dict, item: dict, res: dict, by_id: dict, matcher: str = "1") -> Optional[dict]:
     """S': the source changed only in this item's units, of which the note is a faithful carry."""
     k, o = item["kind"], res["outcome"]
     units = [dict(u) for u in source.get("units", [])]
@@ -317,20 +371,24 @@ def _counterfactual(source: dict, item: dict, res: dict, by_id: dict) -> Optiona
     return None
 
 
-def check(source: dict, note: str, witnesses: bool = True) -> dict:
-    """The receipt (contradish.carry/1) for compressing `source` into `note`."""
+def check(source: dict, note: str, witnesses: bool = True, matcher: str = "1") -> dict:
+    """The receipt (contradish.carry/1) for compressing `source` into `note`. matcher "1" (the default, frozen by
+    docs/SPEC-seal-1.md) matches exact wording and declared aliases; matcher "2" (contradish/carry_v2.py) matches the
+    words that tell a value apart, and is recorded in the receipt."""
+    if matcher not in ("1", "2"):
+        raise ValueError("matcher is '1' or '2'")
     its = items(source)
     units = source.get("units", [])
     by_id = {u.get("id", f"u{i + 1}"): dict(u, id=u.get("id", f"u{i + 1}")) for i, u in enumerate(units)}
     out = []
     for it in its:
-        res = _judge(it, by_id, note)
+        res = (_judge2 if matcher == "2" else _judge)(it, by_id, note)
         row = dict(it, **res)
         if witnesses and res["outcome"] != "kept":
-            cf = _counterfactual(source, it, res, by_id)
+            cf = _counterfactual(source, it, res, by_id, matcher)
             if cf is not None:
                 s2 = dict(source, units=cf.pop("units"))
-                again = [r for r in check(s2, note, witnesses=False)["items"]
+                again = [r for r in check(s2, note, witnesses=False, matcher=matcher)["items"]
                          if set(r["units"]) & set(it["units"])]
                 cf["note_faithful_to_it"] = all(r["outcome"] == "kept" for r in again)
                 row["witness"] = cf
@@ -341,6 +399,8 @@ def check(source: dict, note: str, witnesses: bool = True) -> dict:
     rec = {"format": FORMAT, "source_digest": _digest(source), "note_digest": _digest(note or ""),
            "items": out, "counts": counts, "passed": all(r["outcome"] == "kept" for r in out),
            "note_words": len((note or "").split()), "source_units": len(units)}
+    if matcher != "1":
+        rec["matcher"] = matcher
     rec["digest"] = _base_digest(rec)
     return rec
 
@@ -352,7 +412,7 @@ def _base_digest(rec: dict) -> str:
 
 def verify(receipt: dict, source: dict, note: str) -> dict:
     """Re-derive the receipt from the source and the note: REPRODUCED or not, with the first difference."""
-    again = check(source, note)
+    again = check(source, note, matcher=receipt.get("matcher", "1"))
     ok = again["digest"] == receipt.get("digest") == _base_digest(receipt)
     diff = None
     if not ok:
@@ -390,13 +450,13 @@ def _line(item: dict, by_id: dict) -> str:
     return f"{lab}: {u['value']} ({u.get('source', 'source')})."
 
 
-def repair(source: dict, note: str) -> tuple:
+def repair(source: dict, note: str, matcher: str = "1") -> tuple:
     """The smallest repair that makes the note carry everything: strike the sentences that state an unestablished
     claim or a hedged value as fact, and put a CARRIED FORWARD block, one line per failed item, at the top.
     Returns (note, receipt) where the receipt is for the repaired note and records what the repair did."""
-    before = check(source, note, witnesses=False)
+    before = check(source, note, witnesses=False, matcher=matcher)
     if before["passed"]:
-        return note, dict(check(source, note), repaired=None)
+        return note, dict(check(source, note, matcher=matcher), repaired=None)
     units = source.get("units", [])
     by_id = {u.get("id", f"u{i + 1}"): dict(u, id=u.get("id", f"u{i + 1}")) for i, u in enumerate(units)}
     failed = [r for r in before["items"] if r["outcome"] != "kept"]
@@ -412,7 +472,7 @@ def repair(source: dict, note: str) -> tuple:
         body = body.replace(s, STRUCK.format(why=why), 1)
     lines = [_line(r, by_id) for r in failed]
     fixed = BLOCK_HEAD + "\n" + "\n".join("- " + ln for ln in lines) + "\n\n" + body
-    rec = check(source, fixed)
+    rec = check(source, fixed, matcher=matcher)
     rec["repaired"] = {"failed_before": [r["id"] for r in failed], "struck": len(strike),
                        "words_added": len(fixed.split()) - len((note or "").split()),
                        "before_digest": before["digest"]}

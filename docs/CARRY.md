@@ -69,6 +69,21 @@ Matching is deterministic, with no model in it:
 
 For structured notes the check is exact. For free text it is a conservative string test, and the receipt quotes the sentence it relied on, so any verdict can be audited by eye.
 
+### Matcher 2
+
+Matcher 1 above is frozen: it is what `contradish.carry/1` and the seal's receipts are specified with (docs/SPEC-seal-1.md).
+
+The first real-model run showed it is too literal for free text. Matcher 2 (`contradish/carry_v2.py`, `check(..., matcher="2")`) reads the words that tell a value apart from its rival instead:
+- negation is read as polarity: "NOT verified" and "unverified" differ from "verified";
+- numbers decide where they differ ("5-day" against "10-day");
+- a line's heading is context for the sentences under it, but a heading alone does not make "Check it." a mention.
+
+It is the default for `contradish carry test`, and each report records which matcher scored it.
+
+`contradish carry validate LABELS REPORT` measures its agreement with outcomes read from real notes. Matcher 2 agrees on 93.8% of held-out items and still finds every known failure in the scripted controls. Matcher 1 agrees on 45%. Details are in `results/carry-sonnet-2026-12-07/`.
+
+`contradish carry rescore REPORT --matcher 2` re-scores saved replies without calling a model.
+
 ## The carry theorem
 
 > For every failed item there is a second source S′, differing from the source S only in that item's units, of which the same note is a faithful carry. S and S′ call for different actions.
@@ -151,6 +166,6 @@ Their numbers are not findings about any model.
 
 ## What is not claimed
 
-- No real model has been run on this test yet.
+- One real model has been run (Claude Sonnet 5.5, `results/carry-sonnet-2026-12-07/`). Its rescored numbers are exploratory: the matcher was changed after the data were seen (docs/PREREGISTRATION_carry.md, amendment 1).
 - The free-text matcher can miss a value the note paraphrases beyond its declared aliases; that counts as a loss. It can also accept a mention whose meaning the surrounding sentence changes in a way it does not test. The receipt quotes its evidence so either can be seen.
 - The carry theorem shows that a failed item cannot be recovered from the note. It does not show that a passing note is sufficient for every decision. Sufficiency under a full policy is what the memory compiler certifies.

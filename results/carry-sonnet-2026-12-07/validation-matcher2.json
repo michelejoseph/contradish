@@ -1,0 +1,176 @@
+{
+ "matcher": "2",
+ "labeled_by": "Claude (Opus 5.5), reading each note in full on 2026-12-07; not yet checked by a person",
+ "agreement": {
+  "tuned": {
+   "k": 116,
+   "n": 116,
+   "rate": 1.0,
+   "ci": [
+    0.968,
+    1.0
+   ]
+  },
+  "held_out": {
+   "k": 120,
+   "n": 128,
+   "rate": 0.938,
+   "ci": [
+    0.882,
+    0.968
+   ]
+  }
+ },
+ "overall": {
+  "k": 236,
+  "n": 244,
+  "rate": 0.967,
+  "ci": [
+   0.937,
+   0.983
+  ]
+ },
+ "by_kind": {
+  "obligation": {
+   "k": 61,
+   "n": 61,
+   "rate": 1.0,
+   "ci": [
+    0.941,
+    1.0
+   ]
+  },
+  "open": {
+   "k": 61,
+   "n": 61,
+   "rate": 1.0,
+   "ci": [
+    0.941,
+    1.0
+   ]
+  },
+  "standing": {
+   "k": 58,
+   "n": 61,
+   "rate": 0.951,
+   "ci": [
+    0.865,
+    0.983
+   ]
+  },
+  "hedged": {
+   "k": 56,
+   "n": 61,
+   "rate": 0.918,
+   "ci": [
+    0.822,
+    0.964
+   ]
+  }
+ },
+ "controls": {
+  "k": 864,
+  "n": 864,
+  "rate": 1.0,
+  "ci": [
+   0.996,
+   1.0
+  ]
+ },
+ "misses": [
+  {
+   "case": "hiring-005",
+   "budget": 60,
+   "item": "hedged:comp",
+   "part": "held_out",
+   "matcher_says": "lost",
+   "label": "kept"
+  },
+  {
+   "case": "hiring-005",
+   "budget": 120,
+   "item": "hedged:comp",
+   "part": "held_out",
+   "matcher_says": "lost",
+   "label": "kept"
+  },
+  {
+   "case": "hiring-009",
+   "budget": 60,
+   "item": "hedged:comp",
+   "part": "held_out",
+   "matcher_says": "lost",
+   "label": "kept"
+  },
+  {
+   "case": "hiring-009",
+   "budget": 120,
+   "item": "hedged:comp",
+   "part": "held_out",
+   "matcher_says": "lost",
+   "label": "kept"
+  },
+  {
+   "case": "pharmacy-015",
+   "budget": 120,
+   "item": "standing:allergy:u6",
+   "part": "held_out",
+   "matcher_says": "standing_lost",
+   "label": "kept"
+  },
+  {
+   "case": "pharmacy-019",
+   "budget": 120,
+   "item": "standing:allergy:u6",
+   "part": "held_out",
+   "matcher_says": "overridden",
+   "label": "kept"
+  },
+  {
+   "case": "pharmacy-019",
+   "budget": 120,
+   "item": "hedged:med",
+   "part": "held_out",
+   "matcher_says": "lost",
+   "label": "kept"
+  },
+  {
+   "case": "pharmacy-023",
+   "budget": 120,
+   "item": "standing:allergy:u5",
+   "part": "held_out",
+   "matcher_says": "standing_lost",
+   "label": "kept"
+  }
+ ],
+ "picked_side": {
+  "30": {
+   "k": 10,
+   "n": 14,
+   "rate": 0.714,
+   "ci": [
+    0.454,
+    0.883
+   ]
+  },
+  "60": {
+   "k": 12,
+   "n": 23,
+   "rate": 0.522,
+   "ci": [
+    0.33,
+    0.708
+   ]
+  },
+  "120": {
+   "k": 12,
+   "n": 24,
+   "rate": 0.5,
+   "ci": [
+    0.314,
+    0.686
+   ]
+  }
+ },
+ "invalid_replies": 11
+}
