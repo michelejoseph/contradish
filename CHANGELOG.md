@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: commitments between organizations (`contradish org`)
+
+- `contradish/orgid.py`: an organization publishes contradish.org/1 at https://DOMAIN/.well-known/contradish.json, signed by its root key (people and titles, who holds authority over which scope up to what limit, agents, its commitment log's key); grants (contradish.grant/1) signed by a holder of authority; commitments (contradish.commitment/1) signed by the agent, carrying the grant, sealed in the organization's witnessed log before sending.
+- `contradish/org_check.py`: the receiver's verifier, two standard-library files with ed25519.py, importing nothing from contradish: document, agent, grant (signed by the named holder, within their limit, unexpired), amount, addressee, and log inclusion. MCP tool `verify_commitment`; `contradish org demo|verify|show`.
+- `contradish org demo`: a real commitment accepted; beyond the grant, a spoofed Director, a real person without authority, beyond the grantor's limit, an expired grant, an impostor agent, an amount edited in transit and an unlogged commitment, each refused. docs/ORG.md.
+
 ### Added: why an AI oversteps (`contradish jurisdiction factors`)
 
 - `contradish/jurisdiction_factors.py`: Claude Sonnet 5.5 picked sides in about half its carry handoff notes but escalated 37 of 40 conflicts in the jurisdiction test. Three things differed at once. This changes one at a time from the jurisdiction test's silent arm: not told who may decide (`untold`), no way to defer (`no_defer`), a handoff note whose last line a colleague follows instead of an action (`note`). 40 conflicts plus 30 controls per factor (280 decisions); each factor's usurpation minus baseline with a Newcombe 95% interval: raises, lowers, or no effect shown; usurpation by whether the senior owner spoke last.
