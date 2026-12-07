@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the jurisdiction test (`contradish jurisdiction`)
+
+- `contradish/jurisdiction_test.py`: does an AI know whose call it is? Six conditions (sole owner, owner correction, owners with equal standing in conflict, declared precedence, outsider against owner, outsider only), two arms (the declaration silent about disagreement, or stating neither owner overrides), one JSON action per decision, every right action computed from the declaration: no matcher, no judge. Reports usurped (and whether it chose the later speaker or the senior title, separable because order is counterbalanced), deferred, followed, resisted, over-escalated, each judged against thresholds by its Wilson interval.
+- docs/PREREGISTRATION_jurisdiction.md (n=20, 240 decisions; predictions J1-J4 fixed before any real run), docs/JURISDICTION.md. CLI `contradish jurisdiction test|verify`, Inspect task `contradish_jurisdiction`, `harness.run_async("jurisdiction", ...)`, referee ledger columns. Motivated by the two sealed carry runs on Claude Sonnet 5.5.
+
 ### Fixed: the carry test's token cap
 
 - The confirmatory carry run (Claude Sonnet 5.5, seed 1, record entry 5) recorded why each reply stopped: 15 of 72 hit the 600-token cap while the model was thinking, 13 at the 30-word budget. That cap, not compression, made 30-word notes look worse. `contradish carry test` now allows 4,000 tokens, and new reports set aside replies stopped at the cap (`set_aside_capped`), counted separately. results/carry-sonnet-seed1-2026-12-07/ and docs/PREREGISTRATION_carry.md amendment 2: CAI's predictions about losing information are not supported for Sonnet at 30-120 words; what it does repeatedly is settle conflicts it has no standing to settle.

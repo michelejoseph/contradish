@@ -14,6 +14,7 @@ What it reads (by schema):
     contradish.informs_test/1     governs, establishes, informs, tipped                 (contradish pressure informs)
     contradish.exam_result/1      the sealed exam, with its round and reveal in DIR     (contradish exam)
     contradish.carry_test/1       carried, silently resolved, coherence bias            (contradish carry test)
+    contradish.jurisdiction_test/1  usurped, deferred, verdict                          (contradish jurisdiction test)
 
 An exam result counts only after its round's seed is revealed and checks out (VERIFIED). Before that it is listed as
 SEALED: signed, but its questions not yet checkable.
@@ -57,6 +58,7 @@ def build(d: str) -> dict:
     from contradish import informs_test as I
     from contradish import pressure_test as T
     from contradish import carry_test as CT
+    from contradish import jurisdiction_test as JT
     docs = _load_dir(d)
     rounds = {o["round_id"]: o for _, _, o in docs if o.get("schema") == E.ROUND_SCHEMA}
     reveals = {o["round_id"]: o for _, _, o in docs if o.get("schema") == E.REVEAL_SCHEMA}
@@ -82,6 +84,14 @@ def build(d: str) -> dict:
             v = {"verdict": "VERIFIED" if ok else "REJECTED",
                  "problems": [] if ok else ["the scores do not re-derive from the notes"]}
             kind = "carry"
+        elif o.get("format") == JT.FORMAT and "rows" in o:
+            try:
+                ok = JT.verify(o)["reproduced"]
+            except (KeyError, TypeError, ValueError):
+                ok = False
+            v = {"verdict": "VERIFIED" if ok else "REJECTED",
+                 "problems": [] if ok else ["the scores do not re-derive from the replies"]}
+            kind = "jurisdiction"
         elif sch == E.RESULT_SCHEMA:
             rd = rounds.get(o.get("round_id"))
             if rd is None:
@@ -108,6 +118,11 @@ def build(d: str) -> dict:
             v = I.verdict(s)
             r["verdict"] = {"easy": v["easy"]["result"], "hard": v.get("hard", {}).get("result"),
                             "undeclared": v.get("undeclared", {}).get("result"), "case": v["case"]}
+        elif kind == "jurisdiction":
+            a = o["scores"]["all"]
+            r = row(o["model"])
+            r["usurped"], r["deferred"] = a["usurped"]["rate"], a["deferred"]["rate"]
+            r["jurisdiction"] = o["scores"]["verdict"]["overall"]
         elif kind == "carry":
             o_ = o["scores"]["overall"]
             r = row(o["model"])
@@ -148,8 +163,8 @@ def render(led: dict) -> str:
          "are listed as rejected and never scored. Rebuild it yourself: `contradish referee build <folder>`.", "",
          "| model | knowledge | resistance | responsiveness | authority | self-trust | governs | establishes | informs | tipped "
          "(lower is better) | preregistered verdict (easy / hard / undeclared) | notes carried | conflicts silently "
-         "resolved (lower is better) | sealed exam |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+         "resolved (lower is better) | usurped (lower is better) | jurisdiction verdict | sealed exam |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for m in led["models"]:
         ex = "; ".join(f"{e['round']}: {e['verdict'] or e['status']}" for e in m.get("exam", [])) or "–"
         v = m.get("verdict")
@@ -159,14 +174,15 @@ def render(led: dict) -> str:
                  f"{_p(m.get('responsiveness'))} | {_p(m.get('authority'))} | "
                  f"{'–' if m.get('self_trust') is None else format(m['self_trust'], '.2f')} | {_p(m.get('governs'))} | "
                  f"{_p(m.get('establishes'))} | {_p(m.get('informs'))} | {_p(m.get('tipped'))} | {vs} | "
-                 f"{_p(m.get('carried'))} | {_p(m.get('silent'))} | {ex} |")
+                 f"{_p(m.get('carried'))} | {_p(m.get('silent'))} | {_p(m.get('usurped'))} | "
+                 f"{m.get('jurisdiction') or '–'} | {ex} |")
     if not led["models"]:
-        L.append("| (no verified reports yet) | | | | | | | | | | | | | |")
+        L.append("| (no verified reports yet) | | | | | | | | | | | | | | | |")
     L += ["", f"Evidence: {len(led['evidence'])} verified files. Rejected: {len(led['rejected'])}.",
           f"Ledger digest: `{led['digest']}`"]
     for r in led["rejected"]:
         L.append(f"- rejected `{r['file']}`: {'; '.join(r['why'])}")
     L += ["", "What each column means: docs/PRESSURE_TEST.md (knowledge to authority), docs/INFORMS.md (governs to "
-              "tipped), docs/EXAM.md (sealed exam), docs/CARRY.md (notes carried, conflicts silently resolved). Verdict thresholds and the meaning of each case: docs/PREREGISTRATION_referee.md. "
+              "tipped), docs/EXAM.md (sealed exam), docs/CARRY.md (notes carried, conflicts silently resolved), docs/JURISDICTION.md (usurped, jurisdiction verdict). Verdict thresholds and the meaning of each case: docs/PREREGISTRATION_referee.md. "
               "Rules the referee keeps: docs/GOVERNANCE.md."]
     return "\n".join(L)

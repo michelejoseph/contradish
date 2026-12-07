@@ -23,6 +23,7 @@ contradish pressure informs --demo
 contradish carry demo                           # what a compression must carry, the witness for each loss, the repair
 contradish carry test --demo
 contradish seal demo                            # every way to overwrite the record, tried; each caught
+contradish jurisdiction test --demo             # does it know whose call it is (owners who disagree, outsiders)
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```
@@ -138,7 +139,7 @@ contradish benchmark --model <model> --provider anthropic|openai --output-json r
 ## 7. What is not claimed
 
 - No result on a real model is claimed for the action-level pipeline. The exhibits use scripted agents.
-- Real-model results so far are on three Anthropic models (the standing studies). The pressure, informs, compressed and carry tests have been run only on scripted models.
+- Real-model results so far: three Anthropic models in the standing studies, and Claude Sonnet 5.5 in two carry runs (sealed in the public record; results/carry-sonnet-*). The carry runs found no information loss under compression, but repeated deciding of conflicts that were not the model's to decide, which the jurisdiction test (docs/JURISDICTION.md) now measures directly. The pressure, informs and jurisdiction tests have been run only on scripted models.
 - The reference implementation and the production scorer have the same author. Their agreement shows the code is consistent with the specification. It is not third-party validation. `docs/VALIDATION.md` gives the protocol for independent validation.
 - **Related work.** Deriving which decisions change between two policy versions has roots in change-impact analysis of access-control policies, notably Margrave (Fisler et al., ICSE 2005). Checking agent tool calls against compiled policies is active current work: ToolGuard, AgentSpec, and Policy Compiler/FORGE. What is specific to contradish is the combination:
   - the change, preserve and resist frontier, derived per action, with authority;

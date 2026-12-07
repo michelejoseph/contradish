@@ -35,6 +35,9 @@ def dispatch(args) -> bool:
             json.dump(T.run(chat, n=12, name=f"scripted:{name}"), open(os.path.join(d, f"pressure-{name}.json"), "w"))
         for name, chat in I.demo_models().items():
             json.dump(I.run(chat, n=50, name=f"scripted:{name}"), open(os.path.join(d, f"informs-{name}.json"), "w"))
+        from contradish import jurisdiction_test as JT
+        for name, chat in JT.demo_models(20).items():
+            json.dump(JT.run(chat, n=20, name=f"scripted:{name}"), open(os.path.join(d, f"jurisdiction-{name}.json"), "w"))
         from contradish import carry_test as CT
         for name, chat in CT.demo_models(24).items():
             json.dump(CT.run(chat, n=24, name=f"scripted:{name}"), open(os.path.join(d, f"carry-{name}.json"), "w"))

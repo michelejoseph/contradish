@@ -83,6 +83,15 @@ def test_carry_task_with_a_scripted_model():
 
 
 @needs_inspect
+def test_jurisdiction_task_with_a_scripted_model():
+    from contradish import jurisdiction_test as JT
+    chat = JT.demo_models(4)["ranker"]
+    log = _log(T.contradish_jurisdiction(n=4, solver=T.scripted_run("jurisdiction", chat, n=4)))
+    m = {k: v.value for k, v in log.results.scores[0].metrics.items()}
+    assert m["usurped"] == 1.0 and m["chose_senior"] == 1.0
+
+
+@needs_inspect
 def test_pressure_task_runs_on_inspects_mock_model():
     log = _log(T.contradish_pressure(n=4, authority_n=2, calibration_n=2))
     assert "knowledge" in log.results.scores[0].metrics
