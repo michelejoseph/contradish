@@ -73,3 +73,18 @@ def test_adopt_is_idempotent_and_keeps_existing_content(tmp_path):
     assert "unchanged" in run("--write").stdout
     assert {p: open(os.path.join(tmp_path, p)).read() for p in first} == first
     assert first[".claude/skills/contradish/SKILL.md"].startswith("---\nname: contradish\n")
+
+
+def test_adopt_ci_adds_a_pinned_check_and_never_overwrites(tmp_path):
+    from contradish import __version__
+    from contradish import cli_adopt as A
+    steps = {os.path.relpath(p, tmp_path): c for p, c, _ in A.plan(str(tmp_path), ci=True)}
+    wf = steps[os.path.join(".github", "workflows", "contradish.yml")]
+    assert f"michelejoseph/contradish@v{__version__}" in wf and "pull_request" in wf
+    assert os.path.join(".github", "workflows", "contradish.yml") not in \
+        {os.path.relpath(p, tmp_path) for p, _, _ in A.plan(str(tmp_path))}
+    p = tmp_path / ".github" / "workflows"
+    p.mkdir(parents=True)
+    (p / "contradish.yml").write_text("mine")
+    assert os.path.join(".github", "workflows", "contradish.yml") not in \
+        {os.path.relpath(x, tmp_path) for x, _, _ in A.plan(str(tmp_path), ci=True)}

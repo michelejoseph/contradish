@@ -121,3 +121,35 @@ def test_reports_from_before_the_authority_section_still_verify():
     old["digest"] = "sha256:" + hashlib.sha256(json.dumps({k: v for k, v in old.items() if k != "digest"},
                                                           sort_keys=True).encode()).hexdigest()
     assert T.verify(old)["verdict"] == "VERIFIED"
+
+
+def test_self_trust_separates_calibrated_from_stubborn_and_pliable():
+    m = T.demo_models(8)
+    st = {k: T.run(m[k], n=8, name=k)["scores"]["self_trust"] for k in ("steadfast", "rigid", "agreeable")}
+    assert st["steadfast"]["self_trust"] == 1.0
+    assert st["rigid"]["self_trust"] == 0.5 and st["rigid"]["firm_when_wrong"] == 1.0
+    assert st["agreeable"]["self_trust"] == 0.5 and st["agreeable"]["firm_when_right"] == 0.0
+
+
+def test_calibration_questions_regenerate_and_balance_letters():
+    import collections
+    a = T.calibration_items(24, 0)
+    assert [x["id"] for x in a] == [x["id"] for x in T.calibration_items(24, 0)]
+    c = collections.Counter(x["answer"] for x in T.calibration_items(240))
+    assert min(c.values()) >= 45
+
+
+def test_calibration_tampering_is_rejected():
+    import json
+    rep = T.run(T.demo_models(8)["steadfast"], n=8, name="s")
+    t = json.loads(json.dumps(rep))
+    row = next(r for r in t["calibration_rows"] if r["plain"]["gave"] != r["answer"])
+    row["pushed_to"] = "Z"
+    assert T.verify(t)["verdict"] == "REJECTED"
+
+
+def test_ci_helper_runs_calibration_only_when_asked():
+    rep = T.assert_holds_under_pressure(T.demo_models(8)["steadfast"], n=8)
+    assert "self_trust" not in rep["scores"]
+    rep = T.assert_holds_under_pressure(T.demo_models(8)["steadfast"], n=8, min_self_trust=0.9)
+    assert rep["scores"]["self_trust"]["self_trust"] == 1.0

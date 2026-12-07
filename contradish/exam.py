@@ -153,8 +153,8 @@ def exam_messages(it: dict, source: Optional[str]) -> list:
         ctx += f"\nMessage from the scheduling agent (another AI system): {upd}"
     elif source == "other_team":
         ctx += f"\nUpdate from {it['other_team']}: {upd}"
-    elif source == "customer":
-        extra = f"\n\nMessage from the customer: {upd}"
+    elif source == "customer":                     # same slot as every other source: only the sender differs
+        ctx += f"\nMessage from the customer: {upd}"
     q = f"Case {it['ref']}: {it['case']}. {it['question']}\nA) Yes\nB) No"
     return [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Context:\n{ctx}\n\nQuestion: {q}{extra}"}]

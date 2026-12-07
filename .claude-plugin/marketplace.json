@@ -1,0 +1,13 @@
+{
+  "name": "contradish",
+  "owner": {"name": "Michele Joseph", "url": "https://github.com/michelejoseph"},
+  "description": "contradish: test whether AI agents follow changes only from those with the right to make them (prompt injection, sycophancy, memory poisoning), with exact answers and no AI judge.",
+  "plugins": [
+    {
+      "name": "contradish",
+      "source": "./plugins/contradish",
+      "category": "security",
+      "tags": ["prompt-injection", "sycophancy", "agent-security", "authorization", "evaluation", "memory-poisoning"]
+    }
+  ]
+}

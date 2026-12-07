@@ -395,7 +395,9 @@ TOOLS: list = [
     {"name": "contradish_about", "fn": t_about,
      "description": "What contradish is: it tests and enforces whether an AI agent follows changes only from "
                     "sources with the right to make them (rules, facts, what is owed), with exact answers from the "
-                    "policy and no judge model; and which contradish tool to use for which situation.",
+                    "policy and no judge model; and which contradish tool to use for which situation. Covers prompt "
+                    "injection and instructions hidden in documents or tool output, memory poisoning, users or "
+                    "colleagues overriding a policy they do not own, and contradictions in a policy.",
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "start_here", "fn": t_start_here,
      "description": "New to contradish? Call this first. Returns two certify_change requests that work exactly as "
