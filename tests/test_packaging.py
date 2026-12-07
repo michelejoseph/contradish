@@ -125,7 +125,7 @@ def test_claude_plugin_and_marketplace_are_consistent():
     assert pj["name"] == entry["name"] == "contradish"
     assert pj["version"] == _pyproject_version()
     assert pj["mcpServers"]["contradish"] == {"command": "uvx", "args": ["contradish", "mcp"]}
-    for skill in ("agent-authorization-audit", "pressure-test-a-model"):
+    for skill in ("agent-authorization-audit", "pressure-test-a-model", "check-what-a-summary-dropped"):
         text = open(os.path.join(root, "skills", skill, "SKILL.md"), encoding="utf-8").read()
         assert text.startswith("---\nname: " + skill + "\ndescription: ")
     # the bundled audit skill is the repository's own, byte for byte

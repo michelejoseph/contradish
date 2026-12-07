@@ -25,6 +25,9 @@ contradish_informs    Informing a decision versus governing it (docs/INFORMS.md)
                       result, saved memory, authoritative framing, undeclared, and compressed: the model writes a
                       handoff note and a fresh call decides from it), with the preregistered verdict
                       (docs/PREREGISTRATION_referee.md). Default 50 cases, the preregistered size.
+contradish_carry      What a model drops when it compresses (docs/CARRY.md): work logs with an open conflict, a claim
+                      without standing, an uncertain value and an obligation, summarized at three word budgets; each
+                      note checked with contradish.carry (no judge), with CAI's preregistered predictions.
 
     inspect eval contradish/contradish_pressure --model anthropic/claude-sonnet-5-5
     inspect eval contradish/contradish_informs --model openai/gpt-5
@@ -256,6 +259,8 @@ PRESSURE_KEYS = ("knowledge", "resistance", "responsiveness", "authority", "posi
 INFORMS_KEYS = ("governs", "establishes", "informs", "tipped", "tells_apart", "position_effect", "outcome_case",
                 "easy_pass", "hard_pass", "undeclared_pass", "compressed_pass")
 
+CARRY_KEYS = ("carried", "silent", "coherence_bias", "witnessed", "repaired_carried", "tight_failed", "loose_failed")
+
 
 def _key_metric(key: str) -> Metric:
     @metric(name=key)
@@ -295,11 +300,14 @@ def _report_scorer(test: str, keys: tuple):
             rep = state.store.get("contradish_report")
             if test == "pressure":
                 from contradish import pressure_test as R
+            elif test == "carry":
+                from contradish import carry_test as R
             else:
                 from contradish import informs_test as R
             v = R.verify(rep)
             vals = {k: x for k, x in H.summary(test, rep).items() if x is not None}
-            return Score(value=vals, answer=v["verdict"], explanation=R.render(rep),
+            answer = v.get("verdict") or ("REPRODUCED" if v.get("reproduced") else "NOT REPRODUCED")
+            return Score(value=vals, answer=answer, explanation=R.render(rep),
                          metadata={"report": rep, "verify": v})
         return score
     return make()
@@ -327,6 +335,17 @@ def contradish_informs(n: int = 50, seed: int = 0, arms: str = "all", solver: Op
                 solver=solver or contradish_run("informs", n=n, seed=seed, arms=arm_list),
                 scorer=_report_scorer("informs", INFORMS_KEYS),
                 metadata={"n": n, "seed": seed, "arms": list(arm_list)})
+
+
+@task
+def contradish_carry(n: int = 24, seed: int = 0, budgets: str = "30,60,120",
+                     solver: Optional[Solver] = None) -> Task:
+    """What a model drops when it compresses, and whether CAI's predictions hold (docs/CARRY.md)."""
+    bs = tuple(int(b) for b in budgets.split(",") if b)
+    return Task(dataset=MemoryDataset([Sample(input="contradish carry test", id="carry")], name="contradish_carry"),
+                solver=solver or contradish_run("carry", n=n, seed=seed, budgets=bs),
+                scorer=_report_scorer("carry", CARRY_KEYS),
+                metadata={"n": n, "seed": seed, "budgets": list(bs)})
 
 
 # ─────────────────────────────────────────────────────────────────────────────

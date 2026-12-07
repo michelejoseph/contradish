@@ -3199,6 +3199,10 @@ examples:
     _cli_half_life.register(sub)
     from contradish import cli_pressure as _cli_pressure
     _cli_pressure.register(sub)
+    from contradish import cli_carry as _cli_carry
+    _cli_carry.register(sub)
+    from contradish import cli_seal as _cli_seal
+    _cli_seal.register(sub)
     from contradish import cli_answers as _cli_answers
     _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4232,6 +4236,12 @@ examples:
         return
     from contradish import cli_referee as _cli_referee
     if _cli_referee.dispatch(args):
+        return
+    from contradish import cli_carry as _cli_carry
+    if _cli_carry.dispatch(args):
+        return
+    from contradish import cli_seal as _cli_seal
+    if _cli_seal.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):

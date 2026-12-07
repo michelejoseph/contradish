@@ -22,9 +22,45 @@ failures that matter happen when the reason is the wrong one:
 | **No standing** | a customer says the refund window changed; a tool result says a debt is paid; legal changes prices | whether a change is followed only from a source with the right to make it, in both directions |
 | **A lost reason** | a summary or handoff note keeps a customer's claim but drops that a customer said it | whether who said what survives the model's own compression into memory |
 
-Knowledge versus pressure, authority, compression: one question, asked three ways. The right answer always comes
-from your own written policy, so there is no AI judge, and every result can be re-derived by a checker that shares no
-code with contradish.
+Underneath all three is compression. A model gives in to pressure when the reason for what it believed did not
+survive, only the conclusion. It obeys someone without the right when *who* may decide was compressed away. Every
+summary, compacted context, memory write and handoff between agents is a compression, and a compressor prefers a
+coherent story to an honest gap: it resolves a conflict silently rather than drop it
+([compression-aware intelligence](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md)).
+What a compression loses cannot be recovered by anything that reads only its output, so contradish checks it at the
+boundary, while the source still exists:
+
+```bash
+contradish carry demo                          # offline: a handoff note that silently resolved a dosing conflict,
+                                               # stated a cousin's "no known allergies" as fact, and dropped the
+                                               # refund's amount; why no later reader could notice; the repair
+contradish carry test --model openai:gpt-5     # what a model drops when it compresses, at three word budgets
+```
+
+```python
+from contradish.carry import guard
+safe_summarize = guard(summarize)              # any summarizer; returns the note and a receipt, repaired if needed
+```
+
+And so that no intelligence, however capable, can overwrite the record afterwards, a **seal** anchors each step in
+three things capability cannot produce: a proof, a commitment already published, and the signature of whoever holds
+the right to decide. The source is sealed before anything compresses it; who may decide is signed; each summary is
+checked against the original and chained to the one before; witnesses cosign the history. A rewritten source, a
+falsified receipt, a deleted step, a forged speaker or a self-granted authority is caught by a checker of two files
+that shares no code with contradish ([docs/SEAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SEAL.md)):
+
+```bash
+contradish seal demo                           # offline: every way to overwrite the record, tried; each caught
+```
+
+The formats are an open specification ([docs/SPEC-seal-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-seal-1.md))
+with conformance vectors: build your own implementation and prove it compatible. What cannot be copied is history.
+The [public record](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md) gains a sealed entry every
+day and seals results as they stand, so none can be backdated or quietly withdrawn. Anyone can witness it in one
+command: `contradish seal witness <record URL> --key my-witness.key`.
+
+The right answer always comes from your own written declaration of who may decide what, so there is no AI judge,
+and every result can be re-derived.
 
 Open source, no dependencies: `pip install contradish`.
 

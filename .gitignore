@@ -31,3 +31,8 @@ results/*/server.log
 results/*/cache-before.jsonl
 results/*/cache-after.jsonl
 hf-dataset/
+
+# the public record's operator key is a secret (CONTRADISH_RECORD_KEY); it is written only inside the workflow
+record/operator.key
+*.key
+*.witness-state.json

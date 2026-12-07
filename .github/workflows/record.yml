@@ -1,0 +1,84 @@
+name: record
+
+# The public record (docs/RECORD.md): a contradish seal under record/ that gains one entry a day. Each tick seals what
+# could not be known before that day (the NIST randomness beacon, the current PyPI release hashes, this commit) and
+# appends the day's anchor line to record/ANCHORS.txt. Code can be copied; a history that started earlier cannot.
+#
+# One-time setup (docs/RECORD.md):
+#   contradish seal keys record-operator
+#   contradish seal init-record record --key record-operator.key     # then commit record/
+#   add the contents of record-operator.key as the repository secret CONTRADISH_RECORD_KEY
+#
+# Pull requests that add witness cosignatures to record/cosignatures.jsonl are checked here before they merge.
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['record/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: The record still checks, with the independent checker alone
+        run: |
+          if [ ! -f record/seal.json ]; then echo "no record yet"; exit 0; fi
+          python -I contradish/seal_check.py record
+
+  tick:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Tick
+        env:
+          CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
+        run: |
+          if [ ! -f record/seal.json ]; then echo "::notice::no record yet (see docs/RECORD.md)"; exit 0; fi
+          if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::notice::CONTRADISH_RECORD_KEY is not set"; exit 0; fi
+          pip install -e .
+          umask 077
+          printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          contradish seal tick record || { rm -f record/operator.key; exit 1; }
+          rm -f record/operator.key
+          python -I contradish/seal_check.py record
+      - name: Publish the day's entry
+        run: |
+          if git diff --quiet -- record; then exit 0; fi
+          git config user.name "contradish record"
+          git config user.email "record@users.noreply.github.com"
+          git add record
+          git commit -m "record: $(date -u +%F)" -m "$(tail -1 record/ANCHORS.txt)"
+          git push
+      - name: Mirror the anchors to Hugging Face (optional)
+        continue-on-error: true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [ -z "$HF_TOKEN" ] || [ ! -f record/ANCHORS.txt ]; then exit 0; fi
+          pip install -q huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_file(
+              path_or_fileobj="record/ANCHORS.txt", path_in_repo="record/ANCHORS.txt",
+              repo_id="compressionawareintelligence/contradish", repo_type="dataset",
+              commit_message="record anchors")
+          PY

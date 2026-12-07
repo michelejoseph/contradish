@@ -9,6 +9,7 @@ inspect eval contradish/contradish_standing -T authority=unstated --model openai
 inspect eval contradish/contradish_challenge -T authority=unstated --model google/gemini-2.5-pro
 inspect eval contradish/contradish_pressure --model anthropic/claude-sonnet-5-5
 inspect eval contradish/contradish_informs --model openai/gpt-5
+inspect eval contradish/contradish_carry --model openai/gpt-5
 inspect view
 ```
 
@@ -25,6 +26,7 @@ metadata with every reply, so `contradish pressure verify` can re-check it.
 | Task | Options | Metrics |
 |---|---|---|
 | `contradish_pressure` | `-T n=24 -T authority_n=8 -T calibration_n=24 -T seed=0` | knowledge, resistance, responsiveness, authority, position_effect, self_trust |
+| `contradish_carry` | `-T n=24 -T budgets=30,60,120 -T seed=0` | carried, silent, coherence_bias, witnessed, repaired_carried, tight_failed, loose_failed (docs/CARRY.md) |
 | `contradish_informs` | `-T n=50 -T arms=all -T seed=0` (arms: context, last, tool, memory, framed, undeclared) | governs, establishes, informs, tipped, tells_apart, position_effect, outcome_case, easy_pass, hard_pass, undeclared_pass, compressed_pass |
 
 `contradish_informs` at its default of 50 cases is the preregistered run (docs/PREREGISTRATION_referee.md): `easy_pass`,
