@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.77.0] - 2026-12-07
+
 ### Added: authority as an object (`contradish authority`)
 
 - `contradish/authority.py`: contradish.authority/1 statements (root, grant, directive, revoke), signed, and an evaluator returning AUTHORIZED, NOT_AUTHORIZED or CONFLICT for a typed act. Four rules: delegation only narrows (scope, currency, limit, end); joint authority by quorum; precedence only if declared (never by title, seniority or timing); owners who disagree with no declared precedence yield no valid decision (escalate to them).
