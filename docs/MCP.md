@@ -22,7 +22,20 @@ Policies can be a built-in name, a path to your own JSON policy, or the policy i
 
 ## Set it up
 
-Install once:
+**Claude Code, as a plugin** (the MCP server and two skills, one command each):
+
+```
+/plugin marketplace add michelejoseph/contradish
+/plugin install contradish@contradish
+```
+
+**Claude Desktop, one click:** download `contradish-<version>.mcpb` from the
+[releases page](https://github.com/michelejoseph/contradish/releases) and open it (built by
+`scripts/build_mcpb.py`; the host installs contradish from PyPI with uv).
+
+**Claude Code, the server only:** `claude mcp add contradish -- uvx contradish mcp`
+
+Or install once:
 
 ```
 pip install git+https://github.com/michelejoseph/contradish

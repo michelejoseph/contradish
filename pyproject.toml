@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
 authors = [{ name = "Michele Joseph", email = "michelepjoseph@gmail.com" }]
-keywords = ["ai-safety", "sycophancy", "pressure-test", "llm-testing", "pytest-plugin", "ai-agents", "agent-security", "authorization", "authority", "inspect-ai", "agent-memory", "llm", "evaluation", "policy", "policy-lint", "contradictions", "guardrails", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp", "langgraph", "claude"]
+keywords = ["ai-safety", "sycophancy", "pressure-test", "llm-testing", "pytest-plugin", "ai-agents", "agent-security", "authorization", "authority", "inspect-ai", "agent-memory", "llm", "evaluation", "policy", "policy-lint", "contradictions", "guardrails", "prompt-injection", "memory-poisoning", "verification", "certificate", "mcp", "langgraph", "claude", "instruction-hierarchy", "claude-code-plugin", "mcp-server"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

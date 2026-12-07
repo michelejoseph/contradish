@@ -26,5 +26,6 @@ Try it now, no API key:
   contradish lint example            the contradictions in a written returns policy
 
 For agents:   claude mcp add contradish -- uvx contradish mcp     (then call start_here)
+              in Claude Code: /plugin marketplace add michelejoseph/contradish
 Everything else (studies, instruments, research):   contradish lab
 """

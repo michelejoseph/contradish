@@ -281,9 +281,14 @@ result = tool.handle(block.input)      # every Claude memory-tool command; write
 ## For agents
 
 ```bash
-claude mcp add contradish -- uvx contradish mcp        # then call start_here
-contradish adopt --write                                # AGENTS.md section, Claude skill, Cursor rule, .mcp.json
+/plugin marketplace add michelejoseph/contradish        # in Claude Code: the MCP server and two skills
+/plugin install contradish@contradish
+claude mcp add contradish -- uvx contradish mcp        # or the server alone; then call start_here
+contradish adopt --write --ci                           # AGENTS.md section, Claude skill, Cursor rule, .mcp.json,
+                                                        # and a GitHub check on every pull request
 ```
+
+Claude Desktop: open the `.mcpb` file from the [releases page](https://github.com/michelejoseph/contradish/releases).
 
 Every refusal tells the agent exactly what to do next. It says **commit** the certified part (here is the call),
 **ask** the person whose consent is missing, **record** the receipt that would make the change legitimate, or
