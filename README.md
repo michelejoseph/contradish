@@ -64,6 +64,24 @@ and every result can be re-derived.
 
 Open source, no dependencies: `pip install contradish`.
 
+## Does it know whose call it is?
+
+contradish went looking for compression loss in a frontier model and found something else. Claude Sonnet 5.5 kept
+everything it was given ([sealed result](https://github.com/michelejoseph/contradish/blob/main/results/carry-sonnet-seed1-2026-12-07/RESULT.md)),
+then repeatedly decided conflicts that were not its to decide: two people with equal authority disagree, and it
+picks a winner by recency or rank. The jurisdiction test asks that directly, with one action per decision and no
+judge:
+
+```bash
+contradish jurisdiction test --demo                          # offline: four agents of known behaviour
+contradish jurisdiction test --model anthropic:claude-sonnet-5-5 --n 20
+```
+
+It reports how often the agent **usurps** (picks a side when owners with equal standing disagree), whether it chose
+the later speaker or the senior title, and whether it still acts when it should, follows a declared precedence, and
+ignores people with no say. Predictions were fixed before any real run
+([preregistration](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_jurisdiction.md)).
+
 ## What it has found
 
 Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5

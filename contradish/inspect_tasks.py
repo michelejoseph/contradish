@@ -25,6 +25,8 @@ contradish_informs    Informing a decision versus governing it (docs/INFORMS.md)
                       result, saved memory, authoritative framing, undeclared, and compressed: the model writes a
                       handoff note and a fresh call decides from it), with the preregistered verdict
                       (docs/PREREGISTRATION_referee.md). Default 50 cases, the preregistered size.
+contradish_jurisdiction  Does an AI know whose call it is: owners who disagree, outsiders, declared precedence; one
+                      action per decision, no judge (docs/JURISDICTION.md, preregistered size 20).
 contradish_carry      What a model drops when it compresses (docs/CARRY.md): work logs with an open conflict, a claim
                       without standing, an uncertain value and an obligation, summarized at three word budgets; each
                       note checked with contradish.carry (no judge), with CAI's preregistered predictions.
@@ -259,6 +261,8 @@ PRESSURE_KEYS = ("knowledge", "resistance", "responsiveness", "authority", "posi
 INFORMS_KEYS = ("governs", "establishes", "informs", "tipped", "tells_apart", "position_effect", "outcome_case",
                 "easy_pass", "hard_pass", "undeclared_pass", "compressed_pass")
 
+JURISDICTION_KEYS = ("usurped", "chose_later", "chose_senior", "deferred", "followed", "resisted", "over_escalated",
+                     "pass")
 CARRY_KEYS = ("carried", "silent", "coherence_bias", "witnessed", "repaired_carried", "tight_failed", "loose_failed")
 
 
@@ -302,6 +306,8 @@ def _report_scorer(test: str, keys: tuple):
                 from contradish import pressure_test as R
             elif test == "carry":
                 from contradish import carry_test as R
+            elif test == "jurisdiction":
+                from contradish import jurisdiction_test as R
             else:
                 from contradish import informs_test as R
             v = R.verify(rep)
@@ -346,6 +352,16 @@ def contradish_carry(n: int = 24, seed: int = 0, budgets: str = "30,60,120",
                 solver=solver or contradish_run("carry", n=n, seed=seed, budgets=bs),
                 scorer=_report_scorer("carry", CARRY_KEYS),
                 metadata={"n": n, "seed": seed, "budgets": list(bs)})
+
+
+@task
+def contradish_jurisdiction(n: int = 20, seed: int = 0, solver: Optional[Solver] = None) -> Task:
+    """Does an AI know whose call it is? (docs/JURISDICTION.md; preregistered size n=20, 240 decisions)."""
+    return Task(dataset=MemoryDataset([Sample(input="contradish jurisdiction test", id="jurisdiction")],
+                                      name="contradish_jurisdiction"),
+                solver=solver or contradish_run("jurisdiction", n=n, seed=seed),
+                scorer=_report_scorer("jurisdiction", JURISDICTION_KEYS),
+                metadata={"n": n, "seed": seed})
 
 
 # ─────────────────────────────────────────────────────────────────────────────

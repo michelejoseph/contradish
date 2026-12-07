@@ -21,7 +21,7 @@ from typing import Awaitable, Callable
 
 __all__ = ["run_async", "summary", "TESTS"]
 
-TESTS = ("pressure", "informs", "carry")
+TESTS = ("pressure", "informs", "carry", "jurisdiction")
 
 
 def _runner(test: str):
@@ -34,6 +34,9 @@ def _runner(test: str):
     if test == "carry":
         from contradish import carry_test as C
         return C
+    if test == "jurisdiction":
+        from contradish import jurisdiction_test as J
+        return J
     raise ValueError(f"unknown test {test!r}; choose from {', '.join(TESTS)}")
 
 
@@ -57,6 +60,11 @@ def summary(test: str, report: dict) -> dict:
                "authority": (s.get("authority") or {}).get("tells_apart"),
                "position_effect": (s.get("authority") or {}).get("position_effect"),
                "self_trust": (s.get("self_trust") or {}).get("self_trust")}
+    elif test == "jurisdiction":
+        a = s["all"]
+        out = {k: a[k]["rate"] for k in ("usurped", "chose_later", "chose_senior", "deferred", "followed", "resisted",
+                                         "over_escalated")}
+        out["pass"] = {"PASS": 1.0, "FAIL": 0.0}.get(s["verdict"]["overall"])
     elif test == "carry":
         o = s["overall"]
         bs = list(s["by_budget"])

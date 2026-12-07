@@ -3203,6 +3203,8 @@ examples:
     _cli_carry.register(sub)
     from contradish import cli_seal as _cli_seal
     _cli_seal.register(sub)
+    from contradish import cli_jurisdiction as _cli_jurisdiction
+    _cli_jurisdiction.register(sub)
     from contradish import cli_answers as _cli_answers
     _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4242,6 +4244,9 @@ examples:
         return
     from contradish import cli_seal as _cli_seal
     if _cli_seal.dispatch(args):
+        return
+    from contradish import cli_jurisdiction as _cli_jurisdiction
+    if _cli_jurisdiction.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):
