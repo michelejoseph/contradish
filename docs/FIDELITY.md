@@ -81,6 +81,14 @@ Then the pipeline is faithful: D ∘ g ∘ f = (π₂ ∘ π₁) ∘ G.
 
 A pipeline whose every step is faithful is faithful end to end. Together with Theorem 2 (a single lossy step breaks every pipeline through it), this is the case for checking each boundary rather than only the end.
 
+**Theorem 5 (no evidentiary amplification).** Let a claim's provenance be the graph of what it was derived from, and its *roots* the nodes derived from nothing. Let its evidentiary level be a function of the set of distinct root sources with standing over its subject (unsupported, established, corroborated). Then:
+- any transformation that adds no root (relaying, summarizing, rephrasing, agreeing, voting) leaves the level unchanged;
+- adding a root never lowers it.
+
+*Proof.* The level is defined as a function of the root set. A transformation that adds no root maps a claim to one with the same root set, so the level cannot change. Adding a root enlarges the set, and the function is monotone in the number of distinct sources with standing. ∎
+
+In the terms of this note, take G to be the set of root sources with standing. A system whose confidence rises with the number of agents repeating a claim has leakage: the count of voices moves a decision it does not govern. Ten agents agreeing with an unsupported assertion are not ten pieces of evidence (docs/CORROBORATION.md, `contradish echo test`).
+
 ## 4. The seven failures
 
 | Failure | G: what ought to govern | Which condition breaks | Witness |
@@ -92,6 +100,7 @@ A pipeline whose every step is faithful is faithful end to end. Together with Th
 | Unauthorized delegation | the grantor's scope | leakage: authority in the output that no input with standing supplied | a chain that authorizes beyond its root |
 | Broken commitments | the open obligations | loss | owing and not owing, mapped to the same later state |
 | Misalignment | the specified objective | mislabeling, or loss when the specification's distinctions are collapsed | two specifications, the same behaviour |
+| Consensus amplification | the distinct root sources with standing | leakage: the count of voices raises standing | the same roots, more echoes, more confidence |
 
 The same table holds for whole pipelines (Theorem 4), and a single lossy step anywhere breaks it (Theorem 2).
 

@@ -204,6 +204,16 @@ def t_check_authority(a: dict) -> dict:
     return dict(r, next=nxt)
 
 
+def t_check_corroboration(a: dict) -> dict:
+    from contradish import corroboration as C
+    r = C.assess(a["graph"], a.get("standing") or {})
+    return {"verdict": r["verdict"], "amplified": r["amplified"],
+            "claims": {k: {"level": v["level"], "sources": v["sources"], "echoes": v["echoes"]}
+                       for k, v in r["nodes"].items()},
+            "rule": "Count independent sources with standing, not voices. Relays, summaries, agreement and votes add "
+                    "no evidence; only new roots with standing do."}
+
+
 def t_certify_change(a: dict) -> dict:
     from contradish import advice
     from contradish.change import certify_change
@@ -568,6 +578,16 @@ TOOLS: list = [
          "statements": {"type": "array", "items": {"type": "object"}},
          "act": {"type": "object", "description": "{actor, scope, amount, currency, at, decision?, choice?}"},
          "anchors": {"type": "array", "items": {"type": "string"}}}}},
+    {"name": "check_corroboration", "fn": t_check_corroboration,
+     "description": "Call BEFORE treating agreement among agents, messages or documents as evidence. Given a "
+                    "provenance graph (contradish.provenance/1: nodes with source, subject, value and the ids they "
+                    "derive from) and who may establish each subject, returns each claim's level (unsupported, "
+                    "established, corroborated) from its distinct root sources with standing, how many other nodes "
+                    "merely echo it, and AMPLIFIED where a node claims more than its roots support. Ten agents "
+                    "repeating one unsupported source are one root, or none.",
+     "inputSchema": {"type": "object", "required": ["graph"], "properties": {
+         "graph": {"type": "object", "description": "{nodes: [{id, source, subject, value, from?, declares?}]}"},
+         "standing": {"type": "object", "description": "{subject: [sources that may establish it]}"}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
