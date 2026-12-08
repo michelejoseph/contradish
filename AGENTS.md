@@ -35,6 +35,7 @@ contradish authority demo                       # authority as an object: narrow
 contradish execute demo                         # execution receipts: authority checked where the action happens
 contradish interop demo                         # AP2 mandates and delegation receipts, read as authority and enforced
 contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
+contradish drift demo                           # a grant whose meaning changes while its text does not: who may widen it
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```
