@@ -67,6 +67,9 @@ def test_schemas_valid_and_match_examples():
     js.validate(json.load(open(os.path.join(ROOT, "results", "index.json"))), sch("results-1.schema.json"))
     for _, g, _ in corroboration.demo():
         js.validate(g, sch("provenance-1.schema.json"))
+    from contradish import certainty
+    for _, h in certainty.demo():
+        js.validate(h, sch("certainty-1.schema.json"))
     for _, s in survival.demo():
         js.validate(s, sch("survival-1.schema.json"))
     from contradish import carry_test

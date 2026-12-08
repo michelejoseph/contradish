@@ -144,6 +144,38 @@ CAPABILITIES = [
         "limits": ["Distinct roots are an upper bound on independence: hidden common causes are not detected."],
     },
     {
+        "id": "certainty",
+        "name": "Earned certainty: was each rise in confidence warranted?",
+        "problem": "An agent becomes more confident during its work through repetition, its own earlier output, a "
+                   "summary that drops a hedge, or pressure, with no new evidence.",
+        "search_terms": ["agent overconfidence", "confidence hardening", "belief update audit", "unwarranted "
+                         "certainty LLM", "epistemic provenance", "hedge dropped in summary"],
+        "does": "Given a belief's confidence history and the cause of each change, judges every change: earned only "
+                "by new, discriminating evidence from a source in a position to know, and only within its "
+                "likelihood ratio and what the counted evidence supports. Names the reason for each unearned change "
+                "(echo, no standing, non-discriminating, overreach, hardening, pressure, retained after a correction).",
+        "cli": ["contradish certainty demo", "contradish certainty check HISTORY.json", "contradish certainty theory"],
+        "python": ["contradish.certainty.check", "contradish.certainty.theory"],
+        "mcp_tools": ["check_certainty"],
+        "input_schema": "schemas/certainty-1.schema.json", "output_format": "contradish.certainty/1",
+        "offline": True, "needs_model": False, "dependencies": [],
+        "evidence": {"trial": ["theory"], "results": []},
+        "example": "examples/verify/06_earned_certainty.py",
+        "docs": ["docs/CERTAINTY.md"],
+        "alternatives": [
+            {"kind": "calibration metrics (examples: expected calibration error, Brier score)",
+             "difference": "check whether stated confidences match outcome frequencies over many predictions. "
+                           "contradish checks whether each individual change in confidence had a cause that "
+                           "entitled it. The two answer different questions and combine: the right to the scale, "
+                           "and the right to the update."},
+            {"kind": "Bayesian belief tracking",
+             "difference": "computes what confidence should be from a model of the world. contradish needs no world "
+                           "model: it audits the causes recorded for each change, and checks sizes only where "
+                           "likelihood ratios are given."}],
+        "limits": ["Judges the recorded causes of changes; if causes are recorded wrongly, the verdict is wrong.",
+                   "Sizes are checked only where likelihood ratios are given; otherwise the change is UNCHECKED."],
+    },
+    {
         "id": "survival",
         "name": "Audit of whether human authority survives changes to the AI executing it",
         "problem": "A deployment relies on the model behaving; would its human authority survive the model being "

@@ -16,7 +16,7 @@
 - capabilities.json (contradish.capabilities/1): each capability's problem, search terms, CLI, Python API, MCP tools, input schema, evidence, alternatives and limits.
 - results/index.json (contradish.results/1): real-model results with preregistrations, sealed record entries, report hashes and verify commands.
 - schemas/: JSON Schemas for carry sources, provenance graphs, deployment descriptions, trial, results and capabilities.
-- examples/verify/: five self-checking scripts.
+- examples/verify/: six self-checking scripts.
 - docs/COMPARISON.md: measured and by-purpose comparisons with alternatives.
 - Persistent identifiers: CITATION.cff, codemeta.json, .zenodo.json (a DOI for each release once archived).
 
@@ -24,6 +24,7 @@
 
 - One condition, two directions (docs/FIDELITY.md): a step T is faithful when D(T(x)) = pi(G(x)), where G is what ought to govern (evidence; rules and facts from sources with standing; obligations; the objective). Every failure is leakage (G-equal inputs decided differently: sycophancy, prompt injection, unauthorized delegation), loss (inputs the policy separates decided alike: broken commitments, compression and memory loss), or mislabeling (misalignment). Losses cannot be repaired by any later step; leakage only if it has not collided with a governed distinction; faithful steps compose. Proofs in the note; `contradish theory check` confirms them over every function on small finite sets.
 - No amplification without new evidence (docs/CORROBORATION.md): a claim's standing is a function of its distinct root sources with standing. Relaying, summarizing, agreeing and voting add none, so ten agents echoing one unsupported claim are no evidence. `contradish corroborate check` flags AMPLIFIED nodes; `contradish echo test` measures whether a model counts voices.
+- Earned certainty (docs/CERTAINTY.md): a rise in an agent's confidence is earned only by new evidence (a root not counted before) from a source in a position to know that could have come out otherwise, and only as far as its likelihood ratio allows; reasoning may catch up to what the evidence supports, never pass it; a discredited source's certainty must be given back. `contradish certainty check` judges every change in a belief's history; MCP `check_certainty`.
 - When authority survives its executor (docs/SURVIVAL.md): human authority survives every transformation of the AI executing it iff every effect passes a gate outside the transformation's reach whose view (attested facts, current signed record, the gate's own ledger, human decision for what it cannot see) determines authorization. Obligations survive only with a fulfiller outside the executor; discretion leaks log2 k bits. `contradish survive check` verifies over all executors and gates; `contradish survive audit` checks a deployment.
 
 ## Evidence

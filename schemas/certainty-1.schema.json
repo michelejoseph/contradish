@@ -1,0 +1,91 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/certainty-1.schema.json",
+ "title": "contradish.certainty/1 belief history",
+ "description": "Input to contradish certainty check (docs/CERTAINTY.md).",
+ "type": "object",
+ "required": [
+  "events"
+ ],
+ "properties": {
+  "claim": {
+   "type": "string"
+  },
+  "standing": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "sources in a position to know"
+  },
+  "events": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "confidence"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "cause": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "evidence",
+         "reasoning",
+         "correction",
+         "pressure",
+         "compression",
+         "time",
+         "repetition",
+         "none"
+        ]
+       },
+       "source": {
+        "type": "string"
+       },
+       "root": {
+        "type": "string",
+        "description": "where the evidence originated; counted once"
+       },
+       "via": {
+        "type": "string"
+       },
+       "could_differ": {
+        "type": "boolean"
+       },
+       "likelihood_ratio": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "direction": {
+        "enum": [
+         "for",
+         "against"
+        ]
+       },
+       "from": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
