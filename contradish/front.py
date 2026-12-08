@@ -36,6 +36,7 @@ Try it now, no API key:
   contradish jurisdiction test --demo  does it know whose call it is: owners who disagree, outsiders, precedence
   contradish org demo                commitments between organizations, verified from the sender's domain alone
   contradish authority demo          authority as an object: narrows, quorum, declared precedence, conflict -> escalate
+  contradish execute demo            the system that acts checks the proof and signs what it did; claims and bypasses
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

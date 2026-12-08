@@ -28,6 +28,7 @@ contradish seal demo                            # every way to overwrite the rec
 contradish jurisdiction test --demo             # does it know whose call it is (owners who disagree, outsiders)
 contradish org demo                             # commitments between organizations, verified from the sender's domain
 contradish authority demo                       # authority as an object: narrows, quorum, precedence, conflict -> escalate
+contradish execute demo                         # execution receipts: authority checked where the action happens
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```

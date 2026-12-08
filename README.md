@@ -130,6 +130,19 @@ implementations agree on thousands of random cases, and no chain ever grants mor
 contradish authority demo
 ```
 
+## Where the action happens
+
+An agent can show authority it chose to show, and report actions it never took. Execution receipts put the check in
+the system that acts: a payments API, a dispensing system, an access broker. It derives the act from the operation
+itself, runs it only if signed authority allows it, and signs a receipt for every request, run or not, each chained
+to the last and cosigned by witnesses. An agent's report of what it did then counts only if a receipt matches it, and
+an effect with no receipt went around the check
+([docs/EXECUTION.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXECUTION.md)):
+
+```bash
+contradish execute demo       # refused, escalated, rejected; the agent's report checked; a bypass found; every rewrite caught
+```
+
 ## One condition, two directions
 
 Hallucination, sycophancy, prompt injection, memory corruption, unauthorized delegation, broken commitments and
