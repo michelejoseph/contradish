@@ -6,6 +6,24 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the standing layer, as a specification
+
+- docs/SPEC-standing-1.md: contradish.standing/1 as a standalone, normative specification. It covers the document, validity, the five rights (change, establish, record, discharge, frame), what follows from each, the floor, conformance, and the declaration's place between identity, authorization and execution.
+- conformance/standing-1.json: 166 vectors. Each gives validity, every right of every source, and every floor protection. `python -m contradish.standing_vectors` rebuilds them; a test fails if contradish's answers drift.
+- contradish/standing_check.py: a second implementation written from the specification, standard library only. It agrees with contradish on every vector.
+- The declaration's floor now marks a protection undecided by the roles it depends on (R and P, the person served, P), as the specification states, instead of by matching names in its message.
+
+### Added: authority from other protocols (`contradish interop`, docs/INTEROP.md)
+
+- contradish/interop.py reads two protocols' authorizations into contradish.authority/1 through a bridge: a root and a grant per scope, each with `x-provenance`. Executors that trust the bridge's key enforce them.
+  - **DRP delegation receipts** (IETF draft-nelson-agent-delegation-receipts). Verified here when the key is Ed25519: fields, canonical payload, receiptId, signature. Denied actions are removed, and the time window becomes the grant's end.
+  - **AP2 mandates** (PaymentMandate, CartMandate, IntentMandate). They are imported only after a verifier the caller supplies, the AP2 SDK, accepts them, since AP2 signs with ES256 in SD-JWTs. Amounts and expiries come from the mandate; an intent needs an explicit budget.
+- `contradish interop demo|drp`.
+
+### Changed: positioning
+
+- README, front page, `about`, `--help`, pyproject, AGENTS.md, llms.txt and POSITIONING.md lead with the category: the standing layer for AI. Each places it between identity (know-your-agent), authorization (AP2, delegation receipts) and execution.
+
 ### Added: execution receipts (`contradish execute`, docs/EXECUTION.md)
 
 - `contradish/execution.py`: an Executor in front of a system of record. The agent sends a signed request (contradish.execution_request/1) with the authority statements it relies on.

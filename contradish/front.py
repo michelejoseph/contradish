@@ -1,9 +1,10 @@
 """The front door: what `contradish` with no arguments shows."""
 
-FRONT = """contradish: did this AI change its mind for a reason that had the right to change it?
+FRONT = """contradish: the standing layer for AI. Who has the right to change what an AI believes, does and owes?
 
 It checks that an AI's beliefs and actions change only for legitimate reasons: not pressure, not a source without the
-right (standing), not a reason lost in a summary. It MEASURES models, ENFORCES the check where an agent changes its
+right (standing), not a reason lost in a summary. The declaration of who may change what is an open specification
+(docs/SPEC-standing-1.md). It MEASURES models, ENFORCES the check where an agent changes its
 state, and PROVES every decision with a certificate anyone can re-derive. From your own policy, no AI judge.
 Underneath all three is compression: what a summary, handoff or memory write loses, nothing that reads only its output
 can recover, so the check runs at the compression boundary.
@@ -37,6 +38,7 @@ Try it now, no API key:
   contradish org demo                commitments between organizations, verified from the sender's domain alone
   contradish authority demo          authority as an object: narrows, quorum, declared precedence, conflict -> escalate
   contradish execute demo            the system that acts checks the proof and signs what it did; claims and bypasses
+  contradish interop demo            AP2 mandates and delegation receipts, read as authority and enforced
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

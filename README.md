@@ -8,9 +8,28 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-**Did this AI change its mind for a reason that had the right to change it?**
+**The standing layer for AI.**
 
-contradish checks that an AI's beliefs and actions change only for legitimate reasons, and proves it.
+Who has the right to change what an AI believes, does and owes? contradish declares it in one file, measures whether
+a model respects it, enforces it wherever the AI's state changes, and proves it to people who trust neither the AI nor
+its operator.
+
+| Layer | Answers | Examples |
+|---|---|---|
+| Identity | who is this agent, and who stands behind it | know-your-agent, non-human identity |
+| Authorization | what did a principal allow this agent to do | AP2 mandates, delegation receipts, OAuth scopes |
+| **Standing** | **who may change what the agent follows, establish the facts it acts on, and settle what it owes** | **contradish.standing/1** |
+| Execution | what did the system that acted actually do | contradish execution receipts |
+
+An agent hears from many sources: the person it serves, documents, tool results, its own memory, other agents, a
+second owner of the same decision. Identity and authorization do not say which of them may change what it does.
+Without that written down, Claude Opus, Sonnet and Haiku 5.5 followed changes from sources without the right 47 to
+76% of the time; told, 0 to 8% (preregistered, below). The declaration is an open specification with conformance
+vectors and two implementations ([docs/SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md)),
+and authority from AP2 and delegation receipts can be read into it
+([docs/INTEROP.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTEROP.md)).
+
+Put differently: did this AI change its mind for a reason that had the right to change it?
 
 An AI that works over time changes its state constantly. It reads documents, takes instructions, calls tools, writes
 memory, summarizes, hands work to other agents. Every one of those changes happens for a reason, and most of the
