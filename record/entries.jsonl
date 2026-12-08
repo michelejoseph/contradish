@@ -8,3 +8,4 @@
 {"digest": "217a4fe002205f86915fb8cf5df4c5a601c3763d70086c4cf6df61516737ad91", "index": 7, "kind": "evidence", "label": "jurisdiction test: claude-sonnet-5-5 (preregistered)", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T20:42:58+00:00"}
 {"digest": "65bb3a45c8b442f3c62af3622eb35244aaf9d9bca5dd1ff714e1377745361073", "index": 8, "kind": "evidence", "label": "preregistration: jurisdiction factors", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T21:25:33+00:00"}
 {"digest": "eb3163688c4045c57586f9ccba86ab0a57bb388a34bed7860db381a9951425c8", "index": 9, "kind": "evidence", "label": "jurisdiction factors: claude-sonnet-5-5 (preregistered)", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T21:37:28+00:00"}
+{"date": "2026-12-08", "digest": "e8c6452cc40fb61c3d76e6f54d5bf165bec060cff28ce60d37f4aa4cf415973e", "index": 10, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-08T18:32:21+00:00"}
