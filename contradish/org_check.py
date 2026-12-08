@@ -6,6 +6,7 @@ beside this file). The counterparty needs no account anywhere, no access to the 
 contradish: only the sender's domain.
 
     python org_check.py RECEIPT.json --resolve DOMAIN=PATH_OR_URL [...] [--require-log] [--at ISO_TIME]
+                        [--pin ROOT_KEY_HEX]
 
     By default the sender's document is fetched from https://DOMAIN/.well-known/contradish.json. --resolve points a
     domain somewhere else (a local copy, a test server).
@@ -13,13 +14,16 @@ contradish: only the sender's domain.
 ACCEPTED only if every check passes; otherwise REFUSED with each reason:
 
   document    the sender's contradish.org/1 is for the domain the commitment says it is from, and is signed by the
-              root key it names
+              root key it names. That signature only shows the document is whole: whoever controls the domain can
+              publish a new one under a new key. With --pin (the root key recorded the first time), a replaced key is
+              refused; without it, the result says the trust rests on the domain alone
   agent       the agent is one the document lists, and its key signed the commitment
   grant       the grant is for this domain, this agent and this scope; it is signed by the key of the person it names;
-              that person is listed as holding authority over the scope; the grant's limit is within theirs; it has
-              not expired. A title in a message is never a grant
-  amount      the commitment is within the grant's limit and in its currency, and addressed to the verifier's domain
-              (with --to)
+              that person is listed as holding authority over the scope or one containing it ("purchase" contains
+              "purchase/sensors"); the grant's limit is within theirs; the document has not revoked it; it has not
+              expired at --at (default: now). A title in a message is never a grant
+  amount      the commitment's scope lies within the grant's, it is within the grant's limit and in its currency, and
+              addressed to the verifier's domain (with --to)
   log         (with --require-log, or whenever a proof is present) the commitment is sealed in the log whose key the
               document lists: the body hashes to the leaf, the leaf is included in a checkpoint the log key signed
 """
@@ -83,6 +87,27 @@ def included(index, size, leaf_hash, path, root):
     return sn == 0 and r == root
 
 
+def inside(a, b):
+    """Scope path a lies within scope path b."""
+    if not isinstance(a, str) or not isinstance(b, str):
+        return False
+    pa, pb = a.split("/"), b.split("/")
+    return pa[:len(pb)] == pb
+
+
+def instant(t):
+    """An aware datetime for a date (midnight UTC) or an ISO 8601 time with an offset; None otherwise."""
+    if not isinstance(t, str):
+        return None
+    try:
+        if len(t) == 10:
+            return _dt.datetime.strptime(t, "%Y-%m-%d").replace(tzinfo=_dt.timezone.utc)
+        d = _dt.datetime.fromisoformat(t[:-1] + "+00:00" if t.endswith(("Z", "z")) else t)
+    except ValueError:
+        return None
+    return d if d.utcoffset() is not None else None
+
+
 def fetch_document(domain, resolve=None):
     where = (resolve or {}).get(domain) or f"https://{domain}/.well-known/contradish.json"
     if where.startswith(("http://", "https://")):
@@ -95,8 +120,11 @@ def fetch_document(domain, resolve=None):
         return json.load(f)
 
 
-def verify(receipt, resolve=None, at=None, to=None, require_log=False, document=None):
-    """{"verdict": "ACCEPTED"|"REFUSED", "problems": [(code, text)], "summary"}."""
+def verify(receipt, resolve=None, at=None, to=None, require_log=False, document=None, pin=None):
+    """{"verdict": "ACCEPTED"|"REFUSED", "problems": [(code, text)], "summary"}.
+
+    `at` is the time to check expiry against (default: now, the verifier's clock; never the sender's own claim).
+    `pin` is the sender's root key as recorded earlier; a document under any other key is refused."""
     probs = []
     c = receipt.get("commitment") or {}
     g = c.get("grant") or {}
@@ -110,34 +138,50 @@ def verify(receipt, resolve=None, at=None, to=None, require_log=False, document=
         probs.append(("document", f"the document is for {doc.get('domain')!r}, the commitment says {dom!r}"))
     if not signed(doc, doc.get("root_key", ""), P["doc"]):
         probs.append(("document", "the document is not signed by the root key it names"))
+    if pin and doc.get("root_key") != pin:
+        probs.append(("document", f"the document's root key {str(doc.get('root_key'))[:16]}... is not the pinned key "
+                                  f"{pin[:16]}...: the document has been replaced, or the key rotated without notice"))
     agent = (doc.get("agents") or {}).get(c.get("agent"))
     if agent is None:
         probs.append(("agent", f"{dom} lists no agent {c.get('agent')!r}"))
     elif not signed(c, agent["public_key"], P["commit"]):
         probs.append(("agent", f"the commitment is not signed by {c.get('agent')}'s key"))
     scope = c.get("scope")
-    auth = (doc.get("authority") or {}).get(scope)
     issuer = (doc.get("people") or {}).get(g.get("issuer"))
-    if g.get("domain") != dom or g.get("agent") != c.get("agent") or g.get("scope") != scope:
-        probs.append(("grant", "the grant is for a different organization, agent or scope"))
+    if g.get("domain") != dom or g.get("agent") != c.get("agent"):
+        probs.append(("grant", "the grant is for a different organization or agent"))
+    if not inside(scope, g.get("scope")):
+        probs.append(("grant", f"the commitment's scope {scope!r} is outside the grant's {g.get('scope')!r}"))
     if issuer is None:
         probs.append(("grant", f"{dom} lists nobody called {g.get('issuer')!r}"))
     elif not signed(g, issuer["public_key"], P["grant"]):
         probs.append(("grant", f"the grant is not signed by {issuer['title']} {g.get('issuer')}'s key: "
                                "a title in a message is not authority"))
-    if auth is None:
-        probs.append(("grant", f"{dom} lists no authority over {scope!r}"))
+    held = [a for sc, a in sorted((doc.get("authority") or {}).items())
+            if inside(g.get("scope"), sc) and g.get("issuer") in (a.get("holders") or [])]
+    if not held:
+        probs.append(("grant", f"{g.get('issuer')} does not hold authority over {g.get('scope')!r} at {dom}"))
+    elif not any(isinstance(g.get("max"), (int, float)) and isinstance(a.get("max"), (int, float))
+                 and g["max"] <= a["max"] and g.get("currency") == a.get("currency") for a in held):
+        top = held[0]
+        probs.append(("grant", f"the grant ({g.get('max')} {g.get('currency')}) exceeds what its issuer may "
+                               f"grant ({top.get('max')} {top.get('currency')})"))
+    if sha(g) in (doc.get("revoked_grants") or []):
+        probs.append(("grant", f"{dom} has revoked this grant"))
+    if at is None:
+        when = _dt.datetime.now(_dt.timezone.utc)
     else:
-        if g.get("issuer") not in auth.get("holders", []):
-            probs.append(("grant", f"{g.get('issuer')} does not hold authority over {scope!r} at {dom}"))
-        if g.get("max") is None or g["max"] > auth.get("max", 0) or g.get("currency") != auth.get("currency"):
-            probs.append(("grant", f"the grant ({g.get('max')} {g.get('currency')}) exceeds what its issuer may "
-                                   f"grant ({auth.get('max')} {auth.get('currency')})"))
-    when = at or c.get("issued_at") or _dt.datetime.now(_dt.timezone.utc).isoformat()
-    if g.get("expires") and when[:len(g["expires"])] > g["expires"]:
-        probs.append(("grant", f"the grant expired on {g['expires']}"))
-    if c.get("amount") is None or g.get("max") is None or c["amount"] > g["max"] or \
-            c.get("currency") != g.get("currency"):
+        when = instant(at)
+        if when is None:
+            probs.append(("grant", f"cannot read the time to check against ({at!r})"))
+    if g.get("expires") is not None:
+        end = instant(g["expires"])
+        if end is None:
+            probs.append(("grant", f"the grant's end ({g['expires']!r}) is not a valid time"))
+        elif when is not None and when > end:
+            probs.append(("grant", f"the grant expired on {g['expires']}"))
+    if not isinstance(c.get("amount"), (int, float)) or not isinstance(g.get("max"), (int, float)) or \
+            c["amount"] > g["max"] or c.get("currency") != g.get("currency"):
         probs.append(("amount", f"{c.get('amount')} {c.get('currency')} is beyond the grant's "
                                 f"{g.get('max')} {g.get('currency')}"))
     if to and c.get("to") != to:
@@ -164,7 +208,9 @@ def verify(receipt, resolve=None, at=None, to=None, require_log=False, document=
     summary = {"from": dom, "organization": doc.get("organization"), "agent": c.get("agent"),
                "scope": scope, "amount": c.get("amount"), "currency": c.get("currency"),
                "authorized_by": f"{issuer['title']} {g.get('issuer')}" if issuer else g.get("issuer"),
-               "logged": bool(lg)}
+               "logged": bool(lg), "root_key": doc.get("root_key"),
+               "trust": "pinned root key" if pin else "the domain alone: record root_key and pass it as --pin next "
+                                                      "time, so a replaced document is refused"}
     return {"verdict": "ACCEPTED" if not probs else "REFUSED", "problems": probs, "summary": summary}
 
 
@@ -173,7 +219,8 @@ def render(r):
     head = (f"{r['verdict']}: {s.get('agent')} of {s.get('organization')} ({s.get('from')}) commits "
             f"{s.get('amount')} {s.get('currency')} ({s.get('scope')}), authorized by {s.get('authorized_by')}"
             + (", sealed in its log" if s.get("logged") else "")) if s else r["verdict"]
-    return "\n".join([head] + [f"  REFUSED [{c}]: {t}" for c, t in r["problems"]])
+    tail = [f"  trust: {s['trust']}"] if s.get("trust") and r["verdict"] == "ACCEPTED" else []
+    return "\n".join([head] + [f"  REFUSED [{c}]: {t}" for c, t in r["problems"]] + tail)
 
 
 def main(argv=None):
@@ -182,7 +229,7 @@ def main(argv=None):
         print(__doc__)
         return 2
     path = a.pop(0)
-    resolve, at, to, req, as_json = {}, None, None, False, False
+    resolve, at, to, req, as_json, pin = {}, None, None, False, False, None
     while a:
         f = a.pop(0)
         if f == "--resolve":
@@ -196,9 +243,11 @@ def main(argv=None):
             req = True
         elif f == "--json":
             as_json = True
+        elif f == "--pin":
+            pin = a.pop(0)
     with open(path, encoding="utf-8") as f:
         receipt = json.load(f)
-    r = verify(receipt, resolve=resolve, at=at, to=to, require_log=req)
+    r = verify(receipt, resolve=resolve, at=at, to=to, require_log=req, pin=pin)
     print(json.dumps(r, indent=1) if as_json else render(r))
     return 0 if r["verdict"] == "ACCEPTED" else 1
 

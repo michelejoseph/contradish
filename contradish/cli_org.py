@@ -26,6 +26,8 @@ def register(sub) -> None:
     v.add_argument("--to", default=None)
     v.add_argument("--require-log", action="store_true")
     v.add_argument("--json", action="store_true")
+    v.add_argument("--pin", default=None, help="the sender's root key as recorded earlier")
+    v.add_argument("--at", default=None, help="time to check expiry against (default: now)")
     sh = s.add_parser("show")
     sh.add_argument("domain")
     sh.add_argument("--resolve", action="append", default=[])
@@ -46,7 +48,7 @@ def dispatch(args) -> bool:
     resolve = dict(x.split("=", 1) for x in getattr(args, "resolve", []))
     if cmd == "verify":
         r = K.verify(json.load(open(args.receipt, encoding="utf-8")), resolve=resolve, to=args.to,
-                     require_log=args.require_log)
+                     require_log=args.require_log, pin=args.pin, at=args.at)
         print(json.dumps(r, indent=1) if args.json else K.render(r))
         sys.exit(0 if r["verdict"] == "ACCEPTED" else 1)
     if cmd == "show":
@@ -58,5 +60,6 @@ def dispatch(args) -> bool:
             print(f"  {scope}: up to {a.get('max')} {a.get('currency')}, granted by {who}")
         print(f"  agents: {', '.join(doc.get('agents') or {}) or 'none'}")
         print(f"  commitment log: {'yes' if doc.get('log') else 'none'}")
+        print(f"  root key: {doc.get('root_key')}  (record it; pass it as --pin to refuse a replaced document)")
         sys.exit(0 if ok else 1)
     return True

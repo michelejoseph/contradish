@@ -83,3 +83,68 @@ def test_any_usable_chain_suffices_so_revocation_never_authorizes():
         assert impl(sts) == "AUTHORIZED"
         assert impl(sts + [A.revoke(r2, K["acme"])]) == "CONFLICT"
         assert impl(sts + [A.revoke(r1, K["acme"])]) == "AUTHORIZED"
+
+
+def _w():
+    P, K = D.P, D.K
+    lim = {"max": 1000, "currency": "USD", "until": "2026-12-31"}
+    return P, K, lim
+
+
+def _both(sts, act, P):
+    return A.evaluate(sts, act, [P["acme"]])["verdict"], C.check(sts, act, [P["acme"]])["verdict"]
+
+
+def test_a_dissent_never_turns_pending_into_decided():
+    P, K, lim = _w()
+    r = A.root("fx", sorted([P["abebe"], P["chen"], P["okafor"]]), lim, quorum=2, precedence=[P["abebe"]],
+               anchor=K["acme"])
+    g = A.grant(r, P["agent"], "fx", lim, K["abebe"], K["chen"])
+    act = {"actor": P["agent"], "scope": "fx", "amount": 1, "currency": "USD", "at": D.AT, "decision": "d",
+           "choice": "X"}
+    alone = [r, g, A.directive(r, "d", "X", K["abebe"])]
+    assert _both(alone, act, P) == ("NOT_AUTHORIZED",) * 2
+    assert _both(alone + [A.directive(r, "d", "Y", K["chen"])], act, P) == ("NOT_AUTHORIZED",) * 2
+    # with a quorum behind it, the precedent owner's choice is the decision despite the dissent
+    assert _both(alone + [A.directive(r, "d", "Y", K["chen"]), A.directive(r, "d", "X", K["okafor"])], act, P) \
+        == ("AUTHORIZED",) * 2
+
+
+def test_an_owner_can_take_back_only_their_own_directive():
+    P, K, lim = _w()
+    r = A.root("pricing", sorted([P["abebe"], P["chen"]]), lim, anchor=K["acme"])
+    first, second = A.directive(r, "d", "X", K["abebe"]), A.directive(r, "d", "Y", K["abebe"])
+    act = {"actor": P["abebe"], "scope": "pricing", "amount": 0, "currency": "USD", "at": D.AT, "decision": "d",
+           "choice": "Y"}
+    assert _both([r, first, second], act, P) == ("CONFLICT",) * 2
+    assert _both([r, first, second, A.revoke(first, K["abebe"])], act, P) == ("AUTHORIZED",) * 2
+    assert _both([r, first, second, A.revoke(first, K["chen"])], act, P) == ("CONFLICT",) * 2
+
+
+def test_time_fails_closed_and_is_read_as_an_instant():
+    P, K, lim = _w()
+    r = A.root("p", [P["abebe"]], dict(lim, until="2026-12-08T10:00:00Z"), anchor=K["acme"])
+    act = {"actor": P["abebe"], "scope": "p", "amount": 1, "currency": "USD"}
+    for at, want in ((None, "NOT_AUTHORIZED"), ("2026-12-08T09:00:00", "NOT_AUTHORIZED"),
+                     ("2026-12-08T09:00:00-07:00", "NOT_AUTHORIZED"),       # 16:00 UTC, after the end
+                     ("2026-12-08T02:00:00-07:00", "AUTHORIZED"),           # 09:00 UTC, before it
+                     ("2026-12-08", "AUTHORIZED")):
+        a = dict(act, **({"at": at} if at else {}))
+        assert _both([r], a, P) == (want, want), at
+    bad = A.root("p", [P["abebe"]], dict(lim, until="soon"), anchor=K["acme"])
+    assert _both([bad], dict(act, at=D.AT), P) == ("NOT_AUTHORIZED",) * 2
+
+
+def test_revoking_a_joint_grant_takes_the_same_quorum():
+    P, K, lim = _w()
+    r = A.root("t", sorted([P["abebe"], P["chen"], P["okafor"]]), lim, quorum=2, anchor=K["acme"])
+    g = A.grant(r, P["agent"], "t", lim, K["abebe"], K["chen"])
+    act = {"actor": P["agent"], "scope": "t", "amount": 1, "currency": "USD", "at": D.AT}
+    assert _both([r, g, A.revoke(g, K["okafor"])], act, P) == ("AUTHORIZED",) * 2
+    assert _both([r, g, A.revoke(g, K["okafor"], K["chen"])], act, P) == ("NOT_AUTHORIZED",) * 2
+
+
+def test_every_three_owner_decision_state():
+    w = D.decision_sweep()
+    assert w["worlds"] == 243 and not w["problems"], w["problems"][:3]
+    assert w["tally"]["AUTHORIZED"] and w["tally"]["CONFLICT"] and w["tally"]["NOT_AUTHORIZED"]

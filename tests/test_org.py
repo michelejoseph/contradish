@@ -67,3 +67,48 @@ def test_mcp_verify_commitment(tmp_path):
                   "params": {"name": "verify_commitment",
                              "arguments": {"receipt": receipt, "resolve": {"acme.example": web}}}})["result"]
     assert r["structuredContent"]["verdict"] == "ACCEPTED"
+
+
+def test_pinning_refuses_a_replaced_document(tmp_path):
+    acme, web, receipt = _acme(tmp_path)
+    key = json.load(open(os.path.join(web, ".well-known", "contradish.json")))["root_key"]
+    ok = K.verify(receipt, resolve={"acme.example": web}, pin=key)
+    assert ok["verdict"] == "ACCEPTED" and ok["summary"]["trust"] == "pinned root key"
+    unpinned = K.verify(receipt, resolve={"acme.example": web})
+    assert unpinned["verdict"] == "ACCEPTED" and unpinned["summary"]["trust"].startswith("the domain alone")
+    thief = O.Org.create("acme.example", "Acme")
+    thief.add_person("abebe", "Director")
+    thief.give_authority("purchase", ["abebe"], max=10**9)
+    thief.add_agent("bot")
+    fake = thief.commit("bot", thief.grant("abebe", "bot", "purchase", max=10**8), to="globex.example", amount=10**7)
+    assert K.verify(fake, document=thief.document())["verdict"] == "ACCEPTED"   # self-consistent, domain-only
+    r = K.verify(fake, document=thief.document(), pin=key)
+    assert r["verdict"] == "REFUSED" and any("pinned" in t for _, t in r["problems"])
+
+
+def test_a_revoked_grant_is_refused(tmp_path):
+    acme, web, receipt = _acme(tmp_path)
+    acme.revoke_grant(receipt["commitment"]["grant"])
+    acme.publish(web)
+    r = K.verify(receipt, resolve={"acme.example": web})
+    assert r["verdict"] == "REFUSED" and any("revoked" in t for _, t in r["problems"])
+
+
+def test_scopes_nest_and_times_are_instants(tmp_path):
+    acme = O.Org.create("acme.example", "Acme")
+    acme.add_person("abebe", "Director")
+    acme.give_authority("purchase", ["abebe"], max=100_000)
+    acme.add_agent("bot")
+    doc = acme.document()
+    g = acme.grant("abebe", "bot", "purchase/sensors", max=50_000, expires="2026-12-08T10:00:00Z")
+    c = acme.commit("bot", g, to="globex.example", amount=1_000)
+    assert K.verify(c, document=doc, at="2026-12-08T02:00:00-07:00")["verdict"] == "ACCEPTED"   # 09:00 UTC
+    late = K.verify(c, document=doc, at="2026-12-08T09:00:00-07:00")                            # 16:00 UTC
+    assert late["verdict"] == "REFUSED" and any("expired" in t for _, t in late["problems"])
+    assert K.verify(c, document=doc, at="2026-12-08T09:00:00")["verdict"] == "REFUSED"         # no offset
+    wide = acme.grant("abebe", "bot", "purchase/sensors", max=50_000)
+    c2 = acme.commit("bot", wide, to="globex.example", amount=1_000)
+    c2["commitment"]["scope"] = "purchase"                                                      # wider than the grant
+    c2["commitment"] = O._sign(acme._seeds["bot"], O.P_COMMIT, c2["commitment"])
+    r = K.verify(c2, document=doc, at="2026-12-08")
+    assert r["verdict"] == "REFUSED" and any("outside the grant" in t for _, t in r["problems"])

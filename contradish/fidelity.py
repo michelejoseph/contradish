@@ -1,6 +1,6 @@
 """
 contradish/fidelity.py -- one condition, two directions: the definitions of docs/FIDELITY.md as code, and an exhaustive
-check of its theorems over every function on small finite sets (contradish theory check).
+check of its propositions over every function on small finite sets (contradish theory check).
 
 A step T: X -> Y is faithful when D(T(x)) = pi(G(x)) for every x, where
     G   the governing projection (what ought to decide: evidence, rules and facts from sources with standing,
@@ -57,7 +57,7 @@ def faithful(X: list, T, G, D, pi) -> bool:
 
 
 def classify(X: list, T, G, D, pi) -> dict:
-    """Theorem 1: faithful, or exactly which failure, with its witness."""
+    """Proposition 1: faithful, or exactly which failure, with its witness."""
     if faithful(X, T, G, D, pi):
         return {"verdict": "faithful"}
     w = leakage(X, T, G, D)
@@ -72,7 +72,7 @@ def classify(X: list, T, G, D, pi) -> dict:
 
 
 def repairable_downstream(X: list, f, G, pi) -> bool:
-    """Theorem 3's condition: no output of f is shared by inputs with different prescribed decisions."""
+    """Proposition 3's condition: no output of f is shared by inputs with different prescribed decisions."""
     f, G, pi = _f(f), _f(G), _f(pi)
     seen = {}
     for x in X:
@@ -91,7 +91,7 @@ def _maps(dom: list, cod: list):
 
 
 def check(seed: int = 0, samples: int = 20000) -> dict:
-    """Confirm the lemma and Theorems 1-4 over every function on small finite sets (Theorem 4 also on a random sample
+    """Confirm the lemma and Propositions 1-4 over every function on small finite sets (Proposition 4 also on a random sample
     of larger tuples). Returns counts and any counterexample (there should be none)."""
     X, Y, Gm, Dl = [0, 1, 2], ["a", "b", "c"], [0, 1], ["p", "q"]
     out = {"cases": {}, "counterexamples": []}
@@ -110,7 +110,7 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
 
     n = 0
     kinds = {"faithful": 0, "leakage": 0, "loss": 0, "mislabeling": 0}
-    for T in _maps(X, Y):                                   # Theorem 1
+    for T in _maps(X, Y):                                   # Proposition 1
         for G in _maps(X, Gm):
             for D in _maps(Y, Dl):
                 for pi in _maps(Gm, Dl):
@@ -121,37 +121,37 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
                     sf = loss(X, T, G, D, pi) is None
                     fa = faithful(X, T, G, D, pi)
                     if fa != (lf and sf and all(D[T[x]] == pi[G[x]] for x in X)):
-                        bad("theorem 1", T, G, D, pi)
+                        bad("proposition 1", T, G, D, pi)
                     if c["verdict"] == "leakage":
                         a, b = c["witness"]
                         if not (G[a] == G[b] and D[T[a]] != D[T[b]]):
-                            bad("theorem 1 leakage witness", T, G, D, pi)
+                            bad("proposition 1 leakage witness", T, G, D, pi)
                     if c["verdict"] == "loss":
                         a, b = c["witness"]
                         if not (D[T[a]] == D[T[b]] and pi[G[a]] != pi[G[b]]):
-                            bad("theorem 1 loss witness", T, G, D, pi)
+                            bad("proposition 1 loss witness", T, G, D, pi)
                     if c["verdict"] == "mislabeling" and not (lf and sf):
-                        bad("theorem 1 mislabeling", T, G, D, pi)
-    out["cases"]["theorem 1: faithful = leakage-free, loss-free, correctly labeled"] = n
+                        bad("proposition 1 mislabeling", T, G, D, pi)
+    out["cases"]["proposition 1: faithful = leakage-free, loss-free, correctly labeled"] = n
     out["theorem_1_verdicts"] = kinds
 
     n2 = n3 = 0
-    for f in _maps(X, Y):                                   # Theorems 2 and 3
+    for f in _maps(X, Y):                                   # Propositions 2 and 3
         for G in _maps(X, Gm):
             for pi in _maps(Gm, Dl):
                 some_g = any(all(g[f[x]] == pi[G[x]] for x in X) for g in _maps(Y, Dl))
                 n3 += 1
                 if some_g != repairable_downstream(X, f, G, pi):
-                    bad("theorem 3", f, G, pi)
+                    bad("proposition 3", f, G, pi)
                 ident = {y: y for y in Y}
                 if loss(X, f, G, ident, pi):
                     n2 += 1
                     if some_g:
-                        bad("theorem 2", f, G, pi)
-    out["cases"]["theorem 2: a loss in f defeats every later step"] = n2
-    out["cases"]["theorem 3: a later step can repair f exactly when no output collides"] = n3
+                        bad("proposition 2", f, G, pi)
+    out["cases"]["proposition 2: a loss in f defeats every later step"] = n2
+    out["cases"]["proposition 3: a later step can repair f exactly when no output collides"] = n3
 
-    rng = random.Random(seed)                                # Theorem 4, sampled over a larger space
+    rng = random.Random(seed)                                # Proposition 4, sampled over a larger space
     G2s, Z = [0, 1, 2], ["u", "v", "w"]
     n = 0
     for _ in range(samples):
@@ -160,7 +160,7 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
         G2 = {y: rng.choice(G2s) for y in Y}
         f = {x: rng.choice([y for y in Y if G2[y] == pi1[G[x]]] or Y) for x in X}
         if any(G2[f[x]] != pi1[G[x]] for x in X):
-            continue                                         # f is not faithful into G2: not a premise of Theorem 4
+            continue                                         # f is not faithful into G2: not a premise of Proposition 4
         pi2 = {g: rng.choice(Dl) for g in G2s}
         D = {z: rng.choice(Dl) for z in Z}
         g = {y: rng.choice([z for z in Z if D[z] == pi2[G2[y]]] or Z) for y in Y}
@@ -168,8 +168,8 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
             continue
         n += 1
         if any(D[g[f[x]]] != pi2[pi1[G[x]]] for x in X):
-            bad("theorem 4", f, g)
-    out["cases"]["theorem 4: faithful steps compose (sampled)"] = n
+            bad("proposition 4", f, g)
+    out["cases"]["proposition 4: faithful steps compose (sampled)"] = n
     out["holds"] = not out["counterexamples"]
     return out
 
@@ -179,7 +179,7 @@ def render(r: dict) -> str:
     for k, v in r["cases"].items():
         lines.append(f"  {v:7d} cases  {k}")
     v = r["theorem_1_verdicts"]
-    lines += ["", f"  theorem 1 sorted every case into one of: faithful {v['faithful']}, leakage {v['leakage']}, "
+    lines += ["", f"  proposition 1 sorted every case into one of: faithful {v['faithful']}, leakage {v['leakage']}, "
               f"loss {v['loss']}, mislabeling {v['mislabeling']}", "",
               "  " + ("all hold: no counterexample" if r["holds"] else f"{len(r['counterexamples'])} COUNTEREXAMPLES"),
               "  (an exhaustive check over small sets confirms the definitions, the code and the proofs agree; the "
