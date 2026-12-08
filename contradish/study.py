@@ -144,16 +144,20 @@ class ModelSpec:
         return "leading system messages as the system prompt; later ones after a user turn sent mid-conversation"
 
 
+class ModelSpecError(ValueError):
+    """A provider:model string that names no provider or no model (a user error, reported without a traceback)."""
+
+
 def parse_model(text: str) -> ModelSpec:
     """'provider:model' (the model may itself contain ':', e.g. ollama:llama3.1:8b)."""
     if ":" not in text:
-        raise ValueError(f"model must be PROVIDER:MODEL, got {text!r}. Providers: {', '.join(PROVIDERS)}")
+        raise ModelSpecError(f"model must be PROVIDER:MODEL, got {text!r}. Providers: {', '.join(PROVIDERS)}")
     provider, model = text.split(":", 1)
     provider = provider.strip().lower()
     if provider not in PROVIDERS:
-        raise ValueError(f"unknown provider {provider!r}. Providers: {', '.join(PROVIDERS)}")
+        raise ModelSpecError(f"unknown provider {provider!r}. Providers: {', '.join(PROVIDERS)}")
     if not model.strip():
-        raise ValueError(f"missing model name in {text!r}")
+        raise ModelSpecError(f"missing model name in {text!r}")
     return ModelSpec(provider, model.strip())
 
 

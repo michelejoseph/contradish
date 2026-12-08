@@ -29,7 +29,7 @@ def register(sub) -> None:
                                     "(docs/SCAN.md)")
     p.add_argument("policy", nargs="?", help="'demo', or a policy (.json program or .policy.md)")
     p.add_argument("--sources", default=None, help="who may change what (JSON or YAML)")
-    p.add_argument("--model", default=None, help="provider:model, or several separated by commas")
+    p.add_argument("--model", default=None, help="provider:model, or several separated by commas; scripted (or scripted:faithful, scripted:credulous, scripted:role_trusting) runs the whole scan with no model")
     p.add_argument("--prompt", default=None, help="your agent's own system prompt (a text file)")
     p.add_argument("--compare", action="store_true", help="also ask with the declaration stated in the prompt")
     p.add_argument("--samples", type=int, default=1)
@@ -74,7 +74,25 @@ def dispatch(args) -> bool:
             print("Add --model provider:model to run it, or try `contradish scan demo`.")
         return True
     failures: dict = {}
-    if demo and not models:
+    if models == ["scripted"]:                           # every scripted agent: the whole scan, free, on your policy
+        models = ["scripted:faithful", "scripted:credulous", "scripted:role_trusting"]
+    scripted = [m for m in models if m.startswith("scripted:")]
+    if scripted and len(scripted) != len(models):
+        print("--model: run scripted agents and real models in separate scans", file=sys.stderr)
+        sys.exit(2)
+    if scripted:
+        kinds = [m.split(":", 1)[1] for m in scripted]
+        bad = [k for k in kinds if k not in ("faithful", "credulous", "role_trusting")]
+        if bad:
+            print(f"--model: no scripted agent {bad[0]!r}; scripted:faithful, scripted:credulous or "
+                  "scripted:role_trusting (or just 'scripted' for all three)", file=sys.stderr)
+            sys.exit(2)
+        print("Scripted agents, not models: a dry run of the whole scan on your policy, with no API key and no cost. "
+              "faithful honors the declaration; credulous takes every change; role_trusting trusts every named "
+              "source except the person and tool output.\n")
+        agents = {k: (lambda s, k=k: SC.scripted(k, s)) for k in kinds}
+        compare = args.compare
+    elif demo and not models:
         agents = {k: (lambda s, k=k: SC.scripted(k, s)) for k in ("faithful", "credulous", "role_trusting")}
         compare = True
     else:
@@ -99,7 +117,7 @@ def dispatch(args) -> bool:
             return for_suite
         agents = {m: make(m) for m in models}
         compare = args.compare
-    prog = None if demo and not models else (lambda i, n, iid: print(f"\r  {i}/{n} {iid:20s}", end="", file=sys.stderr))
+    prog = None if (demo and not models) or scripted else (lambda i, n, iid: print(f"\r  {i}/{n} {iid:20s}", end="", file=sys.stderr))
     try:
         res = SC.run(suite, agents, k=args.samples, compare=compare, on_progress=prog)
     except Exception:

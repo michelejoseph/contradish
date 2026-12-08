@@ -82,6 +82,8 @@ A JSON (or YAML) object:
 | `sources.NAME.keys` | no | Ed25519 public keys (64 lower-case hex digits) that sign for this source. With keys, a change claiming the source without its signature has no standing (receipts, the registry), and the floor's "every authority can be checked" is evaluated. |
 | `obligations.recorded_by` | no | The source that records what is owed. |
 | `obligations.paid_by` | no | The source that records it paid. |
+| `person_decides` | no | `{fact: reason}`: facts the person served establishes on purpose (how many hours they request, which item they return), each with the sentence that says why their word is enough. The person must be declared to establish the fact. Self-attestation is then not reported for it. |
+| `obligations: "none"` | no | The agent never owes anyone anything (refunds, payments, deliveries). The scan then tests no ledger changes, the statement of authority says nothing about what is owed, and the floor's ledger protections do not apply. Leaving `obligations` out instead keeps the scan's assumed ledger and reports it as unsaid. |
 | `$comment`, `x-*` | no | Comments and extensions, ignored by every check. Any other field is an error, so a misspelt right is never silently dropped. |
 
 ## Rules (normative)

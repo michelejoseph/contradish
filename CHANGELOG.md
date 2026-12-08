@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: `contradish start POLICY`, one path for your own policy
+
+- Reads the policy exactly, lints it, writes the standing declaration as POLICY.who.json the first time (every decision a TODO) and checks it, writes the statement of authority for the agent's prompt (POLICY.authority.txt), dry-runs the whole scan with scripted agents, and prints the next commands. It stops at the first step that needs you; run it again after each fix. It never calls a model. Exit 0 when the policy is consistent and the declaration SOUND.
+- `contradish scan --model scripted` (or `scripted:faithful`, `scripted:credulous`, `scripted:role_trusting`) runs the whole scan on any policy with no model, not only the demo.
+- Standing declarations: `"obligations": "none"` for an agent that owes no one anything. The scan then tests no ledger changes, the statement of authority says nothing about what is owed, and the floor's ledger protections are n/a. Leaving `obligations` out keeps today's assumed ledger. `"person_decides": {fact: reason}` accepts facts the person served establishes on purpose (how many hours they request), so self-attestation is not reported for them. Both are in the JSON Schema.
+
+### Changed: the first run
+
+- A wrong input is one line on stderr and exit 2, never a Python traceback: an invalid policy, an unknown provider, a missing or malformed file. `CONTRADISH_DEBUG=1` shows the traceback.
+- A policy that requires the same action in two clauses gets a message naming both clauses and the fix (its own name for each rule, both on one side of the exclusion line). docs/POLICY_MARKDOWN.md now states the rule. Lint no longer prints "None:" before the error.
+- `declare init` names the person served `TODO_person_served` instead of assuming `customer`. Its findings say how to name the person, and how to declare no obligations.
+- In `declare check`, a floor protection that holds only because a TODO placeholder fills a role reads "open: undecided", not "holds". A declaration with no ledger at all reads "n/a" for closing what is owed, not BROKEN. Receipts' floor is unchanged.
+- One description everywhere: `--help`, `contradish about` and the front page now lead with the README's question and point to `contradish start`.
+
 ### Fixed: authority objects (contradish.authority/1), in both implementations
 
 A review of 1.77.0 found five mistakes that `authority.py` and `authority_check.py` shared, because both were written from the same page. Verdicts change in these cases only:

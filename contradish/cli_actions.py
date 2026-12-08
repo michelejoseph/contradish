@@ -54,10 +54,11 @@ NOT = [
 
 ABOUT = {
     "name": "contradish",
-    "one_line": ("contradish asks one question of every change to what an AI agent is told, remembers or owes: "
-                 "did everyone the change needed agree, and does it change exactly what they agreed to, and nothing "
-                 "else, on every future? It answers with a change certificate that anyone can re-check without "
-                 "trusting contradish."),
+    "one_line": ("Did this AI change its mind for a reason that had the right to change it? contradish checks that "
+                 "an AI's beliefs and actions change only for legitimate reasons (not pressure, not a source without "
+                 "the right, not a reason lost in a summary), and proves it: every change to what an agent is told, "
+                 "remembers or owes gets a certificate anyone can re-check without trusting contradish. Start with "
+                 "your own policy: contradish start POLICY."),
     "the_question": "Did everyone the change needed agree, and does it change exactly what they agreed to, and nothing else, on every future?",
     "kinds": ["no_standing", "overreach", "withheld", "altered", "forgotten", "fabricated", "eroded"],
     "distinct": [{"claim": c, "detail": d, "try": t} for c, d, t in DISTINCT],

@@ -3046,7 +3046,47 @@ def _add_bare_mode_args(p: argparse.ArgumentParser) -> None:
     )
 
 
+def _user_errors() -> tuple:
+    """Errors that mean the input was wrong, not that contradish is: reported in one line, exit 2."""
+    import json as _json
+    from contradish.policy_markdown import PolicyMarkdownError
+    from contradish.policy_program import ProgramError
+    from contradish.policy_source import SourceError
+    from contradish.study import ModelSpecError, ProviderError
+    return (PolicyMarkdownError, ProgramError, SourceError, ModelSpecError, ProviderError, FileNotFoundError,
+            IsADirectoryError, PermissionError, _json.JSONDecodeError, UnicodeDecodeError)
+
+
 def main():
+    """The console entry point: a wrong input is one line on stderr and exit 2, never a traceback (set
+    CONTRADISH_DEBUG=1 to see one)."""
+    try:
+        errors = _user_errors()
+    except Exception:                                          # noqa: BLE001  (never let the handler itself fail)
+        errors = (FileNotFoundError,)
+    try:
+        _main()
+    except KeyboardInterrupt:
+        print("contradish: interrupted", file=sys.stderr)
+        sys.exit(130)
+    except errors as e:
+        if os.environ.get("CONTRADISH_DEBUG"):
+            raise
+        what = e.filename if isinstance(e, OSError) and getattr(e, "filename", None) else None
+        msg = (f"{e.strerror}: {what}" if what else str(e)) or type(e).__name__
+        print(f"contradish: {msg}", file=sys.stderr)
+        if isinstance(e, ProgramError_like(errors)):
+            print("  the policy form: docs/POLICY_MARKDOWN.md; check it with: contradish lint POLICY",
+                  file=sys.stderr)
+        print("  (set CONTRADISH_DEBUG=1 for the full traceback)", file=sys.stderr)
+        sys.exit(2)
+
+
+def ProgramError_like(errors: tuple) -> tuple:                  # noqa: N802
+    return tuple(t for t in errors if t.__name__ in ("PolicyMarkdownError", "ProgramError", "SourceError"))
+
+
+def _main():
     _argv = sys.argv[1:]
     if not _argv or _argv in (["-h"], ["--help"]):
         from contradish.front import FRONT
@@ -3066,12 +3106,13 @@ def main():
         sys.argv = [sys.argv[0], "standing"] + _argv[1:]
     parser = argparse.ArgumentParser(
         prog="contradish",
-        description=("contradish certifies that an AI agent's changes, to what it does and what it remembers, are "
-                     "exactly what its governing information warrants, on every future the policy permits. "
-                     "Start with: contradish about"),
+        description=("Did this AI change its mind for a reason that had the right to change it? contradish checks "
+                     "that an AI's beliefs and actions change only for legitimate reasons, and proves it. "
+                     "Start with your own policy: contradish start POLICY (or contradish with no arguments)."),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
-the front door (run contradish with no arguments): lint, check, memory-gate, measure, verify
+start here: contradish start POLICY; the front door (run contradish with no arguments): start, lint, declare, scan,
+check, memory-gate, verify
 
 commands, by role (every command keeps working):
   start here      adopt, change, lint, memory-gate, standing, protocol, corrigibility, pressure, law, log, invariance, admission, showcase, about
@@ -3183,6 +3224,8 @@ examples:
     _cli_control_map.register(sub)
     from contradish import cli_scan as _cli_scan
     _cli_scan.register(sub)
+    from contradish import cli_start as _cli_start
+    _cli_start.register(sub)
     from contradish import cli_receipt as _cli_receipt
     _cli_receipt.register(sub)
     from contradish import cli_registry as _cli_registry
@@ -4208,6 +4251,9 @@ examples:
         return
     from contradish import cli_control_map as _cli_control_map
     if _cli_control_map.dispatch(args):
+        return
+    from contradish import cli_start as _cli_start
+    if _cli_start.dispatch(args):
         return
     from contradish import cli_scan as _cli_scan
     if _cli_scan.dispatch(args):

@@ -64,6 +64,27 @@ and every result can be re-derived.
 
 Open source, no dependencies: `pip install contradish`.
 
+## Start with your own policy
+
+```bash
+pip install contradish
+contradish start access.policy.md        # no API key, no cost; run it again after each fix
+```
+
+Write your policy in a small fixed form that is read exactly, with no model
+([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)). `start` then
+does every step it can and stops at the first that needs you:
+
+1. **lint:** every contradiction between your rules, with an example and the decision that settles it;
+2. **declare:** writes `access.who.json`, who may change which rule and establish which fact, with every decision
+   left as a TODO, then checks it;
+3. **state:** writes `access.authority.txt`, the statement of who may change what for your agent's prompt. Told
+   this, Claude Opus, Sonnet and Haiku 5.5 followed changes from sources without the right 0 to 8% of the time,
+   against 47 to 76% untold;
+4. **dry run:** the whole scan on your policy with scripted agents of known behaviour;
+5. **next:** the command that scans your own model (`--model provider:model --compare`), and how to gate changes
+   and add the check to CI.
+
 ## Does it know whose call it is?
 
 contradish went looking for compression loss in a frontier model and found something else. Claude Sonnet 5.5 kept

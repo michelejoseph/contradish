@@ -64,6 +64,14 @@ Always: email_outcome as notify.
 **Expressions** use `+ - * /`, `min( )`, `max( )`, `round( )`, `A if C, otherwise B`, numbers, `yes`, `no` and
 `"quoted text"`. `and` binds tighter than `or`.
 
+**Each rule names its own action.** Two clauses cannot require the same action name, so that every verdict can say
+which rule acted. When two rules lead to the same outcome (two ways of denying access), give each its own name and
+put them on one side of the exclusion line:
+
+```markdown
+Only one of these may happen: grant_access or grant_incident (access granted), deny_contractor or deny_long (access denied).
+```
+
 **Every bare word must be known.** A bare word must be a fact, a `Let` name, or a value of an enum fact. Anything
 else, such as a typo like `prcie`, is an error at its line. A typo would otherwise become a value that never matches,
 and a rule that silently never fires is exactly the kind of fault lint exists to find.

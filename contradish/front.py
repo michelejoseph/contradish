@@ -8,6 +8,10 @@ state, and PROVES every decision with a certificate anyone can re-derive. From y
 Underneath all three is compression: what a summary, handoff or memory write loses, nothing that reads only its output
 can recover, so the check runs at the compression boundary.
 
+Start here, with your own policy (no API key, no cost):
+  contradish start POLICY            lint it, declare who may change what, write the statement for your agent's
+                                     prompt, dry-run the scan, and print the next commands; run again after each fix
+
   contradish carry demo|check|repair what a compression must carry: conflicts kept open, who said what, what is
                                      uncertain, what is owed; the witness for every loss, and the smallest repair
   contradish seal demo|check         a record no intelligence can overwrite: sources sealed before compression,

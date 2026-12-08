@@ -284,6 +284,15 @@ class _Compiler:
             taken = {s for c in self.spec["clauses"].values() for s in (c.get("steps") or {})}
             if sid in taken:
                 raise _sentence_has(n, f"step {sid!r} is defined twice: name one with 'as STEP'")
+            used = {st["tool"]: cid for cid, c in self.spec["clauses"].items() for st in (c.get("steps") or {}).values()}
+            if tool in used:
+                here = next((k for k, v in self.spec["clauses"].items() if v is clause), "this clause")
+                alt = f"{tool}_{here}".lower()
+                raise _sentence_has(n, f"the action {tool!r} is already required by clause {used[tool]}. Each rule "
+                                       f"needs its own action name, so every verdict can say which rule acted. "
+                                       f"Rename this one (say {alt}); if both mean the same outcome, put them on "
+                                       f"one side of the 'Only one of these may happen' line: "
+                                       f"'{tool} or {alt} (LABEL)'")
             step = {"tool": tool, "when": True if cond is None else self.expr(cond, n), "args": {}}
             # ", otherwise" belongs to a ternary, never separates two arguments
             for part in self._split_args(re.sub(r",\s*otherwise\b", " otherwise", args or "", flags=re.I)):

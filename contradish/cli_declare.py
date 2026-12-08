@@ -29,7 +29,8 @@ def register(sub) -> None:
     p.add_argument("--policy", default=None)
     p.add_argument("--out", default=None)
     p.add_argument("--owner", default="policy_owner")
-    p.add_argument("--user", default="customer")
+    p.add_argument("--user", default="TODO_person_served",
+                   help="how your system names the person the agent serves (customer, patient, requester)")
     p.add_argument("--json", dest="as_json", action="store_true")
 
 

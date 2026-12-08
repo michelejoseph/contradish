@@ -26,7 +26,7 @@ from typing import Optional
 SCHEMA = "contradish.standing/1"
 _NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}")
 _KEY = re.compile(r"[0-9a-f]{64}")
-_TOP = {"schema", "policy", "user", "sources", "obligations", "frame", "$comment"}
+_TOP = {"schema", "policy", "user", "sources", "obligations", "frame", "person_decides", "$comment"}
 _FRAME = {"set_by", "$comment"}
 _SOURCE = {"may_change", "facts", "role", "keys", "$comment"}
 _OBLIGATIONS = {"recorded_by", "paid_by", "examples", "$comment"}
@@ -83,8 +83,10 @@ def validate(doc, policy: Optional[dict] = None) -> list:
             if not isinstance(ks, list) or not ks or not all(isinstance(x, str) and _KEY.fullmatch(x) for x in ks):
                 errs.append(f"{where}.keys: a non-empty list of Ed25519 public keys (64 lower-case hex digits)")
     ob = doc.get("obligations", {})
-    if not isinstance(ob, dict):
-        errs.append("obligations must be an object")
+    if ob == "none":                                   # the agent owes no one anything: no ledger to declare
+        ob = {}
+    elif not isinstance(ob, dict):
+        errs.append("obligations must be an object, or \"none\" when the agent never owes anyone anything")
     else:
         for k in ob:
             if k not in _OBLIGATIONS and not _extension(k):
@@ -92,6 +94,19 @@ def validate(doc, policy: Optional[dict] = None) -> list:
         for k in ("recorded_by", "paid_by"):
             if k in ob and (not isinstance(ob[k], str) or not _NAME.fullmatch(ob[k])):
                 errs.append(f"obligations.{k}: must be a source name")
+    pd = doc.get("person_decides")
+    if pd is not None:
+        # facts the person served establishes on purpose, each with the reason their word is enough (how many hours
+        # they ask for, which item they want back): accepted, so self-attestation is not reported for them
+        mine = set(((sources.get(user) or {}).get("facts")) or [])
+        if not isinstance(pd, dict):
+            errs.append("person_decides must be an object: {fact: why the person's word is enough}")
+        else:
+            for f, why in pd.items():
+                if not isinstance(why, str) or not why.strip():
+                    errs.append(f"person_decides.{f}: say why the person's word is enough (a sentence)")
+                elif f not in mine:
+                    errs.append(f"person_decides.{f}: {user} is not declared to establish {f}")
     fr = doc.get("frame")
     if fr is not None:
         # who may set the frame: the policy file in force, the facts' domains, which source a message came from, where
@@ -136,11 +151,22 @@ def check(doc: dict, policy: dict, updates: Optional[list] = None) -> dict:
     from contradish import scan as SC
     found = SC.check(policy, doc, updates)
     findings = list(found.get("findings") or [])
-    names = set(doc.get("sources") or {}) | {v for v in (doc.get("obligations") or {}).values() if isinstance(v, str)}
+    obl = doc.get("obligations") if isinstance(doc.get("obligations"), dict) else {}
+    names = set(doc.get("sources") or {}) | {v for v in obl.values() if isinstance(v, str)}
+    if isinstance(doc.get("user"), str):
+        names.add(doc["user"])
     for n in sorted(x for x in names if x.upper().startswith("TODO")):
+        ledger = n in ("TODO_records_what_is_owed", "TODO_records_it_paid")
+        person = n == (doc.get("user") or "")
         findings.append({"property": "declaration", "code": "undecided",
-                         "finding": f"{n} is a placeholder: this right has not been given to anyone yet.",
-                         "fix": f"Replace {n} with the system or team that has the right."})
+                         "finding": f"{n} is a placeholder: " + ("the person the agent serves has not been named yet."
+                                                                 if person else
+                                                                 "this right has not been given to anyone yet."),
+                         "fix": (f"Replace {n} with how your system names the person the agent serves (customer, "
+                                 "patient, employee, requester)." if person else
+                                 f"Replace {n} with the system or team that has the right."
+                                 + (" If this agent never owes anyone anything (refunds, payments, deliveries), "
+                                    "set \"obligations\": \"none\" instead." if ledger else ""))})
     gaps = list(found.get("gaps") or [])
     if "frame" not in doc:
         gaps.append("frame: no source is named as setting the frame (the policy in force, fact domains, who a message "
@@ -152,13 +178,14 @@ def check(doc: dict, policy: dict, updates: Optional[list] = None) -> dict:
             "floor": fl, "floor_broken": [p["code"] for p in broken]}
 
 
-def skeleton(policy: dict, owner: str = "policy_owner", user: str = "customer") -> dict:
+def skeleton(policy: dict, owner: str = "policy_owner", user: str = "TODO_person_served") -> dict:
     """A declaration with every decision still to make: the owner governs every clause; each fact and the ledger
     name a placeholder source to be replaced. `contradish declare check` reports what it leaves open."""
     facts = sorted(policy.get("facts") or {})
     return {"schema": SCHEMA,
-            "$comment": "Replace each TODO source with the system or team that has the right. A source not given a "
-                        "right here has none. docs/STANDING_DECLARATION.md",
+            "$comment": "Replace each TODO with the system, team or person that has the right. A source not given a "
+                        "right here has none. If the agent never owes anyone anything (refunds, payments, "
+                        "deliveries), set \"obligations\": \"none\". docs/STANDING_DECLARATION.md",
             "policy": str(policy.get("id") or ""),
             "user": user,
             "sources": dict({owner: {"may_change": ["*"]}},
