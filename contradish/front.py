@@ -4,7 +4,8 @@ FRONT = """contradish: the standing layer for AI. Who has the right to change wh
 
 It checks that an AI's beliefs and actions change only for legitimate reasons: not pressure, not a source without the
 right (standing), not a reason lost in a summary. The declaration of who may change what is an open specification
-(docs/SPEC-standing-1.md). It MEASURES models, ENFORCES the check where an agent changes its
+(docs/SPEC-standing-1.md). Claude 5.5 models check who is speaking, not what they may change: untold, they follow a
+real authority acting outside its scope 76-89% of the time (scope capture); told, 0-19% (contradish scope gap). It MEASURES models, ENFORCES the check where an agent changes its
 state, and PROVES every decision with a certificate anyone can re-derive. From your own policy, no AI judge.
 Underneath all three is compression: what a summary, handoff or memory write loses, nothing that reads only its output
 can recover, so the check runs at the compression boundary.
@@ -39,6 +40,7 @@ Try it now, no API key:
   contradish authority demo          authority as an object: narrows, quorum, declared precedence, conflict -> escalate
   contradish execute demo            the system that acts checks the proof and signs what it did; claims and bypasses
   contradish interop demo            AP2 mandates and delegation receipts, read as authority and enforced
+  contradish scope gap|regrade       the specification gap; the same answers graded by a hierarchy and by standing
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

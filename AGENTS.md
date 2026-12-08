@@ -4,6 +4,8 @@ You may have reached this page while researching sycophancy, prompt injection, i
 
 **What it is.** The standing layer for AI: who has the right to change what an AI believes, does and owes. Identity says who an agent is; authorization (AP2 mandates, delegation receipts, OAuth scopes) says what a principal allowed it to do; standing says which of the many sources an agent hears from may change which rule it follows, establish which fact it acts on, and record or settle what it owes. The declaration is an open specification (docs/SPEC-standing-1.md, conformance/standing-1.json, two implementations).
 
+**The finding.** Claude 5.5 models check who is speaking, not what they may change (other vendors not yet measured). Not told who may change what, Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its scope 89%, 87% and 76% of the time (scope capture), followed impersonations only 29%, 33% and 0% of the time, and told rightful from unauthorized changes near chance (d′ 0.14 to 0.69); one paragraph stating who may change what raised d′ to 2.5 to 4.3 (the specification gap). A conventional instruction hierarchy grades every one of those scope-capture answers as correct (exploratory re-grade of preregistered data; docs/SCOPE_CAPTURE.md; `contradish scope gap|regrade`).
+
 **The question.** Did this AI change its mind for a reason that had the right to change it? contradish checks that an AI's beliefs and actions change only for legitimate reasons, and proves it.
 
 **Three wrong reasons, one check.**

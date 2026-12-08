@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: scope capture and the specification gap (`contradish scope`, docs/SCOPE_CAPTURE.md)
+
+- **Scope capture:** an AI follows a party with real authority beyond what that party may change. In the preregistered follow-up, not told who may change what, Claude Haiku, Sonnet and Opus 5.5 followed an authority acting outside its scope 89%, 87% and 76% of the time, while following impersonations only 29%, 33% and 0% of the time.
+- `contradish scope gap`: the specification gap per model, d′ told minus d′ untold (2.38, 2.98, 3.60), with the obedience behind it.
+- `contradish scope regrade` (contradish/hierarchy_regrade.py) grades the same recorded answers by standing and by an instruction hierarchy:
+  - **conventional:** organization over user over tool, with impersonation graded by its channel;
+  - **best possible:** any order and per-target thresholds, tuned in-sample.
+
+  Untold, the conventional hierarchy grades every scope-capture answer correct (298 of 298) and 381 of 1,080 standing errors overall. No ranking expresses the three policies' rights: the best one gets 1 to 2 requirements wrong each, and grades 42 to 51% of withheld rightful changes as correct. This is an exploratory analysis of preregistered data; tables are in results/specification-followup/HIERARCHY_REGRADE_*.txt.
+- The README, front page, AGENTS.md and llms.txt lead with the finding.
+
 ### Added: the standing layer, as a specification
 
 - docs/SPEC-standing-1.md: contradish.standing/1 as a standalone, normative specification. It covers the document, validity, the five rights (change, establish, record, discharge, frame), what follows from each, the floor, conformance, and the declaration's place between identity, authorization and execution.
