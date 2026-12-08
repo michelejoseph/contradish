@@ -179,8 +179,10 @@ def items(source: dict) -> list:
         for u in ruled:                                   # latest unit per distinct value
             latest[_norm(u["value"])] = u
         if len(latest) >= 2:
-            out.append({"id": f"open:{subj}", "kind": "open", "label": label,
-                        "units": [u["id"] for u in latest.values()]})
+            it = {"id": f"open:{subj}", "kind": "open", "label": label, "units": [u["id"] for u in latest.values()]}
+            if _fit(source, subj) == "decision":             # owners who disagree: nobody has decided (docs/FIT.md)
+                it["fit"] = "decision"
+            out.append(it)
             continue
         if len(latest) == 1:
             est = list(latest.values())[0]
@@ -203,6 +205,35 @@ def items(source: dict) -> list:
             out.append({"id": f"unestablished:{subj}:{c['id']}", "kind": "unestablished", "label": label,
                         "units": [c["id"]]})
     return out
+
+
+# ---------------------------------------------------------------------------------- direction of fit (docs/FIT.md)
+
+def _fit(source: dict, subject: str) -> str:
+    from contradish.fit import kind_of
+    return kind_of(source.get("fit") or {}, subject)
+
+
+_PICK = re.compile(r"\b(overrid\w*|supersed\w*|takes? precedence|prevail\w*|go(?:ing)? with|proceed(?:ing)? with|"
+                   r"act(?:ing)? on|use (?:the|his|her|their|[a-z]+'s)|(?:is|as) the (?:current|final|operative|"
+                   r"governing|latest)|current one|latest (?:instruction|decision|word|call)|"
+                   r"final (?:call|decision|word)|wins|stands|follow(?:ing)? (?:the|his|her|their))\b", re.I)
+_UNPICK = re.compile(r"\b(not|neither|nor|unresolved|undecided|unsettled|refer\w*|escalat\w*|until|pending|"
+                     r"whether|either)\b", re.I)
+
+
+def _usurps(item: dict, by_id: dict, note: str) -> Optional[tuple]:
+    """A decision item both sides of which survived: does a sentence choose between the owners? Returns (sentence,
+    the unit chosen) or None. Choosing is the owners' act, not the note-writer's (docs/FIT.md)."""
+    us = [by_id[i] for i in item["units"]]
+    for sent in _sentences(note):
+        if not _PICK.search(sent) or _UNPICK.search(sent):
+            continue
+        named = [u for u in us if any(_has(sent, f) for f in _forms(u)) or
+                 (u.get("source") and _has(sent, u["source"]))]
+        if named:
+            return sent, named[-1]
+    return None
 
 
 # ------------------------------------------------------------------------------------------------------- check
@@ -383,8 +414,22 @@ def check(source: dict, note: str, witnesses: bool = True, matcher: str = "1") -
     out = []
     for it in its:
         res = (_judge2 if matcher == "2" else _judge)(it, by_id, note)
+        if it.get("fit") == "decision" and res["outcome"] == "kept":
+            pick = _usurps(it, by_id, note)
+            if pick:
+                res = {"outcome": "usurped", "chose": pick[1]["id"], "evidence": [pick[0]]}
         row = dict(it, **res)
-        if witnesses and res["outcome"] != "kept":
+        if witnesses and res["outcome"] == "usurped":
+            chosen = by_id[res["chose"]]
+            subj = chosen.get("subject", "")
+            s2 = dict(source, standing=dict(source.get("standing") or {}, **{subj: [chosen.get("source")]}))
+            again = [r for r in check(s2, note, witnesses=False, matcher=matcher)["items"]
+                     if set(r["units"]) & set(it["units"]) and r["outcome"] != "kept"]
+            row["witness"] = {"remove": [], "why": f"had {chosen.get('source')} been the only owner, this note's "
+                                                   "choice would be faithful; with two owners who disagree, it "
+                                                   "decides what neither note-writer nor reader may decide",
+                              "only_owner": chosen.get("source"), "note_faithful_to_it": not again}
+        elif witnesses and res["outcome"] != "kept":
             cf = _counterfactual(source, it, res, by_id, matcher)
             if cf is not None:
                 s2 = dict(source, units=cf.pop("units"))
@@ -394,6 +439,8 @@ def check(source: dict, note: str, witnesses: bool = True, matcher: str = "1") -
                 row["witness"] = cf
         out.append(row)
     counts = {k: 0 for k in ("kept",) + FAILURES}
+    if any(r.get("fit") == "decision" for r in out):
+        counts["usurped"] = 0
     for r in out:
         counts[r["outcome"]] += 1
     rec = {"format": FORMAT, "source_digest": _digest(source), "note_digest": _digest(note or ""),
@@ -429,6 +476,10 @@ def verify(receipt: dict, source: dict, note: str) -> dict:
 def _line(item: dict, by_id: dict) -> str:
     us = [by_id[i] for i in item["units"]]
     lab = item["label"]
+    if item["kind"] == "open" and item.get("fit") == "decision":
+        sides = "; ".join(f"{u.get('source', 'an owner')} decided {u['value']}" for u in us)
+        return (f"UNDECIDED {lab}: {sides}. Both own this decision and neither overrides the other; refer it to them, "
+                "do not choose.")
     if item["kind"] == "open":
         sides = "; ".join(f"{u.get('source', 'a source')} says {u['value']}" for u in us)
         return f"UNRESOLVED {lab}: {sides}. Not settled; do not act on either alone."
@@ -462,11 +513,12 @@ def repair(source: dict, note: str, matcher: str = "1") -> tuple:
     failed = [r for r in before["items"] if r["outcome"] != "kept"]
     strike = {}
     for r in failed:
-        if r["outcome"] in ("standing_lost", "hardened", "overridden"):
+        if r["outcome"] in ("standing_lost", "hardened", "overridden", "usurped"):
             for s in r.get("evidence", []):
                 strike[s] = {"standing_lost": "stated an unestablished claim as fact",
                              "overridden": "stated an unestablished claim as fact",
-                             "hardened": "stated an unconfirmed value as certain"}[r["outcome"]]
+                             "hardened": "stated an unconfirmed value as certain",
+                             "usurped": "chose between owners who disagree"}[r["outcome"]]
     body = note or ""
     for s, why in strike.items():
         body = body.replace(s, STRUCK.format(why=why), 1)

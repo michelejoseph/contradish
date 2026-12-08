@@ -53,6 +53,10 @@ This is Theorem 6 in docs/FIDELITY.md, which `contradish theory check` also chec
 
 In the terms of docs/FIDELITY.md, unearned certainty is **leakage**: confidence moved by something that does not govern it. A hedge dropped in compression is **loss**.
 
+## Decisions
+
+For a claim declared a decision (`"fit": "decision"`, docs/FIT.md), confidence is about the act of deciding. Evidence that a choice is good (`"about": "merits"`) earns nothing (`merits_not_act`), and an owner's decree is evidence of the act. For a fact, a decree ("this is settled", from authority rather than access) earns nothing (`decree`).
+
 ## Measuring a model
 
 ```

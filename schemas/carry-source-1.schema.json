@@ -82,6 +82,16 @@
      }
     }
    }
+  },
+  "fit": {
+   "type": "object",
+   "description": "subject -> 'fact' or 'decision' (docs/FIT.md); '*' sets a default",
+   "additionalProperties": {
+    "enum": [
+     "fact",
+     "decision"
+    ]
+   }
   }
  }
 }

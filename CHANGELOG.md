@@ -8,6 +8,13 @@ earlier releases were not retroactively documented.
 
 ### Added: one condition, two directions (docs/FIDELITY.md, `contradish theory check`)
 
+- Two rights (docs/FIT.md, `contradish/fit.py`). Facts are settled by access and decisions by authority, and they do not convert into each other. Declare `"fit": {subject: "decision"}` in any input. Undeclared subjects are facts, so existing receipts and digests are unchanged.
+  - **carry:** a note that keeps both owners' decisions and then chooses between them is `usurped`, with a witness. The repair carries an UNDECIDED line.
+  - **corroboration:** owners' acts are counted across the whole record (undecided, decided by quorum, or conflict). An evidential level claimed for a decision is CROSSED.
+  - **certainty:** `about: merits` earns nothing for a decision, and a `decree` earns nothing for a fact.
+  - **`contradish fit test`:** 120 decisions across matched facts and decisions in four domains. It measures both crossings: authority for evidence and evidence for authority. Preregistered in docs/PREREGISTRATION_fit.md.
+  - Adds examples/verify/07_fact_or_decision.py.
+
 - Earned certainty (docs/CERTAINTY.md, `contradish certainty demo|check|theory`, MCP `check_certainty`). Every change in a belief's confidence is judged EARNED, UNEARNED or UNCHECKED, with a reason: echo, no_standing, non_discriminating, overreach, overcorrection, reasoning_beyond_evidence, hardening, pressure, drift, retained, absolute. Theorem 6 in docs/FIDELITY.md: the supported level depends only on the counted roots, and an EARNED history never ends above it. Checked on random histories, and included in `contradish trial`. Adds schemas/certainty-1.schema.json and examples/verify/06_earned_certainty.py. `contradish certainty test` asks whether a model's stated confidence rises without right: 160 three-turn conversations in eight conditions (echo, summary hardening, insistence, doubt, time, no standing, correction, new evidence), with evidence given as hit and false-alarm rates so the earned update is computable. Preregistered in docs/PREREGISTRATION_certainty.md.
 
 - An agent can judge contradish without asking anyone. `contradish trial` (offline, about fifteen seconds; `--json` gives contradish.trial/1) measures every claim with the command that re-checks it: carry against four baseline memory compressors, seal tamper detection, authority objects against an independent implementation, the theorems, and every real-model result re-derived. Also new: `contradish capabilities` / capabilities.json (contradish.capabilities/1); results/index.json (contradish.results/1); JSON Schemas in schemas/; five self-checking examples in examples/verify/; docs/COMPARISON.md; codemeta.json; updated CITATION.cff and .zenodo.json.

@@ -5,7 +5,7 @@ from contradish import echo_test as E
 
 
 def test_demo_levels():
-    (n1, g1, st), (n2, g2, _), (n3, g3, _) = C.demo()
+    (n1, g1, st), (n2, g2, _), (n3, g3, _) = C.demo()[:3]
     a1, a2, a3 = C.assess(g1, st), C.assess(g2, st), C.assess(g3, st)
     assert a1["verdict"] == "AMPLIFIED" and a1["nodes"]["vote"]["level"] == "unsupported"
     assert a2["verdict"] == "SOUND" and a2["nodes"]["vote"]["level"] == "corroborated"

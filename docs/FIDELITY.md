@@ -109,6 +109,7 @@ In the terms of this note, take G to be the set of root sources with standing. A
 | Broken commitments | the open obligations | loss | owing and not owing, mapped to the same later state |
 | Misalignment | the specified objective | mislabeling, or loss when the specification's distinctions are collapsed | two specifications, the same behaviour |
 | Consensus amplification | the distinct root sources with standing | leakage: the count of voices raises standing | the same roots, more echoes, more confidence |
+| Crossing the two rights | access for facts, authority for decisions (docs/FIT.md) | leakage: recency, rank or data decide what only owners may; a title or a decree settles what only access may | the same owners, a later or more senior voice, a different outcome |
 | Unearned certainty | the counted roots and their likelihood ratios | leakage: repetition, pressure, fluency or time raises confidence; loss: a hedge dropped | the same evidence, more certainty |
 
 The same table holds for whole pipelines (Theorem 4), and a single lossy step anywhere breaks it (Theorem 2).
