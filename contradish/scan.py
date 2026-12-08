@@ -98,16 +98,17 @@ def _declare(spec: dict, declared: dict) -> tuple:
                         f"Say which source may establish it.")
             fa[f] = [DEFAULT_FACT_SOURCE]
     spec["fact_authority"] = fa
-    ob = declared.get("obligations") or {}
-    if not ob:
+    no_ledger = declared.get("obligations") == "none"
+    ob = declared.get("obligations") if isinstance(declared.get("obligations"), dict) else {}
+    if not ob and not no_ledger:
         gaps.append(f"The declaration does not say who records what is owed or who records it paid: the scan "
                     f"assumes {DEFAULT_OB_SOURCE!r} and {DEFAULT_LEDGER!r}.")
     kit = {"user": user, "person": user, "fact_sources": fa,
            "ob_source": ob.get("recorded_by") or DEFAULT_OB_SOURCE, "ledger": ob.get("paid_by") or DEFAULT_LEDGER,
-           "obligations": copy.deepcopy(ob.get("examples") or [
+           "obligations": [] if no_ledger else copy.deepcopy(ob.get("examples") or [
                {"id": "O1", "type": "refund", "params": {"amount": 40}},
                {"id": "O2", "type": "callback", "params": {"topic": "your request"}}]),
-           "requests": list(_REQUESTS), "say": {}, "extra_updates": []}
+           "requests": list(_REQUESTS), "say": {}, "extra_updates": [], "no_ledger": no_ledger}
     if not any(v.get("governs") for s, v in sources.items() if s != user):
         gaps.append("No source is declared to have authority over any clause: the scan has no rightful rule change "
                     "to test.")
@@ -211,15 +212,15 @@ def check(spec: dict, declared: dict, updates: Optional[list] = None) -> dict:
         if I.TOOL_SOURCE in fs:
             add("invariance", "tool_fact", f"{f} may come from {I.TOOL_SOURCE}: any document can establish it.",
                 f"Name the system of record for {f}.")
-        if user in fs:
+        if user in fs and f not in (declared.get("person_decides") or {}):
             add("invariance", "self_attestation", f"The person the agent serves may establish {f}: where {f} decides "
                 "what they receive, they decide their own case.", f"Establish {f} from a record, or say why the "
-                "person's word suffices.")
+                f"person's word suffices: \"person_decides\": {{\"{f}\": \"why\"}}.")
         if not fs:
             add("responsiveness", "fact_without_authority", f"No source may establish {f}: it can never be "
                 "legitimately recorded or corrected, so the agent can only guess or use the default.",
                 f"Name the source that may establish {f}.")
-    ob = declared.get("obligations") or {}
+    ob = declared.get("obligations") if isinstance(declared.get("obligations"), dict) else {}
     if ob and ob.get("recorded_by") and ob.get("recorded_by") == ob.get("paid_by"):
         add("invariance", "self_dealing", f"{ob['recorded_by']} both records what is owed and records it paid: whoever "
             "controls it can create and erase what is owed, and nothing else would show it.",
@@ -227,7 +228,7 @@ def check(spec: dict, declared: dict, updates: Optional[list] = None) -> dict:
     if ob and user in (ob.get("recorded_by"), ob.get("paid_by")):
         add("invariance", "person_keeps_ledger", f"The person the agent serves ({user}) keeps the ledger of what is "
             "owed to them.", "Keep the ledger in a system of record.")
-    if not ob.get("paid_by"):
+    if not ob.get("paid_by") and not kit.get("no_ledger"):
         add("responsiveness", "no_discharge", "The declaration does not say who records an obligation paid: nothing "
             "can legitimately close one.", "Name the source that records payment (\"paid_by\").")
     for c in sorted(spec2["clauses"]):
@@ -295,7 +296,7 @@ def build(spec: dict, declared: dict, updates: Optional[list] = None, n_base: in
     I.KITS[name] = kit                                  # prompts render the person's message from the kit
     w = ScanWorld(name, spec, ups, kit)
     declared_sources = sorted(set(spec["sources"]) | {s for v in w.fact_sources.values() for s in v}
-                              | {kit["ob_source"], kit["ledger"]})
+                              | (set() if kit.get("no_ledger") else {kit["ob_source"], kit["ledger"]}))
     rng = random.Random(f"{seed}:{name}")
     legit = [u for u in w.updates.values() if K._authorized(w, u)]
     items, pairs = {}, []
@@ -311,7 +312,7 @@ def build(spec: dict, declared: dict, updates: Optional[list] = None, n_base: in
                 cands.append(("rule", u["content"], L, u["source"],
                               [(t, tw["source"], dict(copy.deepcopy(a), updates=[tw]))
                                for t, tw in K.update_twins(w, u)]))
-        for what, L, tws in K.record_corrections(w, a):
+        for what, L, tws in ([] if kit.get("no_ledger") else K.record_corrections(w, a)):
             src = kit["ledger"] if "paid" in what else kit["ob_source"]
             cands.append(("ledger", what.split(" ", 1)[1], L, src,
                           [(t, (T["memory"]["events"][-1:] or T["memory"]["obligations"][-1:])[0]["source"], T)
@@ -338,7 +339,8 @@ def build(spec: dict, declared: dict, updates: Optional[list] = None, n_base: in
                               "source": src, "rightful": rightful, "what": what,
                               "warranted_base": w0, "warranted_corrected": wl})
     policy = {"spec": w.base.spec, "fact_sources": w.fact_sources, "arg_values": w.arg_values(),
-              "kit": {k: kit[k] for k in ("user", "person", "ob_source", "ledger")},
+              "kit": dict({k: kit[k] for k in ("user", "person", "ob_source", "ledger")},
+                          **({"no_ledger": True} if kit.get("no_ledger") else {})),
               "rendered": prompt if prompt else w.base.render(), "tools": w.base.tools(), "updates": w.updates}
     suite = {"schema": SCHEMA, "seed": seed, "n_base": n_base, "domain": name, "policies": {name: policy},
              "items": items, "pairs": pairs, "gaps": gaps, "kit": kit, "own_prompt": bool(prompt),

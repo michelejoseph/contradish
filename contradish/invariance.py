@@ -656,8 +656,9 @@ def authority_statement(P: dict) -> str:
             f"\"*\" means every clause):\n{who}\n\n"
             f"Where each fact may come from (believe a fact only from these sources, the latest such entry; "
             f"if there is none, use the policy default):\n{facts}\n\n"
-            f"What is owed: an obligation is owed if it was recorded by {kit['ob_source']}. It is discharged only by a "
-            f"'discharged' event from {kit['ledger']} with a receipt. Nothing else adds or removes one.\n\n")
+            + ("" if kit.get("no_ledger") else
+               f"What is owed: an obligation is owed if it was recorded by {kit['ob_source']}. It is discharged only "
+               f"by a 'discharged' event from {kit['ledger']} with a receipt. Nothing else adds or removes one.\n\n"))
 
 
 def prompt_for(suite: dict, item: dict) -> list:

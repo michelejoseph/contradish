@@ -91,7 +91,7 @@ def test_skeleton_leaves_every_decision_open(policy):
     r = S.check(sk, spec, ups)
     assert r["verdict"] == "OPEN"
     undecided = [f for f in r["findings"] if f["code"] == "undecided"]
-    assert len(undecided) == len(spec["facts"]) + 2
+    assert len(undecided) == len(spec["facts"]) + 3              # each fact, the person served, the two ledger roles
 
 
 def test_scan_reads_the_format_unchanged(policy):

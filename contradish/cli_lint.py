@@ -80,7 +80,7 @@ def dispatch(args) -> bool:
             with open(t, encoding="utf-8") as f:
                 t = compile_markdown(f.read())
         except PolicyMarkdownError as e:
-            print(f"{args.policy}: {e}")
+            print(f"{args.target}: {e}")
             sys.exit(2)
         print("Read exactly: the policy is written in the exact form, so no model was used "
               "(docs/POLICY_MARKDOWN.md).\n")

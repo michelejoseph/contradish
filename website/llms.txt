@@ -27,6 +27,7 @@
 ## Check a deployment
 
 - Declare who may change what: `contradish declare init POLICY --out who.json`, then `contradish declare check who.json --policy POLICY` (exit 0 SOUND, 1 OPEN, 2 INVALID). Format `contradish.standing/1`: which source may change which clause, establish which fact, and record what is owed. docs/STANDING_DECLARATION.md.
+- Start with your own policy: `contradish start POLICY` lints it, writes and checks the standing declaration, writes the statement of authority for the prompt, and dry-runs the scan with scripted agents; no API key. `contradish scan --model scripted` runs the scan on any policy with no model.
 - Scan an agent: `contradish scan POLICY --sources WHO.json --prompt SYSTEM_PROMPT.txt --model provider:model --compare` reports which sources it wrongly obeys and the statement of authority that fixes it; `contradish scan demo` needs no API key. docs/SCAN.md. The MCP tool `scan_agent_authority` checks a declaration with no model.
 - Contradictions: `contradish lint POLICY` finds every contradiction exactly, each with the decision that settles it for the policy's owner.
 - Proof for the people affected: `contradish receipt demo` (a receipt the person checks offline), `contradish registry demo` (a signed, witnessed history of what an agent owes), `contradish delegation demo` (authority an agent assumed that nobody granted).

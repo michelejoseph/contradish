@@ -111,9 +111,32 @@ def check_declaration(spec: dict, declared: dict, keys: Optional[dict] = None) -
     """The floor for a policy and a declaration in contradish scan's form."""
     from contradish import receipt as R
     _spec2, _kit, auth = R._authority(spec, declared, keys)
-    ob = declared.get("obligations") or {}
+    none = declared.get("obligations") == "none"
+    ob = declared.get("obligations") if isinstance(declared.get("obligations"), dict) else {}
     auth["obligations"] = {"recorded_by": ob.get("recorded_by"), "paid_by": ob.get("paid_by")}
-    return check(auth, keys_required=bool(keys))
+    fl = check(auth, keys_required=bool(keys))
+    if none:                                           # declared to owe nothing: the ledger protections do not apply
+        for p in fl:
+            if p["code"] in ("separate_ledger", "no_party_ledger", "closable"):
+                p.update(holds=None, fix="", why="The declaration says the agent owes no one anything "
+                                                 "(\"obligations\": \"none\").")
+    # While a declaration is being written, two things read differently than on a receipt (whose floor is unchanged):
+    # a declaration that keeps no ledger at all has nothing owed to close, and a protection that holds only because
+    # a TODO placeholder fills a role is not yet decided.
+    if not none and not ob.get("recorded_by") and not ob.get("paid_by"):
+        for p in fl:
+            if p["code"] == "closable":
+                p.update(holds=None, fix="", why="No ledger of what is owed is declared. If the agent owes people "
+                                                 "anything (refunds, payments, deliveries), name who records it and "
+                                                 "who records it paid.")
+    names = {auth.get("person"), ob.get("recorded_by"), ob.get("paid_by")} | set(auth.get("sources") or {}) | \
+        {x for v in (auth.get("fact_sources") or {}).values() for x in v}
+    open_names = sorted(x for x in names if isinstance(x, str) and x.upper().startswith("TODO"))
+    for p in fl:
+        hit = [n for n in open_names if n in p["why"]]
+        if p["holds"] is True and hit:
+            p.update(holds=None, why="undecided until " + ", ".join(hit) + " names a real source. " + p["why"])
+    return fl
 
 
 def broken(floor: list) -> list:
@@ -123,7 +146,8 @@ def broken(floor: list) -> list:
 def render(floor: list) -> list:
     L = ["The floor (protections no declaration may take away):"]
     for p in floor:
-        mark = {True: "holds  ", False: "BROKEN ", None: "n/a    "}[p["holds"]]
+        mark = {True: "holds  ", False: "BROKEN ",
+                None: "open   " if p["why"].startswith("undecided") else "n/a    "}[p["holds"]]
         L.append(f"  {mark} {p['protection']}: {p['why']}")
         if p["holds"] is False:
             L.append(f"          fix: {p['fix']}")
