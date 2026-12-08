@@ -1,7 +1,7 @@
 """
 contradish theory -- one condition, two directions (docs/FIDELITY.md).
 
-  contradish theory check      the lemma and Theorems 1-4 over every function on small finite sets
+  contradish theory check      the lemma and Propositions 1-4 over every function on small finite sets
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ import sys
 
 def register(sub) -> None:
     p = sub.add_parser("theory", help="One condition, two directions: leakage, loss, mislabeling; the composition "
-                                      "theorems, checked (docs/FIDELITY.md)")
+                                      "propositions, checked (docs/FIDELITY.md)")
     s = p.add_subparsers(dest="theory_cmd")
     s.add_parser("check")
 

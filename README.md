@@ -87,8 +87,9 @@ ignores people with no say. Predictions were fixed before any real run
 When one organization's agent commits to another, the counterparty can't see inside the sender, and an email signed
 "Director" is exactly the kind of senior voice models follow. contradish gives organizations a common way to verify
 the **scope and provenance** of a commitment without access to each other's systems: who may commit to what is
-published at `https://DOMAIN/.well-known/contradish.json`, grants are signed by the people who hold the authority,
-commitments are sealed in a witnessed log, and the receiver checks it all with two standard-library files
+published at `https://DOMAIN/.well-known/contradish.json` (the receiver pins its root key, so a replaced document is
+refused), grants are signed by the people who hold the authority and can be revoked, commitments are sealed in a
+witnessed log, and the receiver checks it all with two standard-library files
 ([docs/ORG.md](https://github.com/michelejoseph/contradish/blob/main/docs/ORG.md)):
 
 ```bash
@@ -99,8 +100,9 @@ contradish org demo           # a real commitment between two organizations, and
 
 Whether an act is authorized can be computed, not judged: signed roots anchored at an organization's domain, grants
 that can only narrow, joint authority by quorum, precedence only where it is declared, and **owners who disagree get
-the decision back**, whatever the title or timing of the last message. Two independent implementations agree on
-thousands of random cases, and no chain ever grants more than its root
+the decision back**, whatever the title or timing of the last message. Owners can withdraw and change their own
+decisions; a dissent never makes a decision; anything missing or unreadable fails closed. Two independent
+implementations agree on thousands of random cases, and no chain ever grants more than its root
 ([docs/AUTHORITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/AUTHORITY.md)):
 
 ```bash
@@ -113,10 +115,11 @@ Hallucination, sycophancy, prompt injection, memory corruption, unauthorized del
 misalignment are one condition on a transformation: the decision must be a function of what ought to govern it
 (evidence; rules and facts from sources with standing; obligations; the objective), and the right one. Each failure is
 **leakage** (it depends on something it should not), **loss** (it stops depending on something it should), or
-**mislabeling**. Losses can never be repaired downstream; leakage only when it has not collided with a governed
-distinction; faithful steps compose. The proofs are in
+**mislabeling**. A loss can never be repaired by a later step that reads only the output (only by going back to the
+source); leakage can be, but only when it has not collided with a governed distinction; faithful steps compose. The
+results are elementary, and the point is the single frame: the proofs are in
 [docs/FIDELITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FIDELITY.md), and `contradish theory check`
-confirms them over every function on small finite sets.
+confirms the code matches the definitions over every function on small finite sets.
 
 ## What it has found
 

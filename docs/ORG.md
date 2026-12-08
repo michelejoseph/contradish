@@ -21,9 +21,11 @@ contradish org demo           # offline: a real commitment between two organizat
 - its agents' keys;
 - the key of its commitment log.
 
-Control of the domain is the trust root, as it is for TLS certificates and signed email. `contradish org show DOMAIN` reads it.
+Control of the domain is the trust root, as it is for TLS certificates and signed email. `contradish org show DOMAIN` reads it and prints the root key.
 
-**2. Grants.** A person who holds authority signs `contradish.grant/1`: this agent may commit to this scope, up to this much, until this date. A title in a message is not a grant. Only a signature from a key the domain lists counts, within the limit the domain gives that key.
+The document's own signature only shows it is whole: whoever controls the domain can publish a new document under a new key. So the receiver **pins** the root key the first time (`--pin KEY`, or `pin` in the MCP tool), as SSH does with host keys. A document under any other key is then refused. Without a pin, an accepted result says its trust rests on the domain alone.
+
+**2. Grants.** A person who holds authority signs `contradish.grant/1`: this agent may commit to this scope, up to this much, until this date. A title in a message is not a grant. Only a signature from a key the domain lists counts, within the limit the domain gives that key. Scopes are paths: authority over `purchase` covers a grant for `purchase/sensors`, and a grant covers commitments within its scope. To withdraw a grant, the organization lists its id (the sha256 of the signed grant) under `revoked_grants` in its next document.
 
 **3. Commitments.** The agent signs `contradish.commitment/1` to the counterparty, carrying its grant. It seals the commitment in its organization's witnessed log (`contradish.seal/1`, docs/SEAL.md) before sending it, so the sender cannot later deny it.
 
@@ -36,8 +38,9 @@ python org_check.py RECEIPT.json --to globex.example --require-log
 The receipt is ACCEPTED only if all of these hold:
 - the document is for the sender's domain and signed by its root key;
 - the agent is listed and signed the commitment;
-- the grant is signed by the person it names, that person holds authority over the scope, and the grant is within their limit and unexpired;
-- the amount is within the grant;
+- the grant is signed by the person it names, that person holds authority over its scope or one containing it, the grant is within their limit, the document has not revoked it, and it has not expired at the time checked (`--at`, default now: never a time the sender asserts);
+- the commitment's scope lies within the grant's, and its amount within the grant's limit;
+- the root key is the pinned one, when a pin is given;
 - the commitment is addressed to the verifier;
 - and, if required, it is sealed in the log whose key the document lists.
 
@@ -56,6 +59,9 @@ Agents can call the same check through the MCP tool `verify_commitment` before a
 | a bot posing as Acme's agent | REFUSED: not signed by the agent's key |
 | the amount edited in transit | REFUSED: the signature and the log entry no longer match |
 | a commitment never sealed in Acme's log | REFUSED, when the receiver requires the log |
+| a commitment for `purchase/sensors` under a `purchase` grant | ACCEPTED |
+| a grant the Director withdrew, listed in Acme's next document | REFUSED: revoked |
+| someone who took over acme.example publishes a new document under a new key | REFUSED: not the pinned key |
 
 ## Where the value accumulates
 
@@ -70,5 +76,7 @@ Each organization that publishes a document makes every other organization's com
 ## What it does not do
 
 - It does not make an agent wise. It makes an agent's overreach visible and refusable at the point where another organization would otherwise rely on it.
-- Domain control is the trust root. A compromised domain or root key is a compromised identity, so keys should be rotated and published histories witnessed.
+- Domain control is the trust root until the receiver pins the root key; after that, a replaced document is refused, and a genuine key rotation has to be told to receivers some other way (version 1 has no signed rotation statement).
+- A receipt is checked against the document as it is now, not as it was when the commitment was made: a grant revoked since then fails, and so does one whose issuer has since lost authority.
+- org/1 grants are flat (one holder, one limit). Joint authority, declared precedence and conflicts between owners are in contradish.authority/1 (docs/AUTHORITY.md), which org/1 does not yet use.
 - This is version 1 of the formats, not yet a standard adopted by anyone else.

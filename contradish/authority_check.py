@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
+import re
 import json
 import os
 import sys
@@ -50,6 +51,31 @@ def _who_signed(st):
     return good
 
 
+_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _when(t):
+    """Seconds since the epoch for a date (midnight UTC) or an ISO 8601 time that carries an offset; else None."""
+    import datetime as _dt
+    if not isinstance(t, str):
+        return None
+    if _DATE.match(t):
+        try:
+            return _dt.datetime(int(t[:4]), int(t[5:7]), int(t[8:10]), tzinfo=_dt.timezone.utc).timestamp()
+        except ValueError:
+            return None
+    u = t.strip()
+    if u[-1:] in ("Z", "z"):
+        u = u[:-1] + "+00:00"
+    try:
+        x = _dt.datetime.fromisoformat(u)
+    except ValueError:
+        return None
+    if x.tzinfo is None or x.utcoffset() is None:
+        return None
+    return x.timestamp()
+
+
 def _inside(a, b):
     """Scope path a lies within scope path b."""
     pa, pb = a.split("/"), b.split("/")
@@ -61,10 +87,21 @@ def _limits_ok(c, p):
         return False
     if c.get("max") is None or p.get("max") is None or c["max"] > p["max"]:
         return False
+    if c.get("until") is not None and _when(c["until"]) is None:
+        return False
     if p.get("until") is not None:
-        if c.get("until") is None or c["until"] > p["until"]:
+        if c.get("until") is None or _when(p["until"]) is None or _when(c["until"]) > _when(p["until"]):
             return False
     return True
+
+
+def _expired(limits, at):
+    """True when the limits end before `at` (seconds), or name an end that cannot be read."""
+    u = limits.get("until")
+    if u is None:
+        return False
+    e = _when(u)
+    return e is None or at > e
 
 
 class _World:
@@ -75,23 +112,33 @@ class _World:
         self.sig = {k: _who_signed(v) for k, v in self.st.items()}
         self.anchors = set(anchors)
         self.revoked = set()
+        self.unsaid = {}                                           # directive id -> owners who took it back
         for k, v in self.st.items():
-            if v.get("type") == "revoke":
-                t = self.st.get(v.get("target"))
-                if t is not None and self.sig[k] & self.may_issue(t):
-                    self.revoked.add(v["target"])
+            if v.get("type") != "revoke":
+                continue
+            tid = v.get("target")
+            t = self.st.get(tid)
+            if t is None:
+                continue
+            if t.get("type") == "directive":                       # only its own signers can take a directive back
+                back = self.sig[k] & self.sig[tid]
+                if back:
+                    self.unsaid[tid] = self.unsaid.get(tid, set()) | back
+            elif self.could_issue(t, self.sig[k]):
+                self.revoked.add(tid)
 
-    def may_issue(self, t):
+    def could_issue(self, t, keys):
+        """Could these keys together have issued t (and so may revoke it)?"""
         if t.get("type") == "root":
-            return set(self.anchors)
+            return len(keys & self.anchors) > 0
         if t.get("type") != "grant":
-            return set()
+            return False
         p = self.st.get(t.get("parent"))
         if p is None:
-            return set()
+            return False
         if p.get("type") == "root":
-            return set(p.get("owners", []))
-        return {p.get("to")}
+            return len(keys & set(p.get("owners", []))) >= p.get("quorum", 1)
+        return p.get("to") in keys
 
     def resolve(self, k, at, seen=()):
         """[root, ..., k] if k is a valid, unrevoked, unexpired link of a chain, else None."""
@@ -101,8 +148,7 @@ class _World:
         if s.get("type") == "root":
             if not self.sig[k] & self.anchors:
                 return None
-            u = s["limits"].get("until")
-            return None if (u and at and at > u) else [s]
+            return None if _expired(s.get("limits") or {}, at) else [s]
         if s.get("type") != "grant":
             return None
         above = self.resolve(s.get("parent"), at, seen + (k,))
@@ -114,10 +160,9 @@ class _World:
                 return None
         elif p["to"] not in self.sig[k]:
             return None
-        if not _inside(s["scope"], p["scope"]) or not _limits_ok(s["limits"], p["limits"]):
+        if not _inside(s["scope"], p["scope"]) or not _limits_ok(s.get("limits") or {}, p.get("limits") or {}):
             return None
-        u = s["limits"].get("until")
-        if u and at and at > u:
+        if _expired(s["limits"], at):
             return None
         return above + [s]
 
@@ -127,26 +172,32 @@ class _World:
         said = {}
         for k, v in self.st.items():
             if v.get("type") == "directive" and v.get("under") == rid and v.get("decision") == decision:
-                for o in self.sig[k] & owners:
+                for o in (self.sig[k] & owners) - self.unsaid.get(k, set()):
                     said.setdefault(o, set()).add(v["choice"])
         if any(len(x) > 1 for x in said.values()):
             return ("conflict", None)
         picks = {o: next(iter(x)) for o, x in said.items()}
-        if len(set(picks.values())) > 1:
-            for o in rt.get("precedence", []):
-                if o in picks:
-                    return ("decided", picks[o])
+        votes = {}
+        for c in picks.values():
+            votes[c] = votes.get(c, 0) + 1
+        need = rt.get("quorum", 1)
+        if not votes:
+            return ("pending", None)
+        if len(votes) == 1:
+            c = next(iter(votes))
+            return ("decided", c) if votes[c] >= need else ("pending", None)
+        lead = next((o for o in rt.get("precedence", []) if o in picks), None)
+        if lead is None:
             return ("conflict", None)
-        if not picks:
-            return ("pending", None)
-        if len(picks) < rt["quorum"]:
-            return ("pending", None)
-        return ("decided", next(iter(picks.values())))
+        c = picks[lead]
+        return ("decided", c) if votes[c] >= need else ("pending", None)
 
 
 def check(statements, act, anchors):
     w = _World(statements, anchors)
-    at = act.get("at", "")
+    at = _when(act.get("at"))
+    if at is None:
+        return {"verdict": "NOT_AUTHORIZED"}
     who = act.get("actor")
     starts = sorted(k for k, v in w.st.items()
                     if (v.get("type") == "root" and who in v.get("owners", []))
@@ -162,7 +213,10 @@ def check(statements, act, anchors):
         if not _inside(act.get("scope", ""), end["scope"]):
             continue
         lim = end["limits"]
-        if act.get("currency") != lim.get("currency") or act.get("amount") is None or act["amount"] > lim["max"]:
+        n, top = act.get("amount"), lim.get("max")
+        if act.get("currency") != lim.get("currency"):
+            continue
+        if type(n) not in (int, float) or type(top) not in (int, float) or n > top:
             continue
         found.append(path)
     if not found:

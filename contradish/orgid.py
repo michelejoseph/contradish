@@ -60,6 +60,7 @@ class Org:
         self.clock = clock or _now
         self.root = root_seed or ed25519.generate_seed()
         self.people, self.agents, self.authority = {}, {}, {}
+        self.revoked_grants = []
         self._seeds = {}
         self.log = None
         if log_dir:
@@ -91,6 +92,8 @@ class Org:
         doc = {"schema": "contradish.org/1", "domain": self.domain, "organization": self.name,
                "root_key": ed25519.public_key(self.root).hex(), "people": self.people, "authority": self.authority,
                "agents": self.agents, "issued_at": self.clock()}
+        if self.revoked_grants:
+            doc["revoked_grants"] = sorted(self.revoked_grants)
         if self.log is not None:
             doc["log"] = {"public_key": self.log.meta["public_key"], "seal_id": self.log.meta["seal_id"]}
         return _sign(self.root, P_DOC, doc)
@@ -103,6 +106,13 @@ class Org:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(self.document(), f, indent=1)
         return path
+
+    def revoke_grant(self, grant: dict) -> str:
+        """Withdraw a grant: its id (sha256 of the signed grant) is listed in the next published document."""
+        gid = sha(grant)
+        if gid not in self.revoked_grants:
+            self.revoked_grants.append(gid)
+        return gid
 
     def grant(self, issuer: str, agent: str, scope: str, max: float, currency: str = "USD",
               expires: Optional[str] = None, seed: Optional[bytes] = None) -> dict:

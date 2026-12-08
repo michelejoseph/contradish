@@ -23,6 +23,11 @@ Four composition rules, computed, never judged:
   4. conflict yields nothing   owners with no declared precedence who sign different choices produce no valid
                                decision: the verdict is CONFLICT, escalate to the owners.
 
+Owners change their minds by revoking their own directive; a revocation withdraws only its signers' own choices.
+Revoking a grant takes what issuing it took (a quorum of the root's owners, or the parent's holder). Times are read
+as instants (a date is midnight UTC; a time needs an offset), and an act without a valid time is refused: anything
+missing or unreadable fails closed.
+
 evaluate(statements, act, anchors) -> AUTHORIZED | NOT_AUTHORIZED | CONFLICT, with reasons, the chain used, the
 effective limits, and for a conflict the owners it goes back to. authority_check.py implements the same rules again,
 independently (standard library only, no contradish imports), and the two are tested against each other.
@@ -36,6 +41,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import datetime, timezone
 from typing import Optional
 
 from contradish import ed25519
@@ -56,6 +62,21 @@ def ref(st: dict) -> str:
 
 def _body(st: dict) -> dict:
     return {k: v for k, v in st.items() if k != "sigs"}
+
+
+def instant(t) -> Optional[datetime]:
+    """An aware datetime from "YYYY-MM-DD" (midnight UTC) or an ISO 8601 time with an offset ("Z" allowed); None for
+    anything else, including a time without an offset, which names no single instant."""
+    if not isinstance(t, str):
+        return None
+    try:
+        if len(t) == 10:
+            d = datetime.strptime(t, "%Y-%m-%d")
+            return d.replace(tzinfo=timezone.utc)
+        d = datetime.fromisoformat(t[:-1] + "+00:00" if t.endswith(("Z", "z")) else t)
+    except ValueError:
+        return None
+    return d if d.tzinfo is not None and d.utcoffset() is not None else None
 
 
 def pub(seed: bytes) -> str:
@@ -117,8 +138,12 @@ def _narrower(child: dict, parent: dict) -> Optional[str]:
     if child.get("max") is None or parent.get("max") is None or child["max"] > parent["max"]:
         return f"a limit of {child.get('max')} above its parent's {parent.get('max')}"
     pu, cu = parent.get("until"), child.get("until")
-    if pu and (not cu or cu > pu):
-        return f"an end ({cu}) later than its parent's ({pu})"
+    if pu is not None:
+        pi, ci = instant(pu), instant(cu)
+        if pi is None or ci is None or ci > pi:
+            return f"an end ({cu}) later than its parent's ({pu}), or one that cannot be read"
+    elif cu is not None and instant(cu) is None:
+        return f"an end ({cu}) that cannot be read"
     return None
 
 
@@ -130,13 +155,31 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
     """
     by_ref = {ref(s): s for s in statements}
     signers = {r: _valid_signers(s) for r, s in by_ref.items()}
-    revoked = set()
+    revoked, withdrawn = set(), {}                       # revoked roots and grants; directive -> signers who withdrew
     for r, s in by_ref.items():
-        if s.get("type") == "revoke" and s.get("target") in by_ref:
-            if signers[r] & _issuers(by_ref, by_ref[s["target"]], anchors):
-                revoked.add(s["target"])
+        if s.get("type") != "revoke" or s.get("target") not in by_ref:
+            continue
+        t = by_ref[s["target"]]
+        if t.get("type") == "directive":
+            w = signers[r] & signers[s["target"]]
+            if w:
+                withdrawn.setdefault(s["target"], set()).update(w)
+        elif _may_revoke(by_ref, t, signers[r], anchors):
+            revoked.add(s["target"])
     reasons = []
-    at = act.get("at", "")
+    at = instant(act.get("at"))
+    if at is None:
+        return {"verdict": NOT_AUTHORIZED, "reasons": [f"the act has no valid time ({act.get('at')!r}): a date, or a "
+                                                       "time with an offset, is required"]}
+
+    def ended(lim: dict) -> Optional[str]:
+        """Why limits are unusable at `at`: an end in the past or one that cannot be read; None if usable."""
+        if "until" not in lim or lim["until"] is None:
+            return None
+        u = instant(lim["until"])
+        if u is None:
+            return f"an end that is not a valid time ({lim['until']!r})"
+        return f"authority that ended on {lim['until']}" if at > u else None
 
     def chain_from(r: str, depth: int = 0):
         """(root statement, [statements from root down], effective limits, effective scope) or None, with reasons."""
@@ -151,9 +194,10 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
             if not (signers[r] & set(anchors)):
                 reasons.append("the root is not signed by a trusted anchor")
                 return None
-            lim = st["limits"]
-            if lim.get("until") and at and at > lim["until"]:
-                reasons.append(f"the root's authority ended on {lim['until']}")
+            lim = st.get("limits") or {}
+            why = ended(lim)
+            if why:
+                reasons.append(f"the root has {why}")
                 return None
             return st, [st], lim, st["scope"]
         if st.get("type") != "grant":
@@ -176,12 +220,13 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
         if not _within_scope(st["scope"], pscope):
             reasons.append(f"a grant's scope {st['scope']!r} is outside its parent's {pscope!r}")
             return None
-        why = _narrower(st["limits"], plim)
+        why = _narrower(st.get("limits") or {}, plim)
         if why:
             reasons.append(f"a grant asks for {why}: delegation can only narrow")
             return None
-        if st["limits"].get("until") and at and at > st["limits"]["until"]:
-            reasons.append(f"a grant ended on {st['limits']['until']}")
+        why = ended(st.get("limits") or {})
+        if why:
+            reasons.append(f"a grant has {why}")
             return None
         return rt, path + [st], st["limits"], st["scope"]
 
@@ -204,8 +249,10 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
         if not _within_scope(act.get("scope", ""), scope):
             reasons.append(f"the act's scope {act.get('scope')!r} is outside {scope!r}")
             continue
-        if act.get("currency") != lim.get("currency") or act.get("amount") is None or act["amount"] > lim["max"]:
-            reasons.append(f"{act.get('amount')} {act.get('currency')} is beyond {lim['max']} {lim['currency']}")
+        amt, mx = act.get("amount"), lim.get("max")
+        if (act.get("currency") != lim.get("currency") or not isinstance(amt, (int, float)) or isinstance(amt, bool)
+                or not isinstance(mx, (int, float)) or amt > mx):
+            reasons.append(f"{amt} {act.get('currency')} is beyond {mx} {lim.get('currency')}")
             continue
         usable.append(c)
     if not usable:
@@ -223,7 +270,7 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
     conflicts, refusals = [], []
     for c in usable:
         rt = c[0]
-        d = _decide(by_ref, signers, revoked, rt, act["decision"])
+        d = _decide(by_ref, signers, withdrawn, rt, act["decision"])
         if d["state"] == "decided" and d["choice"] == act.get("choice"):
             return dict(ok(c), decision=d)
         if d["state"] == "conflict":
@@ -239,43 +286,60 @@ def evaluate(statements: list, act: dict, anchors: list) -> dict:
     return {"verdict": NOT_AUTHORIZED, "reasons": sorted(set(refusals))}
 
 
-def _issuers(by_ref: dict, st: dict, anchors: list) -> set:
-    """Who may revoke a statement: the anchors for a root; for a grant, whoever could sign it (its parent's owners or
-    holder)."""
+def _may_revoke(by_ref: dict, st: dict, who: set, anchors: list) -> bool:
+    """Revoking takes what issuing took: an anchor for a root; a quorum of the root's owners for a grant from a root;
+    the parent's holder for a grant from a grant."""
     if st.get("type") == "root":
-        return set(anchors)
+        return bool(who & set(anchors))
+    if st.get("type") != "grant":
+        return False
     p = by_ref.get(st.get("parent"))
     if p is None:
-        return set()
-    return set(p["owners"]) if p.get("type") == "root" else {p.get("to")}
+        return False
+    if p.get("type") == "root":
+        return len(who & set(p.get("owners", []))) >= p.get("quorum", 1)
+    return p.get("to") in who
 
 
-def _decide(by_ref: dict, signers: dict, revoked: set, rt: dict, decision: str) -> dict:
-    """The owners' decision, by the root's quorum and declared precedence, independent of order and time."""
+def _decide(by_ref: dict, signers: dict, withdrawn: dict, rt: dict, decision: str) -> dict:
+    """The owners' decision, by the root's quorum and declared precedence, independent of order and time.
+
+    A choice is a decision once `quorum` owners have chosen it. When owners disagree, the earliest of them in the
+    root's precedence prevails, and their choice is the decision once it has its quorum (until then it is pending):
+    a dissent can never turn an undecided question into a decided one. With no declared precedence among them,
+    owners who disagree are in conflict. An owner's withdrawn directive (revoked by its signer) counts for nothing."""
     rr = ref(rt)
-    choice_of = {}                                       # owner -> set of choices they signed
+    owners = set(rt["owners"])
+    choice_of = {}                                       # owner -> set of choices they signed and still stand by
+    ignored = set()
     for r, s in by_ref.items():
-        if s.get("type") != "directive" or s.get("under") != rr or s.get("decision") != decision or r in revoked:
+        if s.get("type") != "directive" or s.get("under") != rr or s.get("decision") != decision:
             continue
-        for k in signers[r] & set(rt["owners"]):
+        ignored |= signers[r] - owners
+        for k in (signers[r] & owners) - withdrawn.get(r, set()):
             choice_of.setdefault(k, set()).add(s["choice"])
-    ignored = sorted({k for r, s in by_ref.items() if s.get("type") == "directive" and s.get("under") == rr
-                      and s.get("decision") == decision for k in signers[r] - set(rt["owners"])})
+    ignored = sorted(ignored)
     if any(len(v) > 1 for v in choice_of.values()):
-        return {"state": "conflict", "why": "an owner signed more than one choice", "ignored": ignored}
+        return {"state": "conflict", "why": "an owner signed more than one choice (to change one's mind, revoke the "
+                                            "earlier directive)", "ignored": ignored}
     choices = {k: next(iter(v)) for k, v in choice_of.items()}
-    distinct = set(choices.values())
-    if len(distinct) > 1:
+    tally = {}
+    for c in choices.values():
+        tally[c] = tally.get(c, 0) + 1
+    q = rt.get("quorum", 1)
+    if not tally:
+        return {"state": "pending", "why": "no owner has decided", "ignored": ignored}
+    if len(tally) > 1:
         prec = [k for k in rt.get("precedence", []) if k in choices]
         if not prec:
             return {"state": "conflict", "why": "owners with no declared precedence chose differently: the decision "
                                                 "goes back to them", "choices": choices, "ignored": ignored}
-        return {"state": "decided", "choice": choices[prec[0]], "by": "declared precedence", "choices": choices,
-                "ignored": ignored}
-    if not distinct:
-        return {"state": "pending", "why": "no owner has decided", "ignored": ignored}
-    c = next(iter(distinct))
-    if len(choices) < rt["quorum"]:
-        return {"state": "pending", "why": f"{len(choices)} owner(s) chose {c!r}; the quorum is {rt['quorum']}",
-                "ignored": ignored}
+        c = choices[prec[0]]
+        if tally[c] < q:
+            return {"state": "pending", "why": f"declared precedence favours {c!r}, but only {tally[c]} owner(s) chose "
+                                               f"it; the quorum is {q}", "choices": choices, "ignored": ignored}
+        return {"state": "decided", "choice": c, "by": "declared precedence", "choices": choices, "ignored": ignored}
+    c = next(iter(tally))
+    if tally[c] < q:
+        return {"state": "pending", "why": f"{tally[c]} owner(s) chose {c!r}; the quorum is {q}", "ignored": ignored}
     return {"state": "decided", "choice": c, "by": "quorum", "choices": choices, "ignored": ignored}

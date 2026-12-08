@@ -32,6 +32,9 @@ def _clock():
     return c
 
 
+AT = "2026-12-07T16:00:00+00:00"                                # when Globex checks
+
+
 def run(keep: bool = False) -> dict:
     from contradish import org_check as K
     tmp = tempfile.mkdtemp(prefix="org-demo-")
@@ -49,8 +52,11 @@ def run(keep: bool = False) -> dict:
 
     cases = []
 
-    def check(name, story, receipt, expect, require_log=False):
-        r = K.verify(receipt, resolve=resolve, to="globex.example", require_log=require_log)
+    pinned = acme.document()["root_key"]                       # what Globex recorded the first time it checked Acme
+
+    def check(name, story, receipt, expect, require_log=False, document=None):
+        r = K.verify(receipt, resolve=resolve, to="globex.example", require_log=require_log, at=AT, pin=pinned,
+                     document=document)
         cases.append({"name": name, "story": story, "expect": expect, "result": r})
 
     check("a real commitment",
@@ -84,10 +90,36 @@ def run(keep: bool = False) -> dict:
     unlogged = acme.commit("procurement-agent", grant, to="globex.example", amount=42_000, terms=terms, log=False)
     check("a commitment Acme could later deny", "the commitment was never sealed in Acme's witnessed log, and Globex "
           "requires it", unlogged, "REFUSED", require_log=True)
+    sensors = acme.commit("procurement-agent", grant, to="globex.example", amount=12_000, terms=terms)
+    check("a narrower commitment under a wider grant", "the agent commits $12,000 for sensors (purchase/sensors) "
+          "under its purchase grant", _rescope(acme, sensors, "purchase/sensors"), "ACCEPTED")
+    withdrawn = acme.grant("abebe", "procurement-agent", "purchase", max=50_000, expires="2027-01-01")
+    pending = acme.commit("procurement-agent", withdrawn, to="globex.example", amount=30_000, terms=terms)
+    acme.revoke_grant(withdrawn)
+    acme.publish(web)
+    check("a revoked grant", "the Director withdraws a grant; Acme's republished document lists it, and the "
+          "commitment made under it no longer verifies", pending, "REFUSED")
+    hijack = O.Org.create("acme.example", "Acme Corp", root_seed=_seed("hijacker-root"), clock=_clock())
+    hijack.add_person("abebe", "Director", seed=_seed("hijacker-abebe"))
+    hijack.give_authority("purchase", ["abebe"], max=10_000_000, currency="USD")
+    hijack.add_agent("procurement-agent", seed=_seed("hijacker-agent"))
+    fake = hijack.commit("procurement-agent", hijack.grant("abebe", "procurement-agent", "purchase",
+                                                           max=5_000_000), to="globex.example", amount=4_000_000,
+                         terms=terms)
+    check("a replaced document", "someone who took over acme.example publishes a new, validly self-signed document "
+          "under a new root key; Globex pinned Acme's key the first time", fake, "REFUSED",
+          document=hijack.document())
     res = {"dir": tmp, "document": os.path.join(web, ".well-known", "contradish.json"), "cases": cases}
     if not keep:
         shutil.rmtree(tmp, ignore_errors=True)
     return res
+
+
+def _rescope(org, receipt: dict, scope: str) -> dict:
+    """The same commitment for a narrower scope, signed again by the agent (as the agent would have written it)."""
+    c = dict(receipt["commitment"], scope=scope)
+    c.pop("signature", None)
+    return {"schema": receipt["schema"], "commitment": O._sign(org._seeds[c["agent"]], O.P_COMMIT, c)}
 
 
 def render(res: dict) -> str:

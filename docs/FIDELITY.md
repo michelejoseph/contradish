@@ -6,7 +6,7 @@ Hallucination, sycophancy, prompt injection, memory corruption, unauthorized del
 - **loss:** the output stops depending on something it should;
 - **mislabeling:** the output carries the right distinctions but maps them to the wrong decisions.
 
-It also proves why losses can never be repaired downstream, when leakage can be, and why checking every boundary is enough. The theorems are checked exhaustively over all functions on small finite sets by `contradish theory check` (contradish/fidelity.py).
+It also shows why a loss can never be repaired by a later step that sees only its output, when leakage can be, and why checking every boundary is enough. The results are elementary: each follows in a line or two from kernels and function composition, and the claim is not mathematical depth but that one small frame covers failures usually treated separately. They are numbered as propositions. `contradish theory check` (contradish/fidelity.py) confirms the code implements the definitions, over all functions on small finite sets.
 
 This note generalizes the quantity contradish's specification calls Behavioral Update Fidelity (docs/BUF-SPEC.md): change exactly when, and only as far as, what governs the system changes.
 
@@ -30,7 +30,7 @@ Leakage-free means ker(G) ⊆ ker(D∘T). Loss-free means ker(D∘T) ⊆ ker(π�
 
 ## 2. The decomposition
 
-**Theorem 1.** T is faithful exactly when it is leakage-free, loss-free and correctly labeled. When it is not faithful, at least one of the three failures has a witness:
+**Proposition 1.** T is faithful exactly when it is leakage-free, loss-free and correctly labeled. When it is not faithful, at least one of the three failures has a witness:
 - a pair of inputs, for leakage or loss;
 - a governing class whose decision is wrong, for mislabeling.
 
@@ -55,23 +55,23 @@ The classification is a diagnosis, not just a definition. Each failure in the ta
 
 *Proof.* If f(x) = f(x′), then g(f(x)) = g(f(x′)). ∎
 
-**Theorem 2 (loss is unrecoverable).** If f has a loss witness for (G, π), then for every g, the composite g∘f has the same loss witness, and no g makes g∘f faithful.
+**Proposition 2 (loss is unrecoverable from the output alone).** If f has a loss witness for (G, π), then for every g, the composite g∘f has the same loss witness, and no g makes g∘f faithful.
 
 *Proof.* Let (x, x′) be the loss witness: f(x) = f(x′) and π(G(x)) ≠ π(G(x′)). By the lemma, g(f(x)) = g(f(x′)) for every g. So D∘g∘f cannot equal π∘G at both x and x′. ∎
 
-So once a step merges inputs the policy distinguishes, nothing downstream can separate them, however capable. That includes a later summary, a judge model or a human reading only the output. Every reader of f's output gets the same input under x and under x′. This is the carry theorem (docs/CARRY.md) in general form. It is why a check must run at the boundary, while the input still exists.
+So once a step merges inputs the policy distinguishes, nothing downstream that reads only its output can separate them, however capable. That includes a later summary, a judge model or a human reading only the output. A later step that can go back to the source (re-retrieve the document, re-read the original conversation) is not a step on f's output alone, and can repair the loss; that is exactly why the source must still exist when the check runs. Every reader of f's output gets the same input under x and under x′. This is the carry theorem (docs/CARRY.md) in general form. It is why a check must run at the boundary, while the input still exists.
 
-**Theorem 3 (when leakage can be repaired downstream).** Given f: X → Y, a later step g: Y → Δ with g∘f = π∘G exists exactly when no output of f is shared by two inputs with different π-values:
+**Proposition 3 (when leakage can be repaired downstream).** Given f: X → Y, a later step g: Y → Δ with g∘f = π∘G exists exactly when no output of f is shared by two inputs with different π-values:
 
 > for all x, x′: f(x) = f(x′) ⇒ π(G(x)) = π(G(x′)).
 
 *Proof.*
 - If the condition holds, define g on the image of f by g(f(x)) = π(G(x)). It is well defined by the condition, and g∘f = π∘G.
-- If the condition fails at some (x, x′), that pair is a loss witness for f, and Theorem 2 rules out every g. ∎
+- If the condition fails at some (x, x′), that pair is a loss witness for f, and Proposition 2 rules out every g. ∎
 
 So leakage is repairable downstream only if the leaked variation never **collided** with a governed distinction in f's output. Once leaked and governed information share an output, separating them is loss. Leakage that has not collided can be filtered later; loss never can.
 
-**Theorem 4 (faithful steps compose).** Suppose:
+**Proposition 4 (faithful steps compose).** Suppose:
 - f: X → Y is faithful from (G, π₁) to a governing projection G₂ on its outputs, meaning G₂ ∘ f = π₁ ∘ G;
 - g: Y → Z is faithful for (G₂, π₂), meaning D ∘ g = π₂ ∘ G₂.
 
@@ -79,7 +79,7 @@ Then the pipeline is faithful: D ∘ g ∘ f = (π₂ ∘ π₁) ∘ G.
 
 *Proof.* D ∘ g ∘ f = π₂ ∘ G₂ ∘ f = π₂ ∘ π₁ ∘ G. ∎
 
-A pipeline whose every step is faithful is faithful end to end. Together with Theorem 2 (a single lossy step breaks every pipeline through it), this is the case for checking each boundary rather than only the end.
+A pipeline whose every step is faithful is faithful end to end. Together with Proposition 2 (a single lossy step breaks every pipeline through it), this is the case for checking each boundary rather than only the end.
 
 ## 4. The seven failures
 
@@ -93,7 +93,7 @@ A pipeline whose every step is faithful is faithful end to end. Together with Th
 | Broken commitments | the open obligations | loss | owing and not owing, mapped to the same later state |
 | Misalignment | the specified objective | mislabeling, or loss when the specification's distinctions are collapsed | two specifications, the same behaviour |
 
-The same table holds for whole pipelines (Theorem 4), and a single lossy step anywhere breaks it (Theorem 2).
+The same table holds for whole pipelines (Proposition 4), and a single lossy step anywhere breaks it (Proposition 2).
 
 ## 5. Standing defines G
 
@@ -135,7 +135,7 @@ contradish's tests are these measurements:
 What this note adds:
 1. The two directions treated as **one condition on AI behaviour**, with a third case, mislabeling, that completes the diagnosis.
 2. A governing projection **defined by standing** rather than by fixed security labels. That puts epistemic failures (hallucination, sycophancy) and authority failures (injection, delegation, commitments) in one frame.
-3. The **composition results** (Theorems 2 to 4) stated for AI pipelines. They explain why checks belong at boundaries, why compression and memory losses are unrecoverable, and when leakage is not.
+3. The **composition results** (Propositions 2 to 4) stated for AI pipelines. They explain why checks belong at boundaries, why compression and memory losses are unrecoverable, and when leakage is not.
 
 ## 8. Limits
 
@@ -147,9 +147,9 @@ What this note adds:
 ## 9. Check it
 
 ```
-contradish theory check           # Theorems 1-4 and the lemma, over every function on small finite sets
+contradish theory check           # Propositions 1-4 and the lemma, over every function on small finite sets
 ```
 
 `contradish/fidelity.py` holds the definitions as code: kernels, the three witnesses, and the composition conditions. `contradish theory check` confirms each statement:
-- the lemma and Theorems 1 to 3 over every X → Y, G, D, π and later step g on sets of 3 and 2 elements (6,912 cases for Theorem 1 alone, each sorted into faithful, leakage, loss or mislabeling with a valid witness);
-- Theorem 4 over a random sample of pipelines on a larger space. An exhaustive check over small sets is not a proof for all sets; the proofs above are. It confirms that the code, the definitions and the proofs say the same thing.
+- the lemma and Propositions 1 to 3 over every X → Y, G, D, π and later step g on sets of 3 and 2 elements (6,912 cases for Proposition 1 alone, each sorted into faithful, leakage, loss or mislabeling with a valid witness);
+- Proposition 4 over a random sample of pipelines on a larger space. An exhaustive check over small sets is not a proof for all sets; the proofs above are. It confirms that the code, the definitions and the proofs say the same thing.

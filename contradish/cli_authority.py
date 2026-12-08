@@ -2,7 +2,7 @@
 contradish authority -- authority as a portable, verifiable, composable object (docs/AUTHORITY.md).
 
   contradish authority demo                 delegation, amplification, forgery, revocation, conflict, precedence, quorum
-  contradish authority fuzz [--n 300]       random worlds: the two implementations agree, and the properties hold
+  contradish authority fuzz [--n 300]       random worlds and every three-owner decision state: the properties hold
   contradish authority check BUNDLE.json    {"statements", "act", "anchors"} -> AUTHORIZED | NOT_AUTHORIZED | CONFLICT
 """
 
@@ -39,11 +39,17 @@ def dispatch(args) -> bool:
         t = r["tally"]
         print(f"{t['worlds']} random worlds: {t['AUTHORIZED']} authorized, {t['NOT_AUTHORIZED']} not authorized, "
               f"{t['CONFLICT']} conflicts")
-        print("two implementations agree; no amplification; order invariant; revocation monotone: " +
+        print("two implementations agree; no amplification; order invariant; revocation monotone; a dissent never "
+              "authorizes; time fails closed; offsets do not matter: " +
               ("all hold" if not r["problems"] else f"{len(r['problems'])} PROBLEMS"))
         for p in r["problems"][:10]:
             print("  ", p)
-        sys.exit(0 if not r["problems"] else 1)
+        w = D.decision_sweep()
+        print(f"{w['worlds']} decision states over three owners, every one: implementations agree and a dissent never "
+              "authorizes: " + ("all hold" if not w["problems"] else f"{len(w['problems'])} PROBLEMS"))
+        for p in w["problems"][:10]:
+            print("  ", p)
+        sys.exit(0 if not r["problems"] and not w["problems"] else 1)
     if cmd == "check":
         from contradish import authority as A
         b = json.load(open(args.bundle, encoding="utf-8"))

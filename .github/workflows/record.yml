@@ -52,7 +52,8 @@ jobs:
           CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
         run: |
           if [ ! -f record/seal.json ]; then echo "::notice::no record yet (see docs/RECORD.md)"; exit 0; fi
-          if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::notice::CONTRADISH_RECORD_KEY is not set"; exit 0; fi
+          # A record that exists but cannot tick is an outage, not a notice: fail so the missed day is visible.
+          if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::CONTRADISH_RECORD_KEY is not set: the record cannot gain today's entry (docs/RECORD.md)"; exit 1; fi
           pip install -e .
           umask 077
           printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key

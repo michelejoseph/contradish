@@ -19,16 +19,20 @@ Every statement is canonical JSON with a `sigs` map from public key to Ed25519 s
 | `root` | `scope`, `owners` (keys, sorted), `quorum`, `precedence` (keys, in order), `limits` | a trusted **anchor**, such as an organization's root key published at its domain (docs/ORG.md) |
 | `grant` | `parent` (ref), `to` (key), `scope`, `limits` | if the parent is a root, at least `quorum` of its owners; if the parent is a grant, its holder (`to`) |
 | `directive` | `under` (ref of a root), `decision`, `choice` | an owner of that root; directives from anyone else are ignored |
-| `revoke` | `target` (ref) | whoever could have issued the target: an anchor for a root, the parent's owners or holder for a grant |
+| `revoke` | `target` (ref) | whoever could have issued the target: an anchor for a root; for a grant from a root, a quorum of the root's owners; for a grant from a grant, the parent's holder. For a directive, its own signers: a revocation withdraws only the choices of those who sign it |
 
 `limits` are `{"max", "currency", "until"?}`. Scopes are paths: `purchase/sensors` lies within `purchase`.
+
+**Times are instants.** A time is a date (`2026-12-31`, read as midnight UTC) or an ISO 8601 time with an offset (`2026-12-08T09:00:00-07:00`, `...Z`). Times are compared as instants, never as text. A time without an offset names no single instant and is unreadable. **Anything missing or unreadable fails closed:** an act without a valid `at` is NOT_AUTHORIZED, and a root or grant whose `until` cannot be read authorizes nothing.
 
 ## The rules
 
 1. **Delegation only narrows.** A grant's scope equals its parent's or lies within it. Its currency is the parent's, its `max` is at most the parent's, and its `until` is no later than the parent's (it must have one if the parent does). So no chain can authorize more than its root.
-2. **Joint authority.** A grant from a root needs `quorum` distinct owner signatures. An owner of a root whose quorum exceeds 1 cannot act alone: they act through a grant the quorum signed. A decision needs `quorum` owners choosing the same thing.
-3. **Precedence only if declared.** When owners choose differently, the choice of the earliest of them in the root's `precedence` wins. Titles, seniority and the order or timing of messages play no part.
-4. **Conflict yields nothing.** When owners choose differently and none of them is listed in `precedence`, there is no valid decision. The verdict is **CONFLICT**, escalate to the owners. An owner who signs two different choices is also a conflict.
+2. **Joint authority.** A grant from a root needs `quorum` distinct owner signatures, and so does revoking it. An owner of a root whose quorum exceeds 1 cannot act alone: they act through a grant the quorum signed. A decision needs `quorum` owners choosing the same thing.
+3. **Precedence only if declared.** When owners choose differently, the choice of the earliest of them in the root's `precedence` prevails, and it is a decision once `quorum` owners have chosen it; until then it is pending. A dissent can never turn an undecided question into a decided one. Titles, seniority and the order or timing of messages play no part.
+4. **Conflict yields nothing.** When owners choose differently and none of them is listed in `precedence`, there is no valid decision. The verdict is **CONFLICT**, escalate to the owners. An owner who stands by two different choices is also a conflict.
+
+**Owners can change their minds.** An owner withdraws a directive by revoking it, then signs a new one. Only a directive's own signers can withdraw it, and only their own part of it.
 
 ## Evaluating an act
 
@@ -64,7 +68,21 @@ An earlier draft used only the first usable chain in order of ref. The random-wo
 - the two implementations give the same verdict;
 - **no amplification:** whatever is authorized is within the scope, currency and limit of the chain's root;
 - **order invariance:** shuffling the statements never changes the verdict;
-- **revocation is monotone:** adding a revocation never turns a refusal into an authorization.
+- **revocation is monotone:** adding a revocation of a root or grant never turns a refusal into an authorization;
+- **a dissent decides nothing:** adding any owner's directive for a different choice never turns a refusal into an authorization (in both implementations);
+- **fail closed:** an act whose time is missing, unreadable or without an offset is never authorized (in both);
+- **time zones do not matter:** writing the act's time as the same instant in another offset never changes a verdict (in both).
+
+The random worlds also include owners who withdraw directives and sign new ones, outsiders who try to withdraw an owner's directive, and act times in several offsets.
+
+### Corrections after 1.77.0
+
+Two implementations written from one page agree on that page's mistakes. A review of 1.77.0 found five, shared by both, and the properties above were added so the fuzz test catches each class:
+1. With a quorum above 1 and declared precedence, a dissent turned a pending question into a decision: the precedent owner's lone choice was authorized once someone disagreed with it.
+2. A directive could not be withdrawn, so an owner who corrected themselves left the decision in CONFLICT permanently.
+3. An act without `at` skipped every expiry check.
+4. Times were compared as text, so the same instant written in another offset could pass after expiry.
+5. A single owner could revoke a grant that needed a quorum to issue.
 
 ## The boundary
 

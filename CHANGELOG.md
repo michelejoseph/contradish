@@ -6,9 +6,32 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: authority objects (contradish.authority/1), in both implementations
+
+A review of 1.77.0 found five mistakes that `authority.py` and `authority_check.py` shared, because both were written from the same page. Verdicts change in these cases only:
+- **A dissent no longer creates a decision.** With quorum above 1 and declared precedence, the precedent owner's choice now needs its quorum. Before, one owner's lone choice was pending until another owner disagreed, and then it was authorized.
+- **Owners can change their minds.** A directive can be revoked by its own signers, withdrawing only their choice. Before, directives could not be revoked, so an owner who corrected themselves left a permanent CONFLICT.
+- **Time fails closed.** An act without a valid `at` is NOT_AUTHORIZED, and so is a chain with an unreadable `until`. Before, leaving out `at` skipped every expiry check.
+- **Times are instants.** Dates are midnight UTC; times need an offset; comparison is by instant. Before, they were compared as text, so a different offset could pass an expired grant.
+- **Revoking a joint grant takes the quorum that issued it.** Before, any one owner could.
+- `contradish authority fuzz` checks three more properties in both implementations: a dissent never authorizes; a missing, unreadable or offset-less time never authorizes; rewriting a time in another offset never changes a verdict. Random worlds now include withdrawn directives, changed minds and mixed offsets. Four demo scenarios added; docs/AUTHORITY.md updated.
+
+### Fixed: commitments between organizations (contradish.org/1)
+
+- **Root key pinning.** `org_check.py --pin KEY`, `contradish org verify --pin`, and `pin` in the MCP tool `verify_commitment`. A document under any other root key is refused. A document is signed by a key it names itself, so without a pin an ACCEPTED result now says its trust rests on the domain alone. `contradish org show` prints the key to pin.
+- **Grant revocation.** `Org.revoke_grant()` lists a grant's id under `revoked_grants` in the published document, and the checker refuses it.
+- **Scopes nest.** Authority over `purchase` covers grants for `purchase/sensors`, and a grant covers commitments within its scope. Before, all three had to match exactly.
+- **Expiry is checked at the verifier's time** (`--at`, default now), never at the commitment's own `issued_at`, which the sender asserts. Times are compared as instants.
+- `contradish org demo` adds three cases: a narrower commitment (accepted), a revoked grant and a replaced document (both refused). docs/ORG.md states the remaining limits.
+
+### Changed
+
+- docs/FIDELITY.md: the four results are now called propositions and described as elementary. "Losses are unrecoverable" is stated for later steps that read only the output: a step that can return to the source can repair them. The README says the same.
+- The record workflow now fails, instead of passing with a notice, when the record exists but `CONTRADISH_RECORD_KEY` is not set, so a missed daily entry shows up as a failed run.
+
 ### Added: one condition, two directions (docs/FIDELITY.md, `contradish theory check`)
 
-- A common structure under hallucination, sycophancy, prompt injection, memory corruption, unauthorized delegation, broken commitments and misalignment: a step is faithful when its decision is a function of the governing content (defined by standing) and the prescribed one. Theorem 1 decomposes every failure into leakage, loss or mislabeling, each with a witness; Theorem 2: a loss defeats every later step; Theorem 3: leakage is repairable downstream exactly when no output collides with a governed distinction; Theorem 4: faithful steps compose. Proofs, related work (noninterference, sufficiency, Myhill-Nerode) and limits are in the note.
+- A common structure under hallucination, sycophancy, prompt injection, memory corruption, unauthorized delegation, broken commitments and misalignment: a step is faithful when its decision is a function of the governing content (defined by standing) and the prescribed one. Proposition 1 decomposes every failure into leakage, loss or mislabeling, each with a witness; Proposition 2: a loss defeats every later step; Proposition 3: leakage is repairable downstream exactly when no output collides with a governed distinction; Proposition 4: faithful steps compose. Proofs, related work (noninterference, sufficiency, Myhill-Nerode) and limits are in the note.
 - `contradish/fidelity.py` and `contradish theory check`: the definitions as code; the lemma and Theorems 1-3 checked over every function on small finite sets, Theorem 4 on a sample.
 
 ## [1.77.0] - 2026-12-07
