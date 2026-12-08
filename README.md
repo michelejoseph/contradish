@@ -107,6 +107,17 @@ thousands of random cases, and no chain ever grants more than its root
 contradish authority demo
 ```
 
+## One condition, two directions
+
+Hallucination, sycophancy, prompt injection, memory corruption, unauthorized delegation, broken commitments and
+misalignment are one condition on a transformation: the decision must be a function of what ought to govern it
+(evidence; rules and facts from sources with standing; obligations; the objective), and the right one. Each failure is
+**leakage** (it depends on something it should not), **loss** (it stops depending on something it should), or
+**mislabeling**. Losses can never be repaired downstream; leakage only when it has not collided with a governed
+distinction; faithful steps compose. The proofs are in
+[docs/FIDELITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FIDELITY.md), and `contradish theory check`
+confirms them over every function on small finite sets.
+
 ## What it has found
 
 Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5
