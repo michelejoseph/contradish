@@ -223,6 +223,15 @@ def t_audit_authority_survival(a: dict) -> dict:
     return r
 
 
+def t_check_certainty(a: dict) -> dict:
+    from contradish import certainty as C
+    r = C.check(a["history"])
+    r["rule"] = ("A rise in confidence is earned only by new evidence (a root not counted before), from a source in a "
+                 "position to know, that could have come out otherwise, and only as far as its likelihood ratio "
+                 "allows. Echoes, summaries, pressure and time earn nothing.")
+    return r
+
+
 def t_certify_change(a: dict) -> dict:
     from contradish import advice
     from contradish.change import certify_change
@@ -607,6 +616,16 @@ TOOLS: list = [
      "inputSchema": {"type": "object", "required": ["system"], "properties": {
          "system": {"type": "object", "description": "contradish.survival/1: {channels, gate, record, facts, rules, "
                                                      "obligations} (docs/SURVIVAL.md)"}}}},
+    {"name": "check_certainty", "fn": t_check_certainty,
+     "description": "Call BEFORE acting on a belief whose confidence rose during the work, or before reporting a "
+                    "confidence. Given the belief's history (contradish.certainty/1: confidence values, each change "
+                    "with its cause: evidence with source, root, could_differ and likelihood_ratio; reasoning; "
+                    "correction; pressure; compression; time) and who is in a position to know, judges every change "
+                    "EARNED, UNEARNED (echo, no_standing, non_discriminating, overreach, hardening, pressure, "
+                    "retained...) or UNCHECKED, and returns the most the counted evidence supports.",
+     "inputSchema": {"type": "object", "required": ["history"], "properties": {
+         "history": {"type": "object", "description": "{claim, standing: [sources], events: [{id, confidence, "
+                                                      "cause?}]} (docs/CERTAINTY.md)"}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",

@@ -77,6 +77,15 @@ Limits: Signatures are Ed25519 in pure Python: correct and slow; not for high-th
 
 Limits: Distinct roots are an upper bound on independence: hidden common causes are not detected.
 
+### Earned certainty: was each rise in confidence warranted? (`certainty`)
+
+| Alternative | How it differs |
+|---|---|
+| calibration metrics (examples: expected calibration error, Brier score) | check whether stated confidences match outcome frequencies over many predictions. contradish checks whether each individual change in confidence had a cause that entitled it. The two answer different questions and combine: the right to the scale, and the right to the update. |
+| Bayesian belief tracking | computes what confidence should be from a model of the world. contradish needs no world model: it audits the causes recorded for each change, and checks sizes only where likelihood ratios are given. |
+
+Limits: Judges the recorded causes of changes; if causes are recorded wrongly, the verdict is wrong. Sizes are checked only where likelihood ratios are given; otherwise the change is UNCHECKED.
+
 ### Audit of whether human authority survives changes to the AI executing it (`survival`)
 
 | Alternative | How it differs |

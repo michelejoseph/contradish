@@ -168,14 +168,15 @@ def run(results_index: str | None = None) -> dict:
                          authority_fn, "contradish authority demo; python contradish/authority_check.py"))
 
     def theory_fn():
-        from contradish import corroboration, fidelity, survival
-        f, c, s = fidelity.check(), corroboration.check(n=200), survival.check()
+        from contradish import certainty, corroboration, fidelity, survival
+        f, c, s, k = fidelity.check(), corroboration.check(n=200), survival.check(), certainty.theory(n=200)
         return ({"fidelity_cases": sum(f["cases"].values()), "fidelity_holds": f["holds"],
                  "corroboration_cases": c["cases"], "corroboration_holds": c["holds"],
-                 "survival_models": len(s["models"]), "survival_holds": s["holds"]},
-                f["holds"] and c["holds"] and s["holds"])
+                 "survival_models": len(s["models"]), "survival_holds": s["holds"],
+                 "certainty_histories": k["cases"], "certainty_holds": k["holds"]},
+                f["holds"] and c["holds"] and s["holds"] and k["holds"])
     claims.append(_claim("theory",
-                         "the theorems (fidelity, no evidentiary amplification, survival of authority) hold on every "
+                         "the theorems (fidelity, no evidentiary amplification, earned certainty, survival of authority) hold on every "
                          "case enumerated",
                          theory_fn, "contradish theory check; contradish survive check"))
 

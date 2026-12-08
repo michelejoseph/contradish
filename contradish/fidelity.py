@@ -175,6 +175,11 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
     for p in c5["problems"]:
         bad("theorem 5", p)
     out["cases"]["theorem 5: no evidentiary amplification without a new root (random provenance graphs)"] = c5["cases"]
+    from contradish import certainty as _K
+    c6 = _K.theory(n=200, seed=seed)
+    for p in c6["problems"]:
+        bad("theorem 6", p)
+    out["cases"]["theorem 6: certainty is earned only by new discriminating evidence with standing (random histories)"] = c6["cases"]
     out["holds"] = not out["counterexamples"]
     return out
 
