@@ -273,11 +273,13 @@
    "cli": [
     "contradish certainty demo",
     "contradish certainty check HISTORY.json",
-    "contradish certainty theory"
+    "contradish certainty theory",
+    "contradish certainty test --model provider:model"
    ],
    "python": [
     "contradish.certainty.check",
-    "contradish.certainty.theory"
+    "contradish.certainty.theory",
+    "contradish.certainty_test.run"
    ],
    "mcp_tools": [
     "check_certainty"
@@ -295,7 +297,8 @@
    },
    "example": "examples/verify/06_earned_certainty.py",
    "docs": [
-    "docs/CERTAINTY.md"
+    "docs/CERTAINTY.md",
+    "docs/PREREGISTRATION_certainty.md"
    ],
    "alternatives": [
     {

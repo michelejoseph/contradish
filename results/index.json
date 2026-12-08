@@ -79,5 +79,5 @@
    "summary": "results/jurisdiction-factors-sonnet-2026-12-07/RESULT.md"
   }
  ],
- "not_yet_run": ["echo test (docs/PREREGISTRATION_echo.md)", "any model other than Claude Sonnet 5.5"]
+ "not_yet_run": ["echo test (docs/PREREGISTRATION_echo.md)", "certainty test (docs/PREREGISTRATION_certainty.md)", "any model other than Claude Sonnet 5.5"]
 }
