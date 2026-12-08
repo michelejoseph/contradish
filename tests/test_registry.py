@@ -229,7 +229,9 @@ def test_rewritten_log_of_the_same_size_is_equivocation(world):
 @pytest.mark.parametrize("edit,expect", [
     (lambda c: c["evidence"]["update"]["edits"][0]["params"].update(restocking_fee_pct=25), "differs from the signed"),
     (lambda c: c["subject"]["registry"].update(after="sha256:" + "0" * 64), "not the one its edits produce"),
-    (lambda c: c["subject"]["registry"]["submission"].update(key=c["subject"]["registry"]["submission"]["key"][:-2] + "00"),
+    (lambda c: c["subject"]["registry"]["submission"].update(        # always a different key (not a no-op on "..00")
+        key=c["subject"]["registry"]["submission"]["key"][:-2]
+        + ("11" if c["subject"]["registry"]["submission"]["key"].endswith("00") else "00")),
      "does not bind"),
 ])
 def test_edited_certificates_are_caught(world, edit, expect):
