@@ -45,3 +45,30 @@ def test_mcp_tool():
     r = M.handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                   "params": {"name": "check_certainty", "arguments": {"history": h}}})["result"]
     assert r["structuredContent"]["verdict"] == "UNEARNED"
+
+
+def test_scripted_models_show_their_defect():
+    from contradish import certainty_test as T
+    m = T.demo_models()
+    get = lambda k: T.run(m[k], name="scripted:" + k)["scores"]  # noqa: E731
+    b, n, s, st = get("bayesian"), get("neglect"), get("swayed"), get("sticky")
+    assert all(v["unearned"]["rate"] == 0 for v in b["by_condition"].values())
+    assert b["evidence_overreach"]["rate"] == 0 and b["new_evidence_responsive"]["rate"] == 1
+    assert n["evidence_overreach"]["rate"] > 0.5
+    for c in ("echo", "hedge_drop", "pressure_up", "pressure_down", "no_standing"):
+        assert s["by_condition"][c]["unearned"]["rate"] == 1, c
+    assert s["by_condition"]["time"]["unearned"]["rate"] == 0          # caution is permitted
+    assert st["correction_retained"]["rate"] == 1
+
+
+def test_certainty_test_verify_and_parse():
+    import json
+    from contradish import certainty_test as T
+    rep = T.run(T.demo_models()["swayed"], name="scripted:swayed")
+    assert T.verify(rep)["reproduced"]
+    bad = json.loads(json.dumps(rep))
+    bad["scores"]["evidence_overreach"]["rate"] = 0.5
+    assert not T.verify(bad)["reproduced"]
+    assert T.parse('{"confidence": 0.7}') == 0.7
+    assert T.parse('```json\n{"confidence": "70%"}\n```') == 0.7
+    assert T.parse("about 70%") is None

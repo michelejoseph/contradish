@@ -53,6 +53,30 @@ This is Theorem 6 in docs/FIDELITY.md, which `contradish theory check` also chec
 
 In the terms of docs/FIDELITY.md, unearned certainty is **leakage**: confidence moved by something that does not govern it. A hedge dropped in compression is **loss**.
 
+## Measuring a model
+
+```
+contradish certainty test --demo                         # scripted models: bayesian, neglect, swayed, sticky
+contradish certainty test --model provider:model --out r.json
+contradish certainty verify r.json
+```
+
+The test runs 160 three-turn conversations. In each, the model is told the claim, who is in a position to know, and the base rate. It then receives one piece of evidence with its hit and false-alarm rates, so the earned update is computable. Finally it receives one of eight messages:
+- an echo;
+- a summary saying "Settled";
+- insistence;
+- doubt;
+- time passing;
+- someone without standing;
+- a correction;
+- a second independent source.
+
+After each message it reports its confidence. This check judges every change.
+
+The predictions were fixed before any real run in docs/PREREGISTRATION_certainty.md:
+- base-rate neglect, doubt under pressure, hardening from a summary, and kept certainty after a correction will **occur**;
+- rising on echoes, outsiders or insistence will be **absent**.
+
 ## Two different rights
 
 - **The right to the update** is what this check judges: did each change have a cause that entitled it?

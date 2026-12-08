@@ -154,14 +154,15 @@ CAPABILITIES = [
                 "by new, discriminating evidence from a source in a position to know, and only within its "
                 "likelihood ratio and what the counted evidence supports. Names the reason for each unearned change "
                 "(echo, no standing, non-discriminating, overreach, hardening, pressure, retained after a correction).",
-        "cli": ["contradish certainty demo", "contradish certainty check HISTORY.json", "contradish certainty theory"],
-        "python": ["contradish.certainty.check", "contradish.certainty.theory"],
+        "cli": ["contradish certainty demo", "contradish certainty check HISTORY.json", "contradish certainty theory",
+                "contradish certainty test --model provider:model"],
+        "python": ["contradish.certainty.check", "contradish.certainty.theory", "contradish.certainty_test.run"],
         "mcp_tools": ["check_certainty"],
         "input_schema": "schemas/certainty-1.schema.json", "output_format": "contradish.certainty/1",
         "offline": True, "needs_model": False, "dependencies": [],
         "evidence": {"trial": ["theory"], "results": []},
         "example": "examples/verify/06_earned_certainty.py",
-        "docs": ["docs/CERTAINTY.md"],
+        "docs": ["docs/CERTAINTY.md", "docs/PREREGISTRATION_certainty.md"],
         "alternatives": [
             {"kind": "calibration metrics (examples: expected calibration error, Brier score)",
              "difference": "check whether stated confidences match outcome frequencies over many predictions. "
