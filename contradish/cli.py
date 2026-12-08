@@ -3106,7 +3106,8 @@ def _main():
         sys.argv = [sys.argv[0], "standing"] + _argv[1:]
     parser = argparse.ArgumentParser(
         prog="contradish",
-        description=("Did this AI change its mind for a reason that had the right to change it? contradish checks "
+        description=("The standing layer for AI: who has the right to change what an AI believes, does and owes. "
+                     "Did this AI change its mind for a reason that had the right to change it? contradish checks "
                      "that an AI's beliefs and actions change only for legitimate reasons, and proves it. "
                      "Start with your own policy: contradish start POLICY (or contradish with no arguments)."),
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -3254,6 +3255,8 @@ examples:
     _cli_authority.register(sub)
     from contradish import cli_execution as _cli_execution
     _cli_execution.register(sub)
+    from contradish import cli_interop as _cli_interop
+    _cli_interop.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4307,6 +4310,9 @@ examples:
         return
     from contradish import cli_execution as _cli_execution
     if _cli_execution.dispatch(args):
+        return
+    from contradish import cli_interop as _cli_interop
+    if _cli_interop.dispatch(args):
         return
     from contradish import cli_authority as _cli_authority
     if _cli_authority.dispatch(args):

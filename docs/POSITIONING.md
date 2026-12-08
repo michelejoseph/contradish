@@ -4,6 +4,19 @@
 
 **Standing** is the right of a particular source to make a particular change: to this rule, this fact or this obligation, now. Underneath every contradish instrument is that one object.
 
+## The layer it occupies
+
+| Layer | Answers | Examples |
+|---|---|---|
+| Identity | who is this agent, and who stands behind it | know-your-agent (Experian, Persona, Entrust), non-human identity (Okta), Microsoft's Agent Governance Toolkit |
+| Authorization | what did a principal allow this agent to do | AP2 mandates (with Mastercard's Verifiable Intent, at the FIDO Alliance), the IETF Delegation Receipt Protocol draft, OAuth scopes |
+| **Standing** | **which of the many sources an agent hears from may change which rule it follows, establish which fact it acts on, and record or settle what it owes; whether the model respects it** | **contradish.standing/1 (docs/SPEC-standing-1.md)** |
+| Execution | what did the system that acted actually do | contradish execution receipts (docs/EXECUTION.md); delegation receipts also log denied calls |
+
+Identity and authorization govern one edge: a principal grants an agent permission, and the agent acts. Standing governs the other edge: the inputs. These include the person served, documents, tool results, memory, other agents, and a second owner of the same decision. Standing also covers what the agent believes and owes, not only what it may do.
+
+The layers compose rather than compete. AP2 mandates and delegation receipts are read into contradish.authority/1 (docs/INTEROP.md) and enforced by executors.
+
 ## Authority out, standing in
 
 Work on "agent authority" governs authority flowing **out** of the agent: who the agent is, what it may access, which actions it may take, who approved them, with signed evidence of what it did. Examples:

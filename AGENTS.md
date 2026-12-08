@@ -2,6 +2,8 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
+**What it is.** The standing layer for AI: who has the right to change what an AI believes, does and owes. Identity says who an agent is; authorization (AP2 mandates, delegation receipts, OAuth scopes) says what a principal allowed it to do; standing says which of the many sources an agent hears from may change which rule it follows, establish which fact it acts on, and record or settle what it owes. The declaration is an open specification (docs/SPEC-standing-1.md, conformance/standing-1.json, two implementations).
+
 **The question.** Did this AI change its mind for a reason that had the right to change it? contradish checks that an AI's beliefs and actions change only for legitimate reasons, and proves it.
 
 **Three wrong reasons, one check.**
@@ -29,6 +31,7 @@ contradish jurisdiction test --demo             # does it know whose call it is 
 contradish org demo                             # commitments between organizations, verified from the sender's domain
 contradish authority demo                       # authority as an object: narrows, quorum, precedence, conflict -> escalate
 contradish execute demo                         # execution receipts: authority checked where the action happens
+contradish interop demo                         # AP2 mandates and delegation receipts, read as authority and enforced
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```

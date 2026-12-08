@@ -129,11 +129,14 @@ def check_declaration(spec: dict, declared: dict, keys: Optional[dict] = None) -
                 p.update(holds=None, fix="", why="No ledger of what is owed is declared. If the agent owes people "
                                                  "anything (refunds, payments, deliveries), name who records it and "
                                                  "who records it paid.")
-    names = {auth.get("person"), ob.get("recorded_by"), ob.get("paid_by")} | set(auth.get("sources") or {}) | \
-        {x for v in (auth.get("fact_sources") or {}).values() for x in v}
-    open_names = sorted(x for x in names if isinstance(x, str) and x.upper().startswith("TODO"))
+    # Each protection depends on named roles; one that holds while a role it depends on is still a TODO placeholder
+    # is open, not decided (docs/SPEC-standing-1.md, "The floor").
+    def todo(x) -> bool:
+        return isinstance(x, str) and x.upper().startswith("TODO")
+    depends = {"separate_ledger": [ob.get("recorded_by"), ob.get("paid_by")],
+               "no_party_ledger": [auth.get("person")], "closable": [ob.get("paid_by")]}
     for p in fl:
-        hit = [n for n in open_names if n in p["why"]]
+        hit = sorted({x for x in depends.get(p["code"], []) if todo(x)})
         if p["holds"] is True and hit:
             p.update(holds=None, why="undecided until " + ", ".join(hit) + " names a real source. " + p["why"])
     return fl

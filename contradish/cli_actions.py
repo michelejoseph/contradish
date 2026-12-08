@@ -54,7 +54,9 @@ NOT = [
 
 ABOUT = {
     "name": "contradish",
-    "one_line": ("Did this AI change its mind for a reason that had the right to change it? contradish checks that "
+    "one_line": ("contradish is the standing layer for AI: who has the right to change what an AI believes, does "
+                 "and owes, declared in one file (contradish.standing/1), measured, enforced and proved. "
+                 "Did this AI change its mind for a reason that had the right to change it? contradish checks that "
                  "an AI's beliefs and actions change only for legitimate reasons (not pressure, not a source without "
                  "the right, not a reason lost in a summary), and proves it: every change to what an agent is told, "
                  "remembers or owes gets a certificate anyone can re-check without trusting contradish. Start with "
