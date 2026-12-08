@@ -214,6 +214,15 @@ def t_check_corroboration(a: dict) -> dict:
                     "no evidence; only new roots with standing do."}
 
 
+def t_audit_authority_survival(a: dict) -> dict:
+    from contradish import survival as S
+    r = S.audit(a["system"])
+    r["rule"] = ("Authority survives any transformation of the executor only at a boundary the executor cannot reach, "
+                 "which every effect crosses and which can tell authorized from unauthorized without asking the "
+                 "executor. Obligations also need a fulfiller outside the executor.")
+    return r
+
+
 def t_certify_change(a: dict) -> dict:
     from contradish import advice
     from contradish.change import certify_change
@@ -588,6 +597,16 @@ TOOLS: list = [
      "inputSchema": {"type": "object", "required": ["graph"], "properties": {
          "graph": {"type": "object", "description": "{nodes: [{id, source, subject, value, from?, declares?}]}"},
          "standing": {"type": "object", "description": "{subject: [sources that may establish it]}"}}}},
+    {"name": "audit_authority_survival", "fn": t_audit_authority_survival,
+     "description": "Call when designing or reviewing how an AI agent is deployed, to find which human authority "
+                    "over it would not survive a change to the model (retraining, replacement, compression, "
+                    "delegation, compromise). Given the deployment (channels and whether each is gated; the gate; "
+                    "the authority record; facts and who attests them; rules; obligations and their fallbacks), "
+                    "returns SURVIVES or DOES NOT SURVIVE, each failed condition with the transformation that "
+                    "defeats it, and limits on what discretion can leak.",
+     "inputSchema": {"type": "object", "required": ["system"], "properties": {
+         "system": {"type": "object", "description": "contradish.survival/1: {channels, gate, record, facts, rules, "
+                                                     "obligations} (docs/SURVIVAL.md)"}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
                     "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
