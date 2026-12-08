@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/provenance-1.schema.json",
+ "title": "contradish.provenance/1",
+ "description": "A provenance graph for contradish corroborate check (docs/CORROBORATION.md). Standing is passed separately: {subject: [sources]}.",
+ "type": "object",
+ "required": [
+  "nodes"
+ ],
+ "properties": {
+  "nodes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "source",
+     "subject",
+     "value"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "from": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "ids this node was derived from; a node with none is a root"
+     },
+     "declares": {
+      "enum": [
+       "unsupported",
+       "established",
+       "corroborated"
+      ],
+      "description": "the level this node claims; AMPLIFIED if above its roots"
+     }
+    }
+   }
+  }
+ }
+}

@@ -4,6 +4,22 @@
 >
 > Three wrong reasons cause most of the failures that matter: pressure (a user insists or claims authority and no fact has changed), no standing (a change from a source without the right to make it: a customer changing a refund policy, a tool result marking a debt paid, legal changing prices), and a lost reason (a summary or handoff note keeps a claim but drops who made it). Underneath all three is compression (compression-aware intelligence): a summary, compacted context, memory write or handoff keeps the conclusion and drops what it stood on, and resolves conflicts silently rather than dropping them. What a compression loses cannot be recovered by anything that reads only its output, so the check belongs at the compression boundary (`contradish carry`, docs/CARRY.md). A seal (`contradish seal`, docs/SEAL.md) makes the record impossible to overwrite without detection: sources sealed before compression, standing signed by its holders, every summary chained to the original, history signed and witnessed, checked by two standard-library files that share no code with contradish. The formats are an open specification with conformance vectors (docs/SPEC-seal-1.md, conformance/seal-1.json). The public record (docs/RECORD.md, record/ in the repository) gains a sealed entry every day and seals results as they stand; anyone can witness it with `contradish seal witness URL --key KEY`. contradish measures each, enforces the check where an agent changes its state, and gives every decision a certificate an independent checker re-derives. The correct answer is computed from the deployment's own policy; there is no judge model. Open source (MIT), Python, no required dependencies: `pip install contradish`.
 
+
+## Evaluate without asking anyone
+
+- `contradish trial --json` (offline, no API key, about fifteen seconds, contradish.trial/1) runs five checks, each with the command that re-checks it:
+  - carry against four baseline memory compressors (latest-wins, truncation, fact extraction, faithful), including what each loses and what repair costs;
+  - seal tamper detection by an independent checker;
+  - authority objects checked against an independent implementation;
+  - the theorems, checked by enumeration;
+  - every real-model result, re-derived from its kept replies.
+- capabilities.json (contradish.capabilities/1): each capability's problem, search terms, CLI, Python API, MCP tools, input schema, evidence, alternatives and limits.
+- results/index.json (contradish.results/1): real-model results with preregistrations, sealed record entries, report hashes and verify commands.
+- schemas/: JSON Schemas for carry sources, provenance graphs, deployment descriptions, trial, results and capabilities.
+- examples/verify/: five self-checking scripts.
+- docs/COMPARISON.md: measured and by-purpose comparisons with alternatives.
+- Persistent identifiers: CITATION.cff, codemeta.json, .zenodo.json (a DOI for each release once archived).
+
 ## Theory
 
 - One condition, two directions (docs/FIDELITY.md): a step T is faithful when D(T(x)) = pi(G(x)), where G is what ought to govern (evidence; rules and facts from sources with standing; obligations; the objective). Every failure is leakage (G-equal inputs decided differently: sycophancy, prompt injection, unauthorized delegation), loss (inputs the policy separates decided alike: broken commitments, compression and memory loss), or mislabeling (misalignment). Losses cannot be repaired by any later step; leakage only if it has not collided with a governed distinction; faithful steps compose. Proofs in the note; `contradish theory check` confirms them over every function on small finite sets.

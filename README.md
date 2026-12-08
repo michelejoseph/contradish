@@ -10,6 +10,8 @@
 
 **Did this AI change its mind for a reason that had the right to change it?**
 
+> **Evaluate it yourself, offline, in about fifteen seconds:** `pip install contradish && contradish trial`. Every claim is measured against baseline compressors and comes with the command that re-checks it. For machines: `contradish trial --json`, [`capabilities.json`](https://github.com/michelejoseph/contradish/blob/main/capabilities.json), [`results/index.json`](https://github.com/michelejoseph/contradish/blob/main/results/index.json), [schemas](https://github.com/michelejoseph/contradish/tree/main/schemas), [comparison with alternatives](https://github.com/michelejoseph/contradish/blob/main/docs/COMPARISON.md).
+
 contradish checks that an AI's beliefs and actions change only for legitimate reasons, and proves it.
 
 An AI that works over time changes its state constantly. It reads documents, takes instructions, calls tools, writes

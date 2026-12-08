@@ -1,0 +1,44 @@
+{
+ "@context": "https://w3id.org/codemeta/3.0",
+ "@type": "SoftwareSourceCode",
+ "name": "contradish",
+ "description": "Checks that what an AI system is told, remembers and acts on changes only for reasons with the right to change it, including across compression (summaries, handoffs, memory), and records it so it cannot be rewritten undetected. Deterministic, no judge model.",
+ "version": "1.77.0",
+ "dateModified": "2026-12-07",
+ "license": "https://spdx.org/licenses/MIT",
+ "codeRepository": "https://github.com/michelejoseph/contradish",
+ "url": "https://contradish.com",
+ "issueTracker": "https://github.com/michelejoseph/contradish/issues",
+ "programmingLanguage": "Python",
+ "runtimePlatform": "Python 3.9+",
+ "softwareRequirements": [],
+ "author": [
+  {
+   "@type": "Person",
+   "givenName": "Michele",
+   "familyName": "Joseph",
+   "email": "michelepjoseph@gmail.com",
+   "affiliation": {
+    "@type": "Organization",
+    "name": "Contradish, Inc."
+   }
+  }
+ ],
+ "keywords": [
+  "behavioral update fidelity",
+  "AI evaluation",
+  "authority",
+  "authority-preserving memory compression",
+  "context compression",
+  "agent memory",
+  "provenance",
+  "tamper-evident log",
+  "delegation",
+  "multi-agent corroboration",
+  "AI control"
+ ],
+ "readme": "https://github.com/michelejoseph/contradish/blob/main/README.md",
+ "buildInstructions": "pip install contradish; contradish trial",
+ "applicationCategory": "AI evaluation and verification",
+ "isPartOf": "https://github.com/michelejoseph/contradish"
+}

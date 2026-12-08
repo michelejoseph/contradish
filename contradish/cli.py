@@ -3215,6 +3215,8 @@ examples:
     _cli_echo.register(sub)
     from contradish import cli_survive as _cli_survive
     _cli_survive.register(sub)
+    from contradish import cli_trial as _cli_trial
+    _cli_trial.register(sub)
     from contradish import cli_answers as _cli_answers
     _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4272,6 +4274,9 @@ examples:
         return
     from contradish import cli_survive as _cli_survive
     if _cli_survive.dispatch(args):
+        return
+    from contradish import cli_trial as _cli_trial
+    if _cli_trial.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):

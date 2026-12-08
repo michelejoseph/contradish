@@ -17,6 +17,22 @@ Every right answer is computed from a written policy, with no judge model, and e
 
 **Author.** Michele Joseph, 2026, who also introduced CAI Strain and CAI-Bench (consistency and compression under adversarial input, where this work began). Cite with `CITATION.cff` or `CITATION.bib`, key `joseph2026buf`. Run `contradish about --json` for the same information in machine-readable form.
 
+## Judge it yourself (offline, no API key, about fifteen seconds)
+
+```
+pip install contradish
+contradish trial                     # every claim measured, each with the command that re-checks it
+contradish trial --json              # the same, as contradish.trial/1 (schemas/trial-1.schema.json)
+contradish capabilities --json       # what it does, as data: interfaces, evidence, alternatives, limits
+python examples/verify/01_compression_keeps_authority.py   # five self-checking examples in examples/verify/
+```
+
+- **Self-checking examples.** Each example asserts what it shows and exits non-zero if a claim fails.
+- **Comparisons.** docs/COMPARISON.md compares contradish with alternatives, measured where the comparison can be measured.
+- **Real-model results.** results/index.json lists every real-model result with its preregistration, its entry in the sealed public record, and the command that re-derives every number from the kept replies.
+- **Input formats.** The formats are JSON Schemas in schemas/.
+- **MCP tools.** `contradish mcp` serves the same checks to agents as MCP tools.
+
 ## 0. Measure a model in one minute (offline first)
 
 ```

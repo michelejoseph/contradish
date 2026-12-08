@@ -1,0 +1,87 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/results-1.schema.json",
+ "title": "contradish.results/1",
+ "description": "results/index.json: every real-model result with how to re-derive it.",
+ "type": "object",
+ "required": [
+  "format",
+  "results"
+ ],
+ "properties": {
+  "format": {
+   "const": "contradish.results/1"
+  },
+  "results": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "test",
+     "model",
+     "date",
+     "status",
+     "report",
+     "report_sha256",
+     "verify",
+     "headline"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "test": {
+      "type": "string"
+     },
+     "question": {
+      "type": "string"
+     },
+     "model": {
+      "type": "string"
+     },
+     "date": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "exploratory",
+       "confirmatory"
+      ]
+     },
+     "preregistration": {
+      "type": "string"
+     },
+     "record_entries": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "report": {
+      "type": "string"
+     },
+     "report_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     },
+     "verify": {
+      "type": "string"
+     },
+     "n": {
+      "type": "string"
+     },
+     "headline": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "summary": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}
