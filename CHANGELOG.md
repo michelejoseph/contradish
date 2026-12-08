@@ -13,6 +13,12 @@ earlier releases were not retroactively documented.
 - **Items kept (of 14.1 events):** contradish 7.8, the same as the best baseline. Its certificates re-derive with the independent checker, 40/40.
 - The baselines are rule-level stand-ins, not runs of those systems. Results are in results/memory-bench-2026-12-08/.
 
+### Added: a harness for the real systems (`python -m contradish.memory_real`)
+
+- Runs mem0ai 2.2.1 and graphiti-core 0.32.1 themselves, model-driven, on the same 40 histories, one event per write.
+- Measures what each stores: retention with no model, and safety through a fixed transcription prompt whose own error is measured by a control.
+- It needs an Anthropic API key. No result is claimed yet.
+
 ### Changed: memory compiles fast enough for every update
 
 - The compiler's partitions depend only on the world (policy, updates, configuration, date, horizon), never on the history. They are now computed once per world and reused, and each behaviour evaluation is memoized.
