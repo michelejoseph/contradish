@@ -6,6 +6,25 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: execution receipts (`contradish execute`, docs/EXECUTION.md)
+
+- `contradish/execution.py`: an Executor in front of a system of record. The agent sends a signed request (contradish.execution_request/1) with the authority statements it relies on.
+  - The executor derives the typed act from the operation by its own signed profile (contradish.executor/1), using its own clock, never the agent's description.
+  - It evaluates authority/1 with its own anchors: it runs only AUTHORIZED requests, refuses NOT_AUTHORIZED, escalates CONFLICT to the owners, and rejects unsigned, misaddressed, unknown or replayed requests.
+  - It signs a receipt (contradish.execution_receipt/1) for every request, run or not, each chained to the one before.
+  - Witnesses cosign the head (contradish.execution_head/1).
+- `check_claims`: an agent's report of what it did counts only if an executed receipt matches it (CONFIRMED, NOT_DONE, NO_RECORD).
+- `reconcile`: effects in the system's own ledger with no executed receipt went around the check.
+- `contradish/execution_check.py`: the independent checker, standard library only. With `authority_check.py` and `ed25519.py` beside it, it re-derives:
+  - every signature and the chain;
+  - each act, from its operation;
+  - each authority verdict, from the statements;
+  - each outcome against that verdict;
+  - the witnessed head.
+
+  The executor itself cannot claim authority it did not see, or re-sign a shorter history, without being caught.
+- `contradish execute demo|check|claims`; MCP tool `verify_execution`. The demo runs seven requests (executed, refused three ways, escalated, a replay, an impostor), checks the agent's report, finds a bypass, and tries six rewrites of the record; each rewrite is caught.
+
 ### Added: `contradish start POLICY`, one path for your own policy
 
 - Reads the policy exactly, lints it, writes the standing declaration as POLICY.who.json the first time (every decision a TODO) and checks it, writes the statement of authority for the agent's prompt (POLICY.authority.txt), dry-runs the whole scan with scripted agents, and prints the next commands. It stops at the first step that needs you; run it again after each fix. It never calls a model. Exit 0 when the policy is consistent and the declaration SOUND.
