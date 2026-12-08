@@ -163,6 +163,28 @@ implementations agree on thousands of random cases, and no chain ever grants mor
 contradish authority demo
 ```
 
+## Memory that keeps exactly what every future decision needs
+
+Compression decides what survives; verification decides whether it is enough. On 40 governed agent histories, each
+memory checked against the full history on every future the policy permits:
+
+| | safe | items kept (of 14.1 events) |
+|---|---|---|
+| a context window (last 8 events) | 5% | 5.8 |
+| Mem0's update rules (2025) / v3 (ADD-only) | 18% / 2% | 7.8 / 8.8 |
+| Graphiti's temporal invalidation | 18% | 8.2 |
+| **contradish** | **100%, every certificate re-derived independently** | **7.8** |
+
+The update rules never ask whether a write's source had the right to make it: a patient's claimed refund becomes an
+obligation, a revocation by someone without standing deletes the agent's authority. contradish compiles the smallest
+memory that decides every permitted future exactly as the full history does, in about 2 ms per update once the day's
+policy is warm (rule-level stand-ins, not runs of those systems; one domain;
+[docs/MEMORY_BENCH.md](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_BENCH.md)):
+
+```bash
+contradish memory-bench
+```
+
 ## Where the action happens
 
 An agent can show authority it chose to show, and report actions it never took. Execution receipts put the check in

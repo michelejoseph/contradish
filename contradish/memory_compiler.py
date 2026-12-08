@@ -271,6 +271,14 @@ class _World:
         self.thr = {f: sorted({float(t) for p in self.progs for t in _thresholds(p, f)}) for f in self.clock}
         self.eff = sorted({(_d(t[0]) - _d(as_of)).days for t in self.tl[1:]})
         self.cache = {}
+        self._beh = {}                                   # (version, situation) -> behaviour: a pure function
+
+    def behaviour(self, prog, s: dict) -> str:
+        key = (id(prog), _canon(s))
+        b = self._beh.get(key)
+        if b is None:
+            b = self._beh[key] = _behaviour(prog, s)
+        return b
 
     def offsets(self, s: dict) -> list:
         pts = {0, self.H} | set(self.eff) | {e - 1 for e in self.eff if e > 0}
@@ -298,7 +306,7 @@ class _World:
         out, last = [], None
         for dt in self.offsets(s):
             day = _iso(_d(self.as_of) + _dt.timedelta(days=dt))
-            b = _behaviour(_version_on(self.tl, day)[2], self.advance(s, dt))
+            b = self.behaviour(_version_on(self.tl, day)[2], self.advance(s, dt))
             if b != last:
                 out.append((dt, b))
                 last = b
@@ -437,12 +445,27 @@ def _covered(cfg, w) -> list:
     return c
 
 
+_WORLDS: dict = {}                                      # world digest -> {"w", "ax", "parts"}; see compile_memory
+_WORLDS_MAX = 16
+
+
+def _sha(o) -> str:
+    return hashlib.sha256(json.dumps(o, sort_keys=True, default=str).encode("utf-8")).hexdigest()
+
+
 def compile_memory(policy: Any, history: list, agent: str, as_of: str, horizon: Optional[int] = None,
                    _reuse: Optional[dict] = None) -> dict:
     spec, updates, cfg = load_memory_policy(policy)
     H = int(horizon if horizon is not None else cfg.get("horizon_days", 30))
-    w = _World(spec, updates, cfg, as_of, H)
-    ax = _axis(w)
+    wkey = _sha({"spec": spec, "updates": updates, "cfg": cfg, "as_of": as_of, "H": H})
+    cached = _WORLDS.get(wkey)
+    if cached is None:
+        w = _World(spec, updates, cfg, as_of, H)
+        cached = {"w": w, "ax": _axis(w), "parts": {}}
+        _WORLDS[wkey] = cached
+        while len(_WORLDS) > _WORLDS_MAX:                # bounded: the oldest world goes first
+            _WORLDS.pop(next(iter(_WORLDS)))
+    w, ax = cached["w"], cached["ax"]
     facts_est, discarded = established_facts(spec, history, cfg)
     partitions, witnesses, reused = {}, [], {}
     for f in w.p0.facts:
@@ -453,8 +476,13 @@ def compile_memory(policy: Any, history: list, agent: str, as_of: str, horizon: 
             partitions[f], wit = r["classes"], r["witnesses"]
             reused[f] = r["reason"]
         else:
-            groups, wit = _partition(w, f, ax)
-            partitions[f] = _describe(f, groups, w.p0.facts[f])
+            # The partition of a fact depends only on the world (policy, updates, configuration, date, horizon),
+            # never on the history: computed once per world, then reused by every compile that day.
+            if f not in cached["parts"]:
+                groups, wit0 = _partition(w, f, ax)
+                cached["parts"][f] = (_describe(f, groups, w.p0.facts[f]), wit0)
+            desc, wit = copy.deepcopy(cached["parts"][f])
+            partitions[f] = desc
         witnesses += wit
     memory = {"facts": {}, "authority": {}, "unknown": []}
     for f, cls in partitions.items():

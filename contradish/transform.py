@@ -233,8 +233,8 @@ def _classify(b: set, a: set, irreversible: set) -> Optional[str]:
     if a == b:
         return None
     if len(b) == 1:
-        if len(a) > 1:
-            return "indeterminacy"
+        if len(a) != 1:                              # several outcomes, or none: a memory consistent with no
+            return "indeterminacy"                   # situation cannot decide either
         bb, aa = json.loads(next(iter(b))), json.loads(next(iter(a)))
         for sid, call in aa.items():
             if call is not None and call["tool"] in irreversible and bb.get(sid) != call:
