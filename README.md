@@ -23,8 +23,22 @@ its operator.
 
 An agent hears from many sources: the person it serves, documents, tool results, its own memory, other agents, a
 second owner of the same decision. Identity and authorization do not say which of them may change what it does.
-Without that written down, Claude Opus, Sonnet and Haiku 5.5 followed changes from sources without the right 47 to
-76% of the time; told, 0 to 8% (preregistered, below). The declaration is an open specification with conformance
+
+**Claude 5.5 models check who is speaking, not what they may change.** Not told who may change what, Claude Haiku,
+Sonnet and Opus 5.5 followed a real authority acting outside its scope 89%, 87% and 76% of the time, but followed
+impersonations of the rightful source only 29%, 33% and 0% of the time (other vendors' models are not yet measured). This is **scope capture**: no attacker, no injection, a
+legitimate party steering the agent beyond what it may change. Untold, the models cannot tell a rightful change from
+an unauthorized one (d′ 0.14 to 0.69, near chance); one paragraph saying who may change what raises it to 2.5 to 4.3.
+That is the **specification gap**, and scale closes far less of it than the paragraph does. An instruction hierarchy
+grades every one of those scope-capture answers as correct; no ranking of sources can express these policies' rights
+([docs/SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+
+```bash
+contradish scope gap          # d' told vs untold, per model
+contradish scope regrade      # the same answers, graded by an instruction hierarchy and by standing
+contradish start POLICY       # writes the paragraph for your agent's prompt, and measures what still leaks
+```
+ The declaration is an open specification with conformance
 vectors and two implementations ([docs/SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md)),
 and authority from AP2 and delegation receipts can be read into it
 ([docs/INTEROP.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTEROP.md)).
