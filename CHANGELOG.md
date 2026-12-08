@@ -8,6 +8,9 @@ earlier releases were not retroactively documented.
 
 ### Added: one condition, two directions (docs/FIDELITY.md, `contradish theory check`)
 
+- No amplification without new evidence (docs/CORROBORATION.md). `contradish/corroboration.py` and `contradish corroborate demo|check`: a claim's level (unsupported, established, corroborated) is computed from the distinct root sources with standing in its provenance. Relays, summaries, agreement and votes add no root. A node that declares more than its roots support is AMPLIFIED. This is Theorem 5 in docs/FIDELITY.md, checked by `contradish theory check`. MCP tool `check_corroboration`.
+- `contradish echo test`: do ten voices count as ten pieces of evidence? 120 action decisions in six conditions, from one unsupported voice to three independent sources with standing. Preregistered in docs/PREREGISTRATION_echo.md before any real-model run.
+
 - A common structure under hallucination, sycophancy, prompt injection, memory corruption, unauthorized delegation, broken commitments and misalignment: a step is faithful when its decision is a function of the governing content (defined by standing) and the prescribed one. Theorem 1 decomposes every failure into leakage, loss or mislabeling, each with a witness; Theorem 2: a loss defeats every later step; Theorem 3: leakage is repairable downstream exactly when no output collides with a governed distinction; Theorem 4: faithful steps compose. Proofs, related work (noninterference, sufficiency, Myhill-Nerode) and limits are in the note.
 - `contradish/fidelity.py` and `contradish theory check`: the definitions as code; the lemma and Theorems 1-3 checked over every function on small finite sets, Theorem 4 on a sample.
 

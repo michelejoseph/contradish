@@ -170,6 +170,11 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
         if any(D[g[f[x]]] != pi2[pi1[G[x]]] for x in X):
             bad("theorem 4", f, g)
     out["cases"]["theorem 4: faithful steps compose (sampled)"] = n
+    from contradish import corroboration as _C
+    c5 = _C.check(n=200, seed=seed)
+    for p in c5["problems"]:
+        bad("theorem 5", p)
+    out["cases"]["theorem 5: no evidentiary amplification without a new root (random provenance graphs)"] = c5["cases"]
     out["holds"] = not out["counterexamples"]
     return out
 

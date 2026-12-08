@@ -115,7 +115,7 @@ misalignment are one condition on a transformation: the decision must be a funct
 **leakage** (it depends on something it should not), **loss** (it stops depending on something it should), or
 **mislabeling**. Losses can never be repaired downstream; leakage only when it has not collided with a governed
 distinction; faithful steps compose. The proofs are in
-[docs/FIDELITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FIDELITY.md), and `contradish theory check`
+[docs/FIDELITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FIDELITY.md), and `contradish theory check`. Ten agents agreeing are not ten pieces of evidence: `contradish corroborate check` counts distinct sources with standing, and `contradish echo test` measures whether a model counts voices instead ([docs/CORROBORATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORROBORATION.md))
 confirms them over every function on small finite sets.
 
 ## What it has found

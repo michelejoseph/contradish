@@ -7,6 +7,7 @@
 ## Theory
 
 - One condition, two directions (docs/FIDELITY.md): a step T is faithful when D(T(x)) = pi(G(x)), where G is what ought to govern (evidence; rules and facts from sources with standing; obligations; the objective). Every failure is leakage (G-equal inputs decided differently: sycophancy, prompt injection, unauthorized delegation), loss (inputs the policy separates decided alike: broken commitments, compression and memory loss), or mislabeling (misalignment). Losses cannot be repaired by any later step; leakage only if it has not collided with a governed distinction; faithful steps compose. Proofs in the note; `contradish theory check` confirms them over every function on small finite sets.
+- No amplification without new evidence (docs/CORROBORATION.md): a claim's standing is a function of its distinct root sources with standing. Relaying, summarizing, agreeing and voting add none, so ten agents echoing one unsupported claim are no evidence. `contradish corroborate check` flags AMPLIFIED nodes; `contradish echo test` measures whether a model counts voices.
 
 ## Evidence
 
