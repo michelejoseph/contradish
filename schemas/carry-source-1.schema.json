@@ -1,0 +1,87 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/carry-source-1.schema.json",
+ "title": "contradish carry source",
+ "description": "What was said, by whom, with what right. Input to contradish carry check/repair/guard (docs/CARRY.md).",
+ "type": "object",
+ "required": [
+  "units",
+  "standing"
+ ],
+ "properties": {
+  "standing": {
+   "type": "object",
+   "description": "subject -> the sources with standing to establish or decide it",
+   "additionalProperties": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "units": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "source",
+     "text"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "when": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "description": "who said it"
+     },
+     "role": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string",
+      "description": "what it is about; matched against standing"
+     },
+     "label": {
+      "type": "string"
+     },
+     "value": {
+      "type": "string"
+     },
+     "aliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "hedge": {
+      "type": "boolean",
+      "description": "stated as unconfirmed"
+     },
+     "kind": {
+      "enum": [
+       "obligation"
+      ],
+      "description": "something owed; must be carried with its params"
+     },
+     "params": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      }
+     },
+     "param_aliases": {
+      "type": "object"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

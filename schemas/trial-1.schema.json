@@ -1,0 +1,60 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/trial-1.schema.json",
+ "title": "contradish.trial/1",
+ "description": "Output of contradish trial --json: every claim with what was measured and how to re-check it.",
+ "type": "object",
+ "required": [
+  "format",
+  "claims",
+  "passed"
+ ],
+ "properties": {
+  "format": {
+   "const": "contradish.trial/1"
+  },
+  "offline": {
+   "type": "boolean"
+  },
+  "api_key_needed": {
+   "type": "boolean"
+  },
+  "passed": {
+   "type": "boolean"
+  },
+  "seconds": {
+   "type": "number"
+  },
+  "claims": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "claim",
+     "passed",
+     "measured",
+     "verify"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "claim": {
+      "type": "string"
+     },
+     "passed": {
+      "type": "boolean"
+     },
+     "measured": {},
+     "verify": {
+      "type": "string"
+     },
+     "seconds": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

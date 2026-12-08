@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/capabilities-1.schema.json",
+ "title": "contradish.capabilities/1",
+ "description": "capabilities.json: what contradish does, its interfaces, evidence and alternatives.",
+ "type": "object",
+ "required": [
+  "format",
+  "name",
+  "version",
+  "capabilities"
+ ],
+ "properties": {
+  "format": {
+   "const": "contradish.capabilities/1"
+  },
+  "capabilities": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "problem",
+     "does",
+     "cli",
+     "python",
+     "mcp_tools",
+     "offline",
+     "evidence",
+     "docs",
+     "alternatives",
+     "limits"
+    ]
+   }
+  }
+ }
+}
