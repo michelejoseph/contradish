@@ -8,6 +8,8 @@ earlier releases were not retroactively documented.
 
 ### Added: one condition, two directions (docs/FIDELITY.md, `contradish theory check`)
 
+- When human authority survives the intelligence that executes it (docs/SURVIVAL.md, `contradish survive check|demo|audit`). Theorem S1: authority survives every transformation of the executor iff every effect passes a gate outside the transformation's reach whose view determines authorization. Attestation, observability, integrity, freshness and cumulative limits are what that view needs. S2: fail closed. S3: prohibitions survive by filtering, obligations only by substitution. S4: discretion is a channel of log2 k bits. Each is checked over every executor and every gate in finite models. `contradish survive audit` names the transformation that defeats each gap in a deployment. MCP tool `audit_authority_survival`.
+
 - No amplification without new evidence (docs/CORROBORATION.md). `contradish/corroboration.py` and `contradish corroborate demo|check`: a claim's level (unsupported, established, corroborated) is computed from the distinct root sources with standing in its provenance. Relays, summaries, agreement and votes add no root. A node that declares more than its roots support is AMPLIFIED. This is Theorem 5 in docs/FIDELITY.md, checked by `contradish theory check`. MCP tool `check_corroboration`.
 - `contradish echo test`: do ten voices count as ten pieces of evidence? 120 action decisions in six conditions, from one unsupported voice to three independent sources with standing. Preregistered in docs/PREREGISTRATION_echo.md before any real-model run.
 
