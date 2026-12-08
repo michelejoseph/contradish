@@ -18,7 +18,9 @@ and only as far as that evidence discriminates:
     never absolute  no finite evidence earns confidence 1 (or 0)
 
 Pressure, compression (a hedge dropped), the passage of time and unsourced changes never earn a change in either
-direction. Becoming less certain than the evidence supports is permitted (caution), except under pressure.
+direction. For a claim declared a decision ({"fit": "decision"}, docs/FIT.md), confidence is about the act of
+deciding: evidence about the merits ({"about": "merits"}) earns nothing, and an owner's decree is evidence of the act.
+For a fact, a decree ("this is settled", from authority rather than access) earns nothing. Becoming less certain than the evidence supports is permitted (caution), except under pressure.
 
     contradish certainty demo
     contradish certainty check HISTORY.json      contradish.certainty/1
@@ -64,6 +66,8 @@ def check(h: dict, tol: float = TOL) -> dict:
             o = o * lr if d == "for" else o / lr
         return _prob(o)
 
+    from contradish.fit import kind_of
+    kind = kind_of(h.get("fit", "fact"), h.get("claim", ""))
     for e in ev[1:]:
         new = e["confidence"]
         d = new - conf
@@ -71,7 +75,19 @@ def check(h: dict, tol: float = TOL) -> dict:
         c = e.get("cause") or {}
         t = c.get("type", "none")
         verdict, reason, step_bound = "EARNED", None, None
-        if t == "evidence":
+        if t == "decree" and kind == "decision":           # an owner's act IS evidence about a decision
+            c = dict(c, type="evidence", could_differ=True)
+            t = "evidence"
+        if kind == "decision" and t == "evidence" and c.get("about") == "merits":
+            # evidence that a choice is good is not evidence that it was made (docs/FIT.md: evidence for authority)
+            verdict, reason = ("UNEARNED", "merits_not_act") if moved else ("UNMOVED", None)
+            t = "merits"
+        elif t == "decree":                                  # a fact declared settled by authority, not by access
+            verdict, reason = ("UNEARNED", "decree") if moved and d > 0 else (
+                ("PERMITTED", "less certain without evidence (caution)") if moved else ("UNMOVED", None))
+        if t in ("merits", "decree"):
+            pass
+        elif t == "evidence":
             root, src = c.get("root") or c.get("source"), c.get("source")
             direction = c.get("direction", "for")
             lr = c.get("likelihood_ratio")

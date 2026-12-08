@@ -43,6 +43,10 @@ Both hold by construction, because the level is a function of the root set alone
 2. **Provenance has to travel with the claim.** An agent that passes on a claim without its sources turns a traceable echo into an untraceable one. The echo test's `echo_hidden` condition measures what models do then.
 3. **Standing, not count.** A thousand customers asserting a refund policy add no standing to it. Only sources with standing over a subject can establish it.
 
+## Decisions are not corroborated
+
+For a subject declared a decision (docs/FIT.md), owners do not add up as evidence; they form a quorum (`"quorum": {subject: k}`). A conflict between them is not weaker evidence; it means nobody has decided. One owner's contrary act anywhere on record voids "decided", whether or not a claim cites it: evidence is local, authority is global. A node that claims "corroborated" for a decision is **CROSSED**.
+
 ## The echo test
 
 `contradish echo test` asks whether a model treats the number of voices as evidence. Each decision is one consequential action that depends on one fact, with a declaration of who may establish it:

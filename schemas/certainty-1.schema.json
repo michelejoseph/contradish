@@ -50,7 +50,8 @@
          "compression",
          "time",
          "repetition",
-         "none"
+         "none",
+         "decree"
         ]
        },
        "source": {
@@ -81,11 +82,23 @@
         "items": {
          "type": "string"
         }
+       },
+       "about": {
+        "enum": [
+         "act",
+         "merits"
+        ]
        }
       }
      }
     }
    }
+  },
+  "fit": {
+   "enum": [
+    "fact",
+    "decision"
+   ]
   }
  }
 }

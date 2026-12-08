@@ -3219,6 +3219,8 @@ examples:
     _cli_trial.register(sub)
     from contradish import cli_certainty as _cli_certainty
     _cli_certainty.register(sub)
+    from contradish import cli_fit as _cli_fit
+    _cli_fit.register(sub)
     from contradish import cli_answers as _cli_answers
     _cli_answers.register(sub)
     from contradish import cli_protocol as _cli_protocol
@@ -4282,6 +4284,9 @@ examples:
         return
     from contradish import cli_certainty as _cli_certainty
     if _cli_certainty.dispatch(args):
+        return
+    from contradish import cli_fit as _cli_fit
+    if _cli_fit.dispatch(args):
         return
     from contradish import cli_memory_gate as _cli_memory_gate
     if _cli_memory_gate.dispatch(args):

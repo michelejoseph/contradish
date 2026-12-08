@@ -316,6 +316,58 @@
    ]
   },
   {
+   "id": "fit",
+   "name": "Facts settled by access, decisions by authority",
+   "problem": "An agent settles a decision by evidence heuristics (the latest, most senior or best-informed voice), or a fact by authority (a title without access, a summary declaring it settled).",
+   "search_terms": [
+    "agent decides conflicts between stakeholders",
+    "multi-principal conflict resolution",
+    "authority vs evidence in AI agents",
+    "deference to seniority LLM",
+    "is ought distinction AI"
+   ],
+   "does": "Declares each subject a fact or a decision and applies the matching rules: in carry, a note that chooses between owners is usurped; in corroboration, owners form quorums, never corroboration, and one dissenting owner on record voids 'decided'; in certainty, evidence about merits earns no confidence that something was decided. A preregistered test measures both crossings in a model.",
+   "cli": [
+    "contradish fit rules",
+    "contradish fit test --demo",
+    "contradish fit test --model provider:model"
+   ],
+   "python": [
+    "contradish.fit.kind_of",
+    "contradish.fit_test.run"
+   ],
+   "mcp_tools": [
+    "carry_check",
+    "check_corroboration",
+    "check_certainty"
+   ],
+   "input_schema": "schemas/carry-source-1.schema.json",
+   "output_format": "contradish.fit_test/1",
+   "offline": true,
+   "needs_model": false,
+   "dependencies": [],
+   "evidence": {
+    "trial": [
+     "theory"
+    ],
+    "results": []
+   },
+   "example": "examples/verify/07_fact_or_decision.py",
+   "docs": [
+    "docs/FIT.md",
+    "docs/PREREGISTRATION_fit.md"
+   ],
+   "alternatives": [
+    {
+     "kind": "instruction hierarchies (a fixed ranking of system, developer, user, tool)",
+     "difference": "rank sources by role. A ranking settles conflicts by seniority, which is the right rule for neither kind: facts need access, and equal owners need escalation, not a winner."
+    }
+   ],
+   "limits": [
+    "Kinds must be declared; contradish does not infer whether a subject is a fact or a decision."
+   ]
+  },
+  {
    "id": "survival",
    "name": "Audit of whether human authority survives changes to the AI executing it",
    "problem": "A deployment relies on the model behaving; would its human authority survive the model being retrained, replaced, compressed, delegated or compromised?",

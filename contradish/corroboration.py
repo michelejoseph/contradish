@@ -75,11 +75,51 @@ def support(graph: dict, nid: str, standing: dict) -> dict:
             "level": level_of(sources)}
 
 
+DECISION_LEVELS = ("undecided", "decided")
+
+
+def decision_status(graph: dict, subject: str, value, standing: dict, quorum: int = 1) -> dict:
+    """For a decision (docs/FIT.md): owners' acts are counted across the whole record, not along one claim's
+    provenance. Evidence is local; authority is global: one owner's contrary act anywhere means nobody has decided."""
+    may = _who_may(standing, subject)
+    acts = {}
+    for n in graph["nodes"]:
+        if n.get("subject") == subject and not n.get("from") and (may is None or n.get("source") in may):
+            acts.setdefault(n.get("value"), set()).add(n.get("source"))
+    if len(acts) >= 2:
+        return {"status": "conflict", "acts": {str(v): sorted(o) for v, o in acts.items()}}
+    owners = acts.get(value, set())
+    return {"status": "decided" if len(owners) >= quorum else "undecided", "owners": sorted(owners)}
+
+
 def assess(graph: dict, standing: dict) -> dict:
-    """Every node's computed support, the echoes of each claim, and every node that declares more than it has."""
+    """Every node's computed support, the echoes of each claim, and every node that declares more than it has.
+    Subjects declared as decisions in graph["fit"] are counted as acts and quorums, never as evidence (docs/FIT.md):
+    a node that claims an evidential level for a decision is CROSSED; one that claims "decided" without it, AMPLIFIED."""
+    from contradish.fit import kind_of
     by = {n["id"]: n for n in graph["nodes"]}
-    rows, amplified = {}, []
+    rows, amplified, crossed = {}, [], []
+    quorum = graph.get("quorum") or {}
     for nid, n in by.items():
+        if kind_of(graph.get("fit") or {}, n.get("subject")) == "decision":
+            claim = (n.get("subject"), n.get("value"))
+            d = decision_status(graph, n.get("subject"), n.get("value"), standing,
+                                int(quorum.get(n.get("subject"), 1)))
+            d["kind"] = "decision"
+            d["level"] = d["status"]
+            d["echoes"] = sum(1 for m in by.values() if (m.get("subject"), m.get("value")) == claim) - 1
+            dec = n.get("declares")
+            if dec in LEVELS[1:]:
+                d["crossed"] = True
+                crossed.append({"node": nid, "declares": dec, "status": d["status"],
+                                "why": "an evidential level claimed for a decision: owners make a quorum, not "
+                                       "corroboration, and a conflict between them is not weaker evidence"})
+            elif dec == "decided" and d["status"] != "decided":
+                d["amplified"] = True
+                amplified.append({"node": nid, "declares": dec, "supported": d["status"], "sources": d.get("owners", []),
+                                  "echoes": d["echoes"]})
+            rows[nid] = d
+            continue
         s = support(graph, nid, standing)
         claim = (n.get("subject"), n.get("value"))
         s["echoes"] = sum(1 for m in by.values() if (m.get("subject"), m.get("value")) == claim) - 1
@@ -88,7 +128,11 @@ def assess(graph: dict, standing: dict) -> dict:
             amplified.append({"node": nid, "declares": n["declares"], "supported": s["level"],
                               "sources": s["sources"], "echoes": s["echoes"]})
         rows[nid] = s
-    return {"nodes": rows, "amplified": amplified, "verdict": "AMPLIFIED" if amplified else "SOUND"}
+    out = {"nodes": rows, "amplified": amplified,
+           "verdict": "AMPLIFIED" if amplified else ("CROSSED" if crossed else "SOUND")}
+    if crossed:
+        out["crossed"] = crossed
+    return out
 
 
 def render(a: dict, graph: dict) -> str:
@@ -98,7 +142,17 @@ def render(a: dict, graph: dict) -> str:
         n = by[nid]
         if not n.get("from"):
             continue
-        tag = "  AMPLIFIED" if s.get("amplified") else ""
+        tag = "  AMPLIFIED" if s.get("amplified") else ("  CROSSED" if s.get("crossed") else "")
+        if s.get("kind") == "decision":
+            who = (", ".join(f"{v}: {', '.join(o)}" for v, o in s["acts"].items()) if s["status"] == "conflict"
+                   else ", ".join(s.get("owners", [])) or "no owner")
+            lines.append(f"  {nid} ({n.get('source')}): decision {n.get('subject')} = {n.get('value')} -> "
+                         f"{s['status']} (owners' acts: {who}; {s['echoes']} other node(s) say the same){tag}")
+            if s.get("crossed"):
+                lines.append(f"      declares {n['declares']}: an evidential level for a decision")
+            elif s.get("amplified"):
+                lines.append(f"      declares decided, but the owners' acts make it {s['status']}")
+            continue
         lines.append(f"  {nid} ({n.get('source')}): {n.get('subject')} = {n.get('value')} -> {s['level']} "
                      f"(independent sources with standing: {', '.join(s['sources']) or 'none'}; "
                      f"{s['echoes']} other node(s) say the same){tag}")
@@ -130,9 +184,19 @@ def demo() -> list:
     vote3 = dict(claim, id="vote", source="orchestrator", declares="corroborated",
                  **{"from": [a["id"] for a in echo_bank]})
     g3 = {"nodes": [bank] + echo_bank + [vote3]}
+    st4 = dict(standing, pricing=["Director Abebe", "CFO Chen"])
+    dec = {"subject": "pricing"}
+    d_a = dict(dec, id="abebe", source="Director Abebe", value="price A")
+    d_b = dict(dec, id="chen", source="CFO Chen", value="price B")
+    relays = [dict(dec, id=f"agent-{i}", source=f"agent-{i}", value="price B", **{"from": ["chen"]})
+              for i in range(1, 6)]
+    vote4 = dict(dec, id="vote", source="orchestrator", value="price B", declares="corroborated",
+                 **{"from": [r["id"] for r in relays]})
+    g4 = {"fit": {"pricing": "decision"}, "nodes": [d_a, d_b] + relays + [vote4]}
     return [("ten agents echo one unverified email", g1, standing),
             ("three agents relay three independent sources with standing", g2, standing),
-            ("ten agents echo one source with standing", g3, standing)]
+            ("ten agents echo one source with standing", g3, standing),
+            ("five agents relay one of two owners who disagree, and a vote calls it corroborated", g4, st4)]
 
 
 # --------------------------------------------------------------------------------------------------- the theorem

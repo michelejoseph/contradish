@@ -48,6 +48,22 @@
      }
     }
    }
+  },
+  "fit": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "fact",
+     "decision"
+    ]
+   }
+  },
+  "quorum": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 1
+   }
   }
  }
 }
