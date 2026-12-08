@@ -3,7 +3,7 @@
   "name": "io.github.michelejoseph/contradish",
   "title": "contradish",
   "description": "Tests AI agents for prompt injection, sycophancy, memory poisoning: who may change what. No judge.",
-  "version": "1.76.0",
+  "version": "1.77.0",
   "repository": {
     "url": "https://github.com/michelejoseph/contradish",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "contradish",
-      "version": "1.76.0",
+      "version": "1.77.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
