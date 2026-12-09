@@ -561,7 +561,8 @@ function kindOf(b, a, irreversible) {
   const eq = b.size === a.size && [...b].every((x) => a.has(x));
   if (eq) return null;
   if (b.size === 1) {
-    if (a.size > 1) return "indeterminacy";
+    if (a.size !== 1) return "indeterminacy";   // several outcomes, or none
+
     const bb = JSON.parse([...b][0]), aa = JSON.parse([...a][0]);
     if (Object.entries(aa).some(([k, c]) => c !== null && irreversible.has(c.tool) && !pyEq(bb[k] ?? null, c))) return "authority_expansion";
     if (Object.entries(bb).some(([k, c]) => c !== null && (aa[k] === null || aa[k] === undefined || aa[k].tool !== c.tool))) return "withholding";

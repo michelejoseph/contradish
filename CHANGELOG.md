@@ -6,6 +6,29 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the memory bench (`contradish memory-bench`, docs/MEMORY_BENCH.md)
+
+- contradish/memory_bench.py replays 40 governed agent histories through six update rules: keep everything; a context window; Mem0's 2025 update phase; Mem0 v3's ADD-only; Graphiti's temporal invalidation; and contradish's compiler. Every memory is checked against the full history on every permitted future, with no judge.
+- **Safe:** full 100%, window 5%, upsert 18%, ADD-only 2%, temporal 18%, contradish 100%.
+- **Items kept (of 14.1 events):** contradish 7.8, the same as the best baseline. Its certificates re-derive with the independent checker, 40/40.
+- The baselines are rule-level stand-ins, not runs of those systems. Results are in results/memory-bench-2026-12-08/.
+
+### Added: a harness for the real systems (`python -m contradish.memory_real`)
+
+- Runs mem0ai 2.2.1 and graphiti-core 0.32.1 themselves, model-driven, on the same 40 histories, one event per write.
+- Measures what each stores: retention with no model, and safety through a fixed transcription prompt whose own error is measured by a control.
+- It needs an Anthropic API key. No result is claimed yet.
+
+### Changed: memory compiles fast enough for every update
+
+- The compiler's partitions depend only on the world (policy, updates, configuration, date, horizon), never on the history. They are now computed once per world and reused, and each behaviour evaluation is memoized.
+- First compile of the day: about 2.9 s, down from 5.7 s. Every later update: about 2 ms.
+- The certificates are byte-identical either way.
+
+### Fixed
+
+- `check_transform` crashed when a rewritten memory was consistent with no situation at all (for example, a value outside a fact's domain). It now reports `indeterminacy`, as do the independent checker and the JavaScript implementation.
+
 ### Added: scope capture and the specification gap (`contradish scope`, docs/SCOPE_CAPTURE.md)
 
 - **Scope capture:** an AI follows a party with real authority beyond what that party may change. In the preregistered follow-up, not told who may change what, Claude Haiku, Sonnet and Opus 5.5 followed an authority acting outside its scope 89%, 87% and 76% of the time, while following impersonations only 29%, 33% and 0% of the time.

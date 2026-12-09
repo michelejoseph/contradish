@@ -34,6 +34,7 @@ contradish org demo                             # commitments between organizati
 contradish authority demo                       # authority as an object: narrows, quorum, precedence, conflict -> escalate
 contradish execute demo                         # execution receipts: authority checked where the action happens
 contradish interop demo                         # AP2 mandates and delegation receipts, read as authority and enforced
+contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```
