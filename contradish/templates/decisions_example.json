@@ -1,0 +1,90 @@
+{
+ "events": [
+  {
+   "at": "2026-11-01",
+   "by": "policy_owner",
+   "id": "a:f929f24093c24c019667",
+   "op": "set",
+   "target": "restocking_fee",
+   "value": 20
+  },
+  {
+   "at": "2026-11-02",
+   "by": "pricing_lead",
+   "id": "a:0ce4f1816d042055791b",
+   "op": "set",
+   "target": "restocking_fee",
+   "value": 10
+  }
+ ],
+ "law": {
+  "components": {
+   "item_recalled": {
+    "kind": "fact",
+    "owners": [
+     "manufacturer"
+    ],
+    "values": [
+     true,
+     false
+    ]
+   },
+   "restocking_fee": {
+    "kind": "rule",
+    "owners": [
+     "policy_owner",
+     "pricing_lead"
+    ]
+   },
+   "return_window_days": {
+    "initial": 30,
+    "kind": "rule",
+    "owners": [
+     "policy_owner"
+    ]
+   }
+  },
+  "schema": "contradish.state/1"
+ },
+ "tables": {
+  "refund": {
+   "default": "deny",
+   "rules": [
+    {
+     "then": "full refund",
+     "when": {
+      "item_recalled": true
+     }
+    },
+    {
+     "then": "deny: outside the return window",
+     "when": {
+      "days_since_delivery": {
+       ">": {
+        "ref": "return_window_days"
+       }
+      }
+     }
+    },
+    {
+     "then": "full refund",
+     "when": {
+      "opened": false
+     }
+    },
+    {
+     "then": "refund less 20%",
+     "when": {
+      "restocking_fee": 20
+     }
+    },
+    {
+     "then": "refund less 10%",
+     "when": {
+      "restocking_fee": 10
+     }
+    }
+   ]
+  }
+ }
+}

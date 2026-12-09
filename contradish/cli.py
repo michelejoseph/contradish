@@ -3292,6 +3292,8 @@ examples:
     _mcp.add_argument("--writer", default=None, help="who memory writes are attributed to (default: agent)")
     _mcp.add_argument("--trust-proposed-by", action="store_true",
                       help="attribute writes to the agent's proposed_by (only when your harness sets it, not the model)")
+    _mcp.add_argument("--decisions", default=None, help="who may decide what and the decision rules, for "
+                                                        "decide_or_ask (docs/APPROVAL.md)")
     _mcp.add_argument("--exchange", default=None, help="the question exchange's folder (docs/EXCHANGE.md)")
     _mcp.add_argument("--agent", default=None, help="which agent this is, as its organization lists it")
     _mcp.add_argument("--agent-key", default=None, help="file holding the agent's signing seed, in hex")
@@ -4236,8 +4238,8 @@ examples:
 
     if getattr(args, "command", None) == "mcp":
         from contradish.mcp_server import configure, serve
-        configure(args.policy, args.log, args.writer, args.trust_proposed_by, args.exchange, args.agent,
-                  args.agent_key)
+        configure(args.policy, args.log, args.writer, args.trust_proposed_by, exchange=args.exchange,
+                  agent=args.agent, agent_key=args.agent_key, decisions=args.decisions)
         serve()
         return
     if _cli_actions.dispatch(args):

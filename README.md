@@ -31,6 +31,13 @@ contradish ask bench                           # the table above; stable over te
 contradish ask certify CASE.json --out c.json && python contradish/ask_check.py c.json   # independent check
 ```
 
+**Add it to an agent in a few lines.** `contradish.approval.Gate` checks an action before the agent takes it: act, or
+the fewest questions and whom to ask. It plugs into LangGraph (pauses the graph with `interrupt()`), the OpenAI Agents
+SDK, CrewAI, and any MCP client, including Claude's Agent SDK and Claude Code (`contradish mcp --decisions FILE`
+adds a `decide_or_ask` tool). No model, no network, no dependencies
+([docs/APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md)). The skill
+`decide-or-ask` teaches a coding agent to use it at the moment it is needed.
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: human approval only where it matters, in the frameworks agents are built with (docs/APPROVAL.md)
+
+- `contradish.approval.Gate` declares who may set which rule and establish which fact, and the decision tables. Its `check()` returns act with the decision, or the fewest questions with whom to ask and what each answer would do.
+  - An answer counts only with standing. Repeated answers are no-ops.
+  - Answers are kept in a file that `contradish ask` and its certificates read.
+- **Integrations**, each tested against the real framework and importing it only when used:
+  - `contradish.integrations.langgraph.decide` pauses the graph with `interrupt()` until the right people answer;
+  - `openai_agents.tool` and `crewai.tool` give a `decide_or_ask` tool;
+  - `contradish mcp --decisions FILE` adds a `decide_or_ask` tool for Claude's Agent SDK, Claude Code and any MCP client.
+- **The `decide-or-ask` skill** (SKILL.md, read by Claude, Codex, Gemini and other agents) covers the moment an agent must decide whether to act or ask. It ships in `skills/`, in the Claude Code plugin, and in what `contradish adopt --write` installs.
+- **Docs:** one page per framework, titled by the task. A test runs the LangGraph page's code as written. There is also `templates/decisions_example.json`.
+
 ### Added: the asking benchmark (`contradish ask test`, docs/ASKING.md)
 
 - Does an agent ask only when the answer would change what it does, and only the people with the right to answer? It is scored against the provable minimum from `contradish.ask/1`, with no judge.
