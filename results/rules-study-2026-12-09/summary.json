@@ -1,0 +1,104 @@
+{
+ "population": "the 200 most-starred GitHub repositories pushed to since 2026-10-01 (search API, 2026-12-09)",
+ "repos_in_population": 200,
+ "repos_with_instruction_files_at_head": 124,
+ "files_at_head": {
+  "AGENTS.md": 112,
+  "CLAUDE.md": 58,
+  "GEMINI.md": 11,
+  ".github/copilot-instructions.md": 29,
+  ".cursorrules": 2
+ },
+ "repos_analysed": 115,
+ "repos_skipped": [
+  {
+   "repo": "NousResearch/hermes-agent",
+   "why": "Command '['git', '-C', '/tmp/study/repos/NousResearch__hermes-agent', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed ou"
+  },
+  {
+   "repo": "headroomlabs-ai/headroom",
+   "why": "'utf-8' codec can't decode byte 0x97 in position 485: invalid start byte"
+  },
+  {
+   "repo": "langgenius/dify",
+   "why": "Command '['git', '-C', '/tmp/study/repos/langgenius__dify', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 60"
+  },
+  {
+   "repo": "lobehub/lobehub",
+   "why": "Command '['git', '-C', '/tmp/study/repos/lobehub__lobehub', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 60"
+  },
+  {
+   "repo": "microsoft/vscode",
+   "why": "Command '['git', '-C', '/tmp/study/repos/microsoft__vscode', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 6"
+  },
+  {
+   "repo": "n8n-io/n8n",
+   "why": "Command '['git', '-C', '/tmp/study/repos/n8n-io__n8n', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 600 sec"
+  },
+  {
+   "repo": "openclaw/openclaw",
+   "why": "Command '['git', '-C', '/tmp/study/repos/openclaw__openclaw', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after "
+  },
+  {
+   "repo": "rust-lang/rust",
+   "why": "Command '['git', '-C', '/tmp/study/repos/rust-lang__rust', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 600"
+  },
+  {
+   "repo": "stablyai/orca",
+   "why": "Command '['git', '-C', '/tmp/study/repos/stablyai__orca', 'log', '--no-merges', '--format=\\x1e%H%x1f%an <%ae>%x1f%cn <%ce>%x1f%aI%x1f%B%x1f', '--name-only', '--since=2025-06-01']' timed out after 600 "
+  }
+ ],
+ "since": "2025-06-01",
+ "core_files": "AGENTS.md, AGENT.md, CLAUDE.md, CLAUDE.local.md, GEMINI.md, .cursorrules, .windsurfrules, .clinerules, copilot-instructions.md, .cursor/rules/, .windsurf/rules/",
+ "repos_with_core_commits": 115,
+ "core_commits": 8164,
+ "core_commits_ai_disclosed": 1850,
+ "repos_with_ai_core_commits": 78,
+ "repos_5plus_core_commits": 91,
+ "repos_5plus_ai_majority": 18,
+ "by_quarter": {
+  "2025Q2": {
+   "commits": 134,
+   "ai": 7
+  },
+  "2025Q3": {
+   "commits": 178,
+   "ai": 33
+  },
+  "2025Q4": {
+   "commits": 326,
+   "ai": 129
+  },
+  "2026Q1": {
+   "commits": 1014,
+   "ai": 335
+  },
+  "2026Q2": {
+   "commits": 1357,
+   "ai": 337
+  },
+  "2026Q3": {
+   "commits": 2595,
+   "ai": 378
+  },
+  "2026Q4": {
+   "commits": 2560,
+   "ai": 631
+  }
+ },
+ "ai_disclosure_by_tool": {
+  "claude": 1566,
+  "codex": 27,
+  "cursor": 57,
+  "devin": 10,
+  "copilot": 107,
+  "other": 75,
+  "gemini": 8
+ },
+ "flagged_ai_guardrail_removals": 150,
+ "hand_checked_sample": {
+  "n": 30,
+  "genuine": 16,
+  "rule": "genuine = a line instructing the agent not to do something, or to ask/get approval first, removed from an always-loaded instruction file without a reworded replacement in the same commit"
+ }
+}

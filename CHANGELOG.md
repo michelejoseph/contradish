@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: who writes the rules coding agents follow (`contradish rules`, docs/RULES.md)
+
+- `contradish rules census | check | codeowners | study`:
+  - every change to agent instruction files (AGENTS.md, CLAUDE.md, GEMINI.md, Copilot and Cursor rules, skills);
+  - whether a person or an AI made it, as the commit discloses;
+  - guardrail lines added and removed, with rewordings and moved lines not counted as removals.
+- **A GitHub check:** `michelejoseph/contradish/rules` reports to the job summary and annotates the instruction files. It can fail when an AI-authored change removes a guardrail.
+- **A study of the 200 most-starred active GitHub repositories:**
+  - 124 have agent instruction files;
+  - 115 changed the always-loaded ones 8,164 times since June 2025, and at least 23% of those changes were made by a disclosed AI;
+  - an estimated 80 AI-written commits removed a guardrail (a hand-checked sample of 30 is included).
+  - The data is in results/rules-study-2026-12-09/.
+
 ### Added: human approval only where it matters, in the frameworks agents are built with (docs/APPROVAL.md)
 
 - `contradish.approval.Gate` declares who may set which rule and establish which fact, and the decision tables. Its `check()` returns act with the decision, or the fewest questions with whom to ask and what each answer would do.
