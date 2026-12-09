@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: execution receipts under concurrent requests
+
+- An Executor serving requests from several threads could number two receipts alike, breaking the chain its checker verifies.
+- A replayed request arriving while the original was still being checked could also pass the replay check and execute twice.
+- The executor now takes one request at a time, act included. Receipts are chained in the order requests were decided, and a replay runs once.
+- Found by the conservation test of ten forks racing for one budget; covered by a new test with eight copies of one request among twelve others.
+
 ### Added: inquiry, which unknowns are most valuable to resolve next (`contradish inquiry`, docs/INQUIRY.md)
 
 - **contradish/inquiry.py** computes, exactly and with no model:

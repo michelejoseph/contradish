@@ -105,3 +105,30 @@ def test_mcp_verify_execution(demo):
                                                                                      "amount": 40}}]}}})["result"]
     s = r["structuredContent"]
     assert s["verdict"] == "VERIFIED" and s["claims"][0]["verdict"] == "CONFIRMED"
+
+
+def test_concurrent_requests_keep_the_chain_and_a_replay_runs_once():
+    import threading
+    from contradish import authority as A
+    from contradish import execution as E
+    from contradish import execution_check as XC
+    import hashlib
+    seed = lambda n: hashlib.sha256(b"concurrency " + n.encode()).digest()
+    anchor, owner, agent = seed("anchor"), seed("owner"), seed("agent")
+    root = A.root("refund", [A.pub(owner)], {"max": 1000, "currency": "USD"}, anchor=anchor)
+    g = A.grant(root, A.pub(agent), "refund", {"max": 500, "currency": "USD"}, owner)
+    ex = E.Executor.create("payments", seed("ex"), [A.pub(anchor)],
+                           {"refund": {"scope": "refund", "amount": "amount", "currency": "USD"}},
+                           clock=lambda: "2026-12-01")
+    runs = []
+    same = E.sign_request(agent, "payments", "refund", {"amount": 10, "order": "A-1"}, [root, g], "same-id")
+    others = [E.sign_request(agent, "payments", "refund", {"amount": 10, "order": f"B-{i}"}, [root, g], f"id-{i}")
+              for i in range(12)]
+    ts = [threading.Thread(target=ex.execute, args=(same, lambda op, a: runs.append(a["order"]) or 1)) for _ in range(8)]
+    ts += [threading.Thread(target=ex.execute, args=(r, lambda op, a: runs.append(a["order"]) or 1)) for r in others]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert runs.count("A-1") == 1 and len(runs) == 13
+    assert XC.check(ex.bundle())["verdict"] == "VERIFIED"
