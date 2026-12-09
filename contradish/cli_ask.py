@@ -9,6 +9,9 @@ people with standing to answer it.
   contradish ask check CERT.json               verify it with the independent checker (ask_check.py)
   contradish ask bench [--n 200] [--seed 0]    against risk-tier approval and flag-every-conflict
   contradish ask theory                        the necessary-questions theorem, on every function of small worlds
+  contradish ask test --model provider:model   the asking benchmark: does it ask only when it matters, and the right
+                       [--n 8] [--out F]         people? (docs/ASKING.md; preregistered, 288 calls)
+  contradish ask test --scripted kernel|latest_word|ask_every_open|ask_one_owner
 
 A CASE is {"law": contradish.state/1, "events": [...], "tables": {name: decision table}, "actions": [{"id", "table",
 "situation"}]}; contradish/templates/ask_returns.json is one.
@@ -37,6 +40,12 @@ def register(sub) -> None:
     b.add_argument("--seed", type=int, default=0)
     b.add_argument("--json", action="store_true")
     s.add_parser("theory", help="check the necessary-questions theorem on every decision function of small worlds")
+    t = s.add_parser("test", help="the asking benchmark: does an agent ask only when it matters, and the right people?")
+    t.add_argument("--model", default=None, help="provider:model")
+    t.add_argument("--scripted", default=None, help="kernel, latest_word, ask_every_open or ask_one_owner")
+    t.add_argument("--n", type=int, default=8, help="cases per condition per domain (preregistered: 8)")
+    t.add_argument("--seed", type=int, default=0)
+    t.add_argument("--out", default=None, help="write the full report, every reply kept, as JSON")
 
 
 def _case(path):
@@ -89,6 +98,22 @@ def dispatch(args) -> bool:
     elif cmd == "bench":
         b = B.bench(args.n, args.seed)
         print(json.dumps(b, indent=2, sort_keys=True, default=str) if args.json else B.render(b))
+    elif cmd == "test":
+        from contradish import asking_study as S
+        if bool(args.model) == bool(args.scripted):
+            print("give exactly one of --model or --scripted")
+            sys.exit(2)
+        if args.scripted:
+            chat, name = S.scripted(args.scripted), f"scripted:{args.scripted}"
+        else:
+            from contradish.drafting import chat_for_model
+            chat, name = chat_for_model(args.model, max_tokens=600, temperature=0.0), args.model
+        rep = S.run(chat, n=args.n, seed=args.seed, name=name)
+        print(S.render(rep))
+        if args.out:
+            with open(args.out, "w", encoding="utf-8") as f:
+                json.dump(rep, f, indent=2, sort_keys=True)
+            print(f"\nwrote {args.out}")
     elif cmd == "theory":
         from contradish import ask_theory as T
         r = T.check()
