@@ -38,6 +38,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import itertools
+import math
 import json
 from functools import lru_cache
 from typing import Optional
@@ -122,7 +123,7 @@ def _belief(P: Problem, prior: dict, obs: tuple, governed: bool) -> list:
                 continue
             q *= P.likelihood(s, x, o)
         w.append(q)
-    z = sum(w)
+    z = math.fsum(w)
     return [q / z for q in w] if z > 0 else w
 
 
@@ -130,7 +131,7 @@ def _decide_loss(P: Problem, d: dict, w: list) -> tuple:
     """(expected loss of the best action under weights w, that action)."""
     best = None
     for a in d["actions"]:
-        el = sum(q * P.loss(d, a, P.correct(d, x)) for q, x in zip(w, P.worlds))
+        el = math.fsum(q * P.loss(d, a, P.correct(d, x)) for q, x in zip(w, P.worlds))
         if best is None or el < best[0] - EPS or (abs(el - best[0]) <= EPS and str(a) < str(best[1])):
             best = (el, a)
     return best
@@ -143,14 +144,14 @@ def _obs_dist(P: Problem, prior: dict, obs: tuple, sid: str) -> list:
     s = P.S[sid]
     out = []
     for v in P.spec["unknowns"][s["unknown"]]["values"]:
-        p = sum(q * P.likelihood(s, x, v) for q, x in zip(w, P.worlds))
+        p = math.fsum(q * P.likelihood(s, x, v) for q, x in zip(w, P.worlds))
         if p > EPS:
             out.append((v, p))
     return out
 
 
 def _pending_loss(P: Problem, prior: dict, obs: tuple, day: int) -> float:
-    return sum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
+    return math.fsum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
                for d in P.D if d["deadline"] >= day)
 
 
@@ -189,7 +190,7 @@ def value(P: Problem, prior: dict, sids: tuple, obs: tuple = (), day: Optional[i
         for outcome in itertools.product(*[[v for v, _ in _obs_dist(P, prior, obs, s)] for s in useful]):
             o2 = obs + tuple(zip(useful, outcome))
             w = _belief(P, prior, obs, False)
-            p = sum(q * _prod(P.likelihood(P.S[s], x, v) for s, v in zip(useful, outcome))
+            p = math.fsum(q * _prod(P.likelihood(P.S[s], x, v) for s, v in zip(useful, outcome))
                     for q, x in zip(w, P.worlds))
             if p <= EPS:
                 continue
@@ -295,7 +296,7 @@ def _plan_value(P: Problem, prior: dict, choose) -> float:
             done = done | {d["id"] for d in due}
         sid = choose(obs, day, budget, used, done)
         if sid is None:
-            return cost + sum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
+            return cost + math.fsum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
                               for d in P.D if d["id"] not in done)
         s = P.S[sid]
         nday = day + s.get("days", 0)
@@ -355,9 +356,9 @@ def _optimal(P: Problem, prior: dict) -> float:
     @lru_cache(maxsize=None)
     def go(obs, day, budget, used, done):
         due = [d for d in P.D if d["id"] not in done and d["deadline"] < day]
-        cost = sum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0] for d in due)
+        cost = math.fsum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0] for d in due)
         done = done | {d["id"] for d in due}
-        stop = sum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
+        stop = math.fsum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
                    for d in P.D if d["id"] not in done)
         best = stop
         if len(done) < len(P.D):
@@ -367,10 +368,10 @@ def _optimal(P: Problem, prior: dict) -> float:
                     continue
                 nday = day + s.get("days", 0)
                 early = [d for d in P.D if d["id"] not in done and d["deadline"] < nday]
-                c = s.get("cost", 0) + sum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
+                c = s.get("cost", 0) + math.fsum(_decide_loss(P, d, _belief(P, prior, obs, d.get("governed", True)))[0]
                                            for d in early)
                 done2 = done | {d["id"] for d in early}
-                exp = sum(p * go(obs + ((sid, v),), nday, budget - s.get("cost", 0), used | {sid}, done2)
+                exp = math.fsum(p * go(obs + ((sid, v),), nday, budget - s.get("cost", 0), used | {sid}, done2)
                           for v, p in _obs_dist(P, prior, obs, sid))
                 best = min(best, c + exp)
         return cost + best

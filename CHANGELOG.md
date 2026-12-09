@@ -29,6 +29,10 @@ earlier releases were not retroactively documented.
 - Four modules nothing referred to: bench/evaluate_csa, bench/evaluate_monitor, bench/proof_equivalence and bench/generate_invariants (1,292 lines).
 - Two folders of leftovers: `Claude outputs/` (a packaged build of CAI-Bench 4.2.0) and `dry_run_outputs/` (ignored by .gitignore but committed before the rule).
 - The morning study's "31 dead modules" was too loose. By the strict test (named in no test, script, example, workflow or doc), only these four were dead. The rest are checkers, studies and tools that are run by name.
+### Fixed: inquiry values identical on every Python version
+
+- Python 3.12 changed `sum()` of floats, so the inquiry planner's values, and the study cases' pinned digest, differed on 3.9 to 3.11. Every float sum in the inquiry modules now uses `math.fsum`.
+- The cases' digest is unchanged and now the same on 3.11, 3.12 and 3.13. The preregistration records the updated file pins, made before any model run.
 
 ### Fixed: execution receipts under concurrent requests
 

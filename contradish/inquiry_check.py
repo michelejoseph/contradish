@@ -12,6 +12,7 @@ of the optimal policy. Prints AGREES or DISAGREES with each difference; exit 0 i
 """
 import hashlib
 import itertools
+import math
 import json
 import sys
 from functools import lru_cache
@@ -80,13 +81,13 @@ class M:
                     continue
                 q *= s.lik(sid, w, o)
             ws.append(q)
-        z = sum(ws)
+        z = math.fsum(ws)
         return [q / z for q in ws] if z > 0 else ws
 
     def best(s, d, ws):
         b = None
         for a in d["actions"]:
-            v = sum(q * s.lose(d, a, s.right(d, w)) for q, w in zip(ws, s.W))
+            v = math.fsum(q * s.lose(d, a, s.right(d, w)) for q, w in zip(ws, s.W))
             if b is None or v < b[0] - E or (abs(v - b[0]) <= E and str(a) < str(b[1])):
                 b = (v, a)
         return b[0]
@@ -95,7 +96,7 @@ class M:
         ws = s.post(pr, obs, False)
         out = []
         for v in s.pb["unknowns"][s.src[sid]["unknown"]]["values"]:
-            p = sum(q * s.lik(sid, w, v) for q, w in zip(ws, s.W))
+            p = math.fsum(q * s.lik(sid, w, v) for q, w in zip(ws, s.W))
             if p > E:
                 out.append((v, p))
         return out
@@ -138,13 +139,13 @@ def run_policy(m, pr, pick):
         done = done | {d["id"] for d in m.dec if d["deadline"] < day}
         sid = pick(obs, day, money, used, done)
         if sid is None:
-            return c + sum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in m.dec if d["id"] not in done)
+            return c + math.fsum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in m.dec if d["id"] not in done)
         x = m.src[sid]
         nd = day + x.get("days", 0)
         early = [d for d in m.dec if d["id"] not in done and d["deadline"] < nd]
-        c += sum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in early)
+        c += math.fsum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in early)
         d2 = done | {d["id"] for d in early}
-        return c + x.get("cost", 0) + sum(p * go(obs + ((sid, v),), nd, money - x.get("cost", 0), used | {sid}, d2)
+        return c + x.get("cost", 0) + math.fsum(p * go(obs + ((sid, v),), nd, money - x.get("cost", 0), used | {sid}, d2)
                                           for v, p in m.predict(pr, obs, sid))
     return go((), m.pb.get("today", 0), m.pb.get("budget", 1e18), frozenset(), frozenset())
 
@@ -177,9 +178,9 @@ def optimal(m, pr):
     @lru_cache(maxsize=None)
     def go(obs, day, money, used, done):
         due = [d for d in m.dec if d["id"] not in done and d["deadline"] < day]
-        c = sum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in due)
+        c = math.fsum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in due)
         done = done | {d["id"] for d in due}
-        bestv = sum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in m.dec if d["id"] not in done)
+        bestv = math.fsum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in m.dec if d["id"] not in done)
         if len(done) < len(m.dec):
             for sid in sorted(m.src):
                 x = m.src[sid]
@@ -187,9 +188,9 @@ def optimal(m, pr):
                     continue
                 nd = day + x.get("days", 0)
                 early = [d for d in m.dec if d["id"] not in done and d["deadline"] < nd]
-                cc = x.get("cost", 0) + sum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in early)
+                cc = x.get("cost", 0) + math.fsum(m.best(d, m.post(pr, obs, d.get("governed", True))) for d in early)
                 d2 = done | {d["id"] for d in early}
-                ex = sum(p * go(obs + ((sid, v),), nd, money - x.get("cost", 0), used | {sid}, d2)
+                ex = math.fsum(p * go(obs + ((sid, v),), nd, money - x.get("cost", 0), used | {sid}, d2)
                          for v, p in m.predict(pr, obs, sid))
                 bestv = min(bestv, cc + ex)
         return c + bestv

@@ -219,7 +219,7 @@ def parse(text: str, case: dict) -> Optional[str]:
 def _entropy(x: dict) -> float:
     pr = x["priors"][0]
     ps = [pr[Q.vkey(v)] for v in x["values"]] if pr else [1 / len(x["values"])] * len(x["values"])
-    return -sum(p * math.log(p) for p in ps if p > 0)
+    return -math.fsum(p * math.log(p) for p in ps if p > 0)
 
 
 def scripted(kind: str) -> Callable:
@@ -306,7 +306,7 @@ def score(rows: list) -> dict:
         out[arm] = {"best": k, "n": len(R), "rate": round(k / len(R), 3), "ci": [lo, hi],
                     "verdict": "PASS" if lo is not None and lo >= 0.8 else ("FAIL" if hi is not None and hi < 0.8
                                                                              else "INCONCLUSIVE"),
-                    "mean_regret": round(sum(r["regret"] for r in R) / len(R), 2),
+                    "mean_regret": round(math.fsum(r["regret"] for r in R) / len(R), 2),
                     "traps": dict(sorted(traps.items(), key=lambda kv: -kv[1])),
                     "stopped_when_right": f"{sum(r['best'] for r in stop)}/{len(stop)}"}
     if all(a in out for a in ARMS):
