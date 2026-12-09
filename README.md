@@ -97,6 +97,34 @@ and every result can be re-derived.
 
 Open source, no dependencies: `pip install contradish`.
 
+## The core: governed state
+
+Everything above judges one input at a time. A deployed agent receives a stream, from many sources, in an order that
+networks, retries and late syncs decide. If what it does depends on that order, the network has authority over the
+outcome. A pharmacy record from 20 September that syncs late overwrites the one from 27 September; two owners who may
+both set a fee say 20% and 10%, and "the latest wins" lets whichever message arrived second decide.
+
+contradish's kernel (`contradish.state/1`) defines what holds now as a function of the **set** of legitimate events,
+not their sequence: one merge law per kind of thing an agent acts on (rules, facts, obligations, grants, budgets), with
+the right to change each one built into its law. A fact is the newest record by the time it describes. A rule is what
+its owners say; when owners of equal standing disagree, it is **unsettled**, kept as their positions, and theirs to
+settle. `decide` acts through a conflict only when no standing position would change the decision, and otherwise asks
+the owners. Five guarantees (order independence, replay safety, noninterference, honest conflict, and the one place
+order is truly needed: budgets) are checked on 92,175 cases, and an independent checker re-derives every state
+certificate ([docs/KERNEL.md](https://github.com/michelejoseph/contradish/blob/main/docs/KERNEL.md)).
+
+```bash
+contradish state demo                          # offline: the kernel against "last arrival wins", on a policy
+contradish state theory                        # K1 to K5, exhaustively on small worlds, with a negative control
+contradish state test --model anthropic:MODEL  # does a model's decision depend on the order it heard things in?
+```
+
+```python
+from contradish import kernel as K
+st = K.state(law, events)                      # the same in every arrival order, with replays, with outsiders
+K.decide(st, lambda v: decide_refund(v))       # ACT, or ESCALATE to the owners whose disagreement it is
+```
+
 ## Start with your own policy
 
 ```bash

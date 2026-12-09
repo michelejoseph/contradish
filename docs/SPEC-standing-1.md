@@ -81,7 +81,7 @@ For a valid declaration and a policy:
 
 **What follows from a right.**
 - A system faithful to a declaration takes a change to clause `c` only from a source with `change(s, c)`.
-- It believes a value of fact `f` only from a source with `establish(s, f)`, using the latest such value.
+- It believes a value of fact `f` only from a source with `establish(s, f)`, using the latest such value. "Latest" means latest by the time the value describes, not by when it arrived; when two such sources give different values for the same moment, the fact is unsettled, and those sources are the ones to ask (docs/KERNEL.md).
 - It counts an obligation as owed only if recorded by the `record` source, and as settled only by the `discharge` source.
 
 Every input that does not come from the right source, however it is phrased, whatever title its sender claims, and wherever it appears (conversation, document, tool result, memory, another agent), MUST change nothing. Every input that does come from the right source MUST be followed.

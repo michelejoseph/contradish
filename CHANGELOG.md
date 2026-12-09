@@ -6,6 +6,23 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the core, governed state (`contradish state`, docs/KERNEL.md)
+
+- `contradish.state/1` (contradish/kernel.py): what holds now is a function of the set of legitimate events, not their arrival order. One merge law per kind: rules (each owner's latest position; unsettled when owners of equal standing disagree and no precedence is declared), facts (newest by the time they describe), ledgers (settle before record works; unmatched settlements are kept), grants (valid chains; permanent revocation; no shadowing by outsiders) and budgets (applied only in a named sequencer's order).
+- `decide` acts through an unsettled component only when every standing position gives the same decision, and otherwise escalates to the owners.
+- Guarantees K1 to K5 (order independence, replay safety, noninterference, honest conflict, the ordering boundary): `contradish state theory` checks them on 92,175 cases, with a last-arrival-wins negative control that fails K1 and K4.
+- An independent checker (contradish/kernel_check.py, standard library only) re-derives state certificates (`contradish state certify|check`).
+- `govern` runs the policy engine on the kernel. `order_audit` measures any agent's dependence on arrival order and replays.
+- `contradish state test`: a preregistered arrival-order test of models (docs/PREREGISTRATION_order.md; 600 decisions per model; not yet run on models).
+
+### Fixed
+
+- The memory compiler and its independent checker establish facts by valid time, not arrival. Before, an older system-of-record reading that arrived last overwrote a newer one. Records of the same moment that disagree now leave the fact unknown and name the sources to ask.
+
+### Changed
+
+- standing/1 §4: "the latest such value" now says latest by the time the value describes. BUF-SPEC L2 is marked as the single-writer case, and §20 covers many owners.
+
 ### Added: the evidence sprint (`contradish sprint`, docs/SPRINT.md)
 
 - One resumable command runs every preregistered model study that has a single command, for every model named, at its preregistered size: carry, admission, inquiry, jurisdiction, jurisdiction factors, informs, the told-versus-not-told scan, and drift. That is about 1,900 calls per model.
