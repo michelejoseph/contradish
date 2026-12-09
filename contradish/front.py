@@ -42,6 +42,7 @@ Try it now, no API key:
   contradish interop demo            AP2 mandates and delegation receipts, read as authority and enforced
   contradish scope gap|regrade       the specification gap; the same answers graded by a hierarchy and by standing
   contradish memory-bench            the smallest memory that decides every future, against Mem0's and Graphiti's rules
+  contradish drift demo|check|test   authorizations whose meaning changes while their text does not
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy

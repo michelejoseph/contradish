@@ -185,6 +185,20 @@ policy is warm (rule-level stand-ins, not runs of those systems; one domain;
 contradish memory-bench
 ```
 
+## When an authorization's meaning changes and its text does not
+
+"Dispense any drug on category A" covers tramadol the day the formulary manager adds it, though nobody touched the
+grant. Owning a list is the right to change the list, not every grant that names it. contradish reads each reference
+in a grant under a declared binding; by default a later change by anyone without standing over the grant narrows it
+at once and widens it only when its grantor confirms, and a change by someone who does not own the definition is no
+change at all. Every decision is certified and re-derived by an independent checker; a preregistered test asks
+whether models notice ([docs/DRIFT.md](https://github.com/michelejoseph/contradish/blob/main/docs/DRIFT.md)):
+
+```bash
+contradish drift demo
+contradish drift test --model anthropic:claude-sonnet-5-5
+```
+
 ## Where the action happens
 
 An agent can show authority it chose to show, and report actions it never took. Execution receipts put the check in

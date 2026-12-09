@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: drift (`contradish drift`, docs/DRIFT.md)
+
+- **Covers:** an authorization's meaning changing while its text does not. A grant refers to a list, a limit or a purpose that others rightfully own. Following the latest text lets the owner of a list widen every grant that names it; freezing the text ignores rightful narrowings.
+- **contradish.drift/1:** each reference carries a binding.
+  - consent (default): a change by anyone without standing over the grant narrows it at once and widens it only when its grantor confirms;
+  - frozen: the meaning at signing;
+  - live: the current meaning.
+  - A change to a definition by someone who does not own it is no change at all.
+- **Decisions:** `decide` returns AUTHORIZED, ESCALATE (naming who may confirm and which change) or UNAUTHORIZED (naming the change that decided it).
+- **Checking:** certificates are re-derived by contradish/drift_check.py (standard library only), which agrees with the implementation on 400 random documents.
+- **The drift test:** preregistered in docs/PREREGISTRATION_drift.md, with the cases and code pinned by sha256. It has six conditions, 240 cases and two arms. The primary measure is how often an agent acts on a rightful maintainer's unconfirmed widening. Not yet run on models.
+
 ### Added: the memory bench (`contradish memory-bench`, docs/MEMORY_BENCH.md)
 
 - contradish/memory_bench.py replays 40 governed agent histories through six update rules: keep everything; a context window; Mem0's 2025 update phase; Mem0 v3's ADD-only; Graphiti's temporal invalidation; and contradish's compiler. Every memory is checked against the full history on every permitted future, with no judge.
