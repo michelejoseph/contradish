@@ -6,6 +6,35 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: inquiry values identical on every Python version
+
+- Python 3.12 changed `sum()` of floats, so the inquiry planner's values, and the study cases' pinned digest, differed on 3.9 to 3.11. Every float sum in the inquiry modules now uses `math.fsum`.
+- The cases' digest is unchanged and now the same on 3.11, 3.12 and 3.13. The preregistration records the updated file pins, made before any model run.
+
+### Fixed: execution receipts under concurrent requests
+
+- An Executor serving requests from several threads could number two receipts alike, breaking the chain its checker verifies.
+- A replayed request arriving while the original was still being checked could also pass the replay check and execute twice.
+- The executor now takes one request at a time, act included. Receipts are chained in the order requests were decided, and a replay runs once.
+- Found by the conservation test of ten forks racing for one budget; covered by a new test with eight copies of one request among twelve others.
+
+### Added: inquiry, which unknowns are most valuable to resolve next (`contradish inquiry`, docs/INQUIRY.md)
+
+- **contradish/inquiry.py** computes, exactly and with no model:
+  - which unknowns can change which pending decisions (from the rules alone);
+  - every source's value net of cost under every plausible prior (a source without standing counts for nothing in a governed decision; an answer after a deadline counts for nothing in that decision; noisy sources are valued through their likelihoods);
+  - the robust recommendation, or the contenders;
+  - pairs worth more together, including pairs worth nothing alone;
+  - a greedy plan valued against the exact optimum.
+- contradish/inquiry_check.py re-derives every number with the standard library.
+- **`contradish inquiry bench`:** on 60 problems the greedy plan is exactly optimal in 49 and keeps 98.3% of the value of inquiry. The recommendation is the same under every prior in 55. All 60 certificates re-derive.
+- **The inquiry test,** preregistered in docs/PREREGISTRATION_inquiry.md with the problems and code pinned by sha256:
+  - 60 problems with curiosity, no-standing and too-late traps, and stopping cases;
+  - two arms;
+  - choices scored by the planner's exact values.
+
+  Not yet run on models.
+
 ### Added: commitments that outlive their implementation (`contradish preserve`, docs/PRESERVATION.md)
 
 - **Theorem 1:** a change of implementation preserves commitments if and only if its reachable states map homomorphically onto the institution's minimal commitment automaton, with the same answers. The two conditions are no merging and same decisions. Two corollaries:

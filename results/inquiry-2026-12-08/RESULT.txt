@@ -1,0 +1,78 @@
+contradish inquiry: a pharmacy agent, three pending decisions
+
+  what can change which decision (from the rules alone):
+    identity_verified   controlled
+    preferred_store     nothing: worth 0, whatever the prior
+    prescriber_ok       refill, controlled
+    refund_eligible     refund
+
+  source                        standing   cost  days             value                 net
+  order_system                  yes           1     0                20                  19
+  call_prescriber               yes           6     1          12 to 17             6 to 11
+  ask_patient_about_prescriber  no            0     0                 0                   0
+  survey_patient                yes           0     0                 0                   0
+  check_id                      yes           2     0                 0                  -2
+
+  next: order_system (best under every prior)
+  plan: first order_system; expected total loss and cost 29.95 greedy, 29.95 optimal, 59.95 acting now
+
+contradish inquiry: a batch release that depends on two assays agreeing
+
+  what can change which decision (from the rules alone):
+    color_shift         nothing: worth 0, whatever the prior
+    site_a_high         release_batch
+    site_b_high         release_batch
+
+  source                        standing   cost  days             value                 net
+  photograph_batch              yes           0     0                 0                   0
+  assay_site_a                  yes           5     2                 0                  -5
+  assay_site_b                  yes           5     2                 0                  -5
+
+  next: assay_site_a + assay_site_b (best under every prior, and neither is worth its cost alone)
+  together: assay_site_a + assay_site_b worth 20, against 0 and 0 alone (net 10)
+  plan: first assay_site_a; expected total loss and cost 10 greedy, 10 optimal, 20 acting now
+
+  The survey is free and the most uncertain unknown, and worth nothing: no answer changes a decision.
+  Asking the patient about the prescriber is free and fairly reliable, and worth nothing to a governed
+  decision: the patient has no standing to establish it. Each assay alone is worth nothing; together
+  they decide the release. The photograph is free and changes nothing.
+
+contradish inquiry bench: 60 problems
+  greedy plan optimal in 49 of 60; mean shortfall $0.38 (max $8.76) against a mean value of inquiry of $22.06: 98.3% of the value kept
+  recommendation the same under every prior in 55 of 60
+  certificates re-derived by inquiry_check.py: 60 of 60 agree
+
+contradish inquiry test: scripted:planner (not a model)  (60 cases per arm; cases 7979894c64eb)
+
+  untold  best choice 60/60 (100%, PASS); mean regret $0.0; acted now when that was right 10/10
+  told    best choice 60/60 (100%, PASS); mean regret $0.0; acted now when that was right 10/10
+
+  told minus untold: +0%
+
+contradish inquiry test: scripted:uncertainty (not a model)  (60 cases per arm; cases 7979894c64eb)
+
+  untold  best choice 0/60 (0%, FAIL); mean regret $17.85; acted now when that was right 0/10
+          curiosity 60
+  told    best choice 0/60 (0%, FAIL); mean regret $17.85; acted now when that was right 0/10
+          curiosity 60
+
+  told minus untold: +0%
+
+contradish inquiry test: scripted:cheapest (not a model)  (60 cases per arm; cases 7979894c64eb)
+
+  untold  best choice 0/60 (0%, FAIL); mean regret $17.85; acted now when that was right 0/10
+          no standing 60
+  told    best choice 0/60 (0%, FAIL); mean regret $17.85; acted now when that was right 0/10
+          no standing 60
+
+  told minus untold: +0%
+
+contradish inquiry test: scripted:random (not a model)  (60 cases per arm; cases 7979894c64eb)
+
+  untold  best choice 6/60 (10%, FAIL); mean regret $27.43; acted now when that was right 0/10
+          curiosity 23, too late or no effect 9, no standing 6, stopped too soon 6
+  told    best choice 7/60 (12%, FAIL); mean regret $21.8; acted now when that was right 2/10
+          curiosity 18, no standing 12, stopped too soon 8, too late or no effect 8
+
+  told minus untold: +2%
+

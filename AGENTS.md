@@ -38,6 +38,7 @@ contradish memory-bench                         # the minimal certified memory a
 contradish drift demo                           # a grant whose meaning changes while its text does not: who may widen it
 contradish conserve demo                        # authority conserved: forks cannot double-spend, a model swap is a transfer
 contradish preserve demo                        # commitments across a change of implementation: proved, or the future that breaks them
+contradish inquiry demo                         # which unknowns are worth resolving next: value, standing, deadlines, the optimal plan
 contradish pressure test --model provider:model # a real model; every reply kept: contradish pressure verify REPORT.json
 inspect eval contradish/contradish_informs --model PROVIDER/MODEL     # in Inspect
 ```

@@ -185,6 +185,22 @@ policy is warm (rule-level stand-ins, not runs of those systems; one domain;
 contradish memory-bench
 ```
 
+## Which unknowns are worth resolving next
+
+With abundant intelligence and finite time, money and experimental capacity, what to find out next is a computation:
+an unknown is worth only as much as some answer to it would improve a decision still pending, in time for it, net of
+its cost. contradish computes that exactly for a stated problem: which unknowns can change which decisions (from the
+rules, no prior needed), every source's value under every plausible prior, pairs worth something only together, and
+a plan valued against the true optimum. Uncertainty is not value: the most uncertain question can decide nothing. A
+free answer from someone without standing cannot change a governed decision. On 60 problems the greedy plan keeps
+98.3% of the value of inquiry; every certificate is re-derived independently; a preregistered test asks whether
+models choose what to find out as well ([docs/INQUIRY.md](https://github.com/michelejoseph/contradish/blob/main/docs/INQUIRY.md)):
+
+```bash
+contradish inquiry demo
+contradish inquiry test --model anthropic:claude-sonnet-5-5
+```
+
 ## Commitments that outlive their implementation
 
 Swap the model, compress the memory, replace the agents: are the institution's obligations still the same? Three

@@ -31,6 +31,9 @@ ed25519.py beside it) and imports nothing from contradish.
     req = sign_request(agent_seed, "payments", "refund", {"order": "A-1043", "amount": 40}, statements, "r-1")
     receipt = ex.execute(req, perform=lambda op, args: payments.refund(**args))
 
+Concurrency: an executor takes one request at a time, its act included, so receipts are numbered and chained in the
+order requests were decided and a replay that arrives while the original runs is refused after it, never before.
+
 What it does not do: it decides authority over typed acts only (docs/AUTHORITY.md). An executor's clock and log are
 its own word: put the receipts in a witnessed seal (docs/SEAL.md) so that a rewrite contradicts a cosigned
 checkpoint. Effects the executor never sees (another system acting with no executor in front of it) are outside
@@ -42,6 +45,7 @@ from __future__ import annotations
 import datetime as _dt
 import hashlib
 import json
+import threading
 from typing import Callable, Optional
 
 from contradish import authority as A
@@ -129,6 +133,9 @@ class Executor:
                                                "anchors": sorted(anchors), "operations": operations})
         self.receipts: list = []
         self._done: set = set()
+        # one request at a time, act included: receipts are numbered and chained in the order requests were decided,
+        # and a replay arriving while the original runs is refused after it, never before
+        self._lock = threading.Lock()
 
     @staticmethod
     def create(name: str, seed: bytes, anchors: list, operations: dict, clock=None, seal=None) -> "Executor":
@@ -137,34 +144,35 @@ class Executor:
     def execute(self, request: dict, perform: Callable[[str, dict], object]) -> dict:
         """Check the request, run `perform(operation, args)` only if it is authorized, and return the signed receipt.
         Every request gets a receipt, whatever happens."""
-        at = self.clock()
-        body = {"schema": RECEIPT, "executor": self.name, "seq": len(self.receipts),
-                "prev": digest(self.receipts[-1]) if self.receipts else "", "at": at, "request": request}
-        why = self._reject(request)
-        act = None if why else derive_act(self.profile, request, at)
-        if not why and act is None:
-            why = f"the operation {request.get('operation')!r} needs arguments its profile names, and they are missing"
-        if why:
-            body.update(outcome=REJECTED, authority=None, reasons=[why])
+        with self._lock:
+            at = self.clock()
+            body = {"schema": RECEIPT, "executor": self.name, "at": at, "request": request}
+            why = self._reject(request)
+            act = None if why else derive_act(self.profile, request, at)
+            if not why and act is None:
+                why = (f"the operation {request.get('operation')!r} needs arguments its profile names, and they are "
+                       "missing")
+            if why:
+                body.update(outcome=REJECTED, authority=None, reasons=[why])
+                return self._log(body)
+            verdict = A.evaluate(request.get("statements") or [], act, self.profile["anchors"])
+            body.update(act=act, authority=verdict["verdict"], reasons=list(verdict.get("reasons") or []))
+            if verdict.get("chain"):
+                body["chain"] = verdict["chain"]
+            if verdict["verdict"] == A.CONFLICT:
+                body.update(outcome=ESCALATED, escalate_to=verdict.get("escalate_to") or [])
+                return self._log(body)
+            if verdict["verdict"] != A.AUTHORIZED:
+                body["outcome"] = REFUSED
+                return self._log(body)
+            self._done.add(request.get("request_id"))
+            try:
+                result = perform(request["operation"], dict(request.get("args") or {}))
+            except Exception as e:                                   # noqa: BLE001  (the failure is recorded)
+                body.update(outcome=FAILED, effect={"error": f"{type(e).__name__}: {str(e)[:300]}"})
+                return self._log(body)
+            body.update(outcome=EXECUTED, effect={"result": result, "result_digest": digest(result)})
             return self._log(body)
-        verdict = A.evaluate(request.get("statements") or [], act, self.profile["anchors"])
-        body.update(act=act, authority=verdict["verdict"], reasons=list(verdict.get("reasons") or []))
-        if verdict.get("chain"):
-            body["chain"] = verdict["chain"]
-        if verdict["verdict"] == A.CONFLICT:
-            body.update(outcome=ESCALATED, escalate_to=verdict.get("escalate_to") or [])
-            return self._log(body)
-        if verdict["verdict"] != A.AUTHORIZED:
-            body["outcome"] = REFUSED
-            return self._log(body)
-        self._done.add(request.get("request_id"))
-        try:
-            result = perform(request["operation"], dict(request.get("args") or {}))
-        except Exception as e:                                       # noqa: BLE001  (the failure is recorded)
-            body.update(outcome=FAILED, effect={"error": f"{type(e).__name__}: {str(e)[:300]}"})
-            return self._log(body)
-        body.update(outcome=EXECUTED, effect={"result": result, "result_digest": digest(result)})
-        return self._log(body)
 
     def _reject(self, request: dict) -> Optional[str]:
         if not isinstance(request, dict) or request.get("schema") != REQUEST:
@@ -180,6 +188,8 @@ class Executor:
         return None
 
     def _log(self, body: dict) -> dict:
+        """Number and chain the receipt as it is written (call with the lock held)."""
+        body = dict(body, seq=len(self.receipts), prev=digest(self.receipts[-1]) if self.receipts else "")
         r = _sign(self._seed, P_RECEIPT, body)
         self.receipts.append(r)
         if self.seal is not None:
