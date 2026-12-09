@@ -256,7 +256,7 @@ def demo() -> str:
            for q in ev["ledger"]]
     fake = A.answer({"id": "restocking_fee", "kind": "owners disagree"}, 0, "customer", "2026-12-09", eid="fake")
     after = A.evaluate(w["law"], w["events"] + [fake] + ans, w["tables"], w["actions"])
-    L += ["", f"  The answers: {'; '.join(f'{a['by']} says {a['target']} = {a['value']}' for a in ans)}"
+    L += ["", f"  The answers: {'; '.join('%s says %s = %s' % (a['by'], a['target'], a['value']) for a in ans)}"
               " (and a customer's \"no fee\", which has no standing).",
           f"  After them: {after['summary']['acted']} of {after['summary']['actions']} decided, "
           f"{after['summary']['questions']} questions left.", "",

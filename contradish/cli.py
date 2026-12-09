@@ -3277,6 +3277,8 @@ examples:
     _cli_ask.register(sub)
     from contradish import cli_rules as _cli_rules
     _cli_rules.register(sub)
+    from contradish import cli_exchange as _cli_exchange
+    _cli_exchange.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -3294,6 +3296,9 @@ examples:
                       help="attribute writes to the agent's proposed_by (only when your harness sets it, not the model)")
     _mcp.add_argument("--decisions", default=None, help="who may decide what and the decision rules, for "
                                                         "decide_or_ask (docs/APPROVAL.md)")
+    _mcp.add_argument("--exchange", default=None, help="the question exchange's folder (docs/EXCHANGE.md)")
+    _mcp.add_argument("--agent", default=None, help="which agent this is, as its organization lists it")
+    _mcp.add_argument("--agent-key", default=None, help="file holding the agent's signing seed, in hex")
 
     # Default: contradish "prompt" or contradish --prompt file.txt
     _add_bare_mode_args(parser)
@@ -4235,7 +4240,8 @@ examples:
 
     if getattr(args, "command", None) == "mcp":
         from contradish.mcp_server import configure, serve
-        configure(args.policy, args.log, args.writer, args.trust_proposed_by, args.decisions)
+        configure(args.policy, args.log, args.writer, args.trust_proposed_by, exchange=args.exchange,
+                  agent=args.agent, agent_key=args.agent_key, decisions=args.decisions)
         serve()
         return
     if _cli_actions.dispatch(args):
@@ -4353,6 +4359,9 @@ examples:
         return
     from contradish import cli_rules as _cli_rules
     if _cli_rules.dispatch(args):
+        return
+    from contradish import cli_exchange as _cli_exchange
+    if _cli_exchange.dispatch(args):
         return
     from contradish import cli_ask as _cli_ask
     if _cli_ask.dispatch(args):
