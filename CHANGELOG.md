@@ -6,6 +6,25 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: commitments that outlive their implementation (`contradish preserve`, docs/PRESERVATION.md)
+
+- **Theorem 1:** a change of implementation preserves commitments if and only if its reachable states map homomorphically onto the institution's minimal commitment automaton, with the same answers. The two conditions are no merging and same decisions. Two corollaries:
+  - switching implementations: nothing lost or doubled at the switch, and obligations carried without moving authority bound to a model;
+  - an event without standing must not change a commitment class.
+- **contradish/preservation.py** certifies an implementation by exploring every reachable (implementation, reference) pair:
+  - PROVED when the exploration closes; BOUNDED at a depth; VIOLATED with the shortest future that shows it.
+  - The reference is minimal (192 states, 192 classes, by partition refinement).
+  - preservation_check.py re-derives a certificate with the standard library.
+  - Checked: the compact store is proved; a summary that forgets settled obligations is caught merging while right on the day; a store that ignores standing is caught; a switch that re-binds permissions to the new model fails at the switch.
+- **Theorem 3,** contradish/institution.py: different collections of intelligences carry the same obligations when obligations live only in the record, order-free (monotone, idempotent) operations run without coordination and the rest pass one sequencer, and every role stays held.
+  - `calm_check` derives which operations are order-free (recording obligations, appointing) and which need ordering (settling, reassigning, dismissing).
+  - Two groups on different models, and one replaced by the other midway, end in identical commitments.
+  - Without the sequencer, settlements double; dismissing before appointing orphans obligations; an order kept in one member's memory is lost when it is replaced.
+  - institution_check.py re-derives every audit.
+- **Theorem 2,** contradish/coordination.py: a signed, witnessed checkpoint makes checking an institution's commitments 49x (100 entries) to 1,560x (3,000 entries) cheaper than re-deriving them; an incremental check costs about 0.06 s for 20 new entries.
+  - A cost model gives the condition for savings and the audit rate that keeps a forged checkpoint from escaping. That rate falls as parties join: about 50% with 10 parties, 0.7% with 1,000.
+  - Measurements are of verification work on one machine, not of money.
+
 ### Added: authority as a conserved quantity (`contradish conserve`, docs/CONSERVATION.md)
 
 - **The law:** authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent, with no term for the intelligence exercising it.
