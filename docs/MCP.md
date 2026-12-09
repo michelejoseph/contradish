@@ -144,3 +144,9 @@ mcp-publisher publish
 
 `tests/test_packaging.py` keeps the `server.json` version equal to the package version, and checks that the README carries the marker.
 
+
+## The question exchange
+
+Started with `contradish mcp --exchange DIR --agent ID --agent-key FILE` (or `CONTRADISH_EXCHANGE`, `CONTRADISH_AGENT` and `CONTRADISH_AGENT_KEY`), the server adds five tools: `exchange_act`, `exchange_status`, `exchange_inbox`, `exchange_answer` and `exchange_evidence`.
+
+An agent calls `exchange_act` before it takes an action its organization's law governs. If the answer is ACT, it carries out exactly that decision. If it is WAIT, it does not act and does not decide the question itself. Whoever runs the server sets the exchange and the agent's key. People sign their own answers, so an agent can never answer for them. See [EXCHANGE.md](EXCHANGE.md).
