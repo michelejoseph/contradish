@@ -42,6 +42,7 @@ Try it now, no API key:
   contradish interop demo            AP2 mandates and delegation receipts, read as authority and enforced
   contradish scope gap|regrade       the specification gap; the same answers graded by a hierarchy and by standing
   contradish memory-bench            the smallest memory that decides every future, against Mem0's and Graphiti's rules
+  contradish ask demo|bench|certify   ask only what matters: act when no rightful answer changes it, else ask
   contradish state demo|theory|test  governed state: what holds now, from every legitimate event, in any order
   contradish drift demo|check|test   authorizations whose meaning changes while their text does not
   contradish conserve demo|audit     authority as a conserved quantity: bearer binding, budgets, the audit

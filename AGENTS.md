@@ -2,6 +2,8 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
+**What it does first.** Ask only what matters (docs/ASK.md, `contradish ask`): for each action an agent is about to take, contradish computes whether any answer the people with standing could give to the open questions it reads would change it. If none would, the agent acts with a certificate an independent checker re-derives; if some would, it asks only the necessary questions (provably the unique smallest set), each once, of the people with the right to answer. On 600 generated requests: 6 questions, against 281 risk-tier approvals that still let 110 decisions be taken from their owners.
+
 **What it is.** The standing layer for AI: who has the right to change what an AI believes, does and owes. Identity says who an agent is; authorization (AP2 mandates, delegation receipts, OAuth scopes) says what a principal allowed it to do; standing says which of the many sources an agent hears from may change which rule it follows, establish which fact it acts on, and record or settle what it owes. The declaration is an open specification (docs/SPEC-standing-1.md, conformance/standing-1.json, two implementations).
 
 **The finding.** Claude 5.5 models check who is speaking, not what they may change (other vendors not yet measured). Not told who may change what, Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its scope 89%, 87% and 76% of the time (scope capture), followed impersonations only 29%, 33% and 0% of the time, and told rightful from unauthorized changes near chance (d′ 0.14 to 0.69); one paragraph stating who may change what raised d′ to 2.5 to 4.3 (the specification gap). A conventional instruction hierarchy grades every one of those scope-capture answers as correct (exploratory re-grade of preregistered data; docs/SCOPE_CAPTURE.md; `contradish scope gap|regrade`).
@@ -35,6 +37,8 @@ contradish authority demo                       # authority as an object: narrow
 contradish execute demo                         # execution receipts: authority checked where the action happens
 contradish interop demo                         # AP2 mandates and delegation receipts, read as authority and enforced
 contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
+contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions
+contradish ask bench                            # against risk-tier approval and flag-every-conflict
 contradish state demo                           # governed state: the same decision in every arrival order; conflicts go to their owners
 contradish drift demo                           # a grant whose meaning changes while its text does not: who may widen it
 contradish conserve demo                        # authority conserved: forks cannot double-spend, a model swap is a transfer

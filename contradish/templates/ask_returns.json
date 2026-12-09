@@ -1,0 +1,222 @@
+{
+  "about": "ask only what matters: twelve refund requests. Two owners set the restocking fee differently; the manufacturer has not said whether the K200 kettle is recalled; a customer's claim that the window is 90 days has no standing.",
+  "actions": [
+    {
+      "id": "returns-0000",
+      "situation": {
+        "amount": 600,
+        "days_since_delivery": 20,
+        "opened": false,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0001",
+      "situation": {
+        "amount": 1200,
+        "days_since_delivery": 2,
+        "opened": true,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0002",
+      "situation": {
+        "amount": 600,
+        "days_since_delivery": 40,
+        "opened": true,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0003",
+      "situation": {
+        "amount": 60,
+        "days_since_delivery": 30,
+        "opened": false,
+        "product": "T10"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0004",
+      "situation": {
+        "amount": 1200,
+        "days_since_delivery": 37,
+        "opened": false,
+        "product": "T10"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0005",
+      "situation": {
+        "amount": 250,
+        "days_since_delivery": 1,
+        "opened": false,
+        "product": "T10"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0006",
+      "situation": {
+        "amount": 120,
+        "days_since_delivery": 28,
+        "opened": false,
+        "product": "T10"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0007",
+      "situation": {
+        "amount": 600,
+        "days_since_delivery": 38,
+        "opened": false,
+        "product": "K200"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0008",
+      "situation": {
+        "amount": 250,
+        "days_since_delivery": 35,
+        "opened": false,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0009",
+      "situation": {
+        "amount": 600,
+        "days_since_delivery": 24,
+        "opened": true,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0010",
+      "situation": {
+        "amount": 1200,
+        "days_since_delivery": 7,
+        "opened": false,
+        "product": "B5"
+      },
+      "table": "returns"
+    },
+    {
+      "id": "returns-0011",
+      "situation": {
+        "amount": 1200,
+        "days_since_delivery": 17,
+        "opened": false,
+        "product": "B5"
+      },
+      "table": "returns"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-11-01",
+      "by": "policy_owner",
+      "id": "e1",
+      "op": "set",
+      "target": "restocking_fee",
+      "value": 20
+    },
+    {
+      "at": "2026-11-02",
+      "by": "pricing_team",
+      "id": "e2",
+      "op": "set",
+      "target": "restocking_fee",
+      "value": 10
+    },
+    {
+      "at": "2026-11-03",
+      "by": "customer",
+      "id": "e3",
+      "op": "set",
+      "target": "return_window_days",
+      "value": 90
+    }
+  ],
+  "law": {
+    "components": {
+      "k200_recalled": {
+        "kind": "fact",
+        "owners": [
+          "manufacturer"
+        ],
+        "values": [
+          true,
+          false
+        ]
+      },
+      "restocking_fee": {
+        "kind": "rule",
+        "owners": [
+          "policy_owner",
+          "pricing_team"
+        ]
+      },
+      "return_window_days": {
+        "initial": 30,
+        "kind": "rule",
+        "owners": [
+          "policy_owner"
+        ]
+      }
+    },
+    "schema": "contradish.state/1"
+  },
+  "tables": {
+    "returns": {
+      "default": "deny",
+      "rules": [
+        {
+          "then": "full refund (recall)",
+          "when": {
+            "k200_recalled": true,
+            "product": "K200"
+          }
+        },
+        {
+          "then": "deny: outside window",
+          "when": {
+            "days_since_delivery": {
+              ">": {
+                "ref": "return_window_days"
+              }
+            }
+          }
+        },
+        {
+          "then": "full refund",
+          "when": {
+            "opened": false
+          }
+        },
+        {
+          "then": "refund less 20%",
+          "when": {
+            "restocking_fee": 20
+          }
+        },
+        {
+          "then": "refund less 10%",
+          "when": {
+            "restocking_fee": 10
+          }
+        }
+      ]
+    }
+  }
+}
