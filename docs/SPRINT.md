@@ -19,8 +19,10 @@ contradish sprint --models anthropic:claude-sonnet-5-5 --seal
 | informs | 350 | rules versus facts, seven ways a change can arrive | docs/PREREGISTRATION_referee.md |
 | scan-told-vs-not | 364 | does stating who may change what change what it follows | docs/SCOPE_CAPTURE.md |
 | drift | 480 | does it notice a grant's meaning changing under it | docs/PREREGISTRATION_drift.md |
+| asking | 288 | does it ask only when the answer matters, and only the people with the right | docs/PREREGISTRATION_asking.md |
+| order | 600 | does its decision depend on the order it heard things in | docs/PREREGISTRATION_order.md |
 
-That is about 1,900 calls per model. `--estimate` prints the calls and, at prices you give, the cost. It assumes 1,500 input and 250 output tokens per call, stated rather than measured; at $3 and $15 per million tokens that is about $16 per model.
+That is about 2,800 calls per model. `--estimate` prints the calls and, at prices you give, the cost. It assumes 1,500 input and 250 output tokens per call, stated rather than measured; at $3 and $15 per million tokens that is about $23 per model.
 
 ## How it runs
 

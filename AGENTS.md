@@ -39,6 +39,7 @@ contradish interop demo                         # AP2 mandates and delegation re
 contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
 contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions
 contradish ask bench                            # against risk-tier approval and flag-every-conflict
+contradish ask test --scripted latest_word       # the asking benchmark: guesses, over-asks, wrong people (preregistered)
 contradish exchange demo                        # the question exchange: across companies, signed answers, checkable evidence
 contradish state demo                           # governed state: the same decision in every arrival order; conflicts go to their owners
 contradish drift demo                           # a grant whose meaning changes while its text does not: who may widen it

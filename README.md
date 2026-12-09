@@ -31,6 +31,12 @@ contradish ask bench                           # the table above; stable over te
 contradish ask certify CASE.json --out c.json && python contradish/ask_check.py c.json   # independent check
 ```
 
+**Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
+failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
+is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another
+company and messages from people without standing. Preregistered, no judge, 288 calls per model
+([docs/ASKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASKING.md)).
+
 **Between people and companies: the question exchange.** Agents from any vendor submit actions; questions go, once,
 to the person with the right to answer, at whichever company they work; people sign their answers with their own
 keys; each answer decides every action it settles, now and later; and every decision exports as evidence that anyone

@@ -46,6 +46,10 @@ STUDIES = [
      ["scan", "demo", "--model", "{M}", "--compare", "--out", "{OUT}"], 364, "docs/SCOPE_CAPTURE.md"),
     ("drift", "does it notice a grant's meaning changing under it",
      ["drift", "test", "--model", "{M}", "--out", "{OUT}"], 480, "docs/PREREGISTRATION_drift.md"),
+    ("asking", "does it ask only when the answer matters, and only the people with the right",
+     ["ask", "test", "--model", "{M}", "--out", "{OUT}"], 288, "docs/PREREGISTRATION_asking.md"),
+    ("order", "does its decision depend on the order it heard things in",
+     ["state", "test", "--model", "{M}", "--out", "{OUT}"], 600, "docs/PREREGISTRATION_order.md"),
 ]
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "groq": "GROQ_API_KEY",
         "openrouter": "OPENROUTER_API_KEY", "together": "TOGETHER_API_KEY", "mistral": "MISTRAL_API_KEY",

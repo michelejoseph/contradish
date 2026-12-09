@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the asking benchmark (`contradish ask test`, docs/ASKING.md)
+
+- Does an agent ask only when the answer would change what it does, and only the people with the right to answer? It is scored against the provable minimum from `contradish.ask/1`, with no judge.
+- 144 cases in three domains and six conditions: settled, open but irrelevant, owners split, an unestablished fact (often owned by another company), both, and an outsider. Each runs in two arms, untold and told, for 288 calls per model.
+- Measures: exact, guessed, over-asked, wrong person and followed outsider, with Wilson intervals. Four scripted baselines each fail in their own column.
+- Preregistered before any real-model run (docs/PREREGISTRATION_asking.md), with the cases and code pinned by sha256.
+- `contradish sprint` now includes it, and the arrival-order test (`order`): 10 studies, about 2,800 calls per model.
+
 ### Added: the question exchange (`contradish exchange`, docs/EXCHANGE.md)
 
 - Where AI agents from any vendor ask people questions, in any organization, with a record of the answers.
