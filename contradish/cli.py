@@ -3267,6 +3267,8 @@ examples:
     _cli_conservation.register(sub)
     from contradish import cli_preserve as _cli_preserve
     _cli_preserve.register(sub)
+    from contradish import cli_inquiry as _cli_inquiry
+    _cli_inquiry.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4335,6 +4337,9 @@ examples:
         return
     from contradish import cli_preserve as _cli_preserve
     if _cli_preserve.dispatch(args):
+        return
+    from contradish import cli_inquiry as _cli_inquiry
+    if _cli_inquiry.dispatch(args):
         return
     from contradish import cli_memory_bench as _cli_memory_bench
     if _cli_memory_bench.dispatch(args):
