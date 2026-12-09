@@ -2,7 +2,7 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
-**What it does first.** Ask only what matters (docs/ASK.md, `contradish ask`): for each action an agent is about to take, contradish computes whether any answer the people with standing could give to the open questions it reads would change it. If none would, the agent acts with a certificate an independent checker re-derives; if some would, it asks only the necessary questions (provably the unique smallest set), each once, of the people with the right to answer. On 600 generated requests: 6 questions, against 281 risk-tier approvals that still let 110 decisions be taken from their owners.
+**What it does first.** Ask only what matters (docs/ASK.md, `contradish ask`): for each action an agent is about to take, contradish computes whether any answer the people with standing could give to the open questions it reads would change it. If none would, the agent acts with a certificate an independent checker re-derives; if some would, it asks only the necessary questions (provably the unique smallest set), each once, of the people with the right to answer. On 600 generated requests: 6 questions, against 281 risk-tier approvals that still let 110 decisions be taken from their owners. Between people and companies it runs as the question exchange (docs/EXCHANGE.md): signed submissions and answers, routing to the right person at any organization, rulings reused, and evidence checked by exchange_check.py.
 
 **Add it to an agent.** `contradish.approval.Gate` (docs/APPROVAL.md) checks an action before the agent takes it; integrations for LangGraph, the OpenAI Agents SDK, CrewAI and any MCP client (`contradish mcp --decisions FILE`, tool `decide_or_ask`); skill `skills/decide-or-ask/SKILL.md`.
 
@@ -42,6 +42,7 @@ contradish memory-bench                         # the minimal certified memory a
 contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions
 contradish ask bench                            # against risk-tier approval and flag-every-conflict
 contradish ask test --scripted latest_word       # the asking benchmark: guesses, over-asks, wrong people (preregistered)
+contradish exchange demo                        # the question exchange: across companies, signed answers, checkable evidence
 contradish state demo                           # governed state: the same decision in every arrival order; conflicts go to their owners
 contradish drift demo                           # a grant whose meaning changes while its text does not: who may widen it
 contradish conserve demo                        # authority conserved: forks cannot double-spend, a model swap is a transfer

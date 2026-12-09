@@ -26,6 +26,19 @@ earlier releases were not retroactively documented.
 - Preregistered before any real-model run (docs/PREREGISTRATION_asking.md), with the cases and code pinned by sha256.
 - `contradish sprint` now includes it, and the arrival-order test (`order`): 10 studies, about 2,800 calls per model.
 
+### Added: the question exchange (`contradish exchange`, docs/EXCHANGE.md)
+
+- Where AI agents from any vendor ask people questions, in any organization, with a record of the answers.
+- **Organizations** register signed contradish.org/1 documents, and each domain's root key is pinned. `contradish exchange new-org` writes a document and one key file per member.
+- **Laws and decision tables** are signed by the organization's root key. Owners are written person@domain, so a question can belong to someone at another company.
+- **Agents submit signed actions** and get ACT, or WAIT on the necessary questions. Forged submissions are refused and recorded.
+- **Questions go once** to the inboxes of the people with standing, with what each answer would do.
+- **Answers are signed** with the key the answerer's organization lists. Forgeries are refused. Signed answers without standing are recorded and change nothing.
+- **Each answer is a ruling** that decides every action it settles, now and later, and returns a receipt.
+- **One append-only, hash-chained ledger** holds every registration, submission, answer, refusal and decision.
+- **Evidence bundles** carry, per action, who acted for whom, what the decision relied on and who answered what. `exchange_check.py` verifies them using only the standard library. It re-checks every signature and re-derives every decision. It catches edited, altered, deleted and suppressed entries.
+- **MCP tools** exchange_act, exchange_status, exchange_inbox, exchange_answer and exchange_evidence. The operator sets the exchange, the agent and its key (`contradish mcp --exchange --agent --agent-key`).
+
 ### Added: ask only what matters (`contradish ask`, docs/ASK.md)
 
 - contradish's lead capability. For each pending action, the decision is computed under every combination of answers the people with standing could give to the open questions it reads: owners who disagree, rules not yet decided, facts not yet established, records that conflict.

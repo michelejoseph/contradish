@@ -313,9 +313,11 @@ def t_memory_view(a: dict) -> dict:
 # Standing over the frame: what governs the agent's memory, where the log goes and who a write is attributed to are
 # set by whoever runs the server (arguments of `contradish mcp`, or these environment variables), never by the agent
 # whose writes are being checked.
-CONFIG = {"policy": None, "log": None, "writer": None, "trust_proposed_by": False, "decisions": None}
+CONFIG = {"policy": None, "log": None, "writer": None, "trust_proposed_by": False, "exchange": None,
+          "agent": None, "agent_key": None, "decisions": None}
 _ENV = {"policy": "CONTRADISH_MCP_POLICY", "log": "CONTRADISH_MCP_LOG", "writer": "CONTRADISH_MCP_WRITER",
-        "trust_proposed_by": "CONTRADISH_MCP_TRUST_PROPOSED_BY", "decisions": "CONTRADISH_DECISIONS"}
+        "trust_proposed_by": "CONTRADISH_MCP_TRUST_PROPOSED_BY", "exchange": "CONTRADISH_EXCHANGE",
+        "agent": "CONTRADISH_AGENT", "agent_key": "CONTRADISH_AGENT_KEY", "decisions": "CONTRADISH_DECISIONS"}
 
 
 def _cfg(k: str):
@@ -455,6 +457,65 @@ def t_decide_or_ask(a: dict) -> dict:
                "Do not act and do not decide these questions yourself: they belong to the people listed. Tell the "
                "person you work for what is open and whom to ask, then call decide_or_ask again once they answer.")
     return r
+
+
+# --------------------------------------------------------------------------- the question exchange (docs/EXCHANGE.md)
+# Which exchange, which agent this is and the agent's signing key are set by whoever runs the server
+# (CONTRADISH_EXCHANGE, CONTRADISH_AGENT, CONTRADISH_AGENT_KEY: a file holding the agent's 32-byte seed in hex).
+# The agent never passes a key, and cannot answer a question: answers are signed by people with their own keys.
+def _exchange():
+    from contradish.exchange import Exchange
+    d = _cfg("exchange")
+    if not d:
+        raise ValueError("no exchange: whoever runs this server sets CONTRADISH_EXCHANGE to the exchange's folder")
+    return Exchange(d)
+
+
+def t_exchange_act(a: dict) -> dict:
+    import datetime as _d
+    from contradish.exchange import sign_action
+    agent, kf = _cfg("agent"), _cfg("agent_key")
+    if not (agent and kf):
+        raise ValueError("this server has no agent identity: whoever runs it sets CONTRADISH_AGENT and "
+                         "CONTRADISH_AGENT_KEY")
+    with open(kf, encoding="utf-8") as f:
+        seed = bytes.fromhex(f.read().strip())
+    act = {"id": a["id"], "table": a["table"], "situation": a.get("situation") or {}}
+    r = _exchange().submit(sign_action(seed, a["domain"], agent, act, _d.date.today().isoformat()))
+    r["do"] = ({"ACT": "Carry out exactly this decision.", "REFUSED": "Do not act; this server's agent key is not "
+                "one the organization lists.", "WAIT": "Do not act and do not decide it yourself. Tell the person "
+                "which questions are open and who has been asked; call exchange_status later."}[r["verdict"]])
+    return r
+
+
+def t_exchange_status(a: dict) -> dict:
+    ex = _exchange()
+    dom = a["domain"]
+    if a.get("id"):
+        if a["id"] in ex.decided.get(dom, {}):
+            d = ex.entries[ex.decided[dom][a["id"]]]["body"]
+            return {"verdict": "ACT", "decision": d["decision"], "relies_on": d["relies_on"]}
+        qs = [q for q in ex.questions(dom) if a["id"] in q["waiting"]]
+        return {"verdict": "WAIT", "questions": [{"question": q["id"], "ask": q["ask"], "kind": q["kind"]}
+                                                 for q in qs]}
+    return {"pending": ex.pending(dom), "questions": ex.questions(dom)}
+
+
+def t_exchange_inbox(a: dict) -> dict:
+    return {"person": a["person"], "questions": _exchange().inbox(a["person"]),
+            "note": "Answers must be signed by this person with their own key (contradish exchange answer); an agent "
+                    "cannot answer for them."}
+
+
+def t_exchange_answer(a: dict) -> dict:
+    ans = a["answer"]
+    if isinstance(ans, str):
+        ans = json.loads(ans)
+    return _exchange().answer(ans)
+
+
+def t_exchange_evidence(a: dict) -> dict:
+    return _exchange().evidence(a["domain"], a["id"])
 
 
 def _plain(x: Any) -> Any:
@@ -702,12 +763,47 @@ TOOLS: list = [
          "table": {"type": "string", "description": "Which decision table applies (e.g. 'refund')."},
          "situation": {"type": "object", "description": "The facts of this case."},
          "id": {"type": "string", "description": "An id for this action."}}}},
+    {"name": "exchange_act", "fn": t_exchange_act,
+     "description": "Before taking an action that is governed by an organization's law on the contradish question "
+                    "exchange, submit it here. ACT: no answer anyone with the right to decide could give changes it; "
+                    "carry out exactly the decision returned. WAIT: it turns on questions that are not yours to "
+                    "decide (owners who disagree, a fact nobody with standing has established); the exchange has "
+                    "asked exactly those people, once. Do not act, do not pick a side, and tell the person what is "
+                    "open and who was asked. Signed with this server's agent key, set by whoever runs it.",
+     "inputSchema": {"type": "object", "required": ["domain", "id", "table", "situation"], "properties": {
+         "domain": {"type": "string", "description": "The organization whose law governs the action."},
+         "id": {"type": "string", "description": "A unique id for this action."},
+         "table": {"type": "string", "description": "Which of the organization's decision tables applies."},
+         "situation": {"type": "object", "description": "The facts of this case (amounts, dates, items)."}}}},
+    {"name": "exchange_status", "fn": t_exchange_status,
+     "description": "Whether a waiting action has been decided, and what still waits on whom. With no id: every "
+                    "pending action and open question in the organization.",
+     "inputSchema": {"type": "object", "required": ["domain"], "properties": {
+         "domain": {"type": "string"}, "id": {"type": "string"}}}},
+    {"name": "exchange_inbox", "fn": t_exchange_inbox,
+     "description": "The open questions a person (person@domain) has the right to answer, in every organization, "
+                    "each with the actions it holds up and what each answer would do.",
+     "inputSchema": {"type": "object", "required": ["person"], "properties": {"person": {"type": "string"}}}},
+    {"name": "exchange_answer", "fn": t_exchange_answer,
+     "description": "Record an answer the person has already signed with their own key (contradish exchange answer "
+                    "produces it). An unsigned or forged answer is refused; one from someone without standing is "
+                    "recorded and changes nothing. Never construct or sign an answer yourself.",
+     "inputSchema": {"type": "object", "required": ["answer"], "properties": {
+         "answer": {"type": ["object", "string"], "description": "The signed answer object."}}}},
+    {"name": "exchange_evidence", "fn": t_exchange_evidence,
+     "description": "The evidence bundle for one decided action: the ledger up to its decision, every signature, and "
+                    "who acted, for whom, on what, and who answered. exchange_check.py verifies it independently.",
+     "inputSchema": {"type": "object", "required": ["domain", "id"], "properties": {
+         "domain": {"type": "string"}, "id": {"type": "string"}}}},
 ]
 _BY_NAME = {t["name"]: t for t in TOOLS}
 for _t in TOOLS:
     _t["annotations"] = {"readOnlyHint": True, "openWorldHint": False}
 _BY_NAME["memory_write"]["annotations"] = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": True,
                                            "openWorldHint": False}
+for _n in ("exchange_act", "exchange_answer"):
+    _BY_NAME[_n]["annotations"] = {"readOnlyHint": False, "destructiveHint": False, "idempotentHint": False,
+                                   "openWorldHint": False}
 
 
 # --------------------------------------------------------------------------- protocol
@@ -781,11 +877,13 @@ def main(argv=None) -> None:
     serve()
 
 
-def configure(policy=None, log=None, writer=None, trust_proposed_by=False, decisions=None) -> None:
-    """What only the operator sets: the governing policy, the certificate log, the writer of record, and the file of
-    who may decide what and the decision rules (decide_or_ask)."""
+def configure(policy=None, log=None, writer=None, trust_proposed_by=False, exchange=None, agent=None,
+              agent_key=None, decisions=None) -> None:
+    """What only the operator sets: the governing policy, the certificate log, the writer of record; for the
+    question exchange, which exchange, which agent this is and the file holding the agent's key; and the file of who
+    may decide what and the decision rules (decide_or_ask)."""
     CONFIG.update({"policy": policy, "log": log, "writer": writer, "trust_proposed_by": bool(trust_proposed_by),
-                   "decisions": decisions})
+                   "exchange": exchange, "agent": agent, "agent_key": agent_key, "decisions": decisions})
 
 
 if __name__ == "__main__":
