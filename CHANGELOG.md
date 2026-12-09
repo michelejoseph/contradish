@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: decisions that outlive their present (`contradish stale`, docs/STALE.md)
+
+- **Four times per event:** when it happened or was decided (`at`), when it takes effect (`effective_from`), when the system learned it (`known_at`), and on a decision stamp, when the agent decided (`decided_at`).
+- **Decision stamps** record what was decided and every event it rested on. `Gate.check(..., at=..., agent=...)` attaches one; `Gate.answer` takes `effective_from` and `known_at`.
+- **Recheck** against everything known now: STANDS, STALE (an event already true then arrived later), SHOULD_HAVE_ASKED, SUPERSEDED (something later changed it) or MISRECORDED. It names the events responsible, none of which can be dropped, and groups decisions by event across agents.
+- `contradish stale demo | check | certify | verify | theory`. The standalone checker `stale_check.py` re-derives every verdict and named event; it agreed on 300 random certificates.
+- Five properties hold on 1,000 random histories (seed 7).
+
 ### Added: who writes the rules coding agents follow (`contradish rules`, docs/RULES.md)
 
 - `contradish rules census | check | codeowners | study`:

@@ -131,9 +131,12 @@ class Gate:
         return Gate(path)
 
     # ── answers ──────────────────────────────────────────────────────────────
-    def answer(self, question: str, value, by: str, at: Optional[str] = None) -> dict:
+    def answer(self, question: str, value, by: str, at: Optional[str] = None, effective_from: Optional[str] = None,
+               known_at: Optional[str] = None) -> dict:
         """Record an answer. It counts only if BY may set or establish QUESTION; otherwise it is kept and changes
-        nothing. AT is the time it is true as of (default: now); an owner's latest answer replaces their earlier one."""
+        nothing. AT is when it happened or was decided (default: now); an owner's latest answer replaces their earlier
+        one. EFFECTIVE_FROM is when a rule change takes effect, if later. KNOWN_AT is when it reached you (default:
+        now): an answer true earlier but known only now can make past decisions stale (gate.recheck())."""
         c = self.components.get(question)
         if c is None:
             raise ValueError(f"no rule or fact named {question!r}")
@@ -145,7 +148,10 @@ class Gate:
                 return {"recorded": False, "counts": by in c["owners"], "why": "already recorded"}
         at = at or _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
         body = {"by": by, "op": op, "target": question, "value": value, "at": at}
+        if effective_from:
+            body["effective_from"] = effective_from
         body["id"] = "a:" + hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()[:20]
+        body["known_at"] = known_at or _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat()
         if body["id"] not in {e["id"] for e in self.events}:
             self.events.append(body)
             self._save()
@@ -162,13 +168,33 @@ class Gate:
     def law(self) -> dict:
         return {"schema": K.SCHEMA, "components": self.components}
 
-    def check(self, table: str, situation: dict, id: Optional[str] = None) -> Result:
-        """ACT with the decision, or the questions it turns on, of the people with the right to answer."""
+    def check(self, table: str, situation: dict, id: Optional[str] = None, at: Optional[str] = None,
+              agent: str = "") -> Result:
+        """ACT with the decision, or the questions it turns on, of the people with the right to answer. With AT (the
+        moment the agent decides; "now" for the present), only what had happened, taken effect and become known by
+        then counts, and the result carries a stamp (r.stamp) that gate.recheck() can test against later events."""
         if table not in self.tables:
             raise ValueError(f"no decision table {table!r}; declare it with gate.table()")
         aid = id or "action"
-        ev = A.evaluate(self.law(), self.events, self.tables, [{"id": aid, "table": table, "situation": situation}])
-        return Result(ev["results"][0], aid, ev["ledger"])
+        action = {"id": aid, "table": table, "situation": situation}
+        events = self.events
+        if at is not None:
+            from contradish import stale as TP
+            at = _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0).isoformat() if at == "now" else at
+            events = TP.as_of(self.events, at, at)
+        ev = A.evaluate(self.law(), events, self.tables, [action])
+        r = Result(ev["results"][0], aid, ev["ledger"])
+        if at is not None:
+            from contradish import stale as TP
+            r.stamp = TP.stamp(self.law(), self.events, self.tables, action, at, agent)
+        return r
+
+    def recheck(self, stamps: list, now: Optional[str] = None) -> dict:
+        """Recheck stamped decisions against everything known now: STANDS, STALE (wrong when made, because of an
+        event known only later), SHOULD_HAVE_ASKED, SUPERSEDED (right then, different now) or MISRECORDED, grouped
+        by the event responsible. See docs/STALE.md."""
+        from contradish import stale as TP
+        return TP.sweep(stamps, self.law(), self.events, self.tables, now)
 
     def state(self) -> dict:
         """What is settled, what is open, and which answers were set aside, and why."""
