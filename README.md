@@ -185,6 +185,23 @@ policy is warm (rule-level stand-ins, not runs of those systems; one domain;
 contradish memory-bench
 ```
 
+## Commitments that outlive their implementation
+
+Swap the model, compress the memory, replace the agents: are the institution's obligations still the same? Three
+theorems, each with exact checks (docs/PRESERVATION.md):
+
+- **A change of implementation** preserves commitments exactly when every reachable state maps onto one commitment
+  class and answers as that class does. A summary can answer every question right today and still merge a settled
+  obligation with one never incurred; `contradish preserve demo` proves a compact store over every future (192
+  states) and finds that merge, with the future that exposes it.
+- **Verifiable checkpoints** make checking an institution's commitments 49x to 1,560x cheaper than re-deriving them
+  as its history grows from 100 to 3,000 entries, and the audit rate that keeps a forged checkpoint from escaping
+  falls as more parties check it (`contradish preserve cost`).
+- **Different groups of intelligences** carry the same obligations when obligations live only in the record,
+  operations that only add facts run without coordination and the rest go through one sequencer, and every role
+  stays held. Two groups on different models end in identical commitments; dropping any condition fails an audit
+  (`contradish preserve institution`).
+
 ## Authority as a conserved quantity
 
 authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent. There

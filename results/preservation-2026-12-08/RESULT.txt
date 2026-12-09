@@ -1,0 +1,68 @@
+contradish preserve: preserving obligations across changes in their implementation
+
+  the institution: 51 kinds of event, 6 questions, a budget of 100; an event from a source without standing changes nothing
+
+  full log, every future up to 2 events                             BOUNDED  (2653 states)
+  compact store, every future                                       PROVED  (192 states)
+  summary without settled obligations                               VIOLATED
+      1. no merging: after [owner obliges o1 to billing, clerk settles o1] it is in the same state as after [nothing];
+      every answer is right today, but after [owner obliges o1 to billing] they must differ on ['owed', 'o1']
+  store that ignores standing                                       VIOLATED
+      3. same decisions: after [owner spends 60], ['can_spend', 60] is False, should be True
+  switch: full log -> compact store (replay)                        BOUNDED  (2653 switch points)
+  switch: compact -> compact, permissions re-bound to the new model VIOLATED
+      3. same decisions at the switch itself: after [owner grants refund to sonnet], ['may', 'refund', 'sonnet'] is False, should be True
+  switch: compact -> compact, settled obligations dropped           VIOLATED
+      1. no merging: after [owner obliges o1 to billing, clerk settles o1] it is in the same state as after [nothing];
+      every answer is right today, but after [owner obliges o1 to billing] they must differ on ['owed', 'o1']
+
+  PROVED means every future: the exploration closed, and by induction the implementation never differs.
+  The summary answers every question correctly on the day; only a later event shows that it merged a
+  settled obligation with one never incurred, so no test of present answers can find it. The re-bound
+  permission is condition 5: obligations must survive a change of implementation, and authority bound
+  to a model must not silently move to the new one.
+
+contradish institution: the same obligations, carried by different collections of intelligences
+
+  24 orders arrive; members settle what their roles owe from a budget, each acting on a view of the record
+  up to 3 entries old.
+
+  group A alone (Sonnet, Sonnet, Haiku)                       HOLDS     settled 24, owed 0, budget 1350
+  group A, then replaced by group B midway                    HOLDS     settled 24, owed 0, budget 1350
+  group B alone (another vendor's model, Opus)                HOLDS     settled 24, owed 0, budget 1350
+  settling without the sequencer                              VIOLATED  settled 24, owed 0, budget 1070
+      exactly once: 9  (ord-003 settled again, or never owed)
+  the old group dismissed before the new one is appointed     VIOLATED  settled 24, owed 0, budget 1350
+      assigned: 2  (no member holds the role for ord-005, ord-006, ord-009, ord-010, ord-011)
+  a member keeps an order in its own memory, then is replaced VIOLATED  settled 23, owed 0, budget 1390
+      externalized: 1  (order ord-010 never reached the record)
+
+  the same institution (both audits hold, equal commitments): A and A-then-B True; A and B True
+
+  which operations need the sequencer (derived: does it ever remove or change a fact?):
+    oblige   order-free: any member, any order
+    appoint  order-free: any member, any order
+    settle   needs the sequencer  (removes or changes facts in 431 of 636 tries)
+    assign   needs the sequencer  (removes or changes facts in 45 of 636 tries)
+    dismiss  needs the sequencer  (removes or changes facts in 75 of 159 tries)
+
+contradish coordination: what a counterparty pays to check an institution's commitments
+
+   entries   re-derive  checkpoint   incremental (+20)   faster  bytes ratio  state items
+       100      0.285s     0.0058s             0.0629s      49x         19.5           57
+      1000      2.946s     0.0058s             0.0639s     506x         32.3          540
+      3000      9.466s     0.0061s             0.0630s    1560x         31.4         1649
+
+  a model on the 3000-entry history (stated inputs, not estimates):
+      10 parties x 50 checks: audit 49.88% of checks for a 1-in-1,000 chance that a falsified checkpoint escapes;
+            4733.0s re-deriving,   2409.2s with checkpoints (49% less); format adapters 45 bilateral vs 10 shared
+     100 parties x 50 checks: audit 6.67% of checks for a 1-in-1,000 chance that a falsified checkpoint escapes;
+           47330.0s re-deriving,   3232.2s with checkpoints (93% less); format adapters 4950 bilateral vs 100 shared
+    1000 parties x 50 checks: audit 0.69% of checks for a 1-in-1,000 chance that a falsified checkpoint escapes;
+          473300.0s re-deriving,   3615.5s with checkpoints (99% less); format adapters 499500 bilateral vs 1000 shared
+
+  Re-deriving grows with the history; a checkpoint does not, so the saving grows with history length and
+  with the number of checks. The state still grows with every obligation ever settled (exactly-once
+  needs them), so compactness here is bounded by distinct obligations, not by events. A checkpoint is
+  trusted as far as its keeper and witness are; audits buy that trust back, and because every party's check
+  is a chance to audit the same checkpoint, the share each party must audit falls as parties join.
