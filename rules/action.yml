@@ -1,0 +1,64 @@
+name: 'contradish rules'
+description: 'Flag pull requests in which an AI changes, or removes guardrails from, the rules your coding agents follow (AGENTS.md, CLAUDE.md, Cursor and Copilot rules, skills).'
+author: 'Michele Joseph'
+
+branding:
+  icon: 'shield'
+  color: 'black'
+
+# Usage, in a workflow triggered by pull_request (checkout with fetch-depth: 0 so both ends of the PR are present):
+#   - uses: actions/checkout@v4
+#     with: {fetch-depth: 0}
+#   - uses: michelejoseph/contradish/rules@main      (or a release tag that contains it)
+# The report goes to the job summary, and each finding is an annotation on the instruction file. No model, no API key.
+
+inputs:
+  base:
+    description: 'Base commit (default: the pull request base)'
+    required: false
+    default: ''
+  owners:
+    description: 'Comma list of names or emails who may change the agent rules (empty: not checked)'
+    required: false
+    default: ''
+  strict:
+    description: 'Fail the check when the verdict is REVIEW'
+    required: false
+    default: 'false'
+
+outputs:
+  verdict:
+    description: 'PASS, NOTE or REVIEW'
+    value: ${{ steps.check.outputs.verdict }}
+
+runs:
+  using: 'composite'
+  steps:
+    - shell: bash
+      run: python3 -m pip install --quiet "${{ github.action_path }}/.."      # contradish at this action's own ref
+    - id: check
+      shell: bash
+      env:
+        BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        OWNERS: ${{ inputs.owners }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        set +e
+        args=(rules check --base "$BASE" --head HEAD --markdown contradish-rules.md --json)
+        [ -n "$OWNERS" ] && args+=(--owners "$OWNERS")
+        contradish "${args[@]}" > contradish-rules.json
+        code=$?
+        set -e
+        cat contradish-rules.md >> "$GITHUB_STEP_SUMMARY"
+        verdict=$(python3 -c "import json;print(json.load(open('contradish-rules.json'))['verdict'])")
+        echo "verdict=$verdict" >> "$GITHUB_OUTPUT"
+        python3 - <<'PY'
+        import json
+        ck = json.load(open("contradish-rules.json"))
+        files = {c["sha"]: c["files"] for c in ck["commits"]}
+        for f in ck["findings"]:
+            for path in files.get(f["sha"], [])[:3]:
+                print(f"::warning file={path}::contradish rules: {f['why']} ({f['sha'][:10]})")
+        PY
+        if [ "$code" = "2" ]; then exit 2; fi
+        if [ "$STRICT" = "true" ] && [ "$verdict" = "REVIEW" ]; then exit 1; fi

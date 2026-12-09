@@ -38,6 +38,16 @@ adds a `decide_or_ask` tool). No model, no network, no dependencies
 ([docs/APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md)). The skill
 `decide-or-ask` teaches a coding agent to use it at the moment it is needed.
 
+**Who writes the rules your agents follow?** In the 200 most-starred active GitHub repositories, the files coding
+agents load every session (AGENTS.md, CLAUDE.md and the like) changed 8,164 times since June 2025, and at least 23%
+of those changes were made by an AI that says so in the commit. Some removed guardrails such as "Never bypass Git
+hooks". `contradish rules` shows who changed your agents' rules and flags removed guardrails for an owner's review,
+locally or as a one-line GitHub check ([docs/RULES.md](https://github.com/michelejoseph/contradish/blob/main/docs/RULES.md)).
+
+```bash
+contradish rules census                        # who wrote the rules your agents follow
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

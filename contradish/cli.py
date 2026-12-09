@@ -3275,6 +3275,8 @@ examples:
     _cli_state.register(sub)
     from contradish import cli_ask as _cli_ask
     _cli_ask.register(sub)
+    from contradish import cli_rules as _cli_rules
+    _cli_rules.register(sub)
     from contradish import cli_exchange as _cli_exchange
     _cli_exchange.register(sub)
     from contradish import cli_theory as _cli_theory
@@ -4354,6 +4356,9 @@ examples:
         return
     from contradish import cli_inquiry as _cli_inquiry
     if _cli_inquiry.dispatch(args):
+        return
+    from contradish import cli_rules as _cli_rules
+    if _cli_rules.dispatch(args):
         return
     from contradish import cli_exchange as _cli_exchange
     if _cli_exchange.dispatch(args):

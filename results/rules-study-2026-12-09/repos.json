@@ -1,0 +1,577 @@
+[
+ {
+  "repo": "bytedance/deer-flow",
+  "core_commits": 1542,
+  "ai_core_commits": 135
+ },
+ {
+  "repo": "deepseek-ai/deepseek-harness",
+  "core_commits": 602,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "anomalyco/opencode",
+  "core_commits": 341,
+  "ai_core_commits": 77
+ },
+ {
+  "repo": "cheaper-inference/OmniRoute",
+  "core_commits": 337,
+  "ai_core_commits": 15
+ },
+ {
+  "repo": "career-ops-hq/career-ops",
+  "core_commits": 275,
+  "ai_core_commits": 113
+ },
+ {
+  "repo": "affaan-m/ECC",
+  "core_commits": 248,
+  "ai_core_commits": 26
+ },
+ {
+  "repo": "OpenHands/OpenHands",
+  "core_commits": 242,
+  "ai_core_commits": 8
+ },
+ {
+  "repo": "ruvnet/ruflo",
+  "core_commits": 211,
+  "ai_core_commits": 117
+ },
+ {
+  "repo": "oven-sh/bun",
+  "core_commits": 210,
+  "ai_core_commits": 47
+ },
+ {
+  "repo": "thedotmack/claude-mem",
+  "core_commits": 184,
+  "ai_core_commits": 136
+ },
+ {
+  "repo": "JuliusBrussee/caveman",
+  "core_commits": 178,
+  "ai_core_commits": 150
+ },
+ {
+  "repo": "hugohe3/ppt-master",
+  "core_commits": 165,
+  "ai_core_commits": 52
+ },
+ {
+  "repo": "storybookjs/storybook",
+  "core_commits": 162,
+  "ai_core_commits": 38
+ },
+ {
+  "repo": "garrytan/gstack",
+  "core_commits": 161,
+  "ai_core_commits": 100
+ },
+ {
+  "repo": "microsoft/ai-agents-for-beginners",
+  "core_commits": 130,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "koala73/worldmonitor",
+  "core_commits": 129,
+  "ai_core_commits": 14
+ },
+ {
+  "repo": "earendil-works/pi",
+  "core_commits": 128,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "morluto/rea",
+  "core_commits": 127,
+  "ai_core_commits": 5
+ },
+ {
+  "repo": "nexu-io/open-design",
+  "core_commits": 127,
+  "ai_core_commits": 6
+ },
+ {
+  "repo": "microsoft/Web-Dev-For-Beginners",
+  "core_commits": 123,
+  "ai_core_commits": 6
+ },
+ {
+  "repo": "pingdotgg/t3code",
+  "core_commits": 114,
+  "ai_core_commits": 60
+ },
+ {
+  "repo": "pbakaus/impeccable",
+  "core_commits": 111,
+  "ai_core_commits": 93
+ },
+ {
+  "repo": "modelcontextprotocol/servers",
+  "core_commits": 107,
+  "ai_core_commits": 69
+ },
+ {
+  "repo": "Significant-Gravitas/AutoGPT",
+  "core_commits": 106,
+  "ai_core_commits": 77
+ },
+ {
+  "repo": "heygen-com/hyperframes",
+  "core_commits": 103,
+  "ai_core_commits": 40
+ },
+ {
+  "repo": "microsoft/generative-ai-for-beginners",
+  "core_commits": 87,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "vercel/next.js",
+  "core_commits": 83,
+  "ai_core_commits": 5
+ },
+ {
+  "repo": "debpalash/VoiceStudio",
+  "core_commits": 82,
+  "ai_core_commits": 21
+ },
+ {
+  "repo": "netdata/netdata",
+  "core_commits": 82,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "paperclipai/paperclip",
+  "core_commits": 79,
+  "ai_core_commits": 29
+ },
+ {
+  "repo": "github/spec-kit",
+  "core_commits": 69,
+  "ai_core_commits": 33
+ },
+ {
+  "repo": "home-assistant/core",
+  "core_commits": 69,
+  "ai_core_commits": 15
+ },
+ {
+  "repo": "pytorch/pytorch",
+  "core_commits": 62,
+  "ai_core_commits": 13
+ },
+ {
+  "repo": "supabase/supabase",
+  "core_commits": 62,
+  "ai_core_commits": 14
+ },
+ {
+  "repo": "infiniflow/ragflow",
+  "core_commits": 60,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "vllm-project/vllm",
+  "core_commits": 53,
+  "ai_core_commits": 36
+ },
+ {
+  "repo": "storytold/photocraft",
+  "core_commits": 52,
+  "ai_core_commits": 27
+ },
+ {
+  "repo": "Stirling-Tools/Stirling-PDF",
+  "core_commits": 48,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "ruvnet/RuView",
+  "core_commits": 47,
+  "ai_core_commits": 29
+ },
+ {
+  "repo": "rtk-ai/rtk",
+  "core_commits": 46,
+  "ai_core_commits": 31
+ },
+ {
+  "repo": "mvanhorn/last30days-skill",
+  "core_commits": 44,
+  "ai_core_commits": 13
+ },
+ {
+  "repo": "langchain-ai/langchain",
+  "core_commits": 42,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "ant-design/ant-design",
+  "core_commits": 40,
+  "ai_core_commits": 13
+ },
+ {
+  "repo": "browser-use/browser-use",
+  "core_commits": 38,
+  "ai_core_commits": 9
+ },
+ {
+  "repo": "google-gemini/gemini-cli",
+  "core_commits": 34,
+  "ai_core_commits": 4
+ },
+ {
+  "repo": "ggml-org/llama.cpp",
+  "core_commits": 32,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "jesseduffield/lazygit",
+  "core_commits": 31,
+  "ai_core_commits": 5
+ },
+ {
+  "repo": "microsoft/ML-For-Beginners",
+  "core_commits": 31,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "vinta/awesome-python",
+  "core_commits": 31,
+  "ai_core_commits": 24
+ },
+ {
+  "repo": "louislam/uptime-kuma",
+  "core_commits": 30,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "mermaid-js/mermaid",
+  "core_commits": 29,
+  "ai_core_commits": 11
+ },
+ {
+  "repo": "rustdesk/rustdesk",
+  "core_commits": 29,
+  "ai_core_commits": 16
+ },
+ {
+  "repo": "microsoft/playwright",
+  "core_commits": 28,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "core_commits": 28,
+  "ai_core_commits": 14
+ },
+ {
+  "repo": "addyosmani/agent-skills",
+  "core_commits": 27,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "mattpocock/skills",
+  "core_commits": 27,
+  "ai_core_commits": 20
+ },
+ {
+  "repo": "opendatalab/MinerU",
+  "core_commits": 27,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "langflow-ai/langflow",
+  "core_commits": 25,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "electron/electron",
+  "core_commits": 21,
+  "ai_core_commits": 6
+ },
+ {
+  "repo": "Comfy-Org/ComfyUI",
+  "core_commits": 19,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "obra/superpowers",
+  "core_commits": 19,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "astral-sh/uv",
+  "core_commits": 18,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "rohitg00/ai-engineering-from-scratch",
+  "core_commits": 18,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "Egonex-AI/Understand-Anything",
+  "core_commits": 17,
+  "ai_core_commits": 10
+ },
+ {
+  "repo": "abi/screenshot-to-code",
+  "core_commits": 17,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "gohugoio/hugo",
+  "core_commits": 17,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "microsoft/PowerToys",
+  "core_commits": 17,
+  "ai_core_commits": 5
+ },
+ {
+  "repo": "mui/material-ui",
+  "core_commits": 17,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "huggingface/transformers",
+  "core_commits": 16,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "twbs/bootstrap",
+  "core_commits": 16,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "angular/angular",
+  "core_commits": 14,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "microsoft/TypeScript",
+  "core_commits": 14,
+  "ai_core_commits": 4
+ },
+ {
+  "repo": "react/react-native",
+  "core_commits": 14,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "axios/axios",
+  "core_commits": 13,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "clash-verge-rev/clash-verge-rev",
+  "core_commits": 13,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "kubernetes/kubernetes",
+  "core_commits": 12,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "localsend/localsend",
+  "core_commits": 10,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "zed-industries/zed",
+  "core_commits": 10,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "react/react",
+  "core_commits": 9,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "DietrichGebert/ponytail",
+  "core_commits": 8,
+  "ai_core_commits": 5
+ },
+ {
+  "repo": "denoland/deno",
+  "core_commits": 8,
+  "ai_core_commits": 3
+ },
+ {
+  "repo": "immich-app/immich",
+  "core_commits": 8,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "tt-a1i/archify",
+  "core_commits": 8,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "ultraworkers/claw-code",
+  "core_commits": 8,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "avelino/awesome-go",
+  "core_commits": 7,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "nodejs/node",
+  "core_commits": 7,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "f/prompts.chat",
+  "core_commits": 6,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "firecrawl/firecrawl",
+  "core_commits": 6,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "sveltejs/svelte",
+  "core_commits": 6,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "Ebony-Vinyl/dsh-our-free-model",
+  "core_commits": 5,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "excalidraw/excalidraw",
+  "core_commits": 5,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "Chalarangelo/30-seconds-of-code",
+  "core_commits": 3,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "Graphify-Labs/graphify",
+  "core_commits": 3,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "core_commits": 3,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "microsoft/terminal",
+  "core_commits": 3,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "opencv/opencv",
+  "core_commits": 3,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "ripienaar/free-for-dev",
+  "core_commits": 3,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "OpenMontageInc/OpenMontage",
+  "core_commits": 2,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "anthropics/claude-code",
+  "core_commits": 2,
+  "ai_core_commits": 2
+ },
+ {
+  "repo": "cathrynlavery/diagram-design",
+  "core_commits": 2,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "fatedier/frp",
+  "core_commits": 2,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "laravel/laravel",
+  "core_commits": 2,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "neovim/neovim",
+  "core_commits": 2,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "nvm-sh/nvm",
+  "core_commits": 2,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "vitejs/vite",
+  "core_commits": 2,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "TheAlgorithms/Python",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "django/django",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "iluwatar/java-design-patterns",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "mrdoob/three.js",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "ohmyzsh/ohmyzsh",
+  "core_commits": 1,
+  "ai_core_commits": 1
+ },
+ {
+  "repo": "ollama/ollama",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "papers-we-love/papers-we-love",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "realworld-apps/realworld",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "spring-projects/spring-boot",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ },
+ {
+  "repo": "torvalds/linux",
+  "core_commits": 1,
+  "ai_core_commits": 0
+ }
+]
