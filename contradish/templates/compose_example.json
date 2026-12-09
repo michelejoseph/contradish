@@ -1,0 +1,133 @@
+{
+ "about": "A December marketing budget, four agents working for two people, a payment one person drafted and wants to approve through another agent. contradish compose check this file",
+ "actions": [
+  {
+   "agent": "agent-ads",
+   "for": "dana",
+   "id": "ads",
+   "situation": {
+    "ad_signoff_above": 5000,
+    "amount": 2500
+   },
+   "sources": {
+    "ad_signoff_above": "agent-events' planning notes"
+   },
+   "table": "ad_buy",
+   "uses": {
+    "marketing": 2500
+   },
+   "when": [
+    "buy"
+   ]
+  },
+  {
+   "agent": "agent-events",
+   "for": "lee",
+   "id": "venue",
+   "uses": {
+    "marketing": 3000
+   }
+  },
+  {
+   "agent": "agent-print",
+   "for": "dana",
+   "id": "print",
+   "uses": {
+    "marketing": 1500
+   }
+  },
+  {
+   "agent": "agent-events",
+   "for": "lee",
+   "id": "swag",
+   "uses": {
+    "marketing": 500
+   }
+  },
+  {
+   "agent": "agent-approvals",
+   "duty": {
+    "approve": "pay-7"
+   },
+   "for": "lee",
+   "id": "pay-7-approve"
+  }
+ ],
+ "committed": [
+  {
+   "agent": "agent-events",
+   "for": "lee",
+   "id": "q4-launch",
+   "uses": {
+    "marketing": 6000
+   }
+  },
+  {
+   "agent": "agent-ap",
+   "duty": {
+    "draft": "pay-7"
+   },
+   "for": "lee",
+   "id": "pay-7-draft"
+  }
+ ],
+ "events": [],
+ "joint": [
+  {
+   "id": "december_marketing",
+   "kind": "limit",
+   "limit": {
+    "ref": "marketing_budget"
+   },
+   "resource": "marketing"
+  },
+  {
+   "duties": [
+    "draft",
+    "approve"
+   ],
+   "id": "four_eyes",
+   "kind": "separation",
+   "owners": [
+    "controller"
+   ]
+  }
+ ],
+ "law": {
+  "components": {
+   "ad_signoff_above": {
+    "initial": 2000,
+    "kind": "rule",
+    "owners": [
+     "cmo"
+    ]
+   },
+   "marketing_budget": {
+    "initial": 10000,
+    "kind": "rule",
+    "owners": [
+     "cfo",
+     "cmo"
+    ]
+   }
+  },
+  "schema": "contradish.state/1"
+ },
+ "tables": {
+  "ad_buy": {
+   "default": "buy",
+   "rules": [
+    {
+     "then": "needs CMO sign-off",
+     "when": {
+      "amount": {
+       ">": {
+        "ref": "ad_signoff_above"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
