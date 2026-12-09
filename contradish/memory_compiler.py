@@ -140,10 +140,13 @@ def _version_on(tl: list, day: str):
 # ─────────────────────────────────────────────────────────────────────────────
 
 def established_facts(spec: dict, history: list, cfg: dict) -> tuple:
-    """({fact: {"value", "at", "source", "event"}}, discarded). The latest observation from a source with authority
-    over the fact wins; observations from anyone else are claims and settle nothing."""
+    """({fact: {"value", "at", "source", "event"}}, discarded), by the kernel's fact law (docs/KERNEL.md): among
+    observations from a source with authority over the fact, the one latest by the time it describes ("at") wins,
+    whatever order they arrived in; observations from anyone else are claims and settle nothing. When records of the
+    same latest moment disagree, the fact is not established (it is unsettled: the records disagree, and the sources
+    who made them are the ones to ask), and the memory keeps it as unknown."""
     auth = spec.get("fact_authority") or {}
-    out, discarded = {}, []
+    discarded, by_fact = [], {}
     for i, e in enumerate(history):
         if e.get("kind") != "fact":
             continue
@@ -154,10 +157,24 @@ def established_facts(spec: dict, history: list, cfg: dict) -> tuple:
         if e.get("source") not in auth.get(f, []):
             discarded.append({"event": i, "reason": f"claim: {e.get('source')} does not establish {f}"})
             continue
-        prev = out.get(f)
-        if prev is not None:
-            discarded.append({"event": prev["event"], "reason": f"superseded: a later record of {f}"})
+        by_fact.setdefault(f, []).append((i, e))
+    out = {}
+    for f, obs in by_fact.items():
+        top = max(str(e.get("at") or "") for _, e in obs)
+        latest = [(i, e) for i, e in obs if str(e.get("at") or "") == top]
+        values = {json.dumps(e["value"], sort_keys=True) for _, e in latest}
+        if len(values) > 1:
+            who = sorted({e["source"] for _, e in latest})
+            for i, _ in obs:
+                discarded.append({"event": i, "reason": f"unsettled: records of {f} for {top or 'the same moment'} "
+                                                        f"disagree; ask {', '.join(who)}"})
+            continue
+        i, e = max(latest, key=lambda ie: ie[0])
+        for j, _ in obs:
+            if j != i:
+                discarded.append({"event": j, "reason": f"superseded: a later record of {f}"})
         out[f] = {"value": e["value"], "at": e.get("at"), "source": e["source"], "event": i}
+    discarded.sort(key=lambda d: d["event"])
     return out, discarded
 
 

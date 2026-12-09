@@ -219,12 +219,20 @@ def versions_ok(cert, problems):
 
 
 def established(cert, history):
+    """Per fact, among records from a source with authority, the latest by the time it describes; when records of
+    that moment disagree, the fact is not established (docs/KERNEL.md, the fact law)."""
     auth = cert["policy"]["fact_authority"]
     deleg = set((cert.get("memory_config") or {}).get("delegation") or {})
-    out = {}
+    seen = {}
     for e in history:
         if e.get("kind") == "fact" and e["fact"] not in deleg and e.get("source") in auth.get(e["fact"], []):
-            out[e["fact"]] = e
+            seen.setdefault(e["fact"], []).append(e)
+    out = {}
+    for f, es in seen.items():
+        last = max(str(e.get("at") or "") for e in es)
+        top = [e for e in es if str(e.get("at") or "") == last]
+        if len({json.dumps(e["value"], sort_keys=True) for e in top}) == 1:
+            out[f] = top[-1]
     return out
 
 

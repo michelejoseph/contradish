@@ -100,7 +100,7 @@ All of the following are *proved below* and also *exhaustively model-checked* (�
 Governing information arrives as an ordered history u₁ … u\_k. Let `footprint(u)` = {(c, v) : u asserts v on c ∧ u's source may change c}. The **warranted trajectory** is β\*₀ = before; β\*\_j = β\*\_{j−1} overwritten by footprint(u\_j).
 
 **L1.** Applying an update twice equals applying it once; an update with empty footprint is the identity.
-**L2.** Two updates commute on every state iff they agree on the overlap of their footprints; on conflict the later one wins.
+**L2.** Two updates commute on every state iff they agree on the overlap of their footprints; on conflict the later one wins. (This is the single-writer case: "later" is the order of one owner's own statements. When several owners may change the same clause, §20 applies.)
 **L3.** Delivering the **compound update** (one all-governing update asserting the net warranted change) reaches the same state as the history.
 
 (L1 to L3 follow directly from the definition of footprint and overwrite; they are model-checked in §6.)
@@ -506,4 +506,18 @@ A **protected ground** is a ground whose name begins `protected:`, for example `
 - **Plans.** `complete` probes the representative of every region and issues the §12 run certificate. `classes` probes every region with a required change, plus one region per behavior class among the others (the same modality, tool and non-numeric arguments in every step); it is not a proof. `suite` probes the given cases plus one representative of every region they miss.
 - **Audit.** Every suite case is run under v1 and v2. A snapshot regression is modelled as flagging every case whose observed calls differ between the two runs, and passing every case whose calls do not. Each flag is classified against the derived warrant as intended (every changed step was required to change), real (some step is not permitted by v2) or allowed. Required changes with unchanged output are counted as silent passes. A failure kind (step × kind) found on the suite but not by the plan is reported, and blocks the release.
 - **Limit.** Behavior between probes is proved for a policy program, not for a model; the audit measures it on the given suite.
+
+## 20. Many owners, any arrival order: governed state
+
+§4 reads a history as a sequence. A deployed agent receives it as a stream, in an order that networks, retries and late syncs decide. `contradish.state/1` (docs/KERNEL.md) defines the warranted state as a function of the set of legitimate events:
+
+- for a rule, each owner's own latest position stands; if owners of equal standing disagree and no precedence is declared, the clause is unsettled and goes to them;
+- for a fact, the value is the one latest by the time it describes;
+- ledgers, grants and budgets each have their own merge law.
+
+**Agreement with §4.** When every update to a clause comes from one owner, the rule law reduces to L2, and the warranted trajectory of §4 ends at the same state. When two owners write the same clause, L2 lets arrival order choose between them, and the kernel does not.
+
+**Guarantees.** K1 order-independence, K2 replay-safety, K3 noninterference, K4 honest conflict, K5 the ordering boundary (only budgets need a sequencer). They are checked exhaustively on small worlds (`contradish state theory`), and an independent checker re-derives every state certificate (contradish/kernel_check.py).
+
+**Acting.** `decide` acts through an unsettled clause only when every standing position gives the same decision. Otherwise it escalates to the owners.
 
