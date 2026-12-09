@@ -116,6 +116,6 @@ def test_cli():
     out = subprocess.run([sys.executable, "-m", "contradish.cli", "preserve", "institution"], capture_output=True,
                          text=True)
     assert out.returncode == 0 and "the same institution" in out.stdout
-    out = subprocess.run([sys.executable, "-m", "contradish.cli", "commitments", "demo"], capture_output=True,
+    out = subprocess.run([sys.executable, "-m", "contradish.cli", "commitments", "--help"], capture_output=True,
                          text=True)
-    assert out.returncode == 0                 # the existing commitments command is untouched
+    assert out.returncode == 0 and "promised" in out.stdout.lower()   # the existing commitments command is untouched
