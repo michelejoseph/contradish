@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: what independent agents may do together (`contradish compose`, docs/COMPOSE.md)
+
+- Takes every pending action of every agent, with what each would use or do, and the joint invariants owners declare: **limits** on shared resources (a number, or a rule of the law) and **separation of duties** (one party, counted across all the agents acting for it, may not hold two of them on the same object).
+- Each action: PROCEED (safe whatever the others do), HOLD (some set of the others that could go ahead breaks an invariant with it; the owners choose, not a race; that set is named), ASK (its own decision, or an open limit, decides it) or REFUSE (it breaks an invariant whatever happens).
+- **Laundering:** values for governed rules and facts come only from the governed state; any supplied with an action are removed and reported.
+- Reports what checking each agent alone would have done (in the demo: 7,500 spent against 4,000 left).
+- Theorem: everything that proceeds can go ahead at once, with any set of the rest that keeps every invariant. Five properties hold on 3,000 random worlds; `compose_check.py` re-derives every verdict by trying every set and agreed on 500 random certificates.
+- `contradish compose demo | check | certify | verify | theory`.
+
 ### Added: decisions that outlive their present (`contradish stale`, docs/STALE.md)
 
 - **Four times per event:** when it happened or was decided (`at`), when it takes effect (`effective_from`), when the system learned it (`known_at`), and on a decision stamp, when the agent decided (`decided_at`).

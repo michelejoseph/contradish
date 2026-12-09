@@ -41,6 +41,7 @@ contradish interop demo                         # AP2 mandates and delegation re
 contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
 contradish rules census                         # who wrote the rules agents follow in this repo (AGENTS.md, CLAUDE.md...), and removed guardrails
 contradish stale check FILE                     # recheck stamped decisions: stands, stale, should have asked, superseded, misrecorded
+contradish compose demo                         # what independent agents may do together: shared limits, separation of duties, laundering
 contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions
 contradish ask bench                            # against risk-tier approval and flag-every-conflict
 contradish ask test --scripted latest_word       # the asking benchmark: guesses, over-asks, wrong people (preregistered)

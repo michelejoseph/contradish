@@ -58,6 +58,17 @@ late events responsible), should have asked, superseded, or misrecorded
 contradish stale demo                          # a record syncs late: which decisions it touched, across agents
 ```
 
+**Agents that each pass their own checks can still break the rules together.** Four agents each check that their
+spend fits the budget left; together they go over. One person drafts a payment through one agent and approves it
+through another. An agent uses a threshold another agent wrote down as if its owner had set it. `contradish compose`
+checks every pending action of every agent against what the owners declared they share: each may proceed whatever
+the others do, holds for the owners to choose (not a race), asks, or is refused; laundered values change nothing
+([docs/COMPOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPOSE.md)).
+
+```bash
+contradish compose demo                        # four agents, one budget, one payment
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

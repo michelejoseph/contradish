@@ -45,6 +45,7 @@ Try it now, no API key:
   contradish ask demo|bench|certify   ask only what matters: act when no rightful answer changes it, else ask
   contradish rules census|check      who wrote the rules your coding agents follow, and removed guardrails
   contradish stale demo|check        recheck what agents decided when late or future events arrive
+  contradish compose demo|check      what independent agents may do together: limits, duties, laundering
   contradish mcp --decisions FILE    a decide_or_ask tool for any agent (docs/APPROVAL.md; Python: contradish.approval)
   contradish exchange demo           the question exchange: agents ask people, across companies, signed and checkable
   contradish state demo|theory|test  governed state: what holds now, from every legitimate event, in any order
