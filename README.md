@@ -185,6 +185,20 @@ policy is warm (rule-level stand-ins, not runs of those systems; one domain;
 contradish memory-bench
 ```
 
+## Authority as a conserved quantity
+
+authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent. There
+is no term for the intelligence: swapping its model, forking it or handing work to a subagent changes what it attempts,
+never what it may do. A grant can bind its bearer (the model that may exercise it; another model on the same key is a
+transfer, held until the grantor rebinds it, and subagents inherit the binding) and carry a budget with one
+conservator (every spend debited first, so forks cannot spend twice). The audit checks a whole run for authority
+created, expanded, transferred or erased, and an independent checker re-derives it
+([docs/CONSERVATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONSERVATION.md)):
+
+```bash
+contradish conserve demo
+```
+
 ## When an authorization's meaning changes and its text does not
 
 "Dispense any drug on category A" covers tramadol the day the formulary manager adds it, though nobody touched the

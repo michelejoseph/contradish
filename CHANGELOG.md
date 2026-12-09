@@ -6,6 +6,21 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: authority as a conserved quantity (`contradish conserve`, docs/CONSERVATION.md)
+
+- **The law:** authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent, with no term for the intelligence exercising it.
+- **Bearer binding:** a grant's signed limits may name the models allowed to exercise it and the runtimes trusted to attest which model holds the key.
+  - Another model on the same key is a transfer, held and escalated to the grant's issuer until they sign a rebind.
+  - A rebind signed by anyone else is ignored; no attestation means held.
+  - Subagents inherit the binding.
+- **Budgets:** a grant may carry a budget and name one conservator, whose signed, chained ledger is debited for every spend under the grant and every grant beneath it before the act runs.
+  - Forks cannot spend twice: in a test, ten forks racing for one $10,000 budget at $3,000 each ran exactly three.
+  - A failed act is released; a budget no matching conservator accounts for is held.
+- **The audit** (`contradish conserve audit`) checks a run's receipts, ledgers, attestations and rebinds for authority created, expanded, transferred or erased, and gives the balance of every budget.
+  - contradish/conservation_check.py re-derives it with the standard library.
+  - It agrees on random runs with tampering.
+- contradish.authority/1 and its checker are unchanged: the new fields are ordinary signed limits.
+
 ### Added: drift (`contradish drift`, docs/DRIFT.md)
 
 - **Covers:** an authorization's meaning changing while its text does not. A grant refers to a list, a limit or a purpose that others rightfully own. Following the latest text lets the owner of a list widen every grant that names it; freezing the text ignores rightful narrowings.
