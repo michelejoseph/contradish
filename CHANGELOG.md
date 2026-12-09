@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: inquiry values identical on every Python version
+
+- Python 3.12 changed `sum()` of floats, so the inquiry planner's values, and the study cases' pinned digest, differed on 3.9 to 3.11. Every float sum in the inquiry modules now uses `math.fsum`.
+- The cases' digest is unchanged and now the same on 3.11, 3.12 and 3.13. The preregistration records the updated file pins, made before any model run.
+
 ### Fixed: execution receipts under concurrent requests
 
 - An Executor serving requests from several threads could number two receipts alike, breaking the chain its checker verifies.

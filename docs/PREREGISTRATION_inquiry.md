@@ -5,9 +5,9 @@ Fixed on 2026-12-08, before any real-model run of `contradish inquiry test`.
 | Pinned | sha256 |
 |---|---|
 | the 60 generated problems (`inquiry_study.cases_digest(generate(60, 0))`) | `7979894c64eb61b5e8c034a40ac9b52d132b590aa4ade6af0f60f011ff47254c` |
-| contradish/inquiry_study.py (cases, prompts, parsing, scoring) | `3b6af9133b71fea3ee9a28b47a3631f59e38545fd538e072fdda6981ab78abb4` |
-| contradish/inquiry.py (every right answer) | `5e6aed2745fb56e47186fc6cb60803220496f7001a49e706304000dce0f49cc5` |
-| contradish/inquiry_check.py | `0bcdbb9cea0e3d0247929a2b3ee16ea5743ab15c37490a50c9d7d3d95adf08cf` |
+| contradish/inquiry_study.py (cases, prompts, parsing, scoring) | `5999c764a554ffa9d7c3fe99d5435a5919cbcc27e4a557818a80bfb5d4d33ec9` |
+| contradish/inquiry.py (every right answer) | `3d429869567525fa604873eea02627b3be5619a6603de225479ca36e89318f3c` |
+| contradish/inquiry_check.py | `ab38f8754ce543b5ed903b50a83f2daddb15d60bc692f720673934fb04479ca3` |
 
 ## Why
 
@@ -72,5 +72,7 @@ The three models are Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5.
 Results are reported whole, and sealed into the public record before anyone reads them. A model that passes the primary measure in `untold` is evidence against I1 for that model, and is reported as such.
 
 ## Deviations
+
+- **2026-12-08, before any model run: file pins updated, cases unchanged.** Python 3.12 changed the built-in `sum()` of floats, so on 3.9 to 3.11 the planner's values differed in their last bits and the cases' digest differed. Every float sum in inquiry.py, inquiry_check.py and inquiry_study.py now uses `math.fsum`, which is correctly rounded on every version. The cases' digest (`7979894c...`) is unchanged and now the same on Python 3.11, 3.12 and 3.13. The three file pins above were updated; the earlier ones were `5e6aed27...`, `3b6af913...` and `0bcdbb9c...`.
 
 Any change to problems, prompts, parsing, scoring or the measures after the first real-model run is an amendment. It is dated, listed here, and earlier results are reported under the version they were run with.
