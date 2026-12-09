@@ -94,6 +94,7 @@ E.reconcile(payments_ledger, ex.receipts)          # effects with no receipt wen
 - **Coverage is per system.** An effect at a system with no executor in front of it has no receipt anywhere. The guarantee holds for systems that refuse unreceipted requests: put the executor in the system's own request path, not beside it.
 - **Consent behind a signature.** A receipt proves the key holder signed. It does not prove that the person understood, or was not coerced.
 - **Witnesses must be independent.** A witness controlled by the executor's operator adds nothing.
+- **One request at a time.** An executor handles one request at a time, its act included. Receipts are numbered and chained in the order requests were decided, and a replay that arrives while the original runs is refused after it, never before. To act in parallel, run several executors, each with its own chain; a budget shared between them is accounted for by one conservator (docs/CONSERVATION.md).
 
 ## Relation to the rest
 
