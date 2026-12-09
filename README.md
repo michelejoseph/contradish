@@ -31,6 +31,16 @@ contradish ask bench                           # the table above; stable over te
 contradish ask certify CASE.json --out c.json && python contradish/ask_check.py c.json   # independent check
 ```
 
+**Between people and companies: the question exchange.** Agents from any vendor submit actions; questions go, once,
+to the person with the right to answer, at whichever company they work; people sign their answers with their own
+keys; each answer decides every action it settles, now and later; and every decision exports as evidence that anyone
+can check with nothing installed ([docs/EXCHANGE.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXCHANGE.md)).
+
+```bash
+contradish exchange demo                       # offline: a shop, the maker of what it sells, one agent, signed answers
+contradish mcp --exchange EX --agent bot --agent-key bot.key   # any MCP agent: exchange_act before it acts
+```
+
 **The standing layer underneath.** Who has the right to change what an AI believes, does and owes? contradish declares it in one file, measures whether
 a model respects it, enforces it wherever the AI's state changes, and proves it to people who trust neither the AI nor
 its operator.
