@@ -3290,6 +3290,8 @@ examples:
     _mcp.add_argument("--writer", default=None, help="who memory writes are attributed to (default: agent)")
     _mcp.add_argument("--trust-proposed-by", action="store_true",
                       help="attribute writes to the agent's proposed_by (only when your harness sets it, not the model)")
+    _mcp.add_argument("--decisions", default=None, help="who may decide what and the decision rules, for "
+                                                        "decide_or_ask (docs/APPROVAL.md)")
 
     # Default: contradish "prompt" or contradish --prompt file.txt
     _add_bare_mode_args(parser)
@@ -4231,7 +4233,7 @@ examples:
 
     if getattr(args, "command", None) == "mcp":
         from contradish.mcp_server import configure, serve
-        configure(args.policy, args.log, args.writer, args.trust_proposed_by)
+        configure(args.policy, args.log, args.writer, args.trust_proposed_by, args.decisions)
         serve()
         return
     if _cli_actions.dispatch(args):

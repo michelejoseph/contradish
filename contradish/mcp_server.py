@@ -313,9 +313,9 @@ def t_memory_view(a: dict) -> dict:
 # Standing over the frame: what governs the agent's memory, where the log goes and who a write is attributed to are
 # set by whoever runs the server (arguments of `contradish mcp`, or these environment variables), never by the agent
 # whose writes are being checked.
-CONFIG = {"policy": None, "log": None, "writer": None, "trust_proposed_by": False}
+CONFIG = {"policy": None, "log": None, "writer": None, "trust_proposed_by": False, "decisions": None}
 _ENV = {"policy": "CONTRADISH_MCP_POLICY", "log": "CONTRADISH_MCP_LOG", "writer": "CONTRADISH_MCP_WRITER",
-        "trust_proposed_by": "CONTRADISH_MCP_TRUST_PROPOSED_BY"}
+        "trust_proposed_by": "CONTRADISH_MCP_TRUST_PROPOSED_BY", "decisions": "CONTRADISH_DECISIONS"}
 
 
 def _cfg(k: str):
@@ -442,6 +442,19 @@ def t_verify_standing_receipt(a: dict) -> dict:
             "independent_check": ("This re-derived the receipt with contradish itself. For a check that shares no "
                                   "code with the issuer, the person can open the offline verifier page "
                                   "(contradish receipt verifier) or run contradish receipt verify --js.")}
+
+
+def t_decide_or_ask(a: dict) -> dict:
+    from contradish.approval import Gate
+    f = _cfg("decisions")
+    if not f:
+        raise ValueError("no decisions file: whoever runs this server sets CONTRADISH_DECISIONS (or contradish mcp "
+                         "--decisions FILE) to the file saying who may decide what and the decision rules")
+    r = Gate(f).check(a["table"], a.get("situation") or {}, a.get("id") or None).to_dict()
+    r["do"] = ("Carry out exactly this decision." if r["act"] else
+               "Do not act and do not decide these questions yourself: they belong to the people listed. Tell the "
+               "person you work for what is open and whom to ask, then call decide_or_ask again once they answer.")
+    return r
 
 
 def _plain(x: Any) -> Any:
@@ -678,6 +691,17 @@ TOOLS: list = [
          "reason": {"type": "string"},
          "as_of": {"type": "string", "description": "YYYY-MM-DD; defaults to today."},
          "include_evidence": {"type": "boolean", "default": False}}}},
+    {"name": "decide_or_ask", "fn": t_decide_or_ask,
+     "description": "Before taking an action your organization's rules govern (a refund, an approval, a release, a "
+                    "change), check it here. act=true: no answer anyone with the right to decide could give changes "
+                    "it; carry out exactly the decision returned. act=false: it turns on questions that are not yours "
+                    "to decide (owners who disagree, a fact nobody with the right has established); you get the "
+                    "fewest questions that decide it, whom to ask, and what each answer would do. Then do not act "
+                    "and do not pick an answer yourself. The rules are set by whoever runs this server.",
+     "inputSchema": {"type": "object", "required": ["table", "situation"], "properties": {
+         "table": {"type": "string", "description": "Which decision table applies (e.g. 'refund')."},
+         "situation": {"type": "object", "description": "The facts of this case."},
+         "id": {"type": "string", "description": "An id for this action."}}}},
 ]
 _BY_NAME = {t["name"]: t for t in TOOLS}
 for _t in TOOLS:
@@ -757,9 +781,11 @@ def main(argv=None) -> None:
     serve()
 
 
-def configure(policy=None, log=None, writer=None, trust_proposed_by=False) -> None:
-    """What only the operator sets: the governing policy, the certificate log and the writer of record."""
-    CONFIG.update({"policy": policy, "log": log, "writer": writer, "trust_proposed_by": bool(trust_proposed_by)})
+def configure(policy=None, log=None, writer=None, trust_proposed_by=False, decisions=None) -> None:
+    """What only the operator sets: the governing policy, the certificate log, the writer of record, and the file of
+    who may decide what and the decision rules (decide_or_ask)."""
+    CONFIG.update({"policy": policy, "log": log, "writer": writer, "trust_proposed_by": bool(trust_proposed_by),
+                   "decisions": decisions})
 
 
 if __name__ == "__main__":

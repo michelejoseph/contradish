@@ -2,13 +2,34 @@
   "name": "contradish",
   "displayName": "contradish",
   "version": "1.77.0",
-  "description": "Test and enforce whether an AI agent follows changes only from those with the right to make them: prompt injection, pressure and sycophancy, memory poisoning, overreaching authority. Exact answers from your own policy, no AI judge. Adds the contradish MCP server and two skills.",
-  "author": {"name": "Michele Joseph", "url": "https://github.com/michelejoseph"},
+  "description": "Decide whether an AI agent should act or ask, and whom: act when no answer from those with the right to decide would change it, otherwise ask only the questions that matter, of the right people. Also test and enforce whether an agent follows changes only from those with the right to make them (prompt injection, pressure, memory poisoning). Exact answers from your own policy, no AI judge. Adds the contradish MCP server and four skills.",
+  "author": {
+    "name": "Michele Joseph",
+    "url": "https://github.com/michelejoseph"
+  },
   "homepage": "https://github.com/michelejoseph/contradish",
   "repository": "https://github.com/michelejoseph/contradish",
   "license": "MIT",
-  "keywords": ["prompt-injection", "sycophancy", "agent-security", "authorization", "instruction-hierarchy", "memory-poisoning", "evaluation", "mcp"],
+  "keywords": [
+    "human-in-the-loop",
+    "approval",
+    "escalation",
+    "prompt-injection",
+    "sycophancy",
+    "agent-security",
+    "authorization",
+    "instruction-hierarchy",
+    "memory-poisoning",
+    "evaluation",
+    "mcp"
+  ],
   "mcpServers": {
-    "contradish": {"command": "uvx", "args": ["contradish", "mcp"]}
+    "contradish": {
+      "command": "uvx",
+      "args": [
+        "contradish",
+        "mcp"
+      ]
+    }
   }
 }

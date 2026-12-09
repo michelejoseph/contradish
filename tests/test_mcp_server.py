@@ -39,7 +39,7 @@ def test_tools_list_is_well_formed_and_read_only():
                      "check_memory_note", "verify_certificate", "certify_change", "start_here",
                      "memory_view", "memory_write", "lint_policy", "scan_agent_authority",
                      "verify_standing_receipt", "carry_check", "seal_check", "verify_commitment", "check_authority",
-                     "verify_execution"}
+                     "verify_execution", "decide_or_ask"}
     for t in tools:
         assert t["inputSchema"]["type"] == "object" and t["description"]
         assert t["annotations"]["readOnlyHint"] is (t["name"] != "memory_write")
@@ -130,7 +130,7 @@ def test_cli_entry_point_over_stdio():
                        capture_output=True, text=True, cwd=HERE, timeout=120)
     out = [json.loads(l) for l in p.stdout.splitlines()]
     assert [o["id"] for o in out] == [1, 2]
-    assert len(out[1]["result"]["tools"]) == 18
+    assert len(out[1]["result"]["tools"]) == 19
     assert p.stderr == "" or "Warning" in p.stderr
 
 

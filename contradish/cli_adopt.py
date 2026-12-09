@@ -77,6 +77,8 @@ def plan(root: str, ci: bool = False) -> list:
     else:
         out.append((p, "# Agent instructions\n\n" + section, "AGENTS.md: created, with the contradish section"))
     out.append((os.path.join(root, ".claude", "skills", "contradish", "SKILL.md"), _read("SKILL.md"), "Claude skill"))
+    out.append((os.path.join(root, ".claude", "skills", "decide-or-ask", "SKILL.md"), _read("decide-or-ask.SKILL.md"),
+                "Claude skill: act or ask, and whom"))
     out.append((os.path.join(root, ".cursor", "rules", "contradish.mdc"), _read("contradish.mdc"), "Cursor rule"))
     mp = os.path.join(root, ".mcp.json")
     cfg = {}
