@@ -3273,6 +3273,8 @@ examples:
     _cli_sprint.register(sub)
     from contradish import cli_state as _cli_state
     _cli_state.register(sub)
+    from contradish import cli_ask as _cli_ask
+    _cli_ask.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4344,6 +4346,9 @@ examples:
         return
     from contradish import cli_inquiry as _cli_inquiry
     if _cli_inquiry.dispatch(args):
+        return
+    from contradish import cli_ask as _cli_ask
+    if _cli_ask.dispatch(args):
         return
     from contradish import cli_state as _cli_state
     if _cli_state.dispatch(args):

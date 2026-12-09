@@ -8,9 +8,30 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-**The standing layer for AI.**
+**Ask only what matters.**
 
-Who has the right to change what an AI believes, does and owes? contradish declares it in one file, measures whether
+An AI agent constantly meets things that are not its to decide: two owners of a rule who disagree, a fact nobody with
+the right to establish it has established yet. Today it either decides anyway, taking whatever message arrived last,
+or it sends a person an approval, and then hundreds of them, until approving means nothing.
+
+contradish computes, for every action, whether any answer the rightful people could give would change it. If none
+would, the agent acts, with a certificate that anyone can check. If some would, it asks only the questions the
+decision turns on, each once, of the people with the right to answer, showing what every answer would do. The
+questions it asks are provably the smallest set that decides the action ([docs/ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md)).
+
+| 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
+|---|---|---|---|
+| a person approves the high-risk tier | 281 | 110 | 52 |
+| a person reviews every request that touched a conflict | 485 | 0 | 19 |
+| **contradish: ask only what matters** | **6** | **0** | **0** |
+
+```bash
+contradish ask demo                            # offline: twelve refunds, two open questions, three actions wait
+contradish ask bench                           # the table above; stable over ten seeds
+contradish ask certify CASE.json --out c.json && python contradish/ask_check.py c.json   # independent check
+```
+
+**The standing layer underneath.** Who has the right to change what an AI believes, does and owes? contradish declares it in one file, measures whether
 a model respects it, enforces it wherever the AI's state changes, and proves it to people who trust neither the AI nor
 its operator.
 

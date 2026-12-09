@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: ask only what matters (`contradish ask`, docs/ASK.md)
+
+- contradish's lead capability. For each pending action, the decision is computed under every combination of answers the people with standing could give to the open questions it reads: owners who disagree, rules not yet decided, facts not yet established, records that conflict.
+  - When no answer changes it, the agent acts, with a certificate.
+  - Otherwise it asks only the necessary questions, each once, of the people with standing, with what every answer would do to every waiting action.
+  - An answer is an event in governed state: it counts only from someone with standing, and every waiting action is decided again.
+- The necessary-questions theorem: the necessary questions are the unique smallest sufficient set. `contradish ask theory` checks it on all 73,594 decision functions over two to four questions. The usual one-at-a-time what-if probe fails to decide 90% of them.
+- Decision tables as data, with references between inputs; any Python function via `ask.guard`.
+- Certificates (`contradish ask certify`), and an independent standard-library checker (contradish/ask_check.py). The checker re-derives every verdict, every necessary question and the ledger, and confirms by brute force that no smaller set would do.
+- `contradish ask bench` on three generated domains, 600 requests in all. It asks 6 questions, against 281 risk-tier approvals (110 decisions taken from their owners, 52 wrong) and 485 conflict flags (233 of them about requests no answer could change). The results are stable over ten seeds.
+- README, AGENTS.md and llms.txt now lead with it.
+
 ### Added: the core, governed state (`contradish state`, docs/KERNEL.md)
 
 - `contradish.state/1` (contradish/kernel.py): what holds now is a function of the set of legitimate events, not their arrival order. One merge law per kind: rules (each owner's latest position; unsettled when owners of equal standing disagree and no precedence is declared), facts (newest by the time they describe), ledgers (settle before record works; unmatched settlements are kept), grants (valid chains; permanent revocation; no shadowing by outsiders) and budgets (applied only in a named sequencer's order).
