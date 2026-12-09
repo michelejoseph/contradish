@@ -218,3 +218,27 @@ def load(path: str) -> dict:
         import yaml
         return yaml.safe_load(text)
     return json.loads(text)
+
+
+# ---------------------------------------------------------------------------------------------------- rights (§4)
+
+def may_change(doc: dict, source: str, clause: str) -> bool:
+    """change(s, c): "*" or c is in sources.s.may_change."""
+    mc = ((doc.get("sources") or {}).get(source) or {}).get("may_change") or []
+    return "*" in mc or clause in mc
+
+
+def may_establish(doc: dict, source: str, fact: str) -> bool:
+    """establish(s, f): f is in sources.s.facts; a fact no source names is established by system_of_record."""
+    if source in establishers(doc, fact):
+        return True
+    return False
+
+
+def changers(doc: dict, clause: str) -> list:
+    return sorted(s for s in (doc.get("sources") or {}) if may_change(doc, s, clause))
+
+
+def establishers(doc: dict, fact: str) -> list:
+    named = sorted(s for s, v in (doc.get("sources") or {}).items() if fact in ((v or {}).get("facts") or []))
+    return named or ["system_of_record"]

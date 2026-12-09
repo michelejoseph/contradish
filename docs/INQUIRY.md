@@ -96,3 +96,7 @@ In 10 of the problems nothing is worth its cost, and the right answer is to act 
 - **The stakes.** It does not decide what the losses should be. They belong to whoever the decisions are for, and the report shows how the ranking depends on them.
 - **Independence.** Unknowns are independent under each prior, and sources are noisy only through a stated reliability. Correlated unknowns and biased sources are not modelled.
 - **Size.** It enumerates, so it is exact for problems of the size here: a handful of unknowns, sources and decisions. Larger problems need the approximations the doc names (ranking by value per cost when unknowns are independent; greedy edge cutting when the goal is to identify the right decision), with the gap no longer computable exactly.
+
+## From a standing declaration
+
+`contradish.hub.inquiry_from_standing(declaration, problem)` sets every source's standing from a standing declaration (docs/SPEC-standing-1.md): a source has standing on its unknown exactly when the declaration lets the party it asks establish that fact. `contradish.hub.pharmacy_from_standing()` builds the pharmacy problem this way, and gives the same analysis as the hand-written one.

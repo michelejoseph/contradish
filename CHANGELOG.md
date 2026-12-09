@@ -6,6 +6,30 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the evidence sprint (`contradish sprint`, docs/SPRINT.md)
+
+- One resumable command runs every preregistered model study that has a single command, for every model named, at its preregistered size: carry, admission, inquiry, jurisdiction, jurisdiction factors, informs, the told-versus-not-told scan, and drift. That is about 1,900 calls per model.
+- `--estimate` prints the calls and the cost at given prices; keys are checked before anything runs.
+- Every report is kept in full, `results/sprint-DATE/SUMMARY.md` collects the headlines, and `--seal` adds each report to the public record.
+
+### Added: one declaration for the newer modules (contradish/hub.py)
+
+- `drift_from_standing` reads every definition's owners from a standing declaration, and `inquiry_from_standing` reads every source's standing from it.
+- The pharmacy problem built from its declaration gives the same analysis as the hand-written one.
+- Editing the declaration changes the verdicts: let the drug rep change the formulary, and its addition is held for the grantor instead of rejected.
+- standing_decl.py gains `may_change`, `may_establish`, `changers` and `establishers` (§4 of the spec).
+- The pinned drift and inquiry modules are unchanged.
+
+### Added: a review packet (docs/REVIEW.md)
+
+- The six semantic rules an outside reviewer should check (standing, authority, drift, conservation, preservation, value of information), each with how to exercise it and the questions where an answer would change the design.
+
+### Removed
+
+- Four modules nothing referred to: bench/evaluate_csa, bench/evaluate_monitor, bench/proof_equivalence and bench/generate_invariants (1,292 lines).
+- Two folders of leftovers: `Claude outputs/` (a packaged build of CAI-Bench 4.2.0) and `dry_run_outputs/` (ignored by .gitignore but committed before the rule).
+- The morning study's "31 dead modules" was too loose. By the strict test (named in no test, script, example, workflow or doc), only these four were dead. The rest are checkers, studies and tools that are run by name.
+
 ### Fixed: execution receipts under concurrent requests
 
 - An Executor serving requests from several threads could number two receipts alike, breaking the chain its checker verifies.
