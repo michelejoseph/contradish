@@ -36,3 +36,4 @@ hf-dataset/
 record/operator.key
 *.key
 *.witness-state.json
+Claude outputs/

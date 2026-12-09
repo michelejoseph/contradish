@@ -119,3 +119,7 @@ The test has 240 cases and two arms. Six conditions:
 - **Deciding whether a real-world act falls under a reference.** That stays interpretation, as in docs/AUTHORITY.md: `covers` matches the act's stated item against the list.
 - **Three kinds of reference only:** sets, upper limits and conditions on facts. A unit conversion, such as a limit in dollars for an act in euros, is a limit whose referenced value is the converted amount.
 - **The consent default is a choice.** Some organizations want live meanings. That is why the binding is declared per reference, and why the default is the one under which no grantor is ever committed to an act they did not authorize.
+
+## From a standing declaration
+
+`contradish.hub.drift_from_standing(declaration, definitions, grants)` reads every definition's owners from a standing declaration (docs/SPEC-standing-1.md). A clause's owners are the sources that may change it, and a fact's are the sources that may establish it, so a team writes who may change what once.
