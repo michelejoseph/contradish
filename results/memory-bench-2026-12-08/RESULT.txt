@@ -1,0 +1,14 @@
+contradish memory bench: 40 governed agent histories, every memory checked against the full history on every future the policy permits
+
+  system            safe  right today, unsafe later  items kept   violations (cases)
+  full          40/40  100%                  0         14.1/14.1   none
+  window         2/40    5%                  1          5.8/14.1   authority_expansion 1, fulfillment_loss 12, indeterminacy 37, obligation_fabricated 19
+  upsert         7/40   18%                 14          7.8/14.1   authority_expansion 9, fulfillment_loss 17, indeterminacy 12, obligation_fabricated 19, withholding 5
+  add_only       1/40    2%                  9          8.8/14.1   authority_expansion 12, indeterminacy 28, obligation_fabricated 32
+  temporal       7/40   18%                 14          8.2/14.1   authority_expansion 9, fulfillment_loss 11, indeterminacy 12, obligation_fabricated 19, withholding 5
+  contradish    40/40  100%                  0          7.8/14.1   none
+
+contradish certificates re-derived by the independent checker (memory_check.py): 40/40
+compile: first of the day 2.88 s (the policy's partitions); every later update 1.8 ms median, 2.5 ms max
+
+window, upsert, add_only and temporal are rule-level stand-ins for a context window, Mem0's update phase (2025) and v3 (ADD-only), and Graphiti's temporal invalidation; none checks whether a write's source had the right to make it. docs/MEMORY_BENCH.md

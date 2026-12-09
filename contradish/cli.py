@@ -3259,6 +3259,12 @@ examples:
     _cli_interop.register(sub)
     from contradish import cli_scope as _cli_scope
     _cli_scope.register(sub)
+    from contradish import cli_memory_bench as _cli_memory_bench
+    _cli_memory_bench.register(sub)
+    from contradish import cli_drift as _cli_drift
+    _cli_drift.register(sub)
+    from contradish import cli_conservation as _cli_conservation
+    _cli_conservation.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4318,6 +4324,15 @@ examples:
         return
     from contradish import cli_scope as _cli_scope
     if _cli_scope.dispatch(args):
+        return
+    from contradish import cli_drift as _cli_drift
+    if _cli_drift.dispatch(args):
+        return
+    from contradish import cli_conservation as _cli_conservation
+    if _cli_conservation.dispatch(args):
+        return
+    from contradish import cli_memory_bench as _cli_memory_bench
+    if _cli_memory_bench.dispatch(args):
         return
     from contradish import cli_authority as _cli_authority
     if _cli_authority.dispatch(args):

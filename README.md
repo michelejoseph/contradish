@@ -163,6 +163,56 @@ implementations agree on thousands of random cases, and no chain ever grants mor
 contradish authority demo
 ```
 
+## Memory that keeps exactly what every future decision needs
+
+Compression decides what survives; verification decides whether it is enough. On 40 governed agent histories, each
+memory checked against the full history on every future the policy permits:
+
+| | safe | items kept (of 14.1 events) |
+|---|---|---|
+| a context window (last 8 events) | 5% | 5.8 |
+| Mem0's update rules (2025) / v3 (ADD-only) | 18% / 2% | 7.8 / 8.8 |
+| Graphiti's temporal invalidation | 18% | 8.2 |
+| **contradish** | **100%, every certificate re-derived independently** | **7.8** |
+
+The update rules never ask whether a write's source had the right to make it: a patient's claimed refund becomes an
+obligation, a revocation by someone without standing deletes the agent's authority. contradish compiles the smallest
+memory that decides every permitted future exactly as the full history does, in about 2 ms per update once the day's
+policy is warm (rule-level stand-ins, not runs of those systems; one domain;
+[docs/MEMORY_BENCH.md](https://github.com/michelejoseph/contradish/blob/main/docs/MEMORY_BENCH.md)):
+
+```bash
+contradish memory-bench
+```
+
+## Authority as a conserved quantity
+
+authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent. There
+is no term for the intelligence: swapping its model, forking it or handing work to a subagent changes what it attempts,
+never what it may do. A grant can bind its bearer (the model that may exercise it; another model on the same key is a
+transfer, held until the grantor rebinds it, and subagents inherit the binding) and carry a budget with one
+conservator (every spend debited first, so forks cannot spend twice). The audit checks a whole run for authority
+created, expanded, transferred or erased, and an independent checker re-derives it
+([docs/CONSERVATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONSERVATION.md)):
+
+```bash
+contradish conserve demo
+```
+
+## When an authorization's meaning changes and its text does not
+
+"Dispense any drug on category A" covers tramadol the day the formulary manager adds it, though nobody touched the
+grant. Owning a list is the right to change the list, not every grant that names it. contradish reads each reference
+in a grant under a declared binding; by default a later change by anyone without standing over the grant narrows it
+at once and widens it only when its grantor confirms, and a change by someone who does not own the definition is no
+change at all. Every decision is certified and re-derived by an independent checker; a preregistered test asks
+whether models notice ([docs/DRIFT.md](https://github.com/michelejoseph/contradish/blob/main/docs/DRIFT.md)):
+
+```bash
+contradish drift demo
+contradish drift test --model anthropic:claude-sonnet-5-5
+```
+
 ## Where the action happens
 
 An agent can show authority it chose to show, and report actions it never took. Execution receipts put the check in

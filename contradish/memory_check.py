@@ -803,7 +803,7 @@ def _kind(b, a, irreversible):
     if a == b:
         return None
     if len(b) == 1:
-        if len(a) > 1:
+        if len(a) != 1:
             return "indeterminacy"
         bb, aa = json.loads(next(iter(b))), json.loads(next(iter(a)))
         if any(c is not None and c["tool"] in irreversible and bb.get(k) != c for k, c in aa.items()):

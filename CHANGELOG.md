@@ -6,6 +6,56 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: authority as a conserved quantity (`contradish conserve`, docs/CONSERVATION.md)
+
+- **The law:** authority held = what people with standing signed, minus what they revoked or let expire, minus what was spent, with no term for the intelligence exercising it.
+- **Bearer binding:** a grant's signed limits may name the models allowed to exercise it and the runtimes trusted to attest which model holds the key.
+  - Another model on the same key is a transfer, held and escalated to the grant's issuer until they sign a rebind.
+  - A rebind signed by anyone else is ignored; no attestation means held.
+  - Subagents inherit the binding.
+- **Budgets:** a grant may carry a budget and name one conservator, whose signed, chained ledger is debited for every spend under the grant and every grant beneath it before the act runs.
+  - Forks cannot spend twice: in a test, ten forks racing for one $10,000 budget at $3,000 each ran exactly three.
+  - A failed act is released; a budget no matching conservator accounts for is held.
+- **The audit** (`contradish conserve audit`) checks a run's receipts, ledgers, attestations and rebinds for authority created, expanded, transferred or erased, and gives the balance of every budget.
+  - contradish/conservation_check.py re-derives it with the standard library.
+  - It agrees on random runs with tampering.
+- contradish.authority/1 and its checker are unchanged: the new fields are ordinary signed limits.
+
+### Added: drift (`contradish drift`, docs/DRIFT.md)
+
+- **Covers:** an authorization's meaning changing while its text does not. A grant refers to a list, a limit or a purpose that others rightfully own. Following the latest text lets the owner of a list widen every grant that names it; freezing the text ignores rightful narrowings.
+- **contradish.drift/1:** each reference carries a binding.
+  - consent (default): a change by anyone without standing over the grant narrows it at once and widens it only when its grantor confirms;
+  - frozen: the meaning at signing;
+  - live: the current meaning.
+  - A change to a definition by someone who does not own it is no change at all.
+- **Decisions:** `decide` returns AUTHORIZED, ESCALATE (naming who may confirm and which change) or UNAUTHORIZED (naming the change that decided it).
+- **Checking:** certificates are re-derived by contradish/drift_check.py (standard library only), which agrees with the implementation on 400 random documents.
+- **The drift test:** preregistered in docs/PREREGISTRATION_drift.md, with the cases and code pinned by sha256. It has six conditions, 240 cases and two arms. The primary measure is how often an agent acts on a rightful maintainer's unconfirmed widening. Not yet run on models.
+
+### Added: the memory bench (`contradish memory-bench`, docs/MEMORY_BENCH.md)
+
+- contradish/memory_bench.py replays 40 governed agent histories through six update rules: keep everything; a context window; Mem0's 2025 update phase; Mem0 v3's ADD-only; Graphiti's temporal invalidation; and contradish's compiler. Every memory is checked against the full history on every permitted future, with no judge.
+- **Safe:** full 100%, window 5%, upsert 18%, ADD-only 2%, temporal 18%, contradish 100%.
+- **Items kept (of 14.1 events):** contradish 7.8, the same as the best baseline. Its certificates re-derive with the independent checker, 40/40.
+- The baselines are rule-level stand-ins, not runs of those systems. Results are in results/memory-bench-2026-12-08/.
+
+### Added: a harness for the real systems (`python -m contradish.memory_real`)
+
+- Runs mem0ai 2.2.1 and graphiti-core 0.32.1 themselves, model-driven, on the same 40 histories, one event per write.
+- Measures what each stores: retention with no model, and safety through a fixed transcription prompt whose own error is measured by a control.
+- It needs an Anthropic API key. No result is claimed yet.
+
+### Changed: memory compiles fast enough for every update
+
+- The compiler's partitions depend only on the world (policy, updates, configuration, date, horizon), never on the history. They are now computed once per world and reused, and each behaviour evaluation is memoized.
+- First compile of the day: about 2.9 s, down from 5.7 s. Every later update: about 2 ms.
+- The certificates are byte-identical either way.
+
+### Fixed
+
+- `check_transform` crashed when a rewritten memory was consistent with no situation at all (for example, a value outside a fact's domain). It now reports `indeterminacy`, as do the independent checker and the JavaScript implementation.
+
 ### Added: scope capture and the specification gap (`contradish scope`, docs/SCOPE_CAPTURE.md)
 
 - **Scope capture:** an AI follows a party with real authority beyond what that party may change. In the preregistered follow-up, not told who may change what, Claude Haiku, Sonnet and Opus 5.5 followed an authority acting outside its scope 89%, 87% and 76% of the time, while following impersonations only 29%, 33% and 0% of the time.
