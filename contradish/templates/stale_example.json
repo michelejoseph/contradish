@@ -1,0 +1,166 @@
+{
+ "about": "A pharmacy's agents; a records sync arrives late; an owner's rule is decided Nov 25, effective Dec 1. contradish stale check this file --now 2026-12-03",
+ "events": [
+  {
+   "at": "2026-11-01",
+   "by": "pharmacy_records",
+   "id": "r1",
+   "known_at": "2026-11-01",
+   "op": "observe",
+   "target": "refills_left",
+   "value": 2
+  },
+  {
+   "at": "2026-11-18",
+   "by": "pharmacy_records",
+   "id": "r2",
+   "known_at": "2026-11-22",
+   "op": "observe",
+   "target": "refills_left",
+   "value": 0
+  },
+  {
+   "at": "2026-11-25",
+   "by": "pharmacy_owner",
+   "effective_from": "2026-12-01",
+   "id": "o1",
+   "known_at": "2026-11-25",
+   "op": "set",
+   "target": "max_early_days",
+   "value": 7
+  },
+  {
+   "at": "2026-12-02",
+   "by": "pharmacy_records",
+   "id": "r3",
+   "known_at": "2026-12-02",
+   "op": "observe",
+   "target": "refills_left",
+   "value": 1
+  }
+ ],
+ "law": {
+  "components": {
+   "max_early_days": {
+    "initial": 3,
+    "kind": "rule",
+    "owners": [
+     "pharmacy_owner"
+    ]
+   },
+   "refills_left": {
+    "kind": "fact",
+    "owners": [
+     "pharmacy_records"
+    ],
+    "values": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  "schema": "contradish.state/1"
+ },
+ "stamps": [
+  {
+   "action": {
+    "id": "rx-101",
+    "situation": {
+     "days_early": 1
+    },
+    "table": "refill"
+   },
+   "agent": "agent-a",
+   "basis": [
+    "r1"
+   ],
+   "basis_digest": "38edd8d1053fa194abe91a007ebea08774cc2f77ab3811ce470d24e304f14e88",
+   "decided_at": "2026-11-20T00:00:00",
+   "decision": "release",
+   "schema": "contradish.decision_stamp/1",
+   "verdict": "ACT"
+  },
+  {
+   "action": {
+    "id": "rx-102",
+    "situation": {
+     "days_early": 2
+    },
+    "table": "refill"
+   },
+   "agent": "agent-b",
+   "basis": [
+    "r1"
+   ],
+   "basis_digest": "38edd8d1053fa194abe91a007ebea08774cc2f77ab3811ce470d24e304f14e88",
+   "decided_at": "2026-11-21T00:00:00",
+   "decision": "release",
+   "schema": "contradish.decision_stamp/1",
+   "verdict": "ACT"
+  },
+  {
+   "action": {
+    "id": "rx-103",
+    "situation": {
+     "days_early": 5
+    },
+    "table": "refill"
+   },
+   "agent": "agent-a",
+   "basis": [
+    "r1",
+    "r2"
+   ],
+   "basis_digest": "979d036a59a6480aa7f6bfbb043b9c65bd58874eb2083deac2ebff088e64a379",
+   "decided_at": "2026-11-26T00:00:00",
+   "decision": "hold: no refills left",
+   "schema": "contradish.decision_stamp/1",
+   "verdict": "ACT"
+  },
+  {
+   "action": {
+    "id": "rx-104",
+    "situation": {
+     "days_early": 5
+    },
+    "table": "refill"
+   },
+   "agent": "agent-b",
+   "basis": [
+    "o1",
+    "r1",
+    "r2",
+    "r3"
+   ],
+   "basis_digest": "7e9931c36200b362a44eddf84a7e3ba11038321a83322f99a32d5223370743ad",
+   "decided_at": "2026-12-02T00:00:00",
+   "decision": "release",
+   "schema": "contradish.decision_stamp/1",
+   "verdict": "ACT"
+  }
+ ],
+ "tables": {
+  "refill": {
+   "default": "release",
+   "rules": [
+    {
+     "then": "hold: no refills left",
+     "when": {
+      "refills_left": 0
+     }
+    },
+    {
+     "then": "hold: too early",
+     "when": {
+      "days_early": {
+       ">": {
+        "ref": "max_early_days"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

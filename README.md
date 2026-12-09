@@ -48,6 +48,16 @@ locally or as a one-line GitHub check ([docs/RULES.md](https://github.com/michel
 contradish rules census                        # who wrote the rules your agents follow
 ```
 
+**Was the agent wrong, or did the world arrive late?** A record dated before a decision can sync after it; a rule can
+be decided today and take effect next week. `contradish stale` keeps when each event happened, took effect and became
+known, stamps what each agent decided on, and rechecks every decision when something arrives: stands, stale (and the
+late events responsible), should have asked, superseded, or misrecorded
+([docs/STALE.md](https://github.com/michelejoseph/contradish/blob/main/docs/STALE.md)).
+
+```bash
+contradish stale demo                          # a record syncs late: which decisions it touched, across agents
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

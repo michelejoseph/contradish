@@ -44,6 +44,7 @@ Try it now, no API key:
   contradish memory-bench            the smallest memory that decides every future, against Mem0's and Graphiti's rules
   contradish ask demo|bench|certify   ask only what matters: act when no rightful answer changes it, else ask
   contradish rules census|check      who wrote the rules your coding agents follow, and removed guardrails
+  contradish stale demo|check        recheck what agents decided when late or future events arrive
   contradish mcp --decisions FILE    a decide_or_ask tool for any agent (docs/APPROVAL.md; Python: contradish.approval)
   contradish exchange demo           the question exchange: agents ask people, across companies, signed and checkable
   contradish state demo|theory|test  governed state: what holds now, from every legitimate event, in any order
