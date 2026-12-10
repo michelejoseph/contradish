@@ -56,7 +56,8 @@ def outcome(law, tables, events, action):
     vals, _ = KC.derive(law, events)
     qs = AC.questions(law, vals)
     env = {n: v for n, v in vals.items() if n not in qs and law["components"][n]["kind"] in ("rule", "fact")}
-    env.update(action.get("situation") or {})
+    env.update({k: v for k, v in (action.get("situation") or {}).items()   # a governed value supplied with the action counts for nothing
+                if law["components"].get(k, {}).get("kind") not in ("rule", "fact")})
     t = tables[action["table"]]
     mine = [r for r in (action.get("reads") or AC.reads_of(t)) if r in qs]
     blind = [n for n in mine if qs[n]["answers"] is None]

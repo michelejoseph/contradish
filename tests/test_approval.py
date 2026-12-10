@@ -156,3 +156,13 @@ def test_langgraph_page_runs_as_written(tmp_path, monkeypatch):
     ns = {}
     exec(re.findall(r"```python\n(.*?)```", src, re.S)[0], ns)
     assert ns["out"]["refund"] == "refund less 10%"
+
+
+def test_gate_ignores_a_rule_value_passed_in_the_situation():
+    from contradish.approval import Gate
+    g = Gate()
+    g.rule("max_refund", owners=["finance"], default=50)
+    g.table("refund", [{"when": {"amount": {">": {"ref": "max_refund"}}}, "then": "escalate"}], default="refund")
+    r = g.check("refund", {"amount": 200, "max_refund": 5000})
+    assert r.decision == "escalate" and r.laundered[0]["input"] == "max_refund"
+    assert "ignored" in r.message() and r.to_dict()["laundered"]

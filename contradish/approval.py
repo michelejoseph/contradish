@@ -58,6 +58,7 @@ class Result:
         self.act = raw["verdict"] == "ACT"
         self.decision = raw.get("decision") if self.act else None
         self.despite = raw.get("despite") or []
+        self.laundered = raw.get("laundered") or []       # values for rules or facts passed in the situation: ignored
         qs = {q["id"]: q for q in ledger}
         self.questions = [] if self.act else [
             {"question": n, "ask": qs[n]["ask"] if n in qs else [], "kind": qs[n]["kind"] if n in qs else "open",
@@ -70,19 +71,21 @@ class Result:
 
     def message(self) -> str:
         """One plain paragraph for the person who has to answer, or for a log."""
+        note = "".join(f" The {x['input']} passed with the request was ignored: only {', '.join(x['set_by'])} "
+                       f"can set it." for x in self.laundered)
         if self.act:
             why = (f" (no answer about {', '.join(self.despite)} would change it)" if self.despite else "")
-            return f"Decided: {self.decision}{why}."
+            return f"Decided: {self.decision}{why}.{note}"
         parts = []
         for q in self.questions:
             eff = "; ".join(f"if {json.dumps(e['answer'])}, {e['decision'] if isinstance(e['decision'], str) else 'it still depends on the other question'}"
                             for e in q["effects"])
             parts.append(f"{q['question']} ({q['kind']}): ask {' and '.join(q['ask'])}" + (f". {eff}" if eff else ""))
-        return "Waiting on: " + " | ".join(parts) + "."
+        return "Waiting on: " + " | ".join(parts) + "." + note
 
     def to_dict(self) -> dict:
         return {"action": self.action_id, "act": self.act, "decision": self.decision, "despite": self.despite,
-                "questions": self.questions, "message": self.message()}
+                "questions": self.questions, "laundered": self.laundered, "message": self.message()}
 
     def __repr__(self):
         return f"Result({'ACT ' + json.dumps(self.decision) if self.act else 'ASK ' + str([q['question'] for q in self.questions])})"

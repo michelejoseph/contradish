@@ -195,6 +195,20 @@ def analyze(decide: Callable[[dict], object], base: dict, qs: list) -> dict:
 # Many actions: the ledger
 # ─────────────────────────────────────────────────────────────────────────────
 
+def governed_inputs(law: dict, situation: Optional[dict]) -> tuple:
+    """Split an action's situation into the facts of the case and values for governed rules or facts. A value for
+    a rule or fact can come only from the governed state, set by those with standing; one supplied with the action
+    (from a note, another agent, a tool) is set aside and reported, so it cannot change the decision."""
+    keep, laundered = {}, []
+    for k, v in sorted((situation or {}).items()):
+        c = law["components"].get(k)
+        if c and c["kind"] in ("rule", "fact"):
+            laundered.append({"input": k, "claimed": v, "set_by": sorted(c["owners"])})
+        else:
+            keep[k] = v
+    return keep, laundered
+
+
 def evaluate(law: dict, events: list, tables: dict, actions: list) -> dict:
     """Every pending action, decided or waiting, and the ledger of questions: each asked once, of whom, with every
     action it holds up and what each answer would do to each."""
@@ -206,10 +220,13 @@ def evaluate(law: dict, events: list, tables: dict, actions: list) -> dict:
         t = tables[a["table"]]
         reads = a.get("reads") or table_reads(t)
         qs = [opens[r] for r in reads if r in opens]
+        sit, laundered = governed_inputs(law, a.get("situation"))
         inp = dict(base)
-        inp.update(a.get("situation") or {})
+        inp.update(sit)
         r = analyze(lambda x, t=t: run_table(t, x), inp, qs)
         r["action"] = a["id"]
+        if laundered:
+            r["laundered"] = laundered
         results.append(r)
         if r["verdict"] == "ASK":
             for n in r["necessary"]:
@@ -227,7 +244,8 @@ def evaluate(law: dict, events: list, tables: dict, actions: list) -> dict:
             "ledger": [ledger[n] for n in sorted(ledger)],
             "summary": {"actions": len(results), "acted": len(acted), "waiting": len(results) - len(acted),
                         "questions": len(ledger), "acted_through_open_questions":
-                            sum(1 for r in acted if r.get("despite"))}}
+                            sum(1 for r in acted if r.get("despite")),
+                        "laundered": sum(len(r.get("laundered") or []) for r in results)}}
 
 
 def answer(question: dict, value, by: str, at: str, eid: Optional[str] = None) -> dict:
@@ -250,8 +268,12 @@ def guard(law: dict, events: list, decide: Callable[[dict], object], reads: list
     st = K.state(law, events)
     opens = open_questions(law, st)
     inp = _settled(law, st, opens)
-    inp.update(situation or {})
-    return analyze(decide, inp, [opens[r] for r in reads if r in opens])
+    sit, laundered = governed_inputs(law, situation)
+    inp.update(sit)
+    r = analyze(decide, inp, [opens[r] for r in reads if r in opens])
+    if laundered:
+        r["laundered"] = laundered
+    return r
 
 
 def render(ev: dict, limit: int = 8) -> str:

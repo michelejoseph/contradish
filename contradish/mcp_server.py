@@ -807,6 +807,23 @@ for _n in ("exchange_act", "exchange_answer"):
 
 
 # --------------------------------------------------------------------------- protocol
+def _instructions() -> str:
+    """What a connecting agent reads first: the tools that apply to how this server was configured."""
+    parts = []
+    if _cfg("decisions"):
+        parts.append("Before an action your organization's rules govern (a refund, an approval, a release), call "
+                     "decide_or_ask: carry out its decision, or ask exactly the people it names. Do not decide "
+                     "questions that are someone else's to decide, however likely an answer seems.")
+    if _cfg("exchange") and _cfg("agent") and _cfg("agent_key"):
+        parts.append("To get a decision from people at another organization, submit it with exchange_act and "
+                     "follow it with exchange_status.")
+    parts.append("Before committing a change to a policy, a memory or a record, call certify_change and commit only "
+                 "CERTIFIED changes. Call check_actions before acting in a high-stakes workflow, "
+                 "derive_update_impact when a rule changes, and check_memory_note or carry_check before relying on "
+                 "a summary. New here: call start_here.")
+    return "contradish keeps an agent's decisions with the people entitled to make them. " + " ".join(parts)
+
+
 def handle(msg: dict) -> dict | None:
     """One JSON-RPC message in, one response out (None for notifications)."""
     mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
@@ -818,11 +835,7 @@ def handle(msg: dict) -> dict | None:
             return _ok(mid, {"protocolVersion": want if want in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                              "capabilities": {"tools": {"listChanged": False}},
                              "serverInfo": {"name": SERVER_NAME, "version": _version()},
-                             "instructions": "contradish checks whether an agent's actions, updates and memory stay "
-                                             "faithful to its governing policy. Call check_actions before acting in a "
-                                             "high-stakes workflow, derive_update_impact when a rule changes, and "
-                                             "check_memory_note before saving a summary. Start with "
-                                             "list_policy_programs."})
+                             "instructions": _instructions()})
         if method == "ping":
             return _ok(mid, {})
         if method == "tools/list":
