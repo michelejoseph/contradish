@@ -38,7 +38,7 @@ contradish org demo                             # commitments between organizati
 contradish authority demo                       # authority as an object: narrows, quorum, precedence, conflict -> escalate
 contradish execute demo                         # execution receipts: authority checked where the action happens
 contradish interop demo                         # AP2 mandates and delegation receipts, read as authority and enforced
-contradish memory-bench                         # the minimal certified memory against context windows, Mem0's and Graphiti's update rules
+contradish memory-bench --cases 5               # the minimal certified memory against context windows, Mem0's and Graphiti's update rules (all 40 cases: a few minutes)
 contradish rules census                         # who wrote the rules agents follow in this repo (AGENTS.md, CLAUDE.md...), and removed guardrails
 contradish stale check FILE                     # recheck stamped decisions: stands, stale, should have asked, superseded, misrecorded
 contradish compose demo                         # what independent agents may do together: shared limits, separation of duties, laundering

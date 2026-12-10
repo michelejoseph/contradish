@@ -97,3 +97,10 @@ def test_cli(repo, capsys, tmp_path):
         cli_rules.dispatch(p.parse_args(["rules", "check", "--dir", str(d), "--base", base, "--strict"]))
     cli_rules.dispatch(p.parse_args(["rules", "codeowners", "--owner", "@ops"]))
     assert "AGENTS.md" in capsys.readouterr().out
+
+
+def test_outside_a_git_repository_says_so(tmp_path):
+    import pytest
+    from contradish import rules_guard as RG
+    with pytest.raises(RuntimeError, match="is not a git repository"):
+        RG._git(str(tmp_path), "log")

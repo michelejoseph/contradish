@@ -4,8 +4,9 @@
 Any agent that speaks MCP (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, and others) can then call
 contradish itself: before it acts, when a rule changes, and before it saves a summary.
 
-Standard library only, like the rest of contradish. Every tool is offline and deterministic: no model, no judge, no
-API key, no network.
+Standard library only, like the rest of contradish. Every tool is deterministic: no model, no judge, no API key.
+All work offline except `verify_commitment`, which by default fetches the sender's public document from
+`https://DOMAIN/.well-known/contradish.json` (pass `resolve` to use a local copy instead).
 
 ## Tools
 
@@ -17,6 +18,19 @@ API key, no network.
 | `verify_certificate` | **Someone hands you a contradish result.** | The standalone checker's verdict: `VERIFIED` or the problems. |
 | `list_policy_programs` | First, to see the built-in policies, their facts, steps and updates. | Programs: `crisis_support`, `pharmacy_refills`, `returns`. |
 | `contradish_about` | To explain what contradish is and which tool fits. | Definition, attribution, when to use each tool. |
+| `start_here` | **New to contradish.** | Two `certify_change` requests that work as they are (one refused memory write, one refused policy change), to see a certificate and its fixes. |
+| `certify_change` | **Before committing a change** to what you are told, remember or owe: a policy update, a memory write, a new event. | CERTIFIED or REFUSED: did everyone the change needed agree, and does it change exactly what they agreed to, on every future. Findings with fixes. |
+| `decide_or_ask` | **Before an action your organization's rules govern** (a refund, an approval, a release). Needs `contradish mcp --decisions FILE` (docs/APPROVAL.md). | `act` with the decision, or the fewest questions that decide it, whom to ask, and what each answer would do. |
+| `carry_check` | **After compressing** something you will act on later (a summary, a handoff, a memory entry) and before relying on it. | What the note kept or dropped of what it must carry: open conflicts silently resolved, claims without standing stated as fact (docs/CARRY.md). |
+| `seal_check` | **Before relying on a sealed summary or handoff.** | INTACT or BROKEN: nothing sealed was rewritten, removed or forged, and each chain of summaries still answers to its source (docs/SEAL.md). |
+| `verify_commitment` | **Before acting on a commitment from another organization's agent.** | ACCEPTED or the problems: the agent is the sender's, the grant is signed by someone the sender's domain lists with that authority, within limits (docs/ORG.md). |
+| `verify_execution` | **To check what a system of record actually did.** | Every execution receipt re-derived; which of an agent's reports of what it did are confirmed (docs/EXECUTION.md). |
+| `check_authority` | **Before an act that needs authority** (spending, approving, choosing between instructions). | AUTHORIZED, NOT_AUTHORIZED or CONFLICT, from signed authority statements (docs/AUTHORITY.md). |
+| `lint_policy` | **Before deploying or changing a policy.** | Every contradiction in it, each with where it bites, an example, and the question for the policy's owner. |
+| `scan_agent_authority` | **When building an agent that hears from several parties.** | What in its declaration of who may change what makes it impossible for the agent to tell rightful changes from others. |
+| `verify_standing_receipt` | **To check one automated decision about a person.** | Whether the decision honored what the person was owed, with every change since and who made it. |
+| `memory_view` | **Before acting on governed memory.** | The facts, authority and obligations in a contradish.memory/1 file or block. |
+| `memory_write` | **To change governed memory.** | The change certified first and stored only if CERTIFIED; otherwise what to do instead. |
 
 Policies can be a built-in name, a path to your own JSON policy, or the policy inline as an object.
 

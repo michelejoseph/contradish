@@ -94,6 +94,9 @@ def _git(repo: str, *args, check=True) -> str:
     r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, timeout=1800, errors="replace",
                        env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
     if check and r.returncode != 0:
+        if "not a git repository" in r.stderr:
+            raise RuntimeError(f"{os.path.abspath(repo)} is not a git repository: run this inside one, or pass "
+                               "--dir; for public repositories by name, use contradish rules study --repos FILE")
         raise RuntimeError(f"git {' '.join(args[:3])}: {r.stderr.strip()[:300]}")
     return r.stdout
 
