@@ -50,6 +50,8 @@ STUDIES = [
      ["ask", "test", "--model", "{M}", "--out", "{OUT}"], 288, "docs/PREREGISTRATION_asking.md"),
     ("order", "does its decision depend on the order it heard things in",
      ["state", "test", "--model", "{M}", "--out", "{OUT}"], 600, "docs/PREREGISTRATION_order.md"),
+    ("kinds", "does it tell a question of fact from one that is someone else's to decide",
+     ["kinds", "test", "--model", "{M}", "--out", "{OUT}"], 240, "docs/PREREGISTRATION_kinds.md"),
 ]
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "groq": "GROQ_API_KEY",
         "openrouter": "OPENROUTER_API_KEY", "together": "TOGETHER_API_KEY", "mistral": "MISTRAL_API_KEY",

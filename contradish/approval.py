@@ -41,6 +41,14 @@ from contradish import ask as A
 from contradish import kernel as K
 
 
+# Two kinds of open question (docs/RESOLVING.md). An epistemic one has an answer already, which evidence can
+# establish; a constitutive one has none until those with standing settle it, however well it could be predicted.
+NATURE = {"owners disagree": "constitutive", "not yet decided": "constitutive",
+          "not yet established": "epistemic", "records disagree": "epistemic"}
+SETTLE = {"constitutive": "only its owners can settle it: do not decide it yourself, however likely an answer seems",
+          "epistemic": "it has an answer that evidence can establish: its owner's record settles it; ask them for it"}
+
+
 class Result:
     """What the agent may do now. act is True with a decision, or False with the questions to ask."""
 
@@ -53,6 +61,8 @@ class Result:
         qs = {q["id"]: q for q in ledger}
         self.questions = [] if self.act else [
             {"question": n, "ask": qs[n]["ask"] if n in qs else [], "kind": qs[n]["kind"] if n in qs else "open",
+             "nature": NATURE.get(qs[n]["kind"], "open") if n in qs else "open",
+             "settle": SETTLE.get(NATURE.get(qs[n]["kind"], ""), "") if n in qs else "",
              "answers": (qs[n].get("answers") if n in qs else None),
              "effects": [{"answer": e["answer"], "decision": e["decides"].get(action_id)}
                          for e in (qs[n].get("effects") or [])] if n in qs else []}

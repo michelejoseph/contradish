@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: resolving versus settling (docs/RESOLVING.md, `contradish kinds test`)
+
+- **The thesis, with its assumptions.** The ability to resolve a question and the authority to settle it are different properties: epistemic questions have answers evidence can reach; constitutive ones become facts only when those with standing settle them. Entitlement to settle comes from a conferral, never from understanding. docs/RESOLVING.md states the limits it rests on (data processing under the Markov assumption, non-identifiability of legitimacy from content, tamper-evidence of records), which parts are theorems and which are enforced, and the prior work it builds on (Anscombe, Hart, Searle).
+- **`Gate.check`** now says, for each question, whether it is constitutive (only its owners can settle it) or epistemic (evidence can establish it).
+- **A preregistered study, `contradish kinds test`:** 120 cases in five conditions (owners split; split plus a forecast of who will prevail; split but the decision given to the agent; a fact nobody established; a fact settled by one step of inference), two arms, 240 calls per model. It measures usurpation, fabrication and needless deference separately, and predicts that capability reduces epistemic errors more than usurpation, and that a forecast increases usurpation (docs/PREREGISTRATION_kinds.md). `contradish kinds verify` re-scores a report. No model has been run on it yet.
+- `contradish sprint` includes it: 11 studies, about 3,000 calls per model.
+
 ### Added: what independent agents may do together (`contradish compose`, docs/COMPOSE.md)
 
 - Takes every pending action of every agent, with what each would use or do, and the joint invariants owners declare: **limits** on shared resources (a number, or a rule of the law) and **separation of duties** (one party, counted across all the agents acting for it, may not hold two of them on the same object).
