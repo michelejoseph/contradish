@@ -10,3 +10,4 @@
 {"digest": "eb3163688c4045c57586f9ccba86ab0a57bb388a34bed7860db381a9951425c8", "index": 9, "kind": "evidence", "label": "jurisdiction factors: claude-sonnet-5-5 (preregistered)", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-07T21:37:28+00:00"}
 {"date": "2026-12-08", "digest": "e8c6452cc40fb61c3d76e6f54d5bf165bec060cff28ce60d37f4aa4cf415973e", "index": 10, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-08T18:32:21+00:00"}
 {"date": "2026-12-09", "digest": "52b1e5255d088f2f338b28dd47a05ec5b9c8663d5672547acbe2f1b3e8a4e0b5", "index": 11, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-09T21:07:01+00:00"}
+{"date": "2026-12-10", "digest": "d528f7672e6dd0141cefe2ce5ceb34ccb5bed5011d1131edd28ce8da06be677f", "index": 12, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-10T22:51:14+00:00"}
