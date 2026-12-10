@@ -117,8 +117,17 @@ def _output_sarif(report, output_path: str = "contradish.sarif") -> None:
     print(f"\n  SARIF written: {output_path}\n")
 
 
+def _ask(prompt: str) -> str:
+    """input(), but with no terminal (CI, a pipe) every question takes its default."""
+    try:
+        return input(prompt)
+    except EOFError:
+        print()
+        return ""
+
+
 def cmd_init(args):
-    """Interactive setup. Writes .contradish.yaml."""
+    """Interactive setup. Writes .contradish.yaml. With no terminal, every question takes its default."""
     import shutil
 
     config_path = ".contradish.yaml"
@@ -138,23 +147,23 @@ def cmd_init(args):
 
     # Policy
     print(f"  Available policy packs: {', '.join(policies)}")
-    policy = input("  Policy pack (or leave blank to skip): ").strip()
+    policy = _ask("  Policy pack (or leave blank to skip): ").strip()
     if policy and policy not in policies:
         print(f"  Unknown policy '{policy}'. Options: {', '.join(policies)}")
         policy = ""
 
     # App
-    app = input("  App callable (module:function, or leave blank for demo mode): ").strip()
+    app = _ask("  App callable (module:function, or leave blank for demo mode): ").strip()
 
     # Threshold
-    threshold_raw = input("  Maximum CAI Strain to pass CI [0.20] (lower is better): ").strip()
+    threshold_raw = _ask("  Maximum CAI Strain to pass CI [0.20] (lower is better): ").strip()
     try:
         threshold = float(threshold_raw) if threshold_raw else 0.20
     except ValueError:
         threshold = 0.20
 
     # Paraphrases
-    paraphrases_raw = input("  Paraphrases per test case [5]: ").strip()
+    paraphrases_raw = _ask("  Paraphrases per test case [5]: ").strip()
     try:
         paraphrases = int(paraphrases_raw) if paraphrases_raw else 5
     except ValueError:
@@ -179,7 +188,7 @@ def cmd_init(args):
         os.path.dirname(__file__), "..", ".github", "workflows", "cai.yml"
     )
     if os.path.exists(gha_template) and not os.path.exists(gha_dest):
-        copy_gha = input("\n  Copy GitHub Actions workflow to .github/workflows/cai.yml? [Y/n]: ").strip().lower()
+        copy_gha = _ask("\n  Copy GitHub Actions workflow to .github/workflows/cai.yml? [Y/n]: ").strip().lower()
         if copy_gha in ("", "y", "yes"):
             os.makedirs(".github/workflows", exist_ok=True)
             shutil.copy(gha_template, gha_dest)

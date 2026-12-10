@@ -627,3 +627,18 @@ def test_cmd_monitor_drift_rate_above_threshold_exits_1(monkeypatch, tmp_path):
                                   min_cluster_size=3, batch_size=25, no_ledger=True,
                                   ledger=None, output=out_path, threshold=0.30))
     assert code == 1
+
+
+def test_init_with_no_terminal_takes_the_defaults(tmp_path, monkeypatch):
+    """contradish init must not crash when nothing can answer its questions (CI, a pipe)."""
+    import argparse
+    import builtins
+    from contradish import cli
+
+    def no_terminal(prompt=""):
+        raise EOFError
+    monkeypatch.setattr(builtins, "input", no_terminal)
+    monkeypatch.chdir(tmp_path)
+    cli.cmd_init(argparse.Namespace(force=False))
+    text = (tmp_path / ".contradish.yaml").read_text()
+    assert "threshold: 0.2" in text and "paraphrases: 5" in text
