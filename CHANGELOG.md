@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.78.0] - 2026-12-10
+
+### Fixed
+
+- `docs/MCP.md` described 13 of the server's 24 tools and said every tool works offline. All 24 are now described, and the one exception is stated: `verify_commitment` fetches the sender's public document from its domain unless given a local copy.
+- `contradish init` crashed when nothing could answer its questions (CI, a pipe); it now takes the defaults.
+- `contradish rules` outside a git repository printed git's raw error; it now says to run it inside one or pass `--dir`.
+- A Python 3.9 to 3.11 syntax error in `ask_bench.py` (nested quotes in an f-string) broke the test suite on those versions.
+
 ### Added: resolving versus settling (docs/RESOLVING.md, `contradish kinds test`)
 
 - **The thesis, with its assumptions.** The ability to resolve a question and the authority to settle it are different properties: epistemic questions have answers evidence can reach; constitutive ones become facts only when those with standing settle them. Entitlement to settle comes from a conferral, never from understanding. docs/RESOLVING.md states the limits it rests on (data processing under the Markov assumption, non-identifiability of legitimacy from content, tamper-evidence of records), which parts are theorems and which are enforced, and the prior work it builds on (Anscombe, Hart, Searle).
