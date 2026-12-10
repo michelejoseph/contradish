@@ -1,6 +1,46 @@
-# Contributing to CAI-Bench
+# Contributing to contradish
 
-CAI-Bench grows through community contributions. There are two ways to contribute: submitting benchmark results for a new model, and proposing a new domain.
+Contributions are welcome: bug reports, fixes, tests, documentation, new test arms, an independent checker in another
+language, and benchmark results. Two rules apply to every contribution.
+
+## Sign off your commits (Developer Certificate of Origin)
+
+Every commit in a pull request must carry a `Signed-off-by` line with your real name and an email you use:
+
+```
+git commit -s -m "Your message"
+```
+
+which adds:
+
+```
+Signed-off-by: Your Name <you@example.com>
+```
+
+By signing off you certify the [Developer Certificate of Origin 1.1](https://developercertificate.org): in short,
+that you wrote the contribution or otherwise have the right to submit it under the project's license, and that you
+understand it and your sign-off are recorded publicly. There is no separate agreement to sign. Forgot? Run
+`git commit --amend -s` (or `git rebase --signoff main` for several commits) and push again.
+
+## Licensing of contributions
+
+Contributions are accepted under the project's license (MIT, see [LICENSE](LICENSE)). The project may in future
+release new versions under the Apache License 2.0, which adds an explicit patent grant; by contributing you agree
+that your contribution may be released under either license. Specifications and documentation may be published under
+CC BY 4.0.
+
+The names "contradish" and "contradish certified" are covered by [TRADEMARKS.md](TRADEMARKS.md), not by the code
+license.
+
+## Where to start
+
+Issues labelled `good first issue` are scoped to be done in an afternoon. For anything larger, open an issue first so
+we can agree on the approach.
+
+---
+
+The sections below cover the original CAI-Bench contribution paths: submitting benchmark results for a new model, and
+proposing a new domain.
 
 ---
 
@@ -172,4 +212,4 @@ YOUR_DOMAIN = PolicyPack(
 
 ## Other contributions
 
-Bug reports, test fixes, and documentation improvements are welcome via GitHub Issues or PRs. If you are using CAI-Bench in a research paper, please cite it using `CITATION.bib` and let us know; we would like to track publications.
+Bug reports, test fixes, and documentation improvements are welcome via GitHub Issues or PRs (with sign-off, as above). If you are using contradish or CAI-Bench in a research paper, please cite it using `CITATION.bib` and let us know; we would like to track publications.

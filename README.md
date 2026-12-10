@@ -616,3 +616,9 @@ that reason survives. In detail: [POSITIONING.md](https://github.com/michelejose
 
 contradish is by Michele Joseph. It began as the measurement of Behavioral Update Fidelity (Joseph, 2026): whether an
 AI changes exactly when, and only as far as, what governs it changes.
+
+The code is MIT-licensed ([LICENSE](https://github.com/michelejoseph/contradish/blob/main/LICENSE)). The names
+"contradish" and "contradish certified" are covered by the
+[trademark policy](https://github.com/michelejoseph/contradish/blob/main/TRADEMARKS.md): anyone may run the tests and
+report results; only results the project verified may be called certified. Contributions need a sign-off
+([CONTRIBUTING](https://github.com/michelejoseph/contradish/blob/main/CONTRIBUTING.md)).
