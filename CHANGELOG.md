@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+
+- `contradish verify --help` treated `--help` as a file to check; it now prints the usage.
+- **An action could carry its own value for a governed rule or fact.** `ask.evaluate` (and so `Gate.check`, `decide_or_ask`, the exchange and `stale`) merged the action's situation over the governed state, so `{"amount": 200, "max_refund": 5000}` overrode the owner's limit. Such values are now set aside and reported as `laundered` (`Gate` results name them in `message()`), and the independent checkers `ask_check`, `stale_check` and `exchange_check` apply the same rule. The asking and kinds preregistrations pin `ask.py`, so both carry a dated amendment: no case in either study passes such a value, their case digests are unchanged, and no model had been run on either.
+
+### Changed
+
+- **The MCP server's opening instructions** now say what an agent should do with the tools this server was configured with: `decide_or_ask` when a decisions file is set, the exchange tools when an exchange and agent identity are set, and always `certify_change`, the checks, and `start_here` for newcomers.
+
 ## [1.78.0] - 2026-12-10
 
 ### Fixed

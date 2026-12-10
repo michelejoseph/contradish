@@ -51,6 +51,9 @@ gate.answer("restocking_fee", 10, by="policy_owner")
 gate.check("refund", {"opened": True, "days_since_delivery": 5}).decision     # "refund less 10%"
 ```
 
+A value for a rule or fact passed in the situation (`{"amount": 200, "max_refund": 5000}`) is ignored, listed in
+`r.laundered`, and named in `r.message()`: only the rule's owners can set it.
+
 ## In your framework
 
 | Framework | Page |

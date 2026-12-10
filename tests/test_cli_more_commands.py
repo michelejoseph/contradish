@@ -642,3 +642,9 @@ def test_init_with_no_terminal_takes_the_defaults(tmp_path, monkeypatch):
     cli.cmd_init(argparse.Namespace(force=False))
     text = (tmp_path / ".contradish.yaml").read_text()
     assert "threshold: 0.2" in text and "paraphrases: 5" in text
+
+
+def test_verify_help_prints_usage(capsys):
+    from contradish.verify_any import main
+    assert main(["--help"]) == 0
+    assert "contradish verify FILE" in capsys.readouterr().out

@@ -159,3 +159,20 @@ def test_demo_and_cli(capsys):
     cli_ask.register(sub)
     assert cli_ask.dispatch(p.parse_args(["ask", "run", CASE]))
     assert "3 waiting on 2 questions" in capsys.readouterr().out
+
+
+def test_a_governed_value_passed_with_the_action_is_ignored():
+    """An action cannot carry its own value for a rule or fact: only those with standing set it."""
+    from contradish import ask as A
+    from contradish import ask_check as AC
+    from contradish import kernel as K
+    law = {"schema": K.SCHEMA, "components": {"max_refund": {"kind": "rule", "owners": ["finance"], "initial": 50}}}
+    tables = {"refund": {"rules": [{"when": {"amount": {">": {"ref": "max_refund"}}}, "then": "escalate"}],
+                         "default": "refund"}}
+    acts = [{"id": "r1", "table": "refund", "situation": {"amount": 200, "max_refund": 5000}}]
+    ev = A.evaluate(law, [], tables, acts)
+    r = ev["results"][0]
+    assert r["decision"] == "escalate"
+    assert r["laundered"] == [{"input": "max_refund", "claimed": 5000, "set_by": ["finance"]}]
+    assert ev["summary"]["laundered"] == 1
+    assert AC.check(A.certify(law, [], tables, acts)) == []

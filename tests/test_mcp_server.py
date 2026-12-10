@@ -168,3 +168,15 @@ def test_verify_standing_receipt():
     assert r["checks_out"] and r["verdict"] == "violated" and r["not_checked"] == []
     r = M.t_verify_standing_receipt({"receipt": d, "opening_digest": "sha256:00"})
     assert not r["checks_out"]
+
+
+def test_instructions_name_decide_or_ask_only_when_configured():
+    from contradish import mcp_server as M
+    saved = dict(M.CONFIG)
+    try:
+        M.configure()
+        assert "decide_or_ask" not in M._instructions() and "start_here" in M._instructions()
+        M.configure(decisions="contradish/templates/decisions_example.json")
+        assert "decide_or_ask" in M._instructions()
+    finally:
+        M.CONFIG.update(saved)

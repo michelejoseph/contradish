@@ -94,9 +94,9 @@ def can_check(schema: str) -> bool:
 
 
 def main(paths: list) -> int:
-    if not paths:
+    if not paths or paths in (["-h"], ["--help"]):
         print(__doc__)
-        return 2
+        return 0 if paths else 2
     bad = 0
     for p in paths:
         try:

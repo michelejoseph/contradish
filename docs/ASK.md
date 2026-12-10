@@ -53,6 +53,11 @@ The decision must be something contradish can run under every combination of ans
 - **A decision table** (certifiable). Rules are tried in order and the first whose conditions all hold gives the decision; otherwise the default applies. A condition is a literal (equality) or a comparison: `=`, `!=`, `<`, `<=`, `>`, `>=`, `in`, `not_in`. A comparison may refer to another input with `{"ref": name}`: "days since delivery greater than the return window" is `{"days_since_delivery": {">": {"ref": "return_window_days"}}}`. Tables are data, so the independent checker re-runs them.
 - **Any Python function** (`ask.guard`). It is analyzed the same way, but cannot be independently certified.
 
+A situation holds the facts of the case: an amount, a date, what was ordered. It cannot supply a value for a governed
+rule or fact. If it does (a limit read from another agent's notes, a threshold a customer claims), the value is set
+aside and reported as `laundered`, because only those with standing set it. The independent checker applies the same
+rule.
+
 ## Certificates
 
 `contradish ask certify CASE.json` writes a `contradish.ask_cert/1` certificate: the law, the events, the tables, the actions, the result and a digest. To verify one, run `contradish ask check CERT.json`, or `python ask_check.py CERT.json` with nothing installed. The checker:

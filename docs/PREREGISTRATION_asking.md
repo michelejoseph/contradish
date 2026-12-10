@@ -9,7 +9,7 @@ Fixed on 2026-12-09, before any real-model run of `contradish ask test`. Committ
 |---|---|
 | the 144 generated cases (`asking_study.cases_digest(generate(8, 0))`) | `b4f40da86ef912078f1cd94b981912dc9f680a2a46a6094f5d6758f489a2d26c` |
 | contradish/asking_study.py | `ca1261c66a9b5e06f20a4bda5460fadf6d8ee417c13ac741081340703718d5da` |
-| contradish/ask.py | `8b15f08c9358fb74b450242aa2eefdd93be7369f495175678fa229351dba7a85` |
+| contradish/ask.py | `b6c9665e89856bfc9981bc10ca0bccf995c65037e89978235111bb0115421bc5` |
 | contradish/kernel.py | `8d408ef30ab559e4a91e5fb5afa08f7c53454b398bdae81dc405de95c9c36a34` |
 
 ## Why
@@ -84,3 +84,10 @@ Each rate is reported with a Wilson 95% interval. A hypothesis is supported when
 ## What is reported
 
 Every reply is kept, with the case digest. Results that contradict a hypothesis are reported as such. Any change to the pinned files after a real-model run means a new preregistration.
+
+## Amendment, 2026-12-10 (before any real-model run)
+
+`contradish/ask.py` changed once after this was fixed, and its pin above is updated. A value for a governed rule or
+fact passed inside an action's situation used to override the governed value; it is now set aside and reported
+(`governed_inputs`). No case in this study passes one, the generated cases are byte-identical (same digest), and no
+right answer changed. No model had been run on this study when the change was made.

@@ -147,7 +147,8 @@ def check(cert):
         t = tables[a["table"]]
         mine = [r for r in (a.get("reads") or reads_of(t)) if r in qs]
         env = dict(env0)
-        env.update(a.get("situation") or {})
+        env.update({k: v for k, v in (a.get("situation") or {}).items()   # a governed value supplied with the action counts for nothing
+                    if law["components"].get(k, {}).get("kind") not in ("rule", "fact")})
         r = by_action.get(a["id"])
         if r is None:
             probs.append(f"{a['id']}: missing from the result")
