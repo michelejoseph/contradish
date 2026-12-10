@@ -1,0 +1,198 @@
+{
+ "about": "Claims agents at an insurer (demo keys, derived from names: never use them for real). contradish responsibility trace this file",
+ "records": [
+  {
+   "at": "2026-01-01",
+   "key": "9c7f62a4184d0c30ee2d071eef1dc8213f250806cedeb1238e2a7a36763dedbe",
+   "kind": "person",
+   "name": "dana",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "c0e0fc99c1f128abe900937ac386de59a1bfb09414ee060af04699c1d681ddeec51e2cf40008e44e9d427cee73ec1331b460c16dbc138b9310bfb5df957f3f0f"
+   },
+   "type": "member"
+  },
+  {
+   "at": "2026-01-01",
+   "key": "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6",
+   "kind": "person",
+   "name": "lee",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "68529d6984ab6b4b7bdf3bd293974d76d2b031af04c811de47b07b559627e773eaadb12003d4542106fbf5452b7b80dda5b08760cd332c1b93cd647fd8d47a0c"
+   },
+   "type": "member"
+  },
+  {
+   "at": "2026-01-01",
+   "key": "b16881f5445290c635533b6a860a1670fa2b4b71f22ef6040563bae6923eb493",
+   "kind": "person",
+   "name": "sam",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "36047a9225fa59af7bd7320bce63eb258c10de9e2b6aad53720e12e847499389b22eacef14bf9e017d5ab0f547f75449fea9bb7c279094d110c9dcf304d9cf0e"
+   },
+   "type": "member"
+  },
+  {
+   "at": "2026-01-01",
+   "key": "a42acbb27114557d59d471efd76f207c3e16a1edf326cd40ecc4fe7497c80130",
+   "kind": "agent",
+   "name": "agent-claims",
+   "operator": "lee",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "0fddb74e9cc62bc25e4c3d2891431c83fb995d0ffb52ef58bc6eed42471f3894d70a54c57798d9fc2b21e938f078845cf88f1617ecefa41f74fa451c379b1f09",
+    "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6": "383dbc677329fde3fd44c08b8b0b4925467537cefc6d21d1f3aa9f3ceb229aaa5bf9bf8878ed5a2efab75ddfc886ddcd6ec9eb68f5975a8adebbf5735aa64204"
+   },
+   "type": "member"
+  },
+  {
+   "at": "2026-01-01",
+   "key": "93e9c604642291280780ae14934bc437110a26f0c79789efa3c5a26243fa99df",
+   "kind": "agent",
+   "name": "agent-triage",
+   "operator": "lee",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "6f9bac98c8d0db5a37c8c8e0096bac60dd56761b16211ab826fb1b050b5913db78a52c1a42d56b26abf58cfcbe72e5a99c3838400dd3cc4a168f0aa24f915c00",
+    "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6": "7df2faa5a7c3a37c248de56ea89f4c815ac1ba0e3000ac8db365b8c12047ffe64160326e5f33b0aa1274dd122273d36db123fd807d48fed21988f727d26e6206"
+   },
+   "type": "member"
+  },
+  {
+   "at": "2026-11-01",
+   "holders": [
+    "dana"
+   ],
+   "schema": "contradish.responsibility/1",
+   "scope": "claims",
+   "sigs": {
+    "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886": "278d93e76e6e874a7645e308cf293e448f706c0ffec6185db70bfef4793020c342934a1df193ba416ddf6efc7ddc3faa473fb60bb8858de438f973575467fd03"
+   },
+   "type": "assign"
+  },
+  {
+   "at": "2026-11-02",
+   "from": "dana",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto",
+   "sigs": {
+    "9c7f62a4184d0c30ee2d071eef1dc8213f250806cedeb1238e2a7a36763dedbe": "6f4165bb4ba47f36549ea5c86c0ebdc47295a15139b2f8369928d9a186501d9ac2e73e4346d345e0f327a813517b69f8b416295171501f552a53391c87897105"
+   },
+   "to": "lee",
+   "type": "transfer"
+  },
+  {
+   "at": "2026-11-03",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6": "0218358716bca98a43050827bb69ac059d12046aaa379c091535f03efc6727740bbc89ae416e0f424b9bdb70afeea353dda14748658d8d68c2c0e3f4b22a5802"
+   },
+   "transfer": "f6eabafa8f3f9ba32a913245eecceec1c86fda6a54045ac107753d7c4717b5ca",
+   "type": "accept"
+  },
+  {
+   "at": "2026-11-02",
+   "from": "dana",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/home",
+   "sigs": {
+    "9c7f62a4184d0c30ee2d071eef1dc8213f250806cedeb1238e2a7a36763dedbe": "0ef2ed24d4252ac375e7ab34fdba393d728b168beeaaae11ef014071bbf090ae7da8a0c6d4c6b99f95469f8e067a8809c5eee74ec2d8fbc581f833b292dd6f0e"
+   },
+   "to": "sam",
+   "type": "transfer"
+  },
+  {
+   "at": "2026-11-05",
+   "from": "lee",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto/glass",
+   "sigs": {
+    "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6": "b15710a0e9bda1a6230bd19cb09f371fe498a7f7d228b34e62bf6107b38c447a3ad57cf311cd52e1fff2bf18cff399f65078ec9bebec3fbb41b1403247a7210b"
+   },
+   "to": "agent-claims",
+   "type": "transfer"
+  },
+  {
+   "at": "2026-11-05",
+   "schema": "contradish.responsibility/1",
+   "sigs": {
+    "a42acbb27114557d59d471efd76f207c3e16a1edf326cd40ecc4fe7497c80130": "454ba51720b670c9e648659f12d3e039fc830ff03d84b6c8ccf1173437bd77d3a03bfcb29ac1e3b825e37c063a58db48de929614dfc47fc2a9a87be747d9790b"
+   },
+   "transfer": "cf923300aa148f6cf58d16d87fa0bf4d7107e634ec9048392028c3ad5f3b3a2f",
+   "type": "accept"
+  },
+  {
+   "at": "2026-11-04",
+   "from": "lee",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto",
+   "sigs": {
+    "242d7ff4181baa26d7d2b1f4a063a1a35c5739770ee6941cc2a4cb518706cca6": "1f0af3d2831232fee0b0db39cf9a540cab20ea16ee35d2af073a306c76749cdd70478a31c050de780657c0edd4e956104b1401a89df0745f5149af6e7de03b02"
+   },
+   "to": "agent-claims",
+   "type": "delegate"
+  },
+  {
+   "at": "2026-11-06",
+   "from": "agent-claims",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto",
+   "sigs": {
+    "a42acbb27114557d59d471efd76f207c3e16a1edf326cd40ecc4fe7497c80130": "40b876750b3b29df059a50e8dc65ce46b09fba9352aad071c2b469ae5cd14e403ec54ed9bfe0120b29c95bd41befe6186ac94681f832db289ca268f923a0000d"
+   },
+   "to": "agent-triage",
+   "type": "delegate"
+  },
+  {
+   "action": "pay 1,800",
+   "actor": "agent-claims",
+   "at": "2026-11-10",
+   "id": "c-101",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto",
+   "sigs": {
+    "a42acbb27114557d59d471efd76f207c3e16a1edf326cd40ecc4fe7497c80130": "b24bcbb5f8337398871d9a80735a303a0efeb8e6c58cfe608bbcc45109ef6ca191d41aeed664706776a5194f986139817011b023cc6bd6edb1f4efb68c4ec70e"
+   },
+   "type": "decision"
+  },
+  {
+   "action": "pay 4,200",
+   "actor": "agent-claims",
+   "at": "2026-11-11",
+   "id": "c-102",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/home",
+   "sigs": {
+    "a42acbb27114557d59d471efd76f207c3e16a1edf326cd40ecc4fe7497c80130": "78fb18f5701361f9e9b48bbfc8a352f037b8d23dfed1983c0016140a8e20c1221187c12be239b7e059d0c59e7358c9b1226b95e009ad1252b7b3bbd6cb5bba05"
+   },
+   "type": "decision"
+  },
+  {
+   "action": "pay 300",
+   "actor": "agent-triage",
+   "at": "2026-11-12",
+   "id": "c-103",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/auto/glass",
+   "sigs": {
+    "93e9c604642291280780ae14934bc437110a26f0c79789efa3c5a26243fa99df": "acbd31d9f479bd40587d0da11a529372737efd693e9a3a1429be4d8525782125b69049bf554144108bae815857689100d27fec86f9d1a077eb6ab41854540a0c"
+   },
+   "type": "decision"
+  },
+  {
+   "action": "deny",
+   "actor": "agent-x",
+   "at": "2026-11-12",
+   "id": "c-104",
+   "schema": "contradish.responsibility/1",
+   "scope": "claims/travel",
+   "sigs": {
+    "f6209a3dcde16cfc93b3d5013e70ebd00a96e3166e0db6145a9b6c67ad0d4a16": "cf6da78c60326f377936daa3af4506e50e9924c41951d901b0616fa20444a1420c16f008267f9022fba96eb06d12d5dda4569c42943a40cecef4e24dc4a70f08"
+   },
+   "type": "decision"
+  }
+ ],
+ "root": "0b3eaa1c55741da5e00c00bd5a7d44aace1ef56a37f34b87f1a1f8b65422b886"
+}
