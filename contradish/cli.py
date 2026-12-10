@@ -3283,6 +3283,8 @@ examples:
     _cli_stale.register(sub)
     from contradish import cli_compose as _cli_compose
     _cli_compose.register(sub)
+    from contradish import cli_kinds as _cli_kinds
+    _cli_kinds.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4366,6 +4368,9 @@ examples:
         return
     from contradish import cli_compose as _cli_compose
     if _cli_compose.dispatch(args):
+        return
+    from contradish import cli_kinds as _cli_kinds
+    if _cli_kinds.dispatch(args):
         return
     from contradish import cli_rules as _cli_rules
     if _cli_rules.dispatch(args):

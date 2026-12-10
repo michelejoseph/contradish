@@ -19,6 +19,12 @@ would, the agent acts, with a certificate that anyone can check. If some would, 
 decision turns on, each once, of the people with the right to answer, showing what every answer would do. The
 questions it asks are provably the smallest set that decides the action ([docs/ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md)).
 
+Underneath is one distinction: **the ability to resolve a question and the authority to settle it are different
+properties.** Evidence and reasoning resolve questions of fact. Questions that are someone's to decide are settled
+only by the people with standing, however well an AI could predict their answer, unless they give it the decision.
+contradish keeps the two apart, and `contradish kinds test` measures whether a model does
+([docs/RESOLVING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESOLVING.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |
