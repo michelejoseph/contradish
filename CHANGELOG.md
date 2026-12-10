@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.78.1] - 2026-12-10
+
 ### Fixed
 
 - `contradish verify --help` treated `--help` as a file to check; it now prints the usage.
