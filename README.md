@@ -75,6 +75,16 @@ the others do, holds for the owners to choose (not a race), asks, or is refused;
 contradish compose demo                        # four agents, one budget, one payment
 ```
 
+**Who answers for what an agent did?** Intelligence is becoming abundant; responsibility isn't. `contradish
+responsibility` keeps a signed record of who is responsible for what, and names the people accountable for every
+decision an agent took. Responsibility is conserved: it moves only when a person signs that they accept it, an agent
+can never hold it, and passing a decision through more agents never sheds it. Anyone can re-derive the answer from the
+signatures ([docs/RESPONSIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESPONSIBILITY.md)).
+
+```bash
+contradish responsibility demo                 # claims agents at an insurer: who answers for each decision
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

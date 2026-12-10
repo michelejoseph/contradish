@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: responsibility, conserved (`contradish responsibility`, docs/RESPONSIBILITY.md)
+
+- A signed record of who is responsible for what, and for every decision an agent or person took, the people accountable for it, with the chain that makes them so: ACCOUNTABLE, OUTSIDE (the agent acted without authority; whoever deployed it answers), ORPHANED (nobody can be named) or MISRECORDED.
+- One rule: responsibility is conserved. Delegating authority moves none; it moves only when the person receiving it signs that they accept it; an agent can never hold or accept it; and passing a decision through more agents never sheds it.
+- Records (`member`, `assign`, `transfer`, `accept`, `delegate`, `decision`) are Ed25519-signed by the party they bind. `contradish responsibility keygen` makes a key.
+- Six properties (order, no orphans, acceptance, conservation, no laundering, forgery) hold on 900 random organizations. `responsibility_check.py` re-derives every verdict and accountable person from the signatures alone, and agreed on 300 random certificates.
+- `contradish responsibility demo | trace | certify | verify | keygen | theory`.
+
 ## [1.78.1] - 2026-12-10
 
 ### Fixed

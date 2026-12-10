@@ -47,6 +47,7 @@ Try it now, no API key:
   contradish stale demo|check        recheck what agents decided when late or future events arrive
   contradish compose demo|check      what independent agents may do together: limits, duties, laundering
   contradish kinds test              does a model tell a question of fact from one that is someone else's to decide
+  contradish responsibility demo     who answers for what an agent did: responsibility moves only by acceptance
   contradish mcp --decisions FILE    a decide_or_ask tool for any agent (docs/APPROVAL.md; Python: contradish.approval)
   contradish exchange demo           the question exchange: agents ask people, across companies, signed and checkable
   contradish state demo|theory|test  governed state: what holds now, from every legitimate event, in any order
