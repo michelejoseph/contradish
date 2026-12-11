@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed: a run that measured nothing no longer passes
+
+- When every call to the app failed, `contradish --policy ...`, `contradish run` and the other scored runs printed "No CAI failures" and exited 0, so a CI gate built on them passed while testing nothing. They now print "Nothing was measured" and exit 2. A run with only some cases skipped is scored on the rest, as before, and now says how many were skipped.
+- This repository's CAI check now installs contradish from the commit under test instead of from PyPI, fails if nothing was measured or the run did not finish, and reports the CAI failures it finds in demo mode (the default model with no app and no policy, judged by a model) in the job summary and code scanning instead of failing on them. Those findings are about that model, not about contradish's code.
+
 ### Changed: the front door ends in a signed receipt anyone can check
 
 - `contradish start POLICY` now takes a policy in plain text. It writes `POLICY.policy.md` beside it, each of your sentences a numbered rule (C1, C2, ...), with what only the owner can write (the facts, and what each rule requires and when) left as notes. Nothing is guessed, so nothing binds until the owner writes it; a model may still draft it for review with `lint --model`. A second run never overwrites the file you are finishing, and a file that does not read yet stops at `read` with the reader's message, not a traceback.

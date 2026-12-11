@@ -1,15 +1,22 @@
-# CAI consistency check — contradish
+# CAI score: contradish's own command, run from this checkout, against a live model.
 #
-# Runs on every push and PR. Fails the build if CAI score drops below
-# threshold or any CAI failure is detected.
+# What this job checks about contradish, and fails on:
+#   - the code in this commit installs and runs the policy-pack command end to end against a real model;
+#   - the run actually measured something. A run in which every call to the model failed exits 2 and fails here.
+#     Before, such a run printed "No CAI failures" and passed, which is how this job stayed green while it measured
+#     nothing;
+#   - it writes valid SARIF.
 #
-# Required secrets:
-#   ANTHROPIC_API_KEY  — set in repo Settings > Secrets > Actions
-#   (or OPENAI_API_KEY if using OpenAI)
+# What it reports but does not fail on: the CAI failures it finds. In this repository there is no app (demo mode):
+# the "app" is a model with a generic one-line system prompt and no refund or pricing policy, so it invents policy
+# and contradicts itself, and an AI judge decides which answers conflict. Those findings are about that model and
+# that judge, change from run to run, and no change to contradish's code can or should make them go away, so they
+# are published (job summary, artifact, code scanning) instead of blocking merges.
 #
-# Usage:
-#   Copy this file to .github/workflows/cai.yml in your repo.
-#   Edit the policy, app, and threshold below.
+# In your own repository, test your app and gate on it: see the commented Option B below, or the GitHub Action
+# (action.yml). There the findings are about your app, and failing the build on them is the point.
+#
+# Required secret: ANTHROPIC_API_KEY (or OPENAI_API_KEY with the openai extra).
 
 name: CAI consistency check
 
@@ -17,6 +24,11 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
 
 jobs:
   cai:
@@ -30,28 +42,48 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install contradish
-        run: pip install "contradish[anthropic]"
+      - name: Install contradish from this commit
+        run: pip install ".[anthropic]"
 
-      # Option A: policy pack (no app required — tests default LLM behavior)
+      # Option A: policy pack in demo mode (no app: measures the default model)
       #
-      # --judge-votes 3 makes the judge itself more trustworthy: it casts
-      # a 2nd vote with the evidence reordered (catches judge position
-      # bias) and escalates to a 3rd only if the first two disagree, then
-      # majority-votes. A CI gate is exactly the case where you want that
-      # — see judge_confidence / judge_order_sensitive_cases in the SARIF
-      # output's properties block.
-      - name: Run CAI check (policy pack)
+      # --judge-votes 3: a second judge vote with the evidence reordered (catches judge position bias), and a third
+      # only if the first two disagree.
+      - name: Run CAI check (policy pack, demo mode)
+        id: cai
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
+          set +e
           contradish --policy ecommerce \
             --threshold 0.80 \
             --judge-votes 3 \
             --format sarif \
-            --output contradish.sarif
+            --output contradish.sarif 2>&1 | tee cai.txt
+          code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "## CAI score in demo mode (the default model, no app)"
+            echo
+            echo "These findings are about the default model and the AI judge, not this commit. They do not fail the build."
+            echo
+            echo '```'
+            grep -E "CAI FAILURE|stable \(|marginal \(|unstable \(|SKIPPED|failures found|No CAI failures|Nothing was measured|NOT MEASURED|FAIL:" cai.txt | head -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
 
-      # Option B: test your actual app (uncomment and edit)
+      - name: Keep the full output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cai-demo-mode
+          path: |
+            cai.txt
+            contradish.sarif
+          if-no-files-found: warn
+
+      # Option B: test your actual app (uncomment and edit; in your repository, gate on the result)
       # - name: Install app dependencies
       #   run: pip install -r requirements.txt
       #
@@ -66,10 +98,32 @@ jobs:
       #       --format sarif \
       #       --output contradish.sarif
 
-      # Upload SARIF so failures show as annotations on the PR diff
       - name: Upload SARIF results
-        if: always()
+        if: always() && hashFiles('contradish.sarif') != ''
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: contradish.sarif
-        continue-on-error: true  # don't fail if SARIF upload isn't available
+          category: cai-demo-mode
+        continue-on-error: true
+
+      - name: contradish ran and measured
+        env:
+          CODE: ${{ steps.cai.outputs.code }}
+        run: |
+          # 0 = no CAI failures and 1 = CAI failures found both mean contradish did its job (findings are in the
+          # summary). 2 = nothing measured. Anything else is a crash. A crash can also exit 1, so 1 counts only with
+          # the SARIF it writes at the end of a complete run.
+          case "$CODE" in
+            0|1) ;;
+            2) echo "::error::Nothing was measured: every call to the model failed (check ANTHROPIC_API_KEY)"; exit 1 ;;
+            *) echo "::error::contradish exited $CODE"; exit 1 ;;
+          esac
+          python - <<'PY'
+          import json, sys
+          try:
+              d = json.load(open("contradish.sarif"))
+          except (OSError, ValueError) as e:
+              sys.exit(f"::error::no valid SARIF ({e}): the run did not finish")
+          assert d.get("version") == "2.1.0" and d.get("runs"), "SARIF is not version 2.1.0 with a run"
+          print("contradish measured the default model; %d finding(s) reported" % len(d["runs"][0].get("results", [])))
+          PY
