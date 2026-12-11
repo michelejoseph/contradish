@@ -437,7 +437,7 @@ class Registry:
         here = os.path.dirname(os.path.abspath(__file__))
         os.makedirs(os.path.join(out, "check"), exist_ok=True)
         for name in ("registry_check.py", "log_check.py", "change_check.py", "memory_check.py",
-                     "evidence_check.py", "ed25519.py"):
+                     "evidence_check.py", "ed25519.py", "ots.py"):
             shutil.copy(os.path.join(here, name), os.path.join(out, "check", name))
             written.append("check/" + name)
         with open(os.path.join(out, "index.html"), "w", encoding="utf-8") as f:

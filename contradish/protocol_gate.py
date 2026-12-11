@@ -98,7 +98,7 @@ HOW_TO_COMPLY = {"protocol": PROTOCOL, "spec": _DOCS + "/PROTOCOL.md", "install"
                  "certify": "contradish change check REQUEST.json --out cert.json   (or the MCP tool certify_change)",
                  "log": "contradish log append LOG cert.json --receipt receipt.json",
                  "gate_files": ["protocol_gate.py", "change_check.py", "log_check.py", "ed25519.py",
-                                "evidence_check.py", "memory_check.py"]}
+                                "evidence_check.py", "memory_check.py", "ots.py"]}
 
 
 def canon(o):
