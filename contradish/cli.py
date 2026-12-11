@@ -20,6 +20,36 @@ import json
 from typing import Callable, Optional
 
 
+
+
+def _run_or_not_measured(suite, **kw):
+    """Run the suite. Calls to the app are retried and a case whose calls fail is skipped; a call to the judge that
+    fails (a bad key, no credit, a retired model) stops the run. Say so in one line and exit 2, "not measured",
+    instead of a traceback that a CI log reports as an ordinary failure."""
+    try:
+        return suite.run(**kw)
+    except KeyboardInterrupt:
+        raise
+    except Exception as e:      # noqa: BLE001  a provider's own error type; the package depends on none
+        print(f"\n  NOT MEASURED: the run stopped because a call to the model failed: {type(e).__name__}: "
+              f"{str(e)[:300]}\n", file=sys.stderr)
+        sys.exit(2)
+
+def _gate_exit(report) -> int:
+    """The exit code of a run used as a gate. A run in which no case could be scored (every call to the app failed)
+    measured nothing, so it does not pass: exit 2, the same as any other run that could not do its job. A run with
+    some cases skipped is scored on the rest, and says how many were skipped."""
+    results = getattr(report, "results", None) or []
+    skipped = len(getattr(report, "skipped", []) or [])
+    if results and skipped == len(results):
+        print(f"\n  NOT MEASURED: all {skipped} cases were skipped because every call to the app failed. "
+              "Check the API key and the model, then run again.\n", file=sys.stderr)
+        return 2
+    if skipped:
+        print(f"\n  note: {skipped} of {len(results)} cases were skipped (app errors) and are not in the score.\n",
+              file=sys.stderr)
+    return 1 if report.failed else 0
+
 def _load_callable(path: str) -> Callable:
     if ":" not in path:
         raise ValueError(
@@ -302,7 +332,8 @@ def cmd_policy(args):
         verbose=not use_json,
         judge_votes=getattr(args, "judge_votes", 1),
     )
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),
@@ -336,7 +367,7 @@ def cmd_policy(args):
             print(f"\n  FAIL: {label} {observed:.2f} exceeds threshold {threshold} (lower is better)\n")
             sys.exit(1)
 
-    sys.exit(1 if report.failed else 0)
+    sys.exit(_gate_exit(report))
 
 
 def cmd_quick(args):
@@ -469,7 +500,8 @@ def cmd_from_prompt(args):
         verbose=not use_json,
         judge_votes=getattr(args, "judge_votes", 1),
     )
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),
@@ -488,7 +520,7 @@ def cmd_from_prompt(args):
     if report_path:
         _save_report(report, report_path)
 
-    sys.exit(1 if report.failed else 0)
+    sys.exit(_gate_exit(report))
 
 
 def cmd_run(args):
@@ -503,7 +535,8 @@ def cmd_run(args):
     suite    = Suite(app=app)
     for tc in cases:
         suite.add(tc)
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),
@@ -515,7 +548,7 @@ def cmd_run(args):
     report_path = getattr(args, "report", None)
     if report_path:
         _save_report(report, report_path)
-    sys.exit(1 if report.failed else 0)
+    sys.exit(_gate_exit(report))
 
 
 def cmd_improve(args):
