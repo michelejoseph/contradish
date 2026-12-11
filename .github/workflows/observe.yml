@@ -1,0 +1,57 @@
+name: observe
+
+# Observe models now, and seal every raw reply in the public record (contradish/observe.py, docs/RECORD.md).
+# Once a model is retired it cannot be asked again, and once tests like these are public, later models are trained
+# on text that contains them; only observations made now show how models behaved before either happened.
+#
+# Setup, all from your own terminal (keys are never pasted anywhere else):
+#   gh variable set OBSERVE_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5"
+#   gh secret set ANTHROPIC_API_KEY        # and/or OPENAI_API_KEY; gh prompts for the value
+# Cost before the first run: contradish observe estimate --models "$OBSERVE_MODELS"
+# Without OBSERVE_MODELS this workflow does nothing.
+
+on:
+  schedule:
+    - cron: '41 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Observe and seal
+        env:
+          OBSERVE_MODELS: ${{ vars.OBSERVE_MODELS }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
+        run: |
+          if [ -z "$OBSERVE_MODELS" ]; then echo "::notice::OBSERVE_MODELS is not set: nothing to observe"; exit 0; fi
+          if [ -z "$CONTRADISH_RECORD_KEY" ] || [ ! -f record/seal.json ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
+          pip install -q -e . anthropic openai
+          contradish observe estimate --models "$OBSERVE_MODELS"
+          umask 077
+          printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          contradish observe run --models "$OBSERVE_MODELS" --seal record || { rm -f record/operator.key; exit 1; }
+          rm -f record/operator.key
+          python -I contradish/seal_check.py record
+      - name: Publish
+        run: |
+          if git diff --quiet -- record; then exit 0; fi
+          git config user.name "contradish record"
+          git config user.email "record@users.noreply.github.com"
+          git add record
+          git commit -m "record: observations $(date -u +%F)"
+          git pull --rebase -q
+          git push

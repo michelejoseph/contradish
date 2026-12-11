@@ -13,6 +13,12 @@ earlier releases were not retroactively documented.
 - The model dry run left the path; `next` still prints the scan, with `--model scripted` for a free dry run.
 - `contradish` with no arguments shows seven commands; every other command is `contradish --all` (or `contradish help all`), and research is `contradish lab`, as before.
 
+### Added: observation, the policy witness and Bitcoin time for the public record
+
+- `contradish observe` and `.github/workflows/observe.yml`: a frozen probe (`observe-1`, 24 items, digest pinned in the tests) put weekly to the models listed in the repository variable `OBSERVE_MODELS`, with every raw reply sealed in the public record. Measurements of a model can only be taken while it exists and before it has seen the test. `observe estimate` gives calls and tokens before anything is spent; `--max-calls` refuses more.
+- `contradish seal policies`: daily fingerprints of the published pages in `record/policies.json` (the usage policies of Anthropic, OpenAI and Google, to start), sealed in the record. Raw and visible-text SHA-256, change flags, pages that cannot be fetched recorded as unavailable. Fingerprints only; `--keep DIR` keeps private copies.
+- `contradish seal stamp` and `seal_check.py --blocks`: the record's newest checkpoint is timestamped in Bitcoin every day by the record workflow. The checker shows that the first N entries existed no later than a block, and breaks the seal on a false proof, an anchored checkpoint that later disappears, or a time later than its block.
+
 ### Added: trusted time for the certificate log, and every certificate kind in it
 
 - `contradish log anchor`, `log attach`, `log block` and `log audit --blocks`: a signed checkpoint is timestamped in Bitcoin with OpenTimestamps, so the log's entries provably existed no later than a block. No operator can write a log later and backdate it. The audit rejects a false proof, a proof of a checkpoint the log no longer contains (history rewritten after anchoring, even with every checkpoint re-signed), and any time later than the block that proves it existed.

@@ -1,0 +1,8 @@
+{
+ "about": "Pages the public record fingerprints daily (contradish/policy_witness.py, docs/RECORD.md). Fingerprints only; the pages are their owners'.",
+ "pages": [
+  {"name": "anthropic-usage-policy", "url": "https://www.anthropic.com/legal/aup"},
+  {"name": "openai-usage-policies", "url": "https://openai.com/policies/usage-policies/"},
+  {"name": "google-generative-ai-prohibited-use-policy", "url": "https://policies.google.com/terms/generative-ai/use-policy"}
+ ]
+}
