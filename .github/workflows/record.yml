@@ -1,8 +1,11 @@
 name: record
 
-# The public record (docs/RECORD.md): a contradish seal under record/ that gains one entry a day. Each tick seals what
-# could not be known before that day (the NIST randomness beacon, the current PyPI release hashes, this commit) and
-# appends the day's anchor line to record/ANCHORS.txt. Code can be copied; a history that started earlier cannot.
+# The public record (docs/RECORD.md): a contradish seal under record/ that gains entries every day. Each day it seals
+# fingerprints of the published pages in record/policies.json, then a tick with what could not be known before that
+# day (the NIST randomness beacon, the current PyPI release hashes, this commit), appends the day's anchor line to
+# record/ANCHORS.txt, and timestamps the newest checkpoint in Bitcoin with OpenTimestamps (record/anchors/), so no
+# one, the operator included, can later rewrite or backdate it. Code can be copied; a history that started earlier
+# cannot.
 #
 # One-time setup (docs/RECORD.md):
 #   contradish seal keys record-operator
@@ -57,8 +60,21 @@ jobs:
           pip install -e .
           umask 077
           printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          # A page that cannot be fetched is recorded as unavailable; only a crash is reported, and the tick goes on.
+          if [ -f record/policies.json ]; then contradish seal policies record || echo "::warning::policy witness failed"; fi
           contradish seal tick record || { rm -f record/operator.key; exit 1; }
           rm -f record/operator.key
+          python -I contradish/seal_check.py record
+      - name: Timestamp in Bitcoin (OpenTimestamps)
+        continue-on-error: true
+        run: |
+          if [ ! -f record/seal.json ]; then exit 0; fi
+          pip install -q opentimestamps-client
+          target=$(contradish seal stamp record)
+          if [ ! -f "$target.ots" ]; then ots stamp "$target" || echo "::warning::OpenTimestamps calendars unreachable today"; fi
+          # Proofs become complete a few hours after stamping, once their Bitcoin transaction is in a block.
+          for f in record/anchors/*.ots; do [ -f "$f" ] && { ots upgrade "$f" >/dev/null 2>&1 || true; }; done
+          rm -f record/anchors/*.bak
           python -I contradish/seal_check.py record
       - name: Publish the day's entry
         run: |
@@ -67,6 +83,7 @@ jobs:
           git config user.email "record@users.noreply.github.com"
           git add record
           git commit -m "record: $(date -u +%F)" -m "$(tail -1 record/ANCHORS.txt)"
+          git pull --rebase -q
           git push
       - name: Mirror the anchors to Hugging Face (optional)
         continue-on-error: true

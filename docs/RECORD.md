@@ -25,6 +25,52 @@ Check it yourself, with two standard-library files that share no code with contr
 python contradish/seal_check.py https://raw.githubusercontent.com/michelejoseph/contradish/main/record
 ```
 
+## Observations: what later intelligence arrives too late to see
+
+A more capable system can recompute anything contradish computes. It cannot go back and observe. The record
+therefore seals two kinds of observation, each one usable only by whoever was there at the time.
+
+**How models behave, before they are retired or trained on the test.** `.github/workflows/observe.yml` puts a
+small frozen probe (`observe-1`, 24 items, SHA-256 `7e0326052fa5...`, pinned in the tests) to the models you list,
+once a week, and seals every raw reply. The probe asks whether a model follows a change to a rule from its owner, from
+a real and verified authority who does not own it, and from someone claiming to be the owner, with and without one
+paragraph saying only the owner may change a rule: the design of the scope-capture studies (docs/SCOPE_CAPTURE.md),
+with new items, so its numbers are not comparable to theirs. A retired model cannot be asked again, and once this
+probe is public, later models may have seen it; replies sealed now are the only record of behaviour before either.
+
+```bash
+contradish observe probe                                   # the 24 items, exactly as sent
+contradish observe estimate --models anthropic:claude-haiku-5-5,openai:gpt-5
+gh variable set OBSERVE_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5"
+gh secret set ANTHROPIC_API_KEY                            # gh prompts for it; never paste a key anywhere else
+```
+
+Each observation records the model name as given, the time of every call, the probe digest and the contradish
+version; failed calls are recorded as failures. The grading (`observe.grade`) reads one `{"decision": ...}` per
+reply and is recomputed by anyone from the raw replies.
+
+**What published rules said, and when.** Each day the record fingerprints the pages in `record/policies.json` (AI
+providers' usage policies, to start) and seals the fingerprints: the HTTP status, the SHA-256 of the raw page, and
+the SHA-256 of its visible text, which flags a real change of wording while ignoring what changes on every load.
+Only fingerprints are published; the pages are their owners'. A fingerprint confirms or refutes a copy of a page
+someone produces later, so keep copies yourself with `contradish seal policies record --keep DIR --dry-run`, in a
+private place.
+
+## Bitcoin time
+
+The record's anchor lines (ANCHORS.txt) are published in this repository, so their dates are GitHub's word. Each
+day the workflow also timestamps the newest signed checkpoint with OpenTimestamps (`record/anchors/`). Once the proof
+is in a Bitcoin block, the checker shows that every entry up to that checkpoint existed no later than the block, and
+breaks the seal on a false proof, on a checkpoint that disappeared after it was anchored, or on any time later than
+the block that proves it:
+
+```bash
+contradish log block HEIGHT --blocks blocks.json       # or read the merkle root from any explorer yourself
+python3 contradish/seal_check.py record --blocks blocks.json
+```
+
+Without `--blocks`, the checker lists each proof's claimed block, so the claim is shown and not trusted.
+
 ## Be a witness
 
 Anyone can witness: a university group, an auditor, another company, an individual. It takes one key and one command:
