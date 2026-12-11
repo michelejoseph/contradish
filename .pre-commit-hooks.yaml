@@ -12,3 +12,13 @@
   pass_filenames: false
   files: \.json$
   require_serial: true
+
+# Ask before an agent removes a guardrail from the rules it follows (docs/HOOKS.md):
+#       hooks:
+#         - id: contradish-rules
+- id: contradish-rules
+  name: contradish rules (no guardrail removed from AGENTS.md, CLAUDE.md and other agent rules)
+  description: Fails when a staged change removes a line that forbids something or requires asking first from a file of rules coding agents follow. No model, no network.
+  entry: contradish hook pre-commit
+  language: python
+  files: (^|/)(AGENTS\.md|AGENT\.md|CLAUDE\.md|CLAUDE\.local\.md|GEMINI\.md|\.cursorrules|\.windsurfrules|\.clinerules|copilot-instructions\.md|SKILL\.md)$|^\.(cursor/rules|windsurf/rules|github/instructions|claude/(agents|skills|commands|rules)|codex|gemini|clinerules)/

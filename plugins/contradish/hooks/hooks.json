@@ -1,0 +1,17 @@
+{
+  "description": "contradish: ask the person before the agent removes a guardrail from the rules it follows (AGENTS.md, CLAUDE.md, Cursor and Copilot rules, skills). Deterministic, no model, no network after install. docs/HOOKS.md",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uvx contradish hook claude-code 2>/dev/null || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

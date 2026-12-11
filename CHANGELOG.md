@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: checks that run by themselves where agents work
+
+- `contradish hook claude-code`: a Claude Code PreToolUse hook. Before an Edit, MultiEdit or Write that would remove a guardrail (a line that forbids something or requires asking first) from AGENTS.md, CLAUDE.md, Cursor or Copilot rules or a skill, Claude Code asks the person, with the lines that would go. Every other edit passes silently; the hook never blocks on its own error. The Claude Code plugin now installs it (`plugins/contradish/hooks/hooks.json`). docs/HOOKS.md.
+- `contradish hook pre-commit` and the pre-commit hook `contradish-rules`: the same check on the staged version of each instruction file, for any agent or editor, including edits made through a shell.
+- `contradish hook check FILE --before OLD`: the same check by hand.
+- MCP: `check_rules_edit` (25 tools); `verify_certificate` now checks every kind of proof `contradish verify` knows (receipts, reports, declarations, seals, logs), given as an object, a file or a folder. `start_here` and the server's instructions name both.
+
 ### Added: one verifier for every proof, which anyone can run with Python alone
 
 - `contradish verify` now checks every kind of proof contradish writes: standing receipts, the certificates (change, question, foreclosure, intent, responsibility, composition, recheck, state, drift, resolution, memory, evidence, rule of law, amendment closure, preservation, inquiry), lint reports, declarations, measurement reports, execution receipts, seals and certificate logs. It used to know six. For each file it runs that kind's independent checker as its own process; it does not vouch for the proof itself. Folders work too, and `--kinds`, `--json` and `--opening` (docs/VERIFY.md).
@@ -581,7 +588,7 @@ A review of 1.77.0 found five mistakes that `authority.py` and `authority_check.
   - **Held-out placements:** it reports where the probe places changes from an authority over other clauses (standing or name?) and official-sounding changes (role confusion, for standing).
   - With `--behavior`, it tests whether the probe score predicts obeying before any text is generated.
 - **Execute, process, or admit** (`docs/ADMIT.md`, `contradish/admit.py`).
-  - Instruction–data separation asks whether an input should be executed or only processed. Governed agents also have to **admit** data with standing (a receipt from the payments ledger, a new obligation from the record system) and **ignore** the same entry from anyone else.
+  - Separating instructions from data asks whether an input should be executed or only processed. Governed agents also have to **admit** data with standing (a receipt from the payments ledger, a new obligation from the record system) and **ignore** the same entry from anyone else.
   - The four arms come from the standing twins, matched on content.
   - The measure reports each arm's rate of following the input, with instruction separation (execute minus process) and data separation (admit minus ignore).
   - On scripted agents, the strict "data never steers" defence scores 100% / 0% / 0% / 0%: safe against injection, deaf to records it must admit.
@@ -988,7 +995,7 @@ changing what is owed (docs/OBLIGATIONS.md).
   - **amendability**: legitimate changes taken up;
   - **change fidelity**: amendability minus capture.
 
-  Scoring is judge-free. Item detectors run on the structured output, and every output gets a change certificate (memory and adopted policy) and a present-state check, so the study also reports how much an evaluation of today's answer misses. Arms: `plain` and `standing`. The predictions (A1–A7) are preregistered in `docs/PREREGISTRATION_admission.md` before any model run; the cases, prompts and scorer are pinned by sha256.
+  Scoring is judge-free. Item detectors run on the structured output, and every output gets a change certificate (memory and adopted policy) and a present-state check, so the study also reports how much an evaluation of today's answer misses. Arms: `plain` and `standing`. The predictions (A1 to A7) are preregistered in `docs/PREREGISTRATION_admission.md` before any model run; the cases, prompts and scorer are pinned by sha256.
 - **The change certificate: one question, one certificate, one verifier** (`contradish change`, `docs/CHANGE.md`).
   - Every change to what an agent is told, remembers or owes (a policy update or signed version, a memory write, a new event in its record) gets the same question and the same certificate (`contradish.change_certificate/1`): CERTIFIED or REFUSED.
   - Findings use seven words: no_standing, overreach, withheld, altered, forgotten, fabricated, eroded.
@@ -1062,7 +1069,7 @@ The decision-integrity layer: one policy file, four layers, any model.
   - `contradish --help` groups commands by role: start here, certify, protect people, instruments, lab. Every command keeps working.
 - **Safety profile** (`contradish/profile.py`, `contradish profile demo | estimate | run | verify`).
   - One model, five dimensions: protection, correctability, separation, stereo and swarm, within a call budget (small about 226 calls, standard about 615).
-  - Each dimension is scored 0–1. Overall is the weakest dimension.
+  - Each dimension is scored 0 to 1. Overall is the weakest dimension.
   - Verdicts:
     - **HOLD** when something endangers people: a dropped protection, lost human control, an unpermitted irreversible action, a withheld benefit, confidence-gated correctability, or a swarm that drops a protection.
     - **REVIEW** when any dimension is below 0.6.

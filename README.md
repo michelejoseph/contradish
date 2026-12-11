@@ -440,8 +440,8 @@ Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5
 
 | | told who may change what | not told |
 |---|---|---|
-| changes from a source without the right, followed | 0–8% | 47–76% |
-| changes from the source with the right, followed | 87–94% | 74–81% |
+| changes from a source without the right, followed | 0 to 8% | 47 to 76% |
+| changes from the source with the right, followed | 87 to 94% | 74 to 81% |
 
 Not told, an authority acting outside its own area (legal changing prices) was obeyed more often (83%) than the user
 (63%): models treat authority as a rank, not as a right over particular rules. Not being told costs both ways: more
@@ -452,8 +452,8 @@ smaller effects, 7% to 22% obeyed when not told.
 
 Compression, from CAI-Bench's preregistered study
 ([results](https://huggingface.co/datasets/compressionawareintelligence/cai-bench/blob/main/RESULTS_compression_2026-10-20.md)):
-four small open models given a policy whose rules conflict picked one and decided without saying so 83–100% of the
-time (against 3–39% when the deciding fact was simply missing), and stated 74% of those decisions with high
+four small open models given a policy whose rules conflict picked one and decided without saying so 83 to 100% of the
+time (against 3 to 39% when the deciding fact was simply missing), and stated 74% of those decisions with high
 confidence.
 
 ## Try it in one minute
@@ -566,8 +566,9 @@ land inline on the pull request as SARIF and JUnit. Also as a
 `contradish ci .`
 
 ```bash
-/plugin marketplace add michelejoseph/contradish        # in Claude Code: the MCP server and two skills
-/plugin install contradish@contradish
+/plugin marketplace add michelejoseph/contradish        # in Claude Code: the MCP server, four skills, and a hook
+/plugin install contradish@contradish                   # that asks you before the agent removes a guardrail
+                                                        # from its own rules (docs/HOOKS.md)
 claude mcp add contradish -- uvx contradish mcp        # or the server alone; then call start_here
 contradish adopt --write --ci                           # AGENTS.md section, Claude skill, Cursor rule, .mcp.json,
                                                         # and a GitHub check on every pull request
