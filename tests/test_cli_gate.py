@@ -30,3 +30,20 @@ def test_some_skipped_is_scored_on_the_rest_and_says_so(capsys):
 
 def test_a_clean_run_passes():
     assert _gate_exit(Report(results=[_r("a"), _r("b")])) == 0
+
+
+def test_a_failed_judge_call_is_not_measured_not_a_crash(capsys):
+    import pytest
+    from contradish.cli import _run_or_not_measured
+
+    class BadRequestError(Exception):
+        pass
+
+    class S:
+        def run(self, **kw):
+            raise BadRequestError("400 Your credit balance is too low")
+
+    with pytest.raises(SystemExit) as e:
+        _run_or_not_measured(S(), paraphrases=1)
+    assert e.value.code == 2
+    assert "NOT MEASURED" in capsys.readouterr().err

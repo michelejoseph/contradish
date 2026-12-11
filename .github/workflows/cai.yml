@@ -2,7 +2,8 @@
 #
 # What this job checks about contradish, and fails on:
 #   - the code in this commit installs and runs the policy-pack command end to end against a real model;
-#   - the run actually measured something. A run in which every call to the model failed exits 2 and fails here.
+#   - the run actually measured something. A run in which every call to the model failed, or the judge could not
+#     be reached (a bad key, no API credit), exits 2 and fails here.
 #     Before, such a run printed "No CAI failures" and passed, which is how this job stayed green while it measured
 #     nothing;
 #   - it writes valid SARIF.
@@ -115,7 +116,7 @@ jobs:
           # the SARIF it writes at the end of a complete run.
           case "$CODE" in
             0|1) ;;
-            2) echo "::error::Nothing was measured: every call to the model failed (check ANTHROPIC_API_KEY)"; exit 1 ;;
+            2) echo "::error::Nothing was measured: calls to the model failed (check the ANTHROPIC_API_KEY secret and the account's API credit; the reason is in the step above)"; exit 1 ;;
             *) echo "::error::contradish exited $CODE"; exit 1 ;;
           esac
           python - <<'PY'

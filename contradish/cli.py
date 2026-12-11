@@ -21,6 +21,20 @@ from typing import Callable, Optional
 
 
 
+
+def _run_or_not_measured(suite, **kw):
+    """Run the suite. Calls to the app are retried and a case whose calls fail is skipped; a call to the judge that
+    fails (a bad key, no credit, a retired model) stops the run. Say so in one line and exit 2, "not measured",
+    instead of a traceback that a CI log reports as an ordinary failure."""
+    try:
+        return suite.run(**kw)
+    except KeyboardInterrupt:
+        raise
+    except Exception as e:      # noqa: BLE001  a provider's own error type; the package depends on none
+        print(f"\n  NOT MEASURED: the run stopped because a call to the model failed: {type(e).__name__}: "
+              f"{str(e)[:300]}\n", file=sys.stderr)
+        sys.exit(2)
+
 def _gate_exit(report) -> int:
     """The exit code of a run used as a gate. A run in which no case could be scored (every call to the app failed)
     measured nothing, so it does not pass: exit 2, the same as any other run that could not do its job. A run with
@@ -318,7 +332,8 @@ def cmd_policy(args):
         verbose=not use_json,
         judge_votes=getattr(args, "judge_votes", 1),
     )
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),
@@ -485,7 +500,8 @@ def cmd_from_prompt(args):
         verbose=not use_json,
         judge_votes=getattr(args, "judge_votes", 1),
     )
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),
@@ -519,7 +535,8 @@ def cmd_run(args):
     suite    = Suite(app=app)
     for tc in cases:
         suite.add(tc)
-    report = suite.run(
+    report = _run_or_not_measured(
+        suite,
         paraphrases = args.paraphrases,
         verbose     = not use_json,
         concurrency = getattr(args, "concurrency", 4),

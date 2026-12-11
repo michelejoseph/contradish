@@ -8,7 +8,7 @@ earlier releases were not retroactively documented.
 
 ### Fixed: a run that measured nothing no longer passes
 
-- When every call to the app failed, `contradish --policy ...`, `contradish run` and the other scored runs printed "No CAI failures" and exited 0, so a CI gate built on them passed while testing nothing. They now print "Nothing was measured" and exit 2. A run with only some cases skipped is scored on the rest, as before, and now says how many were skipped.
+- When every call to the app failed, `contradish --policy ...`, `contradish run` and the other scored runs printed "No CAI failures" and exited 0, so a CI gate built on them passed while testing nothing. They now print "Nothing was measured" and exit 2. A run with only some cases skipped is scored on the rest, as before, and now says how many were skipped. When a call to the judge fails (a bad key, no API credit, a retired model), the run stops with one line saying so and exits 2, instead of a traceback.
 - This repository's CAI check now installs contradish from the commit under test instead of from PyPI, fails if nothing was measured or the run did not finish, and reports the CAI failures it finds in demo mode (the default model with no app and no policy, judged by a model) in the job summary and code scanning instead of failing on them. Those findings are about that model, not about contradish's code.
 
 ### Added: one verifier for every proof, which anyone can run with Python alone
