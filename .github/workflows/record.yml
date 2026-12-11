@@ -62,6 +62,8 @@ jobs:
           printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
           # A page that cannot be fetched is recorded as unavailable; only a crash is reported, and the tick goes on.
           if [ -f record/policies.json ]; then contradish seal policies record || echo "::warning::policy witness failed"; fi
+          # Cosignatures that listed witnesses publish (record/witnesses.json); each is checked before it is added.
+          contradish seal gather record || echo "::warning::collecting witness cosignatures failed"
           contradish seal tick record || { rm -f record/operator.key; exit 1; }
           rm -f record/operator.key
           python -I contradish/seal_check.py record
