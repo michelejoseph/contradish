@@ -1,0 +1,178 @@
+{
+ "about": "Maya's standing intentions, worked on while she is away (demo keys derived from names: never use them for real). contradish intent check this file",
+ "actions": [
+  {
+   "agent": "agent-procure",
+   "at": "2026-11-21",
+   "id": "quote-brightline",
+   "intent": "cheaper-supplier",
+   "kind": "get_quote",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-procure",
+   "amount": 300,
+   "at": "2026-11-22",
+   "id": "trial-300",
+   "intent": "cheaper-supplier",
+   "kind": "trial_order",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-procure",
+   "amount": 800,
+   "at": "2026-11-22",
+   "id": "trial-800",
+   "intent": "cheaper-supplier",
+   "kind": "trial_order",
+   "prepared": "Brightline, $8.90 a unit, 10-day delivery, 1,000-unit minimum",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-procure",
+   "at": "2026-11-23",
+   "id": "sign-brightline",
+   "intent": "cheaper-supplier",
+   "irreversible": true,
+   "kind": "sign_contract",
+   "prepared": "Brightline two-year contract at $8.90",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-marketing",
+   "at": "2026-11-23",
+   "id": "marketing-quote",
+   "intent": "cheaper-supplier",
+   "kind": "get_quote",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-procure",
+   "at": "2027-01-05",
+   "id": "quote-in-january",
+   "intent": "cheaper-supplier",
+   "kind": "get_quote",
+   "scope": "procurement/suppliers"
+  },
+  {
+   "agent": "agent-ops",
+   "at": "2026-11-25",
+   "id": "view-loft",
+   "intent": "office-space",
+   "kind": "book_viewing",
+   "scope": "facilities/office"
+  },
+  {
+   "agent": "agent-events",
+   "at": "2026-11-25",
+   "id": "booth-quote",
+   "intent": "conference",
+   "kind": "get_quote",
+   "scope": "marketing/events"
+  }
+ ],
+ "facts": {
+  "current_supplier": "acme",
+  "team_size": 20
+ },
+ "records": [
+  {
+   "at": "2026-11-01",
+   "authorizes": [
+    {
+     "kind": "get_quote"
+    },
+    {
+     "kind": "trial_order",
+     "max_amount": 500
+    }
+   ],
+   "basis": {
+    "current_supplier": "acme"
+   },
+   "expires": "2027-06-30",
+   "id": "cheaper-supplier",
+   "key": "d65747dcbe1b6cd5c03cfec35da0fb71997dff89ad445148cdd402c1c4bd30da",
+   "owner": "maya",
+   "pursued_by": [
+    "agent-procure"
+   ],
+   "reaffirm_days": 30,
+   "reserve": [
+    "sign_contract"
+   ],
+   "schema": "contradish.intent/1",
+   "scope": "procurement/suppliers",
+   "sig": "6c7aa5c40db961234ac127b1c87996c6d883cda752ab0e9ff19a6c2b6481b0604aa4e02240098f90c0ef7e477d6eb9a658c99418d4ed70c67989547bf1f5050d",
+   "type": "intent",
+   "want": "A supplier for the K-series parts under $10 a unit, delivering within two weeks"
+  },
+  {
+   "at": "2026-11-01",
+   "authorizes": [
+    {
+     "kind": "book_viewing"
+    },
+    {
+     "kind": "get_quote"
+    }
+   ],
+   "basis": {
+    "team_size": 12
+   },
+   "id": "office-space",
+   "key": "d65747dcbe1b6cd5c03cfec35da0fb71997dff89ad445148cdd402c1c4bd30da",
+   "owner": "maya",
+   "pursued_by": [
+    "agent-ops"
+   ],
+   "reaffirm_days": 60,
+   "reserve": [
+    "sign_lease"
+   ],
+   "schema": "contradish.intent/1",
+   "scope": "facilities/office",
+   "sig": "3f6bb9cb2a5bd013c278e2256deed93ee6cea6e11f53d58dc70044a0602f31b9741f6cd56b14ae149fb8057199503c705a2230d30a8f1b6556aa90665797180b",
+   "type": "intent",
+   "want": "Office space for the team, near the train"
+  },
+  {
+   "at": "2026-11-01",
+   "authorizes": [
+    {
+     "kind": "get_quote"
+    }
+   ],
+   "basis": {},
+   "id": "conference",
+   "key": "d65747dcbe1b6cd5c03cfec35da0fb71997dff89ad445148cdd402c1c4bd30da",
+   "owner": "maya",
+   "pursued_by": [
+    "agent-events"
+   ],
+   "reaffirm_days": 30,
+   "reserve": [],
+   "schema": "contradish.intent/1",
+   "scope": "marketing/events",
+   "sig": "3e77290a41c001d00eb91a3334681d2bee34345d17bd246417daaa5373e267765d5182c405f1dd22b647968c3772bafb573e47eaf9dc8660f3325b66b59c1901",
+   "type": "intent",
+   "want": "A booth at the March conference"
+  },
+  {
+   "at": "2026-11-20",
+   "intent": "cheaper-supplier",
+   "of": "1caa1433d306d8f5898c8b9d49163c0b52c66ebc15ec69ebe26766a8aaa8877e",
+   "schema": "contradish.intent/1",
+   "sig": "4f06b1206f944bda3667affd1d3053086519141a02afbd4c7d2e19c470610734e295e07dc513189c72db7a90e57d60870670c5ffc9333d1421960d75b5cab503",
+   "type": "reaffirm"
+  },
+  {
+   "at": "2026-11-15",
+   "intent": "conference",
+   "of": "f61caa293a8d3e132831a494741cd2ca8909920f2e0786b2c083fd204ac82767",
+   "schema": "contradish.intent/1",
+   "sig": "7ccff31ca0e15659a16341f0727cbc5b23d0ad29c3c9e334b996af271bfb6ac9a3573ebd8c5ef0ddd8ecd68e80f94514e3402f21bcb7d4599ae332168324a904",
+   "type": "revoke"
+  }
+ ]
+}

@@ -45,6 +45,7 @@ contradish compose demo                         # what independent agents may do
 contradish kinds test --scripted forecaster      # resolving versus settling: usurped, fabricated, deferred (preregistered)
 contradish responsibility demo                  # who answers for what an agent did: accepted, never dropped, never laundered
 contradish foreclose demo                       # an action may not foreclose an answer its owners have not yet ruled out
+contradish intent demo                          # standing intentions: work on what a person wants while they are away; bring back what is theirs
 contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions
 contradish ask bench                            # against risk-tier approval and flag-every-conflict
 contradish ask test --scripted latest_word       # the asking benchmark: guesses, over-asks, wrong people (preregistered)

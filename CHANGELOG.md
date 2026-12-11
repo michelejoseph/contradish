@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: standing intentions (`contradish intent`, docs/INTENT.md)
+
+- What you want keeps working while you're away, and comes back to you for what only you can do. An intention, signed by its owner, says what they want, its scope, which agents pursue it, what they may do without asking (kinds and limits), what is always reserved, the facts it rests on, how long it stays fresh without reaffirmation, and when it expires.
+- Each action an agent proposes: GO (authorized and fresh; the owner is named responsible), BRING (needs the owner, with what the agent prepared), STALE (lapsed, or a fact it rested on changed) or NO (no valid intention covers it).
+- From the terminal: `contradish intent new | reaffirm | revoke` sign records with your own key; `check | certify | verify | demo | theory`.
+- Six properties hold on 1,800 random worlds; `intent_check.py` re-derives every verdict from the signed intentions and agreed on 500 random certificates.
+
 ### Added: foreclosure (`contradish foreclose`, docs/FORECLOSE.md)
 
 - An action may not foreclose an answer that its rightful owners have not yet ruled out. Actions declare what they would make irreversible (`commits` an answer, or `excludes` answers) for questions someone decides; reversible actions declare nothing and keep their speed.
