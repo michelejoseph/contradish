@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: witnesses that run by themselves
+
+- `contradish seal witness-setup DIR` makes a git repository a witness of the public record: its own copy of the standard-library checker, a daily workflow, and a published folder of what it checked and cosigned. Each run refuses a record that rewrote or cut anything the witness saw, or whose operator key changed, and with `--peer` proves a split view (two signed histories of one size). The witness runs code it holds, so a later contradish release cannot change what it checks (`seal_monitor.py`, docs/RECORD.md).
+- `contradish seal gather DIR` collects the cosignatures that witnesses listed in `DIR/witnesses.json` publish, adding only those that verify and sign a checkpoint the record issued. The daily record tick runs it, so a witness never has to send anything.
+- The public record now has `record/witnesses.json`, empty until the first independent witness is listed.
+
 ### Added: one verifier for every proof, which anyone can run with Python alone
 
 - `contradish verify` now checks every kind of proof contradish writes: standing receipts, the certificates (change, question, foreclosure, intent, responsibility, composition, recheck, state, drift, resolution, memory, evidence, rule of law, amendment closure, preservation, inquiry), lint reports, declarations, measurement reports, execution receipts, seals and certificate logs. It used to know six. For each file it runs that kind's independent checker as its own process; it does not vouch for the proof itself. Folders work too, and `--kinds`, `--json` and `--opening` (docs/VERIFY.md).
