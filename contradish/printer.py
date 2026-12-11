@@ -89,6 +89,17 @@ def print_report(report) -> None:
               f"SKIPPED -- {result.n_errors}/{len(result.outputs)} app calls "
               f"failed, not scored{_RESET}")
 
+    # ── Nothing measured: every case failed to run ───────────────────
+    if total and skipped == total:
+        print(f"{_BOLD}Nothing was measured.{_RESET}  "
+              f"{_GRAY}All {total} rule{'s' if total != 1 else ''} skipped: every call to the app failed, so no "
+              f"answer was scored. This is not a pass.{_RESET}")
+        print()
+        for result in report.results:
+            _print_skipped_line(result)
+        print()
+        return
+
     # ── All clean ─────────────────────────────────────────────────────
     if failed == 0:
         scored = total - skipped
