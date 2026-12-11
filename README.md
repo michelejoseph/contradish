@@ -29,6 +29,11 @@ The foundation, in one place: a definition of legitimate action under distribute
 non-foreclosure, attribution), the results proved for it, and the prior work it builds on
 ([docs/FOUNDATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/FOUNDATION.md)).
 
+Every certificate can go into a public, append-only log, anchored in Bitcoin, so anyone can later prove what
+was authorized and that it existed no later than a given block; no one, the operator included, can write the
+record afterwards and backdate it (`contradish log anchor`;
+[docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |

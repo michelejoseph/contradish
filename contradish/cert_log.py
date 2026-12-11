@@ -195,8 +195,12 @@ class CertLog:
 
     # -- writing ---------------------------------------------------------------
     def append(self, cert: dict, subject: Optional[str] = None, publish: bool = True) -> dict:
-        """Log one change certificate and return its receipt. The certificate must be intact (its digest
-        matches), and its subject, if it names an agent, must be the subject it is logged under."""
+        """Log one certificate and return its receipt. A change certificate must be intact (its digest
+        matches), and its subject, if it names an agent, must be the subject it is logged under. Any other
+        contradish certificate (KINDS) is logged as an attestation: the leaf commits to the SHA-256 of the
+        whole certificate, and an audit re-derives it with that kind's own standalone checker."""
+        if cert.get("schema") in KINDS:
+            return self._append_attestation(cert, subject, publish)
         from contradish import change_check
         body = {k: v for k, v in cert.items() if k != "digest"}
         if cert.get("digest") != change_check.sha(body):
@@ -222,6 +226,72 @@ class CertLog:
         self._hashes.append(leaf_hash(leaf))
         cp = self.checkpoint()
         return self.receipt(leaf["index"], cp)
+
+    def _append_attestation(self, cert: dict, subject: Optional[str], publish: bool) -> dict:
+        kind = KINDS[cert["schema"]]
+        problems = _kind_problems(kind, cert)
+        if problems:
+            raise ValueError(f"the {kind} certificate does not re-derive: {'; '.join(problems[:2])}")
+        if not subject:
+            raise ValueError("a subject (the agent or the system the certificate is about) is required")
+        digest = sha(cert)
+        prev = self.head(subject)
+        leaf = {"schema": SCHEMA + "/leaf", "index": self.size, "subject": subject,
+                "seq": (prev["seq"] + 1) if prev else 0,
+                "prev": leaf_hash(prev).hex() if prev else None,
+                "kind": kind, "cert_digest": digest, "verdict": None, "layer": None, "state": None,
+                "logged_at": self.clock()}
+        with open(os.path.join(self.path, "entries.jsonl"), "a", encoding="utf-8") as f:
+            f.write(json.dumps(leaf, sort_keys=True) + "\n")
+        if publish:
+            with open(os.path.join(self.path, "certs", digest + ".json"), "w", encoding="utf-8") as f:
+                json.dump(cert, f)
+        self.entries.append(leaf)
+        self._hashes.append(leaf_hash(leaf))
+        return self.receipt(leaf["index"], self.checkpoint())
+
+    # -- trusted time ------------------------------------------------------------
+    def anchor_target(self, size: Optional[int] = None) -> str:
+        """Write the exact bytes of a signed checkpoint (the newest, or the newest of `size`) to
+        anchors/SIZE-DIGEST.checkpoint and return the path. Timestamp that file with OpenTimestamps
+        (`ots stamp FILE`); once the proof is in a Bitcoin block (`ots upgrade FILE.ots`), attach it."""
+        cps = [c for c in self.checkpoints if size is None or c["size"] == size]
+        if not cps:
+            raise ValueError(f"no checkpoint of size {size}" if size is not None else "the log has no checkpoint")
+        cp = cps[-1]
+        data = canon(cp)
+        d = hashlib.sha256(data).hexdigest()
+        os.makedirs(os.path.join(self.path, "anchors"), exist_ok=True)
+        p = os.path.join(self.path, "anchors", f"{cp['size']}-{d[:16]}.checkpoint")
+        with open(p, "wb") as f:
+            f.write(data)
+        return p
+
+    def attach_anchor(self, proof: bytes) -> dict:
+        """Store an OpenTimestamps proof of one of this log's checkpoints. Returns {size, digest, path, status}."""
+        from contradish import ots
+        parsed = ots.parse(proof)
+        if parsed["hash_op"] != "sha256":
+            raise ValueError("the proof must timestamp a SHA-256 digest")
+        for cp in self.checkpoints:
+            if hashlib.sha256(canon(cp)).hexdigest() == parsed["digest"]:
+                os.makedirs(os.path.join(self.path, "anchors"), exist_ok=True)
+                p = os.path.join(self.path, "anchors", f"{cp['size']}-{parsed['digest'][:16]}.ots")
+                with open(p, "wb") as f:
+                    f.write(proof)
+                return {"size": cp["size"], "digest": parsed["digest"], "path": p,
+                        "status": ots.verify(parsed)["status"]}
+        raise ValueError("the proof is not for any checkpoint of this log")
+
+    def anchors(self) -> dict:
+        """{file name: proof bytes as hex} for every attached proof."""
+        d = os.path.join(self.path, "anchors")
+        out = {}
+        for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+            if name.endswith(".ots") and not name.endswith(".checkpoint.ots"):   # not `ots stamp`'s working copy
+                with open(os.path.join(d, name), "rb") as f:
+                    out[name] = f.read().hex()
+        return out
 
     def checkpoint(self) -> dict:
         body = {"schema": SCHEMA + "/checkpoint", "log_id": self.meta["log_id"], "size": self.size,
@@ -251,7 +321,22 @@ class CertLog:
             c = self.certificate(e["cert_digest"])
             if c is not None:
                 certs[e["cert_digest"]] = c
-        return {"log": self.meta, "entries": self.entries, "checkpoints": self.checkpoints, "certs": certs}
+        return {"log": self.meta, "entries": self.entries, "checkpoints": self.checkpoints, "certs": certs,
+                "anchors": self.anchors()}
+
+
+# Certificates other than change certificates, by schema, logged as attestations. Each kind's standalone
+# checker (KIND_check.py, standard library only) re-derives it: at append, and again in every audit.
+KINDS = {"contradish.responsibility_cert/1": "responsibility",
+         "contradish.intent_cert/1": "intent",
+         "contradish.foreclose_cert/1": "foreclose",
+         "contradish.compose_cert/1": "compose",
+         "contradish.recheck_cert/1": "stale"}
+
+
+def _kind_problems(kind: str, cert: dict) -> list:
+    import importlib
+    return list(importlib.import_module(f"contradish.{kind}_check").check(cert))
 
 
 def _read_jsonl(path: str) -> list:
@@ -296,9 +381,15 @@ def publish(log_dir: str, out: str) -> list:
         if os.path.exists(src):
             shutil.copy(src, os.path.join(out, "certs", e["cert_digest"] + ".json"))
             written.append("certs/" + e["cert_digest"] + ".json")
+    for name in log.anchors():
+        os.makedirs(os.path.join(out, "anchors"), exist_ok=True)
+        for f in (name, name[:-4] + ".checkpoint"):
+            if os.path.exists(os.path.join(log_dir, "anchors", f)):
+                shutil.copy(os.path.join(log_dir, "anchors", f), os.path.join(out, "anchors", f))
+                written.append("anchors/" + f)
     cp = log.checkpoints[-1]
     rows = "".join(f"<tr><td>{esc(e['index'])}</td><td>{esc(e['subject'])}</td><td>{esc(e['seq'])}</td>"
-                   f"<td>{esc(e['layer'])}</td><td>{esc(e['verdict'])}</td><td>{esc(e['logged_at'])}</td></tr>"
+                   f"<td>{esc(e.get('kind') or e['layer'])}</td><td>{esc(e['verdict'] or '')}</td><td>{esc(e['logged_at'])}</td></tr>"
                    for e in log.entries[::-1][:200])
     html = f"""<!doctype html><meta charset="utf-8"><title>contradish certificate log</title>
 <style>body{{font:14px system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 1em}}td,th{{padding:2px 10px;text-align:left}}code{{word-break:break-all}}</style>

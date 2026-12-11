@@ -33,11 +33,65 @@ Refusals are logged too. A refused change that later shows up in the agent's sta
 | 6 | **cheat:** edit the published refusal to say CERTIFIED and re-seal its digest | audit | REJECTED: does not re-derive |
 | 7 | a customer checks one receipt offline | `receipt` | VERIFIED |
 
+## Trusted time: anchoring in Bitcoin
+
+A signed checkpoint says when it was made, but that time is the operator's claim. Whoever holds the key could
+write a log today and date it last year. Anchoring removes that power, from the operator and from everyone else.
+
+```bash
+contradish log anchor LOG                 # writes LOG/anchors/SIZE-DIGEST.checkpoint: the exact signed checkpoint
+pip3 install opentimestamps-client
+ots stamp LOG/anchors/SIZE-DIGEST.checkpoint          # only its SHA-256 leaves your machine
+ots upgrade LOG/anchors/SIZE-DIGEST.checkpoint.ots    # a few hours later, once it is in a block
+contradish log attach LOG LOG/anchors/SIZE-DIGEST.checkpoint.ots
+contradish log block HEIGHT                           # the block's merkle root; two explorers must agree
+python3 log_check.py audit LOG --blocks blocks.json
+```
+
+[OpenTimestamps](https://opentimestamps.org) aggregates digests through public calendar servers into one Bitcoin
+transaction. The proof is a chain of hash operations from the checkpoint's digest to the merkle root of a block.
+If the chain is valid and the block really has that merkle root, the checkpoint existed no later than the block,
+and because every later checkpoint must be consistent with it, so did every entry it covers. No one can produce
+such a proof after the fact: it would mean changing a block already mined.
+
+The audit then reports, for example, `anchored: the first 3 entries existed no later than Bitcoin block 900000`.
+It rejects:
+
+| case | why it is caught |
+|---|---|
+| a proof whose block has a different merkle root | the proof is false |
+| a proof of a checkpoint the log no longer contains | the log dropped or rewrote history it had anchored, even if every remaining checkpoint is re-signed |
+| a checkpoint or entry whose time is later than the block that proves it existed | its time is false |
+
+Without `--blocks`, the audit lists each proof's claimed block and merkle root as notes: the claim is shown, not
+trusted. The merkle root of a block is the one fact a checker must get from outside, from any block explorer or
+from `bitcoin-cli getblockheader`, so the person checking chooses whom to trust for it. `contradish log block`
+is the only command that uses the network, and it refuses unless blockstream.info and mempool.space agree.
+
+`contradish/ots.py` reads the proof format with the standard library only (RIPEMD-160 and Keccak-256 are written
+out for Python builds that lack them). It is checked against the reference library's reading of real proofs and
+against the real merkle root of Bitcoin block 358391, and no single-bit corruption of a real proof makes a
+different file look anchored. The format is OpenTimestamps', by Peter Todd and contributors; contradish only
+verifies it.
+
+What an anchor does not do: it proves entries existed by a time, not that they were true, and not that nothing
+else existed. A log can still claim times earlier than its first anchor; those remain the operator's word until
+the next block.
+
+## Every certificate kind
+
+Besides change certificates, the log takes every contradish certificate: `responsibility`, `intent`,
+`foreclose`, `compose` and `stale` (recheck). They are logged as attestations: the leaf names the kind and
+commits to the SHA-256 of the whole certificate, under a subject you choose (`--subject`). The certificate must
+re-derive before it is logged, and the audit re-derives it again with that kind's standalone checker, so an
+operator who later swaps a published certificate is caught. Receipts, witnesses, consistency and anchoring work
+the same for every kind.
+
 ## Independent check
 
 `contradish/log_check.py` is standard-library Python and imports nothing from contradish. It loads `change_check.py`, to re-derive every certificate, and `ed25519.py` (RFC 8032, pure Python) by path. Its Merkle code is written from RFC 9162 independently of `cert_log.py`, and tests check that the two agree at every size from 1 to 69.
 
-Commands: `receipt`, `audit` (with `--witness`), `consistency` and `equivocation`.
+Commands: `receipt`, `audit` (with `--witness` and `--blocks`), `anchor`, `consistency` and `equivocation`. For attestations it also loads each kind's standalone checker, and for anchors `ots.py`, all by path.
 
 ## Hosting and monitors
 
@@ -85,4 +139,5 @@ With a quorum, a runtime commits a change only if its certificate is CERTIFIED, 
 - **What continuity covers.** Off-log changes are detected for memory and record changes, through state digests. Policy changes are chained by sequence; their own continuity comes from the signed version chain (`contradish versions`).
 - **A log proves what was shown, not what runs.** Binding the running agent to the log is the runtime's job: `admit` in the write path, or the guarded memory store.
 - **Silence is a signal, not a proof.** If an operator stops logging, the log shows a stale head for that agent. That is evidence by absence, and it works only where something enforces admission.
-- **Not yet built.** Timestamps are the operator's claim; there is no trusted time. Key rotation is not implemented.
+- **Time.** A time is trusted only up to the newest anchor in a Bitcoin block (above); after it, timestamps are the operator's claim until the next anchor. Anchoring is a step you run (`log anchor`, then `ots stamp`), not automatic.
+- **Not yet built.** Key rotation is not implemented. The monitor does not yet fetch anchors.

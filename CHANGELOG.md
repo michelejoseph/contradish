@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: trusted time for the certificate log, and every certificate kind in it
+
+- `contradish log anchor`, `log attach`, `log block` and `log audit --blocks`: a signed checkpoint is timestamped in Bitcoin with OpenTimestamps, so the log's entries provably existed no later than a block. No operator can write a log later and backdate it. The audit rejects a false proof, a proof of a checkpoint the log no longer contains (history rewritten after anchoring, even with every checkpoint re-signed), and any time later than the block that proves it existed.
+- `contradish/ots.py`: reads and checks OpenTimestamps proofs with the standard library only, offline. Checked against the reference library on real proofs and against the real merkle root of Bitcoin block 358391.
+- The log now takes `responsibility`, `intent`, `foreclose`, `compose` and `stale` certificates as attestations, each re-derived by its own standalone checker at append and in every audit.
+
 ### Added: docs/FOUNDATION.md
 
 - One definition underneath every module: an action is legitimate under distributed, partly unsettled authority when it is invariant to every answer the owners have not given, forecloses none of them, and is attributed to people with standing. Six results (order independence, necessary questions, parallel safety, conservation of responsibility, non-identifiability, non-monotonicity) with proofs or pointers to them, the empirical anchor, prior work credited precisely, and open problems.
