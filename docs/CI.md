@@ -15,14 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: michelejoseph/contradish@v1.78.1
+      - uses: michelejoseph/contradish@v1.79.0
 ```
 
 Findings appear inline on the pull request, at the file and line (a contradiction points at the clause). The job
 summary lists every file checked. To also send them to GitHub code scanning, upload the SARIF file:
 
 ```yaml
-      - uses: michelejoseph/contradish@v1.78.1
+      - uses: michelejoseph/contradish@v1.79.0
         id: contradish
       - uses: github/codeql-action/upload-sarif@v3
         if: always()
@@ -42,7 +42,7 @@ The CAI-Bench benchmark action that used to be at the repository root is now
 ```yaml
 repos:
   - repo: https://github.com/michelejoseph/contradish
-    rev: v1.78.1
+    rev: v1.79.0
     hooks:
       - id: contradish
 ```
