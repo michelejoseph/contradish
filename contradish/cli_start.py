@@ -432,6 +432,8 @@ def run(policy: str, sources=None, model=None, out=print, today=None) -> int:
     out("     gate       check an action before your agent takes it: contradish.approval.Gate (docs/APPROVAL.md)")
     out(f"     anyone     contradish verify {stem}.receipt.json --opening DIGEST   (DIGEST is in {stem}.opening.json)")
     out("                or give them the checkers, contradish verify --export DIR: Python alone checks every proof")
+    out(f"     time       contradish stamp {stem}.receipt.json   proves in Bitcoin time when it existed, so no one")
+    out("                can backdate it; the person it is about can stamp theirs too (docs/STAMP.md)")
     out("     in CI      contradish ci .   (no model, no network: lint and declarations on every pull request)")
     out(f"     optional   measure a model against this declaration: contradish scan {policy} --sources {who} \\")
     out(f"                --model {model} --compare (a free dry run first: --model scripted)")

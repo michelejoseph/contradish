@@ -51,6 +51,13 @@ The tests require that every kind of certificate the package writes has a checke
 
 A standing receipt is now re-derived by three implementations that share no code: contradish itself (`receipt.py`), the JavaScript verifier the person opens in a browser (`templates/receipt_verify.js`, the page from `contradish receipt verifier`), and `receipt_check.py`, written from the JavaScript verifier rather than from the package, with its own canonical JSON, exact rationals and Ed25519. The tests require the Python and JavaScript checkers to agree on every check, word for word, on honest receipts and on each way an issuer could alter one. `contradish start` runs all three on the receipt it writes, so the independent check no longer needs Node.
 
+## When it existed
+
+A proof's date is its author's word until it is stamped. When `FILE.ots` sits beside a file (`contradish stamp FILE`),
+`contradish verify FILE` checks it too, and `--blocks BLOCKS.json` confirms it against Bitcoin block headers you
+trust: a proof for another file, a false block, or a date in the file later than the block that proves it already
+existed rejects it. `time_check.py` does the same with Python alone ([STAMP.md](STAMP.md)).
+
 ## In CI
 
 `contradish ci` verifies every contradish file it finds with the same checkers, receipts included. A proof that does not re-derive fails the build (CDX300).

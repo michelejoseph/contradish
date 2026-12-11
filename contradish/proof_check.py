@@ -62,6 +62,7 @@ OWN_COMMAND = {
     "institution_check.py": "an institution run: python institution_check.py RUN.json",
     "org_check.py": "a commitment and the sender's domain: python org_check.py RECEIPT.json --resolve DOMAIN=PATH",
     "registry_check.py": "a registry and a commitment: see docs/REGISTRY.md",
+    "time_check.py": "when a file existed, from FILE.ots beside it: python time_check.py FILE [--blocks BLOCKS.json]",
 }
 # Files a checker loads by path from beside itself: copy them with the checkers.
 COMPANIONS = ["ed25519.py", "ots.py", "policy_source.py", "authority_check.py"]

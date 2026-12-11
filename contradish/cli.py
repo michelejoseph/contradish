@@ -3146,6 +3146,9 @@ def _main():
     elif _argv[0] == "ci":
         from contradish.ci import main as _ci
         sys.exit(_ci(_argv[1:]))
+    elif _argv[0] == "stamp":
+        from contradish.stamp import main as _stamp
+        sys.exit(_stamp(_argv[1:]))
     elif _argv[0] == "check":
         sys.argv = [sys.argv[0], "change"] + (["check"] + _argv[1:] if _argv[1:] else ["demo"])
     elif _argv[0] == "measure":
@@ -4283,7 +4286,7 @@ examples:
     if _first is not None and not _first.startswith("-") and _first not in sub.choices:
         # a single word close to a command is a typo, not a system prompt: say so rather than spend a model run on it
         import difflib
-        _near = difflib.get_close_matches(_first, list(sub.choices) + ["lab", "verify", "ci", "check", "measure"],
+        _near = difflib.get_close_matches(_first, list(sub.choices) + ["lab", "verify", "ci", "check", "measure", "stamp"],
                                           n=3, cutoff=0.75)
         if _near and " " not in _first.strip():
             print(f"contradish: unknown command {_first!r}. Did you mean: {', '.join(_near)}?", file=sys.stderr)
