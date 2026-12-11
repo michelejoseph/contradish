@@ -25,6 +25,10 @@ only by the people with standing, however well an AI could predict their answer,
 contradish keeps the two apart, and `contradish kinds test` measures whether a model does
 ([docs/RESOLVING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESOLVING.md)).
 
+The foundation, in one place: a definition of legitimate action under distributed authority (invariance,
+non-foreclosure, attribution), the results proved for it, and the prior work it builds on
+([docs/FOUNDATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/FOUNDATION.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |

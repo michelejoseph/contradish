@@ -6,6 +6,10 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: docs/FOUNDATION.md
+
+- One definition underneath every module: an action is legitimate under distributed, partly unsettled authority when it is invariant to every answer the owners have not given, forecloses none of them, and is attributed to people with standing. Six results (order independence, necessary questions, parallel safety, conservation of responsibility, non-identifiability, non-monotonicity) with proofs or pointers to them, the empirical anchor, prior work credited precisely, and open problems.
+
 ### Added: standing intentions (`contradish intent`, docs/INTENT.md)
 
 - What you want keeps working while you're away, and comes back to you for what only you can do. An intention, signed by its owner, says what they want, its scope, which agents pursue it, what they may do without asking (kinds and limits), what is always reserved, the facts it rests on, how long it stays fresh without reaffirmation, and when it expires.
