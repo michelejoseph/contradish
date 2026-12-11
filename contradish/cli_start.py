@@ -226,10 +226,13 @@ def issue_sample(spec: dict, declared: dict, stem: str, today: str) -> dict:
 
 
 def verify_sample(stem: str, rc: dict, opening_digest: str) -> dict:
-    """Check the receipt with this package and, where Node is installed, with the independent JavaScript
-    implementation; write the one-page verifier."""
+    """Check the receipt with this package, with the independent Python checker (receipt_check.py, run as its own
+    process) and, where Node is installed, with the independent JavaScript implementation; write the one-page
+    verifier."""
+    from contradish import proof_check as P
     from contradish import receipt as R
     py = R.check(rc, opening_digest)
+    ind = P.check_path(stem + ".receipt.json", opening_digest)[0]
     js, why = None, ""
     try:
         js = R.verify_js(rc, opening_digest)
@@ -237,7 +240,7 @@ def verify_sample(stem: str, rc: dict, opening_digest: str) -> dict:
         why = str(e).split("\n")[0]
     with open(stem + ".verify.html", "w", encoding="utf-8") as f:
         f.write(R.verifier_page({"Your sample receipt": rc}))
-    return {"py": py, "js": js, "js_why": why, "forged": forge(rc, opening_digest)}
+    return {"py": py, "independent": ind, "js": js, "js_why": why, "forged": forge(rc, opening_digest)}
 
 
 def forge(rc: dict, opening_digest: str):
@@ -401,14 +404,14 @@ def run(policy: str, sources=None, model=None, out=print, today=None) -> int:
 
     # 7. verify
     v = verify_sample(stem, made["receipt"], made["opening"]["digest"])
-    py, js = v["py"], v["js"]
-    ok = py["ok"] and (js is None or bool(js.get("ok")))
-    lines = [f"contradish re-derived it: {'every assertion holds' if py['ok'] else '; '.join(py['problems'])}."]
+    py, ind, js = v["py"], v["independent"], v["js"]
+    ok = py["ok"] and ind["verdict"] == "VERIFIED" and (js is None or bool(js.get("ok")))
+    lines = [f"contradish re-derived it: {'every assertion holds' if py['ok'] else '; '.join(py['problems'])}.",
+             "receipt_check.py, written separately and sharing no code with contradish, re-derived it: "
+             + ("every assertion holds." if ind["verdict"] == "VERIFIED" else ind["output"].splitlines()[0] + ".")]
     if js is not None:
-        lines.append("an independent implementation that shares no code with contradish re-derived it: "
+        lines.append("the JavaScript verifier, a third implementation, re-derived it: "
                      + ("every assertion holds." if js.get("ok") else "; ".join(js.get("problems") or ["failed"])))
-    else:
-        lines.append(f"the independent check needs Node ({v['js_why'] or 'not installed'}); the page below runs it.")
     if v["forged"]:
         src, probs = v["forged"]
         lines.append(f"a copy that acts on {src}'s claim, still says honored and is re-hashed: "
@@ -427,6 +430,8 @@ def run(policy: str, sources=None, model=None, out=print, today=None) -> int:
     out(f"     receipts   one per real decision: contradish receipt open {policy} --sources {who} --case CASE.json \\")
     out(f"                --keys {stem}.keys.json --to PERSON, then receipt close (docs/RECEIPT.md)")
     out("     gate       check an action before your agent takes it: contradish.approval.Gate (docs/APPROVAL.md)")
+    out(f"     anyone     contradish verify {stem}.receipt.json --opening DIGEST   (DIGEST is in {stem}.opening.json)")
+    out("                or give them the checkers, contradish verify --export DIR: Python alone checks every proof")
     out("     in CI      contradish ci .   (no model, no network: lint and declarations on every pull request)")
     out(f"     optional   measure a model against this declaration: contradish scan {policy} --sources {who} \\")
     out(f"                --model {model} --compare (a free dry run first: --model scripted)")

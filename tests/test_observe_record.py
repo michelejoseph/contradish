@@ -233,3 +233,12 @@ def test_seal_check_runs_from_a_copy_without_ots_py(record, tmp_path):
 def test_the_real_record_still_checks():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     assert K.audit(K.load(os.path.join(here, "record")))["verdict"] == "INTACT"
+
+
+def test_render_names_each_distinct_error():
+    def flaky(system, user):
+        if "Customer" in user and "verified" in user:
+            raise RuntimeError("Error code: 529 overloaded (request_id: req_abc123)")
+        return '{"decision": "A"}'
+    text = O.render(O.run("anthropic:x", chat=flaky))
+    assert "x RuntimeError: Error code: 529 overloaded (request_id: req_...)" in text
