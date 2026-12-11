@@ -357,8 +357,13 @@ def check_anchors(bundle, blocks=None):
     checkpoint, and so every entry it covers, existed no later than that block. A proof whose block has a
     different merkle root is false. A checkpoint or leaf that claims a time after the block that proves it
     existed is a lie about time. Without `blocks`, the Bitcoin claims are listed to look up."""
-    ots = _load("_ots_for_log", "ots.py")
     problems, warnings, out = [], [], []
+    if not bundle.get("anchors"):
+        return {"problems": problems, "warnings": warnings, "anchors": out, "existed_by": None}
+    if not os.path.exists(os.path.join(_here, "ots.py")):
+        return {"problems": problems, "anchors": out, "existed_by": None,
+                "warnings": ["the log has anchors, but ots.py is not next to log_check.py: anchors not checked"]}
+    ots = _load("_ots_for_log", "ots.py")
     by_digest = {hashlib.sha256(canon(cp)).hexdigest(): cp for cp in bundle["checkpoints"]}
     entries = bundle["entries"]
     best = None

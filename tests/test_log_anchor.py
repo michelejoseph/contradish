@@ -327,3 +327,23 @@ def test_fetch_block_requires_two_explorers_to_agree():
     assert b["merkle_root"] == BLOCK_358391["merkle_root"] and b["time"] == BLOCK_358391["time"]
     with pytest.raises(ValueError):
         fetch_block(358391, get_with({"blockstream.info": good, "mempool.space": dict(good, merkle_root="00" * 32)}))
+
+
+def test_checker_runs_where_ots_py_is_not_shipped(tmp_path, anchored):
+    """Copies of log_check.py published without ots.py keep working: a log without anchors checks as before,
+    and one with anchors says they were not checked."""
+    import shutil
+    d, _, _ = anchored
+    here = os.path.dirname(L.__file__)
+    alone = tmp_path / "alone"
+    alone.mkdir()
+    for f in ("log_check.py", "change_check.py", "ed25519.py", "memory_check.py", "evidence_check.py"):
+        if os.path.exists(os.path.join(here, f)):
+            shutil.copy(os.path.join(here, f), alone / f)
+    plain = tmp_path / "plain"
+    L.CertLog.create(str(plain), seed=b"\x06" * 32)
+    r = subprocess.run([sys.executable, "-I", str(alone / "log_check.py"), "audit", str(plain)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    r = subprocess.run([sys.executable, "-I", str(alone / "log_check.py"), "audit", d], capture_output=True, text=True)
+    assert r.returncode == 0 and "anchors not checked" in r.stdout, r.stdout + r.stderr
