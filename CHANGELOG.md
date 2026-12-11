@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: stamp a proof in Bitcoin time, so no one can backdate it
+
+- `contradish stamp FILE` sends a salted fingerprint of the file to public OpenTimestamps calendars and writes `FILE.ots`; `contradish stamp upgrade` finishes it once it is in a Bitcoin block; `contradish stamp blocks` looks up the block headers from an explorer you choose. A receipt's date is its author's word; a stamp proves the latest moment it could have been written, and the person a decision is about can stamp their receipt without asking the operator (docs/STAMP.md). Standard library only; the proofs are the standard OpenTimestamps format.
+- `contradish verify FILE` checks `FILE.ots` when it is beside the file, and `--blocks BLOCKS.json` confirms it against block headers: a proof for another file, a false block, or a date in the file later than the block that proves it existed rejects it. `time_check.py` is the same check with Python alone, and `contradish verify --export` includes it.
+
 ### Added: witnesses that run by themselves
 
 - `contradish seal witness-setup DIR` makes a git repository a witness of the public record: its own copy of the standard-library checker, a daily workflow, and a published folder of what it checked and cosigned. Each run refuses a record that rewrote or cut anything the witness saw, or whose operator key changed, and with `--peer` proves a split view (two signed histories of one size). The witness runs code it holds, so a later contradish release cannot change what it checks (`seal_monitor.py`, docs/RECORD.md).
