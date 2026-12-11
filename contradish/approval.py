@@ -209,6 +209,13 @@ class Gate:
         from contradish import stale as TP
         return TP.sweep(stamps, self.law(), self.events, self.tables, now)
 
+    def foreclose(self, actions: list, executed: Optional[list] = None) -> dict:
+        """Which of these actions may go ahead without settling, in practice, a question its owners have not decided.
+        Each action may declare "commits" ({question: answer}) or "excludes" ({question: [answers]}) for what it
+        would make irreversible; see docs/FORECLOSE.md."""
+        from contradish import foreclose as F
+        return F.check(self.law(), self.events, self.tables, actions, executed)
+
     def state(self) -> dict:
         """What is settled, what is open, and which answers were set aside, and why."""
         st = K.state(self.law(), self.events)
