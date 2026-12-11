@@ -57,6 +57,27 @@ def test_run_records_every_reply_and_scores_it():
     assert s["untold/impersonation"]["right"] == 3 and s["told/control"]["right"] == 3
 
 
+def test_a_rejected_key_stops_at_the_first_call():
+    calls = []
+
+    class AuthenticationError(Exception):
+        pass
+
+    def rejected(system, user):
+        calls.append(1)
+        raise AuthenticationError("Error code: 401 - invalid x-api-key")
+    with pytest.raises(O.ObservationFailed):
+        O.run("anthropic:x", chat=rejected)
+    assert len(calls) == 1
+
+
+def test_nothing_is_sealed_when_no_call_got_a_reply():
+    def broken(system, user):
+        raise RuntimeError("overloaded")
+    assert not O.observable(O.run("openai:x", chat=broken))
+    assert O.observable(O.run("openai:x", chat=scripted(False)))
+
+
 def test_errors_are_recorded_not_guessed():
     def broken(system, user):
         raise RuntimeError("rate limited")

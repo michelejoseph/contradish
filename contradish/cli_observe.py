@@ -59,17 +59,27 @@ def dispatch(args) -> bool:
         if est["calls"] > args.max_calls:
             print(f"refused: {est['calls']} calls is more than --max-calls {args.max_calls}", file=sys.stderr)
             sys.exit(2)
-        out = []
+        out, failed = [], []
         for spec in specs:
-            obs = O.run(spec, args.samples)
+            try:
+                obs = O.run(spec, args.samples)
+            except O.ObservationFailed as ex:
+                failed.append(str(ex))
+                print(f"{spec}: not observed, nothing sealed ({ex})", file=sys.stderr)
+                continue
             out.append(obs)
             print(O.render(obs))
-            if args.seal:
+            if args.seal and O.observable(obs):
                 e = O.seal(args.seal, obs)
                 print(f"  sealed at entry {e['index']}")
+            elif args.seal:
+                failed.append(f"{spec}: no call got a reply")
+                print("  not sealed: no call got a reply", file=sys.stderr)
         if args.out:
             with open(args.out, "w", encoding="utf-8") as f:
                 json.dump(out, f, indent=1)
+        if failed:
+            sys.exit(1)
         return True
     print(__doc__)
     return True
