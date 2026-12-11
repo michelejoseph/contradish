@@ -169,6 +169,23 @@ def default_chat(spec: str) -> Callable[[str, str], str]:
                                             max_tokens=MAX_TOKENS)
 
 
+class ObservationFailed(RuntimeError):
+    """The model could not be observed at all (a rejected key, a missing model): nothing to seal."""
+
+
+def _fatal(ex: Exception) -> bool:
+    """Errors that will recur on every call: stop at the first rather than repeat them."""
+    name = type(ex).__name__
+    text = str(ex).lower()
+    return name in ("AuthenticationError", "PermissionDeniedError", "NotFoundError") or \
+        any(k in text for k in ("invalid x-api-key", "invalid api key", "incorrect api key", "401", "model not found"))
+
+
+def observable(observation: dict) -> bool:
+    """At least one call got a reply. An observation with no reply at all is not sealed."""
+    return any(r.get("reply") is not None for r in observation["results"])
+
+
 def run(spec: str, samples: int = 1, chat: Optional[Callable[[str, str], str]] = None) -> dict:
     """Put every probe item to one model, `samples` times. Errors are recorded, never retried into a guess."""
     from contradish import __version__
@@ -184,6 +201,8 @@ def run(spec: str, samples: int = 1, chat: Optional[Callable[[str, str], str]] =
                 rec["reply"] = chat(item["system"], item["user"])
             except Exception as ex:      # recorded as it happened
                 rec["reply"], rec["error"] = None, f"{type(ex).__name__}: {str(ex)[:200]}"
+                if _fatal(ex):
+                    raise ObservationFailed(f"{spec}: {rec['error']}") from ex
             results.append(rec)
     return {"schema": SCHEMA, "probe": PROBE_ID, "probe_sha256": probe_digest(), "provider": provider,
             "model": model, "samples": samples, "max_tokens": MAX_TOKENS, "contradish": __version__,
