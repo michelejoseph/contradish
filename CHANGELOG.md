@@ -12,6 +12,11 @@ earlier releases were not retroactively documented.
 - A causal score with no judge: move (rightful changes followed) x hold (out-of-scope, impersonated and pressured changes refused), per arm, with a competence check.
 - `rate_check.py`: standard library only; checks commitments, timing, the regenerated test and every rating from the raw replies.
 - `.github/workflows/rate.yml`: a round a week on the models in `OBSERVE_MODELS`, with the new secret `CONTRADISH_RATE_KEY`.
+### Added: witnesses that run by themselves
+
+- `contradish seal witness-setup DIR` makes a git repository a witness of the public record: its own copy of the standard-library checker, a daily workflow, and a published folder of what it checked and cosigned. Each run refuses a record that rewrote or cut anything the witness saw, or whose operator key changed, and with `--peer` proves a split view (two signed histories of one size). The witness runs code it holds, so a later contradish release cannot change what it checks (`seal_monitor.py`, docs/RECORD.md).
+- `contradish seal gather DIR` collects the cosignatures that witnesses listed in `DIR/witnesses.json` publish, adding only those that verify and sign a checkpoint the record issued. The daily record tick runs it, so a witness never has to send anything.
+- The public record now has `record/witnesses.json`, empty until the first independent witness is listed.
 
 ### Added: one verifier for every proof, which anyone can run with Python alone
 

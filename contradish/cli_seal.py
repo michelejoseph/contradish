@@ -17,7 +17,10 @@ contradish seal -- a record no intelligence can overwrite (docs/SEAL.md).
   The public record (docs/RECORD.md):
   contradish seal witness URL|DIR --key WITNESS.key      check the record, check it extends what you cosigned last
                                                          time, cosign; prints the cosignature to send
+  contradish seal witness-setup DIR [--source URL]       make DIR (a git repository) a witness that runs every day by
+                                                         itself and publishes what it cosigned (seal_monitor.py)
   contradish seal accept DIR COSIGNATURE.json|-          add a witness's cosignature (checked first)
+  contradish seal gather DIR                             add the cosignatures the witnesses in DIR/witnesses.json publish
   contradish seal add DIR FILE --label L                 seal a piece of evidence as it stands now
   contradish seal tick DIR [--date YYYY-MM-DD]           the daily entry and anchor line (run by a schedule)
   contradish seal init-record DIR --key OPERATOR.key     create a public record whose key is kept as a secret
@@ -81,6 +84,13 @@ def register(sub) -> None:
     w.add_argument("source", help="the record's URL (e.g. raw GitHub files) or a local directory")
     w.add_argument("--key", required=True, help="your witness secret key file (contradish seal keys NAME)")
     w.add_argument("--state", default=None, help="where to remember what you cosigned (default: next to the key)")
+    ga = s.add_parser("gather", help="add the cosignatures that the witnesses in DIR/witnesses.json publish")
+    ga.add_argument("dir")
+    sw = s.add_parser("witness-setup", help="make a folder (a git repository) a witness that runs every day by itself")
+    sw.add_argument("target")
+    sw.add_argument("--source", default="https://raw.githubusercontent.com/michelejoseph/contradish/main/record",
+                    help="where the record is published (default: the contradish public record)")
+    sw.add_argument("--peer", action="append", default=[], help="another witness's published folder, to compare with")
     ac = s.add_parser("accept")
     ac.add_argument("dir")
     ac.add_argument("cosignature")
@@ -182,6 +192,22 @@ def _dispatch(args, S) -> bool:
             return True
         print("REFUSED: " + "; ".join(out["problems"]), file=sys.stderr)
         sys.exit(1)
+    if cmd == "gather":
+        from contradish import seal_witness as W
+        r = W.gather(args.dir)
+        for x in r["added"]:
+            print("added     " + x)
+        for x in r["refused"]:
+            print("refused   " + x)
+        for x in r["unreachable"]:
+            print("unreachable " + x)
+        if not any(r.values()):
+            print("no new cosignatures")
+        return True
+    if cmd == "witness-setup":
+        from contradish import seal_monitor as M
+        M.main(["setup", args.target, "--source", args.source] + [a for p in args.peer for a in ("--peer", p)])
+        return True
     if cmd == "accept":
         raw = sys.stdin.read() if args.cosignature == "-" else (
             open(args.cosignature, encoding="utf-8").read() if not args.cosignature.lstrip().startswith("{")

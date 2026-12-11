@@ -1,0 +1,4 @@
+{
+ "about": "Witnesses whose published cosignatures the daily tick collects (contradish seal gather). Listing a witness here does not make anyone trust it: readers choose whose keys to trust with seal_check.py --witness. To be listed, see docs/RECORD.md.",
+ "witnesses": []
+}
