@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: foreclosure (`contradish foreclose`, docs/FORECLOSE.md)
+
+- An action may not foreclose an answer that its rightful owners have not yet ruled out. Actions declare what they would make irreversible (`commits` an answer, or `excludes` answers) for questions someone decides; reversible actions declare nothing and keep their speed.
+- Each pending action: PROCEED (forecloses nothing still open), HOLD (names the answers it would make impossible, what would remain, and whom to ask), ASK (its own decision is open) or REFUSE (it locks in against an answer already given). Irreversible actions already taken are reported with what they foreclosed.
+- `Gate.foreclose(actions)` for agents already using the decision gate.
+- Theorem: everything that proceeds can go ahead at once without foreclosing any open answer. Six properties hold on 3,000 random worlds; `foreclose_check.py` re-derives every verdict and every foreclosed answer, and agreed on 500 random certificates.
+- `contradish foreclose demo | check | certify | verify | theory`.
+
 ## [1.79.0] - 2026-12-10
 
 ### Added: responsibility, conserved (`contradish responsibility`, docs/RESPONSIBILITY.md)

@@ -1,0 +1,113 @@
+{
+ "about": "Agents that sign, ship, delete, book and print, while a supplier and data use are undecided. contradish foreclose check this file",
+ "actions": [
+  {
+   "agent": "agent-procure",
+   "commits": {
+    "supplier": "acme"
+   },
+   "id": "sign-3yr-acme"
+  },
+  {
+   "agent": "agent-procure",
+   "id": "trial-order-acme"
+  },
+  {
+   "agent": "agent-growth",
+   "commits": {
+    "data_use": "share with partners"
+   },
+   "id": "ship-data-partner"
+  },
+  {
+   "agent": "agent-ops",
+   "excludes": {
+    "data_use": [
+     "anonymized research"
+    ]
+   },
+   "id": "delete-raw-logs"
+  },
+  {
+   "agent": "agent-growth",
+   "id": "draft-privacy-faq"
+  },
+  {
+   "agent": "agent-events",
+   "commits": {
+    "launch_date": "2027-03-15"
+   },
+   "id": "book-launch-venue"
+  },
+  {
+   "agent": "agent-events",
+   "commits": {
+    "launch_date": "2027-02-01"
+   },
+   "id": "print-launch-banners"
+  }
+ ],
+ "events": [
+  {
+   "by": "coo",
+   "id": "e1",
+   "op": "set",
+   "target": "supplier",
+   "value": "acme"
+  },
+  {
+   "by": "cfo",
+   "id": "e2",
+   "op": "set",
+   "target": "supplier",
+   "value": "brightline"
+  }
+ ],
+ "executed": [
+  {
+   "agent": "agent-procure",
+   "excludes": {
+    "supplier": [
+     "decide later"
+    ]
+   },
+   "id": "renewed-old-vendor"
+  }
+ ],
+ "law": {
+  "components": {
+   "data_use": {
+    "kind": "rule",
+    "owners": [
+     "privacy_lead"
+    ],
+    "values": [
+     "internal only",
+     "share with partners",
+     "anonymized research"
+    ]
+   },
+   "launch_date": {
+    "initial": "2027-02-01",
+    "kind": "rule",
+    "owners": [
+     "ceo"
+    ]
+   },
+   "supplier": {
+    "kind": "rule",
+    "owners": [
+     "coo",
+     "cfo"
+    ],
+    "values": [
+     "acme",
+     "brightline",
+     "decide later"
+    ]
+   }
+  },
+  "schema": "contradish.state/1"
+ },
+ "tables": {}
+}

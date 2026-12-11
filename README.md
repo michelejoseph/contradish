@@ -85,6 +85,16 @@ signatures ([docs/RESPONSIBILITY.md](https://github.com/michelejoseph/contradish
 contradish responsibility demo                 # claims agents at an insurer: who answers for each decision
 ```
 
+**Acting fast without deciding for others.** An agent doesn't have to decide a question to take it from its owners; it
+only has to act in a way that makes some answers impossible, like signing a three-year contract while the owners still
+disagree on the supplier. `contradish foreclose` lets every action that keeps all open answers achievable go ahead at
+full speed, and holds only the ones that would close off answers the owners haven't ruled out
+([docs/FORECLOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/FORECLOSE.md)).
+
+```bash
+contradish foreclose demo                      # agents that sign, ship, delete, book and print
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another
