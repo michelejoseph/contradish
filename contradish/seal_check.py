@@ -6,7 +6,8 @@ ed25519.py (RFC 8032, standard library only), loaded by path; the Merkle tree is
 written again here, from docs/CARRY.md, so a bug in contradish.carry cannot vouch for itself. Copy the two files
 anywhere and run:
 
-    python seal_check.py SEAL_DIR_OR_URL [--witness KEY_HEX ...] [--quorum N] [--anchor "contradish.seal/1 ..."] [--json]
+    python seal_check.py SEAL_DIR_OR_URL [--witness KEY_HEX ...] [--quorum N] [--anchor "contradish.seal/1 ..."]
+                         [--blocks BLOCKS.json] [--json]
 
 INTACT only if all of these hold:
   history     every checkpoint is signed by the seal's operator key and its root is the Merkle root of the first
@@ -18,6 +19,11 @@ INTACT only if all of these hold:
               the previous one, in order, from the same original source
   identity    a unit claiming a source with a declared key counts as that source only with that key's signature
   receipts    re-deriving the carry check on the sealed note against the sealed source gives the recorded outcomes
+  anchors     (a directory with anchors/*.ots, and ots.py beside this file) every OpenTimestamps proof is of a
+              checkpoint this seal issued; with --blocks ({"HEIGHT": {"merkle_root": HEX, "time": UNIX}}, looked
+              up yourself), a proof whose block has another merkle root, or a checkpoint or entry claiming a time
+              later than the block that proves it existed, breaks the seal. An anchored proof shows the first N
+              entries existed no later than that block.
 """
 
 from __future__ import annotations
@@ -241,7 +247,7 @@ def effective(standing_body, units):
 
 # ------------------------------------------------------------------------------------------------------- audit
 
-def audit(b, witnesses=(), quorum=1, anchor=None):
+def audit(b, witnesses=(), quorum=1, anchor=None, blocks=None):
     meta, entries, cps = b["seal"], b["entries"], b["checkpoints"]
     objs, probs = b.get("objects", {}), []
     key = meta["public_key"]
@@ -340,7 +346,10 @@ def audit(b, witnesses=(), quorum=1, anchor=None):
     kinds = {}
     for e in entries:
         kinds[e["kind"]] = kinds.get(e["kind"], 0) + 1
+    a_probs, a_notes, a_list, existed_by = check_anchors(b, blocks)
+    probs += a_probs
     return {"verdict": "INTACT" if not probs else "BROKEN", "problems": probs, "entries": len(entries),
+            "anchors": a_list, "existed_by": existed_by, "notes": a_notes,
             "chains": chains, "kinds": kinds, "first_tick": _first_tick(entries, objs), "last_tick": last_tick,
             "witnessed_by": sorted({c["witness"] for c in b.get("cosignatures", []) if c.get("witness") in witnesses})}
 
@@ -399,8 +408,76 @@ def load_dir(path):
         if os.path.exists(p):
             with open(p, encoding="utf-8") as f:
                 objs[e["digest"]] = json.load(f)
-    return {"seal": meta, "entries": entries, "checkpoints": jl("checkpoints.jsonl"),
-            "cosignatures": jl("cosignatures.jsonl"), "objects": objs}
+    anchors = {}
+    ad = os.path.join(path, "anchors")
+    for n in sorted(os.listdir(ad)) if os.path.isdir(ad) else []:
+        if n.endswith(".ots"):
+            with open(os.path.join(ad, n), "rb") as f:
+                anchors[n] = f.read().hex()
+    b = {"seal": meta, "entries": entries, "checkpoints": jl("checkpoints.jsonl"),
+         "cosignatures": jl("cosignatures.jsonl"), "objects": objs}
+    if anchors:                     # absent otherwise, so bundles of unanchored seals are unchanged (seal-1 vectors)
+        b["anchors"] = anchors
+    return b
+
+
+CLOCK_SLACK = 2 * 3600      # Bitcoin accepts block times up to two hours ahead of the network's clock
+
+
+def _unix(iso):
+    import datetime as _dt
+    try:
+        t = _dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (t if t.tzinfo else t.replace(tzinfo=_dt.timezone.utc)).timestamp()
+
+
+def check_anchors(b, blocks=None):
+    """(problems, notes, anchors, existed_by) for the OpenTimestamps proofs in b["anchors"]."""
+    probs, notes, out, best = [], [], [], None
+    if not b.get("anchors"):
+        return probs, notes, out, best
+    if not os.path.exists(os.path.join(_here, "ots.py")):
+        return probs, ["anchors present, but ots.py is not beside seal_check.py: not checked"], out, best
+    ots = _load("_ots_for_seal", "ots.py")
+    by = {hashlib.sha256(canon(cp)).hexdigest(): cp for cp in b["checkpoints"]}
+    for name, hx in sorted(b["anchors"].items()):
+        try:
+            p = ots.parse(bytes.fromhex(hx))
+        except (ValueError, ots.ProofError) as ex:
+            probs.append("anchor %s: not a valid OpenTimestamps proof (%s)" % (name, ex))
+            continue
+        cp = by.get(p["digest"]) if p["hash_op"] == "sha256" else None
+        if cp is None:
+            probs.append("anchor %s: proves a checkpoint this seal does not contain: history was rewritten after "
+                         "it was anchored" % name)
+            continue
+        v = ots.verify(p, blocks)
+        out.append({"file": name, "size": cp["size"], "status": v["status"], "height": v["height"], "time": v["time"],
+                    "claims": v["claims"]})
+        if v["status"] == "MISMATCH":
+            probs.append("anchor %s: the Bitcoin block it names has a different merkle root: the proof is false" % name)
+        elif v["status"] == "CLAIMED":
+            notes.append("anchor %s: size %d claims Bitcoin block %s; confirm with any explorer, then pass --blocks"
+                         % (name, cp["size"], ", ".join("%d (merkle root %s)" % (c["height"], c["merkle_root"])
+                                                         for c in v["claims"])))
+        elif v["status"] == "PENDING":
+            notes.append("anchor %s: not in a Bitcoin block yet" % name)
+        if v["status"] == "ANCHORED" and v["time"] is not None:
+            limit = v["time"] + CLOCK_SLACK
+            t = _unix(cp.get("timestamp"))
+            if t is not None and t > limit:
+                probs.append("anchor %s: the checkpoint claims %s, after the block proving it existed" %
+                             (name, cp["timestamp"]))
+            for e in b["entries"][: cp["size"]]:
+                t = _unix(e.get("sealed_at"))
+                if t is not None and t > limit:
+                    probs.append("entry %s claims %s, after Bitcoin block %d proved it existed" %
+                                 (e.get("index"), e["sealed_at"], v["height"]))
+            if best is None or cp["size"] > best["size"]:
+                best = {"size": cp["size"], "height": v["height"], "time": v["time"]}
+    return probs, notes, out, best
 
 
 def render(r):
@@ -412,6 +489,13 @@ def render(r):
     for ch, steps in r["chains"].items():
         trail = " -> ".join(("CARRIED" if s["passed"] else "DROPPED " + ",".join(s["dropped"])) for s in steps)
         out.append("  chain %s: %s" % (ch, trail))
+    if r.get("existed_by"):
+        import datetime as _dt
+        e = r["existed_by"]
+        out.append("  anchored: the first %d entries existed no later than Bitcoin block %d (%s)" % (
+            e["size"], e["height"], _dt.datetime.fromtimestamp(e["time"], _dt.timezone.utc).isoformat()))
+    for n in r.get("notes", []):
+        out.append("  note: " + n)
     for p in r["problems"]:
         out.append("  BROKEN: " + p)
     return "\n".join(out)
@@ -423,7 +507,7 @@ def main(argv=None):
         print(__doc__)
         return 2
     path = a.pop(0)
-    wit, quorum, anchor, as_json = [], 1, None, False
+    wit, quorum, anchor, as_json, blocks = [], 1, None, False, None
     while a:
         f = a.pop(0)
         if f == "--witness":
@@ -434,7 +518,10 @@ def main(argv=None):
             anchor = a.pop(0)
         elif f == "--json":
             as_json = True
-    r = audit(load(path), witnesses=wit, quorum=quorum, anchor=anchor)
+        elif f == "--blocks":
+            with open(a.pop(0), encoding="utf-8") as fh:
+                blocks = json.load(fh)
+    r = audit(load(path), witnesses=wit, quorum=quorum, anchor=anchor, blocks=blocks)
     print(json.dumps(r, indent=1) if as_json else render(r))
     return 0 if r["verdict"] == "INTACT" else 1
 

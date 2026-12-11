@@ -69,6 +69,14 @@ def register(sub) -> None:
     ck.add_argument("--quorum", type=int, default=1)
     ck.add_argument("--anchor", default=None)
     ck.add_argument("--json", action="store_true")
+    ck.add_argument("--blocks", default=None, help="block headers you trust, for OpenTimestamps anchors")
+    st = s.add_parser("stamp", help="write the newest checkpoint for `ots stamp` (Bitcoin time)")
+    st.add_argument("dir")
+    pw = s.add_parser("policies", help="fingerprint the published pages in DIR/policies.json and seal them")
+    pw.add_argument("dir")
+    pw.add_argument("--list", default=None, help="page list (default: DIR/policies.json)")
+    pw.add_argument("--keep", default=None, help="also write each page's visible text here (keep it private)")
+    pw.add_argument("--dry-run", action="store_true", help="fetch and print, seal nothing")
     w = s.add_parser("witness")
     w.add_argument("source", help="the record's URL (e.g. raw GitHub files) or a local directory")
     w.add_argument("--key", required=True, help="your witness secret key file (contradish seal keys NAME)")
@@ -194,6 +202,20 @@ def _dispatch(args, S) -> bool:
         e = S.Seal(args.dir).seal_evidence(args.label, content, about={"file": args.file.split("/")[-1]})
         print(f"sealed {args.label!r} at entry {e['index']}")
         return True
+    if cmd == "stamp":
+        from contradish import record as R
+        print(R.stamp_target(args.dir))
+        return True
+    if cmd == "policies":
+        import os
+        from contradish import policy_witness as P
+        pages = P.load_list(args.list or os.path.join(args.dir, "policies.json"))
+        obs = P.witness(pages, keep=args.keep, previous=P.previous(args.dir))
+        print(P.render(obs))
+        if not args.dry_run:
+            e = P.seal(args.dir, obs)
+            print(f"sealed at entry {e['index']}")
+        return True
     if cmd == "tick":
         from contradish import record as R
         out = R.daily(args.dir, args.date)
@@ -207,7 +229,11 @@ def _dispatch(args, S) -> bool:
         return True
     if cmd == "check":
         from contradish import seal_check as K
-        r = K.audit(K.load(args.dir), witnesses=args.witness, quorum=args.quorum, anchor=args.anchor)
+        blocks = None
+        if args.blocks:
+            with open(args.blocks, encoding="utf-8") as f:
+                blocks = json.load(f)
+        r = K.audit(K.load(args.dir), witnesses=args.witness, quorum=args.quorum, anchor=args.anchor, blocks=blocks)
         print(json.dumps(r, indent=1) if args.json else K.render(r))
         sys.exit(0 if r["verdict"] == "INTACT" else 1)
     return True

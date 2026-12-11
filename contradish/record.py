@@ -73,3 +73,23 @@ def init(path: str, seed_hex: str) -> S.Seal:
     seal = S.Seal.create(path, authorities=[pub], seed=seed)
     os.remove(os.path.join(path, "operator.key"))          # the key lives in a secret store, never in the repo
     return seal
+
+
+def stamp_target(path: str) -> str:
+    """Write the record's newest signed checkpoint, byte for byte, to anchors/SIZE-DIGEST.checkpoint and return its
+    path, for `ots stamp` (OpenTimestamps). Once the proof is in a Bitcoin block, `python seal_check.py RECORD
+    --blocks BLOCKS.json` shows that every entry up to that checkpoint existed no later than the block."""
+    import hashlib
+    seal = S.Seal(path)
+    if not seal.checkpoints:
+        raise ValueError("the record has no checkpoint yet")
+    cp = seal.checkpoints[-1]
+    data = json.dumps(cp, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    d = hashlib.sha256(data).hexdigest()
+    os.makedirs(os.path.join(path, "anchors"), exist_ok=True)
+    out = os.path.join(path, "anchors", f"{cp['size']}-{d[:16]}.checkpoint")
+    if not os.path.exists(out):
+        with open(out, "wb") as f:
+            f.write(data)
+    return out
+
