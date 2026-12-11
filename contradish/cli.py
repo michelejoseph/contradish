@@ -3101,6 +3101,10 @@ def _main():
         from contradish.front import FRONT
         print(FRONT)
         sys.exit(0)
+    if _argv in (["--all"], ["help", "all"]):
+        from contradish.front import FRONT_ALL
+        print(FRONT_ALL)
+        sys.exit(0)
     if _argv[0] == "lab":
         sys.argv = [sys.argv[0]] + (_argv[1:] or ["--help"])
     elif _argv[0] == "verify":

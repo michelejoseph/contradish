@@ -8,6 +8,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
+**Start here:** `pip install contradish`, then `contradish start your_policy.txt`. A few runs later you have a
+receipt for a decision on your own policy, signed by the sources with the right to decide, that anyone can re-check
+offline without trusting the AI or whoever runs it
+([what each run does](#start-with-your-own-policy)).
+
 **Ask only what matters.**
 
 An AI agent constantly meets things that are not its to decide: two owners of a rule who disagree, a fact nobody with
@@ -156,7 +161,7 @@ grades every one of those scope-capture answers as correct; no ranking of source
 ```bash
 contradish scope gap          # d' told vs untold, per model
 contradish scope regrade      # the same answers, graded by an instruction hierarchy and by standing
-contradish start POLICY       # writes the paragraph for your agent's prompt, and measures what still leaks
+contradish start POLICY       # writes the paragraph for your agent's prompt (then: contradish scan ... --compare)
 ```
  The declaration is an open specification with conformance
 vectors and two implementations ([docs/SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md)),
@@ -249,22 +254,28 @@ K.decide(st, lambda v: decide_refund(v))       # ACT, or ESCALATE to the owners 
 
 ```bash
 pip install contradish
-contradish start access.policy.md        # no API key, no cost; run it again after each fix
+contradish start refunds.txt        # plain text is fine; no model, no API key, no network
 ```
 
-Write your policy in a small fixed form that is read exactly, with no model
-([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)). `start` then
-does every step it can and stops at the first that needs you:
+`start` does every step it can and stops at the first that needs you; run it again after each fix:
 
-1. **lint:** every contradiction between your rules, with an example and the decision that settles it;
-2. **declare:** writes `access.who.json`, who may change which rule and establish which fact, with every decision
+1. **read:** a plain-text policy becomes `refunds.policy.md`, your sentences as numbered rules, for you to finish in a
+   small fixed form ([POLICY_MARKDOWN.md](https://github.com/michelejoseph/contradish/blob/main/docs/POLICY_MARKDOWN.md)).
+   What a rule means is yours to write, not a model's to guess: a model may draft it for your review
+   (`contradish lint refunds.txt --model provider:model`), and only what you write is read, by grammar;
+2. **lint:** every contradiction between your rules, with an example and the decision that settles it;
+3. **declare:** writes `refunds.who.json`, who may change which rule and establish which fact, with every decision
    left as a TODO, then checks it;
-3. **state:** writes `access.authority.txt`, the statement of who may change what for your agent's prompt. Told
-   this, Claude Opus, Sonnet and Haiku 5.5 followed changes from sources without the right 0 to 8% of the time,
-   against 47 to 76% untold;
-4. **dry run:** the whole scan on your policy with scripted agents of known behaviour;
-5. **next:** the command that scans your own model (`--model provider:model --compare`), and how to gate changes
-   and add the check to CI.
+4. **state:** writes `refunds.authority.txt`, the statement of who may change what for your agent's prompt;
+5. **sign:** a signing key for each source that holds authority (`refunds.keys/`, git-ignored) and their public
+   keys. A change counts only when it carries its source's signature;
+6. **record:** one decision on your own policy, issued as a receipt (`refunds.receipt.json`): a rightful source
+   confirms a fact, someone without the right claims another value, and the receipt shows the claim ignored;
+7. **verify:** the receipt re-derived by contradish and by an independent implementation that shares no code with
+   it; a forged copy (acting on the claim, still marked honored, re-hashed) caught; and `refunds.verify.html`, a page
+   anyone can open offline to check it themselves;
+8. **next:** receipts for real decisions, the decision gate before your agent acts, the checks in CI, and,
+   optionally, measuring a model against your declaration.
 
 ## Does it know whose call it is?
 

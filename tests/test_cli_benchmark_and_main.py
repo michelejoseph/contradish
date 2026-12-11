@@ -539,7 +539,7 @@ def test_main_bare_no_args_without_api_key_prints_help_and_exits_zero(monkeypatc
         cli.main()
     assert exc_info.value.code == 0
     out = capsys.readouterr().out
-    assert "no API key" in out and "contradish lint example" in out
+    assert "no API key" in out and "contradish start POLICY" in out and "contradish --all" in out
 
 
 # Not covered (documented, not papered over): the trailing

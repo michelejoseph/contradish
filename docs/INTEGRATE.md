@@ -15,9 +15,10 @@ decision = guard.check(evidence, proposed_calls, as_of=today, request_id=request
 run_these = decision.calls_to_run()      # shadow: unchanged; enforce: minus what is blocked
 ```
 
-If your policy is written in the exact form (POLICY_MARKDOWN.md), `contradish start POLICY` runs the first steps in
-one command: lint, the standing declaration, the statement of authority for your prompt, and a dry-run scan with
-scripted agents. Use it before the hour-by-hour plan below, or instead of its first hours.
+`contradish start POLICY` runs the first steps in one command, from a plain-text policy (which it turns into the
+exact form, POLICY_MARKDOWN.md, for you to finish) to a signed receipt: lint, the standing declaration, the statement
+of authority for your prompt, signing keys, one decision issued as a receipt, and its independent verification. Use
+it before the hour-by-hour plan below, or instead of its first hours.
 
 ## Day one
 
