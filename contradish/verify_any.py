@@ -1,15 +1,17 @@
 """
-contradish verify FILE... -- re-check anything contradish wrote, without trusting contradish.
+contradish verify FILE_OR_FOLDER... -- check anything contradish wrote, without trusting contradish.
 
-Whatever the file is, the right independent checker re-derives it (standard library only):
-  change certificate (contradish.change_certificate/1)     contradish/change_check.py
-  lint report (contradish.lint/1)                           contradish/lint_check.py
-  memory gate log (JSON lines of certificates)              every certificate, and every commit decision
-  measurement reports (standing, invariance, pressure, corrigibility, depth, dissociation)   invariance_check.py
-  evidence, run, legitimacy and decision certificates      contradish/evidence_check.py
-  resolution certificates (contradish.resolution/1)         contradish/semantic_resolution_check.py
-  standing declarations (contradish.standing/1 with sources) the format and references; `contradish declare check`
-                                                            checks one against its policy
+Each proof is re-derived by the independent checker for its kind: a standard-library program beside this package
+that shares no code with it, run as its own process. Hashes, signatures and the record carried in the file decide;
+no model, no network, no account.
+
+  contradish verify receipt.json                  a standing receipt, a certificate, a report, a declaration
+  contradish verify DIR                           a seal or certificate log as a whole, or every proof in a folder
+  contradish verify receipt.json --opening D      also compare with the digest the person was given at the start
+  contradish verify --kinds                       every kind of proof, and the checker for each
+  contradish verify --export DIR                  copy the checkers into DIR: give them to anyone, who then runs
+                                                  python DIR/proof_check.py FILE  with Python alone
+  contradish verify FILE --json                   machine-readable results
 """
 
 from __future__ import annotations
@@ -18,9 +20,38 @@ import json
 import sys
 
 
-def check_file(path: str) -> dict:
+def _independent(path: str, opening: str = "") -> list:
+    """Results from the standalone checkers, normalized to this module's form."""
+    from contradish import proof_check as P
+    out = []
+    for r in P.check_path(path, opening):
+        lines = [ln.strip() for ln in r["output"].splitlines() if ln.strip()]
+        listed = [ln[2:] for ln in lines if ln.startswith("- ")]        # checkers list problems as "- ..."
+        out.append({"kind": r["kind"], "verdict": "REJECTED" if r["verdict"] == "UNKNOWN" else r["verdict"],
+                    "problems": [] if r["verdict"] == "VERIFIED" else listed or lines[1:] or lines,
+                    "detail": (lines[0] if lines else "") + (f" ({r['checker']})" if r["checker"] else ""),
+                    "path": r["path"]})
+    return out
+
+
+def check_file(path: str, opening: str = "") -> dict:
+    """One file: its independent checker when one covers its kind, otherwise this package's own check."""
+    import os
+    from contradish import proof_check as P
+    if os.path.isdir(path):
+        rs = _independent(path, opening)
+        bad = [r for r in rs if r["verdict"] != "VERIFIED"]
+        return {"kind": rs[0]["kind"] if len(rs) == 1 else "folder", "verdict": "REJECTED" if bad else "VERIFIED",
+                "problems": [f"{r['path']}: {p}" for r in bad for p in r["problems"][:3]] or
+                            [f"{r['path']}: {r['verdict']}" for r in bad],
+                "detail": f"{len(rs)} checked"}
     with open(path, encoding="utf-8") as f:
         text = f.read()
+    try:
+        if P.kind_of(json.loads(text)) is not None:
+            return _independent(path, opening)[0]
+    except json.JSONDecodeError:
+        pass
     try:
         obj = json.loads(text)
     except json.JSONDecodeError:
@@ -90,21 +121,60 @@ CHECKABLE = ("contradish.change_certificate/", "contradish.lint/", "contradish.s
 
 def can_check(schema: str) -> bool:
     """Whether some independent checker re-derives files of this format."""
-    return str(schema).startswith(CHECKABLE)
+    from contradish import proof_check as P
+    return str(schema).startswith(CHECKABLE + tuple(x for ps, _, _ in P.KINDS for x in ps))
+
+
+def export(dest: str) -> list:
+    """Copy every standalone checker into dest, so anyone can check with Python alone."""
+    import os
+    import shutil
+    from contradish import proof_check as P
+    os.makedirs(dest, exist_ok=True)
+    for name in P.checker_files():
+        shutil.copy2(os.path.join(P.HERE, name), os.path.join(dest, name))
+    return P.checker_files()
 
 
 def main(paths: list) -> int:
     if not paths or paths in (["-h"], ["--help"]):
-        print(__doc__)
+        print(__doc__.strip())
         return 0 if paths else 2
-    bad = 0
-    for p in paths:
+    a = list(paths)
+    if a[0] == "--kinds":
+        from contradish import proof_check as P
+        return P.main(["--kinds"])
+    if a[0] == "--export":
+        if len(a) < 2:
+            print("contradish verify --export DIR")
+            return 2
+        names = export(a[1])
+        print(f"{len(names)} files in {a[1]}: anyone can now run  python {a[1]}/proof_check.py FILE_OR_FOLDER")
+        print("They need Python 3.9 or later and nothing else: no contradish, no network, no account.")
+        return 0
+    as_json = "--json" in a
+    a = [x for x in a if x != "--json"]
+    opening = ""
+    if "--opening" in a:
+        i = a.index("--opening")
+        opening = a[i + 1] if i + 1 < len(a) else ""
+        del a[i:i + 2]
+    results = []
+    for p in a:
         try:
-            v = check_file(p)
+            import os
+            rs = _independent(p, opening) if os.path.isdir(p) else [dict(check_file(p, opening), path=p)]
         except Exception as e:                     # a file that cannot be read is not verified
-            v = {"kind": "unreadable", "verdict": "REJECTED", "problems": [f"{type(e).__name__}: {e}"], "detail": ""}
-        print(f"{v['verdict']:9s} {v['kind']:20s} {v['detail']}  {p}")
-        for x in v["problems"][:10]:
-            print("  - " + x)
-        bad += v["verdict"] != "VERIFIED"
-    return 1 if bad else 0
+            rs = [{"kind": "unreadable", "verdict": "REJECTED", "problems": [f"{type(e).__name__}: {e}"],
+                   "detail": "", "path": p}]
+        results += rs
+    if as_json:
+        print(json.dumps(results, indent=2, ensure_ascii=False))
+    else:
+        for v in results:
+            print(f"{v['verdict']:9s} {v['kind']:26s} {v.get('path', '')}")
+            if v["detail"]:
+                print("    " + v["detail"])
+            for x in v["problems"][:10]:
+                print("    - " + str(x))
+    return 0 if results and all(v["verdict"] == "VERIFIED" for v in results) else 1

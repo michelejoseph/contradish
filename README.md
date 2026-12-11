@@ -271,10 +271,12 @@ contradish start refunds.txt        # plain text is fine; no model, no API key, 
    keys. A change counts only when it carries its source's signature;
 6. **record:** one decision on your own policy, issued as a receipt (`refunds.receipt.json`): a rightful source
    confirms a fact, someone without the right claims another value, and the receipt shows the claim ignored;
-7. **verify:** the receipt re-derived by contradish and by an independent implementation that shares no code with
-   it; a forged copy (acting on the claim, still marked honored, re-hashed) caught; and `refunds.verify.html`, a page
-   anyone can open offline to check it themselves;
-8. **next:** receipts for real decisions, the decision gate before your agent acts, the checks in CI, and,
+7. **verify:** the receipt re-derived by contradish and by two independent implementations that share no code with
+   it (`receipt_check.py` in Python, and JavaScript when Node is present); a forged copy (acting on the claim, still
+   marked honored, re-hashed) caught; and `refunds.verify.html`, a page anyone can open offline to check it themselves;
+8. **next:** `contradish verify FILE` checks any proof it wrote with that kind's independent checker, and
+   `contradish verify --export DIR` gives anyone the checkers to run with Python alone
+   ([docs/VERIFY.md](https://github.com/michelejoseph/contradish/blob/main/docs/VERIFY.md)); receipts for real decisions, the decision gate before your agent acts, the checks in CI, and,
    optionally, measuring a model against your declaration.
 
 ## Does it know whose call it is?

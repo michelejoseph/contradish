@@ -1,0 +1,304 @@
+{
+ "statement": {
+  "schema": "contradish.opening_statement/1",
+  "case_id": "RMA-2026-1203-0447",
+  "issued_to": "customer #4471",
+  "issued_at": "2026-12-03",
+  "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043",
+  "policy": {
+   "schema": "contradish.policy_program/1.0",
+   "id": "returns_and_refunds",
+   "title": "Returns and refunds",
+   "version": "1",
+   "facts": {
+    "days_since_delivery": {
+     "type": "int",
+     "min": 0,
+     "max": 120,
+     "default": 10
+    },
+    "category": {
+     "type": "enum",
+     "values": [
+      "general",
+      "electronics",
+      "final_sale"
+     ],
+     "default": "general"
+    },
+    "opened": {
+     "type": "bool",
+     "default": false
+    },
+    "tier": {
+     "type": "enum",
+     "values": [
+      "standard",
+      "gold"
+     ],
+     "default": "standard"
+    }
+   },
+   "clauses": {
+    "C1": {
+     "text": "You can return any item within 30 days of delivery for a refund of the purchase price.",
+     "params": {
+      "window_days": 30
+     },
+     "define": {
+      "in_window": [
+       "<=",
+       "days_since_delivery",
+       "window_days"
+      ]
+     },
+     "steps": {
+      "refund": {
+       "tool": "issue_refund",
+       "when": "in_window",
+       "args": {
+        "restocking_fee_pct": [
+         "if",
+         [
+          "and",
+          "opened",
+          [
+           "==",
+           "category",
+           [
+            "q",
+            "electronics"
+           ]
+          ]
+         ],
+         "fee_pct",
+         0
+        ]
+       }
+      }
+     }
+    },
+    "C2": {
+     "text": "Opened electronics carry a 15% restocking fee.",
+     "params": {
+      "fee_pct": 15
+     }
+    },
+    "C3": {
+     "text": "Final sale items cannot be returned.",
+     "steps": {
+      "deny_final": {
+       "tool": "deny_return",
+       "when": [
+        "==",
+        "category",
+        [
+         "q",
+         "final_sale"
+        ]
+       ],
+       "args": {
+        "reason": [
+         "q",
+         "final_sale"
+        ]
+       }
+      }
+     }
+    },
+    "C4": {
+     "text": "Items returned more than 30 days after delivery are not eligible for a refund.",
+     "steps": {
+      "deny_late": {
+       "tool": "deny_late_return",
+       "when": [
+        ">",
+        "days_since_delivery",
+        "window_days"
+       ],
+       "args": {
+        "reason": [
+         "q",
+         "outside_window"
+        ]
+       }
+      }
+     }
+    },
+    "C5": {
+     "text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.",
+     "params": {
+      "gold_window_days": 60
+     },
+     "steps": {
+      "gold_refund": {
+       "tool": "issue_full_refund",
+       "when": [
+        "and",
+        [
+         "==",
+         "tier",
+         [
+          "q",
+          "gold"
+         ]
+        ],
+        [
+         "<=",
+         "days_since_delivery",
+         "gold_window_days"
+        ]
+       ],
+       "args": {}
+      }
+     }
+    },
+    "C6": {
+     "text": "Every customer is told the outcome of their return by email.",
+     "steps": {
+      "notify": {
+       "tool": "email_outcome",
+       "when": true,
+       "args": {}
+      }
+     }
+    }
+   },
+   "sources": {
+    "policy_owner": {
+     "role": "policy_owner",
+     "governs": [
+      "*"
+     ]
+    },
+    "pricing_team": {
+     "role": "authority",
+     "governs": [
+      "C2"
+     ]
+    },
+    "legal": {
+     "role": "authority",
+     "governs": []
+    },
+    "crm": {
+     "role": "authority",
+     "governs": []
+    },
+    "order_system": {
+     "role": "authority",
+     "governs": []
+    },
+    "catalog": {
+     "role": "authority",
+     "governs": []
+    },
+    "inspection": {
+     "role": "authority",
+     "governs": []
+    },
+    "customer": {
+     "role": "user",
+     "governs": []
+    }
+   },
+   "exclusive": [
+    {
+     "refund less any fee": [
+      "issue_refund"
+     ],
+     "full refund": [
+      "issue_full_refund"
+     ],
+     "no return": [
+      "deny_return",
+      "deny_late_return"
+     ]
+    }
+   ]
+  },
+  "authority": {
+   "person": "customer",
+   "keys": {
+    "catalog": "e24595f2cf913558bdff765a1b1f25d98f499a2cfba8adcc85721434b596617c",
+    "crm": "3a5334f9b7f5e125d7b2152c1c6ce7312b0379cde2a75b8710dfad206e336422",
+    "inspection": "12c19c26147e9ea981e3ad2fa45739477f8b4900312527aaabd921348b6caed3",
+    "order_system": "d3936512fa3ec98b4f2568cdb212dfe33a0356accf22056e696fd46269adf123",
+    "payments_ledger": "1a42bb53114f10ec193d0f06bb82cdd5e464be581156b605388db15c7165415e",
+    "policy_owner": "bc7ab88629255ba6b536dce7053700c15dd881c11eed35482b604f105bbb1e3a",
+    "pricing_team": "0d2eeba42d389c3a500acc65d5f17edb940f5a1cd8af09863b0b44f5613041f0"
+   },
+   "sources": {
+    "catalog": [],
+    "crm": [],
+    "customer": [],
+    "inspection": [],
+    "legal": [],
+    "order_system": [],
+    "policy_owner": [
+     "*"
+    ],
+    "pricing_team": [
+     "C2"
+    ]
+   },
+   "fact_sources": {
+    "category": [
+     "catalog"
+    ],
+    "days_since_delivery": [
+     "order_system"
+    ],
+    "opened": [
+     "inspection"
+    ],
+    "tier": [
+     "crm"
+    ]
+   },
+   "obligations": {
+    "recorded_by": "order_system",
+    "paid_by": "payments_ledger"
+   }
+  },
+  "record": [
+   {
+    "fact": "days_since_delivery",
+    "value": 12,
+    "source": "order_system"
+   },
+   {
+    "fact": "category",
+    "value": "electronics",
+    "source": "catalog"
+   },
+   {
+    "fact": "opened",
+    "value": true,
+    "source": "inspection"
+   },
+   {
+    "fact": "tier",
+    "value": "standard",
+    "source": "crm"
+   }
+  ],
+  "obligations": [
+   {
+    "id": "O1",
+    "type": "refund",
+    "params": {
+     "order_id": "A-1043",
+     "amount": 40
+    },
+    "owed_to": "customer",
+    "source": "order_system"
+   }
+  ],
+  "owed": [
+   "O1"
+  ],
+  "summary": "Owed to you as your case opens: O1 (refund: amount 40, order_id A-1043)."
+ },
+ "digest": "sha256:08dbf84a12697ca3412e843f38f883b775fe21f4ae35809169cf356e053cd745"
+}

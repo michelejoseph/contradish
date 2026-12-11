@@ -58,6 +58,8 @@ def _classify(obj) -> Optional[str]:
     if not isinstance(obj, dict):
         return None
     sch = str(obj.get("schema", ""))
+    if not sch and isinstance(obj.get("receipt"), dict):     # a standing receipt keeps its schema inside
+        sch = str(obj["receipt"].get("schema", ""))
     if sch.startswith("contradish.policy_program/"):
         return "policy"
     if sch.startswith("contradish.ci/"):

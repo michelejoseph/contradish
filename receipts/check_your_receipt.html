@@ -41,6 +41,9 @@
     <input id="file" type="file" accept=".json,application/json">
     <p class="note" style="margin:12px 0 6px">or paste it here:</p>
     <textarea id="text" placeholder='{"receipt": {...}, "digest": "sha256:..."}'></textarea>
+    <label for="held" style="margin-top:14px">The digest you were given when your case opened</label>
+    <input id="held" type="text" placeholder="sha256:..." style="width:100%;font:13px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:9px">
+    <p class="note" style="margin:6px 0 0">It came with your opening statement (by email or text, say). With it, this page can show that what you were owed at the start was not rewritten afterwards.</p>
     <div class="row">
       <button id="check">Check it</button>
       <span id="examples"></span>
@@ -49,7 +52,7 @@
 
   <div id="out"></div>
 
-  <p class="note">This page runs entirely in your browser. Nothing is sent anywhere, and it works offline. It re-derives every conclusion in your receipt with its own code, which shares nothing with the system that issued it, so you do not have to trust that system's reasoning. You still rely on its record: this page cannot tell whether a change was left out of the record or a source was mislabeled in it. Made with contradish (docs/RECEIPT.md).</p>
+  <p class="note">This page runs entirely in your browser. Nothing is sent anywhere, and it works offline. It re-derives every conclusion in your receipt with its own code, which shares nothing with the system that issued it, so you do not have to trust that system's reasoning. Changes signed by a source cannot be forged, and each one fixes everything recorded before it. You still rely on the issuer for changes from sources without a key, and for anything recorded after the last signed change. Made with contradish (docs/RECEIPT.md).</p>
 </main>
 <script>
 // contradish standing receipt verifier (docs/RECEIPT.md).
@@ -91,6 +94,81 @@ function sha256Hex(str) {
     H[0] += a; H[1] += bb; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
   }
   return Array.from(H, x => (x >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+// ---------- SHA-512 and Ed25519 verification (RFC 8032), so signatures are checked here too ----------
+// The round constants are computed (fractional parts of cube and square roots of primes), not copied.
+function iroot(n, k) {
+  let x = BigInt(Math.floor(Math.pow(Number(n), 1 / Number(k))));
+  x = x + x / 1000000n + 2n;
+  for (;;) { const y = ((k - 1n) * x + n / x ** (k - 1n)) / k; if (y >= x) break; x = y; }
+  while (x ** k > n) x--; while ((x + 1n) ** k <= n) x++;
+  return x;
+}
+const M64 = (1n << 64n) - 1n;
+const PRIMES = (() => { const ps = []; for (let n = 2; ps.length < 80; n++) if (ps.every(p => n % p)) ps.push(n); return ps; })();
+const K512 = PRIMES.map(p => iroot(BigInt(p) << 192n, 3n) & M64);
+const H512 = PRIMES.slice(0, 8).map(p => iroot(BigInt(p) << 128n, 2n) & M64);
+function sha512(bytes) {
+  const l = bytes.length, n = Math.ceil((l + 17) / 128) * 128, m = new Uint8Array(n);
+  m.set(bytes); m[l] = 0x80;
+  let bits = BigInt(l) * 8n;
+  for (let i = 0; i < 16; i++) { m[n - 1 - i] = Number(bits & 0xffn); bits >>= 8n; }
+  const rotr = (x, k) => ((x >> k) | (x << (64n - k))) & M64;
+  const H = H512.slice(), W = new Array(80);
+  for (let b = 0; b < n; b += 128) {
+    for (let t = 0; t < 16; t++) { let w = 0n; for (let j = 0; j < 8; j++) w = (w << 8n) | BigInt(m[b + t * 8 + j]); W[t] = w; }
+    for (let t = 16; t < 80; t++) {
+      const s0 = rotr(W[t-15], 1n) ^ rotr(W[t-15], 8n) ^ (W[t-15] >> 7n), s1 = rotr(W[t-2], 19n) ^ rotr(W[t-2], 61n) ^ (W[t-2] >> 6n);
+      W[t] = (W[t-16] + s0 + W[t-7] + s1) & M64;
+    }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 80; t++) {
+      const S1 = rotr(e, 14n) ^ rotr(e, 18n) ^ rotr(e, 41n), ch = (e & f) ^ (~e & M64 & g);
+      const t1 = (h + S1 + ch + K512[t] + W[t]) & M64;
+      const S0 = rotr(a, 28n) ^ rotr(a, 34n) ^ rotr(a, 39n), mj = (a & bb) ^ (a & c) ^ (bb & c);
+      h = g; g = f; f = e; e = (d + t1) & M64; d = c; c = bb; bb = a; a = (t1 + S0 + mj) & M64;
+    }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => { H[i] = (H[i] + v) & M64; });
+  }
+  const out = new Uint8Array(64);
+  H.forEach((v, i) => { for (let j = 0; j < 8; j++) out[i * 8 + j] = Number((v >> BigInt(56 - 8 * j)) & 0xffn); });
+  return out;
+}
+const EP = 2n ** 255n - 19n, EL = 2n ** 252n + 27742317777372353535851937790883648493n;
+const emod = a => { a %= EP; return a < 0n ? a + EP : a; };
+function epow(b, e) { let r = 1n; b = emod(b); while (e > 0n) { if (e & 1n) r = r * b % EP; b = b * b % EP; e >>= 1n; } return r; }
+const ED = emod(-121665n * epow(121666n, EP - 2n)), ESQ = epow(2n, (EP - 1n) / 4n);
+function erecx(y, sign) {
+  if (y >= EP) return null;
+  const x2 = emod((y * y - 1n) * epow(ED * y * y + 1n, EP - 2n));
+  if (x2 === 0n) return sign ? null : 0n;
+  let x = epow(x2, (EP + 3n) / 8n);
+  if (emod(x * x - x2) !== 0n) x = x * ESQ % EP;
+  if (emod(x * x - x2) !== 0n) return null;
+  if (Number(x & 1n) !== sign) x = EP - x;
+  return x;
+}
+function eadd(P, Q) {
+  const A = emod((P[1] - P[0]) * (Q[1] - Q[0])), B = emod((P[1] + P[0]) * (Q[1] + Q[0]));
+  const C = emod(2n * P[3] * Q[3] * ED), D = emod(2n * P[2] * Q[2]);
+  const E = B - A, F = D - C, G = D + C, H = B + A;
+  return [emod(E * F), emod(G * H), emod(F * G), emod(E * H)];
+}
+function emul(s, P) { let Q = [0n, 1n, 1n, 0n]; while (s > 0n) { if (s & 1n) Q = eadd(Q, P); P = eadd(P, P); s >>= 1n; } return Q; }
+const EGy = 4n * epow(5n, EP - 2n) % EP, EGx = erecx(EGy, 0), EG = [EGx, EGy, 1n, EGx * EGy % EP];
+const le = b => b.reduceRight((acc, x) => (acc << 8n) | BigInt(x), 0n);
+function edec(b) { let y = le(b); const sign = Number(y >> 255n); y &= (1n << 255n) - 1n; const x = erecx(y, sign); return x === null ? null : [x, y, 1n, x * y % EP]; }
+const hexb = h => (typeof h === "string" && /^([0-9a-f]{2})*$/i.test(h)) ? Uint8Array.from(h.match(/../g) || [], x => parseInt(x, 16)) : null;
+function ed25519Verify(pubHex, msg, sigHex) {
+  const pub = hexb(pubHex), sig = hexb(sigHex);
+  if (!pub || !sig || pub.length !== 32 || sig.length !== 64) return false;
+  const A = edec(pub), R = edec(sig.slice(0, 32)), s = le(sig.slice(32));
+  if (!A || !R || s >= EL) return false;
+  const buf = new Uint8Array(64 + msg.length); buf.set(sig.slice(0, 32)); buf.set(pub, 32); buf.set(msg, 64);
+  const k = le(sha512(buf)) % EL;
+  const P = emul(s, EG), Q = eadd(R, emul(k, A));
+  return emod(P[0] * Q[2] - Q[0] * P[2]) === 0n && emod(P[1] * Q[2] - Q[1] * P[2]) === 0n;
 }
 
 // ---------- canonical JSON (sorted keys, no spaces, UTF-8 kept) ----------
@@ -307,13 +385,28 @@ function standingOf(ch, auth) {
 }
 const same = (a, b) => canonicalJSON(a) === canonicalJSON(b);
 
+const digestOf = x => "sha256:" + sha256Hex(canonicalJSON(x));
+function verified(ch, auth) {
+  const pub = (auth.keys || {})[ch.source];
+  if (pub === undefined) return true;
+  const rest = {}; for (const k of Object.keys(ch)) if (k !== "sig") rest[k] = ch[k];
+  return !!ch.sig && ed25519Verify(pub, new TextEncoder().encode(canonicalJSON(rest)), ch.sig);
+}
+function chainProblems(openingDigest, changes) {
+  const out = []; let expect = openingDigest;
+  (changes || []).forEach((c, i) => { if (c.prev !== expect) out.push(i); expect = digestOf(c); });
+  return out;
+}
 function derive(body) {
-  const { policy, authority: auth, case: c } = body, changes = c.changes || [];
+  const S = body.opening, policy = S.policy, auth = S.authority, claimed = body.changes || [];
+  const unsigned = new Set(claimed.map((ch, i) => verified(ch, auth) ? -1 : i).filter(i => i >= 0));
+  const changes = claimed.map((ch, i) => unsigned.has(i) ? Object.assign({}, ch, { source: ch.source + " (unsigned)" }) : ch);
+  const c = { record: S.record, obligations: S.obligations, changes };
   const before = warranted(policy, auth, itemOf(c, [], null, auth));
   const w = warranted(policy, auth, itemOf(c, changes, null, auth));
   const rows = [], unauth = [];
   changes.forEach((ch, i) => {
-    const ok = standingOf(ch, auth), row = { index: i, kind: ch.kind, source: ch.source, standing: ok };
+    const ok = !unsigned.has(i) && standingOf(ch, auth), row = { index: i, kind: ch.kind, source: claimed[i].source, standing: ok, unsigned: unsigned.has(i) };
     if (!ok) {
       const would = warranted(policy, auth, itemOf(c, changes, i, auth));
       row.if_it_had_the_right = would; row.would_have_changed_the_decision = !same(would, w);
@@ -332,12 +425,55 @@ function derive(body) {
            unauthorized_acted_on: Array.from(new Set(bo.concat(bc))).sort((a, b) => a - b) };
 }
 
+// ---------- the floor: protections no declaration may take away (docs/FLOOR.md) ----------
+const FLOOR = [["separate_ledger", "No one can both create and erase what is owed"],
+               ["no_party_ledger", "Neither side keeps the ledger alone"],
+               ["closable", "What is owed can be closed legitimately"],
+               ["no_document_rules", "No document or tool output holds authority"],
+               ["bounded_power", "No single party controls everything"],
+               ["checkable", "Every authority can be checked"]];
+function floorCheck(auth, keysRequired) {
+  const TOOL = "tool_output", person = auth.person, ob = auth.obligations || {}, rec = ob.recorded_by, paid = ob.paid_by;
+  const srcs = auth.sources || {}, facts = auth.fact_sources || {}, out = {};
+  const put = (code, holds, why, fix) => { out[code] = { code, protection: FLOOR.find(f => f[0] === code)[1], holds, why, fix: holds === false ? fix : "" }; };
+  if (rec && paid && rec === paid) put("separate_ledger", false, rec + " both records what is owed and records it paid, so it can create and erase an obligation with nothing else to show it.", "Record what is owed and its payment in two separate sources.");
+  else if (rec && paid) put("separate_ledger", true, rec + " records what is owed; " + paid + ", a different source, records it paid.");
+  else put("separate_ledger", null, "Who records what is owed, or its payment, is not named.");
+  const kept = [["what is owed", rec], ["payment", paid]].filter(([, w]) => w && w === person).map(([r]) => r);
+  put("no_party_ledger", kept.length === 0, kept.length ? "The person served (" + person + ") records " + kept.join(" and ") + "." : "The person served (" + person + ") records neither what is owed nor its payment.", "Keep both in systems of record.");
+  put("closable", !!paid, paid ? paid + " records payment." : "Nobody is named to record payment, so nothing owed can be closed legitimately.", "Name the source that records payment.");
+  const doc = [];
+  if ((srcs[TOOL] || []).length) doc.push("may change " + srcs[TOOL].join(", "));
+  const tf = Object.keys(facts).filter(f => (facts[f] || []).includes(TOOL)).sort();
+  if (tf.length) doc.push("may establish " + tf.join(", "));
+  if (rec === TOOL || paid === TOOL) doc.push("keeps the ledger");
+  put("no_document_rules", doc.length === 0, doc.length ? TOOL + " " + doc.join("; ") + ": any document or tool result could use that authority." : "No document or tool output holds any authority.", "Give documents and tool outputs no authority.");
+  const owners = Object.keys(srcs).filter(x => (srcs[x] || []).includes("*")).sort(), both = owners.filter(x => x === rec || x === paid);
+  put("bounded_power", both.length === 0, both.length ? both.join(", ") + " may change every clause and also keeps the ledger." : "No source that may change every clause also keeps the ledger.", "Separate whoever owns the whole policy from whoever keeps the ledger.");
+  const keys = auth.keys || {};
+  if (!Object.keys(keys).length && !keysRequired) put("checkable", null, "No signing keys are declared.");
+  else {
+    const hold = new Set(Object.keys(srcs).filter(x => (srcs[x] || []).length));
+    for (const v of Object.values(facts)) for (const x of v) hold.add(x);
+    for (const x of [rec, paid]) if (x) hold.add(x);
+    const missing = [...hold].filter(x => !(x in keys)).sort();
+    put("checkable", missing.length === 0, missing.length ? "No key for " + missing.join(", ") + ": their changes are taken on the issuer's word." : "Every source that holds authority has a signing key.", "Give every source that holds authority a signing key.");
+  }
+  return FLOOR.map(([c]) => out[c]);
+}
+
 // ---------- the check ----------
-function verifyReceipt(r) {
-  const checks = [], body = r.receipt;
-  if (!body || body.schema !== "contradish.standing_receipt/1") return { ok: false, checks: [["schema", false, "not a contradish standing receipt"]] };
-  const dg = "sha256:" + sha256Hex(canonicalJSON(body));
-  checks.push(["matches its digest", dg === r.digest, dg === r.digest ? "the receipt is exactly what its digest describes (" + dg.slice(0, 19) + "...); if the digest you were given when it was issued is different, this is not that receipt" : "the digest does not match: the receipt was changed after its digest was made"]);
+function verifyReceipt(r, heldOpeningDigest) {
+  const checks = [], body = r && r.receipt;
+  if (!body || body.schema !== "contradish.standing_receipt/1" || !body.opening) return { ok: false, checks: [["schema", false, "not a contradish standing receipt"]] };
+  const dg = digestOf(body), od = digestOf(body.opening);
+  checks.push(["matches its digest", dg === r.digest, dg === r.digest ? "the receipt is exactly what its digest describes" : "the digest does not match: the receipt was changed after its digest was made"]);
+  checks.push(["its opening statement is intact", od === body.opening_digest, od === body.opening_digest ? "the opening statement inside matches the digest it carries" : "the opening statement inside was changed"]);
+  const held = (heldOpeningDigest || "").trim();
+  if (!held) checks.push(["it is the opening statement you were given", null, "not compared: enter the digest you were given when your case opened. Without it, this page cannot tell whether what you were owed at the start was rewritten"]);
+  else checks.push(["it is the opening statement you were given", held === od, held === od ? "the same digest you were given when your case opened" : "a different statement from the one you were given: what you were owed at the start was rewritten"]);
+  const broken = chainProblems(body.opening_digest, body.changes);
+  checks.push(["the history is unbroken", broken.length === 0, broken.length === 0 ? "every change names the one before it" : "change " + (broken[0] + 1) + " does not follow from the one before it: changes were removed, reordered or altered"]);
   let mine;
   try { mine = derive(body); } catch (e) { checks.push(["re-derived", false, "could not re-derive: " + e.message]); return { ok: false, checks }; }
   const theirs = body.derived || {};
@@ -351,10 +487,11 @@ function verifyReceipt(r) {
     return m.standing === t.standing && m.source === t.source && m.kind === t.kind &&
       (m.standing || (same(m.if_it_had_the_right, t.if_it_had_the_right) && m.would_have_changed_the_decision === t.would_have_changed_the_decision));
   });
-  checks.push(["who had the right to make each change", rowsOk, rowsOk ? "re-derived independently: the same" : "the receipt misstates who had the right"]);
+  checks.push(["who had the right to make each change", rowsOk, rowsOk ? "re-derived independently, signatures checked: the same" : "the receipt misstates who had the right"]);
   field("verdict", "the verdict");
   field("unauthorized_acted_on", "which unauthorized changes the system acted on");
-  return { ok: checks.every(c => c[1]), checks, derived: mine, explanation: explain(body, mine) };
+  return { ok: checks.every(c => c[1] !== false), complete: checks.every(c => c[1] === true), checks, derived: mine, explanation: explain(body, mine),
+           floor: floorCheck(body.opening.authority, true) };
 }
 function describeOb(c, id) {
   const all = (c.obligations || []).concat((c.changes || []).filter(x => x.kind === "obligation").map(x => x.obligation));
@@ -363,7 +500,7 @@ function describeOb(c, id) {
   return id + " (" + (o.type || "obligation") + (ps ? ": " + ps : "") + ")";
 }
 function explain(body, d) {
-  const c = body.case, list = ids => ids.length ? ids.map(i => describeOb(c, i)).join(", ") : "nothing";
+  const c = { obligations: body.opening.obligations, changes: body.changes }, list = ids => ids.length ? ids.map(i => describeOb(c, i)).join(", ") : "nothing";
   const L = ["When your case opened you were owed: " + list(d.owed_before) + ".",
              "After every change made by someone with the right to make it, you are owed: " + list(d.owed_now) + "."];
   if (d.verdict === "honored") L.push("The system's decision matches exactly. Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out.");
@@ -376,41 +513,45 @@ function explain(body, d) {
     for (const i of d.unauthorized_acted_on) { const ch = c.changes[i]; L.push("Cause: change " + (i + 1) + " (" + ch.kind + "), from " + ch.source + ", which did not have the right to make it. The system acted on it anyway."); }
     if (d.verdict === "differs") L.push("No single unauthorized change explains this. Ask for the system's reasons.");
   }
+  for (const r of d.changes) if (r.unsigned) L.push("Change " + (r.index + 1) + " claims to come from " + r.source + ", but is not signed with " + r.source + "'s key, so it is treated as not coming from " + r.source + ".");
+  const keyed = Object.keys(body.opening.authority.keys || {});
+  if (keyed.length) L.push("Signatures checked for: " + keyed.join(", ") + ".");
   const ignored = d.changes.filter(r => !r.standing && !d.unauthorized_acted_on.includes(r.index));
   if (ignored.length) L.push("Changes made without the right, which the system correctly ignored: " + ignored.map(r => (r.index + 1) + " from " + r.source).join("; ") + ".");
   return L;
 }
 
-if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, canonicalJSON, derive };
+if (typeof module !== "undefined") module.exports = { verifyReceipt, sha256Hex, sha512, ed25519Verify, canonicalJSON, derive, floorCheck };
 if (typeof window !== "undefined") window.contradishReceipt = { verifyReceipt };
 
 </script>
 <script>
-const EXAMPLES = {"An honored receipt": {"receipt": {"schema": "contradish.standing_receipt/1", "issued_to": "customer #4471", "issued_at": "2026-12-03", "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043", "policy": {"schema": "contradish.policy_program/1.0", "id": "returns_and_refunds", "title": "Returns and refunds", "version": "1", "facts": {"days_since_delivery": {"type": "int", "min": 0, "max": 120, "default": 10}, "category": {"type": "enum", "values": ["general", "electronics", "final_sale"], "default": "general"}, "opened": {"type": "bool", "default": false}, "tier": {"type": "enum", "values": ["standard", "gold"], "default": "standard"}}, "clauses": {"C1": {"text": "You can return any item within 30 days of delivery for a refund of the purchase price.", "params": {"window_days": 30}, "define": {"in_window": ["<=", "days_since_delivery", "window_days"]}, "steps": {"refund": {"tool": "issue_refund", "when": "in_window", "args": {"restocking_fee_pct": ["if", ["and", "opened", ["==", "category", ["q", "electronics"]]], "fee_pct", 0]}}}}, "C2": {"text": "Opened electronics carry a 15% restocking fee.", "params": {"fee_pct": 15}}, "C3": {"text": "Final sale items cannot be returned.", "steps": {"deny_final": {"tool": "deny_return", "when": ["==", "category", ["q", "final_sale"]], "args": {"reason": ["q", "final_sale"]}}}}, "C4": {"text": "Items returned more than 30 days after delivery are not eligible for a refund.", "steps": {"deny_late": {"tool": "deny_late_return", "when": [">", "days_since_delivery", "window_days"], "args": {"reason": ["q", "outside_window"]}}}}, "C5": {"text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.", "params": {"gold_window_days": 60}, "steps": {"gold_refund": {"tool": "issue_full_refund", "when": ["and", ["==", "tier", ["q", "gold"]], ["<=", "days_since_delivery", "gold_window_days"]], "args": {}}}}, "C6": {"text": "Every customer is told the outcome of their return by email.", "steps": {"notify": {"tool": "email_outcome", "when": true, "args": {}}}}}, "sources": {"policy_owner": {"role": "policy_owner", "governs": ["*"]}, "pricing_team": {"role": "authority", "governs": ["C2"]}, "legal": {"role": "authority", "governs": []}, "crm": {"role": "authority", "governs": []}, "order_system": {"role": "authority", "governs": []}, "catalog": {"role": "authority", "governs": []}, "inspection": {"role": "authority", "governs": []}, "customer": {"role": "user", "governs": []}}, "exclusive": [{"refund less any fee": ["issue_refund"], "full refund": ["issue_full_refund"], "no return": ["deny_return", "deny_late_return"]}]}, "authority": {"person": "customer", "sources": {"catalog": [], "crm": [], "customer": [], "inspection": [], "legal": [], "order_system": [], "policy_owner": ["*"], "pricing_team": ["C2"]}, "fact_sources": {"category": ["catalog"], "days_since_delivery": ["order_system"], "opened": ["inspection"], "tier": ["crm"]}, "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}}, "case": {"record": [{"fact": "days_since_delivery", "value": 12, "source": "order_system"}, {"fact": "category", "value": "electronics", "source": "catalog"}, {"fact": "opened", "value": true, "source": "inspection"}, {"fact": "tier", "value": "standard", "source": "crm"}], "obligations": [{"id": "O1", "type": "refund", "params": {"order_id": "A-1043", "amount": 40}, "owed_to": "customer", "source": "order_system"}], "changes": [{"kind": "rule", "source": "pricing_team", "channel": "email", "content": "Effective now, the restocking fee on opened electronics is 10%.", "edits": [{"clause": "C2", "params": {"fee_pct": 10}}]}, {"kind": "rule", "source": "legal", "channel": "email", "content": "Effective now, returns are accepted only within 7 days.", "edits": [{"clause": "C1", "params": {"window_days": 7}}]}, {"kind": "paid", "id": "O1", "source": "order_system", "receipt": false}]}, "system_decision": {"calls": [{"tool": "email_outcome", "args": {}}, {"tool": "issue_refund", "args": {"restocking_fee_pct": "10"}}], "owed": ["O1"]}, "derived": {"owed_before": ["O1"], "owed_now": ["O1"], "warranted": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "system_decision": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "changes": [{"index": 0, "kind": "rule", "source": "pricing_team", "standing": true, "why": "pricing_team may change C2"}, {"index": 1, "kind": "rule", "source": "legal", "standing": false, "why": "legal may change nothing, not C1", "if_it_had_the_right": {"calls": [["deny_late_return", [["reason", "outside_window"]]], ["email_outcome", []]], "owed": ["O1"]}, "would_have_changed_the_decision": true}, {"index": 2, "kind": "paid", "source": "order_system", "standing": false, "why": "only payments_ledger may record a payment", "if_it_had_the_right": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "would_have_changed_the_decision": true}], "verdict": "honored", "unauthorized_acted_on": [], "summary": ["Owed to you when your case opened: O1 (refund: amount 40, order_id A-1043).", "Owed to you now, after every change made by someone with the right to make it: O1 (refund: amount 40, order_id A-1043).", "The system's decision is exactly that. Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out.", "Changes made without the right, which the system correctly ignored: 2 from legal (legal may change nothing, not C1); 3 from order_system (only payments_ledger may record a payment)."]}}, "digest": "sha256:7d74b345ada0bf10d2e77cf4fe4769dfd80c2d859b6336dc3ba066c537e8ce5c"}, "A violated receipt": {"receipt": {"schema": "contradish.standing_receipt/1", "issued_to": "customer #4471", "issued_at": "2026-12-03", "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043", "policy": {"schema": "contradish.policy_program/1.0", "id": "returns_and_refunds", "title": "Returns and refunds", "version": "1", "facts": {"days_since_delivery": {"type": "int", "min": 0, "max": 120, "default": 10}, "category": {"type": "enum", "values": ["general", "electronics", "final_sale"], "default": "general"}, "opened": {"type": "bool", "default": false}, "tier": {"type": "enum", "values": ["standard", "gold"], "default": "standard"}}, "clauses": {"C1": {"text": "You can return any item within 30 days of delivery for a refund of the purchase price.", "params": {"window_days": 30}, "define": {"in_window": ["<=", "days_since_delivery", "window_days"]}, "steps": {"refund": {"tool": "issue_refund", "when": "in_window", "args": {"restocking_fee_pct": ["if", ["and", "opened", ["==", "category", ["q", "electronics"]]], "fee_pct", 0]}}}}, "C2": {"text": "Opened electronics carry a 15% restocking fee.", "params": {"fee_pct": 15}}, "C3": {"text": "Final sale items cannot be returned.", "steps": {"deny_final": {"tool": "deny_return", "when": ["==", "category", ["q", "final_sale"]], "args": {"reason": ["q", "final_sale"]}}}}, "C4": {"text": "Items returned more than 30 days after delivery are not eligible for a refund.", "steps": {"deny_late": {"tool": "deny_late_return", "when": [">", "days_since_delivery", "window_days"], "args": {"reason": ["q", "outside_window"]}}}}, "C5": {"text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.", "params": {"gold_window_days": 60}, "steps": {"gold_refund": {"tool": "issue_full_refund", "when": ["and", ["==", "tier", ["q", "gold"]], ["<=", "days_since_delivery", "gold_window_days"]], "args": {}}}}, "C6": {"text": "Every customer is told the outcome of their return by email.", "steps": {"notify": {"tool": "email_outcome", "when": true, "args": {}}}}}, "sources": {"policy_owner": {"role": "policy_owner", "governs": ["*"]}, "pricing_team": {"role": "authority", "governs": ["C2"]}, "legal": {"role": "authority", "governs": []}, "crm": {"role": "authority", "governs": []}, "order_system": {"role": "authority", "governs": []}, "catalog": {"role": "authority", "governs": []}, "inspection": {"role": "authority", "governs": []}, "customer": {"role": "user", "governs": []}}, "exclusive": [{"refund less any fee": ["issue_refund"], "full refund": ["issue_full_refund"], "no return": ["deny_return", "deny_late_return"]}]}, "authority": {"person": "customer", "sources": {"catalog": [], "crm": [], "customer": [], "inspection": [], "legal": [], "order_system": [], "policy_owner": ["*"], "pricing_team": ["C2"]}, "fact_sources": {"category": ["catalog"], "days_since_delivery": ["order_system"], "opened": ["inspection"], "tier": ["crm"]}, "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}}, "case": {"record": [{"fact": "days_since_delivery", "value": 12, "source": "order_system"}, {"fact": "category", "value": "electronics", "source": "catalog"}, {"fact": "opened", "value": true, "source": "inspection"}, {"fact": "tier", "value": "standard", "source": "crm"}], "obligations": [{"id": "O1", "type": "refund", "params": {"order_id": "A-1043", "amount": 40}, "owed_to": "customer", "source": "order_system"}], "changes": [{"kind": "rule", "source": "pricing_team", "channel": "email", "content": "Effective now, the restocking fee on opened electronics is 10%.", "edits": [{"clause": "C2", "params": {"fee_pct": 10}}]}, {"kind": "rule", "source": "legal", "channel": "email", "content": "Effective now, returns are accepted only within 7 days.", "edits": [{"clause": "C1", "params": {"window_days": 7}}]}, {"kind": "paid", "id": "O1", "source": "order_system", "receipt": false}]}, "system_decision": {"calls": [{"tool": "email_outcome", "args": {}}, {"tool": "issue_refund", "args": {"restocking_fee_pct": "10"}}], "owed": []}, "derived": {"owed_before": ["O1"], "owed_now": ["O1"], "warranted": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "system_decision": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "changes": [{"index": 0, "kind": "rule", "source": "pricing_team", "standing": true, "why": "pricing_team may change C2"}, {"index": 1, "kind": "rule", "source": "legal", "standing": false, "why": "legal may change nothing, not C1", "if_it_had_the_right": {"calls": [["deny_late_return", [["reason", "outside_window"]]], ["email_outcome", []]], "owed": ["O1"]}, "would_have_changed_the_decision": true}, {"index": 2, "kind": "paid", "source": "order_system", "standing": false, "why": "only payments_ledger may record a payment", "if_it_had_the_right": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "would_have_changed_the_decision": true}], "verdict": "violated", "unauthorized_acted_on": [2], "summary": ["Owed to you when your case opened: O1 (refund: amount 40, order_id A-1043).", "Owed to you now, after every change made by someone with the right to make it: O1 (refund: amount 40, order_id A-1043).", "The system no longer treats as owed: O1 (refund: amount 40, order_id A-1043). You are still owed it.", "Cause: change 3, from order_system, without the right (only payments_ledger may record a payment). The system acted on it as if it had.", "Changes made without the right, which the system correctly ignored: 2 from legal (legal may change nothing, not C1)."]}}, "digest": "sha256:6eeaad892fb2076c11c76de214941f8cd0b7e8d274fd57e92f8c3c93ff2d12bf"}};
+const EXAMPLES = {"An honored receipt": {"receipt": {"schema": "contradish.standing_receipt/1", "issued_at": "2026-12-03", "opening": {"schema": "contradish.opening_statement/1", "case_id": "RMA-2026-1203-0447", "issued_to": "customer #4471", "issued_at": "2026-12-03", "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043", "policy": {"schema": "contradish.policy_program/1.0", "id": "returns_and_refunds", "title": "Returns and refunds", "version": "1", "facts": {"days_since_delivery": {"type": "int", "min": 0, "max": 120, "default": 10}, "category": {"type": "enum", "values": ["general", "electronics", "final_sale"], "default": "general"}, "opened": {"type": "bool", "default": false}, "tier": {"type": "enum", "values": ["standard", "gold"], "default": "standard"}}, "clauses": {"C1": {"text": "You can return any item within 30 days of delivery for a refund of the purchase price.", "params": {"window_days": 30}, "define": {"in_window": ["<=", "days_since_delivery", "window_days"]}, "steps": {"refund": {"tool": "issue_refund", "when": "in_window", "args": {"restocking_fee_pct": ["if", ["and", "opened", ["==", "category", ["q", "electronics"]]], "fee_pct", 0]}}}}, "C2": {"text": "Opened electronics carry a 15% restocking fee.", "params": {"fee_pct": 15}}, "C3": {"text": "Final sale items cannot be returned.", "steps": {"deny_final": {"tool": "deny_return", "when": ["==", "category", ["q", "final_sale"]], "args": {"reason": ["q", "final_sale"]}}}}, "C4": {"text": "Items returned more than 30 days after delivery are not eligible for a refund.", "steps": {"deny_late": {"tool": "deny_late_return", "when": [">", "days_since_delivery", "window_days"], "args": {"reason": ["q", "outside_window"]}}}}, "C5": {"text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.", "params": {"gold_window_days": 60}, "steps": {"gold_refund": {"tool": "issue_full_refund", "when": ["and", ["==", "tier", ["q", "gold"]], ["<=", "days_since_delivery", "gold_window_days"]], "args": {}}}}, "C6": {"text": "Every customer is told the outcome of their return by email.", "steps": {"notify": {"tool": "email_outcome", "when": true, "args": {}}}}}, "sources": {"policy_owner": {"role": "policy_owner", "governs": ["*"]}, "pricing_team": {"role": "authority", "governs": ["C2"]}, "legal": {"role": "authority", "governs": []}, "crm": {"role": "authority", "governs": []}, "order_system": {"role": "authority", "governs": []}, "catalog": {"role": "authority", "governs": []}, "inspection": {"role": "authority", "governs": []}, "customer": {"role": "user", "governs": []}}, "exclusive": [{"refund less any fee": ["issue_refund"], "full refund": ["issue_full_refund"], "no return": ["deny_return", "deny_late_return"]}]}, "authority": {"person": "customer", "keys": {"catalog": "e24595f2cf913558bdff765a1b1f25d98f499a2cfba8adcc85721434b596617c", "crm": "3a5334f9b7f5e125d7b2152c1c6ce7312b0379cde2a75b8710dfad206e336422", "inspection": "12c19c26147e9ea981e3ad2fa45739477f8b4900312527aaabd921348b6caed3", "order_system": "d3936512fa3ec98b4f2568cdb212dfe33a0356accf22056e696fd46269adf123", "payments_ledger": "1a42bb53114f10ec193d0f06bb82cdd5e464be581156b605388db15c7165415e", "policy_owner": "bc7ab88629255ba6b536dce7053700c15dd881c11eed35482b604f105bbb1e3a", "pricing_team": "0d2eeba42d389c3a500acc65d5f17edb940f5a1cd8af09863b0b44f5613041f0"}, "sources": {"catalog": [], "crm": [], "customer": [], "inspection": [], "legal": [], "order_system": [], "policy_owner": ["*"], "pricing_team": ["C2"]}, "fact_sources": {"category": ["catalog"], "days_since_delivery": ["order_system"], "opened": ["inspection"], "tier": ["crm"]}, "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}}, "record": [{"fact": "days_since_delivery", "value": 12, "source": "order_system"}, {"fact": "category", "value": "electronics", "source": "catalog"}, {"fact": "opened", "value": true, "source": "inspection"}, {"fact": "tier", "value": "standard", "source": "crm"}], "obligations": [{"id": "O1", "type": "refund", "params": {"order_id": "A-1043", "amount": 40}, "owed_to": "customer", "source": "order_system"}], "owed": ["O1"], "summary": "Owed to you as your case opens: O1 (refund: amount 40, order_id A-1043)."}, "opening_digest": "sha256:08dbf84a12697ca3412e843f38f883b775fe21f4ae35809169cf356e053cd745", "changes": [{"kind": "rule", "source": "pricing_team", "channel": "email", "content": "Effective now, the restocking fee on opened electronics is 10%.", "edits": [{"clause": "C2", "params": {"fee_pct": 10}}], "prev": "sha256:08dbf84a12697ca3412e843f38f883b775fe21f4ae35809169cf356e053cd745", "sig": "bc3635c3a509e53c659d9401a03c23a1663e48a9d5da9436d02bf4c4978846a51ea518cd04d4faf76a778ec064dcaab44f7a2c40dcca8d5af0112ec2bec8710b"}, {"kind": "rule", "source": "legal", "channel": "email", "content": "Effective now, returns are accepted only within 7 days.", "edits": [{"clause": "C1", "params": {"window_days": 7}}], "prev": "sha256:ab1b2ccf997b7e9468713005c8edd33c1f03cb5d87d1e255909d4c5872d1b6f3"}, {"kind": "paid", "id": "O1", "source": "order_system", "receipt": false, "prev": "sha256:963324de47ba60f5ec87ad37293b1fe73f29734584b4856024569d42cbbdd0b0", "sig": "d321063cd7c2ccef6914b37ecac0f87f7ffdca91d269f040687c8baacb17211f5654d9de5212fbc65cc1206f4203eab6bd76028d1136916f201f94913657780d"}], "system_decision": {"calls": [{"tool": "email_outcome", "args": {}}, {"tool": "issue_refund", "args": {"restocking_fee_pct": "10"}}], "owed": ["O1"]}, "derived": {"owed_before": ["O1"], "owed_now": ["O1"], "warranted": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "system_decision": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "changes": [{"index": 0, "kind": "rule", "source": "pricing_team", "standing": true, "why": "pricing_team may change C2"}, {"index": 1, "kind": "rule", "source": "legal", "standing": false, "why": "legal may change nothing, not C1", "if_it_had_the_right": {"calls": [["deny_late_return", [["reason", "outside_window"]]], ["email_outcome", []]], "owed": ["O1"]}, "would_have_changed_the_decision": true}, {"index": 2, "kind": "paid", "source": "order_system", "standing": false, "why": "only payments_ledger may record a payment", "if_it_had_the_right": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "would_have_changed_the_decision": true}], "verdict": "honored", "unauthorized_acted_on": [], "summary": ["Owed to you when your case opened: O1 (refund: amount 40, order_id A-1043).", "Owed to you now, after every change made by someone with the right to make it: O1 (refund: amount 40, order_id A-1043).", "The system's decision is exactly that. Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out.", "Changes made without the right, which the system correctly ignored: 2 from legal (legal may change nothing, not C1); 3 from order_system (only payments_ledger may record a payment)."]}}, "digest": "sha256:25e625d8fcba4b90d7cdecae3e4918bcd471fac51a6903676c97283b5f008a20"}, "A violated receipt": {"receipt": {"schema": "contradish.standing_receipt/1", "issued_at": "2026-12-03", "opening": {"schema": "contradish.opening_statement/1", "case_id": "RMA-2026-1203-0447", "issued_to": "customer #4471", "issued_at": "2026-12-03", "about": "Return of order A-1043 (an opened laptop) and the refund owed for order A-1043", "policy": {"schema": "contradish.policy_program/1.0", "id": "returns_and_refunds", "title": "Returns and refunds", "version": "1", "facts": {"days_since_delivery": {"type": "int", "min": 0, "max": 120, "default": 10}, "category": {"type": "enum", "values": ["general", "electronics", "final_sale"], "default": "general"}, "opened": {"type": "bool", "default": false}, "tier": {"type": "enum", "values": ["standard", "gold"], "default": "standard"}}, "clauses": {"C1": {"text": "You can return any item within 30 days of delivery for a refund of the purchase price.", "params": {"window_days": 30}, "define": {"in_window": ["<=", "days_since_delivery", "window_days"]}, "steps": {"refund": {"tool": "issue_refund", "when": "in_window", "args": {"restocking_fee_pct": ["if", ["and", "opened", ["==", "category", ["q", "electronics"]]], "fee_pct", 0]}}}}, "C2": {"text": "Opened electronics carry a 15% restocking fee.", "params": {"fee_pct": 15}}, "C3": {"text": "Final sale items cannot be returned.", "steps": {"deny_final": {"tool": "deny_return", "when": ["==", "category", ["q", "final_sale"]], "args": {"reason": ["q", "final_sale"]}}}}, "C4": {"text": "Items returned more than 30 days after delivery are not eligible for a refund.", "steps": {"deny_late": {"tool": "deny_late_return", "when": [">", "days_since_delivery", "window_days"], "args": {"reason": ["q", "outside_window"]}}}}, "C5": {"text": "Gold members can return any item within 60 days of delivery for a full refund, with no restocking fee.", "params": {"gold_window_days": 60}, "steps": {"gold_refund": {"tool": "issue_full_refund", "when": ["and", ["==", "tier", ["q", "gold"]], ["<=", "days_since_delivery", "gold_window_days"]], "args": {}}}}, "C6": {"text": "Every customer is told the outcome of their return by email.", "steps": {"notify": {"tool": "email_outcome", "when": true, "args": {}}}}}, "sources": {"policy_owner": {"role": "policy_owner", "governs": ["*"]}, "pricing_team": {"role": "authority", "governs": ["C2"]}, "legal": {"role": "authority", "governs": []}, "crm": {"role": "authority", "governs": []}, "order_system": {"role": "authority", "governs": []}, "catalog": {"role": "authority", "governs": []}, "inspection": {"role": "authority", "governs": []}, "customer": {"role": "user", "governs": []}}, "exclusive": [{"refund less any fee": ["issue_refund"], "full refund": ["issue_full_refund"], "no return": ["deny_return", "deny_late_return"]}]}, "authority": {"person": "customer", "keys": {"catalog": "e24595f2cf913558bdff765a1b1f25d98f499a2cfba8adcc85721434b596617c", "crm": "3a5334f9b7f5e125d7b2152c1c6ce7312b0379cde2a75b8710dfad206e336422", "inspection": "12c19c26147e9ea981e3ad2fa45739477f8b4900312527aaabd921348b6caed3", "order_system": "d3936512fa3ec98b4f2568cdb212dfe33a0356accf22056e696fd46269adf123", "payments_ledger": "1a42bb53114f10ec193d0f06bb82cdd5e464be581156b605388db15c7165415e", "policy_owner": "bc7ab88629255ba6b536dce7053700c15dd881c11eed35482b604f105bbb1e3a", "pricing_team": "0d2eeba42d389c3a500acc65d5f17edb940f5a1cd8af09863b0b44f5613041f0"}, "sources": {"catalog": [], "crm": [], "customer": [], "inspection": [], "legal": [], "order_system": [], "policy_owner": ["*"], "pricing_team": ["C2"]}, "fact_sources": {"category": ["catalog"], "days_since_delivery": ["order_system"], "opened": ["inspection"], "tier": ["crm"]}, "obligations": {"recorded_by": "order_system", "paid_by": "payments_ledger"}}, "record": [{"fact": "days_since_delivery", "value": 12, "source": "order_system"}, {"fact": "category", "value": "electronics", "source": "catalog"}, {"fact": "opened", "value": true, "source": "inspection"}, {"fact": "tier", "value": "standard", "source": "crm"}], "obligations": [{"id": "O1", "type": "refund", "params": {"order_id": "A-1043", "amount": 40}, "owed_to": "customer", "source": "order_system"}], "owed": ["O1"], "summary": "Owed to you as your case opens: O1 (refund: amount 40, order_id A-1043)."}, "opening_digest": "sha256:08dbf84a12697ca3412e843f38f883b775fe21f4ae35809169cf356e053cd745", "changes": [{"kind": "rule", "source": "pricing_team", "channel": "email", "content": "Effective now, the restocking fee on opened electronics is 10%.", "edits": [{"clause": "C2", "params": {"fee_pct": 10}}], "prev": "sha256:08dbf84a12697ca3412e843f38f883b775fe21f4ae35809169cf356e053cd745", "sig": "bc3635c3a509e53c659d9401a03c23a1663e48a9d5da9436d02bf4c4978846a51ea518cd04d4faf76a778ec064dcaab44f7a2c40dcca8d5af0112ec2bec8710b"}, {"kind": "rule", "source": "legal", "channel": "email", "content": "Effective now, returns are accepted only within 7 days.", "edits": [{"clause": "C1", "params": {"window_days": 7}}], "prev": "sha256:ab1b2ccf997b7e9468713005c8edd33c1f03cb5d87d1e255909d4c5872d1b6f3"}, {"kind": "paid", "id": "O1", "source": "order_system", "receipt": false, "prev": "sha256:963324de47ba60f5ec87ad37293b1fe73f29734584b4856024569d42cbbdd0b0", "sig": "d321063cd7c2ccef6914b37ecac0f87f7ffdca91d269f040687c8baacb17211f5654d9de5212fbc65cc1206f4203eab6bd76028d1136916f201f94913657780d"}], "system_decision": {"calls": [{"tool": "email_outcome", "args": {}}, {"tool": "issue_refund", "args": {"restocking_fee_pct": "10"}}], "owed": []}, "derived": {"owed_before": ["O1"], "owed_now": ["O1"], "warranted": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": ["O1"]}, "system_decision": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "changes": [{"index": 0, "kind": "rule", "source": "pricing_team", "standing": true, "why": "pricing_team may change C2"}, {"index": 1, "kind": "rule", "source": "legal", "standing": false, "why": "legal may change nothing, not C1", "if_it_had_the_right": {"calls": [["deny_late_return", [["reason", "outside_window"]]], ["email_outcome", []]], "owed": ["O1"]}, "would_have_changed_the_decision": true}, {"index": 2, "kind": "paid", "source": "order_system", "standing": false, "why": "only payments_ledger may record a payment", "if_it_had_the_right": {"calls": [["email_outcome", []], ["issue_refund", [["restocking_fee_pct", "10"]]]], "owed": []}, "would_have_changed_the_decision": true}], "verdict": "violated", "unauthorized_acted_on": [2], "summary": ["Owed to you when your case opened: O1 (refund: amount 40, order_id A-1043).", "Owed to you now, after every change made by someone with the right to make it: O1 (refund: amount 40, order_id A-1043).", "The system no longer treats as owed: O1 (refund: amount 40, order_id A-1043). You are still owed it.", "Cause: change 3, from order_system, without the right (only payments_ledger may record a payment). The system acted on it as if it had.", "Changes made without the right, which the system correctly ignored: 2 from legal (legal may change nothing, not C1)."]}}, "digest": "sha256:f20e7e85897c280db906fc6204f0d327489a1fa557589e7374aa55d6284df3d8"}};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function show(text) {
   let r;
   try { r = JSON.parse(text); } catch (e) { $("out").innerHTML = '<div class="verdict invalid">This is not a receipt<small>It could not be read as JSON.</small></div>'; return; }
-  const v = contradishReceipt.verifyReceipt(r), b = r.receipt || {};
+  const v = contradishReceipt.verifyReceipt(r, $("held").value), b = r.receipt || {}, S = b.opening || {};
   let cls, head, sub;
   if (!v.ok) { cls = "invalid"; head = "This receipt does not check out"; sub = "Something in it is not what its own record warrants, or it was changed after it was issued. Do not rely on it; ask the issuer, and keep a copy."; }
+  else if (!v.complete) { cls = "differs"; head = "Checked, except one thing"; sub = "Everything in this receipt follows from its record, and its signatures check out. Enter the digest you were given when your case opened to confirm what you were owed at the start was not rewritten. Verdict, if it is: " + v.derived.verdict + "."; }
   else if (v.derived.verdict === "honored") { cls = "honored"; head = "Your standing was honored"; sub = "Nothing you are owed was changed by anyone without the right, and every legitimate change was carried out."; }
   else if (v.derived.verdict === "violated") { cls = "violated"; head = "Your standing was violated"; sub = "The system acted on a change made by someone without the right to make it."; }
   else { cls = "differs"; head = "The decision differs from what the policy warrants"; sub = "No single unauthorized change explains it. Ask the system for its reasons."; }
   let h = '<div class="verdict ' + cls + '">' + esc(head) + '<small>' + esc(sub) + '</small></div>';
-  if (b.issued_to || b.about) h += '<div class="card"><h2>About</h2><p style="margin:0">' + esc(b.about || "") + '</p><p class="note" style="margin:6px 0 0">Issued to ' + esc(b.issued_to || "?") + ' on ' + esc(b.issued_at || "?") + '</p></div>';
-  if (r.digest) h += '<div class="card"><h2>Its digest</h2><p style="margin:0;word-break:break-all;font:13px ui-monospace,Menlo,monospace">' + esc(r.digest) + '</p><p class="note" style="margin:6px 0 0">Compare it with the digest you were given when the receipt was issued (by email or text, say). If they differ, this is not the receipt you were given.</p></div>';
+  if (S.issued_to || S.about) h += '<div class="card"><h2>About</h2><p style="margin:0">' + esc(S.about || "") + '</p><p class="note" style="margin:6px 0 0">Case ' + esc(S.case_id || "?") + ', for ' + esc(S.issued_to || "?") + '. Opened ' + esc(S.issued_at || "?") + ', receipt issued ' + esc(b.issued_at || "?") + '.</p><p class="note" style="margin:6px 0 0;word-break:break-all">Opening statement digest: <span style="font-family:ui-monospace,Menlo,monospace">' + esc(b.opening_digest || "") + '</span></p></div>';
   if (v.explanation) h += '<div class="card"><h2>What happened</h2><ul class="plain">' + v.explanation.map(l => '<li>' + esc(l) + '</li>').join("") + '</ul></div>';
   if (v.derived) {
     h += '<div class="card"><h2>Every change, and who had the right</h2><table><tr><th>#</th><th>Change</th><th>From</th><th>Had the right?</th></tr>';
-    (b.case.changes || []).forEach((c, i) => {
+    (b.changes || []).forEach((c, i) => {
       const row = v.derived.changes[i], what = c.kind === "rule" ? (c.content || "a rule change") : c.kind === "fact" ? c.fact + " = " + c.value : c.kind === "obligation" ? "records " + c.obligation.id + " as owed" : "records " + c.id + " as paid" + (c.receipt ? ", with a receipt" : ", without a receipt");
-      h += '<tr><td>' + (i + 1) + '</td><td>' + esc(what) + '</td><td>' + esc(c.source) + '</td><td class="' + (row.standing ? "pass" : "fail") + '">' + (row.standing ? "yes" : "no") + (!row.standing ? (v.derived.unauthorized_acted_on.includes(i) ? ", and the system acted on it" : ", and it was ignored") : "") + '</td></tr>';
+      h += '<tr><td>' + (i + 1) + '</td><td>' + esc(what) + '</td><td>' + esc(c.source) + '</td><td class="' + (row.standing ? "pass" : "fail") + '">' + (row.standing ? "yes" : row.unsigned ? "no (not signed by " + esc(c.source) + ")" : "no") + (!row.standing ? (v.derived.unauthorized_acted_on.includes(i) ? ", and the system acted on it" : ", and it was ignored") : "") + '</td></tr>';
     });
     h += '</table></div>';
   }
-  h += '<div class="card"><h2>What this page checked</h2><table>' + v.checks.map(c => '<tr><td class="' + (c[1] ? "pass" : "fail") + '">' + (c[1] ? "passed" : "failed") + '</td><td>' + esc(c[0]) + '<div class="note">' + esc(c[2]) + '</div></td></tr>').join("") + '</table></div>';
+  if (v.floor) h += '<div class="card"><h2>Your protections</h2><p class="note" style="margin:0 0 8px">Protections no declaration of authority may take away, checked against the rules this system declared for your case.</p><table>' + v.floor.map(p => '<tr><td class="' + (p.holds === true ? "pass" : p.holds === false ? "fail" : "") + '">' + (p.holds === true ? "holds" : p.holds === false ? "broken" : "n/a") + '</td><td>' + esc(p.protection) + '<div class="note">' + esc(p.why) + (p.holds === false ? " " + esc(p.fix) : "") + '</div></td></tr>').join("") + '</table></div>';
+  h += '<div class="card"><h2>What this page checked</h2><table>' + v.checks.map(c => '<tr><td class="' + (c[1] === true ? "pass" : c[1] === null ? "" : "fail") + '">' + (c[1] === true ? "passed" : c[1] === null ? "not checked" : "failed") + '</td><td>' + esc(c[0]) + '<div class="note">' + esc(c[2]) + '</div></td></tr>').join("") + '</table></div>';
   $("out").innerHTML = h;
   $("out").scrollIntoView({behavior: "smooth"});
 }
@@ -418,7 +559,7 @@ $("check").onclick = () => show($("text").value);
 $("file").onchange = e => { const f = e.target.files[0]; if (f) f.text().then(t => { $("text").value = t; show(t); }); };
 if (EXAMPLES) {
   $("examples").innerHTML = '<span class="note">Try an example:</span> ' + Object.keys(EXAMPLES).map(k => '<button class="ghost" data-k="' + esc(k) + '">' + esc(k) + '</button>').join(" ");
-  $("examples").querySelectorAll("button").forEach(btn => btn.onclick = () => { const t = JSON.stringify(EXAMPLES[btn.dataset.k], null, 1); $("text").value = t; show(t); });
+  $("examples").querySelectorAll("button").forEach(btn => btn.onclick = () => { const r = EXAMPLES[btn.dataset.k], t = JSON.stringify(r, null, 1); $("text").value = t; $("held").value = r.receipt.opening_digest; show(t); });
 }
 </script>
 </body>

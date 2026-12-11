@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: one verifier for every proof, which anyone can run with Python alone
+
+- `contradish verify` now checks every kind of proof contradish writes: standing receipts, the certificates (change, question, foreclosure, intent, responsibility, composition, recheck, state, drift, resolution, memory, evidence, rule of law, amendment closure, preservation, inquiry), lint reports, declarations, measurement reports, execution receipts, seals and certificate logs. It used to know six. For each file it runs that kind's independent checker as its own process; it does not vouch for the proof itself. Folders work too, and `--kinds`, `--json` and `--opening` (docs/VERIFY.md).
+- `contradish verify --export DIR` copies `proof_check.py` and every checker into one folder for anyone who should not have to trust you: `python DIR/proof_check.py FILE` needs Python 3.9 or later and nothing else.
+- `receipt_check.py`: a third implementation of the standing receipt check, in Python, written from the browser verifier and sharing no code with the package. It agrees with the JavaScript verifier on every check, word for word, and `contradish start` now runs it, so the independent check of your first receipt no longer needs Node.
+- `contradish ci` now verifies standing receipts it finds, which it used to skip.
+- The tests fail if the package writes a kind of certificate that no checker covers, or ships a checker that `verify` cannot reach.
+- `receipts/` holds receipts in the current format again (the old ones predated the opening statement and no verifier accepted them), with the opening statement and the verifier page.
+
 ### Changed: the front door ends in a signed receipt anyone can check
 
 - `contradish start POLICY` now takes a policy in plain text. It writes `POLICY.policy.md` beside it, each of your sentences a numbered rule (C1, C2, ...), with what only the owner can write (the facts, and what each rule requires and when) left as notes. Nothing is guessed, so nothing binds until the owner writes it; a model may still draft it for review with `lint --model`. A second run never overwrites the file you are finishing, and a file that does not read yet stops at `read` with the reader's message, not a traceback.
