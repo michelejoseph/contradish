@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.79.0] - 2026-12-10
+
 ### Added: responsibility, conserved (`contradish responsibility`, docs/RESPONSIBILITY.md)
 
 - A signed record of who is responsible for what, and for every decision an agent or person took, the people accountable for it, with the chain that makes them so: ACCOUNTABLE, OUTSIDE (the agent acted without authority; whoever deployed it answers), ORPHANED (nobody can be named) or MISRECORDED.

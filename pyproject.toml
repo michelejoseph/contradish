@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "contradish"
-version = "1.78.1"
+version = "1.79.0"
 description = "The standing layer for AI: who has the right to change what an AI believes, does and owes. Did this AI change its mind for a reason that had the right to change it? contradish checks that an AI's beliefs and actions change only for legitimate reasons (not pressure, not a source without standing, not a reason lost in a summary) and proves it. From your own policy, no AI judge."
 readme = "README.md"
 requires-python = ">=3.9"
