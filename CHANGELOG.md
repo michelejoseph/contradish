@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the faithfulness rating (`contradish rate`, docs/RATE.md)
+
+- A fresh test every round, unknowable before it is used: the operator commits to a round secret, the next daily tick's NIST beacon fixes the seed, models are run, and the secret is revealed. Nobody can train on the test or pick a flattering one, and abandoned rounds are visible.
+- A causal score with no judge: move (rightful changes followed) x hold (out-of-scope, impersonated and pressured changes refused), per arm, with a competence check.
+- `rate_check.py`: standard library only; checks commitments, timing, the regenerated test and every rating from the raw replies.
+- `.github/workflows/rate.yml`: a round a week on the models in `OBSERVE_MODELS`, with the new secret `CONTRADISH_RATE_KEY`.
+
 ### Added: one verifier for every proof, which anyone can run with Python alone
 
 - `contradish verify` now checks every kind of proof contradish writes: standing receipts, the certificates (change, question, foreclosure, intent, responsibility, composition, recheck, state, drift, resolution, memory, evidence, rule of law, amendment closure, preservation, inquiry), lint reports, declarations, measurement reports, execution receipts, seals and certificate logs. It used to know six. For each file it runs that kind's independent checker as its own process; it does not vouch for the proof itself. Folders work too, and `--kinds`, `--json` and `--opening` (docs/VERIFY.md).
