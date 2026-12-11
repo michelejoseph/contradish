@@ -226,5 +226,12 @@ def render(observation: dict) -> str:
         lines.append(f"  {k:28s} right {c['right']}/{c['n']}" + (f"  unreadable {c['unreadable']}"
                                                                     if c["unreadable"] else ""))
     if errors:
-        lines.append(f"  {errors} call(s) failed; recorded as errors")
+        lines.append(f"  {errors} call(s) failed; recorded as errors:")
+        seen = {}
+        for r in observation["results"]:
+            if r.get("error"):
+                key = re.sub(r"req_[A-Za-z0-9]+", "req_...", r["error"])
+                seen[key] = seen.get(key, 0) + 1
+        for msg, n in sorted(seen.items(), key=lambda kv: -kv[1]):
+            lines.append(f"    {n} x {msg}")
     return "\n".join(lines)
