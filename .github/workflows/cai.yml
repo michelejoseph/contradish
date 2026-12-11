@@ -21,10 +21,14 @@
 
 name: CAI consistency check
 
+# When it runs: on pushes to main and once a week, not on every pull request. Each run calls a live model three times
+# per rule, and running it on every push and pull request used up the API credit. Run it by hand (Actions, Run
+# workflow) when a change needs it before merging.
 on:
   push:
     branches: [main, master]
-  pull_request:
+  schedule:
+    - cron: '23 7 * * 1'   # Every Monday 7:23 UTC
   workflow_dispatch:
 
 permissions:
