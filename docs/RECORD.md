@@ -73,28 +73,41 @@ Without `--blocks`, the checker lists each proof's claimed block, so the claim i
 
 ## Be a witness
 
-Anyone can witness: a university group, an auditor, another company, an individual. It takes one key and one command:
+Anyone can witness: a university group, an auditor, another company, an individual. A witness keeps its own copy of what the record looked like and signs it. After that, nobody, the operator included, can show anyone a different past without contradicting a signature they do not hold. That property comes from how many independent people hold copies, not from anyone's intelligence, so it is worth the most when witnesses are many and unrelated.
+
+### A witness that runs by itself (recommended)
+
+In a new or existing git repository on GitHub:
 
 ```
 pip install contradish
-contradish seal keys my-witness                 # my-witness.key stays with you; the printed line is your public key
-contradish seal witness https://raw.githubusercontent.com/michelejoseph/contradish/main/record --key my-witness.key
+contradish seal witness-setup .                   # tools, a daily workflow, and a folder for what you cosign
+python3 witness-tools/seal_monitor.py keygen witness.key
 ```
 
-Each run does four things:
+Add the contents of `witness.key` as the repository secret `CONTRADISH_WITNESS_KEY`, commit, and push. From then on, every day, the workflow:
 
-1. Fetches the whole record and checks it with the independent checker.
-2. Checks that the record **extends** what you cosigned last time. If anything you already saw was rewritten or cut, it refuses and says so. That check runs on your own copy and needs nobody's cooperation.
-3. Cosigns the latest checkpoint.
-4. Prints the cosignature as one JSON line.
+1. fetches the whole record and checks all of it with `witness-tools/seal_check.py`, your own copy of the independent checker. A later contradish release cannot change what your witness checks; you update the tools when you choose to;
+2. checks that the record **extends** what you verified before. If anything you already saw was rewritten or cut, or the operator key changed, it fails and says so. This runs on your copy and needs nobody's cooperation;
+3. with `--peer`, compares with other witnesses: two signed histories of the same size are proof that the operator showed different people different pasts;
+4. cosigns the newest checkpoint and commits it to `witness/cosignatures.jsonl` in your repository.
 
-Send that line as a pull request adding it to `record/cosignatures.jsonl`. The workflow checks it before it can merge. Publish your public key wherever you publish things, so readers can choose to trust it:
+Nothing is sent to the operator. Publish your public key wherever you publish things, and open an issue or pull request adding yourself to `record/witnesses.json` (a name, your key, and the raw URL of your `witness/` folder). The daily tick then collects your cosignatures with `contradish seal gather`, which adds only those that verify and sign a checkpoint the record issued. Being listed does not make anyone trust you; readers choose whose keys to trust:
 
 ```
 python contradish/seal_check.py RECORD --witness YOUR_PUBLIC_KEY
 ```
 
-Run it again whenever you like: weekly, on each release, or from your own schedule. Each run extends what you vouch for.
+The tools are three standard-library files (`seal_monitor.py`, `seal_check.py`, `ed25519.py`, and `ots.py` for anchors). Without contradish installed, copy them from the package and run `python3 seal_monitor.py setup DIR --source URL`.
+
+### By hand
+
+```
+contradish seal keys my-witness                 # my-witness.key stays with you; the printed line is your public key
+contradish seal witness https://raw.githubusercontent.com/michelejoseph/contradish/main/record --key my-witness.key
+```
+
+This checks the record, checks it extends what you cosigned last time, and prints the cosignature as one JSON line. Send that line as a pull request adding it to `record/cosignatures.jsonl`; the workflow checks it before it can merge.
 
 ## Setting it up (once, by the maintainer)
 
