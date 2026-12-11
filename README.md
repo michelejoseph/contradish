@@ -95,6 +95,16 @@ full speed, and holds only the ones that would close off answers the owners have
 contradish foreclose demo                      # agents that sign, ship, delete, book and print
 ```
 
+**What you want keeps working while you're away.** `contradish intent` lets you sign a standing intention (what you
+want, what your agents may do without you, what always comes back to you) and checks every action your agents
+propose against it: go ahead in your name, bring it to you with the option already found, or stop and ask because
+the intention has gone stale or a fact it rested on changed
+([docs/INTENT.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTENT.md)).
+
+```bash
+contradish intent demo                         # an owner's intentions, worked on while she is away
+```
+
 **Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
 failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
 is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another

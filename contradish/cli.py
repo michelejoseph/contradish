@@ -3298,6 +3298,8 @@ examples:
     _cli_responsibility.register(sub)
     from contradish import cli_foreclose as _cli_foreclose
     _cli_foreclose.register(sub)
+    from contradish import cli_intent as _cli_intent
+    _cli_intent.register(sub)
     from contradish import cli_theory as _cli_theory
     _cli_theory.register(sub)
     from contradish import cli_answers as _cli_answers
@@ -4390,6 +4392,9 @@ examples:
         return
     from contradish import cli_foreclose as _cli_foreclose
     if _cli_foreclose.dispatch(args):
+        return
+    from contradish import cli_intent as _cli_intent
+    if _cli_intent.dispatch(args):
         return
     from contradish import cli_rules as _cli_rules
     if _cli_rules.dispatch(args):
