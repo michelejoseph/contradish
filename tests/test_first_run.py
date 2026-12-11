@@ -51,19 +51,97 @@ def test_start_writes_the_declaration_then_finishes(tmp_path):
     assert json.loads(who.read_text())["user"] == "TODO_person_served"
     who.write_text(json.dumps(DECL))
     out = []
-    assert ST.run(str(p), out=out.append) == 0, "\n".join(out)
+    assert ST.run(str(p), out=out.append, today="2026-12-11") == 0, "\n".join(out)
     text = "\n".join(out)
-    assert "SOUND" in text and "dry run  done" in text and "--compare" in text
+    assert "SOUND" in text and "sign     done" in text and "verify   done" in text and "--compare" in text
     statement = (tmp_path / "access.authority.txt").read_text()
     assert "requester" in statement and "What is owed" not in statement
 
 
-def test_start_explains_free_prose(tmp_path):
+def test_start_turns_plain_text_into_numbered_rules_for_the_owner(tmp_path):
     p = tmp_path / "notes.md"
-    p.write_text("Engineers can get access when on call. Contractors cannot.\n")
+    p.write_text("Production access\n\nEngineers can get access when on call for up to 8 hours. Contractors cannot.\n"
+                 "- Requests longer than 8 hours are denied.\n")
     out = []
     assert ST.run(str(p), out=out.append) == 1
-    assert any("free prose" in x for x in out)
+    text = "\n".join(out)
+    assert "plain text" in text and "C1 to C3" in text and "contradish start" in text
+    exact = tmp_path / "notes.policy.md"
+    body = exact.read_text()
+    assert body.startswith("# Production access\n")
+    assert "## C1. Engineers can get access when on call for up to 8 hours." in body
+    assert "## C2. Contractors cannot." in body and "## C3. Requests longer than 8 hours are denied." in body
+    assert "Let NAME be 8." in body
+    # nothing is guessed: every condition and action is left to the owner, so the untouched file binds nothing
+    assert "When " not in "\n".join(ln for ln in body.splitlines() if not ln.startswith(">"))
+    # a second run does not overwrite what the owner is writing
+    exact.write_text(body + "\n> the owner's note\n")
+    out = []
+    assert ST.run(str(p), out=out.append) == 1
+    assert "the owner's note" in exact.read_text() and any("Finish" in x for x in out)
+    # the file, still unfinished, stops at read with the reader's own message, not a traceback
+    out = []
+    assert ST.run(str(exact), out=out.append) == 1
+    assert out[0].startswith("1. read     NEEDS YOU")
+
+
+def test_sentences_split_titles_lists_and_numbering():
+    title, said = ST.sentences("# Returns\n\n1. Within 30 days. Opened items: 15% fee.\n* Final sale items cannot be returned.\n")
+    assert title == "Returns"
+    assert said == ["Within 30 days.", "Opened items: 15% fee.", "Final sale items cannot be returned."]
+    title, said = ST.sentences("Refunds are allowed within 30 days.\n")
+    assert title == "" and said == ["Refunds are allowed within 30 days."]
+
+
+def test_start_ends_in_a_signed_receipt_anyone_can_check(tmp_path):
+    from contradish import receipt as R
+    p = tmp_path / "access.policy.md"
+    p.write_text(POLICY)
+    (tmp_path / "access.who.json").write_text(json.dumps(DECL))
+    out = []
+    assert ST.run(str(p), out=out.append, today="2026-12-11") == 0, "\n".join(out)
+    text = "\n".join(out)
+    keys = json.loads((tmp_path / "access.keys.json").read_text())
+    assert set(keys) == {"hr_system", "pagerduty", "policy_owner", "requester"}      # no ledger: obligations none
+    kdir = tmp_path / "access.keys"
+    assert "*" in (kdir / ".gitignore").read_text()
+    assert oct((kdir / "hr_system.key").stat().st_mode & 0o777) == "0o600"
+    rc = json.loads((tmp_path / "access.receipt.json").read_text())
+    op = json.loads((tmp_path / "access.opening.json").read_text())
+    c = R.check(rc, op["digest"])
+    assert c["ok"] and c["verdict"] == "honored", c
+    rows = rc["receipt"]["derived"]["changes"]
+    assert [r["standing"] for r in rows] == [True, False]       # the rightful source, then a claim without the right
+    assert rows[1]["would_have_changed_the_decision"]
+    assert rc["receipt"]["changes"][0].get("sig")                 # the rightful change is signed with its key
+    assert "caught (" in text and (tmp_path / "access.verify.html").exists()
+    # a second run keeps the keys, so the record stays the same
+    before = (kdir / "hr_system.key").read_text()
+    assert ST.run(str(p), out=[].append, today="2026-12-11") == 0
+    assert (kdir / "hr_system.key").read_text() == before
+    assert json.loads((tmp_path / "access.opening.json").read_text())["digest"] == op["digest"]
+
+
+def test_forged_receipt_is_caught():
+    from contradish import receipt as R
+    import tempfile
+    from contradish.policy_markdown import compile_markdown
+    spec = compile_markdown(POLICY)
+    with tempfile.TemporaryDirectory() as d:
+        made = ST.issue_sample(spec, DECL, os.path.join(d, "x"), "2026-12-11")
+        who, problems = ST.forge(made["receipt"], made["opening"]["digest"])
+    assert who == "hr_system"          # a source without the right to establish hours_requested
+    assert problems and "not what its own record warrants" in problems[0]
+
+
+def test_the_front_door_is_short_and_everything_is_one_flag_away():
+    r = subprocess.run([sys.executable, "-m", "contradish"], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0 and "contradish start POLICY" in r.stdout
+    assert len(r.stdout.splitlines()) <= 30 and "--all" in r.stdout
+    r = subprocess.run([sys.executable, "-m", "contradish", "--all"], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0 and "contradish exchange demo" in r.stdout and "contradish carry demo" in r.stdout
+    for text in (r.stdout, ST.__doc__):
+        assert "\u2014" not in text and "\u2013" not in text
 
 
 def test_no_obligations_means_no_ledger_anywhere():

@@ -21,8 +21,12 @@ def run(*args, cwd=None):
 def test_bare_command_is_the_front_door():
     r = run()
     assert r.returncode == 0
-    for c in ("lint POLICY", "check REQUEST.json", "memory-gate demo", "measure run", "verify FILE", "lab"):
+    for c in ("start POLICY", "lint POLICY", "receipt open|close", "verify FILE", "ci [DIR]", "--all", "lab"):
         assert c in r.stdout
+    every = run("--all")
+    assert every.returncode == 0
+    for c in ("lint POLICY", "check REQUEST.json", "memory-gate demo", "measure run", "verify FILE", "lab"):
+        assert c in every.stdout
 
 
 def test_lint_example_finds_the_written_contradictions_and_verifies(tmp_path):

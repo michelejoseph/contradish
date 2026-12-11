@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: the front door ends in a signed receipt anyone can check
+
+- `contradish start POLICY` now takes a policy in plain text. It writes `POLICY.policy.md` beside it, each of your sentences a numbered rule (C1, C2, ...), with what only the owner can write (the facts, and what each rule requires and when) left as notes. Nothing is guessed, so nothing binds until the owner writes it; a model may still draft it for review with `lint --model`. A second run never overwrites the file you are finishing, and a file that does not read yet stops at `read` with the reader's message, not a traceback.
+- Once the policy is consistent and the declaration SOUND, `start` goes on to the end: `sign` makes a signing key for each source that holds authority (`POLICY.keys/`, git-ignored, kept across runs) and writes their public keys; `record` issues one decision on your own policy as a standing receipt, in which a rightful source confirms a fact and a source without the right claims another value; `verify` re-derives the receipt with contradish and with the independent JavaScript implementation (when Node is installed), shows a forged copy (acting on the claim, still marked honored, re-hashed) caught, and writes `POLICY.verify.html`, the offline verifier page. Exit 0 only when the receipt verifies.
+- The model dry run left the path; `next` still prints the scan, with `--model scripted` for a free dry run.
+- `contradish` with no arguments shows seven commands; every other command is `contradish --all` (or `contradish help all`), and research is `contradish lab`, as before.
+
 ### Added: trusted time for the certificate log, and every certificate kind in it
 
 - `contradish log anchor`, `log attach`, `log block` and `log audit --blocks`: a signed checkpoint is timestamped in Bitcoin with OpenTimestamps, so the log's entries provably existed no later than a block. No operator can write a log later and backdate it. The audit rejects a false proof, a proof of a checkpoint the log no longer contains (history rewritten after anchoring, even with every checkpoint re-signed), and any time later than the block that proves it existed.

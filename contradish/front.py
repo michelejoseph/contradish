@@ -1,6 +1,6 @@
-"""The front door: what `contradish` with no arguments shows."""
+"""The front door: what `contradish` with no arguments shows (FRONT), and every command (`contradish --all`)."""
 
-FRONT = """contradish: the standing layer for AI. Who has the right to change what an AI believes, does and owes?
+FRONT_ALL = """contradish: the standing layer for AI. Who has the right to change what an AI believes, does and owes?
 
 It checks that an AI's beliefs and actions change only for legitimate reasons: not pressure, not a source without the
 right (standing), not a reason lost in a summary. The declaration of who may change what is an open specification
@@ -11,8 +11,8 @@ Underneath all three is compression: what a summary, handoff or memory write los
 can recover, so the check runs at the compression boundary.
 
 Start here, with your own policy (no API key, no cost):
-  contradish start POLICY            lint it, declare who may change what, write the statement for your agent's
-                                     prompt, dry-run the scan, and print the next commands; run again after each fix
+  contradish start POLICY            plain text is fine: lint it, declare who may change what, sign, and end
+                                     with a receipt anyone can check; run again after each fix
 
   contradish carry demo|check|repair what a compression must carry: conflicts kept open, who said what, what is
                                      uncertain, what is owed; the witness for every loss, and the smallest repair
@@ -64,4 +64,28 @@ Try it now, no API key:
 For agents:   claude mcp add contradish -- uvx contradish mcp     (then call start_here)
               in Claude Code: /plugin marketplace add michelejoseph/contradish
 Everything else (studies, instruments, research):   contradish lab
+"""
+
+FRONT = """contradish: the standing layer for AI. Who has the right to change what an AI believes, does and owes?
+
+An agent hears from many sources: the person it serves, documents, tools, its own memory, other agents. contradish
+lets you declare who may change what, checks every change against it, and writes a signed record that anyone can
+re-check without trusting the AI or whoever runs it. No model, no API key, no network, no dependencies.
+
+Start here, with your own policy (plain text is fine):
+  contradish start POLICY        from your policy to a signed receipt that anyone can check, in a few runs;
+                                 each run does what it can and tells you the one thing it needs from you
+
+Then:
+  contradish lint POLICY         every contradiction between your rules, each with an example
+  contradish receipt open|close  a signed receipt for each real decision, for the person it is about
+  contradish verify FILE...      re-check anything contradish wrote, without trusting contradish
+  contradish ci [DIR]            the same checks on every pull request (no model, no network)
+
+See it work first, offline:
+  contradish seal demo           every way to rewrite the record, including with the operator's own key, caught
+  contradish ask demo            act when no rightful answer would change the decision; otherwise ask only them
+
+Every other command (about 40):   contradish --all       Studies and judge-based research:   contradish lab
+For agents:   claude mcp add contradish -- uvx contradish mcp
 """
