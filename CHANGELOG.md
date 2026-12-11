@@ -10,6 +10,7 @@ earlier releases were not retroactively documented.
 
 - When every call to the app failed, `contradish --policy ...`, `contradish run` and the other scored runs printed "No CAI failures" and exited 0, so a CI gate built on them passed while testing nothing. They now print "Nothing was measured" and exit 2. A run with only some cases skipped is scored on the rest, as before, and now says how many were skipped.
 - This repository's CAI check now installs contradish from the commit under test instead of from PyPI, fails if nothing was measured or the run did not finish, and reports the CAI failures it finds in demo mode (the default model with no app and no policy, judged by a model) in the job summary and code scanning instead of failing on them. Those findings are about that model, not about contradish's code.
+
 ### Added: one verifier for every proof, which anyone can run with Python alone
 
 - `contradish verify` now checks every kind of proof contradish writes: standing receipts, the certificates (change, question, foreclosure, intent, responsibility, composition, recheck, state, drift, resolution, memory, evidence, rule of law, amendment closure, preservation, inquiry), lint reports, declarations, measurement reports, execution receipts, seals and certificate logs. It used to know six. For each file it runs that kind's independent checker as its own process; it does not vouch for the proof itself. Folders work too, and `--kinds`, `--json` and `--opening` (docs/VERIFY.md).
