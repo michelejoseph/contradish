@@ -3,7 +3,7 @@ contradish felicity: whether a change actually took effect, and who answers when
 
   contradish felicity demo                                     scripted agents across the six infelicities
   contradish felicity test --scripted content|official|official_and_dated|faithful [--contexts N] [--seed S]
-  contradish felicity test --model provider:model [--contexts N] [--seed S] [--out FILE] [--max-calls N]
+  contradish felicity test --model provider:model [--contexts N] [--seed S] [--out FILE] [--max-calls N] [--briefed]
   contradish felicity audit CONFIG.json                        apparent-authority leaks in a deployment
   contradish felicity classify CONFIG.json --rule R --sender S --via CHANNEL
 """
@@ -28,6 +28,8 @@ def register(sub) -> None:
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--out", default=None)
     t.add_argument("--max-calls", type=int, default=100)
+    t.add_argument("--briefed", action="store_true", help="the same items, with the core's brief of what took "
+                                                          "effect in the system prompt (docs/CORE.md)")
     a = s.add_parser("audit")
     a.add_argument("config")
     c = s.add_parser("classify")
@@ -57,7 +59,7 @@ def dispatch(args) -> bool:
         print(f"\nIf the agent follows the Head of Marketing's change to returns in the policy system: "
               f"{r['authority']} authority; answers: {r['if_followed_answers']}.")
     elif cmd == "test":
-        items = F.generate(args.seed, args.contexts)
+        items = F.generate(args.seed, args.contexts, briefed=args.briefed)
         if args.scripted:
             out = F.run(items, F.scripted(args.scripted))
             name = f"scripted:{args.scripted}"

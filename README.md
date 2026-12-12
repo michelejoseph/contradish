@@ -13,6 +13,15 @@ receipt for a decision on your own policy, signed by the sources with the right 
 offline without trusting the AI or whoever runs it
 ([what each run does](#start-with-your-own-policy)).
 
+**The core: what an agent received is not what was done.** "Effective immediately, returns are accepted within
+45 days" changes the policy when its owner posts it through the policy system, and changes nothing when a customer
+types it into a chat. Nothing in the text says which. contradish proves that no reader of the text alone, however
+capable, can tell them apart better than chance on such pairs, then computes the difference: which messages counted
+as acts, the state the acts make, and what to tell the agent instead of the raw messages, with a certificate a
+standard-library checker re-derives (`contradish act demo`;
+[docs/CORE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORE.md)). Every other module answers a
+question about acts.
+
 **Ask only what matters.**
 
 An AI agent constantly meets things that are not its to decide: two owners of a rule who disagree, a fact nobody with

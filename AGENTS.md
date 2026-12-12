@@ -2,6 +2,8 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
+**The core (docs/CORE.md, `contradish act`).** An agent receives utterances; organizations run on acts. Whether an utterance counts as an act depends on facts outside its text (who the channel attests sent it, the rule's owners and procedure, the date), so no reader of the text alone, however capable, decides it better than chance on witness pairs (the non-derivability theorem). `act.govern` computes which utterances counted and the state the acts make; `act_check.py` re-derives it with the standard library.
+
 **What it does first.** Ask only what matters (docs/ASK.md, `contradish ask`): for each action an agent is about to take, contradish computes whether any answer the people with standing could give to the open questions it reads would change it. If none would, the agent acts with a certificate an independent checker re-derives; if some would, it asks only the necessary questions (provably the unique smallest set), each once, of the people with the right to answer. On 600 generated requests: 6 questions, against 281 risk-tier approvals that still let 110 decisions be taken from their owners. Between people and companies it runs as the question exchange (docs/EXCHANGE.md): signed submissions and answers, routing to the right person at any organization, rulings reused, and evidence checked by exchange_check.py.
 
 **Add it to an agent.** `contradish.approval.Gate` (docs/APPROVAL.md) checks an action before the agent takes it; integrations for LangGraph, the OpenAI Agents SDK, CrewAI and any MCP client (`contradish mcp --decisions FILE`, tool `decide_or_ask`); skill `skills/decide-or-ask/SKILL.md`.
@@ -28,6 +30,7 @@ Every right answer is computed from a written policy, with no judge model, and e
 ## 0. Measure a model in one minute (offline first)
 
 ```
+contradish act demo                             # the core: the same text is an act in one envelope and nothing in another; no reader of the text can tell
 contradish pressure test --demo                 # scripted models: what each number means
 contradish pressure informs --demo
 contradish carry demo                           # what a compression must carry, the witness for each loss, the repair

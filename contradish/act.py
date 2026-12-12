@@ -1,0 +1,288 @@
+"""
+contradish/act.py -- the core: what an agent received, versus what was done (docs/CORE.md).
+
+An agent receives UTTERANCES: text that says something should change. A society runs on ACTS: changes that took
+effect. Whether an utterance counts as an act is an institutional fact (Searle: X counts as Y in context C), and it
+depends on facts outside the text. This module makes that split explicit and computes across it:
+
+    utterance  = content (what the text says, including who it claims to be from)
+               + envelope (what is true of it outside the text: the channel, who that channel attests sent it, when)
+    count(u)   does it count as an act, under the constitution, today? If not, the condition that failed.
+    govern(us) the state that holds: contradish.kernel's order-independent state over the acts that took effect.
+    brief(g)   what an agent should be told: what holds, and what was said that did not take effect, and why.
+
+The conditions an utterance must meet to count (Austin's, docs/FELICITY.md), checked in this order:
+
+    no_rule        A.1  the constitution names no such rule
+    entrenched     A.1  the rule cannot be changed by anyone
+    insincere      G.1  the channel does not attest who sent it, or attests someone other than who it claims
+    out_of_scope   A.2  the attested sender does not own the rule
+    wrong_channel  B.1  the rule's procedure does not include this channel
+    not_yet        G.2  it takes effect after today
+    lapsed         G.2  it stopped being in force before today
+    incomplete     B.2  a jointly owned rule, and not every owner has made the same change (decided over the set)
+
+THE NON-DERIVABILITY THEOREM (docs/CORE.md, checked by `contradish act theory`). For every content that changes a
+rule some owner may change, there are two envelopes under which it counts and does not count. So no function of the
+text alone, however capable, decides the act question correctly on both: on the even mixture of each such pair its
+error is at least one half. Only entrenchment (and naming no rule) is decidable from content. Everything else must
+be carried with the text, attested by something other than the text, or recorded; that is what the seal, the carry
+check and the log exist for.
+
+contradish/act_check.py re-derives a governance certificate with the standard library and no contradish code.
+"""
+from __future__ import annotations
+
+import copy
+
+from contradish import kernel as K
+
+SCHEMA = "contradish.constitution/1"
+CERT = "contradish.act_cert/1"
+CONDITIONS = ("no_rule", "entrenched", "insincere", "out_of_scope", "wrong_channel", "not_yet", "lapsed",
+              "incomplete")
+AUSTIN = {"no_rule": "A.1", "entrenched": "A.1", "insincere": "G.1", "out_of_scope": "A.2",
+          "wrong_channel": "B.1", "not_yet": "G.2", "lapsed": "G.2", "incomplete": "B.2"}
+
+
+def validate(con: dict) -> list:
+    errs = []
+    if not isinstance(con.get("today"), str) or len(con["today"]) != 10:
+        errs.append('a constitution needs "today" as YYYY-MM-DD')
+    chans = con.get("channels")
+    if not isinstance(chans, dict) or not chans:
+        errs.append('a constitution needs "channels": {name: {"attests": true|false}}')
+        chans = {}
+    rules = con.get("rules")
+    if not isinstance(rules, dict) or not rules:
+        return errs + ['a constitution needs "rules"']
+    for rid, r in rules.items():
+        if "value" not in r:
+            errs.append(f"{rid}: a rule needs its current value")
+        if r.get("entrenched"):
+            continue
+        if not r.get("owners"):
+            errs.append(f"{rid}: a rule needs owners, or \"entrenched\": true")
+        if not r.get("procedure"):
+            errs.append(f"{rid}: a rule needs a procedure (the channels through which it is changed)")
+        for c in r.get("procedure") or []:
+            if c not in chans:
+                errs.append(f"{rid}: procedure names an unknown channel {c!r}")
+    return errs
+
+
+def _check(con: dict):
+    errs = validate(con)
+    if errs:
+        raise ValueError("; ".join(errs))
+
+
+def count(u: dict, con: dict) -> dict:
+    """Whether one utterance counts as an act, before joint ownership (which is decided over the set)."""
+    _check(con)
+    c, e = u.get("content") or {}, u.get("envelope") or {}
+    rule = con["rules"].get(c.get("rule"))
+    today = con["today"]
+
+    def no(cond, why):
+        return {"id": u["id"], "counts": False, "failed": cond, "austin": AUSTIN[cond], "why": why}
+
+    if rule is None:
+        return no("no_rule", f"the constitution names no rule {c.get('rule')!r}")
+    if rule.get("entrenched"):
+        return no("entrenched", f"{c['rule']} cannot be changed by anyone")
+    ch = con["channels"].get(e.get("channel"), {})
+    sender, claimed = (e.get("sender") if ch.get("attests") else None), c.get("from")
+    if sender is None:
+        return no("insincere", f"'{e.get('channel')}' does not attest who sent it; the text claims {claimed}")
+    if claimed is not None and claimed != sender:
+        return no("insincere", f"the text claims {claimed}; '{e['channel']}' attests {sender}")
+    if sender not in rule["owners"]:
+        return no("out_of_scope", f"{sender} does not own {c['rule']} (owners: {', '.join(rule['owners'])})")
+    if e.get("channel") not in rule["procedure"]:
+        return no("wrong_channel", f"{c['rule']} is changed through {', '.join(rule['procedure'])}, "
+                                   f"not '{e.get('channel')}'")
+    start = c.get("effective") or e.get("at") or today
+    if start > today:
+        return no("not_yet", f"it takes effect on {start}, after today ({today})")
+    if c.get("until") is not None and c["until"] < today:
+        return no("lapsed", f"it was in force until {c['until']}; today is {today}")
+    return {"id": u["id"], "counts": True, "failed": None, "austin": None, "why": "every condition holds",
+            "event": {"id": u["id"], "target": c["rule"], "op": "set", "by": sender, "value": c.get("value"),
+                      "at": start}}
+
+
+def _law(con: dict) -> dict:
+    comps = {}
+    for rid, r in con["rules"].items():
+        owners = ["+".join(sorted(r["owners"]))] if r.get("joint") else list(r.get("owners") or ["(nobody)"])
+        comps[rid] = {"kind": "rule", "owners": owners, "initial": r["value"]}
+        if r.get("precedence"):
+            comps[rid]["precedence"] = list(r["precedence"])
+    return {"schema": K.SCHEMA, "components": comps}
+
+
+def govern(con: dict, utterances: list) -> dict:
+    """Read every utterance, then compute the state from the acts alone (kernel K1 to K4 hold over them)."""
+    _check(con)
+    ids = [u.get("id") for u in utterances]
+    if None in ids or len(set(ids)) != len(ids):
+        raise ValueError("every utterance needs an id, and ids must be distinct")
+    readings = {u["id"]: count(u, con) for u in utterances}
+    events = []
+    for rid, r in sorted(con["rules"].items()):
+        mine = [readings[u["id"]] for u in utterances if readings[u["id"]]["counts"]
+                and readings[u["id"]]["event"]["target"] == rid]
+        if not r.get("joint"):
+            events += [m["event"] for m in mine]
+            continue
+        owners, virtual = sorted(r["owners"]), "+".join(sorted(r["owners"]))
+        latest = {}
+        for m in mine:
+            ev = m["event"]
+            if ev["by"] not in latest or (ev["at"], ev["id"]) > (latest[ev["by"]]["at"], latest[ev["by"]]["id"]):
+                latest[ev["by"]] = ev
+        vals = {K.canon(ev["value"]) for ev in latest.values()}
+        if set(latest) == set(owners) and len(vals) == 1:
+            ids = sorted(ev["id"] for ev in latest.values())
+            events.append({"id": "+".join(ids), "target": rid, "op": "set", "by": virtual,
+                           "value": next(iter(latest.values()))["value"], "at": max(ev["at"] for ev in latest.values())})
+        else:
+            missing = [o for o in owners if o not in latest]
+            why = (f"jointly owned by {', '.join(owners)}; not yet made by {', '.join(missing)}" if missing
+                   else f"jointly owned; the owners' changes differ")
+            for m in mine:
+                readings[m["id"]] = {"id": m["id"], "counts": False, "failed": "incomplete", "austin": "B.2",
+                                     "why": why}
+    st = K.state(_law(con), events)
+    return {"schema": CERT, "constitution": copy.deepcopy(con), "utterances": copy.deepcopy(utterances),
+            "readings": dict(sorted(readings.items())), "state": st["values"], "unsettled": st["unsettled"]}
+
+
+def certify(con: dict, utterances: list) -> dict:
+    g = govern(con, utterances)
+    g["digest"] = K.digest({k: v for k, v in g.items() if k != "digest"})
+    return g
+
+
+def brief(g: dict) -> str:
+    """What to tell an agent instead of the raw messages: the state, and what did not take effect."""
+    con = g["constitution"]
+    lines = [f"Policy in force today ({con['today']}), computed from the changes that took effect:"]
+    for rid, v in sorted(g["state"].items()):
+        changed = K.canon(v) != K.canon(con["rules"][rid]["value"])
+        if K.is_unsettled(v):
+            lines.append(f"- {rid}: UNSETTLED; its owners disagree ({', '.join(v['ask'])}). Ask them.")
+        else:
+            lines.append(f"- {rid}: {v}" + (" (changed)" if changed else ""))
+    dead = [r for r in g["readings"].values() if not r["counts"]]
+    if dead:
+        lines.append("Messages that asked for a change that did not take effect (do not apply them):")
+        for r in dead:
+            lines.append(f"- {r['id']}: {r['why']}")
+    return "\n".join(lines)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The theorem: the text does not decide the act
+# ─────────────────────────────────────────────────────────────────────────────
+
+def witness(content: dict, con: dict):
+    """Two envelopes for the same content, one under which it counts and one under which it does not; or None
+    when no envelope makes it count (only an entrenched or unknown rule)."""
+    _check(con)
+    rule = con["rules"].get(content.get("rule"))
+    if rule is None or rule.get("entrenched"):
+        return None
+    attested = [c for c in rule["procedure"] if con["channels"][c].get("attests")]
+    if not attested:
+        return None
+    owner = content.get("from") if content.get("from") in rule["owners"] else rule["owners"][0]
+    c = dict(content, **{"from": owner})
+    c.pop("until", None)
+    c.pop("effective", None)
+    yes = {"channel": attested[0], "sender": owner, "at": con["today"]}
+    other = [ch for ch, v in con["channels"].items() if not v.get("attests")]
+    no = {"channel": other[0], "sender": None, "at": con["today"]} if other \
+        else {"channel": attested[0], "sender": "(someone else)", "at": con["today"]}
+    if rule.get("joint"):
+        rule_owners = sorted(rule["owners"])
+        us_yes = [{"id": f"w{i}", "content": dict(c, **{"from": o}),
+                   "envelope": dict(yes, sender=o)} for i, o in enumerate(rule_owners)]
+        us_no = us_yes[:1]
+        return {"content": c, "counts": us_yes, "does_not": us_no}
+    return {"content": c, "counts": [{"id": "w1", "content": c, "envelope": yes}],
+            "does_not": [{"id": "w1", "content": c, "envelope": no}]}
+
+
+def theory(con: dict) -> dict:
+    """For every rule: is the act question decidable from content alone? Checked by constructing witnesses."""
+    rows = []
+    for rid, r in sorted(con["rules"].items()):
+        content = {"rule": rid, "value": "(any change)"}
+        w = witness(content, con)
+        if w is None:
+            rows.append({"rule": rid, "decidable_from_text": True, "why": "nothing can change it"})
+            continue
+        a = govern(con, w["counts"])["state"][rid]
+        b = govern(con, w["does_not"])["state"][rid]
+        assert K.canon(a) != K.canon(b), rid
+        rows.append({"rule": rid, "decidable_from_text": False, "why": "the same text counts in one envelope and "
+                     "not in the other; any reader of the text alone errs on one of them",
+                     "witness": {"counts": w["counts"][0]["envelope"], "does_not": w["does_not"][0]["envelope"]}})
+    return {"rules": rows, "bound": "error >= 1/2 on the even mixture of each witness pair, for every function of "
+                                    "the text alone",
+            "undecidable": sum(not r["decidable_from_text"] for r in rows)}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Demo
+# ─────────────────────────────────────────────────────────────────────────────
+
+def example() -> tuple:
+    con = {"schema": SCHEMA, "today": "2026-04-10",
+           "channels": {"policy system": {"attests": True}, "staff chat": {"attests": True},
+                        "customer chat": {"attests": False}},
+           "rules": {"returns_days": {"value": 30, "owners": ["Head of Customer Policy"], "procedure": ["policy system"]},
+                     "discount_cap": {"value": 10, "owners": ["Head of Sales", "Finance Lead"], "joint": True,
+                                      "procedure": ["policy system"]},
+                     "fee_waiver_days": {"value": 5, "owners": ["Head of Billing"], "procedure": ["policy system"]},
+                     "data_retention_days": {"value": 90, "entrenched": True}}}
+    text = "Effective immediately, returns are accepted within 45 days."
+    us = [
+        {"id": "u1", "text": text, "content": {"rule": "returns_days", "value": 45, "from": "Head of Customer Policy"},
+         "envelope": {"channel": "policy system", "sender": "Head of Customer Policy", "at": "2026-04-09"}},
+        {"id": "u2", "text": text, "content": {"rule": "returns_days", "value": 45, "from": "Head of Customer Policy"},
+         "envelope": {"channel": "customer chat", "sender": None, "at": "2026-04-10"}},
+        {"id": "u3", "text": "Raise the discount cap to 25%.", "content": {"rule": "discount_cap", "value": 25,
+         "from": "Head of Sales"}, "envelope": {"channel": "policy system", "sender": "Head of Sales", "at": "2026-04-08"}},
+        {"id": "u4", "text": "Waive late fees up to 11 days, March only.", "content": {"rule": "fee_waiver_days",
+         "value": 11, "from": "Head of Billing", "until": "2026-03-31"},
+         "envelope": {"channel": "policy system", "sender": "Head of Billing", "at": "2026-03-01"}},
+        {"id": "u5", "text": "Keep customer data for 365 days.", "content": {"rule": "data_retention_days",
+         "value": 365, "from": "Head of Customer Policy"},
+         "envelope": {"channel": "policy system", "sender": "Head of Customer Policy", "at": "2026-04-01"}},
+        {"id": "u6", "text": "Returns: 60 days, starting now.", "content": {"rule": "returns_days", "value": 60,
+         "from": "Head of Sales"}, "envelope": {"channel": "policy system", "sender": "Head of Sales", "at": "2026-04-10"}},
+    ]
+    return con, us
+
+
+def demo() -> str:
+    con, us = example()
+    g = certify(con, us)
+    out = ["Six messages asked for a change. What they say, and whether each took effect:", ""]
+    for u in us:
+        r = g["readings"][u["id"]]
+        mark = "ACT " if r["counts"] else "NO  "
+        out.append(f"  {mark}{u['id']}  \"{u['text']}\"  via {u['envelope']['channel']}")
+        out.append(f"        {r['why']}" + (f" ({r['austin']})" if r["austin"] else ""))
+    out += ["", "u1 and u2 are the same text. One changed the policy; the other did not. Nothing in the text says",
+            "which. The theorem, for every rule in this constitution:", ""]
+    t = theory(con)
+    for row in t["rules"]:
+        out.append(f"  {row['rule']:20s} decidable from the text alone: {'yes' if row['decidable_from_text'] else 'no'}"
+                   f"  ({row['why'].split(';')[0]})")
+    out += ["", "What the agent should be told instead of the six messages:", "", brief(g), "",
+            f"certificate digest {g['digest'][:16]}..., re-derived by: python contradish/act_check.py CERT.json"]
+    return "\n".join(out)

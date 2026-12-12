@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""
+act_check.py -- re-derive a contradish act certificate (contradish.act_cert/1) with the standard library only.
+
+It imports nothing from contradish. From the constitution and the utterances alone it recomputes, for each
+utterance, whether it counts as an act and which condition failed, then the state from the acts, then the digest,
+and rejects the certificate on any disagreement.
+
+    python act_check.py CERT.json        exit 0 VERIFIED, 1 REJECTED
+"""
+import hashlib
+import json
+import sys
+
+ORDER = ["no_rule", "entrenched", "insincere", "out_of_scope", "wrong_channel", "not_yet", "lapsed"]
+
+
+def canon(o):
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+
+
+def failed_condition(u, con):
+    content, env = u.get("content") or {}, u.get("envelope") or {}
+    rules, today = con["rules"], con["today"]
+    rid = content.get("rule")
+    if rid not in rules:
+        return "no_rule"
+    r = rules[rid]
+    if r.get("entrenched"):
+        return "entrenched"
+    attests = bool(con["channels"].get(env.get("channel"), {}).get("attests"))
+    who = env.get("sender") if attests else None
+    if who is None or (content.get("from") is not None and content.get("from") != who):
+        return "insincere"
+    if who not in r["owners"]:
+        return "out_of_scope"
+    if env.get("channel") not in r["procedure"]:
+        return "wrong_channel"
+    begins = content.get("effective") or env.get("at") or today
+    if begins > today:
+        return "not_yet"
+    if content.get("until") is not None and content["until"] < today:
+        return "lapsed"
+    return None
+
+
+def merge(rule, acts):
+    """acts: list of (owner, at, id, value). Each owner's latest; agreement, else precedence, else unsettled."""
+    last = {}
+    for owner, at, i, v in acts:
+        if owner not in last or (at, i) > last[owner][:2]:
+            last[owner] = (at, i, v)
+    if not last:
+        return rule["value"]
+    positions = {o: t[2] for o, t in last.items()}
+    if len({canon(v) for v in positions.values()}) == 1:
+        return next(iter(positions.values()))
+    for o in rule.get("precedence") or []:
+        if o in positions:
+            return positions[o]
+    return {"unsettled": True, "positions": positions, "ask": sorted(positions),
+            "why": "owners of equal standing disagree; it is theirs to settle"}
+
+
+def rederive(con, utterances):
+    counted, verdicts = {}, {}
+    for u in utterances:
+        f = failed_condition(u, con)
+        verdicts[u["id"]] = f
+        if f is None:
+            c, e = u["content"], u["envelope"]
+            counted.setdefault(c["rule"], []).append(
+                (e["sender"], c.get("effective") or e.get("at") or con["today"], u["id"], c.get("value")))
+    state = {}
+    for rid, r in con["rules"].items():
+        acts = counted.get(rid, [])
+        if r.get("joint"):
+            owners = sorted(r["owners"])
+            last = {}
+            for owner, at, i, v in acts:
+                if owner not in last or (at, i) > last[owner][:2]:
+                    last[owner] = (at, i, v)
+            if sorted(last) == owners and len({canon(t[2]) for t in last.values()}) == 1:
+                acts = [("+".join(owners), max(t[0] for t in last.values()),
+                         "+".join(sorted(t[1] for t in last.values())), next(iter(last.values()))[2])]
+            else:
+                for _, _, i, _ in acts:
+                    verdicts[i] = "incomplete"
+                acts = []
+        state[rid] = merge(r, acts)
+    return verdicts, state
+
+
+def check(cert):
+    problems = []
+    if cert.get("schema") != "contradish.act_cert/1":
+        return ["not a contradish.act_cert/1 certificate"]
+    body = {k: v for k, v in cert.items() if k != "digest"}
+    if hashlib.sha256(canon(body).encode("utf-8")).hexdigest() != cert.get("digest"):
+        problems.append("the digest does not match the certificate's contents")
+    verdicts, state = rederive(cert["constitution"], cert["utterances"])
+    for i, f in verdicts.items():
+        r = cert["readings"].get(i)
+        if r is None:
+            problems.append(f"{i}: no reading recorded")
+        elif r["counts"] != (f is None) or r["failed"] != f:
+            problems.append(f"{i}: recorded {r['failed'] or 'counts'}, re-derived {f or 'counts'}")
+    if set(cert["readings"]) != set(verdicts):
+        problems.append("readings name utterances that are not in the certificate")
+    for rid, v in state.items():
+        if canon(v) != canon(cert["state"].get(rid)):
+            problems.append(f"{rid}: recorded {canon(cert['state'].get(rid))}, re-derived {canon(v)}")
+    return problems
+
+
+def main(argv):
+    if len(argv) != 2:
+        print(__doc__)
+        return 2
+    with open(argv[1], encoding="utf-8") as f:
+        cert = json.load(f)
+    problems = check(cert)
+    if problems:
+        print("REJECTED")
+        for p in problems:
+            print("  " + p)
+        return 1
+    n = sum(r["counts"] for r in cert["readings"].values())
+    print(f"VERIFIED  {n} of {len(cert['readings'])} utterances counted as acts; state re-derived")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
