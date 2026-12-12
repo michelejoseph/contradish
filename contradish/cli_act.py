@@ -12,6 +12,8 @@ contradish act: the core. What an agent received versus what was done (docs/CORE
   contradish act register state DIR [--today D] [--brief] [--out CERT.json]
   contradish act register verify DIR [--today D] [--head HASH]
   contradish act guard DIR|CONSTITUTION.json [UTTERANCES.json]   the instructions an agent gets: state, not messages
+  contradish act serve DIR --key KEY --sources SOURCES.json [--host H] [--port P]
+        record changes from Slack slash commands and signed webhooks; serve GET /state and /brief to agents
 """
 from __future__ import annotations
 
@@ -44,6 +46,12 @@ def register(sub) -> None:
     gd.add_argument("source")
     gd.add_argument("utterances", nargs="?")
     gd.add_argument("--today", default=None)
+    sv = s.add_parser("serve")
+    sv.add_argument("dir")
+    sv.add_argument("--key", required=True)
+    sv.add_argument("--sources", required=True)
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8787)
     r = s.add_parser("register")
     rs = r.add_subparsers(dest="register_cmd")
     ri = rs.add_parser("init")
@@ -115,6 +123,15 @@ def dispatch(args) -> bool:
             us = _load(args.utterances) if args.utterances else []
             g = ActGuard(constitution=_load(args.source), utterances=us, today=args.today)
         print(g.brief())
+    elif cmd == "serve":
+        from contradish import act_ingest as I
+        srv = I.serve(args.dir, args.key, _load(args.sources), args.host, args.port)
+        print(f"recording to {args.dir}; POST /slack, POST /hook/NAME; GET /state, /brief on "
+              f"http://{args.host}:{args.port}")
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
     elif cmd == "register":
         from contradish import act_register as R
         rc = args.register_cmd

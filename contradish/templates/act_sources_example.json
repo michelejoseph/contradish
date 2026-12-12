@@ -1,0 +1,12 @@
+{
+ "about": "Sources for contradish act serve. Secrets are never written here: each names the environment variable that holds it.",
+ "slack": {
+  "secret_env": "SLACK_SIGNING_SECRET",
+  "channel": "slack",
+  "channels": {"C0POLICY": "policy system"},
+  "users": {"U01CUSTPOL": "Head of Customer Policy", "U02SALES": "Head of Sales", "U03FIN": "Finance Lead", "U04BILL": "Head of Billing"}
+ },
+ "webhooks": {
+  "admin": {"secret_env": "ADMIN_PANEL_SECRET", "channel": "policy system"}
+ }
+}
