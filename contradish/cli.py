@@ -3375,6 +3375,7 @@ examples:
     _mcp.add_argument("--exchange", default=None, help="the question exchange's folder (docs/EXCHANGE.md)")
     _mcp.add_argument("--agent", default=None, help="which agent this is, as its organization lists it")
     _mcp.add_argument("--agent-key", default=None, help="file holding the agent's signing seed, in hex")
+    _mcp.add_argument("--acts", default=None, help="the register of acts, for governed_state (docs/CORE.md)")
 
     # Default: contradish "prompt" or contradish --prompt file.txt
     _add_bare_mode_args(parser)
@@ -4318,7 +4319,8 @@ examples:
     if getattr(args, "command", None) == "mcp":
         from contradish.mcp_server import configure, serve
         configure(args.policy, args.log, args.writer, args.trust_proposed_by, exchange=args.exchange,
-                  agent=args.agent, agent_key=args.agent_key, decisions=args.decisions)
+                  agent=args.agent, agent_key=args.agent_key, decisions=args.decisions,
+                  acts=args.acts)
         serve()
         return
     if _cli_actions.dispatch(args):

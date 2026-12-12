@@ -9,8 +9,33 @@ and rejects the certificate on any disagreement.
     python act_check.py CERT.json        exit 0 VERIFIED, 1 REJECTED
 """
 import hashlib
+import importlib.util
 import json
+import os
 import sys
+
+_ed = None
+
+
+def _ed25519():
+    """ed25519.py, loaded by path from beside this file (standard library only)."""
+    global _ed
+    if _ed is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ed25519.py")
+        spec = importlib.util.spec_from_file_location("_act_ed25519", path)
+        _ed = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(_ed)
+    return _ed
+
+
+def signature_ok(u, key_hex):
+    env = u.get("envelope") or {}
+    msg = canon({"schema": "contradish.act_signature/1", "content": u.get("content") or {},
+                 "channel": env.get("channel"), "at": env.get("at")}).encode("utf-8")
+    try:
+        return _ed25519().verify(bytes.fromhex(key_hex), msg, bytes.fromhex(env["signature"]))
+    except (ValueError, TypeError, KeyError):
+        return False
 
 ORDER = ["no_rule", "entrenched", "insincere", "out_of_scope", "wrong_channel", "not_yet", "lapsed"]
 
@@ -30,6 +55,11 @@ def failed_condition(u, con):
         return "entrenched"
     attests = bool(con["channels"].get(env.get("channel"), {}).get("attests"))
     who = env.get("sender") if attests else None
+    if env.get("signature") is not None:
+        key = (con.get("keys") or {}).get(content.get("from"))
+        if key is None or not signature_ok(u, key) or (who is not None and who != content.get("from")):
+            return "insincere"
+        who = content.get("from")
     if who is None or (content.get("from") is not None and content.get("from") != who):
         return "insincere"
     if who not in r["owners"]:
@@ -69,8 +99,9 @@ def rederive(con, utterances):
         verdicts[u["id"]] = f
         if f is None:
             c, e = u["content"], u["envelope"]
+            by = c.get("from") if e.get("signature") is not None else e["sender"]
             counted.setdefault(c["rule"], []).append(
-                (e["sender"], c.get("effective") or e.get("at") or con["today"], u["id"], c.get("value")))
+                (by, c.get("effective") or e.get("at") or con["today"], u["id"], c.get("value")))
     state = {}
     for rid, r in con["rules"].items():
         acts = counted.get(rid, [])

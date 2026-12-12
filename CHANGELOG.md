@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the register of acts, signed acts and the guard (docs/CORE.md)
+
+- `contradish.act_register`: an append-only register of acts, each entry chained and signed by the operator whose integration observed the envelope; `act_register_check.py` checks it with the standard library and re-derives the state. `contradish act register init|submit|state|verify`, `act keygen`.
+- Signed acts: a sender with a key in the constitution signs the content, channel and time (`contradish act sign`), so the envelope travels with the text across channels and organizations; a changed value, time or channel, or an unlisted key, is insincere. `act_check.py` verifies signatures too.
+- `contradish.act_guard.ActGuard`: gives an agent the state the acts make, the changes that did not take effect and where each rule is changed, instead of the messages; `wrap(chat)` for any chat function, `check(values)` on the way out. MCP tool `governed_state` (`contradish mcp --acts DIR`); `contradish act guard`.
+- Act certificates go into the certificate log as their own kind.
+
 ### Added: the core, utterances versus acts (`contradish.act`, `act_check.py`, docs/CORE.md)
 
 - Every utterance is split into content (what the text says) and envelope (the channel, who it attests sent it, when). `act.count` applies the eight conditions under which it counts as an act; `act.govern` computes the state from the acts alone with the kernel, so arrival order, replays and utterances that did not count change nothing; `act.brief` is what to tell an agent instead of the raw messages.
