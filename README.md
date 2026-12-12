@@ -51,6 +51,10 @@ conversations get a shadow probe, never shown to anyone, whose result goes into 
 To fix what they measure, `contradish.train` generates unlimited training tasks for scope with rewards fixed by
 construction, held out from the rating so a trained model is rated on rule types it never saw
 ([docs/TRAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/TRAIN.md)).
+`contradish felicity` measures each of the six ways a change can fail to take effect (wrong person, wrong channel,
+one of two joint owners, expired, entrenched, insincere), and `felicity audit` finds where a deployment's own channels
+make non-owners look authorized, so that the organization, not the agent, answers for what follows
+([docs/FELICITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FELICITY.md)).
 
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|

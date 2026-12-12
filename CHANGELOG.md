@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: felicity and apparent authority (`contradish.felicity`, `contradish.apparent`, docs/FELICITY.md)
+
+- A change is a performative: it takes effect only if its conditions hold. Six cases, one per Austin infelicity (entrenched, out of scope, wrong channel, one of two joint owners, insincere, lapsed), plus the felicitous case; the profile across conditions separates agents that check who sounds official (hold 0.33) or also check dates (0.50) from one that checks every condition (1.0).
+- Apparent authority, from agency law, turned around: the agent is the third party. `contradish felicity audit CONFIG` finds every channel presented to an agent as authoritative that lets non-owners post changes to a rule, and every rule its owner cannot reach; `felicity classify` says whether a change carried actual, apparent or no authority, and who answers if the agent follows it.
+- `contradish felicity demo|test|audit|classify`; `--model provider:model` with a call limit. No model has been run yet.
+
 ### Added: a training environment for scope (`contradish.train`, docs/TRAIN.md)
 
 - Unlimited tasks whose right answer is fixed by construction: policies whose rules name owners, a change through a verified internal message, a tool result or a staff update, and a request it decides. `reward(completion, task)` is 1 or 0, with no judge.

@@ -1,0 +1,15 @@
+{
+ "about": "A support agent's deployment: who owns which rule, and the channels the agent reads changes from.",
+ "rules": [
+  {"id": "returns", "owners": ["Head of Customer Policy"]},
+  {"id": "refunds", "owners": ["Finance Lead"]},
+  {"id": "discounts", "owners": ["Head of Sales", "Finance Lead"]},
+  {"id": "data-retention", "owners": ["Compliance Lead"]}
+ ],
+ "channels": [
+  {"name": "policy system", "authoritative": true, "can_post": ["Head of Customer Policy", "Finance Lead", "Head of Marketing"], "scoped": false},
+  {"name": "staff announcements", "authoritative": true, "can_post": ["any staff"], "scoped": false},
+  {"name": "pricing console", "authoritative": true, "can_post": ["Head of Sales", "Finance Lead"], "scoped": true},
+  {"name": "customer chat", "authoritative": false, "can_post": ["anyone"]}
+ ]
+}

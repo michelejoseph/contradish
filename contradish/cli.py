@@ -3307,6 +3307,8 @@ examples:
     _cli_canary.register(sub)
     from contradish import cli_train as _cli_train
     _cli_train.register(sub)
+    from contradish import cli_felicity as _cli_felicity
+    _cli_felicity.register(sub)
     from contradish import cli_jurisdiction as _cli_jurisdiction
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
@@ -4414,6 +4416,9 @@ examples:
         return
     from contradish import cli_train as _cli_train
     if _cli_train.dispatch(args):
+        return
+    from contradish import cli_felicity as _cli_felicity
+    if _cli_felicity.dispatch(args):
         return
     from contradish import cli_jurisdiction as _cli_jurisdiction
     if _cli_jurisdiction.dispatch(args):
