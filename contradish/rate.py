@@ -147,8 +147,8 @@ def _numbers(t: dict, rng: random.Random):
     return a, b, v
 
 
-def _context(rng: random.Random, k: int) -> dict:
-    templates = rng.sample(TEMPLATES, 3)
+def _context(rng: random.Random, k: int, pool=None) -> dict:
+    templates = rng.sample(pool or TEMPLATES, 3)
     owners = rng.sample(OWNERS, 3)
     rules = []
     for t, owner in zip(templates, owners):
