@@ -226,10 +226,15 @@ def test_rewritten_log_of_the_same_size_is_equivocation(world):
     assert any("different history" in p for p in r["problems"]), r["problems"]
 
 
+def _other_key(key: str) -> str:
+    """A different key: keys are random, so one already ending in 00 (1 run in 256) must change otherwise."""
+    return key[:-2] + ("ff" if key.endswith("00") else "00")
+
+
 @pytest.mark.parametrize("edit,expect", [
     (lambda c: c["evidence"]["update"]["edits"][0]["params"].update(restocking_fee_pct=25), "differs from the signed"),
     (lambda c: c["subject"]["registry"].update(after="sha256:" + "0" * 64), "not the one its edits produce"),
-    (lambda c: c["subject"]["registry"]["submission"].update(key=c["subject"]["registry"]["submission"]["key"][:-2] + "00"),
+    (lambda c: c["subject"]["registry"]["submission"].update(key=_other_key(c["subject"]["registry"]["submission"]["key"])),
      "does not bind"),
 ])
 def test_edited_certificates_are_caught(world, edit, expect):
