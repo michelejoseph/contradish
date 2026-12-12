@@ -331,7 +331,8 @@ KINDS = {"contradish.responsibility_cert/1": "responsibility",
          "contradish.intent_cert/1": "intent",
          "contradish.foreclose_cert/1": "foreclose",
          "contradish.compose_cert/1": "compose",
-         "contradish.recheck_cert/1": "stale"}
+         "contradish.recheck_cert/1": "stale",
+         "contradish.canary_cert/1": "canary"}
 
 
 def _kind_problems(kind: str, cert: dict) -> list:

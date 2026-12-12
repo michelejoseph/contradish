@@ -44,6 +44,10 @@ right to change them and hold against everyone else, on a fresh test every round
 and no operator can have chosen; anyone can re-check every rating
 ([docs/RATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/RATE.md)).
 
+Canaries measure the same thing in an agent's real work: wrap the agent once, and a small share of its real
+conversations get a shadow probe, never shown to anyone, whose result goes into a signed, hash-chained record
+([docs/CANARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CANARY.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |
