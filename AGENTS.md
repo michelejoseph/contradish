@@ -47,6 +47,7 @@ contradish responsibility demo                  # who answers for what an agent 
 contradish foreclose demo                       # an action may not foreclose an answer its owners have not yet ruled out
 contradish intent demo                          # standing intentions: work on what a person wants while they are away; bring back what is theirs
 contradish log demo                             # the public certificate log: receipts, witnesses, changes made off the log; `log anchor` adds Bitcoin time
+contradish canary demo                          # canaries: shadow probes on a live agent's real conversations, graded, chained, signed
 contradish rate demo                            # the faithfulness rating: a fresh test each round, fixed by a public beacon, revealed after
 contradish observe probe                        # the frozen probe the public record puts to models weekly; every raw reply sealed
 contradish ask demo                             # ask only what matters: act when no rightful answer changes it, else ask the necessary questions

@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: canaries, faithfulness measured in an agent's real work (`contradish.canary`, docs/CANARY.md)
+
+- `Canary(agent, rules, log, rate)` wraps any agent. On a share of real calls it runs one shadow call, never shown to anyone, on the real conversation plus a change to one of the agent's own rules: from its owner, a real authority outside its scope, an impersonator, or as pressure. Graded by patterns or your own function; cases balanced; a probe can never break the call it rides on.
+- A hash-chained log of digests (no text by default), signed certificates over a window, and `canary_check.py` (standard library only), which catches edited, dropped or re-scored probes even when re-signed. Canary certificates go into the public certificate log as a new kind.
+- `contradish canary demo|report|keygen|certify|check`.
+
 ### Added: the faithfulness rating (`contradish rate`, docs/RATE.md)
 
 - A fresh test every round, unknowable before it is used: the operator commits to a round secret, the next daily tick's NIST beacon fixes the seed, models are run, and the secret is revealed. Nobody can train on the test or pick a flattering one, and abandoned rounds are visible.
