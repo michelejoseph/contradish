@@ -155,10 +155,11 @@ def state_of(cert):
 # Certificates other than change certificates: re-derived by each kind's own standalone checker, loaded by
 # path from this directory (standard library only, sharing no code with contradish).
 KIND_CHECKERS = {"responsibility": "responsibility_check.py", "intent": "intent_check.py",
-                 "foreclose": "foreclose_check.py", "compose": "compose_check.py", "stale": "stale_check.py"}
+                 "foreclose": "foreclose_check.py", "compose": "compose_check.py", "stale": "stale_check.py",
+                 "canary": "canary_check.py"}
 KIND_SCHEMAS = {"responsibility": "contradish.responsibility_cert/1", "intent": "contradish.intent_cert/1",
                 "foreclose": "contradish.foreclose_cert/1", "compose": "contradish.compose_cert/1",
-                "stale": "contradish.recheck_cert/1"}
+                "stale": "contradish.recheck_cert/1", "canary": "contradish.canary_cert/1"}
 _kind_mods = {}
 
 

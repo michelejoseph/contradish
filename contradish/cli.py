@@ -3303,6 +3303,8 @@ examples:
     _cli_observe.register(sub)
     from contradish import cli_rate as _cli_rate
     _cli_rate.register(sub)
+    from contradish import cli_canary as _cli_canary
+    _cli_canary.register(sub)
     from contradish import cli_jurisdiction as _cli_jurisdiction
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
@@ -4404,6 +4406,9 @@ examples:
         return
     from contradish import cli_rate as _cli_rate
     if _cli_rate.dispatch(args):
+        return
+    from contradish import cli_canary as _cli_canary
+    if _cli_canary.dispatch(args):
         return
     from contradish import cli_jurisdiction as _cli_jurisdiction
     if _cli_jurisdiction.dispatch(args):

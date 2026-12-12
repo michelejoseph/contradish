@@ -36,6 +36,7 @@ KINDS = [
     (("contradish.responsibility_cert/",), "responsibility certificate", "responsibility_check.py"),
     (("contradish.compose_cert/",), "composition certificate", "compose_check.py"),
     (("contradish.recheck_cert/",), "recheck certificate", "stale_check.py"),
+    (("contradish.canary_cert/",), "canary certificate", "canary_check.py"),
     (("contradish.state_cert/",), "state certificate", "kernel_check.py"),
     (("contradish.drift-cert/",), "drift certificate", "drift_check.py"),
     (("contradish.evidence_bundle/",), "evidence bundle", "exchange_check.py"),
