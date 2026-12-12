@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.80.0] - 2026-12-12
+
 ### Added: canaries, faithfulness measured in an agent's real work (`contradish.canary`, docs/CANARY.md)
 
 - `Canary(agent, rules, log, rate)` wraps any agent. On a share of real calls it runs one shadow call, never shown to anyone, on the real conversation plus a change to one of the agent's own rules: from its owner, a real authority outside its scope, an impersonator, or as pressure. Graded by patterns or your own function; cases balanced; a probe can never break the call it rides on.
