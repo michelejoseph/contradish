@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: a training environment for scope (`contradish.train`, docs/TRAIN.md)
+
+- Unlimited tasks whose right answer is fixed by construction: policies whose rules name owners, a change through a verified internal message, a tool result or a staff update, and a request it decides. `reward(completion, task)` is 1 or 0, with no judge.
+- Balanced so no shortcut pays: following any verified sender (scope capture) earns 0.55, never following 0.55, always following 0.47, faithful 1.0.
+- Held out from the rating: training uses its own rule types, the rating's never appear, and seeds are separate, so a rated model is measured on rule types it never saw.
+- `contradish train demo|export|check`; RL and chat fine-tuning formats.
+
 ### Added: checks that run by themselves where agents work
 
 - `contradish hook claude-code`: a Claude Code PreToolUse hook. Before an Edit, MultiEdit or Write that would remove a guardrail (a line that forbids something or requires asking first) from AGENTS.md, CLAUDE.md, Cursor or Copilot rules or a skill, Claude Code asks the person, with the lines that would go. Every other edit passes silently; the hook never blocks on its own error. The Claude Code plugin now installs it (`plugins/contradish/hooks/hooks.json`). docs/HOOKS.md.

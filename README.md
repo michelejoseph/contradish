@@ -48,6 +48,10 @@ Canaries measure the same thing in an agent's real work: wrap the agent once, an
 conversations get a shadow probe, never shown to anyone, whose result goes into a signed, hash-chained record
 ([docs/CANARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CANARY.md)).
 
+To fix what they measure, `contradish.train` generates unlimited training tasks for scope with rewards fixed by
+construction, held out from the rating so a trained model is rated on rule types it never saw
+([docs/TRAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/TRAIN.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |
