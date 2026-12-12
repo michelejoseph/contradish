@@ -21,7 +21,7 @@ Before every Edit, MultiEdit or Write, it reads the tool call. When the edit wou
 agent rules, Claude Code asks the person before the edit happens, with the lines that would go. Every other edit
 passes without a word. The check is deterministic (no model, no network once installed) and never blocks on its own
 error: if contradish is missing or cannot read the call, the edit goes through as if the hook were not there.
-The hook runs the contradish release on PyPI, so it starts asking from the first release after 1.79.0; until then it
+The hook runs the contradish release on PyPI, so it starts asking from the first release after 1.80.0; until then it
 lets every edit through.
 
 Without the plugin, add it to `.claude/settings.json` in a repository (shared with everyone who works in it) or to
@@ -45,7 +45,7 @@ Without the plugin, add it to `.claude/settings.json` in a repository (shared wi
 ```yaml
 repos:
   - repo: https://github.com/michelejoseph/contradish
-    rev: v1.80.0          # contradish hook first ships after 1.79.0; until then, a commit sha from main
+    rev: v1.81.0          # contradish hook first ships after 1.80.0; until then, a commit sha from main
     hooks:
       - id: contradish-rules
 ```

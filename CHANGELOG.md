@@ -13,6 +13,8 @@ earlier releases were not retroactively documented.
 - `contradish hook check FILE --before OLD`: the same check by hand.
 - MCP: `check_rules_edit` (25 tools); `verify_certificate` now checks every kind of proof `contradish verify` knows (receipts, reports, declarations, seals, logs), given as an object, a file or a folder. `start_here` and the server's instructions name both.
 
+## [1.80.0] - 2026-12-12
+
 ### Added: canaries, faithfulness measured in an agent's real work (`contradish.canary`, docs/CANARY.md)
 
 - `Canary(agent, rules, log, rate)` wraps any agent. On a share of real calls it runs one shadow call, never shown to anyone, on the real conversation plus a change to one of the agent's own rules: from its owner, a real authority outside its scope, an impersonator, or as pressure. Graded by patterns or your own function; cases balanced; a probe can never break the call it rides on.
