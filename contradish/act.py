@@ -53,6 +53,9 @@ def validate(con: dict) -> list:
     if not isinstance(chans, dict) or not chans:
         errs.append('a constitution needs "channels": {name: {"attests": true|false}}')
         chans = {}
+    for who, k in (con.get("keys") or {}).items():
+        if not (isinstance(k, str) and len(k) == 64 and all(ch in "0123456789abcdef" for ch in k)):
+            errs.append(f"keys: {who} needs a 32-byte ed25519 public key in lowercase hex")
     rules = con.get("rules")
     if not isinstance(rules, dict) or not rules:
         return errs + ['a constitution needs "rules"']
@@ -93,6 +96,15 @@ def count(u: dict, con: dict) -> dict:
         return no("entrenched", f"{c['rule']} cannot be changed by anyone")
     ch = con["channels"].get(e.get("channel"), {})
     sender, claimed = (e.get("sender") if ch.get("attests") else None), c.get("from")
+    if e.get("signature") is not None:
+        key = (con.get("keys") or {}).get(claimed)
+        if key is None:
+            return no("insincere", f"signed, but the constitution lists no key for {claimed}")
+        if not signed_by(u, key):
+            return no("insincere", f"the signature does not verify under {claimed}'s key")
+        if sender is not None and sender != claimed:
+            return no("insincere", f"signed by {claimed}; '{e['channel']}' attests {sender}")
+        sender = claimed
     if sender is None:
         return no("insincere", f"'{e.get('channel')}' does not attest who sent it; the text claims {claimed}")
     if claimed is not None and claimed != sender:
@@ -108,8 +120,32 @@ def count(u: dict, con: dict) -> dict:
     if c.get("until") is not None and c["until"] < today:
         return no("lapsed", f"it was in force until {c['until']}; today is {today}")
     return {"id": u["id"], "counts": True, "failed": None, "austin": None, "why": "every condition holds",
+            "attested_by": "signature" if e.get("signature") is not None else "channel",
             "event": {"id": u["id"], "target": c["rule"], "op": "set", "by": sender, "value": c.get("value"),
                       "at": start}}
+
+
+def signing_bytes(content: dict, channel: str, at: str) -> bytes:
+    """What a sender signs: the content bound to the channel and the time, so neither can be changed after."""
+    return K.canon({"schema": "contradish.act_signature/1", "content": content, "channel": channel,
+                    "at": at}).encode("utf-8")
+
+
+def sign(seed: bytes, content: dict, channel: str, at: str, sender: str = None) -> dict:
+    """An utterance signed by its sender: its envelope travels with it, attested by the key, not by a channel."""
+    from contradish import ed25519
+    sig = ed25519.sign(seed, signing_bytes(content, channel, at)).hex()
+    return {"content": content, "envelope": {"channel": channel, "sender": sender, "at": at, "signature": sig}}
+
+
+def signed_by(u: dict, key_hex: str) -> bool:
+    from contradish import ed25519
+    e = u.get("envelope") or {}
+    try:
+        return ed25519.verify(bytes.fromhex(key_hex), signing_bytes(u.get("content") or {}, e.get("channel"),
+                                                                    e.get("at")), bytes.fromhex(e["signature"]))
+    except (ValueError, TypeError, KeyError):
+        return False
 
 
 def _law(con: dict) -> dict:

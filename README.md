@@ -20,7 +20,8 @@ capable, can tell them apart better than chance on such pairs, then computes the
 as acts, the state the acts make, and what to tell the agent instead of the raw messages, with a certificate a
 standard-library checker re-derives (`contradish act demo`;
 [docs/CORE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORE.md)). Every other module answers a
-question about acts.
+question about acts. A signed, chained register keeps the acts, and `ActGuard` (or the MCP tool `governed_state`)
+gives an agent the state they make instead of the messages, so it never has to guess.
 
 **Ask only what matters.**
 

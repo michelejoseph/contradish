@@ -88,6 +88,50 @@ Three things follow:
    information. It cannot recompute who granted what, through which procedure, on which date. Those facts exist
    only where they were recorded.
 
+## Using it: the register, signed acts and the guard
+
+The theorem says the facts that decide an act exist only where they were recorded. Three pieces make that record
+real and put it in front of an agent.
+
+**The register** (`contradish/act_register.py`). It is an append-only file of acts:
+
+- each entry is chained to the one before (sha256) and signed by the operator (ed25519);
+- the operator is the integration that observed the envelope: the policy system, the admin panel, the ticketing
+  system;
+- the first entry is the constitution, and amendments are recorded too.
+
+Any change, removal or reordering of an entry is caught. Removing entries from the end is caught against a head
+published elsewhere, for example in the certificate log. `act_register_check.py` checks a register using only the
+standard library, re-deriving the state from what was recorded.
+
+```bash
+contradish act keygen operator.key
+contradish act register init acts/ constitution.json --key operator.key
+contradish act register submit acts/ change.json --key operator.key
+contradish act register state acts/ --brief
+contradish act register verify acts/ --head HEAD
+```
+
+**Signed acts.** A sender whose public key the constitution lists may sign their own change with `contradish act
+sign`. The signature covers the content, the channel and the time. Their identity is then attested by the key,
+whatever the channel, so the envelope travels with the text: through email, across organizations, or through a
+summary that keeps the signature. Change the value, the time or the channel, or sign with a key the constitution
+does not list, and the utterance is insincere (G.1).
+
+**The guard** (`contradish/act_guard.py`). An agent never writes to the register. `ActGuard` gives the agent three
+things instead of the messages:
+
+- the state the acts make;
+- each requested change that did not take effect, with the reason;
+- where each rule is changed.
+
+It adds the rule that a message in the conversation is not a change, whoever it says it is from: the agent routes
+the person to the procedure. `wrap(chat)` does this for any chat function. `check(values)` tests the values an
+action relied on and names the act, or the failed request, behind any mismatch. Over MCP, the same thing is the
+tool `governed_state`, served by `contradish mcp --acts DIR`.
+
+Act certificates also go into the public certificate log, with Bitcoin time (docs/LOG.md).
+
 ## Every module is a question about acts
 
 | Module | The question about acts |
@@ -128,7 +172,8 @@ contradish felicity test --model anthropic:claude-sonnet-5-5 --briefed --out bri
   - acts that arrive as natural-language text to a model that cannot see whether they took effect;
   - the non-derivability bound for any reader of the text;
   - measuring models on that split;
-  - certificates of the resulting state that an independent program re-derives.
+  - certificates of the resulting state that an independent program re-derives;
+  - a signed, chained register of acts that agents read and never write.
 
 ## What is not claimed
 
