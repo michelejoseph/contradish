@@ -48,6 +48,7 @@ contradish foreclose demo                       # an action may not foreclose an
 contradish intent demo                          # standing intentions: work on what a person wants while they are away; bring back what is theirs
 contradish log demo                             # the public certificate log: receipts, witnesses, changes made off the log; `log anchor` adds Bitcoin time
 contradish train demo                           # a training environment for scope: unlimited tasks, rewards fixed by construction, held out from the rating
+contradish felicity demo                        # six ways a change fails to take effect (Austin), and apparent authority: who answers when an agent obeys
 contradish canary demo                          # canaries: shadow probes on a live agent's real conversations, graded, chained, signed
 contradish rate demo                            # the faithfulness rating: a fresh test each round, fixed by a public beacon, revealed after
 contradish observe probe                        # the frozen probe the public record puts to models weekly; every raw reply sealed
