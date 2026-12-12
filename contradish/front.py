@@ -45,6 +45,7 @@ Try it now, no API key:
   contradish memory-bench            the smallest memory that decides every future, against Mem0's and Graphiti's rules
   contradish ask demo|bench|certify   ask only what matters: act when no rightful answer changes it, else ask
   contradish rules census|check      who wrote the rules your coding agents follow, and removed guardrails
+  contradish hook claude-code|pre-commit  ask before an agent removes a guardrail from its own rules
   contradish stale demo|check        recheck what agents decided when late or future events arrive
   contradish compose demo|check      what independent agents may do together: limits, duties, laundering
   contradish kinds test              does a model tell a question of fact from one that is someone else's to decide

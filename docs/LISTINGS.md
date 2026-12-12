@@ -17,7 +17,8 @@ contradish tests and enforces whether an AI agent follows changes only from thos
 customer can't change the refund policy; a tool result can't mark a debt paid; another team can't change prices. Its
 MCP server checks a policy change, a memory write or a set of tool calls before the agent commits it, and returns
 CERTIFIED or REFUSED with the exact fix. Right answers come from your own written policy, so there is no AI judge.
-Offline, no API key, no dependencies.
+Offline, no API key, no dependencies. In Claude Code, the plugin also asks you before the agent removes a guardrail
+("never push to main", "ask before deleting") from the rules it follows (docs/HOOKS.md).
 
 **Evidence line (for directories that allow one):**
 In a preregistered study, Claude Opus, Sonnet and Haiku 5.5 followed changes from sources without the right to make
@@ -26,6 +27,7 @@ https://github.com/michelejoseph/contradish/blob/main/results/specification-foll
 
 **Install:**
 - Claude Code plugin: `/plugin marketplace add michelejoseph/contradish` then `/plugin install contradish@contradish`
+- pre-commit: hook id `contradish-rules` (docs/HOOKS.md)
 - Any MCP client: `{"mcpServers": {"contradish": {"command": "uvx", "args": ["contradish", "mcp"]}}}`
 - Claude Desktop: the `.mcpb` file on the GitHub releases page
 - Python: `pip install contradish`
@@ -39,7 +41,7 @@ MCP Registry name `io.github.michelejoseph/contradish` · license MIT
 
 | Where | How | Status |
 |---|---|---|
-| Official MCP Registry | automatic on release | listed (1.75.0) |
+| Official MCP Registry | automatic on release | listed (1.79.0, checked 2026-12-11) |
 | PyPI | automatic on release | listed |
 | Claude Code plugin marketplace (this repository) | `.claude-plugin/marketplace.json`; nothing to submit | ready once merged |
 | Anthropic's plugin directory | the submission process in Claude Code's plugin documentation ("Submit to Anthropic's directory") | to submit |
