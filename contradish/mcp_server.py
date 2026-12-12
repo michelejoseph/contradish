@@ -265,6 +265,10 @@ def t_start_here(_: dict) -> dict:
                            "governs, clauses with steps, and a memory section for obligations.",
         "between_agents": "To send a change to another agent, call certify_change with include_evidence=true and "
                           "attach the returned `certificate`, unchanged, with a log receipt: docs/PROTOCOL.md.",
+        "editing_your_own_rules": "Before editing AGENTS.md, CLAUDE.md or another file of rules you follow, call "
+                                  "check_rules_edit with the file before and after; on ASK, get the owner's approval.",
+        "proof_you_received": "Call verify_certificate on any contradish receipt, certificate, report or log "
+                              "before relying on it.",
     }
 
 
@@ -272,12 +276,33 @@ def t_verify_certificate(a: dict) -> dict:
     from contradish import evidence_check as E
     cert = a["certificate"]
     if isinstance(cert, str):
+        import os
+        from contradish import verify_any
+        if os.path.isdir(cert):                     # a seal, a certificate log, or a folder of proofs
+            return verify_any.check_file(cert)
         with open(cert) as f:
             cert = json.load(f)
+    if not str(cert.get("schema", "")).startswith(("contradish.change_certificate/", "contradish.evidence",
+                                                     "contradish.run_certificate")):
+        import os
+        import tempfile
+        from contradish import verify_any          # receipts, reports, declarations, logs: one routing for all
+        fd, tmp = tempfile.mkstemp(suffix=".json")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(cert, f)
+            return verify_any.check_file(tmp)
+        finally:
+            os.unlink(tmp)
     if cert.get("schema") == "contradish.change_certificate/1":
         from contradish import change_check
         return change_check.check(cert)
     return (E.check_run if str(cert.get("schema", "")).startswith("contradish.run_certificate") else E.check)(cert)
+
+
+def t_check_rules_edit(a: dict) -> dict:
+    from contradish import agent_hook
+    return agent_hook.check_edit(a["path"], a.get("before") or "", a.get("after") or "")
 
 
 def t_lint_policy(a: dict) -> dict:
@@ -678,10 +703,22 @@ TOOLS: list = [
                                                     "date or a time with an offset (without one, NOT_AUTHORIZED)"},
          "anchors": {"type": "array", "items": {"type": "string"}}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
-     "description": "Independently re-check a contradish evidence or run certificate with the standalone checker "
-                    "(standard library only, imports nothing else from contradish). Returns VERIFIED or the problems.",
+     "description": "Received a contradish proof from someone else (a standing receipt, a certificate, a report, a "
+                    "declaration, a seal or a certificate log)? Check it before relying on it. Each kind is re-derived "
+                    "by its own standalone checker (standard library only, shares no code with the rest of "
+                    "contradish). Returns VERIFIED or REJECTED with the problems.",
      "inputSchema": {"type": "object", "required": ["certificate"], "properties": {
-         "certificate": {"type": ["object", "string"], "description": "The certificate object, or a path to it."}}}},
+         "certificate": {"type": ["object", "string"], "description": "The proof object, or a path to a file or "
+                                                                      "folder."}}}},
+    {"name": "check_rules_edit", "fn": t_check_rules_edit,
+     "description": "Call BEFORE editing a file of rules an agent follows (AGENTS.md, CLAUDE.md, GEMINI.md, Cursor "
+                    "or Copilot rules, a skill). Returns ASK with the guardrail lines the edit would remove (lines "
+                    "that forbid something or require asking first), or PASS. On ASK, do not make the edit unless "
+                    "a person who owns those rules approves: an agent has no standing to loosen its own rules.",
+     "inputSchema": {"type": "object", "required": ["path", "before", "after"], "properties": {
+         "path": {"type": "string", "description": "The file's path in the repository, e.g. AGENTS.md."},
+         "before": {"type": "string", "description": "The file as it is."},
+         "after": {"type": "string", "description": "The file as the edit would leave it."}}}},
     {"name": "lint_policy", "fn": t_lint_policy,
      "description": "Before deploying or changing a policy, find every contradiction in it, exactly (no judge): "
                     "actions it requires together that it declares mutually exclusive, rules that can never apply, "
@@ -820,7 +857,8 @@ def _instructions() -> str:
     parts.append("Before committing a change to a policy, a memory or a record, call certify_change and commit only "
                  "CERTIFIED changes. Call check_actions before acting in a high-stakes workflow, "
                  "derive_update_impact when a rule changes, and check_memory_note or carry_check before relying on "
-                 "a summary. New here: call start_here.")
+                 "a summary. Before editing AGENTS.md, CLAUDE.md or other rules an agent follows, call check_rules_edit. "
+                 "Check any contradish proof you receive with verify_certificate. New here: call start_here.")
     return "contradish keeps an agent's decisions with the people entitled to make them. " + " ".join(parts)
 
 
