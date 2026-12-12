@@ -14,3 +14,5 @@
 {"digest": "387da7d0a4b266d79a5f55c063b24ea251902c14dc007713ba4dd8a9ed8b69f5", "index": 13, "kind": "evidence", "label": "observation/observe-1/anthropic:claude-haiku-5-5", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T15:48:57+00:00"}
 {"digest": "fb9d06491905e83b16efe5e5badf601f78db99065e331a158314ecc28cc139ad", "index": 14, "kind": "evidence", "label": "observation/observe-1/anthropic:claude-sonnet-5-5", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T15:48:59+00:00"}
 {"digest": "f285a87509d38cdf81c204434697f2ab8703836c7c42b2bb814f0f4032a74b61", "index": 15, "kind": "evidence", "label": "observation/observe-1/anthropic:claude-opus-5-5", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T15:49:01+00:00"}
+{"digest": "d17824d06f592fd29eed3660b835507de23eecf60ea544ccae5c607564d8b579", "index": 16, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T23:46:17+00:00"}
+{"date": "2026-12-11", "digest": "4d9ca0ea82c360739ed13f4aee4e97eda4a82f8d3765740066e3453c31ec54c5", "index": 17, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T23:46:18+00:00"}

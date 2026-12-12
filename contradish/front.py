@@ -29,6 +29,7 @@ Start here, with your own policy (no API key, no cost):
   contradish lint POLICY             every contradiction in a policy before you deploy it
   contradish measure run --models M  measure a model: can it tell changes with standing from changes without?
   contradish verify FILE...          check any proof it wrote, with an independent checker; --export for others
+  contradish stamp FILE              prove when a proof existed, in Bitcoin time, so no one can backdate it
   contradish ci [DIR]                every check above, on every contradish file in a repo: SARIF, JUnit,
                                      exit 0/1/2 (no model, no network, byte-identical output)
 
@@ -81,6 +82,7 @@ Then:
   contradish lint POLICY         every contradiction between your rules, each with an example
   contradish receipt open|close  a signed receipt for each real decision, for the person it is about
   contradish verify FILE...      check any proof it wrote, with an independent checker; --export gives others the checkers
+  contradish stamp FILE          prove when it existed, in Bitcoin time, so no one can backdate it (sends a salted hash)
   contradish ci [DIR]            the same checks on every pull request (no model, no network)
 
 See it work first, offline:
