@@ -39,6 +39,11 @@ was authorized and that it existed no later than a given block; no one, the oper
 record afterwards and backdate it (`contradish log anchor`;
 [docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md)).
 
+The faithfulness rating (`contradish rate`) measures whether an agent's decisions move with those who have the
+right to change them and hold against everyone else, on a fresh test every round that no model can have trained on
+and no operator can have chosen; anyone can re-check every rating
+([docs/RATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/RATE.md)).
+
 | 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
 |---|---|---|---|
 | a person approves the high-risk tier | 281 | 110 | 52 |
