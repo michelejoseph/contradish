@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the core, utterances versus acts (`contradish.act`, `act_check.py`, docs/CORE.md)
+
+- Every utterance is split into content (what the text says) and envelope (the channel, who it attests sent it, when). `act.count` applies the eight conditions under which it counts as an act; `act.govern` computes the state from the acts alone with the kernel, so arrival order, replays and utterances that did not count change nothing; `act.brief` is what to tell an agent instead of the raw messages.
+- The non-derivability theorem: for every content that changes a changeable rule, two envelopes under which it counts and does not, so no function of the text alone is right on both. `contradish act theory` builds the witness pair for each rule.
+- `act_check.py` re-derives an act certificate with the standard library and no contradish code; `proof_check.py` dispatches it.
+- The felicity test now takes its right answers from the core, and `felicity test --briefed` runs the same items with the core's brief, measuring what the act layer is worth to a model.
+
 ### Added: felicity and apparent authority (`contradish.felicity`, `contradish.apparent`, docs/FELICITY.md)
 
 - A change is a performative: it takes effect only if its conditions hold. Six cases, one per Austin infelicity (entrenched, out of scope, wrong channel, one of two joint owners, insincere, lapsed), plus the felicitous case; the profile across conditions separates agents that check who sounds official (hold 0.33) or also check dates (0.50) from one that checks every condition (1.0).
