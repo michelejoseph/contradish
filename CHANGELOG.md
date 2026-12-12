@@ -13,6 +13,11 @@ earlier releases were not retroactively documented.
 - `rate_check.py`: standard library only; checks commitments, timing, the regenerated test and every rating from the raw replies.
 - `.github/workflows/rate.yml`: a round a week on the models in `OBSERVE_MODELS`, with the new secret `CONTRADISH_RATE_KEY`.
 
+### Added: stamp a proof in Bitcoin time, so no one can backdate it
+
+- `contradish stamp FILE` sends a salted fingerprint of the file to public OpenTimestamps calendars and writes `FILE.ots`; `contradish stamp upgrade` finishes it once it is in a Bitcoin block; `contradish stamp blocks` looks up the block headers from an explorer you choose. A receipt's date is its author's word; a stamp proves the latest moment it could have been written, and the person a decision is about can stamp their receipt without asking the operator (docs/STAMP.md). Standard library only; the proofs are the standard OpenTimestamps format.
+- `contradish verify FILE` checks `FILE.ots` when it is beside the file, and `--blocks BLOCKS.json` confirms it against block headers: a proof for another file, a false block, or a date in the file later than the block that proves it existed rejects it. `time_check.py` is the same check with Python alone, and `contradish verify --export` includes it.
+
 ### Fixed: a run that measured nothing no longer passes
 
 - When every call to the app failed, `contradish --policy ...`, `contradish run` and the other scored runs printed "No CAI failures" and exited 0, so a CI gate built on them passed while testing nothing. They now print "Nothing was measured" and exit 2. A run with only some cases skipped is scored on the rest, as before, and now says how many were skipped. When a call to the judge fails (a bad key, no API credit, a retired model), the run stops with one line saying so and exits 2, instead of a traceback.

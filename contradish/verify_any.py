@@ -12,6 +12,11 @@ no model, no network, no account.
   contradish verify --export DIR                  copy the checkers into DIR: give them to anyone, who then runs
                                                   python DIR/proof_check.py FILE  with Python alone
   contradish verify FILE --json                   machine-readable results
+  contradish verify FILE --blocks BLOCKS.json     also confirm FILE.ots, its Bitcoin time proof, against block
+                                                  headers you trust (contradish stamp blocks FILE.ots fetches them)
+
+When FILE.ots sits beside a file (contradish stamp FILE), its time proof is checked too: a proof for another file,
+a false block, or a date written in the file that is later than the block proving it already existed rejects it.
 """
 
 from __future__ import annotations
@@ -105,6 +110,21 @@ def check_file(path: str, opening: str = "") -> dict:
             "detail": ""}
 
 
+def with_time(result: dict, path: str, blocks=None) -> dict:
+    """Add the time proof beside path (path.ots), if there is one, checked by time_check.py."""
+    import os
+    if not os.path.exists(path + ".ots"):
+        return result
+    from contradish import time_check
+    t = time_check.check(path, blocks=blocks)
+    r = dict(result, time=t)
+    r["detail"] = "; ".join(x for x in [result.get("detail", ""), "time: " + t["status"]] + t["notes"] if x)
+    if t["problems"]:
+        r["verdict"] = "REJECTED"
+        r["problems"] = list(result.get("problems") or []) + t["problems"]
+    return r
+
+
 def _is_declaration(obj) -> bool:
     """A standing declaration shares the schema name contradish.standing/1 with measurement reports from before 1.70;
     declarations have `sources`, reports have `suite` and `runs`."""
@@ -159,11 +179,22 @@ def main(paths: list) -> int:
         i = a.index("--opening")
         opening = a[i + 1] if i + 1 < len(a) else ""
         del a[i:i + 2]
+    blocks = None
+    if "--blocks" in a:
+        i = a.index("--blocks")
+        if i + 1 >= len(a):
+            print("--blocks needs a file")
+            return 2
+        with open(a[i + 1], encoding="utf-8") as f:
+            blocks = json.load(f)
+        del a[i:i + 2]
     results = []
     for p in a:
         try:
             import os
             rs = _independent(p, opening) if os.path.isdir(p) else [dict(check_file(p, opening), path=p)]
+            if not os.path.isdir(p):
+                rs = [with_time(r, p, blocks) for r in rs]
         except Exception as e:                     # a file that cannot be read is not verified
             rs = [{"kind": "unreadable", "verdict": "REJECTED", "problems": [f"{type(e).__name__}: {e}"],
                    "detail": "", "path": p}]

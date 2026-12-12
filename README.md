@@ -282,7 +282,9 @@ contradish start refunds.txt        # plain text is fine; no model, no API key, 
 8. **next:** `contradish verify FILE` checks any proof it wrote with that kind's independent checker, and
    `contradish verify --export DIR` gives anyone the checkers to run with Python alone
    ([docs/VERIFY.md](https://github.com/michelejoseph/contradish/blob/main/docs/VERIFY.md)); receipts for real decisions, the decision gate before your agent acts, the checks in CI, and,
-   optionally, measuring a model against your declaration.
+   optionally, measuring a model against your declaration. `contradish stamp FILE` proves when a receipt existed, in
+   Bitcoin time, so neither side can backdate it later: the person it is about can stamp it themselves
+   ([docs/STAMP.md](https://github.com/michelejoseph/contradish/blob/main/docs/STAMP.md)).
 
 ## Does it know whose call it is?
 
