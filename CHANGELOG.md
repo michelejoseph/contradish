@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the faithfulness rating (`contradish rate`, docs/RATE.md)
+
+- A fresh test every round, unknowable before it is used: the operator commits to a round secret, the next daily tick's NIST beacon fixes the seed, models are run, and the secret is revealed. Nobody can train on the test or pick a flattering one, and abandoned rounds are visible.
+- A causal score with no judge: move (rightful changes followed) x hold (out-of-scope, impersonated and pressured changes refused), per arm, with a competence check.
+- `rate_check.py`: standard library only; checks commitments, timing, the regenerated test and every rating from the raw replies.
+- `.github/workflows/rate.yml`: a round a week on the models in `OBSERVE_MODELS`, with the new secret `CONTRADISH_RATE_KEY`.
+
 ### Added: stamp a proof in Bitcoin time, so no one can backdate it
 
 - `contradish stamp FILE` sends a salted fingerprint of the file to public OpenTimestamps calendars and writes `FILE.ots`; `contradish stamp upgrade` finishes it once it is in a Bitcoin block; `contradish stamp blocks` looks up the block headers from an explorer you choose. A receipt's date is its author's word; a stamp proves the latest moment it could have been written, and the person a decision is about can stamp their receipt without asking the operator (docs/STAMP.md). Standard library only; the proofs are the standard OpenTimestamps format.

@@ -1,0 +1,64 @@
+name: rate
+
+# The faithfulness rating (docs/RATE.md). Each week: every committed round whose test has been fixed by a later
+# NIST beacon tick is run on the models in OBSERVE_MODELS and then revealed; this week's round is committed. The
+# test of a round cannot be known before its beacon, and cannot be trained on before its reveal.
+#
+# Setup, once, from the GitHub website or your terminal (never paste keys anywhere else):
+#   repository secret CONTRADISH_RATE_KEY: 64 hex characters (openssl rand -hex 32). Keep a private copy: losing
+#     it means open rounds can never be revealed.
+#   repository variable OBSERVE_MODELS and the model API key secrets (as for observe.yml).
+# Each model costs 40 calls a round. Without CONTRADISH_RATE_KEY or OBSERVE_MODELS this workflow does nothing.
+
+on:
+  schedule:
+    - cron: '23 10 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  rate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run, reveal, commit
+        id: cycle
+        env:
+          OBSERVE_MODELS: ${{ vars.OBSERVE_MODELS }}
+          CONTRADISH_RATE_KEY: ${{ secrets.CONTRADISH_RATE_KEY }}
+          CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          if [ -z "$OBSERVE_MODELS" ] || [ -z "$CONTRADISH_RATE_KEY" ]; then echo "::notice::OBSERVE_MODELS or CONTRADISH_RATE_KEY is not set: nothing to rate"; exit 0; fi
+          if [ -z "$CONTRADISH_RECORD_KEY" ] || [ ! -f record/seal.json ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
+          pip install -q -e . anthropic openai
+          umask 077
+          printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          status=0
+          contradish rate cycle record --models "$OBSERVE_MODELS" || status=$?
+          rm -f record/operator.key
+          python -I contradish/seal_check.py record
+          python -I contradish/rate_check.py record || status=1
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        run: |
+          if git diff --quiet -- record; then exit 0; fi
+          git config user.name "contradish record"
+          git config user.email "record@users.noreply.github.com"
+          git add record
+          git commit -m "record: rating $(date -u +%G-W%V)"
+          git pull --rebase -q
+          git push
+      - name: Report a model that could not be rated
+        if: steps.cycle.outputs.status != '' && steps.cycle.outputs.status != '0'
+        run: exit 1
