@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: a live policy (`contradish policy`, `contradish.live_policy`, docs/LIVE_POLICY.md)
+
+- A policy program's parameters become rules of a constitution, owned by the sources that govern their clauses (or that a standing declaration names); a change takes effect only as an attested act in the register. The policy text an agent reads and every decision it makes are computed from the register, never from an edited prompt or a message.
+- When owners of equal standing disagree about a parameter, a decision that turns on it returns ask, naming them and their positions; a decision the dispute cannot change goes ahead.
+- `contradish start` now ends by setting up the live policy (step 8, govern): a register for the policy's parameters and an operator key; later runs show the policy in force.
+- `ActGuard` and the MCP tool `governed_state` include the policy in force; `governed_state` with a `situation` returns the decision.
+- `contradish policy demo|init|show|decide`.
+- The guard, the legibility gate and its checker now accept a constitution in the kernel's law format.
+
 ### Changed: one declaration, one register, every check (docs/ARCHITECTURE.md)
 
 - The approval gate could be answered by anyone: `Gate.answer(..., by=...)` took `by` on trust. `Gate.from_register(DIR, tables)` takes its answers only from acts recorded in the register with their envelopes and refuses `answer()`; `contradish mcp --acts DIR` makes `decide_or_ask` read the register.

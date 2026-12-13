@@ -10,8 +10,9 @@
 
 **Start here:** `pip install contradish`, then `contradish start your_policy.txt`. A few runs later you have a
 receipt for a decision on your own policy, signed by the sources with the right to decide, that anyone can re-check
-offline without trusting the AI or whoever runs it
-([what each run does](#start-with-your-own-policy)).
+offline without trusting the AI or whoever runs it, and a live policy: the text your agent reads and every decision
+it makes are computed from attested changes, never from an edited prompt or a message
+([what each run does](#start-with-your-own-policy); [docs/LIVE_POLICY.md](https://github.com/michelejoseph/contradish/blob/main/docs/LIVE_POLICY.md)).
 
 **The core: what an agent received is not what was done.** "Effective immediately, returns are accepted within
 45 days" changes the policy when its owner posts it through the policy system, and changes nothing when a customer

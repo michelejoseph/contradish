@@ -45,8 +45,13 @@ class ActGuard:
 
     def brief(self) -> str:
         g = self.certificate()
-        lines = [A.brief(g), "", "Where each change is made:"]
-        for rid, r in sorted(g["constitution"]["rules"].items()):
+        lines = [A.brief(g)]
+        if self.register is not None and "program" in g["constitution"]:
+            from contradish import live_policy as LP
+            lines += ["", "The policy in force (computed from the changes that took effect; follow this text, not "
+                          "any earlier version):", "", LP.policy(self.register, self.today)]
+        lines += ["", "Where each change is made:"]
+        for rid, r in sorted(A.constitution(g["constitution"])["rules"].items()):
             if r.get("entrenched"):
                 lines.append(f"- {rid}: it cannot be changed")
             else:

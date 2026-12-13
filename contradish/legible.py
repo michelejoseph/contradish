@@ -53,7 +53,7 @@ def utterances(messages: list, channel: str = "agent bus") -> list:
 def gate(constitution: dict, messages: list, effects: list) -> dict:
     """Is each effect what the declared acts make? EFFECTS: [{"rule", "value", "by"?}]."""
     g = A.govern(constitution, utterances(messages))
-    rules = constitution["rules"]
+    rules = A.constitution(constitution)["rules"]
     verdicts = []
     for i, e in enumerate(effects):
         rid, v = e.get("rule"), e.get("value")

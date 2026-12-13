@@ -77,7 +77,7 @@ def check_gate(cert):
         problems.append("the state does not re-derive from the declarations")
     for i, (e, v) in enumerate(zip(cert["effects"], cert["verdicts"])):
         rid = e.get("rule")
-        if rid not in cert["constitution"]["rules"]:
+        if rid not in ac.normalize(cert["constitution"])["rules"]:
             want = "ungoverned"
         else:
             held = state[rid]

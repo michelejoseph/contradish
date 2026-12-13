@@ -19,7 +19,10 @@ calls a model, uses the network or spends money.
                source had the right, and the verdict (POLICY.opening.json, POLICY.receipt.json)
   7. verify    the receipt re-derived by contradish and by an independent implementation that shares no code with
                it (Node, if installed), and a one-page offline verifier anyone can open (POLICY.verify.html)
-  8. next      the exact commands: receipts from your agent, the decision gate, CI
+  8. govern    the live policy: a register of acts for its parameters, each owned by the sources your declaration
+               names (POLICY.acts/), so the policy in force is computed from attested changes, never from an edited
+               prompt or a message
+  9. next      the exact commands: changes, agents, receipts, the decision gate, CI
 
 Exit 0 when the policy is consistent, the declaration is SOUND and the receipt verifies; 1 while a step needs you.
 """
@@ -425,8 +428,40 @@ def run(policy: str, sources=None, model=None, out=print, today=None) -> int:
     if not ok:
         return 1
 
-    # 8. next
-    out("8. next")
+    # 8. govern: the live policy, so what the agent reads and runs is always the one in force
+    gov = stem + ".acts"
+    op_key = stem + ".keys/_register_operator.key"
+    from contradish import act_register as AR
+    from contradish import live_policy as LP
+    has_params = any((c.get("params") or {}) for c in (spec.get("clauses") or {}).values())
+    if not has_params:
+        step(8, "govern", "skipped", "the policy has no parameters (numbers or values a source may change), so "
+                                     "there is nothing for a register to govern.")
+    elif not os.path.exists(os.path.join(gov, AR.FILE)):
+        os.makedirs(os.path.dirname(op_key), exist_ok=True)
+        if not os.path.exists(op_key):
+            AR.keygen(op_key)
+        con = LP.constitution(spec, declaration=doc)
+        LP.init(gov, spec, op_key, declaration=doc)
+        names = ", ".join(f"{k} = {json.dumps(c['initial'])}" for k, c in con["components"].items())
+        step(8, "govern", "done",
+             f"started {gov}/: the register of acts for this policy's parameters ({names}), each owned by the "
+             f"sources {who} says may change its rule. The operator key is {op_key} (git-ignored).",
+             "From now on the policy in force is computed from attested changes, never from an edited prompt:",
+             f"  contradish policy show {gov}            the text your agent reads",
+             f"  contradish policy decide {gov} CASE.json  what it requires, or whom to ask")
+    else:
+        live = LP.policy(gov, today)
+        n = len(AR.load(gov)) - 1
+        step(8, "govern", "done", f"{gov}/ holds {n} recorded change{'s' * (n != 1)}; the policy in force:",
+             *["  " + ln for ln in live.splitlines()[1:6]], f"  (all of it: contradish policy show {gov})")
+
+    # 9. next
+    out("9. next")
+    out(f"     changes    record them with who sent them and through what: contradish act register submit {gov} "
+        f"CHANGE.json --key {op_key},")
+    out(f"                or from Slack and webhooks: contradish act serve {gov} --key {op_key} --sources SOURCES.json")
+    out(f"     agents     contradish mcp --acts {gov}   (tool governed_state: the policy in force and each decision)")
     out(f"     receipts   one per real decision: contradish receipt open {policy} --sources {who} --case CASE.json \\")
     out(f"                --keys {stem}.keys.json --to PERSON, then receipt close (docs/RECEIPT.md)")
     out("     gate       check an action before your agent takes it: contradish.approval.Gate (docs/APPROVAL.md)")
