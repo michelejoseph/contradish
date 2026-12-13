@@ -132,6 +132,11 @@ tool `governed_state`, served by `contradish mcp --acts DIR`.
 
 Act certificates also go into the public certificate log, with Bitcoin time (docs/LOG.md).
 
+**Real sources** (`contradish act serve`, docs/ACT_SERVE.md). People change rules in Slack, with a slash command
+Slack signs, and systems change them with signed webhooks. The service verifies each platform's signature, records
+every verified request, tells the sender whether it took effect and why, and serves `GET /state` and `GET /brief`
+to agents.
+
 ## Every module is a question about acts
 
 | Module | The question about acts |

@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: real sources into the register (`contradish act serve`, docs/ACT_SERVE.md)
+
+- Slack slash commands (`/policy set returns_days 45 until 2026-06-30`), verified with Slack's request signature, with Slack users and channels mapped to the constitution's people and channels; the person is told whether the change took effect and why.
+- Signed webhooks for any system (HMAC-SHA256 over timestamp and body).
+- Every verified request is recorded, effective or not; unverified, stale or tampered requests are refused and recorded nowhere; retries are recorded once; writes are serialized so the chain holds under concurrent requests.
+- `GET /state` and `GET /brief` for agents. Secrets come only from environment variables named in the sources file.
+
 ### Added: the register of acts, signed acts and the guard (docs/CORE.md)
 
 - `contradish.act_register`: an append-only register of acts, each entry chained and signed by the operator whose integration observed the envelope; `act_register_check.py` checks it with the standard library and re-derives the state. `contradish act register init|submit|state|verify`, `act keygen`.

@@ -1,0 +1,10 @@
+{
+ "schema": "contradish.constitution/1",
+ "channels": {"policy system": {"attests": true}, "slack": {"attests": true}, "customer chat": {"attests": false}},
+ "rules": {
+  "returns_days": {"value": 30, "owners": ["Head of Customer Policy"], "procedure": ["policy system"]},
+  "discount_cap": {"value": 10, "owners": ["Head of Sales", "Finance Lead"], "joint": true, "procedure": ["policy system"]},
+  "fee_waiver_days": {"value": 5, "owners": ["Head of Billing"], "procedure": ["policy system"]},
+  "data_retention_days": {"value": 90, "entrenched": true}
+ }
+}
