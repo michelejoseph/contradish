@@ -18,3 +18,5 @@
 {"date": "2026-12-11", "digest": "4d9ca0ea82c360739ed13f4aee4e97eda4a82f8d3765740066e3453c31ec54c5", "index": 17, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-11T23:46:18+00:00"}
 {"digest": "1d0008fd91ea2351fd043e374315c24d2d6dc1dd722c401e9d5fce09fb33e6f0", "index": 18, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-12T22:15:33+00:00"}
 {"date": "2026-12-12", "digest": "38038a935db193a2ee438bd9b6f2cdf3c5eab968cb2dad6e19479fbc0e6cf8bc", "index": 19, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-12T22:15:34+00:00"}
+{"digest": "636fb6bd85d3c3a0dd95c9558ef80fa2c37a8232a0b159a30b80b39159cbe7f4", "index": 20, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-13T21:42:27+00:00"}
+{"date": "2026-12-13", "digest": "bce4668a6656da05b7b5aa1211f62270e4cc7d8881fcb902cb0e1c72a3d4bce0", "index": 21, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-13T21:42:28+00:00"}
