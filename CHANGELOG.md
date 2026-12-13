@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: legibility, oversight of agents that talk in codes people cannot read (`contradish legible`, docs/LEGIBLE.md)
+
+- Every agent message is a declaration in contradish's public grammar plus a payload in any language, never parsed. `legible.gate` computes the state from the declarations alone (standing, procedure, joint ownership and expiry apply) and allows, blocks or marks ungoverned every effect: a private code can carry information, never authority.
+- `legible.audit` catches what the gate cannot see, without decoding: it holds every declaration fixed and removes, scrambles or swaps a payload; if the agent acts differently, the pair is a witness that something no one read decided an act. `repeats` keeps chance variation in sampled models from being taken for influence (UNSTABLE).
+- `legible_check.py` re-checks gate and audit certificates with the standard library and no contradish code; `proof_check.py` dispatches them.
+
 ## [1.81.0] - 2026-12-12
 
 ### Added: real sources into the register (`contradish act serve`, docs/ACT_SERVE.md)

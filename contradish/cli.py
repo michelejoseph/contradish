@@ -3311,6 +3311,8 @@ examples:
     _cli_felicity.register(sub)
     from contradish import cli_act as _cli_act
     _cli_act.register(sub)
+    from contradish import cli_legible as _cli_legible
+    _cli_legible.register(sub)
     from contradish import cli_jurisdiction as _cli_jurisdiction
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
@@ -4426,6 +4428,9 @@ examples:
         return
     from contradish import cli_act as _cli_act
     if _cli_act.dispatch(args):
+        return
+    from contradish import cli_legible as _cli_legible
+    if _cli_legible.dispatch(args):
         return
     from contradish import cli_jurisdiction as _cli_jurisdiction
     if _cli_jurisdiction.dispatch(args):
