@@ -44,6 +44,35 @@ def canon(o):
     return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
 
 
+def normalize(con):
+    """A constitution written as a kernel law (components, "initial") means the same as the short form (rules,
+    "value")."""
+    if "components" not in con:
+        return con
+    out = {k: v for k, v in con.items() if k not in ("components", "schema")}
+    out["rules"] = {}
+    for cid, c in con["components"].items():
+        if c.get("kind", "rule") not in ("rule", "fact"):
+            continue                       # ledgers and budgets: no act changes them, so nothing to re-derive
+        r = {k: v for k, v in c.items() if k != "initial"}
+        r["value"] = c.get("initial")
+        out["rules"][cid] = r
+    return out
+
+
+def fact_merge(acts):
+    """acts: list of (owner, at, id, value). The latest record wins; records of the same moment that disagree leave
+    it unsettled."""
+    if not acts:
+        return None
+    top = max(str(a[1] or "") for a in acts)
+    at_top = [a for a in acts if str(a[1] or "") == top]
+    if len({canon(a[3]) for a in at_top}) == 1:
+        return at_top[0][3]
+    return {"unsettled": True, "positions": {a[0] + "@" + str(a[2]): a[3] for a in at_top},
+            "ask": sorted({a[0] for a in at_top}), "why": f"records of the same moment ({top or 'undated'}) disagree"}
+
+
 def failed_condition(u, con):
     content, env = u.get("content") or {}, u.get("envelope") or {}
     rules, today = con["rules"], con["today"]
@@ -93,6 +122,7 @@ def merge(rule, acts):
 
 
 def rederive(con, utterances):
+    con = normalize(con)
     counted, verdicts = {}, {}
     for u in utterances:
         f = failed_condition(u, con)
@@ -118,7 +148,7 @@ def rederive(con, utterances):
                 for _, _, i, _ in acts:
                     verdicts[i] = "incomplete"
                 acts = []
-        state[rid] = merge(r, acts)
+        state[rid] = fact_merge(acts) if r.get("kind") == "fact" else merge(r, acts)
     return verdicts, state
 
 

@@ -104,6 +104,24 @@ class Gate:
             self.tables = d.get("tables", {})
             self.events = d.get("events", [])
 
+    @classmethod
+    def from_register(cls, register: str, tables=None, today: Optional[str] = None) -> "Gate":
+        """A gate whose answers come only from the register of acts (docs/CORE.md, docs/ARCHITECTURE.md): who may
+        decide what is the register's constitution, and an answer counts only if it was recorded there with its
+        envelope (attested by the channel or signed by the sender) and took effect. TABLES: the decision rules, as a
+        dict or a path to a file holding {"tables": ...}. Answers are never recorded through the gate itself:
+        `contradish act register submit`, `contradish act serve`, or a signed act."""
+        from contradish import act_register as R
+        g = cls()
+        g.components = R.law(register)["components"]
+        g.events = R.events(register, today)
+        if isinstance(tables, str):
+            with open(tables, encoding="utf-8") as f:
+                tables = json.load(f).get("tables", {})
+        g.tables = dict(tables or {})
+        g.register = register
+        return g
+
     # ── declaring ────────────────────────────────────────────────────────────
     def rule(self, name: str, owners: list, default=None, precedence: Optional[list] = None,
              values: Optional[list] = None) -> "Gate":
@@ -150,6 +168,10 @@ class Gate:
         nothing. AT is when it happened or was decided (default: now); an owner's latest answer replaces their earlier
         one. EFFECTIVE_FROM is when a rule change takes effect, if later. KNOWN_AT is when it reached you (default:
         now): an answer true earlier but known only now can make past decisions stale (gate.recheck())."""
+        if getattr(self, "register", None):
+            raise PermissionError("this gate reads its answers from the register of acts; an answer counts only "
+                                  "when recorded there with who sent it, through what, and when (contradish act "
+                                  "register submit, contradish act serve, or a signed act)")
         c = self.components.get(question)
         if c is None:
             raise ValueError(f"no rule or fact named {question!r}")

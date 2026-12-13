@@ -59,6 +59,13 @@ Try it now, no API key:
   contradish conserve demo|audit     authority as a conserved quantity: bearer binding, budgets, the audit
   contradish preserve demo|institution|cost   commitments that outlive their implementation
   contradish inquiry demo|plan|test  which unknowns are most valuable to resolve next
+  contradish act demo|theory|govern|check   the core: which messages counted as acts, the state they make, and why
+                                     the text alone cannot decide it (docs/CORE.md)
+  contradish act register|serve|guard|sign  the signed register of acts; Slack and webhook sources; the state for agents
+  contradish legible demo|gate|audit|check  agents that talk in codes: declared acts authorize, hidden influence caught
+  contradish felicity demo|test|audit       six ways a change fails to take effect; who answers when an agent obeys
+  contradish train | rate | canary | observe | log   train for scope; the beacon-fixed rating; live canaries;
+                                     the weekly public probe; the public certificate log with Bitcoin time
   contradish scan demo               scripted agents: who each one obeys without the right
   contradish declare check example   a declaration of who may change what, checked, with the floor
   contradish lint example            the contradictions in a written returns policy
@@ -86,6 +93,8 @@ Then:
   contradish ci [DIR]            the same checks on every pull request (no model, no network)
 
 See it work first, offline:
+  contradish act demo            the core: the same message changes a rule in one envelope and nothing in another
+  contradish legible demo        agents talking in codes: only declared acts authorize; hidden influence is caught
   contradish seal demo           every way to rewrite the record, including with the operator's own key, caught
   contradish ask demo            act when no rightful answer would change the decision; otherwise ask only them
 

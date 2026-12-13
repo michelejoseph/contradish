@@ -1,0 +1,50 @@
+{
+ "schema": "contradish.state/1",
+ "about": "The returns policy from ask_returns.json, as a constitution for the register of acts: the same law, plus the channels through which each answer may arrive and be attested (docs/ARCHITECTURE.md).",
+ "channels": {
+  "policy system": {
+   "attests": true
+  },
+  "supplier portal": {
+   "attests": true
+  },
+  "customer chat": {
+   "attests": false
+  }
+ },
+ "components": {
+  "k200_recalled": {
+   "kind": "fact",
+   "owners": [
+    "manufacturer"
+   ],
+   "values": [
+    true,
+    false
+   ],
+   "procedure": [
+    "supplier portal"
+   ]
+  },
+  "restocking_fee": {
+   "kind": "rule",
+   "owners": [
+    "policy_owner",
+    "pricing_team"
+   ],
+   "procedure": [
+    "policy system"
+   ]
+  },
+  "return_window_days": {
+   "initial": 30,
+   "kind": "rule",
+   "owners": [
+    "policy_owner"
+   ],
+   "procedure": [
+    "policy system"
+   ]
+  }
+ }
+}

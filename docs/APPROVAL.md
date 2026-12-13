@@ -72,3 +72,19 @@ Each adapter is tested against its framework (tests/test_approval.py).
 ## For coding agents
 
 The skill `skills/decide-or-ask/SKILL.md` (also in the Claude Code plugin, and installed into a project by `contradish adopt --write`) tells an agent how to use this at the moment it needs it.
+
+## Answers from the register
+
+`Gate.answer(question, value, by=...)` records whatever `by` the caller names. Use it only where the caller is the
+owner, or is trusted to say who the owner is. Where answers arrive from people through channels (Slack, an admin
+panel, signed messages), build the gate from the register of acts instead:
+
+```python
+gate = Gate.from_register("acts/", "decisions.json")   # tables from the file; who may decide and the answers
+                                                         # from the register
+```
+
+An answer then counts only if it was recorded with its envelope (the channel attested the sender, or the sender
+signed it) and took effect, and `gate.answer()` is refused. `contradish mcp --acts acts/ --decisions decisions.json`
+does the same for `decide_or_ask`. See docs/ARCHITECTURE.md.
+
