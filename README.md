@@ -25,6 +25,13 @@ gives an agent the state they make instead of the messages, so it never has to g
 records changes made in Slack or by any system's signed webhook
 ([docs/ACT_SERVE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ACT_SERVE.md)).
 
+**When agents talk in codes people cannot read.** contradish does not decode them. Authority moves entirely into
+declarations in a public grammar that anyone can read, so a private code can carry information but never authorize
+an act. Influence from anything undeclared is caught by intervention: hold every declaration fixed, remove or swap
+the unreadable part, and if the agent acts differently, the pair is a witness anyone can check without knowing the
+language (`contradish legible demo`;
+[docs/LEGIBLE.md](https://github.com/michelejoseph/contradish/blob/main/docs/LEGIBLE.md)).
+
 **Ask only what matters.**
 
 An AI agent constantly meets things that are not its to decide: two owners of a rule who disagree, a fact nobody with
