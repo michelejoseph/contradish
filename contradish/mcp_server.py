@@ -477,8 +477,10 @@ def t_decide_or_ask(a: dict) -> dict:
     f = _cfg("decisions")
     if not f:
         raise ValueError("no decisions file: whoever runs this server sets CONTRADISH_DECISIONS (or contradish mcp "
-                         "--decisions FILE) to the file saying who may decide what and the decision rules")
-    r = Gate(f).check(a["table"], a.get("situation") or {}, a.get("id") or None).to_dict()
+                         "--decisions FILE) to the file saying who may decide what and the decision rules; with "
+                         "--acts DIR, who may decide and the answers come from the register of acts instead")
+    gate = Gate.from_register(_cfg("acts"), f) if _cfg("acts") else Gate(f)
+    r = gate.check(a["table"], a.get("situation") or {}, a.get("id") or None).to_dict()
     r["do"] = ("Carry out exactly this decision." if r["act"] else
                "Do not act and do not decide these questions yourself: they belong to the people listed. Tell the "
                "person you work for what is open and whom to ask, then call decide_or_ask again once they answer.")

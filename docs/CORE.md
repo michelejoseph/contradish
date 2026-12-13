@@ -137,6 +137,9 @@ Slack signs, and systems change them with signed webhooks. The service verifies 
 every verified request, tells the sender whether it took effect and why, and serves `GET /state` and `GET /brief`
 to agents.
 
+How the core, the register and the kernel modules fit together, with one declaration and one record:
+docs/ARCHITECTURE.md.
+
 ## Every module is a question about acts
 
 | Module | The question about acts |

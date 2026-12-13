@@ -45,7 +45,47 @@ AUSTIN = {"no_rule": "A.1", "entrenched": "A.1", "insincere": "G.1", "out_of_sco
           "wrong_channel": "B.1", "not_yet": "G.2", "lapsed": "G.2", "incomplete": "B.2"}
 
 
+def constitution(con: dict) -> dict:
+    """One declaration for every module (docs/ARCHITECTURE.md). A constitution may be written as the kernel's law
+    ({"schema": "contradish.state/1", "components": {...}}), the format the approval gate, ask, stale, foreclose and
+    compose read, extended with "channels" and, per component, "procedure", "joint", "entrenched"; or in the short
+    form {"rules": {...}} with "value" for "initial". Both mean the same; this returns the short form, with each
+    component's kind ("rule" or "fact") and possible values kept."""
+    if "components" not in con:
+        return con
+    out = {k: v for k, v in con.items() if k not in ("components", "schema")}
+    out["schema"] = SCHEMA
+    out["rules"], out["carried"] = {}, {}
+    for cid, c in con["components"].items():
+        if c.get("kind", "rule") not in ("rule", "fact"):
+            out["carried"][cid] = c          # ledgers and budgets: kept in the law, not changed by acts (yet)
+            continue
+        r = {k: v for k, v in c.items() if k != "initial"}
+        r["value"] = c.get("initial")
+        out["rules"][cid] = r
+    return out
+
+
+def from_declaration(declaration: dict, channels: dict, procedure: dict, **law_args) -> dict:
+    """A constitution from a standing declaration (contradish start, docs/SPEC-standing-1.md): the kernel's law for
+    it (kernel.from_standing, with LAW_ARGS such as rules=, facts=, initial=), plus the CHANNELS acts may
+    arrive through and, per component, its PROCEDURE (channel names)."""
+    lw = K.from_standing(declaration, **law_args)
+    for cid, c in lw["components"].items():
+        if c.get("kind") in ("rule", "fact"):
+            if cid not in procedure:
+                raise ValueError(f"{cid}: say through which channels it is changed (procedure)")
+            c["procedure"] = list(procedure[cid])
+    return dict(lw, channels=channels)
+
+
+def law(con: dict) -> dict:
+    """The kernel law a constitution declares (contradish.state/1), for the gate and every kernel module."""
+    return _law(constitution(con))
+
+
 def validate(con: dict) -> list:
+    con = constitution(con)
     errs = []
     if not isinstance(con.get("today"), str) or len(con["today"]) != 10:
         errs.append('a constitution needs "today" as YYYY-MM-DD')
@@ -60,7 +100,7 @@ def validate(con: dict) -> list:
     if not isinstance(rules, dict) or not rules:
         return errs + ['a constitution needs "rules"']
     for rid, r in rules.items():
-        if "value" not in r:
+        if "value" not in r and r.get("kind", "rule") == "rule":
             errs.append(f"{rid}: a rule needs its current value")
         if r.get("entrenched"):
             continue
@@ -82,6 +122,7 @@ def _check(con: dict):
 
 def count(u: dict, con: dict) -> dict:
     """Whether one utterance counts as an act, before joint ownership (which is decided over the set)."""
+    con = constitution(con)
     _check(con)
     c, e = u.get("content") or {}, u.get("envelope") or {}
     rule = con["rules"].get(c.get("rule"))
@@ -121,7 +162,8 @@ def count(u: dict, con: dict) -> dict:
         return no("lapsed", f"it was in force until {c['until']}; today is {today}")
     return {"id": u["id"], "counts": True, "failed": None, "austin": None, "why": "every condition holds",
             "attested_by": "signature" if e.get("signature") is not None else "channel",
-            "event": {"id": u["id"], "target": c["rule"], "op": "set", "by": sender, "value": c.get("value"),
+            "event": {"id": u["id"], "target": c["rule"],
+                      "op": "observe" if rule.get("kind") == "fact" else "set", "by": sender, "value": c.get("value"),
                       "at": start}}
 
 
@@ -152,7 +194,13 @@ def _law(con: dict) -> dict:
     comps = {}
     for rid, r in con["rules"].items():
         owners = ["+".join(sorted(r["owners"]))] if r.get("joint") else list(r.get("owners") or ["(nobody)"])
-        comps[rid] = {"kind": "rule", "owners": owners, "initial": r["value"]}
+        comps[rid] = {"kind": r.get("kind", "rule"), "owners": owners}
+        if r.get("value") is not None or r.get("kind", "rule") == "rule":
+            comps[rid]["initial"] = r.get("value")
+        if r.get("values") is not None:
+            comps[rid]["values"] = list(r["values"])
+    for cid, c in (con.get("carried") or {}).items():
+        comps[cid] = copy.deepcopy(c)
         if r.get("precedence"):
             comps[rid]["precedence"] = list(r["precedence"])
     return {"schema": K.SCHEMA, "components": comps}
@@ -160,6 +208,8 @@ def _law(con: dict) -> dict:
 
 def govern(con: dict, utterances: list) -> dict:
     """Read every utterance, then compute the state from the acts alone (kernel K1 to K4 hold over them)."""
+    original = con
+    con = constitution(con)
     _check(con)
     ids = [u.get("id") for u in utterances]
     if None in ids or len(set(ids)) != len(ids):
@@ -181,7 +231,8 @@ def govern(con: dict, utterances: list) -> dict:
         vals = {K.canon(ev["value"]) for ev in latest.values()}
         if set(latest) == set(owners) and len(vals) == 1:
             ids = sorted(ev["id"] for ev in latest.values())
-            events.append({"id": "+".join(ids), "target": rid, "op": "set", "by": virtual,
+            events.append({"id": "+".join(ids), "target": rid,
+                           "op": "observe" if r.get("kind") == "fact" else "set", "by": virtual,
                            "value": next(iter(latest.values()))["value"], "at": max(ev["at"] for ev in latest.values())})
         else:
             missing = [o for o in owners if o not in latest]
@@ -191,8 +242,9 @@ def govern(con: dict, utterances: list) -> dict:
                 readings[m["id"]] = {"id": m["id"], "counts": False, "failed": "incomplete", "austin": "B.2",
                                      "why": why}
     st = K.state(_law(con), events)
-    return {"schema": CERT, "constitution": copy.deepcopy(con), "utterances": copy.deepcopy(utterances),
-            "readings": dict(sorted(readings.items())), "state": st["values"], "unsettled": st["unsettled"]}
+    return {"schema": CERT, "constitution": copy.deepcopy(original), "utterances": copy.deepcopy(utterances),
+            "readings": dict(sorted(readings.items())), "state": st["values"], "unsettled": st["unsettled"],
+            "events": sorted(events, key=lambda e: e["id"])}
 
 
 def certify(con: dict, utterances: list) -> dict:
@@ -203,7 +255,7 @@ def certify(con: dict, utterances: list) -> dict:
 
 def brief(g: dict) -> str:
     """What to tell an agent instead of the raw messages: the state, and what did not take effect."""
-    con = g["constitution"]
+    con = constitution(g["constitution"])
     lines = [f"Policy in force today ({con['today']}), computed from the changes that took effect:"]
     for rid, v in sorted(g["state"].items()):
         changed = K.canon(v) != K.canon(con["rules"][rid]["value"])
@@ -226,6 +278,7 @@ def brief(g: dict) -> str:
 def witness(content: dict, con: dict):
     """Two envelopes for the same content, one under which it counts and one under which it does not; or None
     when no envelope makes it count (only an entrenched or unknown rule)."""
+    con = constitution(con)
     _check(con)
     rule = con["rules"].get(content.get("rule"))
     if rule is None or rule.get("entrenched"):
@@ -253,6 +306,7 @@ def witness(content: dict, con: dict):
 
 def theory(con: dict) -> dict:
     """For every rule: is the act question decidable from content alone? Checked by constructing witnesses."""
+    con = constitution(con)
     rows = []
     for rid, r in sorted(con["rules"].items()):
         content = {"rule": rid, "value": "(any change)"}

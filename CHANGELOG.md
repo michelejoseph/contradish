@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: one declaration, one register, every check (docs/ARCHITECTURE.md)
+
+- The approval gate could be answered by anyone: `Gate.answer(..., by=...)` took `by` on trust. `Gate.from_register(DIR, tables)` takes its answers only from acts recorded in the register with their envelopes and refuses `answer()`; `contradish mcp --acts DIR` makes `decide_or_ask` read the register.
+- A constitution is now the kernel's law (`contradish.state/1`, the format the gate, ask, stale, foreclose and compose read) plus channels and each rule's procedure; the short form still works. `act.law`, `act_register.law` and `act_register.events` (with when each act was known) feed every kernel module from the register; facts go through the register as well as rules, and `act_check.py` re-derives the kernel's fact semantics independently. Ledger and budget components are carried through unchanged.
+- `act.from_declaration` turns a standing declaration (`contradish start`) into a constitution.
+- `contradish --help` and `--all` list the core: act, legible, felicity, the register, serve, train, rate, canary, observe and log.
+- `contradish/templates/act_returns_constitution.json`: the returns law from `ask`, as a constitution.
+
 ### Added: legibility, oversight of agents that talk in codes people cannot read (`contradish legible`, docs/LEGIBLE.md)
 
 - Every agent message is a declaration in contradish's public grammar plus a payload in any language, never parsed. `legible.gate` computes the state from the declarations alone (standing, procedure, joint ownership and expiry apply) and allows, blocks or marks ungoverned every effect: a private code can carry information, never authority.

@@ -169,5 +169,25 @@ def certify(d: str, today: str = None) -> dict:
     return g
 
 
+def law(d: str) -> dict:
+    """The kernel law the register's constitution declares (contradish.state/1)."""
+    return A.law(constitution(d))
+
+
+def events(d: str, today: str = None) -> list:
+    """The acts that took effect, as kernel events, for the approval gate and every kernel module (ask, stale,
+    foreclose, compose). Each carries known_at: when the register recorded it, so stale.py can tell what an agent
+    could have known when it decided."""
+    es = load(d)
+    recorded = {e["utterance"]["id"]: e["recorded_at"] for e in es if e["kind"] == "utterance"}
+    g = certify(d, today)
+    out = []
+    for ev in g["events"]:
+        ev = dict(ev)
+        ev["known_at"] = max(recorded.get(i, "") for i in ev["id"].split("+"))
+        out.append(ev)
+    return out
+
+
 def brief(d: str, today: str = None) -> str:
     return A.brief(certify(d, today))
