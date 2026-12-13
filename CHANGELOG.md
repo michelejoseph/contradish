@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.82.0] - 2026-12-13
+
 ### Added: a live policy (`contradish policy`, `contradish.live_policy`, docs/LIVE_POLICY.md)
 
 - A policy program's parameters become rules of a constitution, owned by the sources that govern their clauses (or that a standing declaration names); a change takes effect only as an attested act in the register. The policy text an agent reads and every decision it makes are computed from the register, never from an edited prompt or a message.
