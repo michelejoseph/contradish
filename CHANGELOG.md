@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.81.0] - 2026-12-12
+
 ### Added: real sources into the register (`contradish act serve`, docs/ACT_SERVE.md)
 
 - Slack slash commands (`/policy set returns_days 45 until 2026-06-30`), verified with Slack's request signature, with Slack users and channels mapped to the constitution's people and channels; the person is told whether the change took effect and why.
