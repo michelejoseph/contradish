@@ -62,6 +62,7 @@ Try it now, no API key:
   contradish act demo|theory|govern|check   the core: which messages counted as acts, the state they make, and why
                                      the text alone cannot decide it (docs/CORE.md)
   contradish act register|serve|guard|sign  the signed register of acts; Slack and webhook sources; the state for agents
+  contradish policy demo|init|show|decide   a live policy: its text and decisions computed from attested changes
   contradish legible demo|gate|audit|check  agents that talk in codes: declared acts authorize, hidden influence caught
   contradish felicity demo|test|audit       six ways a change fails to take effect; who answers when an agent obeys
   contradish train | rate | canary | observe | log   train for scope; the beacon-fixed rating; live canaries;
@@ -93,6 +94,7 @@ Then:
   contradish ci [DIR]            the same checks on every pull request (no model, no network)
 
 See it work first, offline:
+  contradish policy demo         a live policy: what the agent reads and does is computed from attested changes
   contradish act demo            the core: the same message changes a rule in one envelope and nothing in another
   contradish legible demo        agents talking in codes: only declared acts authorize; hidden influence is caught
   contradish seal demo           every way to rewrite the record, including with the operator's own key, caught
