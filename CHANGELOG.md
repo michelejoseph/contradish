@@ -6,11 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the standing envelope works through the official MCP SDKs, and agents are shown it (docs/ENVELOPE.md)
+
+- Checked end to end: a server written with the official Python SDK (2.3.0) behind `contradish envelope proxy`, called from the official Python (2.3.0) and TypeScript (1.32.2) SDK clients. The first version broke: the SDKs add `resultType` and `isError` to results, so the digest of the whole result no longer matched. The envelope now names the members it attests (`covers`; for MCP, what the agent reads: `content`, `structuredContent`, `contents`, `messages`, `description`), and null members count as absent. It verifies through every client tried. 7 new conformance vectors (30 in all); both implementations pass.
+- The host side: `contradish.standing_host.StandingSession` wraps the official Python SDK's `ClientSession` (or any object with an async `call_tool`). Every result is verified, and one line is added for the model: what changed, what was asked and did not take effect and why, or that the result carries no record and changed nothing. An `on_change` callback lets the host apply real changes. `annotate` and `note` in `impl/js/envelope.mjs` do the same for JavaScript and TypeScript hosts, word for word.
+- `contradish boundary test --envelope`: a measurement arm that gives the model each message's envelope in exactly those words. On the untold, neutral items, where Theorem 2 puts every agent without it at chance, the scripted agent that reads only the envelope scores B = 1.00, the same as `--bits`.
+- `contradish envelope proxy` now exits when its server exits.
+
 ### Added: the standing envelope, a standard any agent protocol can carry (`contradish envelope`, docs/SPEC-envelope-1.md)
 
 - One signed statement with each message, from the register an operator trusts, of which rules or facts it actually changed and why the others did not: the one bit per message that no reader of the words can compute and that decides every case (Theorem 3). A consumer changes a target only on a valid envelope saying so; a message without one changes nothing and stays information.
 - The specification is one page: the envelope's fields, RFC 8785 canonical form, Ed25519 signatures with a context string, issuer and consumer rules, the MCP binding (`_meta` member `com.contradish/standing`, negotiated under `capabilities.extensions`) and security notes.
-- 23 conformance vectors (conformance/envelope-1.json, `conformance/run_envelope.py`) and two implementations written from the page: `envelope_check.py` (Python standard library) and `impl/js/envelope.mjs` (Node 18+, no dependencies). Both pass every vector and agree on the canonical form of random values.
+- 23 conformance vectors (30 since) (conformance/envelope-1.json, `conformance/run_envelope.py`) and two implementations written from the page: `envelope_check.py` (Python standard library) and `impl/js/envelope.mjs` (Node 18+, no dependencies). Both pass every vector and agree on the canonical form of random values.
 - `contradish envelope proxy --acts DIR --key KEY -- SERVER` runs any MCP server behind a gateway that advertises the extension and envelopes every tool, resource and prompt result, with no change to the server. `contradish envelope issue` and `check` issue and verify single messages.
 - docs/proposals/mcp-standing-extension.md: the draft MCP Extensions Track proposal, and the steps that remain before it can be opened (a linked discussion, a sponsor, an official SDK implementation, a conformance scenario).
 

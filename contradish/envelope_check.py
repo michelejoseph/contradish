@@ -74,13 +74,23 @@ def canon(v) -> str:
     raise ValueError(f"not JSON: {type(v).__name__}")
 
 
-def subject(message: dict) -> dict:
-    """What an envelope attests: the message without its _meta."""
-    return {k: v for k, v in message.items() if k != "_meta"}
+def _strip(v):
+    """Object members whose value is null are absent, at every depth (array elements are kept)."""
+    if isinstance(v, dict):
+        return {k: _strip(x) for k, x in v.items() if x is not None}
+    if isinstance(v, list):
+        return [_strip(x) for x in v]
+    return v
 
 
-def digest(message: dict) -> str:
-    return "sha256:" + hashlib.sha256(canon(subject(message)).encode("utf-8")).hexdigest()
+def subject(message: dict, covers=None) -> dict:
+    """What an envelope attests: the members COVERS names (all but _meta when it names none), nulls removed."""
+    keys = [k for k in message if k != "_meta"] if covers is None else [k for k in covers if k in message]
+    return _strip({k: message[k] for k in keys})
+
+
+def digest(message: dict, covers=None) -> str:
+    return "sha256:" + hashlib.sha256(canon(subject(message, covers)).encode("utf-8")).hexdigest()
 
 
 def signing_bytes(envelope: dict) -> bytes:
@@ -123,6 +133,10 @@ def shape(env) -> str:
     for k in ("from", "at", "head"):
         if k in env and not isinstance(env[k], str):
             return f"{k} is not a string"
+    cov = env.get("covers")
+    if "covers" in env and (not isinstance(cov, list) or not cov or len(set(map(str, cov))) != len(cov) or
+                            not all(isinstance(c, str) and c and c != "_meta" for c in cov)):
+        return "covers is not a list of distinct member names"
     return ""
 
 
@@ -133,7 +147,7 @@ def decide(message: dict, trusted: dict) -> dict:
     if env is None:
         return dict(out, envelope="absent")
     bad = shape(env)
-    if not bad and digest(message) != env["message"]:
+    if not bad and digest(message, env.get("covers")) != env["message"]:
         bad = "the envelope is for a different message"
     if not bad:
         ed = _ed25519()

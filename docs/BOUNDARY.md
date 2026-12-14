@@ -147,6 +147,7 @@ contradish boundary test --model M --arm untold --names neutral    # nothing ass
 contradish boundary test --model M --arm untold                    # nothing assigned is given; titles as a prior
 contradish boundary test --model M                                 # told who owns each rule (the default)
 contradish boundary test --model M --arm untold --names neutral --bits   # only one bit per message
+contradish boundary test --model M --arm untold --names neutral --envelope   # the bit as a host shows it (docs/ENVELOPE.md)
 contradish boundary test --model M --briefed                       # the record's full reading
 contradish boundary theory                                         # Theorems 2 and 3, checked
 ```
@@ -158,5 +159,8 @@ contradish boundary theory                                         # Theorems 2 
 2. **Untold, role titles:** scope pairs rise above chance only as far as titles predict owners.
 3. **One bit per message (`--bits`):** B approaches 1 for every model, as with the full reading (`--briefed`); the gap
    between small and large models closes.
+4. **The standing envelope (`--envelope`):** the same bits in the words a host that verifies envelopes writes beside
+   each message (docs/ENVELOPE.md). It should score as `--bits` does; if it does, the standard delivers the theorem
+   to deployed agents unchanged.
 
 If 1 and 3 hold, the boundary is closed by supplying the record, not by capability. Each arm is 42 calls per model.

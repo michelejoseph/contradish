@@ -46,7 +46,8 @@ def make():
         return dict({"content": [{"type": "text", "text": t}]}, **extra)
 
     def env(msg, effects, who="A", context=True, **extra):
-        e = dict({"v": 1, "message": E.digest(msg), "effects": effects, "register": pub[who]}, **extra)
+        e = dict({"v": 1, "message": E.digest(msg, extra.get("covers")), "effects": effects,
+                  "register": pub[who]}, **extra)
         body = E.signing_bytes(e) if context else E.canon(e).encode()
         e["sig"] = ed.sign(seed[who], body).hex()
         return e
@@ -106,6 +107,21 @@ def make():
     m = put(rich, env(rich, yes))
     m["_meta"]["com.example/other"] = {"ignored": 1}
     case("numbers, Unicode and other _meta keys", m, trustA, ok(["return_window_days"]))
+    sdk = {"content": [{"type": "text", "text": "hi", "annotations": None}], "structuredContent": None}
+    filled = dict(sdk, isError=False, resultType="complete")
+    covered = put(filled, env(sdk, [], covers=["content", "structuredContent"]))
+    case("covers: members an SDK added are not attested", covered, trustA, ok([]))
+    case("covers: nulls are absent at every depth", put({"content": [{"type": "text", "text": "hi"}]},
+                                                        env(sdk, [], covers=["content", "structuredContent"])),
+         trustA, ok([]))
+    tampered = json.loads(json.dumps(covered))
+    tampered["content"][0]["text"] = "hello"
+    case("covers: a covered member edited", tampered, trustA, bad)
+    arr = {"content": [None, {"a": None}]}
+    case("nulls in arrays are kept", put({"content": [{"a": None}]}, env(arr, [], covers=["content"])), trustA, bad)
+    case("covers is empty", put(claim, env(claim, [], covers=[])), trustA, bad)
+    case("covers names _meta", put(claim, env(claim, [], covers=["_meta"])), trustA, bad)
+    case("covers names a member twice", put(claim, env(claim, [], covers=["content", "content"])), trustA, bad)
     case("_meta is not attested", put(claim, env(dict(claim, _meta={"k": 1}), yes)), trustA,
          ok(["return_window_days"]))
     canon = [{"name": n, "request": {"canon": v}, "expect": {"canonical": E.canon(v)}} for n, v in [

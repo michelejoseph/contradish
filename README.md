@@ -43,9 +43,11 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
 rule: did this message actually change it? No reader of the words can compute that bit, and with it every case is
 decided ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)). The envelope
 carries it with the message, in MCP as one `_meta` member. The specification is one page
-([SPEC-envelope-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md)), with 23
+([SPEC-envelope-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md)), with 30
 conformance vectors and two independent implementations (Python and JavaScript, no dependencies). Any MCP server
-gets it with no code change: `contradish envelope proxy --acts DIR --key KEY -- your-server`. It is proposed to
+gets it with no code change: `contradish envelope proxy --acts DIR --key KEY -- your-server`. Any host built on the
+official Python or TypeScript MCP SDK checks it and tells the model in one line what a result changed
+([ENVELOPE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ENVELOPE.md)). It is proposed to
 MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/main/docs/proposals/mcp-standing-extension.md)).
 
 ```bash

@@ -1,7 +1,7 @@
 # The standing envelope, version 1
 
 **Status:** version 1, draft for adoption. **Editor:** Michele Joseph. **Identifier:** `com.contradish/standing`.
-**Conformance:** `conformance/envelope-1.json` (23 vectors), run by `conformance/run_envelope.py`.
+**Conformance:** `conformance/envelope-1.json` (30 vectors), run by `conformance/run_envelope.py`.
 **Implementations:** `contradish/envelope_check.py` (Python, standard library) and `impl/js/envelope.mjs` (Node 18+,
 no dependencies), written separately from this page; both pass every vector. **Issuer:** `contradish/envelope.py`.
 
@@ -42,13 +42,14 @@ A JSON object:
 | Field | Required | Meaning |
 |---|---|---|
 | `v` | yes | `1` |
-| `message` | yes | `sha256:` and 64 lower-case hex digits: the SHA-256 of the canonical form (section 3) of the message without its `_meta` |
+| `message` | yes | `sha256:` and 64 lower-case hex digits: the SHA-256 of the canonical form (section 3) of the **attested subject**: the members of the message named in `covers` that are present (all members but `_meta` when there is no `covers`), with every object member whose value is null removed, at every depth |
 | `effects` | yes | a list, possibly empty, of `{"target", "counts", "why"?}`: each rule or fact the message speaks about, whether the message changed it (`counts`, a boolean), and if not, why (a string). A target MUST NOT appear twice |
 | `register` | yes | the register's Ed25519 public key, 64 lower-case hex digits |
 | `sig` | yes | 128 lower-case hex digits: the Ed25519 signature by `register` over the UTF-8 bytes of `com.contradish/standing/1` followed by a newline (0x0A) and the canonical form of the envelope without `sig` |
 | `from` | no | the sender as the channel attests it |
 | `at` | no | when the message was sent, RFC 3339 |
 | `head` | no | the register's state when the envelope was issued, for audit |
+| `covers` | no | a non-empty list of distinct member names, not `_meta`: what the envelope attests. Protocols whose libraries add or default members on the way (MCP's `isError`, `resultType`) name the members the agent reads, so the envelope survives the trip |
 
 Every other member MAY be present, is covered by the signature, and MUST be ignored by a consumer that does not
 know it.
@@ -93,7 +94,10 @@ conformance vectors test: `{"envelope": "absent" | "invalid" | "valid", "changes
 
 The envelope travels in `_meta` under the key `com.contradish/standing`, on any result a server returns to a client
 (`tools/call`, `resources/read`, `prompts/get`), on any request or notification, and on any content block that has
-its own `_meta`. The digest covers the object that holds the `_meta`, without its `_meta`. A server that issues
+its own `_meta`. On a result, `covers` SHOULD name those of `content`, `structuredContent`, `contents`, `messages` and
+`description` that are present: they are what the agent reads, and the SDKs fill in other members on the way.
+Verified on 2026-12-14 through the official Python SDK (2.3.0, server and client) and TypeScript SDK (1.32.2,
+client): the envelope arrives valid however the client serializes the result. A server that issues
 envelopes advertises `"extensions": {"com.contradish/standing": {"registers": ["<hex>", ...]}}` in its capabilities;
 a client that honours them advertises `"extensions": {"com.contradish/standing": {}}`. Per MCP's extension rules, a
 peer that does not support it ignores it, and the core protocol is unchanged. `contradish envelope proxy -- CMD`

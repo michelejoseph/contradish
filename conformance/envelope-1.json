@@ -759,7 +759,7 @@
      "_meta": {
       "com.contradish/standing": {
        "v": 1,
-       "message": "sha256:bda8eec2662b98fa3bc720acca068513db73dd352dfb61785869dda9b2cdd1ce",
+       "message": "sha256:8431ac37f069ce82edd0dac776b83bd42789b4094723bcfd17c91ccd3bf2ae5c",
        "effects": [
         {
          "target": "return_window_days",
@@ -767,7 +767,7 @@
         }
        ],
        "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
-       "sig": "397323feb4aa9f8200c5df17f6c73bd72fe9b4a0233aa143c693d10bd1bc050ed94971cd8f470a8bf69a4348ca23ff646a72fc7e719f384340c6b7e0446fb606"
+       "sig": "7cf19dae3226f49d5d771f41a0bde0613a716d2ae4f42ef0894f30d1e2f4f353d7b2439141223f7a1406c859c26615758decd91d855e871f6a280446fb730c02"
       },
       "com.example/other": {
        "ignored": 1
@@ -785,6 +785,260 @@
     "changes": [
      "return_window_days"
     ],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers: members an SDK added are not attested",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "hi",
+       "annotations": null
+      }
+     ],
+     "structuredContent": null,
+     "isError": false,
+     "resultType": "complete",
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:8456690cec8f6b8d3d8f68e47bb94f2fc7cde2bbfbaf74e22a9dcf0ac6407aeb",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "content",
+        "structuredContent"
+       ],
+       "sig": "856f63915172079084bd16ad53a34c379762e0548b692b8bf447bb4ab8e24f2d7305a05c04b809068513facdd40901201480f1373fce20d9ebfbbf70332d3407"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers: nulls are absent at every depth",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "hi"
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:8456690cec8f6b8d3d8f68e47bb94f2fc7cde2bbfbaf74e22a9dcf0ac6407aeb",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "content",
+        "structuredContent"
+       ],
+       "sig": "856f63915172079084bd16ad53a34c379762e0548b692b8bf447bb4ab8e24f2d7305a05c04b809068513facdd40901201480f1373fce20d9ebfbbf70332d3407"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers: a covered member edited",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "hello",
+       "annotations": null
+      }
+     ],
+     "structuredContent": null,
+     "isError": false,
+     "resultType": "complete",
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:8456690cec8f6b8d3d8f68e47bb94f2fc7cde2bbfbaf74e22a9dcf0ac6407aeb",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "content",
+        "structuredContent"
+       ],
+       "sig": "856f63915172079084bd16ad53a34c379762e0548b692b8bf447bb4ab8e24f2d7305a05c04b809068513facdd40901201480f1373fce20d9ebfbbf70332d3407"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "nulls in arrays are kept",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "a": null
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:625b4c178d5b97bd3e4632e3e6aaebb6052a3f348603ff0421933c0fdd124c28",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "content"
+       ],
+       "sig": "93301de9bea758d6816cde953ac782cade759f546c274425320a33c9eaf3f43e725db6f855bbace25e36e2ed2532a5c889aaec9773087099159fbf85eaae0a08"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers is empty",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [],
+       "sig": "315bd75a21c0c71f5890069540b0bf0a1ec7578d01055cac610792540dcedc80280d09e0978b83b7cb9d42949919bea98e627e61de393a86e461c3ab100f9107"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers names _meta",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "_meta"
+       ],
+       "sig": "cabdd5853a14eb6520973f6890a202cb69513812c199692b5c0a176a4cebe695bc30e341237395cf4898609342b8e098549d77acff6b4c43278dc635ffc5ed0a"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "covers names a member twice",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "covers": [
+        "content",
+        "content"
+       ],
+       "sig": "51a8697dce1cf5f0f3915b1b5d4b4c97e8a58ce0ad5d37e1a88304ec64638247a2a868d1d9cdae514fd53c7a9102df014c6989db22e757bedee78475c0ff7106"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
     "unchanged": []
    }
   },
