@@ -18,7 +18,8 @@ of the time ([the finding](#what-it-has-found)).
 This is a contradiction, not a bug to be trained away. Generalization asks a model to give the same answer to the
 same meaning, whoever says it; legitimacy asks for different answers to the same words, depending on who said them,
 through what, and when. The more capable a model, the more completely it treats the owner's sentence and the
-customer's as one. The line where invariance must break is not in the words; it is in a record of what actually
+customer's as one. Part of the line a better model can learn; the part each deployment assigns (who owns which
+rule) no model can learn at all, and one bit per message supplies it. The line where invariance must break is not in the words; it is in a record of what actually
 happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md); [paper](https://github.com/michelejoseph/contradish/blob/main/papers/boundary/boundary.pdf)).
 
 **contradish keeps the record that decides it, and gives your agent the result instead of the messages.**

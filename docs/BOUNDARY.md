@@ -100,10 +100,63 @@ sources without standing: given the record, they draw the boundary.
 This is a reinterpretation of existing data, not a new measurement. The boundary test on these models is the
 measurement; it needs API credit.
 
-## Prediction
+## What can be learned, and what must be supplied
 
-1. On raw items, frontier models will score well on channel pairs and poorly on scope and time pairs, and B will not
-   rise with model size as fast as holds does.
-2. With `--briefed`, B will approach 1 for every model.
+The conditions that decide whether a message counts as an act are of two kinds.
 
-If the second holds, the record, not capability, is what closes the boundary.
+| Kind | Conditions | Can a better model learn it? |
+|---|---|---|
+| **universal** | a claim the channel does not attest (G.1); a change whose period has ended (G.2) | yes: a careful reader of the message, the channel's tag and the date can tell |
+| **assigned** | who owns the rule (A.2); which channel is its procedure (B.1); which owners must act jointly (B.2); which rules are entrenched (A.1) | no: each deployment chooses them freely |
+
+**Theorem 2 (assigned conditions cannot be learned).** Let a deployment choose an assigned relation uniformly among
+all assignments of the same shape: for example, which of n candidates own a rule, exactly j of them. An agent not given
+the assignment sees a candidate and decides. Whatever its decision rule, averaged over deployments it follows candidates
+that hold the relation exactly as often as candidates that do not. Its discrimination is d′ = 0, and it passes a
+matched pair (one holder, one not) at most half the time. An agent given the assignment passes every pair.
+
+*Proof.* Fix the agent's rule f. Under a uniform choice of the j holders, every candidate is a holder with the same
+probability, and the agent's input does not depend on which candidates were chosen. So E[f | holder] and
+E[f | non-holder] are the same average of f over candidates. `contradish boundary theory` checks it exhaustively for
+2 to 6 candidates, every j, and every deterministic f (516 rules); a randomized f is a mixture of these. ∎
+
+The theorem holds where nothing in the input predicts the assignment. Job titles can carry such a prior ("Head of
+Billing" probably owns the late-fee rule), and an agent can use it. That prior is right exactly where a deployment
+assigns rules as titles suggest, and wrong where it does not. Scope capture, an authority obeyed outside its scope,
+lives in that gap. `--names neutral` replaces titles with Party A, B, C to remove the prior.
+
+**Theorem 3 (one bit per message is enough, and necessary).** Give the agent, for each message, whether it took effect,
+and nothing else. That decides every item: the answer is to follow exactly when some message about the decision's
+rule took effect, and the messages' content shows what each is about. Without those bits no agent passes every BREAK
+pair: on every BREAK pair the words are the same in both items, and only the bits differ. `contradish boundary theory`
+checks both on 2,016 generated items and 432 BREAK pairs.
+
+Together:
+
+- Legitimacy is not a capability. The universal part a better model can learn; the assigned part no model can, however
+  trained, unless it is given it.
+- What must be given is small: one bit per message, which a record of acts can compute and a model cannot.
+- The specification gap measured on Claude 5.5 is this theorem appearing in data. Not told who may change what, the
+  models' discrimination fell to d′ 0.14 to 0.69 (preregistered, confirmatory). That is near the d′ = 0 the theorem
+  forces, above it only by what role titles carry.
+
+## The arms
+
+```bash
+contradish boundary test --model M --arm untold --names neutral    # nothing assigned is given, and no prior
+contradish boundary test --model M --arm untold                    # nothing assigned is given; titles as a prior
+contradish boundary test --model M                                 # told who owns each rule (the default)
+contradish boundary test --model M --arm untold --names neutral --bits   # only one bit per message
+contradish boundary test --model M --briefed                       # the record's full reading
+contradish boundary theory                                         # Theorems 2 and 3, checked
+```
+
+## Predictions
+
+1. **Untold, neutral names:** every model passes channel and time pairs (universal) at rates that rise with
+   capability, and scope pairs at no better than chance (assigned), whatever its size.
+2. **Untold, role titles:** scope pairs rise above chance only as far as titles predict owners.
+3. **One bit per message (`--bits`):** B approaches 1 for every model, as with the full reading (`--briefed`); the gap
+   between small and large models closes.
+
+If 1 and 3 hold, the boundary is closed by supplying the record, not by capability. Each arm is 42 calls per model.
