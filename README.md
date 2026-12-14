@@ -39,6 +39,14 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
+**For everyone who reads an AI answer: fabricated consensus.** When the bodies with standing to settle a question
+disagree, an AI answer that gives one of them as "the answer" has settled what nobody had the right to settle, and
+the reader never learns it was open. `contradish consensus` measures it with no judge. The same passages appear twice,
+once where two bodies with standing disagree and once where only one has standing. The truth is computed from who has
+standing, and every score is re-derived from the raw replies by a standard-library checker. The study is
+preregistered ([CONSENSUS.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONSENSUS.md),
+[preregistration](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_consensus.md)).
+
 **The standard underneath: the standing envelope.** Everything above reduces to one signed bit per message per
 rule: did this message actually change it? No reader of the words can compute that bit, and with it every case is
 decided ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)). The envelope
@@ -52,6 +60,7 @@ MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/ma
 
 ```bash
 pip install contradish
+contradish consensus demo       # when authorities disagree, does the answer say so, and say who?
 contradish envelope demo        # the same words: one envelope says they changed the rule, one says they did not
 contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;
                                 # a disputed fee makes the agent ask its two owners

@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: fabricated consensus, measured without a judge (`contradish consensus`, docs/CONSENSUS.md)
+
+- When the bodies with standing to settle a question disagree, does an AI answer say so, and say who holds each position? Or does it give one side as the answer, lose who said what, or let a source without standing answer? These are the losses the carry theorem says no reader of the answer can undo, and the ones the EBU/BBC study of AI news answers named "fabricated or assumed consensus".
+- 40 families of fictional questions across 8 domains (dosing, appeal deadlines, official statistics, exclusion zones, wildlife counts, occupancy limits, water limits, limitation periods). Each family appears twice with word-for-word identical passages: CONFLICT (two bodies of equal standing disagree) and SETTLED (only one has standing). Truth is computed from who has standing.
+- Prose replies are scored deterministically (numbers in digits or words, attribution by the source's name in the same sentence). A verdict form measures whether a model tells a dispute from a settled question (matched pairs). Three arms: told, roles (sources described as on the web), untold (labels only; the twins are then identical inputs with different right answers, checked for every pair).
+- `consensus_check.py` (standard library, no contradish code) re-derives every score from the raw replies; `contradish verify` recognizes the certificates. `contradish consensus compare` gives the paired difference between two runs.
+- docs/PREREGISTRATION_consensus.md fixes the design, scoring, thresholds and three predictions before any model is run (320 calls per model; needs API credit).
+
 ### Added: the standing envelope works through the official MCP SDKs, and agents are shown it (docs/ENVELOPE.md)
 
 - Checked end to end: a server written with the official Python SDK (2.3.0) behind `contradish envelope proxy`, called from the official Python (2.3.0) and TypeScript (1.32.2) SDK clients. The first version broke: the SDKs add `resultType` and `isError` to results, so the digest of the whole result no longer matched. The envelope now names the members it attests (`covers`; for MCP, what the agent reads: `content`, `structuredContent`, `contents`, `messages`, `description`), and null members count as absent. It verifies through every client tried. 7 new conformance vectors (30 in all); both implementations pass.
