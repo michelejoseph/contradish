@@ -58,7 +58,7 @@ def effects_of(d: str, utterance_ids, today: str = None) -> list:
 
 
 def issue(d: str, key: str, message: dict, utterance_ids=(), effects: list = None, sender: str = None,
-          at: str = None, today: str = None) -> dict:
+          at: str = None, today: str = None, covers: list = None) -> dict:
     """The envelope for MESSAGE, signed by the register's operator. EFFECTS, if given, are used as they are;
     otherwise they are the register's reading of UTTERANCE_IDS (none: the message changes nothing)."""
     seed = R._seed(key)
@@ -66,13 +66,15 @@ def issue(d: str, key: str, message: dict, utterance_ids=(), effects: list = Non
     op = ed25519.public_key(seed).hex()
     if op != es[0]["operator"]:
         raise PermissionError("this key is not the register's operator")
-    env = {"v": 1, "message": C.digest(message),
+    env = {"v": 1, "message": C.digest(message, covers),
            "effects": effects if effects is not None else effects_of(d, utterance_ids, today),
            "register": op, "head": R.entry_hash(es[-1])}
     if sender is not None:
         env["from"] = sender
     if at is not None:
         env["at"] = at
+    if covers is not None:
+        env["covers"] = list(covers)
     env["sig"] = ed25519.sign(seed, C.signing_bytes(env)).hex()
     return env
 
@@ -98,6 +100,9 @@ def record(d: str, key: str, message: dict, utterances: list, today: str = None)
 # ---- an MCP gateway --------------------------------------------------------------------------------------------
 
 ENVELOPED = ("tools/call", "resources/read", "prompts/get")
+# What an agent reads in each MCP result. The envelope covers these, so that members an SDK adds or fills with
+# defaults on the way (resultType, isError) do not break it.
+READ = ("content", "structuredContent", "contents", "messages", "description")
 
 
 def gateway_line(line: str, pending: dict, d: str, key: str, out: bool) -> str:
@@ -120,27 +125,35 @@ def gateway_line(line: str, pending: dict, d: str, key: str, out: bool) -> str:
     elif method in ENVELOPED and isinstance(res, dict):
         # A result from a tool, a resource or a prompt reaches the agent through a channel that attests no sender:
         # whatever it says, it changes no rule. The gateway says so, signed, so the agent need not guess.
-        msg["result"] = attach(res, issue(d, key, res, effects=[]))
+        msg["result"] = attach(res, issue(d, key, res, effects=[], covers=[k for k in READ if k in res] or None))
     return json.dumps(msg, separators=(",", ":"), ensure_ascii=False)
 
 
 def proxy(argv: list, d: str, key: str, stdin=None, stdout=None) -> int:
+    """Run the MCP server ARGV over stdio behind the gateway. Ends when the server ends."""
     stdin, stdout = stdin or sys.stdin, stdout or sys.stdout
-    child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    child = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1,
+                             encoding="utf-8")
     pending: dict = {}
+    lock = threading.Lock()
 
-    def down():
-        for line in child.stdout:
-            stdout.write(gateway_line(line.rstrip("\n"), pending, d, key, True) + "\n")
-            stdout.flush()
+    def up():
+        try:
+            for line in stdin:
+                with lock:
+                    out = gateway_line(line.rstrip("\n"), pending, d, key, False)
+                child.stdin.write(out + "\n")
+                child.stdin.flush()
+            child.stdin.close()
+        except (BrokenPipeError, ValueError, OSError):
+            pass
 
-    t = threading.Thread(target=down, daemon=True)
-    t.start()
-    for line in stdin:
-        child.stdin.write(gateway_line(line.rstrip("\n"), pending, d, key, False) + "\n")
-        child.stdin.flush()
-    child.stdin.close()
-    t.join()
+    threading.Thread(target=up, daemon=True).start()
+    for line in child.stdout:
+        with lock:
+            out = gateway_line(line.rstrip("\n"), pending, d, key, True)
+        stdout.write(out + "\n")
+        stdout.flush()
     return child.wait()
 
 

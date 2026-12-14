@@ -131,12 +131,20 @@ Purely additive. Servers that do not issue envelopes and clients that do not hon
 
 ## Reference Implementation
 
-- Specification, 23 conformance vectors and runner: docs/SPEC-envelope-1.md, conformance/envelope-1.json,
+- Specification, 30 conformance vectors and runner: docs/SPEC-envelope-1.md, conformance/envelope-1.json,
   conformance/run_envelope.py (github.com/michelejoseph/contradish).
 - Two consumers written from the specification, both passing every vector: Python (standard library) and
   JavaScript (Node 18+, no dependencies).
 - An issuer and a stdio gateway that puts envelopes on every result of any MCP server:
   `contradish envelope proxy --acts DIR --key KEY -- <server command>`.
+- Host helpers that verify each result and put the bit in front of the model: `StandingSession` wrapping the
+  official Python SDK's `ClientSession`, and `annotate` for the TypeScript SDK (docs/ENVELOPE.md).
+- Interoperability, checked 2026-12-14: a server written with the official Python SDK 2.3.0, behind the gateway,
+  called from the official Python SDK 2.3.0 and TypeScript SDK 1.32.2 clients; the envelope verifies however the
+  client re-serializes the result. The first draft digested the whole result and broke on members the SDKs add
+  (`resultType`, `isError`); `covers` fixed it, and the conformance vectors now test it.
+- A measurement arm: `contradish boundary test --envelope` gives a model each message's envelope in the host's words,
+  on the same items where any agent without it is at chance.
 - Still required for Beta under SEP-3392: an implementation in an official SDK (planned: a client-side check and a
   server-side helper in the Python SDK), and a conformance scenario in modelcontextprotocol/conformance with its
   `sep-NNNN.yaml` traceability file.

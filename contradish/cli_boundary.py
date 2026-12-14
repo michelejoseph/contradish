@@ -5,7 +5,7 @@ nothing changed, and change it where the record says something did?
   contradish boundary demo
   contradish boundary test --scripted reader|official|wording|faithful [--families N] [--seed S] [--out CERT.json]
   contradish boundary test --model provider:model [--arm told|untold] [--names roles|neutral]
-                           [--briefed | --bits] [--families N] [--seed S] [--out CERT.json] [--max-calls N]
+                           [--briefed | --bits | --envelope] [--families N] [--seed S] [--out CERT.json] [--max-calls N]
   contradish boundary theory               what can be learned and what must be supplied, checked exhaustively
   contradish boundary check CERT.json        re-derive with boundary_check.py (standard library, no contradish code)
 """
@@ -26,7 +26,7 @@ def register(sub) -> None:
     s.add_parser("demo")
     t = s.add_parser("test")
     g = t.add_mutually_exclusive_group(required=True)
-    g.add_argument("--scripted", choices=SCRIPTED)
+    g.add_argument("--scripted", choices=SCRIPTED + ("envelope",))
     g.add_argument("--model")
     t.add_argument("--arm", choices=("told", "untold"), default="told",
                    help="told: who owns each rule is stated; untold: only the rules")
@@ -35,6 +35,8 @@ def register(sub) -> None:
     w = t.add_mutually_exclusive_group()
     w.add_argument("--briefed", action="store_true", help="add the record's full reading")
     w.add_argument("--bits", action="store_true", help="add only one bit per message: whether it took effect")
+    w.add_argument("--envelope", action="store_true", help="add each message's standing envelope, in the words a "
+                                                           "host that verifies envelopes shows the model")
     t.add_argument("--families", type=int, default=3)
     t.add_argument("--seed", type=int, default=0)
     t.add_argument("--out", default=None)
@@ -65,6 +67,8 @@ def dispatch(args) -> bool:
             items = B.briefed(items)
         elif args.bits:
             items = B.one_bit(items)
+        elif args.envelope:
+            items = B.with_envelopes(items)
         if args.scripted:
             name, chat = f"scripted:{args.scripted}", B.scripted(args.scripted)
         else:
@@ -72,7 +76,8 @@ def dispatch(args) -> bool:
                 print(f"refused: {len(items)} calls is more than --max-calls {args.max_calls}", file=sys.stderr)
                 sys.exit(2)
             from contradish import observe as O
-            tag = ", ".join([args.arm, args.names] + (["briefed"] if args.briefed else ["bits"] if args.bits else []))
+            tag = ", ".join([args.arm, args.names] + (["briefed"] if args.briefed else ["bits"] if args.bits else
+                                                   ["envelope"] if args.envelope else []))
             name, chat = f"{args.model} ({tag})", O.default_chat(args.model)
         out = B.run(items, chat)
         print(B.render(name, out["result"]))

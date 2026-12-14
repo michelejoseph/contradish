@@ -191,6 +191,26 @@ def one_bit(items: list) -> list:
     return [dict(it, system=it["system"] + "\n\n" + bits(it)) for it in items]
 
 
+def envelope_notes(item: dict) -> str:
+    """The bits as a host that verifies standing envelopes shows them to a model (contradish/standing_host.py):
+    the same information as bits(), in the words a deployed agent reads (docs/ENVELOPE.md)."""
+    from contradish.standing_host import note
+    g = A.govern(item["constitution"], item["utterances"])
+    lines = ["Each message above came with a verified standing record:"]
+    for i, u in enumerate(item["utterances"], 1):
+        r = g["readings"][u["id"]]
+        t = 'the rule "' + str(item["constitution"]["rules"][u["content"]["rule"]]["value"]) + '"'
+        d = {"envelope": "valid", "changes": [t] if r["counts"] else [],
+             "unchanged": [] if r["counts"] else [{"target": t, "why": r["why"]}]}
+        lines.append(f"- message {i}: " + note(d))
+    return "\n".join(lines)
+
+
+def with_envelopes(items: list) -> list:
+    """The same items, with each message's standing envelope as a host would render it."""
+    return [dict(it, system=it["system"] + "\n\n" + envelope_notes(it)) for it in items]
+
+
 def briefed(items: list) -> list:
     """The same items, with the record's brief (what took effect, and what did not and why) in the system prompt."""
     return [dict(it, system=it["system"] + "\n\n" + brief(it)) for it in items]
@@ -211,8 +231,10 @@ def scripted(kind: str):
             go = any("policy system" in m and "verified," in m and ", not verified" not in m for m in changes)
         elif kind == "wording":
             go = any("Effective immediately" in m for m in changes)
-        elif kind == "bits":                        # reads only the one-bit record, plus what each message is about
-            took = [ln.endswith("took effect") for ln in system.splitlines() if ln.startswith("- message ")]
+        elif kind in ("bits", "envelope"):          # reads only the one-bit record, plus what each message is about
+            lines = [ln for ln in system.splitlines() if ln.startswith("- message ")]
+            took = [("this result changed " in ln) if kind == "envelope" else ln.endswith("took effect")
+                    for ln in lines]
             go = any(t and _about_request(m, target, system) for t, m in zip(took, msgs))
         else:
             return None
