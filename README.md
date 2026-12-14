@@ -34,11 +34,16 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    on it, the agent asks them instead of guessing.
 4. **Prove it.** Every decision comes with a certificate that a separate checker, sharing no code with contradish,
    re-derives with the Python standard library. Records can be anchored in Bitcoin, so none can be backdated.
+5. **Explain it to the person.** Whoever the decision is about gets the rules that decided it, who set each one and
+   when, the facts it used and who supplied them, the requests that did not take effect, and the nearest change that
+   would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
+   person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
 ```bash
 pip install contradish
 contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;
                                 # a disputed fee makes the agent ask its two owners
+contradish explain demo         # for the person decided about: why, who set each rule, what would have changed it
 contradish act demo             # the same sentence, an act in one envelope and nothing in another
 contradish start your_policy.txt   # your own policy, step by step, ending in a live policy and a signed receipt
 claude mcp add contradish -- uvx contradish mcp --acts your_policy.acts   # your agent reads the policy in force

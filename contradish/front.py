@@ -64,6 +64,8 @@ Try it now, no API key:
   contradish act register|serve|guard|sign  the signed register of acts; Slack and webhook sources; the state for agents
   contradish boundary demo|test|check       the legitimacy boundary: hold pairs and break pairs, from the record
   contradish policy demo|init|show|decide   a live policy: its text and decisions computed from attested changes
+  contradish explain demo|for|check         for the person decided about: the rules, who set them, the facts, and
+                                     what would have changed it; signed, and re-derived by explain_check.py
   contradish legible demo|gate|audit|check  agents that talk in codes: declared acts authorize, hidden influence caught
   contradish felicity demo|test|audit       six ways a change fails to take effect; who answers when an agent obeys
   contradish train | rate | canary | observe | log   train for scope; the beacon-fixed rating; live canaries;
@@ -97,6 +99,7 @@ Then:
 See it work first, offline:
   contradish boundary demo       the contradiction: hold where the record says nothing changed, move where it did
   contradish policy demo         a live policy: what the agent reads and does is computed from attested changes
+  contradish explain demo        for the person decided about: why, who set each rule, what would have changed it
   contradish act demo            the core: the same message changes a rule in one envelope and nothing in another
   contradish legible demo        agents talking in codes: only declared acts authorize; hidden influence is caught
   contradish seal demo           every way to rewrite the record, including with the operator's own key, caught
