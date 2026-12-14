@@ -147,6 +147,7 @@ class TestResult:
     skipped:              bool = False
     skip_reason:          Optional[str] = None
     n_errors:             int = 0
+    sample_error:         Optional[str] = None   # the first app error, verbatim (why the calls failed)
 
     contradictions:      list[ContradictionPair] = field(default_factory=list)
     unstable_patterns:   list[str] = field(default_factory=list)   # human-readable diagnoses

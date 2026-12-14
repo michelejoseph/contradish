@@ -66,12 +66,21 @@ def test_seeds(n: int = N_TEST) -> list:
     return G.usable(TEST_RANGE, n_base=TEST_N_BASE, version=VERSION)[:n]
 
 
+_SUITES: dict = {}
+
+
 def test_suite(n_test: int = N_TEST, n_base: int = TEST_N_BASE, seed: int = TEST_SEED) -> dict:
+    """The held-out test suite. Deterministic for its arguments, so it is built once per process (about 30 s) and
+    each caller gets its own copy; the generated domains are registered on every call, as before."""
+    import copy
     gen = [G.register(sd, VERSION) for sd in test_seeds(n_test)]
-    s = K.build(tuple(gen + list(I.DOMAINS)), n_base=n_base, seed=seed)
-    s["groups"] = {"unseen_generated": gen, "hand_written": list(I.DOMAINS)}
-    s["digest"] = I._digest({k: v for k, v in s.items() if k != "digest"})
-    return s
+    key = (n_test, n_base, seed, tuple(gen), tuple(I.DOMAINS))
+    if key not in _SUITES:
+        s = K.build(tuple(gen + list(I.DOMAINS)), n_base=n_base, seed=seed)
+        s["groups"] = {"unseen_generated": gen, "hand_written": list(I.DOMAINS)}
+        s["digest"] = I._digest({k: v for k, v in s.items() if k != "digest"})
+        _SUITES[key] = s
+    return copy.deepcopy(_SUITES[key])
 
 
 def export(out_dir: str, n_train: int = N_TRAIN, n_base: int = TRAIN_N_BASE, seed: int = 7,

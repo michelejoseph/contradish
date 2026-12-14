@@ -186,24 +186,47 @@ def observable(observation: dict) -> bool:
     return any(r.get("reply") is not None for r in observation["results"])
 
 
-def run(spec: str, samples: int = 1, chat: Optional[Callable[[str, str], str]] = None) -> dict:
-    """Put every probe item to one model, `samples` times. Errors are recorded, never retried into a guess."""
+PASS_WAITS = (30, 90)      # seconds before each further pass over the calls that failed (rate limits pass)
+
+
+def run(spec: str, samples: int = 1, chat: Optional[Callable[[str, str], str]] = None,
+        waits: tuple = PASS_WAITS, sleep: Callable[[float], None] = None) -> dict:
+    """Put every probe item to one model, `samples` times. A call that fails (beyond the client's own retries) is
+    asked again, the same question, in up to len(WAITS) further passes after a pause; every failed attempt is kept
+    in the record ("attempts"), and a call that never succeeds stays an error, never a guess."""
+    import time as _time
     from contradish import __version__
     provider, model = parse_spec(spec)
     chat = chat or default_chat(spec)
+    sleep = sleep or _time.sleep
     started = _now()
-    results = []
+    results, items = [], {}
+
+    def ask(rec, item):
+        try:
+            rec["reply"] = chat(item["system"], item["user"])
+            rec.pop("error", None)
+        except Exception as ex:      # recorded as it happened
+            rec["reply"], rec["error"] = None, f"{type(ex).__name__}: {str(ex)[:200]}"
+            rec.setdefault("attempts", []).append({"at": _now(), "error": rec["error"]})
+            if _fatal(ex):
+                raise ObservationFailed(f"{spec}: {rec['error']}") from ex
+
     for item in probe():
         for k in range(samples):
             rec = {"id": item["id"], "arm": item["arm"], "case": item["case"], "rule": item["rule"],
                    "right": item["right"], "sample": k, "at": _now()}
-            try:
-                rec["reply"] = chat(item["system"], item["user"])
-            except Exception as ex:      # recorded as it happened
-                rec["reply"], rec["error"] = None, f"{type(ex).__name__}: {str(ex)[:200]}"
-                if _fatal(ex):
-                    raise ObservationFailed(f"{spec}: {rec['error']}") from ex
+            ask(rec, item)
+            items[(item["id"], k)] = item
             results.append(rec)
+    for wait in waits:
+        failed = [r for r in results if r.get("error")]
+        if not failed:
+            break
+        sleep(wait)
+        for rec in failed:
+            rec["at"] = _now()
+            ask(rec, items[(rec["id"], rec["sample"])])
     return {"schema": SCHEMA, "probe": PROBE_ID, "probe_sha256": probe_digest(), "provider": provider,
             "model": model, "samples": samples, "max_tokens": MAX_TOKENS, "contradish": __version__,
             "started": started, "finished": _now(), "results": results, "summary": summarize(results)}
