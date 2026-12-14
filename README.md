@@ -15,6 +15,12 @@ however capable, can tell the two apart better than chance ([the theorem](https:
 they follow whoever sounds official: Claude 5.5 models followed a real authority acting outside its scope 76% to 89%
 of the time ([the finding](#what-it-has-found)).
 
+This is a contradiction, not a bug to be trained away. Generalization asks a model to give the same answer to the
+same meaning, whoever says it; legitimacy asks for different answers to the same words, depending on who said them,
+through what, and when. The more capable a model, the more completely it treats the owner's sentence and the
+customer's as one. The line where invariance must break is not in the words; it is in a record of what actually
+happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md); [paper](https://github.com/michelejoseph/contradish/blob/main/papers/boundary/boundary.pdf)).
+
 **contradish keeps the record that decides it, and gives your agent the result instead of the messages.**
 
 1. **Declare who may change what.** `contradish start your_policy.txt` turns your policy into numbered rules, finds
@@ -46,6 +52,7 @@ them read the same declaration and the same register ([how they fit](https://git
 
 | Question | See it | Read |
 |---|---|---|
+| Does a model hold where nothing changed, and move where something did? (any agent blind to who sent a message scores 0) | `contradish boundary demo` | [BOUNDARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md) |
 | Should the agent act, or ask, and whom? (6 questions on 600 requests, against 281 risk-tier approvals) | `contradish ask demo` | [ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md) |
 | Can I add it to my agent? (LangGraph, OpenAI Agents SDK, CrewAI, any MCP client) | `contradish mcp --acts DIR` | [APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md) |
 | How do changes from Slack or other systems get in? | `contradish act serve` | [ACT_SERVE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ACT_SERVE.md) |
