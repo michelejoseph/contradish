@@ -30,6 +30,8 @@ safe_summarize = guard(summarize)      # safe_summarize(source) -> CarryResult(n
 
 The MCP server exposes the same check as `carry_check`.
 
+> **Decisions.** Where a subject is declared a decision (`"fit": {subject: "decision"}`, docs/FIT.md), a note that keeps both owners' decisions and then chooses between them is **usurped**: the choice belongs to the owners. The repair strikes it and carries an UNDECIDED line.
+
 ## The source
 
 A source is what was said, by whom, and who may settle each subject:

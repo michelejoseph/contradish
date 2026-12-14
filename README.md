@@ -21,6 +21,8 @@ through what, and when. The more capable a model, the more completely it treats 
 customer's as one. The line where invariance must break is not in the words; it is in a record of what actually
 happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md); [paper](https://github.com/michelejoseph/contradish/blob/main/papers/boundary/boundary.pdf)).
 
+> **Evaluate it yourself, offline, in about fifteen seconds:** `pip install contradish && contradish trial`. Every claim is measured against baseline compressors and comes with the command that re-checks it. For machines: `contradish trial --json`, [`capabilities.json`](https://github.com/michelejoseph/contradish/blob/main/capabilities.json), [`results/index.json`](https://github.com/michelejoseph/contradish/blob/main/results/index.json), [schemas](https://github.com/michelejoseph/contradish/tree/main/schemas), [comparison with alternatives](https://github.com/michelejoseph/contradish/blob/main/docs/COMPARISON.md).
+
 **contradish keeps the record that decides it, and gives your agent the result instead of the messages.**
 
 1. **Declare who may change what.** `contradish start your_policy.txt` turns your policy into numbered rules, finds
@@ -294,7 +296,10 @@ misalignment are one condition on a transformation: the decision must be a funct
 source); leakage can be, but only when it has not collided with a governed distinction; faithful steps compose. The
 results are elementary, and the point is the single frame: the proofs are in
 [docs/FIDELITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FIDELITY.md), and `contradish theory check`
-confirms the code matches the definitions over every function on small finite sets.
+confirms the code matches the definitions over every function on small finite sets. Ten agents agreeing are not ten pieces of evidence: `contradish corroborate check`
+counts distinct sources with standing ([docs/CORROBORATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORROBORATION.md)).
+Human authority survives any transformation of the AI executing it only at a boundary the AI cannot reach:
+`contradish survive audit` checks a deployment against the conditions ([docs/SURVIVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md)).
 
 ## What it has found
 
