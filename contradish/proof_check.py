@@ -68,6 +68,7 @@ OWN_COMMAND = {
     "institution_check.py": "an institution run: python institution_check.py RUN.json",
     "org_check.py": "a commitment and the sender's domain: python org_check.py RECEIPT.json --resolve DOMAIN=PATH",
     "registry_check.py": "a registry and a commitment: see docs/REGISTRY.md",
+    "compact_check.py": "a compaction against its transcript: python compact_check.py TRANSCRIPT.json COMPACTION.json",
     "envelope_check.py": "a message with a standing envelope: python envelope_check.py MESSAGE.json --trust HEX",
     "act_register_check.py": "a register of acts: python act_register_check.py DIR [--today D] [--head HASH]",
     "rate_check.py": "faithfulness ratings in a record: python rate_check.py RECORD_DIR (docs/RATE.md)",
