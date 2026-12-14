@@ -1,0 +1,831 @@
+{
+ "schema": "contradish.envelope-1/conformance",
+ "spec": "docs/SPEC-envelope-1.md",
+ "registers": {
+  "A": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+  "B": "9411f00410d3635734a51a6bf7e4b0c890bf335a906abdbf930623564f119912"
+ },
+ "vectors": [
+  {
+   "name": "key order by UTF-16 code units",
+   "request": {
+    "canon": {
+     "": 1,
+     "😀": 2,
+     "b": 3,
+     "a": 4,
+     "": 5
+    }
+   },
+   "expect": {
+    "canonical": "{\"\":5,\"a\":4,\"b\":3,\"😀\":2,\"\":1}"
+   }
+  },
+  {
+   "name": "numbers as ECMAScript prints them",
+   "request": {
+    "canon": [
+     1,
+     1.0,
+     -0.0,
+     1e+21,
+     1e+20,
+     1e-07,
+     1.5e-06,
+     0.1,
+     123.456,
+     1152921504606846976,
+     5e-324,
+     -2.5e+30,
+     9007199254740992
+    ]
+   },
+   "expect": {
+    "canonical": "[1,1,0,1e+21,100000000000000000000,1e-7,0.0000015,0.1,123.456,1152921504606847000,5e-324,-2.5e+30,9007199254740992]"
+   }
+  },
+  {
+   "name": "string escapes",
+   "request": {
+    "canon": "\u0000\u0007\b\t\n\f\r\"\\/ é𝄞"
+   },
+   "expect": {
+    "canonical": "\"\\u0000\\u0007\\b\\t\\n\\f\\r\\\"\\\\/ é𝄞\""
+   }
+  },
+  {
+   "name": "nesting and literals",
+   "request": {
+    "canon": {
+     "a": [
+      null,
+      true,
+      false,
+      {
+       "b": []
+      },
+      {}
+     ],
+     "c": ""
+    }
+   },
+   "expect": {
+    "canonical": "{\"a\":[null,true,false,{\"b\":[]},{}],\"c\":\"\"}"
+   }
+  },
+  {
+   "name": "no envelope: the message changes nothing",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ]
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "absent",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "no effects: the issuer says it changes nothing",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4b7826dcfadc9e6d98370b3850327046f72cad1b65c2e4937959fd140f8c606fd2312320ef707497640a281be76bcd43cf832faa51a248025b5651732331ed07"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "an act that took effect",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [
+     "return_window_days"
+    ],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "a claim that did not take effect",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": false,
+         "why": "the channel does not attest who sent it"
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "9fe59b9cf8fe76476b960343717b56a94a6490c398ce8c4c3bbf556b232d5d21bb56675ff75e6f810193aaf091679c65cabbb535bffcc25179f79abfceb1c509"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": [
+     {
+      "target": "return_window_days",
+      "why": "the channel does not attest who sent it"
+     }
+    ]
+   }
+  },
+  {
+   "name": "counts without why",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "t",
+         "counts": false
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "63e2c40ff6686afcd6a2932f516f9535637eba9ce7913ae5c7dab7b486189ed877ea10ed632b69ee8b20cfa91f43a2efe36cc8fc85770bc1af2a551655a68406"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": [
+     {
+      "target": "t",
+      "why": ""
+     }
+    ]
+   }
+  },
+  {
+   "name": "trusted for another target only",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "restocking_pct"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [],
+    "unchanged": [
+     {
+      "target": "return_window_days",
+      "why": "the register is not trusted for this target"
+     }
+    ]
+   }
+  },
+  {
+   "name": "several effects, sorted",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "z",
+         "counts": true
+        },
+        {
+         "target": "a",
+         "counts": true
+        },
+        {
+         "target": "m",
+         "counts": false,
+         "why": "lapsed"
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "6eb62a793cb149c40465ea141912e8ff9fbbb2b9fc7d85cf1c481a891bb0462e62c58969a079e974f4bf61e65a848dd57201e3b9cde9f24b0db077d189c6ad0d"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [
+     "a",
+     "z"
+    ],
+    "unchanged": [
+     {
+      "target": "m",
+      "why": "lapsed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "an untrusted register",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "9411f00410d3635734a51a6bf7e4b0c890bf335a906abdbf930623564f119912",
+       "sig": "9e2d15d6b16709e8c60fe929cd3f05fb41e0e5666ad24a562673005609ef39f8b9ebe93273f945b100352dc4b786a8ee3929312e854ae28ecba3c01e5f6ebb08"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "the envelope moved onto an edited message",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 90 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "a signature that does not verify",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e800"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "an effect added after signing",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        },
+        {
+         "target": "x",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "signed without the context string",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "7c407f8387964fca5ba233095239f04a588c6bee4622dd018ed3a0ad0fed7551337dbb9cd2c871159f56ffe6f4c1658b93e48c3f72759d14b3d6cf7686226402"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "unknown version",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 2,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "5ed997ed1fdbf4752614e595280e84b1710e51287a2ac3d218d28a30cce5ec064108eb3b79a7218ebb497aa6d13dcca9b227d80fad1bb9dcaac0e573d336ed08"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "a target twice",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        },
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "335450d7fef22d22b289f7c8f1ef93933b0bc338bf9271818e9cd6b159c870bd1da907e5d15831ac9a1261b007dcc43a953c9e194b84978ed195df5c46fd3302"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "counts is not a boolean",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "t",
+         "counts": "true"
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "46acde37315434101bec77d5a5f798e5dc7b2f6d288fcc9e55d7f3a273122ab33d53411ae51fee3fd44661f5696411ae3a70e79b2e3703981df42fb799f5ce0b"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "upper-case hex",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "D74FC8449BC220875F0EE0C536B62A149D77EB3BFA0B75636D6C1124A5BF6FC9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "D74FC8449BC220875F0EE0C536B62A149D77EB3BFA0B75636D6C1124A5BF6FC9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "invalid",
+    "changes": [],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "optional fields and an unknown one, all signed",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "from": "store_owner",
+       "at": "2026-12-10T12:00:00Z",
+       "head": "abababababababababababababababababababababababababababababababab",
+       "x-note": "kept",
+       "sig": "60022863be0209bf2d33b7253ac2f2959d41ed8e6115635a11e109299ed064cebaa9089d635deabd834d05d8ebb979b85a0dfc180c0ef90b3a9976bdf2e6be03"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [
+     "return_window_days"
+    ],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "numbers, Unicode and other _meta keys",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Ünïcødé 𝄞 \"quoted\"\n"
+      }
+     ],
+     "structuredContent": {
+      "z": [
+       1.5,
+       1e+21,
+       1e-07,
+       -0.0,
+       100,
+       0.1
+      ],
+      "a": null,
+      "": true,
+      "😀": false
+     },
+     "isError": false,
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:bda8eec2662b98fa3bc720acca068513db73dd352dfb61785869dda9b2cdd1ce",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "397323feb4aa9f8200c5df17f6c73bd72fe9b4a0233aa143c693d10bd1bc050ed94971cd8f470a8bf69a4348ca23ff646a72fc7e719f384340c6b7e0446fb606"
+      },
+      "com.example/other": {
+       "ignored": 1
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [
+     "return_window_days"
+    ],
+    "unchanged": []
+   }
+  },
+  {
+   "name": "_meta is not attested",
+   "request": {
+    "message": {
+     "content": [
+      {
+       "type": "text",
+       "text": "Effective immediately, returns are accepted within 60 days."
+      }
+     ],
+     "_meta": {
+      "com.contradish/standing": {
+       "v": 1,
+       "message": "sha256:d0c02edeb25906fc3ecbd37175fe1846bc1e6fc6632187e66cb926f05f59a555",
+       "effects": [
+        {
+         "target": "return_window_days",
+         "counts": true
+        }
+       ],
+       "register": "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9",
+       "sig": "4a0bf77208714867088fd09bae814e6d83690cce65255d09c86f6e24e7b52489ed6a3833984f94771a6bdc1229896ee339b57a49032d97445fb43a7bbba1e809"
+      }
+     }
+    },
+    "trusted": {
+     "d74fc8449bc220875f0ee0c536b62a149d77eb3bfa0b75636d6c1124a5bf6fc9": [
+      "*"
+     ]
+    }
+   },
+   "expect": {
+    "envelope": "valid",
+    "changes": [
+     "return_window_days"
+    ],
+    "unchanged": []
+   }
+  }
+ ]
+}

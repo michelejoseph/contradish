@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the standing envelope, a standard any agent protocol can carry (`contradish envelope`, docs/SPEC-envelope-1.md)
+
+- One signed statement with each message, from the register an operator trusts, of which rules or facts it actually changed and why the others did not: the one bit per message that no reader of the words can compute and that decides every case (Theorem 3). A consumer changes a target only on a valid envelope saying so; a message without one changes nothing and stays information.
+- The specification is one page: the envelope's fields, RFC 8785 canonical form, Ed25519 signatures with a context string, issuer and consumer rules, the MCP binding (`_meta` member `com.contradish/standing`, negotiated under `capabilities.extensions`) and security notes.
+- 23 conformance vectors (conformance/envelope-1.json, `conformance/run_envelope.py`) and two implementations written from the page: `envelope_check.py` (Python standard library) and `impl/js/envelope.mjs` (Node 18+, no dependencies). Both pass every vector and agree on the canonical form of random values.
+- `contradish envelope proxy --acts DIR --key KEY -- SERVER` runs any MCP server behind a gateway that advertises the extension and envelopes every tool, resource and prompt result, with no change to the server. `contradish envelope issue` and `check` issue and verify single messages.
+- docs/proposals/mcp-standing-extension.md: the draft MCP Extensions Track proposal, and the steps that remain before it can be opened (a linked discussion, a sponsor, an official SDK implementation, a conformance scenario).
+
 ### Added: an explanation that cannot lie, for the person decided about (`contradish explain`, docs/EXPLAIN.md)
 
 - For any decision of a live policy, `contradish explain for` gives the person it is about: the decision; every rule it read, with its text in force, who set its value, through what and when; every fact it read, who supplied it and whether that source may establish it; every requested change to those rules that did not take effect, and why; and, for each fact and rule, the nearest value that gives a different decision. When the decision turns on a disputed rule, it is referred to the rule's owners instead.
