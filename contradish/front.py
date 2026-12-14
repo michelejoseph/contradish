@@ -64,6 +64,8 @@ Try it now, no API key:
   contradish act register|serve|guard|sign  the signed register of acts; Slack and webhook sources; the state for agents
   contradish boundary demo|test|check       the legitimacy boundary: hold pairs and break pairs, from the record
   contradish policy demo|init|show|decide   a live policy: its text and decisions computed from attested changes
+  contradish consensus demo|test|check     does an AI answer keep who said it, and keep real disagreement?
+                                     fabricated consensus, lost attribution, outsiders treated as equals
   contradish envelope demo|check|proxy     the standing envelope: one signed bit per message, whether it changed
                                      anything; an MCP extension any server gets through the proxy
   contradish explain demo|for|check         for the person decided about: the rules, who set them, the facts, and
