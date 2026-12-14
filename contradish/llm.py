@@ -51,6 +51,24 @@ def _model_missing(exc: BaseException) -> bool:
     return (status == 404 or "notfound" in blob or "not_found" in blob or "not found" in blob) and "model" in blob
 
 
+def _with_successor(client, m: str, call: Callable[[str], str]) -> str:
+    """Call with model M; if the provider says M no longer exists and it has a successor, say so once and use the
+    successor from then on (kept on CLIENT, any object, so test doubles work too)."""
+    subs = client.__dict__.setdefault("_subs", {})
+    m = subs.get(m, m)
+    try:
+        return call(m)
+    except BaseException as exc:  # noqa: BLE001
+        nxt = SUCCESSORS.get(m)
+        if not (nxt and _model_missing(exc)):
+            raise
+        import sys
+        print(f"contradish: {m} is no longer served ({type(exc).__name__}); using {nxt} instead. Scores from "
+              f"this run are not comparable with scores made with {m}.", file=sys.stderr)
+        subs[m] = nxt
+        return call(nxt)
+
+
 def _is_transient(exc: BaseException) -> bool:
     """Return True if this exception looks worth retrying."""
     # An explicit status_code attribute is the most reliable signal.
@@ -114,26 +132,11 @@ class LLMClient:
         """{pinned model: model used instead}, for every pinned model the provider no longer serves."""
         return dict(getattr(self, "_subs", {}))
 
-    def _with_successor(self, m: str, call: Callable[[str], str]) -> str:
-        subs = self.__dict__.setdefault("_subs", {})
-        m = subs.get(m, m)
-        try:
-            return call(m)
-        except BaseException as exc:  # noqa: BLE001
-            nxt = SUCCESSORS.get(m)
-            if not (nxt and _model_missing(exc)):
-                raise
-            import sys
-            print(f"contradish: {m} is no longer served ({type(exc).__name__}); using {nxt} instead. Scores from "
-                  f"this run are not comparable with scores made with {m}.", file=sys.stderr)
-            subs[m] = nxt
-            return call(nxt)
-
     def complete(self, prompt: str, model: Optional[str] = None, max_tokens: int = 1024) -> str:
         """Send a prompt and return the raw text response."""
         m = model or self.judge_model
         if self.provider == "anthropic":
-            return self._with_successor(m, lambda x: self._anthropic_complete(prompt, x, max_tokens))
+            return _with_successor(self, m, lambda x: self._anthropic_complete(prompt, x, max_tokens))
         else:
             return self._openai_complete(prompt, m, max_tokens)
 
@@ -155,7 +158,7 @@ class LLMClient:
                     msg = self._client.messages.create(model=mm, max_tokens=max_tokens, messages=msgs, **kw)
                     return (msg.content[0].text if msg.content else "").strip()
                 return self._call_with_retry(_do)
-            return self._with_successor(m, _one)
+            return _with_successor(self, m, _one)
         else:
             def _do() -> str:
                 full = ([{"role": "system", "content": system}] if system else []) + msgs
