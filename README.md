@@ -39,8 +39,18 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
+**The standard underneath: the standing envelope.** Everything above reduces to one signed bit per message per
+rule: did this message actually change it? No reader of the words can compute that bit, and with it every case is
+decided ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)). The envelope
+carries it with the message, in MCP as one `_meta` member. The specification is one page
+([SPEC-envelope-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md)), with 23
+conformance vectors and two independent implementations (Python and JavaScript, no dependencies). Any MCP server
+gets it with no code change: `contradish envelope proxy --acts DIR --key KEY -- your-server`. It is proposed to
+MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/main/docs/proposals/mcp-standing-extension.md)).
+
 ```bash
 pip install contradish
+contradish envelope demo        # the same words: one envelope says they changed the rule, one says they did not
 contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;
                                 # a disputed fee makes the agent ask its two owners
 contradish explain demo         # for the person decided about: why, who set each rule, what would have changed it
