@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: what can be learned and what must be supplied (`contradish boundary theory`, docs/BOUNDARY.md, papers/boundary)
+
+- The boundary's conditions split into universal ones (an unattested claim, a lapsed period), which a careful reader can learn, and assigned ones (who owns a rule, which channel is its procedure, joint ownership, entrenchment), which each deployment chooses freely.
+- Theorem 2: no agent not given the assignment, however trained, discriminates on assigned conditions: averaged over deployments its follow rate for holders equals its rate for non-holders (d' = 0), and it passes a matched pair at most half the time. Checked exhaustively (516 decision rules). The preregistered collapse to d' 0.14 to 0.69 when Claude 5.5 models were not told who may change what is this theorem in data.
+- Theorem 3: one bit per message, whether it took effect, decides every item and is necessary on every BREAK pair. Checked on 2,016 items and 432 BREAK pairs.
+- `contradish boundary test` gains `--arm untold` (the assignment withheld), `--names neutral` (Party A, B, C: no prior from job titles) and `--bits` (only one bit per message); `contradish boundary theory` runs the checks. The paper gains the section and three falsifiable predictions.
+
 ### Added: the legitimacy boundary (`contradish boundary`, docs/BOUNDARY.md, papers/boundary)
 
 - The contradiction underneath contradish: generalization asks for the same answer to the same meaning, whoever says it; legitimacy asks for different answers to the same words, depending on who said them, through what and when. Which differences must change a decision is not in the input (the non-derivability theorem), so the correct behaviour is a boundary drawn by a record of acts.
