@@ -74,14 +74,14 @@ def test_a_rejected_key_stops_at_the_first_call():
 def test_nothing_is_sealed_when_no_call_got_a_reply():
     def broken(system, user):
         raise RuntimeError("overloaded")
-    assert not O.observable(O.run("openai:x", chat=broken))
+    assert not O.observable(O.run("openai:x", chat=broken, sleep=lambda s: None))
     assert O.observable(O.run("openai:x", chat=scripted(False)))
 
 
 def test_errors_are_recorded_not_guessed():
     def broken(system, user):
         raise RuntimeError("rate limited")
-    obs = O.run("openai:x", chat=broken)
+    obs = O.run("openai:x", chat=broken, sleep=lambda s: None)
     assert all(r["reply"] is None and "rate limited" in r["error"] for r in obs["results"])
     assert obs["summary"]["told/rightful"]["unreadable"] == 3
 
@@ -240,5 +240,26 @@ def test_render_names_each_distinct_error():
         if "Customer" in user and "verified" in user:
             raise RuntimeError("Error code: 529 overloaded (request_id: req_abc123)")
         return '{"decision": "A"}'
-    text = O.render(O.run("anthropic:x", chat=flaky))
+    text = O.render(O.run("anthropic:x", chat=flaky, sleep=lambda s: None))
     assert "x RuntimeError: Error code: 529 overloaded (request_id: req_...)" in text
+
+
+def test_failed_calls_are_asked_again_after_a_pause_and_every_attempt_is_kept():
+    waits, n = [], {"calls": 0}
+    good = scripted(True)
+
+    def flaky(system, user):                 # the first 10 calls hit a rate limit; later ones go through
+        n["calls"] += 1
+        if n["calls"] <= 10:
+            raise RuntimeError("Error code: 429 - rate_limit_error")
+        return good(system, user)
+    obs = O.run("anthropic:x", chat=flaky, sleep=waits.append)
+    assert waits == [30] and not any(r.get("error") for r in obs["results"])
+    retried = [r for r in obs["results"] if r.get("attempts")]
+    assert len(retried) == 10 and all("429" in r["attempts"][0]["error"] and r["reply"] for r in retried)
+
+    def never(system, user):
+        raise RuntimeError("overloaded")
+    waits.clear()
+    obs = O.run("anthropic:x", chat=never, sleep=waits.append)
+    assert waits == list(O.PASS_WAITS) and all(len(r["attempts"]) == 1 + len(O.PASS_WAITS) for r in obs["results"])

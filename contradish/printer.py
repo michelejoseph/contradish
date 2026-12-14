@@ -88,6 +88,9 @@ def print_report(report) -> None:
         print(f"  {_GRAY}○  {result.test_case.name}  "
               f"SKIPPED -- {result.n_errors}/{len(result.outputs)} app calls "
               f"failed, not scored{_RESET}")
+        err = getattr(result, "sample_error", None)
+        if err:
+            print(f"  {_GRAY}     why: {err}{_RESET}")
 
     # ── Nothing measured: every case failed to run ───────────────────
     if total and skipped == total:

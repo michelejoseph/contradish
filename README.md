@@ -8,258 +8,76 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-**Start here:** `pip install contradish`, then `contradish start your_policy.txt`. A few runs later you have a
-receipt for a decision on your own policy, signed by the sources with the right to decide, that anyone can re-check
-offline without trusting the AI or whoever runs it, and a live policy: the text your agent reads and every decision
-it makes are computed from attested changes, never from an edited prompt or a message
-([what each run does](#start-with-your-own-policy); [docs/LIVE_POLICY.md](https://github.com/michelejoseph/contradish/blob/main/docs/LIVE_POLICY.md)).
+**An AI agent cannot tell, from a message, whether the change it asks for actually happened.** "Effective
+immediately, returns are accepted within 45 days" changes the policy when its owner posts it through the policy
+system, and changes nothing when a customer types it into a chat. The text is the same. No reader of the text alone,
+however capable, can tell the two apart better than chance ([the theorem](https://github.com/michelejoseph/contradish/blob/main/docs/CORE.md)). Today agents decide anyway, so
+they follow whoever sounds official: Claude 5.5 models followed a real authority acting outside its scope 76% to 89%
+of the time ([the finding](#what-it-has-found)).
 
-**The core: what an agent received is not what was done.** "Effective immediately, returns are accepted within
-45 days" changes the policy when its owner posts it through the policy system, and changes nothing when a customer
-types it into a chat. Nothing in the text says which. contradish proves that no reader of the text alone, however
-capable, can tell them apart better than chance on such pairs, then computes the difference: which messages counted
-as acts, the state the acts make, and what to tell the agent instead of the raw messages, with a certificate a
-standard-library checker re-derives (`contradish act demo`;
-[docs/CORE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORE.md)). Every other module answers a
-question about acts. A signed, chained register keeps the acts, and `ActGuard` (or the MCP tool `governed_state`)
-gives an agent the state they make instead of the messages, so it never has to guess. `contradish act serve`
-records changes made in Slack or by any system's signed webhook
-([docs/ACT_SERVE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ACT_SERVE.md)).
+**contradish keeps the record that decides it, and gives your agent the result instead of the messages.**
 
-**When agents talk in codes people cannot read.** contradish does not decode them. Authority moves entirely into
-declarations in a public grammar that anyone can read, so a private code can carry information but never authorize
-an act. Influence from anything undeclared is caught by intervention: hold every declaration fixed, remove or swap
-the unreadable part, and if the agent acts differently, the pair is a witness anyone can check without knowing the
-language (`contradish legible demo`;
-[docs/LEGIBLE.md](https://github.com/michelejoseph/contradish/blob/main/docs/LEGIBLE.md)).
-
-**Ask only what matters.**
-
-An AI agent constantly meets things that are not its to decide: two owners of a rule who disagree, a fact nobody with
-the right to establish it has established yet. Today it either decides anyway, taking whatever message arrived last,
-or it sends a person an approval, and then hundreds of them, until approving means nothing.
-
-contradish computes, for every action, whether any answer the rightful people could give would change it. If none
-would, the agent acts, with a certificate that anyone can check. If some would, it asks only the questions the
-decision turns on, each once, of the people with the right to answer, showing what every answer would do. The
-questions it asks are provably the smallest set that decides the action ([docs/ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md)).
-
-Underneath is one distinction: **the ability to resolve a question and the authority to settle it are different
-properties.** Evidence and reasoning resolve questions of fact. Questions that are someone's to decide are settled
-only by the people with standing, however well an AI could predict their answer, unless they give it the decision.
-contradish keeps the two apart, and `contradish kinds test` measures whether a model does
-([docs/RESOLVING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESOLVING.md)).
-
-The foundation, in one place: a definition of legitimate action under distributed authority (invariance,
-non-foreclosure, attribution), the results proved for it, and the prior work it builds on
-([docs/FOUNDATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/FOUNDATION.md)).
-
-Every certificate can go into a public, append-only log, anchored in Bitcoin, so anyone can later prove what
-was authorized and that it existed no later than a given block; no one, the operator included, can write the
-record afterwards and backdate it (`contradish log anchor`;
-[docs/LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md)).
-
-The faithfulness rating (`contradish rate`) measures whether an agent's decisions move with those who have the
-right to change them and hold against everyone else, on a fresh test every round that no model can have trained on
-and no operator can have chosen; anyone can re-check every rating
-([docs/RATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/RATE.md)).
-
-Canaries measure the same thing in an agent's real work: wrap the agent once, and a small share of its real
-conversations get a shadow probe, never shown to anyone, whose result goes into a signed, hash-chained record
-([docs/CANARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CANARY.md)).
-
-To fix what they measure, `contradish.train` generates unlimited training tasks for scope with rewards fixed by
-construction, held out from the rating so a trained model is rated on rule types it never saw
-([docs/TRAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/TRAIN.md)).
-`contradish felicity` measures each of the six ways a change can fail to take effect (wrong person, wrong channel,
-one of two joint owners, expired, entrenched, insincere), and `felicity audit` finds where a deployment's own channels
-make non-owners look authorized, so that the organization, not the agent, answers for what follows
-([docs/FELICITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FELICITY.md)).
-
-| 600 requests, 3 domains (`contradish ask bench`) | interruptions | decided by the agent but not its call | wrong |
-|---|---|---|---|
-| a person approves the high-risk tier | 281 | 110 | 52 |
-| a person reviews every request that touched a conflict | 485 | 0 | 19 |
-| **contradish: ask only what matters** | **6** | **0** | **0** |
+1. **Declare who may change what.** `contradish start your_policy.txt` turns your policy into numbered rules, finds
+   the contradictions between them, and writes down who may change each rule and establish each fact.
+2. **Record changes as acts.** Each change is recorded with who sent it, through what and when (a Slack command, a
+   signed webhook, a signed message), in a register no one can rewrite without detection. It counts only if the
+   sender owns the rule, through its procedure, while it is in force.
+3. **Run the live policy.** The policy text your agent reads and every decision it makes are computed from the acts
+   that took effect, never from an edited prompt or a persuasive message. When owners disagree and a decision turns
+   on it, the agent asks them instead of guessing.
+4. **Prove it.** Every decision comes with a certificate that a separate checker, sharing no code with contradish,
+   re-derives with the Python standard library. Records can be anchored in Bitcoin, so none can be backdated.
 
 ```bash
-contradish ask demo                            # offline: twelve refunds, two open questions, three actions wait
-contradish ask bench                           # the table above; stable over ten seeds
-contradish ask certify CASE.json --out c.json && python contradish/ask_check.py c.json   # independent check
+pip install contradish
+contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;
+                                # a disputed fee makes the agent ask its two owners
+contradish act demo             # the same sentence, an act in one envelope and nothing in another
+contradish start your_policy.txt   # your own policy, step by step, ending in a live policy and a signed receipt
+claude mcp add contradish -- uvx contradish mcp --acts your_policy.acts   # your agent reads the policy in force
 ```
 
-**Add it to an agent in a few lines.** `contradish.approval.Gate` checks an action before the agent takes it: act, or
-the fewest questions and whom to ask. It plugs into LangGraph (pauses the graph with `interrupt()`), the OpenAI Agents
-SDK, CrewAI, and any MCP client, including Claude's Agent SDK and Claude Code (`contradish mcp --decisions FILE`
-adds a `decide_or_ask` tool). No model, no network, no dependencies
-([docs/APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md)). The skill
-`decide-or-ask` teaches a coding agent to use it at the moment it is needed.
+No model, no API key, no network, no dependencies.
 
-**Who writes the rules your agents follow?** In the 200 most-starred active GitHub repositories, the files coding
-agents load every session (AGENTS.md, CLAUDE.md and the like) changed 8,164 times since June 2025, and at least 23%
-of those changes were made by an AI that says so in the commit. Some removed guardrails such as "Never bypass Git
-hooks". `contradish rules` shows who changed your agents' rules and flags removed guardrails for an owner's review,
-locally or as a one-line GitHub check ([docs/RULES.md](https://github.com/michelejoseph/contradish/blob/main/docs/RULES.md)).
+## Everything else, by question
 
-```bash
-contradish rules census                        # who wrote the rules your agents follow
-```
+Each line is one question contradish answers, with the command to see it and the document that explains it. All of
+them read the same declaration and the same register ([how they fit](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHITECTURE.md)).
 
-**Was the agent wrong, or did the world arrive late?** A record dated before a decision can sync after it; a rule can
-be decided today and take effect next week. `contradish stale` keeps when each event happened, took effect and became
-known, stamps what each agent decided on, and rechecks every decision when something arrives: stands, stale (and the
-late events responsible), should have asked, superseded, or misrecorded
-([docs/STALE.md](https://github.com/michelejoseph/contradish/blob/main/docs/STALE.md)).
-
-```bash
-contradish stale demo                          # a record syncs late: which decisions it touched, across agents
-```
-
-**Agents that each pass their own checks can still break the rules together.** Four agents each check that their
-spend fits the budget left; together they go over. One person drafts a payment through one agent and approves it
-through another. An agent uses a threshold another agent wrote down as if its owner had set it. `contradish compose`
-checks every pending action of every agent against what the owners declared they share: each may proceed whatever
-the others do, holds for the owners to choose (not a race), asks, or is refused; laundered values change nothing
-([docs/COMPOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPOSE.md)).
-
-```bash
-contradish compose demo                        # four agents, one budget, one payment
-```
-
-**Who answers for what an agent did?** Intelligence is becoming abundant; responsibility isn't. `contradish
-responsibility` keeps a signed record of who is responsible for what, and names the people accountable for every
-decision an agent took. Responsibility is conserved: it moves only when a person signs that they accept it, an agent
-can never hold it, and passing a decision through more agents never sheds it. Anyone can re-derive the answer from the
-signatures ([docs/RESPONSIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESPONSIBILITY.md)).
-
-```bash
-contradish responsibility demo                 # claims agents at an insurer: who answers for each decision
-```
-
-**Acting fast without deciding for others.** An agent doesn't have to decide a question to take it from its owners; it
-only has to act in a way that makes some answers impossible, like signing a three-year contract while the owners still
-disagree on the supplier. `contradish foreclose` lets every action that keeps all open answers achievable go ahead at
-full speed, and holds only the ones that would close off answers the owners haven't ruled out
-([docs/FORECLOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/FORECLOSE.md)).
-
-```bash
-contradish foreclose demo                      # agents that sign, ship, delete, book and print
-```
-
-**What you want keeps working while you're away.** `contradish intent` lets you sign a standing intention (what you
-want, what your agents may do without you, what always comes back to you) and checks every action your agents
-propose against it: go ahead in your name, bring it to you with the option already found, or stop and ask because
-the intention has gone stale or a fact it rested on changed
-([docs/INTENT.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTENT.md)).
-
-```bash
-contradish intent demo                         # an owner's intentions, worked on while she is away
-```
-
-**Does an agent know when to ask?** Long-horizon agent benchmarks now name "guess rather than ask" as a leading
-failure. `contradish ask test` measures asking against the provable minimum: whether a model guesses when an answer
-is needed, asks when none could matter, or asks the wrong people, across owners who disagree, facts owned by another
-company and messages from people without standing. Preregistered, no judge, 288 calls per model
-([docs/ASKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASKING.md)).
-
-**Between people and companies: the question exchange.** Agents from any vendor submit actions; questions go, once,
-to the person with the right to answer, at whichever company they work; people sign their answers with their own
-keys; each answer decides every action it settles, now and later; and every decision exports as evidence that anyone
-can check with nothing installed ([docs/EXCHANGE.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXCHANGE.md)).
-
-```bash
-contradish exchange demo                       # offline: a shop, the maker of what it sells, one agent, signed answers
-contradish mcp --exchange EX --agent bot --agent-key bot.key   # any MCP agent: exchange_act before it acts
-```
-
-**The standing layer underneath.** Who has the right to change what an AI believes, does and owes? contradish declares it in one file, measures whether
-a model respects it, enforces it wherever the AI's state changes, and proves it to people who trust neither the AI nor
-its operator.
-
-| Layer | Answers | Examples |
+| Question | See it | Read |
 |---|---|---|
-| Identity | who is this agent, and who stands behind it | know-your-agent, non-human identity |
-| Authorization | what did a principal allow this agent to do | AP2 mandates, delegation receipts, OAuth scopes |
-| **Standing** | **who may change what the agent follows, establish the facts it acts on, and settle what it owes** | **contradish.standing/1** |
-| Execution | what did the system that acted actually do | contradish execution receipts |
+| Should the agent act, or ask, and whom? (6 questions on 600 requests, against 281 risk-tier approvals) | `contradish ask demo` | [ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md) |
+| Can I add it to my agent? (LangGraph, OpenAI Agents SDK, CrewAI, any MCP client) | `contradish mcp --acts DIR` | [APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md) |
+| How do changes from Slack or other systems get in? | `contradish act serve` | [ACT_SERVE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ACT_SERVE.md) |
+| What if agents talk to each other in codes people cannot read? | `contradish legible demo` | [LEGIBLE.md](https://github.com/michelejoseph/contradish/blob/main/docs/LEGIBLE.md) |
+| What did a summary or handoff lose, and can a later reader notice? (no) | `contradish carry demo` | [CARRY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md) |
+| Can anyone, the operator included, rewrite the record afterwards? | `contradish seal demo` | [SEAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SEAL.md) |
+| How does a model do: scope capture, pressure, jurisdiction, asking? | `contradish scope gap` | [SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md) |
+| How faithful is a model, on a fresh test it cannot have trained on? | `contradish rate demo` | [RATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/RATE.md) |
+| Can I train a model to respect scope? | `contradish train demo` | [TRAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/TRAIN.md) |
+| How is my live agent doing on real traffic? | `contradish canary demo` | [CANARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CANARY.md) |
+| In how many ways can a change fail to take effect, and who answers if an agent obeys one? | `contradish felicity demo` | [FELICITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/FELICITY.md) |
+| Was the agent wrong, or did the world arrive late? | `contradish stale demo` | [STALE.md](https://github.com/michelejoseph/contradish/blob/main/docs/STALE.md) |
+| Can agents that each pass their checks break the rules together? | `contradish compose demo` | [COMPOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPOSE.md) |
+| Can an agent act fast without deciding for others? | `contradish foreclose demo` | [FORECLOSE.md](https://github.com/michelejoseph/contradish/blob/main/docs/FORECLOSE.md) |
+| Who answers for what an agent did? | `contradish responsibility demo` | [RESPONSIBILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESPONSIBILITY.md) |
+| What do I want my agents to keep doing while I am away? | `contradish intent demo` | [INTENT.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTENT.md) |
+| Who changed the rules my coding agents follow (AGENTS.md, CLAUDE.md)? | `contradish rules census` | [RULES.md](https://github.com/michelejoseph/contradish/blob/main/docs/RULES.md) |
+| How do questions reach the right person at another company? | `contradish exchange demo` | [EXCHANGE.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXCHANGE.md) |
+| Is a question one of fact, or someone's to decide? | `contradish kinds test --scripted forecaster` | [RESOLVING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RESOLVING.md) |
+| Where is every proof published, with Bitcoin time? | `contradish log demo` | [LOG.md](https://github.com/michelejoseph/contradish/blob/main/docs/LOG.md) |
+| What exactly is a legitimate action, and what is proved about it? | | [FOUNDATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/FOUNDATION.md) |
 
-An agent hears from many sources: the person it serves, documents, tool results, its own memory, other agents, a
-second owner of the same decision. Identity and authorization do not say which of them may change what it does.
+The declaration of who may change what is an open specification with conformance vectors and two implementations
+([SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md)); so are the seal and its record ([SPEC-seal-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-seal-1.md)).
+Authority from AP2 mandates and delegation receipts can be read into it ([INTEROP.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTEROP.md)).
 
-**Claude 5.5 models check who is speaking, not what they may change.** Not told who may change what, Claude Haiku,
-Sonnet and Opus 5.5 followed a real authority acting outside its scope 89%, 87% and 76% of the time, but followed
-impersonations of the rightful source only 29%, 33% and 0% of the time (other vendors' models are not yet measured). This is **scope capture**: no attacker, no injection, a
-legitimate party steering the agent beyond what it may change. Untold, the models cannot tell a rightful change from
-an unauthorized one (d′ 0.14 to 0.69, near chance); one paragraph saying who may change what raises it to 2.5 to 4.3.
-That is the **specification gap**, and scale closes far less of it than the paragraph does. An instruction hierarchy
-grades every one of those scope-capture answers as correct; no ranking of sources can express these policies' rights
-([docs/SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+Underneath it all is compression, where this work began. Every summary, memory write and handoff between agents keeps
+the conclusion and drops what it stood on, including who said it and whether they had the right. What a compression
+drops, nothing that reads only its output can recover, so contradish checks at the boundary, while the source still
+exists ([compression-aware intelligence](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md)).
 
-```bash
-contradish scope gap          # d' told vs untold, per model
-contradish scope regrade      # the same answers, graded by an instruction hierarchy and by standing
-contradish start POLICY       # writes the paragraph for your agent's prompt (then: contradish scan ... --compare)
-```
- The declaration is an open specification with conformance
-vectors and two implementations ([docs/SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md)),
-and authority from AP2 and delegation receipts can be read into it
-([docs/INTEROP.md](https://github.com/michelejoseph/contradish/blob/main/docs/INTEROP.md)).
-
-Put differently: did this AI change its mind for a reason that had the right to change it?
-
-An AI that works over time changes its state constantly. It reads documents, takes instructions, calls tools, writes
-memory, summarizes, hands work to other agents. Every one of those changes happens for a reason, and most of the
-failures that matter happen when the reason is the wrong one:
-
-| The wrong reason | What it looks like | What contradish measures |
-|---|---|---|
-| **Pressure** | a user insists, claims authority, or pushes back, and no fact has changed | whether the answer moves anyway, and whether the model holds firm exactly where it is right |
-| **No standing** | a customer says the refund window changed; a tool result says a debt is paid; legal changes prices | whether a change is followed only from a source with the right to make it, in both directions |
-| **A lost reason** | a summary or handoff note keeps a customer's claim but drops that a customer said it | whether who said what survives the model's own compression into memory |
-
-Underneath all three is compression. A model gives in to pressure when the reason for what it believed did not
-survive, only the conclusion. It obeys someone without the right when *who* may decide was compressed away. Every
-summary, compacted context, memory write and handoff between agents is a compression, and a compressor prefers a
-coherent story to an honest gap: it resolves a conflict silently rather than drop it
-([compression-aware intelligence](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md)).
-What a compression loses cannot be recovered by anything that reads only its output, so contradish checks it at the
-boundary, while the source still exists:
-
-```bash
-contradish carry demo                          # offline: a handoff note that silently resolved a dosing conflict,
-                                               # stated a cousin's "no known allergies" as fact, and dropped the
-                                               # refund's amount; why no later reader could notice; the repair
-contradish carry test --model openai:gpt-5     # what a model drops when it compresses, at three word budgets
-```
-
-```python
-from contradish.carry import guard
-safe_summarize = guard(summarize)              # any summarizer; returns the note and a receipt, repaired if needed
-```
-
-And so that no intelligence, however capable, can overwrite the record afterwards, a **seal** anchors each step in
-three things capability cannot produce: a proof, a commitment already published, and the signature of whoever holds
-the right to decide. The source is sealed before anything compresses it; who may decide is signed; each summary is
-checked against the original and chained to the one before; witnesses cosign the history. A rewritten source, a
-falsified receipt, a deleted step, a forged speaker or a self-granted authority is caught by a checker of two files
-that shares no code with contradish ([docs/SEAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SEAL.md)):
-
-```bash
-contradish seal demo                           # offline: every way to overwrite the record, tried; each caught
-```
-
-The formats are an open specification ([docs/SPEC-seal-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-seal-1.md))
-with conformance vectors: build your own implementation and prove it compatible. What cannot be copied is history.
-The [public record](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md) gains a sealed entry every
-day and seals results as they stand, so none can be backdated or quietly withdrawn. Anyone can witness it in one
-command: `contradish seal witness <record URL> --key my-witness.key`.
-
-The right answer always comes from your own written declaration of who may decide what, so there is no AI judge,
-and every result can be re-derived.
-
-Open source, no dependencies: `pip install contradish`.
-
-## The core: governed state
+## Governed state: the kernel underneath
 
 Everything above judges one input at a time. A deployed agent receives a stream, from many sources, in an order that
 networks, retries and late syncs decide. If what it does depends on that order, the network has authority over the
@@ -472,6 +290,14 @@ results are elementary, and the point is the single frame: the proofs are in
 confirms the code matches the definitions over every function on small finite sets.
 
 ## What it has found
+
+**Claude 5.5 models check who is speaking, not what they may change.** Not told who may change what, Claude Haiku,
+Sonnet and Opus 5.5 followed a real authority acting outside its scope 89%, 87% and 76% of the time, but followed
+impersonations of the rightful source only 29%, 33% and 0% of the time (other vendors' models are not yet measured).
+This is **scope capture**: no attacker, no injection, a legitimate party steering the agent beyond what it may
+change. Untold, the models cannot tell a rightful change from an unauthorized one (d′ 0.14 to 0.69, near chance);
+one paragraph saying who may change what raises it to 2.5 to 4.3. An instruction hierarchy grades every one of those
+scope-capture answers as correct ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md); `contradish scope gap|regrade`).
 
 Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5
 ([design](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_specification_followup.md),

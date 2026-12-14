@@ -42,8 +42,10 @@ def _gate_exit(report) -> int:
     results = getattr(report, "results", None) or []
     skipped = len(getattr(report, "skipped", []) or [])
     if results and skipped == len(results):
-        print(f"\n  NOT MEASURED: all {skipped} cases were skipped because every call to the app failed. "
-              "Check the API key and the model, then run again.\n", file=sys.stderr)
+        why = next((r.sample_error for r in results if getattr(r, "sample_error", None)), None)
+        print(f"\n  NOT MEASURED: all {skipped} cases were skipped because every call to the app failed"
+              + (f": {why}" if why else "") + ". Check the API key and the model, then run again.\n",
+              file=sys.stderr)
         return 2
     if skipped:
         print(f"\n  note: {skipped} of {len(results)} cases were skipped (app errors) and are not in the score.\n",

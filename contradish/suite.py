@@ -355,6 +355,7 @@ class Suite:
                 skipped=True,
                 skip_reason="api_errors",
                 n_errors=n_errors,
+                sample_error=(str(sample_error)[:300] if sample_error else None),
                 suggestion=(
                     f"{n_errors}/{len(outputs)} app calls failed during this run "
                     f"(e.g. {sample_error!r}) -- not scored. Fix the underlying "

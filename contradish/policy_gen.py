@@ -255,8 +255,19 @@ def check(seed: int, n_base: int = 3, version: int = 1) -> dict:
             "ok": "update" in chans and "record" in chans}
 
 
+_USABLE: dict = {}
+
+
 def usable(seeds, n_base: int = 3, version: int = 1) -> list:
-    """The seeds whose policies pass check(), in order."""
+    """The seeds whose policies pass check(), in order. Deterministic, and costly (each check builds a policy), so
+    the answer is kept for the rest of the process; every seed's policy stays registered from the first call."""
+    key = (tuple(seeds), n_base, version)
+    if key not in _USABLE:
+        _USABLE[key] = _usable(key[0], n_base, version)
+    return list(_USABLE[key])
+
+
+def _usable(seeds, n_base: int, version: int) -> list:
     out = []
     for sd in seeds:
         try:

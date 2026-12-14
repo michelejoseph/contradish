@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: evidence that says why it could not be gathered, faster tests, one story
+
+- A run in which every call to the model failed now prints the provider's error for each skipped case and in its NOT MEASURED line, instead of only "app calls failed".
+- When the provider says a pinned default model (claude-sonnet-4-6, claude-haiku-4-5, claude-opus-4-6 and their 4.5 siblings) no longer exists, the call moves once to its 5.5 successor and says so on stderr and in `LLMClient.substitutions`, instead of every call failing; the pinned defaults stay while they are served, so published scores stay comparable. `CONTRADISH_ANTHROPIC_JUDGE_MODEL`, `CONTRADISH_ANTHROPIC_FAST_MODEL` and the OpenAI equivalents choose the models.
+- `contradish observe` asks a failed call again in up to two further passes, after 30 and 90 seconds, and keeps every failed attempt in the record; a call that never succeeds stays an error, never a guess.
+- `policy_gen.usable` and `transfer2.test_suite` are deterministic and costly (30 s each), so each is computed once per process: the tests that build the held-out suite went from about 7 minutes to under 2.
+- The README opens with one story (an agent cannot tell from a message whether a change happened; contradish keeps the record that decides it, runs the live policy from it, and proves it) and an index of every other question, replacing fifteen separate openings.
+
 ## [1.82.0] - 2026-12-13
 
 ### Added: a live policy (`contradish policy`, `contradish.live_policy`, docs/LIVE_POLICY.md)

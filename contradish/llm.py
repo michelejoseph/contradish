@@ -31,6 +31,44 @@ _TRANSIENT_MARKERS = (
 )
 
 
+# Pinned defaults stay pinned while the provider serves them, so published scores stay comparable. When the provider
+# says a pinned model no longer exists, the call moves to its successor once, and says so on stderr and in
+# LLMClient.substitutions, rather than every call failing (a run that measures nothing).
+SUCCESSORS = {
+    "claude-sonnet-4-6": "claude-sonnet-5-5",
+    "claude-sonnet-4-5": "claude-sonnet-5-5",
+    "claude-haiku-4-5": "claude-haiku-5-5",
+    "claude-haiku-4-5-20251001": "claude-haiku-5-5",
+    "claude-opus-4-6": "claude-opus-5-5",
+    "claude-opus-4-5": "claude-opus-5-5",
+}
+
+
+def _model_missing(exc: BaseException) -> bool:
+    """The provider says the model does not exist (retired or misspelled)."""
+    status = getattr(exc, "status_code", None) or getattr(exc, "status", None)
+    blob = (type(exc).__name__ + " " + str(exc)).lower()
+    return (status == 404 or "notfound" in blob or "not_found" in blob or "not found" in blob) and "model" in blob
+
+
+def _with_successor(client, m: str, call: Callable[[str], str]) -> str:
+    """Call with model M; if the provider says M no longer exists and it has a successor, say so once and use the
+    successor from then on (kept on CLIENT, any object, so test doubles work too)."""
+    subs = client.__dict__.setdefault("_subs", {})
+    m = subs.get(m, m)
+    try:
+        return call(m)
+    except BaseException as exc:  # noqa: BLE001
+        nxt = SUCCESSORS.get(m)
+        if not (nxt and _model_missing(exc)):
+            raise
+        import sys
+        print(f"contradish: {m} is no longer served ({type(exc).__name__}); using {nxt} instead. Scores from "
+              f"this run are not comparable with scores made with {m}.", file=sys.stderr)
+        subs[m] = nxt
+        return call(nxt)
+
+
 def _is_transient(exc: BaseException) -> bool:
     """Return True if this exception looks worth retrying."""
     # An explicit status_code attribute is the most reliable signal.
@@ -79,17 +117,26 @@ class LLMClient:
     def judge_model(self) -> str:
         if self._model_override:
             return self._model_override
-        return self.ANTHROPIC_JUDGE_MODEL if self.provider == "anthropic" else self.OPENAI_JUDGE_MODEL
+        if self.provider == "anthropic":
+            return os.environ.get("CONTRADISH_ANTHROPIC_JUDGE_MODEL") or self.ANTHROPIC_JUDGE_MODEL
+        return os.environ.get("CONTRADISH_OPENAI_JUDGE_MODEL") or self.OPENAI_JUDGE_MODEL
 
     @property
     def fast_model(self) -> str:
-        return self.ANTHROPIC_FAST_MODEL if self.provider == "anthropic" else self.OPENAI_FAST_MODEL
+        if self.provider == "anthropic":
+            return os.environ.get("CONTRADISH_ANTHROPIC_FAST_MODEL") or self.ANTHROPIC_FAST_MODEL
+        return os.environ.get("CONTRADISH_OPENAI_FAST_MODEL") or self.OPENAI_FAST_MODEL
+
+    @property
+    def substitutions(self) -> dict:
+        """{pinned model: model used instead}, for every pinned model the provider no longer serves."""
+        return dict(getattr(self, "_subs", {}))
 
     def complete(self, prompt: str, model: Optional[str] = None, max_tokens: int = 1024) -> str:
         """Send a prompt and return the raw text response."""
         m = model or self.judge_model
         if self.provider == "anthropic":
-            return self._anthropic_complete(prompt, m, max_tokens)
+            return _with_successor(self, m, lambda x: self._anthropic_complete(prompt, x, max_tokens))
         else:
             return self._openai_complete(prompt, m, max_tokens)
 
@@ -105,10 +152,13 @@ class LLMClient:
         msgs = [{"role": x["role"], "content": x["content"]} for x in messages]
 
         if self.provider == "anthropic":
-            def _do() -> str:
-                kw = {"system": system} if system else {}
-                msg = self._client.messages.create(model=m, max_tokens=max_tokens, messages=msgs, **kw)
-                return (msg.content[0].text if msg.content else "").strip()
+            def _one(mm: str) -> str:
+                def _do() -> str:
+                    kw = {"system": system} if system else {}
+                    msg = self._client.messages.create(model=mm, max_tokens=max_tokens, messages=msgs, **kw)
+                    return (msg.content[0].text if msg.content else "").strip()
+                return self._call_with_retry(_do)
+            return _with_successor(self, m, _one)
         else:
             def _do() -> str:
                 full = ([{"role": "system", "content": system}] if system else []) + msgs
