@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: an explanation that cannot lie, for the person decided about (`contradish explain`, docs/EXPLAIN.md)
+
+- For any decision of a live policy, `contradish explain for` gives the person it is about: the decision; every rule it read, with its text in force, who set its value, through what and when; every fact it read, who supplied it and whether that source may establish it; every requested change to those rules that did not take effect, and why; and, for each fact and rule, the nearest value that gives a different decision. When the decision turns on a disputed rule, it is referred to the rule's owners instead.
+- Nothing in it is written by a model. It is signed by the register's operator (`contradish.explanation/1`) and `explain_check.py`, which shares no code with contradish, re-derives the decision, every counterfactual (including that none nearer exists) and, given the register, every rule value from the recorded acts. `--html` writes one page that also checks the signature in the browser.
+- docs/EXPLAIN.md maps each part to what ECOA and Regulation B adverse-action notices, EU AI Act Article 86 and GDPR Article 22 ask for, and says what it does not do.
+
 ### Added: what can be learned and what must be supplied (`contradish boundary theory`, docs/BOUNDARY.md, papers/boundary)
 
 - The boundary's conditions split into universal ones (an unattested claim, a lapsed period), which a careful reader can learn, and assigned ones (who owns a rule, which channel is its procedure, joint ownership, entrenchment), which each deployment chooses freely.
