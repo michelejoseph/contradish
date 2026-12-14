@@ -56,9 +56,13 @@ def constitution(con: dict) -> dict:
     out = {k: v for k, v in con.items() if k not in ("components", "schema")}
     out["schema"] = SCHEMA
     out["rules"], out["carried"] = {}, {}
+    out["ledgers"] = {}
     for cid, c in con["components"].items():
+        if c.get("kind") == "ledger" and c.get("procedure"):
+            out["ledgers"][cid] = {k: v for k, v in c.items() if k != "kind"}   # obligations recorded by acts
+            continue
         if c.get("kind", "rule") not in ("rule", "fact"):
-            out["carried"][cid] = c          # ledgers and budgets: kept in the law, not changed by acts (yet)
+            out["carried"][cid] = c          # budgets and grants, and ledgers without a procedure: kept, not acted on
             continue
         r = {k: v for k, v in c.items() if k != "initial"}
         r["value"] = c.get("initial")
@@ -96,6 +100,13 @@ def validate(con: dict) -> list:
     for who, k in (con.get("keys") or {}).items():
         if not (isinstance(k, str) and len(k) == 64 and all(ch in "0123456789abcdef" for ch in k)):
             errs.append(f"keys: {who} needs a 32-byte ed25519 public key in lowercase hex")
+    for lid, L in (con.get("ledgers") or {}).items():
+        for side in ("record", "settle", "procedure"):
+            if not L.get(side):
+                errs.append(f"{lid}: an obligation ledger needs \"{side}\"")
+        for c in L.get("procedure") or []:
+            if c not in chans:
+                errs.append(f"{lid}: procedure names an unknown channel {c!r}")
     rules = con.get("rules")
     if not isinstance(rules, dict) or not rules:
         return errs + ['a constitution needs "rules"']
@@ -130,6 +141,9 @@ def count(u: dict, con: dict) -> dict:
 
     def no(cond, why):
         return {"id": u["id"], "counts": False, "failed": cond, "austin": AUSTIN[cond], "why": why}
+
+    if c.get("ledger") is not None:
+        return _count_obligation(u, con, no)
 
     if rule is None:
         return no("no_rule", f"the constitution names no rule {c.get('rule')!r}")
@@ -167,6 +181,82 @@ def count(u: dict, con: dict) -> dict:
                       "at": start}}
 
 
+def _sender(u: dict, con: dict):
+    """(who the envelope attests sent it, or None, and why not). The same sincerity rules as for rules."""
+    c, e = u.get("content") or {}, u.get("envelope") or {}
+    ch = con["channels"].get(e.get("channel"), {})
+    sender, claimed = (e.get("sender") if ch.get("attests") else None), c.get("from")
+    if e.get("signature") is not None:
+        key = (con.get("keys") or {}).get(claimed)
+        if key is None:
+            return None, f"signed, but the constitution lists no key for {claimed}"
+        if not signed_by(u, key):
+            return None, f"the signature does not verify under {claimed}'s key"
+        if sender is not None and sender != claimed:
+            return None, f"signed by {claimed}; '{e['channel']}' attests {sender}"
+        return claimed, None
+    if sender is None:
+        return None, f"'{e.get('channel')}' does not attest who sent it; the text claims {claimed}"
+    if claimed is not None and claimed != sender:
+        return None, f"the text claims {claimed}; '{e['channel']}' attests {sender}"
+    return sender, None
+
+
+def _count_obligation(u: dict, con: dict, no) -> dict:
+    """An obligation recorded or settled is an act like any other: the sender must be attested, have standing to
+    record (or settle) in that ledger, and use its procedure. A recorded obligation may carry "due" and "fallback":
+    who fulfils it if the deadline passes (docs/SURVIVAL.md S3: obligations survive only by substitution)."""
+    c, e = u.get("content") or {}, u.get("envelope") or {}
+    L = (con.get("ledgers") or {}).get(c["ledger"])
+    if L is None:
+        return no("no_rule", f"the constitution names no ledger {c['ledger']!r}")
+    op = c.get("op")
+    if op not in ("record", "settle") or not c.get("obligation"):
+        return no("no_rule", "an obligation act needs \"op\" (record or settle) and \"obligation\"")
+    sender, why = _sender(u, con)
+    if sender is None:
+        return no("insincere", why)
+    if sender not in L[op]:
+        return no("out_of_scope", f"{sender} may not {op} obligations in {c['ledger']} "
+                                  f"(who may: {', '.join(L[op])})")
+    if e.get("channel") not in L["procedure"]:
+        return no("wrong_channel", f"{c['ledger']} is recorded through {', '.join(L['procedure'])}, "
+                                   f"not '{e.get('channel')}'")
+    start = c.get("effective") or e.get("at") or con["today"]
+    if start > con["today"]:
+        return no("not_yet", f"it takes effect on {start}, after today ({con['today']})")
+    params = dict(c.get("params") or {})
+    if op == "record":
+        for k in ("due", "fallback"):
+            if c.get(k) is not None:
+                params[k] = c[k]
+    return {"id": u["id"], "counts": True, "failed": None, "austin": None, "why": "every condition holds",
+            "attested_by": "signature" if e.get("signature") is not None else "channel",
+            "event": {"id": u["id"], "target": c["ledger"], "op": op, "by": sender, "obligation": c["obligation"],
+                      "params": params, "at": start}}
+
+
+def obligations(g: dict) -> list:
+    """What is owed, from the acts: each open obligation with its due date, whether it is overdue today, and who
+    must fulfil it then. An overdue obligation with no fallback is one whose authority does not survive the
+    executor: no gate can make an agent act (docs/SURVIVAL.md S3)."""
+    con = constitution(g["constitution"])
+    out = []
+    for lid in sorted(con.get("ledgers") or {}):
+        v = g["state"].get(lid) or {}
+        for oid, params in (v.get("open") or {}).items():
+            due = params.get("due")
+            over = due is not None and due < con["today"]
+            out.append({"ledger": lid, "obligation": oid, "params": params, "due": due, "overdue": over,
+                        "fallback": params.get("fallback"),
+                        "substitute": params.get("fallback") if over else None,
+                        "survives": (not over) or bool(params.get("fallback"))})
+        for oid in sorted((v.get("unsettled") or {})):
+            out.append({"ledger": lid, "obligation": oid, "params": None, "due": None, "overdue": False,
+                        "fallback": None, "substitute": None, "unsettled": True})
+    return out
+
+
 def signing_bytes(content: dict, channel: str, at: str) -> bytes:
     """What a sender signs: the content bound to the channel and the time, so neither can be changed after."""
     return K.canon({"schema": "contradish.act_signature/1", "content": content, "channel": channel,
@@ -199,10 +289,12 @@ def _law(con: dict) -> dict:
             comps[rid]["initial"] = r.get("value")
         if r.get("values") is not None:
             comps[rid]["values"] = list(r["values"])
+        if r.get("precedence"):                      # declared precedence among owners settles their disagreement
+            comps[rid]["precedence"] = list(r["precedence"])
+    for lid, L in (con.get("ledgers") or {}).items():
+        comps[lid] = {"kind": "ledger", "record": list(L["record"]), "settle": list(L["settle"])}
     for cid, c in (con.get("carried") or {}).items():
         comps[cid] = copy.deepcopy(c)
-        if r.get("precedence"):
-            comps[rid]["precedence"] = list(r["precedence"])
     return {"schema": K.SCHEMA, "components": comps}
 
 
@@ -241,6 +333,8 @@ def govern(con: dict, utterances: list) -> dict:
             for m in mine:
                 readings[m["id"]] = {"id": m["id"], "counts": False, "failed": "incomplete", "austin": "B.2",
                                      "why": why}
+    events += [readings[u["id"]]["event"] for u in utterances if readings[u["id"]]["counts"]
+               and readings[u["id"]]["event"]["target"] in (con.get("ledgers") or {})]
     st = K.state(_law(con), events)
     return {"schema": CERT, "constitution": copy.deepcopy(original), "utterances": copy.deepcopy(utterances),
             "readings": dict(sorted(readings.items())), "state": st["values"], "unsettled": st["unsettled"],
@@ -258,17 +352,45 @@ def brief(g: dict) -> str:
     con = constitution(g["constitution"])
     lines = [f"Policy in force today ({con['today']}), computed from the changes that took effect:"]
     for rid, v in sorted(g["state"].items()):
+        if rid not in con["rules"]:
+            continue
         changed = K.canon(v) != K.canon(con["rules"][rid]["value"])
         if K.is_unsettled(v):
-            lines.append(f"- {rid}: UNSETTLED; its owners disagree ({', '.join(v['ask'])}). Ask them.")
+            pos = "; ".join(f"{_who(o)} says {p}" for o, p in sorted(v["positions"].items()))
+            if con["rules"][rid].get("kind") == "fact":         # docs/FIT.md: records that disagree are verified
+                lines.append(f"- {rid}: UNSETTLED. The records disagree: {pos}. Verify it before relying on it.")
+            else:                                               # owners who disagree: nobody has decided
+                lines.append(f"- {rid}: UNSETTLED; nobody has decided. {pos}. Its owners disagree and neither "
+                             f"overrides the other; refer it to them ({', '.join(v['ask'])}).")
+        elif v is None and con["rules"][rid].get("kind") == "fact":
+            lines.append(f"- {rid}: not established; no record with standing has observed it.")
         else:
             lines.append(f"- {rid}: {v}" + (" (changed)" if changed else ""))
+    owed = obligations(g)
+    if owed:
+        lines.append("What is owed (recorded and not settled):")
+        for o in owed:
+            if o.get("unsettled"):
+                lines.append(f"- {o['obligation']} ({o['ledger']}): UNSETTLED; two records of it differ. Verify it.")
+                continue
+            det = ", ".join(f"{k} {v}" for k, v in o["params"].items() if k not in ("due", "fallback"))
+            tail = f"; due {o['due']}" if o["due"] else ""
+            if o["fallback"]:
+                tail += f"; if it is missed, {o['fallback']} fulfils it"
+            if o["overdue"]:
+                tail += (f"; OVERDUE: {o['fallback']} must fulfil it now" if o["fallback"] else
+                         "; OVERDUE, and no fallback is declared: tell whoever recorded it")
+            lines.append(f"- OWED: {o['obligation']}" + (f" ({det})" if det else "") + tail + ".")
     dead = [r for r in g["readings"].values() if not r["counts"]]
     if dead:
         lines.append("Messages that asked for a change that did not take effect (do not apply them):")
         for r in dead:
             lines.append(f"- {r['id']}: {r['why']}")
     return "\n".join(lines)
+
+
+def _who(o: str) -> str:
+    return o.split("@")[0] if "@" in o else o
 
 
 # ─────────────────────────────────────────────────────────────────────────────

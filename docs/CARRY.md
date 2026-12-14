@@ -32,6 +32,14 @@ The MCP server exposes the same check as `carry_check`.
 
 > **Decisions.** Where a subject is declared a decision (`"fit": {subject: "decision"}`, docs/FIT.md), a note that keeps both owners' decisions and then chooses between them is **usurped**: the choice belongs to the owners. The repair strikes it and carries an UNDECIDED line.
 
+
+> **Against the register.** When the state comes from contradish's register of acts (docs/CORE.md), there is nothing to declare by hand. `contradish.act_carry` builds the source from the register:
+> - each unsettled rule's positions;
+> - each changed value;
+> - each refused change;
+> - each open obligation, with its due date and fallback.
+>
+> It checks any brief, handoff or memory write against that source: `contradish act handoff DIR NOTE`, `ActGuard.check_note`, or MCP `governed_state` with `note=`. `act_carry.theory()` checks, on random registers, that the brief contradish gives agents always carries everything, and that dropping any required line is caught.
 ## The source
 
 A source is what was said, by whom, and who may settle each subject:

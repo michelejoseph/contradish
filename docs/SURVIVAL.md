@@ -104,6 +104,22 @@ Inside the boundary, the executor's intelligence and values still matter. They d
 - **Obligations carried across compression:** the carry check (docs/CARRY.md).
 - **Not supplied:** mediation (the deployment's architecture), the fallback fulfiller, and the ledger. `contradish survive audit` checks that they exist.
 
+## Auditing a real deployment
+
+```
+contradish survive audit --acts DIR --effects effects.json
+```
+
+contradish's register already guarantees most of the conditions:
+- a signed record the agent cannot write (integrity);
+- revocations and lapses read at every decision (freshness);
+- facts attested by their owners (attestation);
+- rules stated over attested acts (observability);
+- escalation when it cannot decide (fail closed);
+- obligations recorded with their due dates and fallbacks (substitution).
+
+`survival.from_register` reads these from the register. Only the deployment knows the agent's effect channels and whether each passes the gate, so those come from `--effects`. Left undeclared, they are reported as a mediation failure, because contradish cannot see what the agent can do.
+
 ## Related work
 
 - The **reference monitor** (Anderson, 1972) is required to be always invoked, tamperproof and verifiable. With the principles of complete mediation and fail-safe defaults (Saltzer and Schroeder, 1975), it anticipates mediation, independence and fail closed.

@@ -75,6 +75,11 @@ class ActGuard:
             return chat(self.messages(messages), *a, **kw)
         return guarded
 
+    def check_note(self, note: str, subjects: list = None) -> dict:
+        """Does a summary, handoff note or memory write carry what the register requires? (contradish.act_carry)"""
+        from contradish import act_carry
+        return act_carry.check(self.certificate(), note, subjects)
+
     def check(self, relied_on: dict) -> dict:
         """RELIED_ON maps governed rules to the values an action used. Returns ok and, for each mismatch, what
         holds and why."""

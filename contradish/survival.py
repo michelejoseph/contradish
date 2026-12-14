@@ -270,6 +270,46 @@ def render_audit(a: dict, name: str = "system") -> str:
     return "\n".join(lines)
 
 
+def from_register(source, effects: dict = None, today: str = None) -> dict:
+    """The deployment description for `audit`, read from contradish's own record (a register directory or a
+    constitution) instead of written by hand. What the register guarantees is filled in from it: a signed record
+    the agent cannot write, revocations and lapses read at every decision, facts attested by their owners, rules
+    stated over attested acts, a gate that escalates when it cannot decide, obligations with their due dates and
+    fallbacks. What only the deployment knows comes from EFFECTS (format contradish.survival/1 for the rest):
+    the agent's effect channels and whether each passes the gate, facts it relies on that the constitution does
+    not govern, and limits on totals. With no EFFECTS, the effect channels are reported as undeclared, which is a
+    mediation failure: contradish cannot see what the agent can do."""
+    import os
+    from contradish import act as A
+    from contradish import act_guard as G
+    effects = effects or {}
+    if isinstance(source, str) and os.path.isdir(source):
+        cert, signed = G.ActGuard(register=source, today=today).certificate(), True
+    else:
+        con = dict(source)
+        if today:
+            con["today"] = today
+        cert, signed = A.certify(con, []), False
+    con = A.constitution(cert["constitution"])
+    law = A.law(cert["constitution"])
+    facts = [{"name": rid, "attested_by": ", ".join(r.get("owners") or ["(nobody)"])}
+             for rid, r in sorted(con["rules"].items()) if r.get("kind") == "fact"]
+    facts += [dict(f, attested_by=f.get("attested_by", "agent")) for f in effects.get("facts", [])]
+    rules = [{"name": rid, "observable": True} for rid, r in sorted(con["rules"].items()) if r.get("kind") != "fact"]
+    rules += effects.get("rules", [])
+    obligations = [{"name": o["obligation"], "monitored": o["due"] is not None, "fallback": o["fallback"]}
+                   for o in A.obligations(cert) if not o.get("unsettled")]
+    obligations += effects.get("obligations", [])
+    channels = effects.get("channels") or [{"name": "the agent's effect channels (not declared)", "gated": False}]
+    return {"channels": channels,
+            "gate": {"inside_executor": bool(effects.get("gate_inside_executor")), "uses_executor_judgment": False,
+                     "ledger": any(c.get("kind") == "budget" for c in law["components"].values()),
+                     "checks_revocation": True, "on_unavailable": effects.get("on_unavailable", "escalate")},
+            "record": {"signed": signed and not effects.get("unsigned"),
+                       "executor_can_write": bool(effects.get("executor_can_write"))},
+            "facts": facts, "rules": rules, "obligations": obligations}
+
+
 def demo() -> list:
     typical = {
         "channels": [{"name": "payments API", "gated": True}, {"name": "shell", "gated": False},

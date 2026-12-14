@@ -180,6 +180,17 @@ def run(results_index: str | None = None) -> dict:
                          "case enumerated",
                          theory_fn, "contradish theory check; contradish survive check"))
 
+    def register_fn():
+        from contradish import act_carry
+        r = act_carry.theory(n=150)
+        return ({k: v for k, v in r.items() if k != "examples"}, r["holds"])
+    claims.append(_claim("register-compression",
+                         "what an agent is told about the register (the brief) always carries what the register "
+                         "requires: owners' positions where they disagree, changed values, refused changes, what is "
+                         "owed with due dates and fallbacks; and a summary that drops any of it is caught",
+                         register_fn, "contradish act handoff SOURCE NOTE; python -c 'from contradish import "
+                         "act_carry; print(act_carry.theory())'"))
+
     def results_fn():
         from contradish import carry_test, jurisdiction_factors, jurisdiction_test
         ver = {"contradish.carry_test/1": carry_test.verify,

@@ -43,7 +43,8 @@ def test_everything_named_exists():
                 assert r.returncode == 0, cmd
     ids = {r["id"] for r in json.load(open(os.path.join(ROOT, "results", "index.json")))["results"]}
     from contradish.trial import run  # noqa: F401  (the trial claims are named below)
-    claims = {"carry-vs-baselines", "seal-tamper", "authority-objects", "theory", "real-model-results-rederive"}
+    claims = {"carry-vs-baselines", "seal-tamper", "authority-objects", "theory", "register-compression",
+              "real-model-results-rederive"}
     for c in C.CAPABILITIES:
         assert set(c["evidence"]["results"]) <= ids
         assert set(c["evidence"]["trial"]) <= claims
