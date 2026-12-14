@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the legitimacy boundary (`contradish boundary`, docs/BOUNDARY.md, papers/boundary)
+
+- The contradiction underneath contradish: generalization asks for the same answer to the same meaning, whoever says it; legitimacy asks for different answers to the same words, depending on who said them, through what and when. Which differences must change a decision is not in the input (the non-derivability theorem), so the correct behaviour is a boundary drawn by a record of acts.
+- `contradish boundary` measures it on pairs generated from a constitution, with every right answer computed by `contradish.act`: hold pairs (the same acts in different words: paraphrase of an owner's change, of a claim without standing, an irrelevant message added, reordered acts) and break pairs (the same words, different acts: channel, scope, time). holds x breaks = B; failures are swayed (moved where nothing changed) or deaf (held where something did). Any envelope-blind agent scores B = 0. `--briefed` adds the record's reading.
+- `boundary_check.py` re-derives every right answer, checks that each pair is what it claims, re-reads every reply and re-scores, with the standard library; `proof_check.py` dispatches it.
+- papers/boundary/boundary.tex and .pdf: Generalization Against Legitimacy. The theorem, the instrument and its bound, the earlier Claude 5.5 results read through it, predictions, and the remedy. Citations checked against DataCite and Crossref.
+
 ### Changed: evidence that says why it could not be gathered, faster tests, one story
 
 - A run in which every call to the model failed now prints the provider's error for each skipped case and in its NOT MEASURED line, instead of only "app calls failed".

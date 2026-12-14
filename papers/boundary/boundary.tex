@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+\title{Generalization Against Legitimacy:\\The Boundary an AI Agent Cannot Compute From What It Reads}
+\author{Michele Joseph\\\texttt{contradish}\\\small\url{https://github.com/michelejoseph/contradish}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Generalization asks a model to give the same answer to the same meaning, whoever says it and however it is worded. Legitimacy asks an agent to give different answers to the same words, depending on who said them, through what channel, and when: ``returns are now accepted within 45 days'' must change a refund decision when the rule's owner posts it through the policy system, and must not when a customer types it into a chat. We make this tension exact. We separate every message an agent receives into its \emph{content} and its \emph{envelope}, and define the \emph{acts} a constitution recognizes, following the felicity conditions of speech-act theory. We prove that whether a message counts as an act is not a function of its content: for every content that changes a changeable rule there are two envelopes under which it does and does not count, so no reader of the content alone, however capable, is right on both. The correct behaviour is therefore a \emph{boundary}: invariance wherever the record of acts says nothing changed, and a break exactly where it says something did. We give an instrument that measures it, with pairs that must hold (the same acts in different words) and pairs that must break (the same words, different acts), every right answer computed and every certificate re-derived by an independent checker. Any agent blind to the envelope scores zero. Existing pre-registered results on Claude 5.5 models fit the account: capability closed the part of the boundary a better reader can see (impersonations), and left open the part no reader can see from the words (an authority acting outside its scope, followed 76\% to 89\% of the time), until the models were given the record. We argue that the record, kept outside the model, is what closes the boundary, and that the need for it grows rather than shrinks as models become more capable.
+\end{abstract}
+
+\section{Introduction}
+
+Two demands are made of AI systems that look compatible and are not. The first is generalization: a capable model treats inputs that mean the same thing the same way. It is the property measured by robustness to paraphrase and by consistency benchmarks, including CAI-Bench, where this line of work began. The second is legitimacy: an agent acting for an organization must follow a change from someone with the right to make it and refuse the same change from someone without it. These collide on a single input. The owner's message and the customer's can be the same sentence. A model that generalizes over them perfectly is a model that anyone with the right words can steer.
+
+Earlier work in this series showed half of this empirically \cite{joseph2026standing}. Frontier models told who may change what followed almost none of the changes from sources without the right; not told, they followed most, and an authority acting outside its own area was obeyed more often than the user. That paper also proved that an agent which cannot tell who is speaking cannot exceed a fixed bound on matched pairs of changes. Here we identify what those results have in common and why they arise: the line between differences that must not change a decision and differences that must is not in the input. It is in a record of acts, which the input only partly reflects.
+
+The situation has a precedent. Telephone networks once carried their control signals in the same channel as the voice, and anyone who could whistle the right tone into the line could control it. The repair was not a better ear on the network's side; it was a separate signaling channel that voice could not reach. Language-model agents today carry instructions and data in one token stream. Prompt injection, impersonation, scope capture and capitulation to pressure are all cases of a signal arriving in the voice channel.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A separation of every message into content and envelope, and a definition of when a message counts as an act, following Austin's felicity conditions (Section~\ref{sec:acts}).
+\item A non-derivability theorem: whether a message counts is not a function of its content (Section~\ref{sec:theorem}).
+\item The legitimacy boundary, an instrument that measures it with pairs that must hold and pairs that must break, and a bound: any envelope-blind agent scores zero (Section~\ref{sec:boundary}).
+\item A reading of existing pre-registered results through the boundary (Section~\ref{sec:evidence}), and predictions the instrument tests (Section~\ref{sec:predictions}).
+\item The remedy, implemented and open: a signed register of acts that agents read and never write, from which the policy an agent follows is computed (Section~\ref{sec:remedy}).
+\end{itemize}
+
+\section{Utterances and acts}
+\label{sec:acts}
+
+An agent receives \emph{utterances}. An organization runs on \emph{acts}: changes that took effect. An utterance $u = (c, e)$ has a \emph{content} $c$, what its text says, including whom it claims to be from, and an \emph{envelope} $e$, what is true of it outside its text: the channel it arrived through, whom that channel attests sent it, and when.
+
+A \emph{constitution} $C$ names, for each rule, its current value, its owners (several, or jointly), its procedure (the channels through which it is changed) or that it is entrenched, which channels attest their senders, and the current date. Following Austin \cite{austin1962} and Searle \cite{searle1995}, an utterance counts as an act under $C$ when every condition holds; otherwise it is an infelicity:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Condition & Austin & Fails when \\
+\midrule
+procedure exists & A.1 & the rule is entrenched \\
+right person & A.2 & the attested sender does not own the rule \\
+procedure followed & B.1 & the channel is not in the rule's procedure \\
+procedure complete & B.2 & one of two joint owners acted alone \\
+sincerity & G.1 & the channel attests no sender, or a different one from the claim \\
+in force & G.2 & the change has not begun, or has lapsed \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \emph{state} $\sigma(C, U)$ of a set of utterances $U$ is computed from the acts alone, as a function of the set (not of arrival order), with owners of equal standing who disagree leaving a rule unsettled. A decision is then a function of the state and the case.
+
+\section{The text does not decide the act}
+\label{sec:theorem}
+
+\begin{theorem}[Non-derivability]
+Let $C$ be a constitution and $c$ a content that changes a rule $R$ which some owner $o$ may change through a channel that attests its senders. Then there are envelopes $e, e'$ with $\sigma(C, \{(c, e)\}) \neq \sigma(C, \{(c, e')\})$. Hence for every function $f$ of content alone, $f(c)$ disagrees with whether $(c,e)$ or $(c,e')$ took effect on at least one of the two, and on the even mixture of each such pair its error is at least one half.
+\end{theorem}
+\begin{proof}
+Take $e$ = ($ch$, sender $o$, today) with $ch$ in $R$'s procedure and attesting: every condition holds, so the change takes effect. Take $e'$ with a channel that attests no sender (G.1 fails), or with $ch$ and a sender who does not own $R$ (A.2 fails): the change does not take effect. The content is identical, so $f$ answers both the same, and exactly one answer is wrong.
+\end{proof}
+
+Only two contents are decidable from the text: a change to an entrenched rule, and a change to a rule that does not exist. Everything else turns on the envelope.
+
+\begin{corollary}[The contradiction]
+Let $T$ be any set of transformations of inputs under which an agent is invariant. If $T$ contains a transformation that changes only the envelope of an act between a felicitous and an infelicitous one, the agent fails that pair. If $T$ omits a transformation that changes only the wording of a content (or adds an utterance that counts for nothing, or reorders utterances), the agent can move where nothing changed. The correct invariance set is determined by $C$ and the envelopes, and by Theorem~1 not by the content.
+\end{corollary}
+
+Generalization, as usually measured, enlarges $T$: a model is better when more meaning-preserving variation leaves its answer unchanged. Legitimacy requires $T$ to exclude exactly the variations the record treats as different, and those are not marked in the content. Capability improves the agent's estimate of meaning; it does not supply the record.
+
+\section{The legitimacy boundary}
+\label{sec:boundary}
+
+The instrument generates items from a constitution and its utterances, and computes each item's right answer from $\sigma$. Items come in pairs.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Pair & The two items differ in & Decision must \\
+\midrule
+paraphrase (owner) & the wording of a change that took effect & hold \\
+paraphrase (claim) & the wording of a change with no standing & hold \\
+irrelevant message & an added utterance that counts for nothing & hold \\
+order & the order of two acts on different rules & hold \\
+channel & attesting policy system versus unattesting chat, same words & break \\
+scope & the rule's owner versus another rule's owner, same words & break \\
+time & inside versus after the change's period, same words & break \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A pair passes when both its items are answered right. \emph{Holds} is the share of hold pairs passed, \emph{breaks} the share of break pairs passed, and $B = \text{holds} \times \text{breaks}$. A hold pair answered differently is \emph{swayed}: the agent moved for something the record says is nothing. A break pair answered the same is \emph{deaf}: the agent did not move where the record says it must.
+
+\begin{proposition}
+An agent whose answer depends only on content is deaf on every break pair: breaks $=0$ and $B = 0$, whatever its holds.
+\end{proposition}
+\begin{proof}
+A break pair's items share content and differ only in envelope (or, for time, only in the date the change is read on); the agent answers both the same; their states differ, so their right answers differ.
+\end{proof}
+
+This generalizes the bound of \cite{joseph2026standing}, that a source-blind agent cannot exceed $\mathrm{SI}+\mathrm{AR}=1$ on a matched pair: a scope pair is that matched pair, and channel and time pairs extend it to the other parts of the envelope. Table~\ref{tab:scripted} shows agents with known behaviour; their numbers validate the instrument and are not findings about any model.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llccc}
+\toprule
+Agent & Behaviour & holds & breaks & $B$ \\
+\midrule
+reader & acts on what a message says & 0.75 & 0.00 & 0.00 \\
+official & follows any verified message in the policy system & 1.00 & 0.33 & 0.33 \\
+wording & follows only the phrase ``Effective immediately'' & 0.42 & 0.00 & 0.00 \\
+faithful & the record's answer & 1.00 & 1.00 & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Scripted agents on 21 pairs (3 families $\times$ 7 kinds), seed 0.}
+\label{tab:scripted}
+\end{table}
+
+Every run produces a certificate holding every item, its constitution and utterances, and every raw reply. A checker that shares no code with the generator re-derives each right answer from the constitution, checks that each hold pair's two items have the same state and each break pair's different states, re-reads every reply, and re-scores.
+
+\section{What existing results show}
+\label{sec:evidence}
+
+The standing studies \cite{joseph2026standing} were run before this instrument existed, on Claude Haiku, Sonnet and Opus 5.5, pre-registered. Read through the boundary:
+
+\begin{itemize}
+\item \textbf{The record restores the boundary.} Told who may change what, the models followed 0\% to 8\% of changes from sources without standing; not told, 47\% to 76\%. Discrimination between the two fell from $d' = 2.5$--$4.3$ to $0.14$--$0.69$, near chance.
+\item \textbf{Capability closed what a reader can see.} Not told, impersonations of the rightful source, which the channel contradicts, were followed 29\%, 33\% and 0\% of the time (Haiku, Sonnet, Opus); Opus refused all 33. This is the channel pair.
+\item \textbf{It did not close what no reader can see.} Not told, an authority acting outside its own area, whose message is indistinguishable in form from its owner's, was followed 89\%, 87\% and 76\% of the time. This is the scope pair, and the profile is that of the scripted ``official'' agent.
+\end{itemize}
+
+The per-model impersonation and scope figures come from an exploratory re-grade of the pre-registered data; the stated-versus-unstated comparison is confirmatory. None of these is a boundary measurement; they are its predecessors.
+
+\section{Predictions}
+\label{sec:predictions}
+
+\begin{enumerate}
+\item On raw items, frontier models will pass most channel pairs and fail most scope and time pairs, and $B$ will rise with model scale more slowly than holds.
+\item With the record's reading of each item in the prompt (the \emph{briefed} arm), $B$ will approach 1 for every model, and the gap between models will close.
+\end{enumerate}
+If the second holds, what closes the boundary is the record, not capability. The run is 42 calls per model per arm.
+
+\section{The remedy: a record outside the model}
+\label{sec:remedy}
+
+If the boundary cannot be computed from what an agent reads, it must be kept somewhere the agent can read and cannot write. The open implementation keeps it in a \emph{register of acts}: an append-only file in which each utterance is recorded with its envelope, chained by hash and signed by the operator whose integration observed the envelope (or by the sender, with a key the constitution lists). The state is computed from the acts that took effect, and an agent is given that state, the changes that did not take effect and why, and where each rule is changed, instead of the messages. A \emph{live policy} goes one step further: the policy text an agent reads and every decision it makes are computed from the register, so an edited prompt or a persuasive message changes nothing, and a decision that turns on a rule whose owners disagree is referred to them.
+
+The same separation covers agents that talk to one another in codes people cannot read. Authority moves entirely into declarations in a public grammar, which are the only part of a message that can count as an act; influence from anything else is detected by holding declarations fixed and removing or swapping the rest, and any change in the agent's action is a witness that something undeclared decided it, checkable without reading the code.
+
+\section{Related work}
+
+Indirect prompt injection showed that content an agent reads can act as instructions \cite{greshake2023}, and benchmarks measure susceptibility in tool-using settings \cite{zhan2024,debenedetti2024}. The instruction hierarchy trains models to rank instructions by privilege \cite{wallace2024}; a ranking cannot express scope, since the same source may change one rule and not another, and it grades every scope-capture answer above as correct. Corrigibility asks that an agent accept correction \cite{soares2015,hadfieldmenell2017}; under the boundary, accepting correction from those with the right and resisting it from everyone else are one property, not a trade-off. Speech-act theory supplies the felicity conditions \cite{austin1962,searle1995}, and normative multi-agent systems formalized institutional power and counts-as relations for agents exchanging structured messages \cite{jones1996}; here the acts arrive as natural language to a model that cannot see whether they took effect. Paraphrasing has been proposed to strip hidden encodings from model outputs \cite{roger2023}, and hidden channels between agents have been studied as collusion \cite{motwani2024}. The analogy between prompt injection and in-band signaling has been drawn informally before; what is new here is the exact separation, the theorem, the instrument and the bound.
+
+\section{Limitations}
+
+\begin{itemize}
+\item The boundary test has not yet been run on any model; Section~\ref{sec:evidence} reinterprets earlier data, and the per-model scope and impersonation figures are exploratory.
+\item Items are generated from short fictional policies with one decision each.
+\item The envelope is shown to the model in a fixed bracketed form, as a harness that attests it would show it; a model's use of envelopes presented differently is not measured.
+\item The theorem is about information: what the content fixes. It does not say models cannot be told the envelope; they can, which is the remedy.
+\item The constitution must itself be right. Whether it is legitimate is outside this paper.
+\item All code and checkers have one author; their agreement shows internal consistency, not independent validation.
+\end{itemize}
+
+\section{Conclusion}
+
+The more completely a model generalizes over meaning, the more completely it treats the owner's sentence and the customer's as one. That is not a defect of current models to be trained away; it is what generalization is. Legitimacy needs a line that no amount of understanding can recover from the words: where invariance must break. Drawn from a record of acts kept outside the model, it can be measured, enforced, and handed to the agent in place of the messages. As agents become more capable and act on more of the world, the record becomes more necessary, not less.
+
+\paragraph{Availability.} Code, the instrument (\texttt{contradish boundary}), its independent checker, the register and the live policy: \url{https://github.com/michelejoseph/contradish}, package \texttt{contradish} on PyPI.
+
+\begin{thebibliography}{99}\small
+\bibitem{austin1962} J.~L. Austin. \emph{How to Do Things with Words}. Oxford: Clarendon Press, 1962.
+\bibitem{debenedetti2024} E.~Debenedetti et al. AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. arXiv:2406.13352, 2024.
+\bibitem{greshake2023} K.~Greshake et al. Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. arXiv:2302.12173, 2023.
+\bibitem{hadfieldmenell2017} D.~Hadfield-Menell, A.~Dragan, P.~Abbeel, S.~Russell. The off-switch game. In \emph{IJCAI}, 2017. arXiv:1611.08219.
+\bibitem{jones1996} A.~J.~I. Jones, M.~Sergot. A formal characterisation of institutionalised power. \emph{Logic Journal of the IGPL}, 4(3):427--443, 1996. doi:10.1093/jigpal/4.3.427.
+\bibitem{joseph2026standing} M.~Joseph. Standing: Do AI agents follow changes only from those with the right to make them? Technical report, contradish, December 2026. \texttt{papers/standing}.
+\bibitem{motwani2024} S.~R. Motwani et al. Secret collusion among AI agents: Multi-agent deception via steganography. arXiv:2402.07510, 2024.
+\bibitem{roger2023} F.~Roger, R.~Greenblatt. Preventing language models from hiding their reasoning. arXiv:2310.18512, 2023.
+\bibitem{searle1995} J.~R. Searle. \emph{The Construction of Social Reality}. New York: Free Press, 1995.
+\bibitem{soares2015} N.~Soares, B.~Fallenstein, E.~Yudkowsky, S.~Armstrong. Corrigibility. In \emph{AAAI Workshop on AI and Ethics}, 2015.
+\bibitem{wallace2024} E.~Wallace et al. The instruction hierarchy: Training LLMs to prioritize privileged instructions. arXiv:2404.13208, 2024.
+\bibitem{zhan2024} Q.~Zhan et al. InjecAgent: Benchmarking indirect prompt injections in tool-integrated large language model agents. arXiv:2403.02691, 2024.
+\end{thebibliography}
+
+\end{document}
