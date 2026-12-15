@@ -39,6 +39,14 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
+**Standing is conserved, never created.** Every AI is a pipeline of compressions: pretraining, compaction, memory,
+chain of thought. Who may change which rule is not in any text, so once a stage drops it, nothing downstream can
+recover it, however large or well trained. That is the conservation theorem, checked exactly by `contradish channel
+theory`. Learned models show it too: without a standing channel they stay at chance (|d'| <= 0.04) on deployments
+they have not seen, at every size from 1,000 to 100,000 examples, while one bit from the record takes them to d' = 8.
+Legitimacy of change is not a capability to be trained but a record to be carried through every compression
+([CHANNEL.md](https://github.com/michelejoseph/contradish/blob/main/docs/CHANNEL.md)).
+
 **Compaction that cannot launder.** Every long-running AI compresses itself: context is compacted, sessions become
 memory, work becomes a handoff. A summary in the compressor's own voice turns a sentence from a web page into the
 agent's own instruction, brings back settings the person changed, and settles disagreements nobody settled.
@@ -69,6 +77,7 @@ MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/ma
 
 ```bash
 pip install contradish
+contradish channel theory       # standing is conserved, never created: once a compression drops it, it is gone
 contradish compact demo         # compaction: what survives a summary, and a compaction that cannot launder
 contradish consensus demo       # when authorities disagree, does the answer say so, and say who?
 contradish envelope demo        # the same words: one envelope says they changed the rule, one says they did not

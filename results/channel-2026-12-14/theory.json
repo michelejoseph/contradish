@@ -1,0 +1,10 @@
+{
+ "pipelines": 300,
+ "depth": 5,
+ "a_no_stage_creates_standing": true,
+ "b_after_a_drop_assigned_info_is_zero": true,
+ "b_max_assigned_info_after_drop_bits": 1e-15,
+ "b_text_and_envelope_carry_no_assigned_info": true,
+ "c_one_bit_restores": true,
+ "H_Y_bits": 0.503258
+}
