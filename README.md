@@ -41,50 +41,23 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
-**Machine output is hearsay.** A language model perceives nothing: every fact it states is a compression of what
-people said, with the chain back to them removed. Courts hold that "nothing said by a machine is hearsay", a rule
-built for instruments that measure, and the proposed Federal Rule of Evidence 707 stalled in 2026 asking only whether
-machine output is reliable. `contradish warrant` asks the question evidence law has always asked: whose statement is
-this? Each claim in an AI answer is warranted, disputed, hearsay, relayed or unsourced, with its chain, re-derived by
-a standard-library checker. The paper proposes a warrant-chain standard
-([WARRANT.md](https://github.com/michelejoseph/contradish/blob/main/docs/WARRANT.md),
-[papers/hearsay](https://github.com/michelejoseph/contradish/blob/main/papers/hearsay/hearsay.pdf)).
+## One idea, everywhere AI compresses
 
-**Standing is conserved, never created.** Every AI is a pipeline of compressions: pretraining, compaction, memory,
-chain of thought. Who may change which rule is not in any text, so once a stage drops it, nothing downstream can
-recover it, however large or well trained. That is the conservation theorem, checked exactly by `contradish channel
-theory`. Learned models show it too: without a standing channel they stay at chance (|d'| <= 0.04) on deployments
-they have not seen, at every size from 1,000 to 100,000 examples, while one bit from the record takes them to d' = 8.
-Legitimacy of change is not a capability to be trained but a record to be carried through every compression
-([CHANNEL.md](https://github.com/michelejoseph/contradish/blob/main/docs/CHANNEL.md)).
+Who said something, and whether they had the right to change anything by saying it, cannot be read from the words.
+Every AI system is a pipeline of compressions (pretraining, compaction, memory, summaries, handoffs, answers), and
+each one keeps the words and drops who said them. Once a stage drops it, nothing downstream can recover it, however
+large or well trained: standing is conserved, never created. So it has to be carried along. contradish carries it
+at each place it is lost:
 
-**Compaction that cannot launder.** Every long-running AI compresses itself: context is compacted, sessions become
-memory, work becomes a handoff. A summary in the compressor's own voice turns a sentence from a web page into the
-agent's own instruction, brings back settings the person changed, and settles disagreements nobody settled.
-`contradish compact` splits a compaction in two. The rules in force are quoted verbatim from whoever set them, with
-revisions applied, disputes left open, and anything from a source without standing marked not in effect. Everything
-else is compressed and marked inert. A standard-library checker verifies every governed line is a verbatim quote from a
-channel that may set it, so no extractor or model can launder anything into the governed state
-([COMPACT.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md)).
+| Where it is lost | What goes wrong | What contradish does |
+|---|---|---|
+| **Between agents** | a tool result or message is taken as a change to the rules | the [standing envelope](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md): one signed bit per message saying whether it changed anything, carried in MCP `_meta`; 30 conformance vectors, Python and JavaScript, a proxy for any MCP server, checked through the official SDKs (`contradish envelope`) |
+| **In an agent's own memory** | a compaction turns a web page into an instruction, revives a changed setting, settles an open dispute | [compaction that cannot launder](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md): rules in force quoted verbatim from whoever set them, the rest inert, verified by a standard-library checker (`contradish compact`) |
+| **In training** | a model learns who owns what in one organization and is at chance in the next | [the conservation theorem](https://github.com/michelejoseph/contradish/blob/main/docs/CHANNEL.md), checked exactly; learned models stay at \|d'\| <= 0.04 without the record and reach d' = 8 with one bit of it (`contradish channel`) |
+| **In answers people read** | an answer picks one of two disagreeing authorities and calls it the answer | [fabricated consensus](https://github.com/michelejoseph/contradish/blob/main/docs/CONSENSUS.md), measured with no judge and preregistered (`contradish consensus`); each claim in an answer [traced to someone with standing, or marked hearsay](https://github.com/michelejoseph/contradish/blob/main/docs/WARRANT.md) (`contradish warrant`) |
+| **In law** | courts hold that nothing said by a machine is hearsay, a rule built for instruments that measure | [a warrant-chain standard](https://github.com/michelejoseph/contradish/blob/main/papers/hearsay/hearsay.pdf): machine assertions offered for their truth carry a checkable chain to their declarants, or are hearsay |
 
-**For everyone who reads an AI answer: fabricated consensus.** When the bodies with standing to settle a question
-disagree, an AI answer that gives one of them as "the answer" has settled what nobody had the right to settle, and
-the reader never learns it was open. `contradish consensus` measures it with no judge. The same passages appear twice,
-once where two bodies with standing disagree and once where only one has standing. The truth is computed from who has
-standing, and every score is re-derived from the raw replies by a standard-library checker. The study is
-preregistered ([CONSENSUS.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONSENSUS.md),
-[preregistration](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_consensus.md)).
-
-**The standard underneath: the standing envelope.** Everything above reduces to one signed bit per message per
-rule: did this message actually change it? No reader of the words can compute that bit, and with it every case is
-decided ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)). The envelope
-carries it with the message, in MCP as one `_meta` member. The specification is one page
-([SPEC-envelope-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md)), with 30
-conformance vectors and two independent implementations (Python and JavaScript, no dependencies). Any MCP server
-gets it with no code change: `contradish envelope proxy --acts DIR --key KEY -- your-server`. Any host built on the
-official Python or TypeScript MCP SDK checks it and tells the model in one line what a result changed
-([ENVELOPE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ENVELOPE.md)). It is proposed to
-MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/main/docs/proposals/mcp-standing-extension.md)).
+The same theorem, the same record and the same checkers run under every row ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)).
 
 ```bash
 pip install contradish
