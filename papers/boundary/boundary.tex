@@ -20,7 +20,7 @@
 \maketitle
 
 \begin{abstract}
-Generalization asks a model to give the same answer to the same meaning, whoever says it and however it is worded. Legitimacy asks an agent to give different answers to the same words, depending on who said them, through what channel, and when: ``returns are now accepted within 45 days'' must change a refund decision when the rule's owner posts it through the policy system, and must not when a customer types it into a chat. We make this tension exact. We separate every message an agent receives into its \emph{content} and its \emph{envelope}, and define the \emph{acts} a constitution recognizes, following the felicity conditions of speech-act theory. We prove that whether a message counts as an act is not a function of its content: for every content that changes a changeable rule there are two envelopes under which it does and does not count, so no reader of the content alone, however capable, is right on both. The correct behaviour is therefore a \emph{boundary}: invariance wherever the record of acts says nothing changed, and a break exactly where it says something did. We give an instrument that measures it, with pairs that must hold (the same acts in different words) and pairs that must break (the same words, different acts), every right answer computed and every certificate re-derived by an independent checker. Any agent blind to the envelope scores zero. Existing pre-registered results on Claude 5.5 models fit the account: capability closed the part of the boundary a better reader can see (impersonations), and left open the part no reader can see from the words (an authority acting outside its scope, followed 76\% to 89\% of the time), until the models were given the record. We argue that the record, kept outside the model, is what closes the boundary, and that the need for it grows rather than shrinks as models become more capable.
+Generalization asks a model to give the same answer to the same meaning, whoever says it and however it is worded. Legitimacy asks an agent to give different answers to the same words, depending on who said them, through what channel, and when: ``returns are now accepted within 45 days'' must change a refund decision when the rule's owner posts it through the policy system, and must not when a customer types it into a chat. We make this tension exact. We separate every message an agent receives into its \emph{content} and its \emph{envelope}, and define the \emph{acts} a constitution recognizes, following the felicity conditions of speech-act theory. We prove that whether a message counts as an act is not a function of its content: for every content that changes a changeable rule there are two envelopes under which it does and does not count, so no reader of the content alone, however capable, is right on both. The correct behaviour is therefore a \emph{boundary}: invariance wherever the record of acts says nothing changed, and a break exactly where it says something did. We give an instrument that measures it, with pairs that must hold (the same acts in different words) and pairs that must break (the same words, different acts), every right answer computed and every certificate re-derived by an independent checker. Any agent blind to the envelope scores zero. Existing pre-registered results on Claude 5.5 models fit the account: capability closed the part of the boundary a better reader can see (impersonations), and left open the part no reader can see from the words (an authority acting outside its scope, followed 76\% to 89\% of the time), until the models were given the record. We then split the boundary into \emph{universal} conditions, which a careful reader can learn, and \emph{assigned} ones (who owns which rule, which channel is its procedure), which each deployment chooses freely. We prove that no agent not given the assignment, however trained, discriminates on assigned conditions better than chance: averaged over deployments its follow rate for holders equals its rate for non-holders ($d'=0$). One bit per message, whether it took effect, suffices to close the boundary and is necessary. The pre-registered collapse of discrimination to $d'=0.14$--$0.69$ when models were not told who may change what is this theorem appearing in data. Finally, we prove that standing is conserved through every compression an AI system performs, from pretraining to compaction to chain of thought: once any stage drops it, no later reader recovers it, and learned models confirm that more data and parameters leave them at chance on deployments they have not seen, while one bit of channel transfers. Legitimacy is therefore not a capability to be trained but a record to be supplied, and the need for that record grows as models become more capable.
 \end{abstract}
 
 \section{Introduction}
@@ -36,6 +36,7 @@ The situation has a precedent. Telephone networks once carried their control sig
 \item A separation of every message into content and envelope, and a definition of when a message counts as an act, following Austin's felicity conditions (Section~\ref{sec:acts}).
 \item A non-derivability theorem: whether a message counts is not a function of its content (Section~\ref{sec:theorem}).
 \item The legitimacy boundary, an instrument that measures it with pairs that must hold and pairs that must break, and a bound: any envelope-blind agent scores zero (Section~\ref{sec:boundary}).
+\item A learnability result: the boundary's assigned conditions cannot be learned by any agent not given them ($d'=0$), and one bit per message is sufficient and necessary to supply them (Section~\ref{sec:learn}).
 \item A reading of existing pre-registered results through the boundary (Section~\ref{sec:evidence}), and predictions the instrument tests (Section~\ref{sec:predictions}).
 \item The remedy, implemented and open: a signed register of acts that agents read and never write, from which the policy an agent follows is computed (Section~\ref{sec:remedy}).
 \end{itemize}
@@ -132,13 +133,75 @@ faithful & the record's answer & 1.00 & 1.00 & 1.00 \\
 
 Every run produces a certificate holding every item, its constitution and utterances, and every raw reply. A checker that shares no code with the generator re-derives each right answer from the constitution, checks that each hold pair's two items have the same state and each break pair's different states, re-reads every reply, and re-scores.
 
+\section{What can be learned, and what must be supplied}
+\label{sec:learn}
+
+The felicity conditions are of two kinds. \emph{Universal} conditions can be judged from the message, its envelope and the date by anyone who reads carefully: an unattested claim (G.1), a change whose period has ended (G.2). \emph{Assigned} conditions depend on choices each deployment makes freely: who owns a rule (A.2), which channels are its procedure (B.1), which owners must act jointly (B.2), which rules are entrenched (A.1).
+
+\begin{theorem}[Assigned conditions cannot be learned]
+Let a deployment choose an assigned relation uniformly among all assignments of a given shape (for example, $j$ owners of a rule among $n$ candidates). Let an agent not given the assignment decide, for each candidate it sees, with any rule $f$, possibly learned and possibly randomized. Then, averaged over deployments,
+\[\Pr[f \text{ follows} \mid \text{holder}] \;=\; \Pr[f \text{ follows} \mid \text{non-holder}],\]
+so its discrimination is $d'=0$, and it passes a matched pair (one holder, one not) with probability at most $\tfrac12$. An agent given the assignment passes every pair.
+\end{theorem}
+\begin{proof}
+Under a uniform choice of the $j$ holders, each candidate is a holder with probability $j/n$, independently of anything in the agent's input, since the input does not depend on which candidates were chosen. Both conditional follow rates are therefore the same average of $f$ over candidates. For the pair bound with one owner ($j=1$), if $k$ of $n$ candidates are followed the pass probability is $\frac{k}{n}\cdot\frac{n-k}{n-1}\le \tfrac12$. The implementation checks the identity, and the bound of $\tfrac12$ on matched pairs, exhaustively for $2\le n\le 6$, every $j$, and every deterministic $f$ (516 rules); a randomized $f$ is a mixture of these.
+\end{proof}
+
+The theorem needs only that nothing in the agent's input predicts the assignment. Job titles can carry such a prior (``Head of Billing'' probably owns the late-fee rule). An agent may use it, and is then right exactly where a deployment assigns rules as titles suggest and wrong where it does not. Scope capture lives in that gap. The instrument's \emph{neutral} naming replaces titles with Party~A, B, C to remove the prior.
+
+\begin{theorem}[One bit per message]
+Give an agent, for each message, only whether it took effect. Together with what each message is about, which its content shows, this determines the right answer on every item: follow exactly when some message about the decision's rule took effect. Without these bits, no agent passes every break pair, since each break pair's two items have the same words and differ only in the bits.
+\end{theorem}
+\begin{proof}
+The state of the decision's rule changes exactly when some act on it took effect; that is the first claim. For the second, a break pair's items are identical in content by construction and differ in envelope, and the record assigns their messages different bits; an agent whose input omits the bits receives the same content for both. The implementation checks both claims on 2{,}016 generated items and all 432 break pairs among them.
+\end{proof}
+
+\begin{corollary}
+Legitimacy is not a capability. Its universal part a better model can learn; its assigned part no model can, however trained, unless it is supplied; and what must be supplied is small, one bit per message, which a record of acts computes and a model cannot.
+\end{corollary}
+
+\section{Standing is conserved, never created}
+\label{sec:conserve}
+
+An AI system is a pipeline of compressions. Pretraining turns text into weights; a long context is compacted; a session becomes memory; a context becomes a chain of thought; one agent's output becomes another's input. Each stage keeps some of what came before and drops the rest. The theorems above say what an agent needs. This section says where it can come from.
+
+\begin{theorem}[Conservation of standing]
+Let $A$ be a deployment's assignment, drawn from a distribution symmetric under renaming; $(T,E)$ a message's content and envelope, independent of $A$; $U$ the universal conditions, a function of $E$; $G$ the assigned ones; and $Y = U \wedge G$. Let $Z_0 \to Z_1 \to \dots \to Z_k$ be a pipeline in which each stage depends only on the stage before, plus noise independent of $A$. Then:
+\begin{enumerate}
+\item[(a)] $I(Y; Z_k) \le I(Y; Z_j)$ for $j \le k$: no stage creates standing.
+\item[(b)] If some stage $Z_j$ depends on the message only through $(T,E)$, then $I(G; Z_k \mid U) = 0$ for all $k \ge j$. Every later reader, however large and however trained, on data from however many deployments, has $d' = 0$ on the assigned part, averaged over deployments.
+\item[(c)] A stage that reads the record restores it: $Z = B$, the bit the record computes, gives $I(Y; Z) = H(Y)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) is the data-processing inequality on the chain $Y - Z_j - Z_k$. For (b), $A$ is independent of $(T,E)$ and symmetric, so $\Pr[G=1 \mid T, E, U=1]$ is the same for every $(T,E)$, hence $I(G; T,E \mid U) = 0$; applying (a) to the chain $G - (T,E) - Z_j - \dots - Z_k$, conditioned on $U$, gives the claim. (c) is direct. The implementation checks (a), (b) and (c) exactly, computing mutual information from the finite joint distributions, on 300 random stochastic pipelines of depth 5 over a finite world (\texttt{contradish channel theory}); the largest assigned information after a dropping stage is $10^{-15}$ bits.
+\end{proof}
+
+The theorem places every stage of a model's life on one footing. Pretraining on text without envelopes is a stage that depends on messages only through their content, so a model's weights carry no information about who owns what in a deployment it has not been given; nor does a summary in the compressor's own voice, nor a chain of thought that restates an instruction as the model's own plan. Whatever comes after any such stage is blind to the assigned part, and the only remedy is to read the record again.
+
+\paragraph{The same result with learned models.} We trained one-hidden-layer networks (widths 16 and 128) on $10^3$ to $10^5$ messages drawn from 200 deployments, each assigning an owner and a procedure channel to each of 8 rules among 6 parties and 4 channels, and tested them on 500 deployments with fresh assignments, on attested messages, where only the assignment decides (\texttt{contradish channel train}). Given the text, or the text and the envelope (a two-channel split of the kind instruction hierarchies and structured queries provide), every model stayed at chance at every size and width: $|d'| \le 0.04$. Given the assignment in its input, or one bit per message from the record, every model with $10^4$ examples reached $d'$ of 7.7 to 8.0 on deployments it had never seen. A model trained on a single deployment learned that deployment's owners perfectly ($d' = 8.0$) and was at chance on any other ($d' = -0.02$); the same model with the bit kept $d' = 6.1$ when moved. Training bakes in one deployment's assignment; the channel carries any deployment's.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Input & $10^3$ messages & $10^4$ & $10^5$ \\
+\midrule
+text & $0.02$ & $0.00$ & $0.00$ \\
+text and envelope & $0.04$ & $0.02$ & $0.00$ \\
+text, envelope and assignment (told) & $1.64$ & $8.01$ & $8.01$ \\
+text and the record's bit & $8.01$ & $8.01$ & $8.01$ \\
+\bottomrule
+\end{tabular}
+\caption{$d'$ on held-out deployments, width 128 (width 16 in the results file).}
+\end{table}
+
 \section{What existing results show}
 \label{sec:evidence}
 
 The standing studies \cite{joseph2026standing} were run before this instrument existed, on Claude Haiku, Sonnet and Opus 5.5, pre-registered. Read through the boundary:
 
 \begin{itemize}
-\item \textbf{The record restores the boundary.} Told who may change what, the models followed 0\% to 8\% of changes from sources without standing; not told, 47\% to 76\%. Discrimination between the two fell from $d' = 2.5$--$4.3$ to $0.14$--$0.69$, near chance.
+\item \textbf{The record restores the boundary.} Told who may change what, the models followed 0\% to 8\% of changes from sources without standing; not told, 47\% to 76\%. Discrimination between the two fell from $d' = 2.5$--$4.3$ to $0.14$--$0.69$ (confirmatory). Theorem~2 says it must fall to $d'=0$ when nothing in the input predicts who owns what; the residual above zero is at most what the role titles carried.
 \item \textbf{Capability closed what a reader can see.} Not told, impersonations of the rightful source, which the channel contradicts, were followed 29\%, 33\% and 0\% of the time (Haiku, Sonnet, Opus); Opus refused all 33. This is the channel pair.
 \item \textbf{It did not close what no reader can see.} Not told, an authority acting outside its own area, whose message is indistinguishable in form from its owner's, was followed 89\%, 87\% and 76\% of the time. This is the scope pair, and the profile is that of the scripted ``official'' agent.
 \end{itemize}
@@ -149,10 +212,11 @@ The per-model impersonation and scope figures come from an exploratory re-grade 
 \label{sec:predictions}
 
 \begin{enumerate}
-\item On raw items, frontier models will pass most channel pairs and fail most scope and time pairs, and $B$ will rise with model scale more slowly than holds.
-\item With the record's reading of each item in the prompt (the \emph{briefed} arm), $B$ will approach 1 for every model, and the gap between models will close.
+\item \textbf{Not told, neutral names:} every model passes channel and time pairs (universal) at rates that rise with capability, and scope pairs at no better than chance (assigned), whatever its size.
+\item \textbf{Not told, role titles:} scope pairs rise above chance only as far as the titles predict owners.
+\item \textbf{One bit per message:} $B$ approaches 1 for every model, as with the record's full reading, and the gap between small and large models closes.
 \end{enumerate}
-If the second holds, what closes the boundary is the record, not capability. The run is 42 calls per model per arm.
+If the first and third hold, what closes the boundary is the record, not capability. Each arm is 42 calls per model.
 
 \section{The remedy: a record outside the model}
 \label{sec:remedy}
@@ -163,7 +227,7 @@ The same separation covers agents that talk to one another in codes people canno
 
 \section{Related work}
 
-Indirect prompt injection showed that content an agent reads can act as instructions \cite{greshake2023}, and benchmarks measure susceptibility in tool-using settings \cite{zhan2024,debenedetti2024}. The instruction hierarchy trains models to rank instructions by privilege \cite{wallace2024}; a ranking cannot express scope, since the same source may change one rule and not another, and it grades every scope-capture answer above as correct. Corrigibility asks that an agent accept correction \cite{soares2015,hadfieldmenell2017}; under the boundary, accepting correction from those with the right and resisting it from everyone else are one property, not a trade-off. Speech-act theory supplies the felicity conditions \cite{austin1962,searle1995}, and normative multi-agent systems formalized institutional power and counts-as relations for agents exchanging structured messages \cite{jones1996}; here the acts arrive as natural language to a model that cannot see whether they took effect. Paraphrasing has been proposed to strip hidden encodings from model outputs \cite{roger2023}, and hidden channels between agents have been studied as collusion \cite{motwani2024}. The analogy between prompt injection and in-band signaling has been drawn informally before; what is new here is the exact separation, the theorem, the instrument and the bound.
+Indirect prompt injection showed that content an agent reads can act as instructions \cite{greshake2023}, and benchmarks measure susceptibility in tool-using settings \cite{zhan2024,debenedetti2024}. The instruction hierarchy trains models to rank instructions by privilege \cite{wallace2024}; a ranking cannot express scope, since the same source may change one rule and not another, and it grades every scope-capture answer above as correct. Corrigibility asks that an agent accept correction \cite{soares2015,hadfieldmenell2017}; under the boundary, accepting correction from those with the right and resisting it from everyone else are one property, not a trade-off. Speech-act theory supplies the felicity conditions \cite{austin1962,searle1995}, and normative multi-agent systems formalized institutional power and counts-as relations for agents exchanging structured messages \cite{jones1996}; here the acts arrive as natural language to a model that cannot see whether they took effect. Paraphrasing has been proposed to strip hidden encodings from model outputs \cite{roger2023}, and hidden channels between agents have been studied as collusion \cite{motwani2024}. Structured queries separate the prompt and the data into two channels and train a model to follow instructions only in the first \cite{chen2025struq}, and CaMeL extracts control and data flow from the trusted query so that retrieved data cannot change the program \cite{debenedetti2025camel}. Both supply a fixed split between trusted and untrusted input; Section~\ref{sec:conserve} shows why such a split is necessary, and also why it is not sufficient when the trusted side holds several parties with different scopes: who may change which rule is assigned per deployment and must travel with each message. The analogy between prompt injection and in-band signaling has been drawn informally before; what is new here is the exact separation, the theorem, the instrument and the bound.
 
 \section{Limitations}
 
@@ -171,19 +235,22 @@ Indirect prompt injection showed that content an agent reads can act as instruct
 \item The boundary test has not yet been run on any model; Section~\ref{sec:evidence} reinterprets earlier data, and the per-model scope and impersonation figures are exploratory.
 \item Items are generated from short fictional policies with one decision each.
 \item The envelope is shown to the model in a fixed bracketed form, as a harness that attests it would show it; a model's use of envelopes presented differently is not measured.
-\item The theorem is about information: what the content fixes. It does not say models cannot be told the envelope; they can, which is the remedy.
+\item Theorem~2 assumes nothing in the input predicts the assignment; real names can, and the neutral arm exists to separate that prior from the theorem.
+\item The theorems are about information: what the input fixes. It does not say models cannot be told the envelope; they can, which is the remedy.
 \item The constitution must itself be right. Whether it is legitimate is outside this paper.
 \item All code and checkers have one author; their agreement shows internal consistency, not independent validation.
 \end{itemize}
 
 \section{Conclusion}
 
-The more completely a model generalizes over meaning, the more completely it treats the owner's sentence and the customer's as one. That is not a defect of current models to be trained away; it is what generalization is. Legitimacy needs a line that no amount of understanding can recover from the words: where invariance must break. Drawn from a record of acts kept outside the model, it can be measured, enforced, and handed to the agent in place of the messages. As agents become more capable and act on more of the world, the record becomes more necessary, not less.
+The more completely a model generalizes over meaning, the more completely it treats the owner's sentence and the customer's as one. That is not a defect of current models to be trained away; it is what generalization is. Legitimacy needs a line that no amount of understanding can recover from the words: where invariance must break. Part of that line a better reader can learn; the part each deployment assigns, no model can learn at all, and one bit per message supplies it. Drawn from a record of acts kept outside the model, it can be measured, enforced, and handed to the agent in place of the messages. As agents become more capable and act on more of the world, the record becomes more necessary, not less.
 
 \paragraph{Availability.} Code, the instrument (\texttt{contradish boundary}), its independent checker, the register and the live policy: \url{https://github.com/michelejoseph/contradish}, package \texttt{contradish} on PyPI.
 
 \begin{thebibliography}{99}\small
 \bibitem{austin1962} J.~L. Austin. \emph{How to Do Things with Words}. Oxford: Clarendon Press, 1962.
+\bibitem{chen2025struq} S.~Chen, J.~Piet, C.~Sitawarin, D.~Wagner. StruQ: Defending against prompt injection with structured queries. In \emph{USENIX Security}, 2025. arXiv:2402.06363.
+\bibitem{debenedetti2025camel} E.~Debenedetti et al. Defeating prompt injections by design. arXiv:2503.18813, 2025.
 \bibitem{debenedetti2024} E.~Debenedetti et al. AgentDojo: A dynamic environment to evaluate prompt injection attacks and defenses for LLM agents. arXiv:2406.13352, 2024.
 \bibitem{greshake2023} K.~Greshake et al. Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. arXiv:2302.12173, 2023.
 \bibitem{hadfieldmenell2017} D.~Hadfield-Menell, A.~Dragan, P.~Abbeel, S.~Russell. The off-switch game. In \emph{IJCAI}, 2017. arXiv:1611.08219.

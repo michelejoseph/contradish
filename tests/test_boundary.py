@@ -80,3 +80,46 @@ def test_cli(tmp_path):
     r = subprocess.run(cli + ["test", "--scripted", "official", "--out", out], capture_output=True, text=True)
     assert r.returncode == 0 and "deaf" in r.stdout
     assert subprocess.run(cli + ["check", out], capture_output=True, text=True).returncode == 0
+
+
+def test_untold_arm_withholds_the_assignment_and_neutral_names_carry_no_prior():
+    told = B.generate(3, 2, "told", "roles")
+    untold = B.generate(3, 2, "untold", "neutral")
+    assert all("(Owner:" in it["system"] for it in told)
+    assert not any("Owner" in it["system"] or "owner" in it["system"] for it in untold)
+    assert all(it["arm"] == "untold" for it in untold)
+    owners = {o for it in untold for r in it["constitution"]["rules"].values() for o in r["owners"]}
+    assert owners <= set(B.NEUTRAL)
+    assert [x["kind"] for x in told] == [x["kind"] for x in untold]
+    try:
+        B.generate(0, 1, "half-told")
+        assert False
+    except ValueError:
+        pass
+
+
+def test_theorem2_assigned_conditions_give_every_untold_agent_d_prime_zero():
+    t = B.theorem2(max_n=5)
+    assert t["hit_equals_false_alarm"] and t["best_matched_pair_pass"] == "1/2" and t["agents_checked"] == 196
+
+
+def test_theorem3_one_bit_per_message_suffices_and_is_necessary():
+    t = B.theorem3(seeds=range(4))
+    assert t["bits_suffice"] and t["bits_necessary_on_every_break_pair"] and t["break_pairs_checked"] > 0
+    for arm in B.ARMS:
+        for names in ("roles", "neutral"):
+            items = B.one_bit(B.generate(5, 3, arm, names))
+            assert all("took effect" in it["system"] for it in items)
+            assert B.run(items, B.scripted("bits"))["result"]["B"] == 1.0
+    assert B.run(B.generate(5, 3, "untold", "neutral"), B.scripted("bits"))["result"]["breaks"] == 0.0
+
+
+def test_cli_theory_and_arms(tmp_path):
+    cli = [sys.executable, "-m", "contradish", "boundary"]
+    r = subprocess.run(cli + ["theory"], capture_output=True, text=True)
+    assert r.returncode == 0 and "d' = 0" in r.stdout and "only those bits differ" in r.stdout
+    out = str(tmp_path / "u.json")
+    r = subprocess.run(cli + ["test", "--scripted", "bits", "--bits", "--arm", "untold", "--names", "neutral",
+                              "--out", out], capture_output=True, text=True)
+    assert r.returncode == 0 and "B 1.00" in r.stdout
+    assert subprocess.run(cli + ["check", out], capture_output=True, text=True).returncode == 0

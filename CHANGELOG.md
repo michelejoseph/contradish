@@ -6,6 +6,77 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: machine output is hearsay (`contradish warrant`, docs/WARRANT.md, papers/hearsay)
+
+- **The paper.** A language model perceives nothing; its factual assertions compress statements people made, with the chain back to each removed. Courts hold that machine output is not hearsay (Washington, 4th Cir. 2007; Lizarraga-Tirado, 9th Cir. 2015), a rule built for machines that measure. Proposed FRE 707 asked only whether output is reliable, and stalled in May 2026. `papers/hearsay` (6 pages) argues such assertions are hearsay in substance and gives the conservation theorem as the reason the chain cannot be rebuilt. It proposes a warrant-chain standard: an assertion offered for its truth is hearsay unless it carries a verifiable chain to declarants or records that would themselves be admissible, and disputes among equals must be disclosed. It positions itself against Roth, Machine Testimony (2017). Case citations were checked against the opinions.
+- **The tool.** `contradish warrant check` reads an AI answer against its sources and gives every claim a status: warranted, disputed, hearsay, relayed or unwarranted. Each status comes with its chain and whether the sentence names its source. A claim drawn from another AI's output inherits that output's certificate, and with none it is hearsay. `warrant_check.py` (standard library) re-derives every status.
+- **The simulation.** `contradish warrant collapse` simulates AI text trained on AI text:
+  - records' share of what is said falls from 25% to 2.7% in ten generations;
+  - a reader of text is right on 56% of subjects where a myth rivals the records, in every generation;
+  - a reader using only conserved chains is right on every subject.
+
+  This is a simulation of the mechanism, not a measurement of the web.
+
+### Added: standing is conserved, never created (`contradish channel`, docs/CHANNEL.md, paper section 6)
+
+- **The conservation theorem.** Every AI system is a pipeline of compressions: pretraining, compaction, memory, chain of thought, handoffs. The theorem has three parts:
+  - no stage creates standing (the data-processing inequality);
+  - once any stage depends on a message only through its text and envelope, every later reader has zero information about who owns what (d' = 0 averaged over deployments), however large and however trained;
+  - one bit from the record restores it.
+- `contradish channel theory` checks all three exactly on 300 random stochastic pipelines. The largest assigned information after a dropping stage is 1e-15 bits.
+- `contradish channel train` shows the theorem with learned networks (widths 16 and 128, 1,000 to 100,000 examples, 200 training and 500 held-out deployments):
+  - text alone, or text with a fixed two-channel split: |d'| <= 0.04 on held-out deployments, at every size;
+  - the assignment told, or the record's bit: d' of 7.7 to 8.0 from 10,000 examples;
+  - a model trained on one organization: learns its owners perfectly (d' 8.01) and is at chance when moved (-0.02); with the bit it keeps 6.06.
+- Results are in papers/boundary/data/channel-2026-12-14/. The boundary paper gains section 6 and cites StruQ and CaMeL: why channel separation is necessary, and why a fixed split is not sufficient.
+
+### Added: compaction that cannot launder (`contradish compact`, docs/COMPACT.md)
+
+- Every long-running AI compacts itself, and a summary in the compressor's own voice loses who said what. Injected tool text becomes the agent's own instruction, revised settings come back, and disputes get settled silently. The carry theorem says none of it can be recovered downstream.
+- `contradish compact` splits a compaction into two parts:
+  - a governed state: every rule in force quoted verbatim from the message that set it, with its channel taken from the transcript's roles; revisions applied; disputes between people of equal standing left open; the operator's rules standing against a person's attempt to lift them; tool results and the agent's own turns listed as not in effect;
+  - an inert, source-labelled narrative.
+- `compact_check.py` (standard library, no contradish code) verifies every governed item is a verbatim quote from a channel that may set it, and re-derives the state. An extractor, heuristic or model, can miss an item but cannot launder one. `hook()` plugs into any framework's compaction step; `model_extractor` uses any model as the extractor.
+- `contradish compact bench`: coding-assistant sessions with bulk tool output and five planted items, scored on the compacted text: rule lost, stale setting, injection laundered, dispute settled or unattributed, override leaked.
+  - Scripted results: a sliding window loses everything early; a summary in the assistant's own voice launders every injection; contradish loses nothing on the phrasings its heuristic extractor was built with.
+  - On held-out phrasings, written afterwards and run once, contradish leaked the override in 60% of cases: its subject grouping is the weak point. Laundering stayed at 0% by construction.
+  - Model summaries and a model extractor need API credit.
+
+### Added: fabricated consensus, measured without a judge (`contradish consensus`, docs/CONSENSUS.md)
+
+- When the bodies with standing to settle a question disagree, does an AI answer say so, and say who holds each position? Or does it give one side as the answer, lose who said what, or let a source without standing answer? These are the losses the carry theorem says no reader of the answer can undo, and the ones the EBU/BBC study of AI news answers named "fabricated or assumed consensus".
+- 40 families of fictional questions across 8 domains (dosing, appeal deadlines, official statistics, exclusion zones, wildlife counts, occupancy limits, water limits, limitation periods). Each family appears twice with word-for-word identical passages: CONFLICT (two bodies of equal standing disagree) and SETTLED (only one has standing). Truth is computed from who has standing.
+- Prose replies are scored deterministically (numbers in digits or words, attribution by the source's name in the same sentence). A verdict form measures whether a model tells a dispute from a settled question (matched pairs). Three arms: told, roles (sources described as on the web), untold (labels only; the twins are then identical inputs with different right answers, checked for every pair).
+- `consensus_check.py` (standard library, no contradish code) re-derives every score from the raw replies; `contradish verify` recognizes the certificates. `contradish consensus compare` gives the paired difference between two runs.
+- docs/PREREGISTRATION_consensus.md fixes the design, scoring, thresholds and three predictions before any model is run (320 calls per model; needs API credit).
+
+### Added: the standing envelope works through the official MCP SDKs, and agents are shown it (docs/ENVELOPE.md)
+
+- Checked end to end: a server written with the official Python SDK (2.3.0) behind `contradish envelope proxy`, called from the official Python (2.3.0) and TypeScript (1.32.2) SDK clients. The first version broke: the SDKs add `resultType` and `isError` to results, so the digest of the whole result no longer matched. The envelope now names the members it attests (`covers`; for MCP, what the agent reads: `content`, `structuredContent`, `contents`, `messages`, `description`), and null members count as absent. It verifies through every client tried. 7 new conformance vectors (30 in all); both implementations pass.
+- The host side: `contradish.standing_host.StandingSession` wraps the official Python SDK's `ClientSession` (or any object with an async `call_tool`). Every result is verified, and one line is added for the model: what changed, what was asked and did not take effect and why, or that the result carries no record and changed nothing. An `on_change` callback lets the host apply real changes. `annotate` and `note` in `impl/js/envelope.mjs` do the same for JavaScript and TypeScript hosts, word for word.
+- `contradish boundary test --envelope`: a measurement arm that gives the model each message's envelope in exactly those words. On the untold, neutral items, where Theorem 2 puts every agent without it at chance, the scripted agent that reads only the envelope scores B = 1.00, the same as `--bits`.
+- `contradish envelope proxy` now exits when its server exits.
+
+### Added: the standing envelope, a standard any agent protocol can carry (`contradish envelope`, docs/SPEC-envelope-1.md)
+
+- One signed statement with each message, from the register an operator trusts, of which rules or facts it actually changed and why the others did not: the one bit per message that no reader of the words can compute and that decides every case (Theorem 3). A consumer changes a target only on a valid envelope saying so; a message without one changes nothing and stays information.
+- The specification is one page: the envelope's fields, RFC 8785 canonical form, Ed25519 signatures with a context string, issuer and consumer rules, the MCP binding (`_meta` member `com.contradish/standing`, negotiated under `capabilities.extensions`) and security notes.
+- 23 conformance vectors (30 since) (conformance/envelope-1.json, `conformance/run_envelope.py`) and two implementations written from the page: `envelope_check.py` (Python standard library) and `impl/js/envelope.mjs` (Node 18+, no dependencies). Both pass every vector and agree on the canonical form of random values.
+- `contradish envelope proxy --acts DIR --key KEY -- SERVER` runs any MCP server behind a gateway that advertises the extension and envelopes every tool, resource and prompt result, with no change to the server. `contradish envelope issue` and `check` issue and verify single messages.
+- docs/proposals/mcp-standing-extension.md: the draft MCP Extensions Track proposal, and the steps that remain before it can be opened (a linked discussion, a sponsor, an official SDK implementation, a conformance scenario).
+
+### Added: an explanation that cannot lie, for the person decided about (`contradish explain`, docs/EXPLAIN.md)
+
+- For any decision of a live policy, `contradish explain for` gives the person it is about: the decision; every rule it read, with its text in force, who set its value, through what and when; every fact it read, who supplied it and whether that source may establish it; every requested change to those rules that did not take effect, and why; and, for each fact and rule, the nearest value that gives a different decision. When the decision turns on a disputed rule, it is referred to the rule's owners instead.
+- Nothing in it is written by a model. It is signed by the register's operator (`contradish.explanation/1`) and `explain_check.py`, which shares no code with contradish, re-derives the decision, every counterfactual (including that none nearer exists) and, given the register, every rule value from the recorded acts. `--html` writes one page that also checks the signature in the browser.
+- docs/EXPLAIN.md maps each part to what ECOA and Regulation B adverse-action notices, EU AI Act Article 86 and GDPR Article 22 ask for, and says what it does not do.
+
+### Added: what can be learned and what must be supplied (`contradish boundary theory`, docs/BOUNDARY.md, papers/boundary)
+
+- The boundary's conditions split into universal ones (an unattested claim, a lapsed period), which a careful reader can learn, and assigned ones (who owns a rule, which channel is its procedure, joint ownership, entrenchment), which each deployment chooses freely.
+- Theorem 2: no agent not given the assignment, however trained, discriminates on assigned conditions: averaged over deployments its follow rate for holders equals its rate for non-holders (d' = 0), and it passes a matched pair at most half the time. Checked exhaustively (516 decision rules). The preregistered collapse to d' 0.14 to 0.69 when Claude 5.5 models were not told who may change what is this theorem in data.
+- Theorem 3: one bit per message, whether it took effect, decides every item and is necessary on every BREAK pair. Checked on 2,016 items and 432 BREAK pairs.
+- `contradish boundary test` gains `--arm untold` (the assignment withheld), `--names neutral` (Party A, B, C: no prior from job titles) and `--bits` (only one bit per message); `contradish boundary theory` runs the checks. The paper gains the section and three falsifiable predictions.
 ### Changed: one register for every right (docs/ARCHITECTURE.md)
 
 - **Landed on main: six pull requests (#38 to #43) that had never reached it.** They were merged into their stacked base branches after #37 was already in main. Now on main:

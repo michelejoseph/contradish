@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+
+\title{Machine Output Is Hearsay:\\Compression, Warrant, and the Evidence Law of Language Models}
+\author{Michele Joseph\\\texttt{contradish}\\\small\url{https://github.com/michelejoseph/contradish}}
+\date{December 2026. Draft for comment.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Federal courts hold that ``nothing said by a machine is hearsay'': a statement must be a person's, and a machine is not a person. The rule was built for instruments that perceive the world themselves, such as a chromatograph or a GPS receiver. A language model perceives nothing. Its factual assertions are functions of statements people made, in its training data and in its context, compressed with the chain back to each of them removed. We argue that this makes a language model's factual assertion hearsay in substance, and usually hearsay within hearsay whose declarants cannot be identified. We give an information-theoretic reason that the chain cannot be rebuilt after the fact: no compression creates warrant, and once a stage drops it, nothing downstream recovers it. The proposed Federal Rule of Evidence 707 asked whether machine output is reliable. It stalled in 2026, we suggest because reliability is the wrong question for these machines. The right question is the one the hearsay rule has always asked: whose statement is this, and can it be traced to someone who had the standing to make it? We propose a warrant-chain standard. A compressing machine's factual assertion, offered for its truth, is treated as hearsay unless it carries a verifiable chain to declarants or records that would themselves be admissible. We show the standard can be computed and independently checked with open software. Beyond the courtroom, the same mechanism governs a knowledge commons in which AI text increasingly trains AI. Records drown in what is said about them, and only conserved warrant keeps them findable.
+\end{abstract}
+
+\section{Introduction}
+
+A party offers a paragraph written by a language model: a dosage, a date, the size of a clinical trial. The paragraph is fluent, consistent and confident. Is it evidence of the facts it states?
+
+Current doctrine answers by asking what kind of thing produced it. If a person, the hearsay rule applies. If a machine, courts have held that the output is not a ``statement'' at all and is to be tested for authenticity and reliability instead \cite{washington,lizarraga}. In 2025 the Advisory Committee on Evidence Rules published a proposed Rule 707, which would subject machine-generated evidence offered without an expert to the reliability standard of Rule 702 \cite{fre707}. The rule proved divisive, and in May 2026 the Committee decided not to advance it \cite{bloomberg707}.
+
+We suggest the difficulty is not one of drafting. It is a mismatch between the question the rule asks, \emph{is the machine reliable?}, and what a language model is. A language model does not observe the world. It compresses what people have said about it. What its output carries, and what it loses, are facts about compression, and the law already has a centuries-old doctrine for what is lost when a statement is passed along without the person who made it: the hearsay rule.
+
+\section{The hearsay rule is a rule about warrant}
+
+Under the Federal Rules, a \emph{statement} is ``a person's oral assertion, written assertion, or nonverbal conduct, if the person intended it as an assertion''; the \emph{declarant} is the person who made it; and \emph{hearsay} is a statement the declarant does not make while testifying, offered to prove the truth of the matter asserted \cite{fre801}. Hearsay is excluded unless an exception applies \cite{fre802}. When a statement is relayed through another, each link must independently satisfy an exception \cite{fre805}.
+
+The reason is not that relayed statements tend to be false. It is that the trier of fact cannot test them. The Advisory Committee's introduction to Article VIII names the factors by which testimony is weighed (perception, memory and narration) and the conditions under which they can be examined: oath, presence and cross-examination \cite{acnote}. Morgan's classic account calls these the hearsay dangers \cite{morgan1948}. The rule's insight is that the worth of a statement cannot be judged from its content alone. It depends on who made it, from what knowledge, and with what responsibility for it, and that information lives outside the words.
+
+The exceptions are, in this light, channels the law trusts to carry warrant intact. A record of a regularly conducted activity, made at or near the time by someone with knowledge, kept in the course of that activity \cite{fre8036}, and a public record setting out an office's activities or matters observed under a legal duty \cite{fre8038} are admitted because the conditions of their making stand in for the missing declarant. The exceptions do not judge content. They certify provenance.
+
+\section{Two kinds of machines}
+
+Courts have held that machine output is not hearsay because a machine is not a declarant. In \emph{United States v. Washington}, raw data from laboratory instruments were held not to be statements of the technicians who ran them; the court reasoned that only the machine, not the technicians, could supply the chemical facts, and that ``nothing said by a machine is hearsay'' \cite{washington}. In \emph{United States v. Lizarraga-Tirado}, a tack placed by Google Earth from typed coordinates was held not to be hearsay, joining other circuits that hold machine statements are not hearsay, while noting that markings added by a person to a map would be \cite{lizarraga}. Concerns about such machines go to authentication and reliability \cite{fre9019}.
+
+The reasoning of these cases depends on a fact about the machines involved: they \emph{measure}. A chromatograph transduces a blood sample, and a satellite image depicts a scene. No person's assertion stands behind the output. There is no declarant to cross-examine, because no person made the assertion.
+
+A language model is a different kind of machine. Call it a \emph{compressing} machine. It perceived nothing about the dosage of a drug or the size of a trial. Every factual assertion it makes is a function of assertions people made, in the documents it was trained on and in the sources placed in its context. When it says a trial enrolled 1,240 participants, there was a declarant: whoever recorded the enrollment. The model has relayed that person's assertion while removing every trace of who made it. Applying \emph{Washington} to such a machine inverts the case's rationale. There, only the machine could supply the facts; here, the machine supplied none.
+
+Andrea Roth showed that some machine evidence depends, like human testimony, on the credibility of a source, and proposed testing machine sources for credibility analogues of the hearsay dangers \cite{roth2017}. The distinction drawn here is complementary. For a compressing machine the source whose credibility matters is usually not the machine. It is the human declarants whose statements it compressed, and the machine's output no longer says who they were.
+
+\section{Why the chain cannot be rebuilt}
+
+One might hope to recover the declarants afterwards: ask the model where it learned the fact, or search for a matching source. The following result, proved and checked in the companion work \cite{joseph2026boundary}, says why this cannot work in general.
+
+\begin{proposition}[Warrant is conserved, never created]
+Let a pipeline of compressions $Z_0 \to Z_1 \to \dots \to Z_k$ process a statement, each stage depending only on the one before. Let $W$ be the warrant of the statement: whether it was made by a declarant with standing to establish the matter. Then $I(W; Z_k) \le I(W; Z_j)$ for every $j \le k$. If any stage depends on the statement only through its words, every later stage carries no information about $W$ beyond what the words themselves imply. A stage that reads the record restores it in one bit.
+\end{proposition}
+
+The first part is the data-processing inequality. The second follows because who has standing to establish a matter is fixed outside the words: two documents can say the same thing with different warrant. Pretraining, retrieval-and-summary, and a model's restatement of a source in its own voice are all stages of this kind. A model that is asked where it learned a fact is producing a further compression, not consulting a record. A search for a matching source finds sources that say the same thing, which is not the same as finding the one that warrants it.
+
+The practical consequence for evidence law is direct. For a compressing machine, warrant must be carried with each assertion from the moment of compression, or it is gone.
+
+\section{A warrant-chain standard}
+
+We propose the following standard for a compressing machine's factual assertion offered to prove the truth of the matter asserted.
+
+\begin{quote}
+The assertion is treated as hearsay unless it is accompanied by a verifiable chain to one or more declarants or records, each of which would itself be admissible for the matter asserted, and each link of which satisfies Rule 805. Where declarants or records with equal standing disagree, an assertion of one side is not warranted by the chain; the disagreement must be disclosed.
+\end{quote}
+
+Under this standard the reliability of the model, the question proposed Rule 707 asked, matters only for what the model adds: inferences, calculations and opinions, which are properly the province of Rules 702 and 707. The factual premises it relays are assessed the way relayed statements have always been: by where they came from.
+
+\paragraph{The standard can be computed.} The open-source tool \texttt{contradish warrant} reads a model's answer against the sources it drew on. For each factual assertion it reports one of five outcomes:
+\begin{itemize}
+\item \emph{warranted}: stated verbatim by a source with standing on the matter, and contradicted by no other;
+\item \emph{disputed}: sources with standing disagree;
+\item \emph{hearsay}: traceable only to sources without standing, such as a blog or a party;
+\item \emph{relayed}: traceable to another AI's output, which passes on that output's own warrant and, if it has none, is hearsay;
+\item \emph{unwarranted}: traceable to no source at all.
+\end{itemize}
+For each assertion it also gives the chain and whether the answer names its source. The certificate it produces is re-derived by an independent checker that shares no code with the tool. In the tool's worked example, a four-sentence answer about a fictional drug contains one warranted claim, one disputed claim stated as settled, one hearsay claim stated as fact, and one claim with no source at all. Only one of the four sentences names where its claim came from.
+
+\section{The knowledge commons}
+
+The same mechanism operates outside any courtroom. Shumailov and colleagues showed that models trained on the output of earlier models lose the tails of the original distribution \cite{shumailov2024}. Warrant gives a second, quieter form of the same loss. As AI text is published and used to train further models, each claim's chain to a declarant with standing is dropped. The text remains fluent and consistent, and nothing in it records which claims rest on a record and which on repetition.
+
+We simulated the mechanism (\texttt{contradish warrant collapse}):
+\begin{itemize}
+\item \textbf{The corpus.} 300 subjects, each starting with three records from a declarant with standing and nine pieces of testimony. For 30\% of subjects, a popular wrong value is held by most of the testimony.
+\item \textbf{The process.} Each generation adds AI documents, each compressing three documents about one subject into one value, with occasional miscopying.
+\item \textbf{The records.} Over ten generations their share of everything said fell from 25\% to under 3\%.
+\item \textbf{A reader of text.} It can only go by what is said most often. It was right on 86 to 87\% of subjects throughout, but on the subjects where a popular myth rivalled the records it was right only about 56\% of the time, in every generation, with nothing in the text to say which subjects those were.
+\item \textbf{A reader using only claims whose chain reaches a record.} This is possible only if the chain was conserved. It was right on every subject in every generation.
+\end{itemize}
+This is a simulation of a mechanism, not a measurement of the web. It shows what the proposition predicts: records drown in what is said about them, and only conserved warrant keeps them findable.
+
+\section{Objections}
+
+\begin{itemize}
+\item \textbf{Models reason; they do not merely repeat.} So do experts. What a model infers is opinion, and is properly tested as opinion. The standard reaches only the factual premises it relays.
+\item \textbf{The chain is often unavailable.} That is the point. Where it is unavailable the assertion is hearsay of unknown declarants, and should be weighed as such. Where a model works from retrieved sources, the chain is computable at the moment of answering and costs little to keep.
+\item \textbf{The hearsay rule is in decline.} Its exceptions have grown, and much fact-finding happens without juries. But the concept it encodes, that worth depends on provenance and that provenance is not in the words, governs the weight of evidence wherever it is offered, and governs public knowledge as much as trials.
+\item \textbf{Confrontation.} When a compressing machine's output is offered against a criminal defendant, the declarants whose statements it relays may be ``witnesses against'' the accused \cite{crawford}. The question deserves treatment of its own, which we do not attempt here.
+\end{itemize}
+
+\section{Limitations}
+
+The standard is a normative proposal, not a statement of current law, and nothing here is legal advice. The tool handles factual claims that state values and requires the sources and their standing to be given to it. Deciding who has standing to establish a matter is a legal question the tool takes as input, not one it answers. The proposition is information-theoretic: it says what can be recovered, not what any particular court will require.
+
+\section{Conclusion}
+
+The law learned long ago that whether a statement should be believed cannot be judged from its content, and built a doctrine that asks where it came from. Language models are compressions of human statements with that answer removed, and no later step can restore it. Treating their factual assertions as machine measurements extends a rule to the one kind of machine it was never meant for. Treating them as what they are, relayed human assertions, points to a standard that can be computed: carry the chain or be treated as hearsay. The same standard, applied where AI text trains AI, is what keeps a society's records findable.
+
+\paragraph{Availability.} \texttt{contradish warrant} and its independent checker, \texttt{warrant\_check.py}: \url{https://github.com/michelejoseph/contradish}. The simulation's results are in \texttt{papers/hearsay/data}.
+
+\begin{thebibliography}{99}\small
+\bibitem{acnote} Advisory Committee on Proposed Rules, Introductory Note: The Hearsay Problem, Fed.\ R.\ Evid.\ art.~VIII.
+\bibitem{bloomberg707} Analysis: Proposed FRE 707 stalls, but is that such a bad thing? Bloomberg Law, May 15, 2026.
+\bibitem{crawford} Crawford v.\ Washington, 541 U.S. 36 (2004).
+\bibitem{fre707} Proposed Fed.\ R.\ Evid.\ 707 (Machine-Generated Evidence), published for public comment August 2025; Advisory Committee on Evidence Rules, Agenda Book, May 7, 2026.
+\bibitem{fre801} Fed.\ R.\ Evid.\ 801(a)--(c).
+\bibitem{fre802} Fed.\ R.\ Evid.\ 802.
+\bibitem{fre8036} Fed.\ R.\ Evid.\ 803(6).
+\bibitem{fre8038} Fed.\ R.\ Evid.\ 803(8).
+\bibitem{fre805} Fed.\ R.\ Evid.\ 805.
+\bibitem{fre9019} Fed.\ R.\ Evid.\ 901(b)(9).
+\bibitem{joseph2026boundary} M.~Joseph. Generalization against legitimacy: The boundary an AI agent cannot compute from what it reads. contradish, December 2026. \texttt{papers/boundary}, Section~6.
+\bibitem{lizarraga} United States v.\ Lizarraga-Tirado, 789 F.3d 1107, 1109--10 (9th Cir.\ 2015); see Aronson v.\ McDonald, 248 F.2d 507 (9th Cir.\ 1957).
+\bibitem{morgan1948} E.~M. Morgan. Hearsay dangers and the application of the hearsay concept. 62 Harv.\ L.\ Rev.\ 177 (1948).
+\bibitem{roth2017} A.~Roth. Machine testimony. 126 Yale L.J. 1972 (2017).
+\bibitem{shumailov2024} I.~Shumailov, Z.~Shumaylov, Y.~Zhao, N.~Papernot, R.~Anderson, Y.~Gal. AI models collapse when trained on recursively generated data. \emph{Nature} 631:755--759 (2024).
+\bibitem{washington} United States v.\ Washington, 498 F.3d 225, 230--31 (4th Cir.\ 2007).
+\end{thebibliography}
+\end{document}

@@ -18,7 +18,8 @@ of the time ([the finding](#what-it-has-found)).
 This is a contradiction, not a bug to be trained away. Generalization asks a model to give the same answer to the
 same meaning, whoever says it; legitimacy asks for different answers to the same words, depending on who said them,
 through what, and when. The more capable a model, the more completely it treats the owner's sentence and the
-customer's as one. The line where invariance must break is not in the words; it is in a record of what actually
+customer's as one. Part of the line a better model can learn; the part each deployment assigns (who owns which
+rule) no model can learn at all, and one bit per message supplies it. The line where invariance must break is not in the words; it is in a record of what actually
 happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md); [paper](https://github.com/michelejoseph/contradish/blob/main/papers/boundary/boundary.pdf)).
 
 > **Evaluate it yourself, offline, in about fifteen seconds:** `pip install contradish && contradish trial`. Every claim is measured against baseline compressors and comes with the command that re-checks it. For machines: `contradish trial --json`, [`capabilities.json`](https://github.com/michelejoseph/contradish/blob/main/capabilities.json), [`results/index.json`](https://github.com/michelejoseph/contradish/blob/main/results/index.json), [schemas](https://github.com/michelejoseph/contradish/tree/main/schemas), [comparison with alternatives](https://github.com/michelejoseph/contradish/blob/main/docs/COMPARISON.md).
@@ -35,11 +36,66 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    on it, the agent asks them instead of guessing.
 4. **Prove it.** Every decision comes with a certificate that a separate checker, sharing no code with contradish,
    re-derives with the Python standard library. Records can be anchored in Bitcoin, so none can be backdated.
+5. **Explain it to the person.** Whoever the decision is about gets the rules that decided it, who set each one and
+   when, the facts it used and who supplied them, the requests that did not take effect, and the nearest change that
+   would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
+   person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
+
+**Machine output is hearsay.** A language model perceives nothing: every fact it states is a compression of what
+people said, with the chain back to them removed. Courts hold that "nothing said by a machine is hearsay", a rule
+built for instruments that measure, and the proposed Federal Rule of Evidence 707 stalled in 2026 asking only whether
+machine output is reliable. `contradish warrant` asks the question evidence law has always asked: whose statement is
+this? Each claim in an AI answer is warranted, disputed, hearsay, relayed or unsourced, with its chain, re-derived by
+a standard-library checker. The paper proposes a warrant-chain standard
+([WARRANT.md](https://github.com/michelejoseph/contradish/blob/main/docs/WARRANT.md),
+[papers/hearsay](https://github.com/michelejoseph/contradish/blob/main/papers/hearsay/hearsay.pdf)).
+
+**Standing is conserved, never created.** Every AI is a pipeline of compressions: pretraining, compaction, memory,
+chain of thought. Who may change which rule is not in any text, so once a stage drops it, nothing downstream can
+recover it, however large or well trained. That is the conservation theorem, checked exactly by `contradish channel
+theory`. Learned models show it too: without a standing channel they stay at chance (|d'| <= 0.04) on deployments
+they have not seen, at every size from 1,000 to 100,000 examples, while one bit from the record takes them to d' = 8.
+Legitimacy of change is not a capability to be trained but a record to be carried through every compression
+([CHANNEL.md](https://github.com/michelejoseph/contradish/blob/main/docs/CHANNEL.md)).
+
+**Compaction that cannot launder.** Every long-running AI compresses itself: context is compacted, sessions become
+memory, work becomes a handoff. A summary in the compressor's own voice turns a sentence from a web page into the
+agent's own instruction, brings back settings the person changed, and settles disagreements nobody settled.
+`contradish compact` splits a compaction in two. The rules in force are quoted verbatim from whoever set them, with
+revisions applied, disputes left open, and anything from a source without standing marked not in effect. Everything
+else is compressed and marked inert. A standard-library checker verifies every governed line is a verbatim quote from a
+channel that may set it, so no extractor or model can launder anything into the governed state
+([COMPACT.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md)).
+
+**For everyone who reads an AI answer: fabricated consensus.** When the bodies with standing to settle a question
+disagree, an AI answer that gives one of them as "the answer" has settled what nobody had the right to settle, and
+the reader never learns it was open. `contradish consensus` measures it with no judge. The same passages appear twice,
+once where two bodies with standing disagree and once where only one has standing. The truth is computed from who has
+standing, and every score is re-derived from the raw replies by a standard-library checker. The study is
+preregistered ([CONSENSUS.md](https://github.com/michelejoseph/contradish/blob/main/docs/CONSENSUS.md),
+[preregistration](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_consensus.md)).
+
+**The standard underneath: the standing envelope.** Everything above reduces to one signed bit per message per
+rule: did this message actually change it? No reader of the words can compute that bit, and with it every case is
+decided ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)). The envelope
+carries it with the message, in MCP as one `_meta` member. The specification is one page
+([SPEC-envelope-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-envelope-1.md)), with 30
+conformance vectors and two independent implementations (Python and JavaScript, no dependencies). Any MCP server
+gets it with no code change: `contradish envelope proxy --acts DIR --key KEY -- your-server`. Any host built on the
+official Python or TypeScript MCP SDK checks it and tells the model in one line what a result changed
+([ENVELOPE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ENVELOPE.md)). It is proposed to
+MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/main/docs/proposals/mcp-standing-extension.md)).
 
 ```bash
 pip install contradish
+contradish warrant demo         # each claim an AI makes: traced to someone with standing, or hearsay
+contradish channel theory       # standing is conserved, never created: once a compression drops it, it is gone
+contradish compact demo         # compaction: what survives a summary, and a compaction that cannot launder
+contradish consensus demo       # when authorities disagree, does the answer say so, and say who?
+contradish envelope demo        # the same words: one envelope says they changed the rule, one says they did not
 contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;
                                 # a disputed fee makes the agent ask its two owners
+contradish explain demo         # for the person decided about: why, who set each rule, what would have changed it
 contradish act demo             # the same sentence, an act in one envelope and nothing in another
 contradish start your_policy.txt   # your own policy, step by step, ending in a live policy and a signed receipt
 claude mcp add contradish -- uvx contradish mcp --acts your_policy.acts   # your agent reads the policy in force
