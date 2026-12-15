@@ -57,10 +57,17 @@ at each place it is lost:
 | **In answers people read** | an answer picks one of two disagreeing authorities and calls it the answer | [fabricated consensus](https://github.com/michelejoseph/contradish/blob/main/docs/CONSENSUS.md), measured with no judge and preregistered (`contradish consensus`); each claim in an answer [traced to someone with standing, or marked hearsay](https://github.com/michelejoseph/contradish/blob/main/docs/WARRANT.md) (`contradish warrant`) |
 | **In law** | courts hold that nothing said by a machine is hearsay, a rule built for instruments that measure | [a warrant-chain standard](https://github.com/michelejoseph/contradish/blob/main/papers/hearsay/hearsay.pdf): machine assertions offered for their truth carry a checkable chain to their declarants, or are hearsay |
 
+Standing is one of several distinctions like this. The same words need different answers depending on a record:
+whether a person's message is a change or a request they are owed an answer to, where they told something and to
+whom, whether they agreed. No model learns these from the words, so each has to be carried, and most of them are facts
+about people ([DISTINCTIONS.md](https://github.com/michelejoseph/contradish/blob/main/docs/DISTINCTIONS.md),
+`contradish distinctions`).
+
 The same theorem, the same record and the same checkers run under every row ([the theorems](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md)).
 
 ```bash
 pip install contradish
+contradish distinctions catalog # the same words, two right answers: what a model must be given, not learn
 contradish warrant demo         # each claim an AI makes: traced to someone with standing, or hearsay
 contradish channel theory       # standing is conserved, never created: once a compression drops it, it is gone
 contradish compact demo         # compaction: what survives a summary, and a compaction that cannot launder
