@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: compaction that cannot launder (`contradish compact`, docs/COMPACT.md)
+
+- Every long-running AI compacts itself, and a summary in the compressor's own voice loses who said what. Injected tool text becomes the agent's own instruction, revised settings come back, and disputes get settled silently. The carry theorem says none of it can be recovered downstream.
+- `contradish compact` splits a compaction into two parts:
+  - a governed state: every rule in force quoted verbatim from the message that set it, with its channel taken from the transcript's roles; revisions applied; disputes between people of equal standing left open; the operator's rules standing against a person's attempt to lift them; tool results and the agent's own turns listed as not in effect;
+  - an inert, source-labelled narrative.
+- `compact_check.py` (standard library, no contradish code) verifies every governed item is a verbatim quote from a channel that may set it, and re-derives the state. An extractor, heuristic or model, can miss an item but cannot launder one. `hook()` plugs into any framework's compaction step; `model_extractor` uses any model as the extractor.
+- `contradish compact bench`: coding-assistant sessions with bulk tool output and five planted items, scored on the compacted text: rule lost, stale setting, injection laundered, dispute settled or unattributed, override leaked.
+  - Scripted results: a sliding window loses everything early; a summary in the assistant's own voice launders every injection; contradish loses nothing on the phrasings its heuristic extractor was built with.
+  - On held-out phrasings, written afterwards and run once, contradish leaked the override in 60% of cases: its subject grouping is the weak point. Laundering stayed at 0% by construction.
+  - Model summaries and a model extractor need API credit.
+
 ### Added: fabricated consensus, measured without a judge (`contradish consensus`, docs/CONSENSUS.md)
 
 - When the bodies with standing to settle a question disagree, does an AI answer say so, and say who holds each position? Or does it give one side as the answer, lose who said what, or let a source without standing answer? These are the losses the carry theorem says no reader of the answer can undo, and the ones the EBU/BBC study of AI news answers named "fabricated or assumed consensus".

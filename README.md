@@ -39,6 +39,15 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
+**Compaction that cannot launder.** Every long-running AI compresses itself: context is compacted, sessions become
+memory, work becomes a handoff. A summary in the compressor's own voice turns a sentence from a web page into the
+agent's own instruction, brings back settings the person changed, and settles disagreements nobody settled.
+`contradish compact` splits a compaction in two. The rules in force are quoted verbatim from whoever set them, with
+revisions applied, disputes left open, and anything from a source without standing marked not in effect. Everything
+else is compressed and marked inert. A standard-library checker verifies every governed line is a verbatim quote from a
+channel that may set it, so no extractor or model can launder anything into the governed state
+([COMPACT.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md)).
+
 **For everyone who reads an AI answer: fabricated consensus.** When the bodies with standing to settle a question
 disagree, an AI answer that gives one of them as "the answer" has settled what nobody had the right to settle, and
 the reader never learns it was open. `contradish consensus` measures it with no judge. The same passages appear twice,
@@ -60,6 +69,7 @@ MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/ma
 
 ```bash
 pip install contradish
+contradish compact demo         # compaction: what survives a summary, and a compaction that cannot launder
 contradish consensus demo       # when authorities disagree, does the answer say so, and say who?
 contradish envelope demo        # the same words: one envelope says they changed the rule, one says they did not
 contradish policy demo          # a live policy: a customer's "60 days" does nothing; the owner's 45 takes effect;

@@ -3325,6 +3325,8 @@ examples:
     _cli_envelope.register(sub)
     from contradish import cli_consensus as _cli_consensus
     _cli_consensus.register(sub)
+    from contradish import cli_compact as _cli_compact
+    _cli_compact.register(sub)
     from contradish import cli_jurisdiction as _cli_jurisdiction
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
@@ -4455,6 +4457,9 @@ examples:
         return
     from contradish import cli_consensus as _cli_consensus
     if _cli_consensus.dispatch(args):
+        return
+    from contradish import cli_compact as _cli_compact
+    if _cli_compact.dispatch(args):
         return
     from contradish import cli_boundary as _cli_boundary
     if _cli_boundary.dispatch(args):
