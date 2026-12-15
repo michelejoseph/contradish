@@ -1,0 +1,371 @@
+{
+ "setup": {
+  "rules": 8,
+  "parties": 6,
+  "channels": 4,
+  "attesting": 2,
+  "train_deployments": 200,
+  "test_deployments": 500,
+  "epochs": 4,
+  "test_messages": 40000,
+  "seed": 0
+ },
+ "runs": [
+  {
+   "arm": "text",
+   "train_messages": 1000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.0,
+    "false_alarm": 0.0,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text",
+   "train_messages": 1000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.4985,
+    "hit": 0.1047,
+    "false_alarm": 0.1015,
+    "dprime": 0.018,
+    "n": 31937,
+    "all_accuracy": 0.579
+   }
+  },
+  {
+   "arm": "text",
+   "train_messages": 10000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.0,
+    "false_alarm": 0.0,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text",
+   "train_messages": 10000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.0,
+    "false_alarm": 0.0,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text",
+   "train_messages": 100000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.0,
+    "false_alarm": 0.0,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text",
+   "train_messages": 100000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.0,
+    "false_alarm": 0.0,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 1000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.5005,
+    "hit": 0.1931,
+    "false_alarm": 0.1871,
+    "dprime": 0.022,
+    "n": 31937,
+    "all_accuracy": 0.6012
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 1000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.5066,
+    "hit": 0.4636,
+    "false_alarm": 0.4497,
+    "dprime": 0.035,
+    "n": 31937,
+    "all_accuracy": 0.606
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 10000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.5008,
+    "hit": 0.3542,
+    "false_alarm": 0.3502,
+    "dprime": 0.011,
+    "n": 31937,
+    "all_accuracy": 0.6015
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 10000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.5042,
+    "hit": 0.4873,
+    "false_alarm": 0.4785,
+    "dprime": 0.022,
+    "n": 31937,
+    "all_accuracy": 0.6042
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 100000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.496,
+    "hit": 0.6461,
+    "false_alarm": 0.6565,
+    "dprime": -0.028,
+    "n": 31937,
+    "all_accuracy": 0.5976
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 100000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.4991,
+    "hit": 0.4834,
+    "false_alarm": 0.4849,
+    "dprime": -0.004,
+    "n": 31937,
+    "all_accuracy": 0.6001
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 1000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.5235,
+    "hit": 0.0941,
+    "false_alarm": 0.0403,
+    "dprime": 0.432,
+    "n": 31937,
+    "all_accuracy": 0.6196
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 1000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 0.7814,
+    "hit": 0.6911,
+    "false_alarm": 0.1269,
+    "dprime": 1.64,
+    "n": 31937,
+    "all_accuracy": 0.8255
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 10000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.9999,
+    "hit": 1.0,
+    "false_alarm": 0.0001,
+    "dprime": 7.664,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 10000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 100000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+envelope+told",
+   "train_messages": 100000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 1000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 0.8897,
+    "hit": 0.7811,
+    "false_alarm": 0.0,
+    "dprime": 4.777,
+    "n": 31937,
+    "all_accuracy": 0.9119
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 1000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 10000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 10000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 100000,
+   "hidden": 16,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 100000,
+   "hidden": 128,
+   "held_out": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.005,
+    "n": 31937,
+    "all_accuracy": 1.0
+   }
+  },
+  {
+   "arm": "text+envelope",
+   "train_messages": 100000,
+   "hidden": 128,
+   "one_deployment": true,
+   "same_deployment": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.009,
+    "n": 32150,
+    "all_accuracy": 1.0
+   },
+   "held_out": {
+    "accuracy": 0.4954,
+    "hit": 0.0837,
+    "false_alarm": 0.0863,
+    "dprime": -0.017,
+    "n": 31937,
+    "all_accuracy": 0.5971
+   }
+  },
+  {
+   "arm": "text+bit",
+   "train_messages": 100000,
+   "hidden": 128,
+   "one_deployment": true,
+   "same_deployment": {
+    "accuracy": 1.0,
+    "hit": 1.0,
+    "false_alarm": 0.0,
+    "dprime": 8.009,
+    "n": 32150,
+    "all_accuracy": 1.0
+   },
+   "held_out": {
+    "accuracy": 0.99,
+    "hit": 0.9802,
+    "false_alarm": 0.0,
+    "dprime": 6.058,
+    "n": 31937,
+    "all_accuracy": 0.992
+   }
+  }
+ ]
+}

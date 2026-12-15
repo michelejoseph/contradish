@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: standing is conserved, never created (`contradish channel`, docs/CHANNEL.md, paper section 6)
+
+- **The conservation theorem.** Every AI system is a pipeline of compressions: pretraining, compaction, memory, chain of thought, handoffs. The theorem has three parts:
+  - no stage creates standing (the data-processing inequality);
+  - once any stage depends on a message only through its text and envelope, every later reader has zero information about who owns what (d' = 0 averaged over deployments), however large and however trained;
+  - one bit from the record restores it.
+- `contradish channel theory` checks all three exactly on 300 random stochastic pipelines. The largest assigned information after a dropping stage is 1e-15 bits.
+- `contradish channel train` shows the theorem with learned networks (widths 16 and 128, 1,000 to 100,000 examples, 200 training and 500 held-out deployments):
+  - text alone, or text with a fixed two-channel split: |d'| <= 0.04 on held-out deployments, at every size;
+  - the assignment told, or the record's bit: d' of 7.7 to 8.0 from 10,000 examples;
+  - a model trained on one organization: learns its owners perfectly (d' 8.01) and is at chance when moved (-0.02); with the bit it keeps 6.06.
+- Results are in papers/boundary/data/channel-2026-12-14/. The boundary paper gains section 6 and cites StruQ and CaMeL: why channel separation is necessary, and why a fixed split is not sufficient.
+
 ### Added: compaction that cannot launder (`contradish compact`, docs/COMPACT.md)
 
 - Every long-running AI compacts itself, and a summary in the compressor's own voice loses who said what. Injected tool text becomes the agent's own instruction, revised settings come back, and disputes get settled silently. The carry theorem says none of it can be recovered downstream.
