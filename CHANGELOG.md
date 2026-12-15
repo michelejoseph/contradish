@@ -17,7 +17,7 @@ earlier releases were not retroactively documented.
   - text alone, or text with a fixed two-channel split: |d'| <= 0.04 on held-out deployments, at every size;
   - the assignment told, or the record's bit: d' of 7.7 to 8.0 from 10,000 examples;
   - a model trained on one organization: learns its owners perfectly (d' 8.01) and is at chance when moved (-0.02); with the bit it keeps 6.06.
-- Results are in results/channel-2026-12-14/. The boundary paper gains section 6 and cites StruQ and CaMeL: why channel separation is necessary, and why a fixed split is not sufficient.
+- Results are in papers/boundary/data/channel-2026-12-14/. The boundary paper gains section 6 and cites StruQ and CaMeL: why channel separation is necessary, and why a fixed split is not sufficient.
 
 ### Added: compaction that cannot launder (`contradish compact`, docs/COMPACT.md)
 

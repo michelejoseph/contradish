@@ -51,7 +51,7 @@ assignment decides. The table shows d':
 | text, envelope and the assignment (told) | 1.64 | 8.01 | 8.01 |
 | text and the record's bit | 8.01 | 8.01 | 8.01 |
 
-These are width-128 results; both widths are in `results/channel-2026-12-14/train.json`. Without the channel, no
+These are width-128 results; both widths are in `papers/boundary/data/channel-2026-12-14/train.json`. Without the channel, no
 size, width or amount of data moves d' off zero (|d'| <= 0.04).
 
 **Trained on one organization, then moved.** A model trained on a single deployment learns that deployment's owners

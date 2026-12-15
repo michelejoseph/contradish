@@ -37,11 +37,11 @@ def test_learned_models_without_the_channel_stay_at_chance():
 
 
 def test_recorded_results_match_the_documentation():
-    res = json.load(open("results/channel-2026-12-14/train.json"))
+    res = json.load(open("papers/boundary/data/channel-2026-12-14/train.json"))
     held = [r for r in res["runs"] if not r.get("one_deployment")]
     assert max(abs(r["held_out"]["dprime"]) for r in held if r["arm"] in ("text", "text+envelope")) <= 0.04
     assert all(r["held_out"]["dprime"] > 7.5 for r in held if r["arm"] == "text+bit" and r["train_messages"] >= 10000)
-    assert json.load(open("results/channel-2026-12-14/theory.json"))["c_one_bit_restores"]
+    assert json.load(open("papers/boundary/data/channel-2026-12-14/theory.json"))["c_one_bit_restores"]
 
 
 def test_cli():
