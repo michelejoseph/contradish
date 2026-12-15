@@ -41,7 +41,7 @@ def test_everything_named_exists():
                 r = subprocess.run([sys.executable, "-m", "contradish.cli", sub, "--help"], capture_output=True,
                                    cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT))
                 assert r.returncode == 0, cmd
-    ids = {r["id"] for r in json.load(open(os.path.join(ROOT, "results", "index.json")))["results"]}
+    ids = {r["id"] for r in json.load(open(os.path.join(ROOT, "results-index.json")))["results"]}
     from contradish.trial import run  # noqa: F401  (the trial claims are named below)
     claims = {"carry-vs-baselines", "seal-tamper", "authority-objects", "theory", "register-compression",
               "real-model-results-rederive"}
@@ -52,7 +52,7 @@ def test_everything_named_exists():
 
 def test_results_index_hashes_and_paths():
     import hashlib
-    idx = json.load(open(os.path.join(ROOT, "results", "index.json"), encoding="utf-8"))
+    idx = json.load(open(os.path.join(ROOT, "results-index.json"), encoding="utf-8"))
     for r in idx["results"]:
         data = open(os.path.join(ROOT, r["report"]), "rb").read()
         assert hashlib.sha256(data).hexdigest() == r["report_sha256"], r["id"]
@@ -65,7 +65,7 @@ def test_schemas_valid_and_match_examples():
     for n in os.listdir(os.path.join(ROOT, "schemas")):
         js.Draft202012Validator.check_schema(sch(n))
     js.validate(json.loads(C.dumps()), sch("capabilities-1.schema.json"))
-    js.validate(json.load(open(os.path.join(ROOT, "results", "index.json"))), sch("results-1.schema.json"))
+    js.validate(json.load(open(os.path.join(ROOT, "results-index.json"))), sch("results-1.schema.json"))
     for _, g, _ in corroboration.demo():
         js.validate(g, sch("provenance-1.schema.json"))
     from contradish import certainty

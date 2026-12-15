@@ -36,7 +36,7 @@ Every loss came with a verified witness: a different log to which the same note 
 
 The price of the guard is words: it adds 44 to 91 words per note here.
 
-On a real model, Claude Sonnet 5.5 kept almost everything under compression. It carried 55 of 57 open conflicts in the confirmatory run, but it often told the reader which side to act on (results/index.json).
+On a real model, Claude Sonnet 5.5 kept almost everything under compression. It carried 55 of 57 open conflicts in the confirmatory run, but it often told the reader which side to act on (results-index.json).
 
 ## By purpose
 

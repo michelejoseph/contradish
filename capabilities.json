@@ -18,7 +18,7 @@
   "transport": "stdio",
   "registry_name": "io.github.michelejoseph/contradish"
  },
- "results_index": "results/index.json",
+ "results_index": "results-index.json",
  "comparison": "docs/COMPARISON.md",
  "cite": {
   "cff": "CITATION.cff",

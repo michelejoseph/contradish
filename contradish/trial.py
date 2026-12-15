@@ -14,7 +14,7 @@ No API key, no network, no judge model. Every claim is computed here, not assert
   2. the seal: every scripted attempt to overwrite the record, checked by an independent standard-library checker.
   3. authority objects: scripted scenarios, and random worlds on which two implementations must agree.
   4. theory: the theorems of docs/FIDELITY.md, docs/CORROBORATION.md and docs/SURVIVAL.md, checked by enumeration.
-  5. real-model results: every report in results/index.json re-derived from its kept replies.
+  5. real-model results: every report in results-index.json re-derived from its kept replies.
 """
 
 from __future__ import annotations
@@ -196,7 +196,7 @@ def run(results_index: str | None = None) -> dict:
         ver = {"contradish.carry_test/1": carry_test.verify,
                "contradish.jurisdiction_test/1": jurisdiction_test.verify,
                "contradish.jurisdiction_factors/1": jurisdiction_factors.verify}
-        idx = json.load(open(results_index or os.path.join(ROOT, "results", "index.json"), encoding="utf-8"))
+        idx = json.load(open(results_index or os.path.join(ROOT, "results-index.json"), encoding="utf-8"))
         rows = []
         for r in idx["results"]:
             path = os.path.join(ROOT, r["report"])
@@ -208,7 +208,7 @@ def run(results_index: str | None = None) -> dict:
             rows.append({"id": r["id"], "model": r["model"], "status": r["status"],
                          "reproduced": ver[rep["format"]](rep)["reproduced"]})
         return rows, all(x["reproduced"] is not False for x in rows)
-    if os.path.exists(results_index or os.path.join(ROOT, "results", "index.json")):
+    if os.path.exists(results_index or os.path.join(ROOT, "results-index.json")):
         claims.append(_claim("real-model-results-rederive",
                              "every published real-model number re-derives from the kept replies",
                              results_fn, "contradish carry verify REPORT; contradish jurisdiction verify REPORT"))

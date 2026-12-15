@@ -82,7 +82,7 @@ earlier releases were not retroactively documented.
 - **Landed on main: six pull requests (#38 to #43) that had never reached it.** They were merged into their stacked base branches after #37 was already in main. Now on main:
   - corroboration and the echo test (docs/CORROBORATION.md);
   - when authority survives a change of the executing model (docs/SURVIVAL.md, `contradish survive`);
-  - the offline trial, the capabilities manifest, results/index.json and the JSON Schemas (`contradish trial`, `contradish capabilities`);
+  - the offline trial, the capabilities manifest, results-index.json and the JSON Schemas (`contradish trial`, `contradish capabilities`);
   - earned certainty and its model test (docs/CERTAINTY.md, `contradish certainty`);
   - facts settled by access and decisions by authority (docs/FIT.md, `contradish fit`).
 - **Obligations are acts.** A ledger with a procedure is recorded and settled through acts, with the same felicity conditions as rules.

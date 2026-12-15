@@ -55,7 +55,7 @@ python examples/verify/01_compression_keeps_authority.py   # seven self-checking
 
 - **Self-checking examples.** Each example asserts what it shows and exits non-zero if a claim fails.
 - **Comparisons.** docs/COMPARISON.md compares contradish with alternatives, measured where the comparison can be measured.
-- **Real-model results.** results/index.json lists every real-model result with its preregistration, its entry in the sealed public record, and the command that re-derives every number from the kept replies.
+- **Real-model results.** results-index.json lists every real-model result with its preregistration, its entry in the sealed public record, and the command that re-derives every number from the kept replies.
 - **Input formats.** The formats are JSON Schemas in schemas/.
 - **MCP tools.** `contradish mcp` serves the same checks to agents as MCP tools.
 

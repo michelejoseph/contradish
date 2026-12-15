@@ -6,7 +6,7 @@ contradish/capabilities.py -- what contradish does, in a form a program can read
 
 Each capability states the problem it addresses in the words someone searching for it would use, its interfaces (CLI,
 Python, MCP tool, input schema), whether it runs offline, the evidence for it (a claim in `contradish trial`, real-model
-results in results/index.json), how it differs from alternatives, and what it does not do. tests/test_capabilities.py
+results in results-index.json), how it differs from alternatives, and what it does not do. tests/test_capabilities.py
 checks that every command, function, MCP tool, schema and document named here exists, and that capabilities.json is
 regenerated from this file.
 """
@@ -269,7 +269,7 @@ def manifest() -> dict:
         "evaluate_offline": {"command": "contradish trial --json", "seconds": "about 15", "api_key": False,
                              "format": "contradish.trial/1"},
         "mcp": {"command": "contradish mcp", "transport": "stdio", "registry_name": "io.github.michelejoseph/contradish"},
-        "results_index": "results/index.json",
+        "results_index": "results-index.json",
         "comparison": "docs/COMPARISON.md",
         "cite": {"cff": "CITATION.cff", "bibtex_key": "joseph2026buf"},
         "capabilities": CAPABILITIES,

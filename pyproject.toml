@@ -85,7 +85,7 @@ include = [
     "/schemas",
     "/capabilities.json",
     "/examples/verify",
-    "/results/index.json",
+    "/results-index.json",
 ]
 
 [project.entry-points.pytest11]

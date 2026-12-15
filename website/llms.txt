@@ -14,7 +14,7 @@
   - the theorems, checked by enumeration;
   - every real-model result, re-derived from its kept replies.
 - capabilities.json (contradish.capabilities/1): each capability's problem, search terms, CLI, Python API, MCP tools, input schema, evidence, alternatives and limits.
-- results/index.json (contradish.results/1): real-model results with preregistrations, sealed record entries, report hashes and verify commands.
+- results-index.json (contradish.results/1): real-model results with preregistrations, sealed record entries, report hashes and verify commands.
 - schemas/: JSON Schemas for carry sources, provenance graphs, deployment descriptions, trial, results and capabilities.
 - examples/verify/: seven self-checking scripts.
 - docs/COMPARISON.md: measured and by-purpose comparisons with alternatives.
