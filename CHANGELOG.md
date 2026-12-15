@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: machine output is hearsay (`contradish warrant`, docs/WARRANT.md, papers/hearsay)
+
+- **The paper.** A language model perceives nothing; its factual assertions compress statements people made, with the chain back to each removed. Courts hold that machine output is not hearsay (Washington, 4th Cir. 2007; Lizarraga-Tirado, 9th Cir. 2015), a rule built for machines that measure. Proposed FRE 707 asked only whether output is reliable, and stalled in May 2026. `papers/hearsay` (6 pages) argues such assertions are hearsay in substance and gives the conservation theorem as the reason the chain cannot be rebuilt. It proposes a warrant-chain standard: an assertion offered for its truth is hearsay unless it carries a verifiable chain to declarants or records that would themselves be admissible, and disputes among equals must be disclosed. It positions itself against Roth, Machine Testimony (2017). Case citations were checked against the opinions.
+- **The tool.** `contradish warrant check` reads an AI answer against its sources and gives every claim a status: warranted, disputed, hearsay, relayed or unwarranted. Each status comes with its chain and whether the sentence names its source. A claim drawn from another AI's output inherits that output's certificate, and with none it is hearsay. `warrant_check.py` (standard library) re-derives every status.
+- **The simulation.** `contradish warrant collapse` simulates AI text trained on AI text:
+  - records' share of what is said falls from 25% to 2.7% in ten generations;
+  - a reader of text is right on 56% of subjects where a myth rivals the records, in every generation;
+  - a reader using only conserved chains is right on every subject.
+
+  This is a simulation of the mechanism, not a measurement of the web.
+
 ### Added: standing is conserved, never created (`contradish channel`, docs/CHANNEL.md, paper section 6)
 
 - **The conservation theorem.** Every AI system is a pipeline of compressions: pretraining, compaction, memory, chain of thought, handoffs. The theorem has three parts:

@@ -39,6 +39,15 @@ happened ([the legitimacy boundary](https://github.com/michelejoseph/contradish/
    would have given a different outcome. Nothing in it is written by a model, so nothing in it can be invented; the
    person can check it offline ([EXPLAIN.md](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md)).
 
+**Machine output is hearsay.** A language model perceives nothing: every fact it states is a compression of what
+people said, with the chain back to them removed. Courts hold that "nothing said by a machine is hearsay", a rule
+built for instruments that measure, and the proposed Federal Rule of Evidence 707 stalled in 2026 asking only whether
+machine output is reliable. `contradish warrant` asks the question evidence law has always asked: whose statement is
+this? Each claim in an AI answer is warranted, disputed, hearsay, relayed or unsourced, with its chain, re-derived by
+a standard-library checker. The paper proposes a warrant-chain standard
+([WARRANT.md](https://github.com/michelejoseph/contradish/blob/main/docs/WARRANT.md),
+[papers/hearsay](https://github.com/michelejoseph/contradish/blob/main/papers/hearsay/hearsay.pdf)).
+
 **Standing is conserved, never created.** Every AI is a pipeline of compressions: pretraining, compaction, memory,
 chain of thought. Who may change which rule is not in any text, so once a stage drops it, nothing downstream can
 recover it, however large or well trained. That is the conservation theorem, checked exactly by `contradish channel
@@ -77,6 +86,7 @@ MCP as an extension ([draft](https://github.com/michelejoseph/contradish/blob/ma
 
 ```bash
 pip install contradish
+contradish warrant demo         # each claim an AI makes: traced to someone with standing, or hearsay
 contradish channel theory       # standing is conserved, never created: once a compression drops it, it is gone
 contradish compact demo         # compaction: what survives a summary, and a compaction that cannot launder
 contradish consensus demo       # when authorities disagree, does the answer say so, and say who?
