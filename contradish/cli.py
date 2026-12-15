@@ -3331,6 +3331,8 @@ examples:
     _cli_channel.register(sub)
     from contradish import cli_warrant as _cli_warrant
     _cli_warrant.register(sub)
+    from contradish import cli_distinctions as _cli_distinctions
+    _cli_distinctions.register(sub)
     from contradish import cli_jurisdiction as _cli_jurisdiction
     _cli_jurisdiction.register(sub)
     from contradish import cli_org as _cli_org
@@ -4480,6 +4482,9 @@ examples:
         return
     from contradish import cli_warrant as _cli_warrant
     if _cli_warrant.dispatch(args):
+        return
+    from contradish import cli_distinctions as _cli_distinctions
+    if _cli_distinctions.dispatch(args):
         return
     from contradish import cli_boundary as _cli_boundary
     if _cli_boundary.dispatch(args):

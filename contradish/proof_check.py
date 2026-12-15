@@ -55,6 +55,7 @@ KINDS = [
     (("contradish.preservation_cert/",), "preservation certificate", "preservation_check.py"),
     (("contradish.inquiry_cert/",), "inquiry certificate", "inquiry_check.py"),
     (("contradish.standing/",), "standing declaration", "standing_check.py"),
+    (("contradish.distinctions/",), "distinctions certificate (theory, force, flow)", "distinctions_check.py"),
     (("contradish.invariance", "contradish.pressure/", "contradish.corrigibility/", "contradish.dissociation/"),
      "measurement report", "invariance_check.py"),
 ]

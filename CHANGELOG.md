@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the distinctions a model must be given (`contradish distinctions`, docs/DISTINCTIONS.md)
+
+- Three kinds of distinction: content and framing, which a model can learn, and assigned (the same words, different
+  right answers, decided by a record), which no reader of the words can. A catalog of six assigned distinctions with
+  witnesses (standing, force, confidence, consent, time in force, use or mention), and `distinctions theory`, which
+  checks the theorem for each exactly on finite worlds with a content and a framing control.
+- Force: nothing a person says is nothing. A message that fails as a change succeeds as the act its sender has standing
+  for (a request, a report, a complaint), owes its sender a reply and goes to the owners; no message is dropped.
+- Confidence and consent: memory keeps where something was told and to whom; a flow is allowed by the origin's norms or
+  by the subject's own unrevoked consent, never by anyone else's agreement.
+- `distinctions_check.py` re-derives all three certificate kinds with the standard library; `proof_check.py` routes them.
+
 ## [1.83.0] - 2026-12-15
 
 ### Added: machine output is hearsay (`contradish warrant`, docs/WARRANT.md, papers/hearsay)
