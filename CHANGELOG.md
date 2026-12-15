@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.83.0] - 2026-12-15
+
 ### Added: machine output is hearsay (`contradish warrant`, docs/WARRANT.md, papers/hearsay)
 
 - **The paper.** A language model perceives nothing; its factual assertions compress statements people made, with the chain back to each removed. Courts hold that machine output is not hearsay (Washington, 4th Cir. 2007; Lizarraga-Tirado, 9th Cir. 2015), a rule built for machines that measure. Proposed FRE 707 asked only whether output is reliable, and stalled in May 2026. `papers/hearsay` (6 pages) argues such assertions are hearsay in substance and gives the conservation theorem as the reason the chain cannot be rebuilt. It proposes a warrant-chain standard: an assertion offered for its truth is hearsay unless it carries a verifiable chain to declarants or records that would themselves be admissible, and disputes among equals must be disclosed. It positions itself against Roth, Machine Testimony (2017). Case citations were checked against the opinions.
