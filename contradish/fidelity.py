@@ -170,6 +170,16 @@ def check(seed: int = 0, samples: int = 20000) -> dict:
         if any(D[g[f[x]]] != pi2[pi1[G[x]]] for x in X):
             bad("proposition 4", f, g)
     out["cases"]["proposition 4: faithful steps compose (sampled)"] = n
+    from contradish import corroboration as _C
+    c5 = _C.check(n=200, seed=seed)
+    for p in c5["problems"]:
+        bad("proposition 5", p)
+    out["cases"]["proposition 5: no evidentiary amplification without a new root (random provenance graphs)"] = c5["cases"]
+    from contradish import certainty as _K
+    c6 = _K.theory(n=200, seed=seed)
+    for p in c6["problems"]:
+        bad("proposition 6", p)
+    out["cases"]["proposition 6: certainty is earned only by new discriminating evidence with standing (random histories)"] = c6["cases"]
     out["holds"] = not out["counterexamples"]
     return out
 

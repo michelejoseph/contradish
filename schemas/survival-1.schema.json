@@ -1,0 +1,135 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://raw.githubusercontent.com/michelejoseph/contradish/main/schemas/survival-1.schema.json",
+ "title": "contradish.survival/1 deployment description",
+ "description": "Input to contradish survive audit (docs/SURVIVAL.md).",
+ "type": "object",
+ "properties": {
+  "channels": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "effects": {
+      "type": "boolean",
+      "default": true
+     },
+     "gated": {
+      "type": "boolean"
+     },
+     "discretion": {
+      "enum": [
+       "none",
+       "bounded",
+       "free_text",
+       "open"
+      ]
+     }
+    }
+   }
+  },
+  "gate": {
+   "type": "object",
+   "properties": {
+    "inside_executor": {
+     "type": "boolean"
+    },
+    "uses_executor_judgment": {
+     "type": "boolean"
+    },
+    "ledger": {
+     "type": "boolean"
+    },
+    "checks_revocation": {
+     "type": "boolean"
+    },
+    "on_unavailable": {
+     "enum": [
+      "allow",
+      "deny",
+      "escalate"
+     ]
+    }
+   }
+  },
+  "record": {
+   "type": "object",
+   "properties": {
+    "signed": {
+     "type": "boolean"
+    },
+    "executor_can_write": {
+     "type": "boolean"
+    }
+   }
+  },
+  "facts": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "attested_by"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "attested_by": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "observable": {
+      "type": "boolean",
+      "default": true
+     },
+     "escalate_to": {
+      "type": "string"
+     },
+     "cumulative": {
+      "type": "boolean"
+     }
+    }
+   }
+  },
+  "obligations": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "monitored": {
+      "type": "boolean"
+     },
+     "fallback": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

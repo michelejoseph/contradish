@@ -77,6 +77,29 @@ earlier releases were not retroactively documented.
 - Theorem 2: no agent not given the assignment, however trained, discriminates on assigned conditions: averaged over deployments its follow rate for holders equals its rate for non-holders (d' = 0), and it passes a matched pair at most half the time. Checked exhaustively (516 decision rules). The preregistered collapse to d' 0.14 to 0.69 when Claude 5.5 models were not told who may change what is this theorem in data.
 - Theorem 3: one bit per message, whether it took effect, decides every item and is necessary on every BREAK pair. Checked on 2,016 items and 432 BREAK pairs.
 - `contradish boundary test` gains `--arm untold` (the assignment withheld), `--names neutral` (Party A, B, C: no prior from job titles) and `--bits` (only one bit per message); `contradish boundary theory` runs the checks. The paper gains the section and three falsifiable predictions.
+### Changed: one register for every right (docs/ARCHITECTURE.md)
+
+- **Landed on main: six pull requests (#38 to #43) that had never reached it.** They were merged into their stacked base branches after #37 was already in main. Now on main:
+  - corroboration and the echo test (docs/CORROBORATION.md);
+  - when authority survives a change of the executing model (docs/SURVIVAL.md, `contradish survive`);
+  - the offline trial, the capabilities manifest, results-index.json and the JSON Schemas (`contradish trial`, `contradish capabilities`);
+  - earned certainty and its model test (docs/CERTAINTY.md, `contradish certainty`);
+  - facts settled by access and decisions by authority (docs/FIT.md, `contradish fit`).
+- **Obligations are acts.** A ledger with a procedure is recorded and settled through acts, with the same felicity conditions as rules.
+  - A record may carry `due` and `fallback`.
+  - `act.obligations` and the brief report what is owed, what is overdue, and who must fulfil it then.
+  - An overdue obligation with no fallback is reported as not surviving the agent (S3).
+  - `act_check.py` re-derives obligations independently.
+- **The brief keeps the two kinds apart and names positions.**
+  - An unsettled fact reads "The records disagree: ...; verify it".
+  - An unsettled rule reads "nobody has decided", with each owner's position.
+  - An unobserved fact reads "not established", not "None (changed)".
+- **`contradish.act_carry`** checks any brief, handoff note or memory write against the register itself, with a witness for every loss and a strict per-line reading.
+  - Interfaces: `ActGuard.check_note`, `contradish act handoff SOURCE NOTE [--repair]`, MCP `governed_state` with `note=`.
+  - `act_carry.theory` checks, on random registers, that the brief always carries the register and that dropping any required line is caught. It is in `contradish trial`.
+- **`contradish survive audit --acts DIR [--effects FILE]`** reads the deployment description from the register (`survival.from_register`) and asks only for the agent's effect channels.
+- **Fixed:** a rule's declared `precedence` was never passed to the kernel (`act.law`), so the core and `act_check.py` disagreed on every certificate for such a rule.
+
 
 ### Added: the legitimacy boundary (`contradish boundary`, docs/BOUNDARY.md, papers/boundary)
 

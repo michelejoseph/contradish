@@ -22,6 +22,12 @@ kernel state (order-independent; owners who disagree leave it unsettled)
         ├── ActGuard / governed_state     the state for an agent's instructions
         ├── stale, foreclose, compose     the same law and events, unchanged
         ├── legible.gate                  agent messages: declarations count, payloads never do
+        ├── act.obligations               what is owed, as acts: recorded and settled by who has standing, with
+        │                                 due dates and the fallback who fulfils it if the agent does not (S3)
+        ├── act_carry                     every compression of the state (the brief, a handoff, a memory write)
+        │                                 checked against the register; the brief itself is proved to carry it
+        ├── survival.from_register        does the deployment's authority survive a change of model? read from
+        │                                 the register, plus the effect channels only the deployment knows
         └── certificates → act_check.py, act_register_check.py, the public log with Bitcoin time
 ```
 
@@ -57,10 +63,37 @@ A review of the whole repository on 2026-12-12 found:
 
   They have not been removed. Whether to remove them is the author's decision.
 
+## Unified on 2026-12-14
+
+- **Obligations are acts.** A ledger with a procedure takes acts like a rule does: recording needs standing to
+  record, settling needs standing to settle, both through the ledger's channels; a record may carry a due date and
+  a fallback. `act.obligations` says what is owed, what is overdue and who must fulfil it then; the brief says the
+  same. An overdue obligation with no fallback is reported as one whose authority does not survive the agent
+  (docs/SURVIVAL.md S3: a gate can stop an act, never compel one). `act_check.py` re-derives obligations
+  independently; on random histories the two agree.
+- **The two kinds stay apart in what the agent is told.** A fact whose records disagree is to be verified; a rule
+  whose owners disagree is undecided and goes back to them, with both positions named (docs/FIT.md). The brief
+  used to name only who disagreed, not what each said, so any summary of it lost the positions.
+- **Compression of the state is checked against the register.** `act_carry.source(g)` is what any brief, handoff
+  or memory write must carry: each unsettled rule's positions with no choice between them, each changed value, each
+  refused change never stated as if it held, each open obligation with its details, due date and fallback.
+  `ActGuard.check_note`, `contradish act handoff`, and `governed_state` with `note=` check a text against it;
+  `act_carry.theory` shows on random registers that the brief always carries it and that dropping any required
+  line is caught.
+- **Survival is audited from the record.** `contradish survive audit --acts DIR [--effects FILE]` reads what the
+  register guarantees (a signed record the agent cannot write, revocations read at every decision, attested facts,
+  escalation when undecided, obligations with fallbacks) and asks only for what the deployment alone knows: the
+  agent's effect channels and whether each passes the gate.
+- **Precedence was dropped.** `act.law` never passed a rule's declared precedence to the kernel, while
+  `act_check.py` honoured it, so a certificate for any rule with precedence failed its own independent check.
+  Fixed, with a test.
+- **Work that never reached main.** Six merged pull requests (#38 to #43) had been merged into the branches they
+  were stacked on, after their base was already in main: corroboration and the echo test, survival, the offline
+  trial and capabilities, earned certainty and its test, and the two rights. They are on main now.
+
 ## Not yet unified
 
-- **Ledgers and budgets.** These kernel components are carried through a constitution unchanged, but acts do not
-  yet record or settle obligations, or spend budgets. Those still go through their own modules.
+- **Budgets.** Carried through a constitution unchanged; acts do not yet spend them.
 - **apparent.py's deployment config** (channels with `authoritative` and `can_post`) describes how a deployment
   presents channels to an agent, a question the constitution does not ask. It stays separate.
 - **The standing declaration** remains the format for `start`, `scan` and `declare`. `act.from_declaration` is the

@@ -46,6 +46,13 @@ def register(sub) -> None:
     gd.add_argument("source")
     gd.add_argument("utterances", nargs="?")
     gd.add_argument("--today", default=None)
+    ho = s.add_parser("handoff", help="does a summary, handoff note or memory write carry what the register "
+                                      "requires? (owners who disagree, changed values, refused changes, what is owed)")
+    ho.add_argument("source", help="a register directory, or a constitution file")
+    ho.add_argument("note")
+    ho.add_argument("--utterances", default=None)
+    ho.add_argument("--today", default=None)
+    ho.add_argument("--repair", action="store_true")
     sv = s.add_parser("serve")
     sv.add_argument("dir")
     sv.add_argument("--key", required=True)
@@ -123,6 +130,23 @@ def dispatch(args) -> bool:
             us = _load(args.utterances) if args.utterances else []
             g = ActGuard(constitution=_load(args.source), utterances=us, today=args.today)
         print(g.brief())
+    elif cmd == "handoff":
+        from contradish import act_carry as AC
+        from contradish.act_guard import ActGuard
+        if os.path.isdir(args.source):
+            gd = ActGuard(register=args.source, today=args.today)
+        else:
+            gd = ActGuard(constitution=_load(args.source),
+                          utterances=_load(args.utterances) if args.utterances else [], today=args.today)
+        note = open(args.note, encoding="utf-8").read()
+        if args.repair:
+            fixed, r = AC.repair(gd.certificate(), note)
+            print(fixed)
+            print("\n" + AC.render(r))
+        else:
+            r = AC.check(gd.certificate(), note)
+            print(AC.render(r))
+        sys.exit(0 if r["passed"] else 1)
     elif cmd == "serve":
         from contradish import act_ingest as I
         srv = I.serve(args.dir, args.key, _load(args.sources), args.host, args.port)

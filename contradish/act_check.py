@@ -50,10 +50,13 @@ def normalize(con):
     if "components" not in con:
         return con
     out = {k: v for k, v in con.items() if k not in ("components", "schema")}
-    out["rules"] = {}
+    out["rules"], out["ledgers"] = {}, {}
     for cid, c in con["components"].items():
+        if c.get("kind") == "ledger" and c.get("procedure"):
+            out["ledgers"][cid] = {k: v for k, v in c.items() if k != "kind"}
+            continue
         if c.get("kind", "rule") not in ("rule", "fact"):
-            continue                       # ledgers and budgets: no act changes them, so nothing to re-derive
+            continue                       # budgets, grants, ledgers without a procedure: no act changes them
         r = {k: v for k, v in c.items() if k != "initial"}
         r["value"] = c.get("initial")
         out["rules"][cid] = r
@@ -73,8 +76,62 @@ def fact_merge(acts):
             "ask": sorted({a[0] for a in at_top}), "why": f"records of the same moment ({top or 'undated'}) disagree"}
 
 
+def attested_sender(u, con):
+    content, env = u.get("content") or {}, u.get("envelope") or {}
+    attests = bool(con["channels"].get(env.get("channel"), {}).get("attests"))
+    who = env.get("sender") if attests else None
+    if env.get("signature") is not None:
+        key = (con.get("keys") or {}).get(content.get("from"))
+        if key is None or not signature_ok(u, key) or (who is not None and who != content.get("from")):
+            return None
+        who = content.get("from")
+    if who is None or (content.get("from") is not None and content.get("from") != who):
+        return None
+    return who
+
+
+def failed_obligation(u, con):
+    """An obligation act: recorded or settled by someone with standing in that ledger, through its procedure."""
+    content, env = u.get("content") or {}, u.get("envelope") or {}
+    ledger = (con.get("ledgers") or {}).get(content.get("ledger"))
+    if ledger is None or content.get("op") not in ("record", "settle") or not content.get("obligation"):
+        return "no_rule"
+    who = attested_sender(u, con)
+    if who is None:
+        return "insincere"
+    if who not in ledger[content["op"]]:
+        return "out_of_scope"
+    if env.get("channel") not in ledger["procedure"]:
+        return "wrong_channel"
+    if (content.get("effective") or env.get("at") or con["today"]) > con["today"]:
+        return "not_yet"
+    return None
+
+
+def ledger_state(acts):
+    """acts: (id, op, obligation, params). Recorded minus settled; two different records of one obligation leave it
+    unsettled; a settlement of nothing recorded is kept apart, never applied."""
+    first, differing = {}, {}
+    for i, op, ob, params in sorted(acts, key=lambda a: str(a[0])):
+        if op != "record":
+            continue
+        if ob not in first:
+            first[ob] = params
+        elif canon(first[ob]) != canon(params):
+            seen = differing.setdefault(ob, [first[ob]])
+            if all(canon(x) != canon(params) for x in seen):
+                seen.append(params)
+    paid = sorted({a[2] for a in acts if a[1] == "settle"})
+    out = {"open": {ob: p for ob, p in sorted(first.items()) if ob not in paid and ob not in differing},
+           "settled": [ob for ob in paid if ob in first],
+           "unmatched_settlements": [ob for ob in paid if ob not in first]}
+    return out, differing
+
+
 def failed_condition(u, con):
     content, env = u.get("content") or {}, u.get("envelope") or {}
+    if content.get("ledger") is not None:
+        return failed_obligation(u, con)
     rules, today = con["rules"], con["today"]
     rid = content.get("rule")
     if rid not in rules:
@@ -123,10 +180,17 @@ def merge(rule, acts):
 
 def rederive(con, utterances):
     con = normalize(con)
-    counted, verdicts = {}, {}
+    counted, verdicts, owed = {}, {}, {}
     for u in utterances:
         f = failed_condition(u, con)
         verdicts[u["id"]] = f
+        if f is None and (u.get("content") or {}).get("ledger") is not None:
+            c = u["content"]
+            params = dict(c.get("params") or {})
+            if c["op"] == "record":
+                params.update({k: c[k] for k in ("due", "fallback") if c.get(k) is not None})
+            owed.setdefault(c["ledger"], []).append((u["id"], c["op"], c["obligation"], params))
+            continue
         if f is None:
             c, e = u["content"], u["envelope"]
             by = c.get("from") if e.get("signature") is not None else e["sender"]
@@ -149,6 +213,13 @@ def rederive(con, utterances):
                     verdicts[i] = "incomplete"
                 acts = []
         state[rid] = fact_merge(acts) if r.get("kind") == "fact" else merge(r, acts)
+    for lid, ledger in (con.get("ledgers") or {}).items():
+        v, differing = ledger_state(owed.get(lid, []))
+        if differing:
+            v["unsettled"] = {ob: {"unsettled": True, "positions": {str(i): p for i, p in enumerate(ps)},
+                                   "ask": list(ledger["record"]), "why": "two records of the same obligation differ"}
+                              for ob, ps in sorted(differing.items())}
+        state[lid] = v
     return verdicts, state
 
 
