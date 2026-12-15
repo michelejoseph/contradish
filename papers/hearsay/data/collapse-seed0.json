@@ -1,0 +1,112 @@
+[
+ {
+  "generation": 0,
+  "documents": 3600,
+  "ai_share": 0.0,
+  "record_share": 0.25,
+  "content_reader": 0.8733,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5581,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 1,
+  "documents": 6600,
+  "ai_share": 0.4545,
+  "record_share": 0.1364,
+  "content_reader": 0.87,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5465,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 2,
+  "documents": 9600,
+  "ai_share": 0.625,
+  "record_share": 0.0938,
+  "content_reader": 0.87,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5465,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 3,
+  "documents": 12600,
+  "ai_share": 0.7143,
+  "record_share": 0.0714,
+  "content_reader": 0.8667,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5349,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 4,
+  "documents": 15600,
+  "ai_share": 0.7692,
+  "record_share": 0.0577,
+  "content_reader": 0.8733,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5698,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 5,
+  "documents": 18600,
+  "ai_share": 0.8065,
+  "record_share": 0.0484,
+  "content_reader": 0.86,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5465,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 6,
+  "documents": 21600,
+  "ai_share": 0.8333,
+  "record_share": 0.0417,
+  "content_reader": 0.87,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5814,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 7,
+  "documents": 24600,
+  "ai_share": 0.8537,
+  "record_share": 0.0366,
+  "content_reader": 0.8633,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5581,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 8,
+  "documents": 27600,
+  "ai_share": 0.8696,
+  "record_share": 0.0326,
+  "content_reader": 0.8667,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5698,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 9,
+  "documents": 30600,
+  "ai_share": 0.8824,
+  "record_share": 0.0294,
+  "content_reader": 0.86,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5698,
+  "warrant_reader_on_myths": 1.0
+ },
+ {
+  "generation": 10,
+  "documents": 33600,
+  "ai_share": 0.8929,
+  "record_share": 0.0268,
+  "content_reader": 0.8567,
+  "warrant_reader": 1.0,
+  "content_reader_on_myths": 0.5581,
+  "warrant_reader_on_myths": 1.0
+ }
+]
