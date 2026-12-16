@@ -3319,6 +3319,8 @@ examples:
     _cli_policy.register(sub)
     from contradish import cli_boundary as _cli_boundary
     _cli_boundary.register(sub)
+    from contradish import cli_watch as _cli_watch
+    _cli_watch.register(sub)
     from contradish import cli_explain as _cli_explain
     _cli_explain.register(sub)
     from contradish import cli_envelope as _cli_envelope
@@ -4488,6 +4490,9 @@ examples:
         return
     from contradish import cli_boundary as _cli_boundary
     if _cli_boundary.dispatch(args):
+        return
+    from contradish import cli_watch as _cli_watch
+    if _cli_watch.dispatch(args):
         return
     from contradish import cli_jurisdiction as _cli_jurisdiction
     if _cli_jurisdiction.dispatch(args):

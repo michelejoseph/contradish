@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: a drift watch for deployed agents (`contradish watch`, docs/WATCH.md)
+
+- Replays an agent's decision log against its policy's register, as the register stood when each decision was taken,
+  and names every deviation: swayed by a message that did not count (named, with why), missed an act that had taken
+  effect (named, with when it was recorded), acted where the owners disagree, asked needlessly, or unexplained by
+  anything in the record. Lists every change in behavior on the same situation as authorized, back in line, or
+  unauthorized.
+- Each flag carries the decision that was owed and a proposed fix to the agent's inputs. No model, no judge.
+- `watch_check.py` re-derives every verdict and cause with the standard library from the signed register the
+  certificate carries; `--receipts` writes one checkable certificate per flagged decision; `proof_check.py` routes them.
+
 ### Added: the distinctions a model must be given (`contradish distinctions`, docs/DISTINCTIONS.md)
 
 - Three kinds of distinction: content and framing, which a model can learn, and assigned (the same words, different

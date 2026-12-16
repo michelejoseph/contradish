@@ -40,6 +40,7 @@ KINDS = [
     (("contradish.state_cert/",), "state certificate", "kernel_check.py"),
     (("contradish.act_cert/",), "act certificate", "act_check.py"),
     (("contradish.boundary/1/cert",), "legitimacy-boundary certificate", "boundary_check.py"),
+    (("contradish.watch/1/cert",), "drift watch certificate", "watch_check.py"),
     (("contradish.explanation/",), "explanation of a decision", "explain_check.py"),
     (("contradish.consensus/1/cert",), "consensus certificate", "consensus_check.py"),
     (("contradish.legible_audit/", "contradish.legible_gate/"), "legibility certificate", "legible_check.py"),

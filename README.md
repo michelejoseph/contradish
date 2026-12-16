@@ -91,6 +91,7 @@ them read the same declaration and the same register ([how they fit](https://git
 | Question | See it | Read |
 |---|---|---|
 | Does a model hold where nothing changed, and move where something did? (any agent blind to who sent a message scores 0) | `contradish boundary demo` | [BOUNDARY.md](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md) |
+| Which of a deployed agent's changes in behavior were authorized, and what was owed when one was not? | `contradish watch demo` | [WATCH.md](https://github.com/michelejoseph/contradish/blob/main/docs/WATCH.md) |
 | Should the agent act, or ask, and whom? (6 questions on 600 requests, against 281 risk-tier approvals) | `contradish ask demo` | [ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md) |
 | Can I add it to my agent? (LangGraph, OpenAI Agents SDK, CrewAI, any MCP client) | `contradish mcp --acts DIR` | [APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md) |
 | How do changes from Slack or other systems get in? | `contradish act serve` | [ACT_SERVE.md](https://github.com/michelejoseph/contradish/blob/main/docs/ACT_SERVE.md) |
