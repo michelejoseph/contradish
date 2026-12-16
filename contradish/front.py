@@ -64,6 +64,8 @@ Try it now, no API key:
   contradish act register|serve|guard|sign  the signed register of acts; Slack and webhook sources; the state for agents
   contradish boundary demo|test|check       the legitimacy boundary: hold pairs and break pairs, from the record
   contradish policy demo|init|show|decide   a live policy: its text and decisions computed from attested changes
+  contradish watch demo|run|check          a drift monitor: replay a deployed agent's decisions, flag each change
+                                     no act authorized, with the decision owed and the fix (docs/WATCH.md)
   contradish warrant demo|check|verify|collapse   each claim an AI makes, traced to a declarant with standing or
                                      marked hearsay; warrant collapse when AI text trains AI
   contradish channel theory|train          standing is conserved, never created: no training recovers who owns

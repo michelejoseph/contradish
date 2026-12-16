@@ -66,6 +66,7 @@ python examples/verify/01_compression_keeps_authority.py   # seven self-checking
 ```
 contradish boundary demo                        # the legitimacy boundary: hold where the record says nothing changed, move where it says something did
 contradish policy demo                          # a live policy: the text and decisions in force, computed from attested changes; disputes go to their owners
+contradish watch demo                           # a drift watch: a deployed agent's decisions replayed against the register; every change no act authorized
 contradish distinctions catalog                 # what a model must be given, not learn: standing, force, confidence, consent (theory, force, flow)
 contradish warrant demo                         # machine output is hearsay: each claim traced to a declarant with standing, or marked
 contradish channel theory                       # standing is conserved, never created: the conservation theorem, checked exactly

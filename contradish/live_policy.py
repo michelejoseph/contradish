@@ -78,10 +78,13 @@ def init(d: str, program, key_path: str, recorded_at: str = None, **kw) -> dict:
 
 
 def _parts(d: str, today: str = None):
-    cert = R.certify(d, today)
+    return _parts_of(R.certify(d, today))
+
+
+def _parts_of(cert: dict):
     con = cert["constitution"]
     if "program" not in con:
-        raise ValueError(f"the register at {d} holds no policy (contradish policy init)")
+        raise ValueError("the register holds no policy (contradish policy init)")
     spec = copy.deepcopy(con["program"])
     order = con.get("clause_order") or list(spec["clauses"])
     spec["clauses"] = {c: spec["clauses"][c] for c in order if c in spec["clauses"]}
@@ -119,7 +122,12 @@ def policy(d: str, today: str = None) -> str:
 
 
 def decide(d: str, situation: dict, today: str = None, limit: int = 64) -> dict:
-    cert, con, prog = _parts(d, today)
+    return decide_cert(R.certify(d, today), situation, limit)
+
+
+def decide_cert(cert: dict, situation: dict, limit: int = 64) -> dict:
+    """decide() on a register certificate already computed (for a register as known at some moment)."""
+    cert, con, prog = _parts_of(cert)
     fixed = {k: v for k, v in cert["state"].items() if not K.is_unsettled(v)}
     open_ = {k: v for k, v in cert["state"].items() if K.is_unsettled(v)}
     options = {k: list(v["positions"].values()) for k, v in open_.items()}
