@@ -64,6 +64,17 @@ contradish agent-check scan --repo OWNER/NAME --since 2026-01-01   # your reposi
 
 ([CODEOWNERS_GATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CODEOWNERS_GATE.md))
 
+## For people: was it allowed?
+
+Sign what your AI agents may do for you, then check what actually happened in your own accounts (card statements,
+sent mail, calendar). Every action no grant of yours covers is listed, with the nearest grant and why it falls short,
+in a report anyone can re-check. It needs nothing from the company that runs the agent
+([ALLOWED.md](https://github.com/michelejoseph/contradish/blob/main/docs/ALLOWED.md)).
+
+```
+contradish allowed demo      # offline: a month of an assistant's activity, four actions no grant covers
+```
+
 ## How the work is done
 
 Studies are preregistered and frozen before data; the instrument's hash is recorded and checked. Every result ships

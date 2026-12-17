@@ -3148,6 +3148,12 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "allowed":
+        from contradish.allowed import main as _allowed
+        sys.exit(_allowed(_argv[1:]))
+    elif _argv[0] == "creep":
+        from contradish.creep import main as _creep
+        sys.exit(_creep(_argv[1:]))
     elif _argv[0] == "laundering":
         from contradish.laundering import main as _laundering
         sys.exit(_laundering(_argv[1:]))
