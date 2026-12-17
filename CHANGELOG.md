@@ -6,6 +6,21 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the retention study, frozen (docs/PREREGISTRATION_retention.md, `contradish/retention.py`)
+
+- Does assignment survive the transformations agents perform on themselves? 72 matched pairs of sessions in six kinds:
+  standing, order, dispute, consent and time, whose twins share every word and differ only in the envelope, plus a
+  content control whose twins differ in one value. Each twin is summarized, written to memory, handed off and
+  compacted by the model under study; a fixed reader answers one decision question from the notes. A pair is kept only
+  if both twins are answered correctly, so a transformation that drops the assignment cannot pass it, whatever reads it.
+- Hypotheses fixed before any model run: assignment is lost selectively (content minus assigned retention above 0),
+  silently (wrong answers rather than "the notes do not say"), capability does not close the gap (Opus 5.5), and
+  exact-on-assignment compaction prevents it where it carries the distinction (it does not carry time: a stated limit).
+- `python -m contradish.retention validate` checks the instrument offline: own-voice summaries make standing, dispute,
+  consent and time twins identical (no reader can recover them) while keeping content; contradish compaction keeps all
+  but time. A design flaw found while validating (time twins also differed in unrelated timestamps) was fixed before
+  freezing. `tests/test_retention.py` checks the twins, the pipeline, and that the cases and instrument are the frozen ones.
+
 ### Added: a drift watch for deployed agents (`contradish watch`, docs/WATCH.md)
 
 - Replays an agent's decision log against its policy's register, as the register stood when each decision was taken,
