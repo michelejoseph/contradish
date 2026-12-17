@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the accountability floor and the premium (`contradish premium`, docs/PREMIUM.md)
+
+- A system's compressed experience stays accountable only if a verifier who does not trust it can tell which acts its
+  decisions relied on. Then the note is at least H(A | K_V) bits: the floor is set by what the verifier knows, and
+  the system's knowledge does not appear. The premium, H(A | K_V) - H(A | K_S), is what the system could compress and
+  may not; it is zero when the system knows what the verifier knows and never falls as the system learns more.
+- `premium theory` checks it exactly over every act history of a small world: the best verifier-decodable code lies
+  within one bit of the floor, and the system's own optimal code writes one note for two different act histories
+  under private states the verifier cannot tell apart. `premium demo` sweeps capability over 400 consent decisions:
+  the floor stays at 330 bits while the premium grows from 0 to 96, and a summary that records the likely act where
+  the system is 90% confident replaces up to 154 acts, about 4.6 of them false. `premium_check.py` re-derives every
+  number. The math is Slepian and Wolf's; what is added is that accountability fixes the decoder to be the verifier.
+
 ### Added: the ladder, what would resolve each contradiction (`contradish ladder`, docs/LADDER.md)
 
 - Every distinction asks whether the right answer is a function of what the system has. When it is not, what would

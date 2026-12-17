@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "premium":
+        from contradish.premium import main as _premium
+        sys.exit(_premium(_argv[1:]))
     elif _argv[0] == "ladder":
         from contradish.ladder import main as _ladder
         sys.exit(_ladder(_argv[1:]))
