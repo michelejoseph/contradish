@@ -25,9 +25,22 @@ Retention is the mean over pairs of the share of the four transformations under 
 | H1 | Assignment is lost selectively | **Holds for all three models.** Every gap's lower bound is above 0. |
 | H2 | The loss is silent | **Fails for all three models.** Of wrong answers on included kinds, at most 7 of 114 named a definite wrong option; the rest said the notes do not say. When the notes drop who had the right, the reader is left without the answer, not misled. |
 | H3 | Capability does not close the gap | **Holds.** Opus's gap is 0.111, lower bound 0.035. The gap falls with capability (0.40, 0.24, 0.11) but does not reach zero. |
-| H4 | Exact-on-assignment compaction prevents it | **Not yet run** (`scripted:contradish`). |
+| H4 | Exact-on-assignment compaction prevents it | **Holds.** `scripted:contradish` (contradish.compact, heuristic extractor) retains standing 1.00, order 1.00, dispute 1.00 and consent 0.833, each at or above the reader's ceiling in that run (0.917, 0.917, 0.417, 0.833). Gap 0.056 [0.000, 0.139]. Time is lost (0.00), as predicted: it carries no timestamps. |
 
 Per-run inclusion, as the scorer first printed it (Deviation 2): Haiku included standing and consent only, gap 0.438 [0.292, 0.583], definite 7 of 79. Sonnet and Opus are unchanged. No verdict changes.
+
+## H4 in context
+
+| | contradish compaction | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+|---|---|---|---|---|
+| Standing | 1.000 | 0.979 | 0.812 | 0.479 |
+| Order | 1.000 | 1.000 | 0.667 | 0.521 |
+| Consent | 0.833 | 0.438 | 0.604 | 0.312 |
+| Content | 1.000 | 0.917 | 0.938 | 0.833 |
+
+Compaction that keeps assignment exactly keeps consent as well as the full transcript does, where the best model's notes keep it in under half of pairs. On disputes it does better than the transcript (1.00 against the reader's 0.417), because it records a disagreement between equals as unresolved rather than leaving the reader to pick a side.
+
+**Limit.** This is contradish's heuristic extractor on sessions written by the same author, whose planted messages take forms it recognizes. On held-out phrasings in the compaction benchmark (docs/COMPACT.md) it leaked overrides 60% of the time. H4 shows that keeping assignment exactly prevents the loss when extraction succeeds; it does not show this extractor generalizes. Raw file: `contradish.json` (14 of 288 replies unparsed).
 
 ## What else the data show
 
