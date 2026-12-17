@@ -1,5 +1,12 @@
 """
-contradish premium -- the accountability floor and the premium that grows with intelligence (docs/PREMIUM.md).
+contradish premium -- average-case code lengths under prediction (docs/PREMIUM.md, CORRECTED by docs/FORGET.md).
+
+CORRECTION, 2026-12-16: the floor stated below is wrong. The right floor is zero-error functional compression over the
+union of the graphs of everyone with a right to establish something, each with what they retain (contradish forget,
+docs/FORGET.md). Prediction is not side information, probabilities do not enter that floor, the system's knowledge does
+not enter it, and the premium does not necessarily grow with intelligence. This module is kept because its numbers are
+correct average-case code lengths for its mixture model and its predictive-summary figures illustrate how recording
+predicted acts replaces real ones; its interpretation, as first written, follows and does not stand.
 
 A system compresses its experience into a note. The note is accountable when a verifier who does not trust the system
 can tell, from the note and the verifier's own knowledge, which acts the system's decisions relied on. Then:
@@ -229,7 +236,8 @@ def render(rep: dict) -> str:
                      f"private state, cannot tell which acts happened")
     lines.append(f"  the premium grows with capability and the floor does not move: "
                  f"{'holds' if t['premium_grows'] else 'FAILS'}")
-    lines += ["", "A more capable system could store less, and may not: the floor is set by whoever must check it."]
+    lines += ["", "Average-case figures under a mixture model. The floor on what may be forgotten is zero-error and "
+              "functional, set by who retains a right to establish what: contradish forget (docs/FORGET.md)."]
     return "\n".join(lines)
 
 

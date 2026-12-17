@@ -1,4 +1,13 @@
-# The accountability floor, and the premium that grows with intelligence
+# The accountability floor, and the premium that grows with intelligence (corrected; see docs/FORGET.md)
+
+> **Correction, 2026-12-16.** This page's central claims are wrong, and docs/FORGET.md replaces them.
+>
+> - The floor is not H(A | K_V) over the whole act history. It is zero-error functional compression: ⌈log₂ χ⌉ of the union of the characteristic graphs of everyone with a right to establish something, each with what they retain.
+> - Prediction is not side information. Probabilities do not enter the floor.
+> - The premium does not necessarily grow with intelligence. The system's knowledge does not enter the floor at all.
+> - A commitment helps only a party that can open it.
+>
+> What follows is kept as written, as a record. Its numbers are correct average-case code lengths for its mixture model, and the predictive-summary figures stand as an illustration. Its interpretation does not stand.
 
 An intelligent system compresses its experience: it summarizes, writes memory, hands off its work and compacts its context. It can compress away almost everything. What it cannot compress below a fixed size is the record of the acts its decisions relied on, if those decisions are to stay accountable. That size does not fall as the system becomes more capable, and the distance between what the system could compress and what it may compress grows.
 

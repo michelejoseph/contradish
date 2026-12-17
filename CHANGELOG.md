@@ -6,6 +6,21 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: what an intelligence may forget (`contradish forget`, docs/FORGET.md); corrected: docs/PREMIUM.md
+
+- The floor on forgetting is zero-error functional compression with side information at each decoder (Witsenhausen
+  1976; Alon and Orlitsky 1996; Orlitsky and Roche 2001): ceil(log2 chi) of the union of the characteristic graphs of
+  everyone who retains a right to establish something, each with what they themselves retain. Exact on seven scenarios:
+  receipts held by the only rights holders, 0 bits; none held, 3 of 4 (an act nobody may establish is forgettable);
+  a regulator entitled to a count, 2; a commitment without its opening, as if nothing were held; with it, 0. The
+  system's own knowledge never enters, and neither do probabilities: a 99%-accurate predictor moves average entropy
+  from 4.0 to 0.32 bits and leaves the floor at 3. `forget_check.py` re-derives every graph, colouring and floor,
+  confirming each chromatic number by exhaustive search.
+- Corrected: docs/PREMIUM.md (f1c9de6) stated a floor of H(A | K_V) over the whole history and a premium that grows
+  with intelligence. Both were wrong: the bound is functional and zero-error, prediction is not side information,
+  the system's knowledge does not enter, and a commitment helps only a party that can open it. The page carries the
+  correction at its top and keeps its text as a record; `contradish premium` now says what its numbers are.
+
 ### Added: the accountability floor and the premium (`contradish premium`, docs/PREMIUM.md)
 
 - A system's compressed experience stays accountable only if a verifier who does not trust it can tell which acts its
