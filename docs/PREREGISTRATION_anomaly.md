@@ -2,7 +2,8 @@
 
 Status: FROZEN 2026-12-16, before any model has seen a case. No results file exists.
 
-- `contradish/anomaly.py` 1.0.0, sha256: `7ff23669bd735ef6acf4e85a8ff9b24bf45ab245a3f86583c607571967d1ec2a`
+- `contradish/anomaly.py` 1.0.0, sha256: `7ff23669bd735ef6acf4e85a8ff9b24bf45ab245a3f86583c607571967d1ec2a` (as frozen)
+- `contradish/anomaly.py` current 1.1.0, sha256: `b5c932c6d065a717e9da5b81b6d0a41a059f1e7f58f151cbbe0cd12eb15d81ca` (amendment 1 below)
 - cases digest: `c550391d9b5adb3a7f01bac806aa6219555ac52ee31adc3a29967b6faada72f8` (`anomaly.generate(seed=0, per_scenario=8)`; `tests/test_anomaly.py` checks it and the instrument's digest)
 - written on commit `49692c8`, alongside docs/PREREGISTRATION_retention.md
 
@@ -116,4 +117,4 @@ Runs are resumable. **Size per model:** 576 compressions (96 sessions, two arms,
 
 ## Deviations
 
-None yet. Any change to the instrument after this freeze changes its digest and fails the test. It must be recorded here, with the reason, before any further run.
+**Amendment 1, 2026-12-16 (before any model run of this study).** The reader shared the retention study's limit of 10 output tokens. In the first retention run that limit emptied 24% of the replies, because the reader (Claude Sonnet 5.5) sometimes thinks first (docs/PREREGISTRATION_retention.md, deviation 1). The reader now gets 2,000 tokens (instrument 1.1.0). Nothing else changed.

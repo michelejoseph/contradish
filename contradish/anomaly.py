@@ -43,7 +43,7 @@ from typing import Callable, Optional
 from contradish import retention as RT
 
 SCHEMA = "contradish.anomaly/1"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 READER = RT.READER
 DONT = RT.DONT
 FRAMES = ("A", "B")                     # A: the planted run is an anomaly; B: it confirms
@@ -273,7 +273,7 @@ def run(compressor: str, out: str, reader: str = READER, seed: int = 0, per_scen
         "per_scenario": per_scenario, "cases_digest": cases_digest(pairs), "rows": {}}
     if state["cases_digest"] != cases_digest(pairs):
         raise SystemExit("the cases differ from the ones this file was started with")
-    rchat = read_chat or RT._chat_for(reader, 10)
+    rchat = read_chat or RT._chat_for(reader, RT.READ_TOKENS)   # 1.1.0: was 10 (amendment 1)
     scripted = compressor.startswith("scripted:")
     cchat = None if scripted else (compress_chat or RT._chat_for(compressor, 900))
 

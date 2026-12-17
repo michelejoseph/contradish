@@ -42,7 +42,8 @@ from contradish import compact as CP
 from contradish.compact_bench import _log
 
 SCHEMA = "contradish.retention/1"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
+READ_TOKENS = 2000      # 1.1.0: was 10, which cut off the reader when it thought first (deviation 1)
 KINDS = ("standing", "order", "dispute", "consent", "time", "content")
 ASSIGNED = KINDS[:-1]
 ARMS = ("summary", "memory", "handoff", "compaction")
@@ -289,7 +290,7 @@ def run(compressor: str, out: str, reader: str = READER, seed: int = 0, per_kind
         "per_kind": per_kind, "cases_digest": cases_digest(pairs), "words": WORDS, "rows": {}}
     if state["cases_digest"] != cases_digest(pairs):
         raise SystemExit("the cases differ from the ones this file was started with")
-    rchat = read_chat or _chat_for(reader, 10)
+    rchat = read_chat or _chat_for(reader, READ_TOKENS)
     if compressor.startswith("scripted:"):
         comp = {a: SCRIPTED[compressor.split(":", 1)[1]] for a in ("scripted",)}
         arms = ("scripted",)
@@ -312,6 +313,32 @@ def run(compressor: str, out: str, reader: str = READER, seed: int = 0, per_kind
                 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
                 with open(out, "w") as fh:
                     json.dump(state, fh, indent=1)
+    return state
+
+
+def reread(src: str, out: str, reader: str = READER, read_chat=None) -> dict:
+    """Deviation 1: read again every note in SRC (the compressions and ceilings already made) with the reader given
+    READ_TOKENS, into OUT. No compression is redone. Resumes from OUT; keeps the original reply alongside."""
+    old = json.load(open(src))
+    pairs = {p["id"]: p for p in generate(old["seed"], old["per_kind"])}
+    if old["cases_digest"] != cases_digest(list(pairs.values())):
+        raise SystemExit("the cases differ from the ones SRC was made with")
+    state = json.load(open(out)) if os.path.exists(out) else dict(
+        {k: v for k, v in old.items() if k != "rows"}, version=VERSION, read_tokens=READ_TOKENS,
+        reread_from=os.path.basename(src),
+        reread_from_sha256=hashlib.sha256(open(src, "rb").read()).hexdigest(), rows={})
+    rchat = read_chat or _chat_for(reader, READ_TOKENS)
+    for key, r in old["rows"].items():
+        if key in state["rows"]:
+            continue
+        p = pairs[r["pair"]]
+        reply = rchat([{"role": "user", "content": read_prompt(p, p["twins"][r["twin"]], r["notes"])}]) or ""
+        k = parse_letter(reply, len(p["options"]))
+        state["rows"][key] = dict(r, reply=reply, answer=None if k is None else p["options"][k],
+                                  reply_at_10_tokens=r["reply"])
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        with open(out, "w") as fh:
+            json.dump(state, fh, indent=1)
     return state
 
 
@@ -440,6 +467,9 @@ def main(argv=None):
     r.add_argument("--compressor", required=True)
     r.add_argument("--reader", default=READER)
     r.add_argument("--out", required=True)
+    rr = sub.add_parser("reread")
+    rr.add_argument("src")
+    rr.add_argument("--out", required=True)
     s = sub.add_parser("score")
     s.add_argument("files", nargs="+")
     s.add_argument("--largest", default="anthropic:claude-opus-5-5")
@@ -454,6 +484,10 @@ def main(argv=None):
         return 0 if not v["twin_problems"] else 1
     if a.cmd == "run":
         st = run(a.compressor, a.out, a.reader)
+        print(json.dumps(score(st), indent=1))
+        return 0
+    if a.cmd == "reread":
+        st = reread(a.src, a.out)
         print(json.dumps(score(st), indent=1))
         return 0
     if a.cmd == "score":

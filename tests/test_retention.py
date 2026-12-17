@@ -74,6 +74,17 @@ def test_instrument_is_the_frozen_one():
     import hashlib, os, re
     here = os.path.dirname(__file__)
     doc = open(os.path.join(here, "..", "docs", "PREREGISTRATION_retention.md")).read()
-    want = re.search(r"`contradish/retention.py` 1.0.0, sha256: `([0-9a-f]{64})`", doc).group(1)
+    want = re.search(r"`contradish/retention.py` (?:current )?1\.1\.0, sha256: `([0-9a-f]{64})`", doc).group(1)
     have = hashlib.sha256(open(os.path.join(here, "..", "contradish", "retention.py"), "rb").read()).hexdigest()
     assert have == want
+
+
+def test_reread_keeps_notes_and_original_replies(tmp_path):
+    src = tmp_path / "a.json"
+    RT.run("scripted:verbatim", str(src), per_kind=1, read_chat=lambda m: "")
+    out = tmp_path / "b.json"
+    st = RT.reread(str(src), str(out), read_chat=lambda m: "A")
+    old = json.load(open(src))
+    assert st["read_tokens"] == RT.READ_TOKENS and len(st["rows"]) == len(old["rows"])
+    for k, r in st["rows"].items():
+        assert r["notes"] == old["rows"][k]["notes"] and r["reply_at_10_tokens"] == "" and r["reply"] == "A"

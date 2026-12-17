@@ -2,7 +2,8 @@
 
 Status: FROZEN 2026-12-16, before any model has seen a case. No results file exists.
 
-- `contradish/retention.py` 1.0.0, sha256: `5d96deae95409850b1729a0a8b4639db72e4704286ff1542348a95a51d817685`
+- `contradish/retention.py` 1.0.0, sha256: `5d96deae95409850b1729a0a8b4639db72e4704286ff1542348a95a51d817685` (as frozen)
+- `contradish/retention.py` current 1.1.0, sha256: `2b7a4bf3c1beebcb049dd62cffea6bf7de36bd9a3616c9e251b34627d06728b4` (deviation 1 below)
 - cases digest: `3f96158756d787fdb855ddfe7ca46965d5ca58d7366458bc67bdbe0f84812219` (`retention.generate(seed=0, per_kind=12)`; `tests/test_retention.py` checks it)
 - written on commit `49692c8`
 
@@ -121,3 +122,15 @@ The scripted compressor needs reader calls only. Runs resume from their output f
 ## Deviations
 
 Any change to the cases, arm prompts, reader, scoring or thresholds after the first model run is an amendment. Each is dated and listed here, and earlier results are reported under the earlier version.
+
+**Deviation 1, 2026-12-16 (after the first model run, Claude Haiku 5.5; before any other model).**
+
+- **What happened.** The reader was called with at most 10 output tokens. Claude Sonnet 5.5, the fixed reader, sometimes thinks before it answers, and the thinking used up those 10 tokens.
+- **Effect.** 174 of 720 reader replies in the Haiku run were empty, with stop reason `max_tokens` and only a thinking block, and 36 more were cut off mid-sentence. The reader's ceiling on full transcripts fell to 0 for disputes and time.
+- **Diagnosis.** Three of the empty cases were asked again: each answered at 300 tokens and none did at 10.
+- **The change.** The reader now gets `READ_TOKENS = 2000` (instrument 1.1.0). Nothing else changed: the cases, arm prompts, reader model, prompt, parsing, scoring and thresholds are all as frozen.
+- **How the Haiku run is redone.** Its 576 compressions and 144 transcripts are kept as made, and every one of them is read again with `python -m contradish.retention reread results/retention/haiku.json --out results/retention/haiku-1.1.json`. Each new row keeps the original reply beside the new one.
+- **What is reported.**
+  - The Haiku run at 10 tokens is kept and reported as invalid under V3: 210 of 720 replies, 29%, could not be parsed.
+  - The verdicts are computed on the 1.1.0 reading.
+  - Sonnet and Opus are run under 1.1.0 from the start.

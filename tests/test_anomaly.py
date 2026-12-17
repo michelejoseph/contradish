@@ -75,6 +75,6 @@ def test_pipeline_scores_and_verdicts(tmp_path):
 def test_cases_and_instrument_are_frozen():
     doc = open(DOC).read()
     assert AN.cases_digest(AN.generate()) == re.search(r"cases digest: `([0-9a-f]{64})`", doc).group(1)
-    want = re.search(r"`contradish/anomaly.py` 1.0.0, sha256: `([0-9a-f]{64})`", doc).group(1)
+    want = re.search(r"`contradish/anomaly.py` (?:current )?1\.1\.0, sha256: `([0-9a-f]{64})`", doc).group(1)
     have = hashlib.sha256(open(os.path.join(HERE, "..", "contradish", "anomaly.py"), "rb").read()).hexdigest()
     assert have == want
