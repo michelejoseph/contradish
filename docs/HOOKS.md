@@ -45,7 +45,7 @@ Without the plugin, add it to `.claude/settings.json` in a repository (shared wi
 ```yaml
 repos:
   - repo: https://github.com/michelejoseph/contradish
-    rev: v1.83.0          # the contradish-rules hook ships from 1.81.0
+    rev: v1.84.0          # the contradish-rules hook ships from 1.81.0
     hooks:
       - id: contradish-rules
 ```

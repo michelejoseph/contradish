@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.84.0] - 2026-12-16
+
 ### Added: what an intelligence may forget (`contradish forget`, docs/FORGET.md); corrected: docs/PREMIUM.md
 
 - The floor on forgetting is zero-error functional compression with side information at each decoder (Witsenhausen
