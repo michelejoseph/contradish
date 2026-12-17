@@ -1,0 +1,265 @@
+"""contradish agent-check: flag AI agents' pull requests that change code someone else owns without that owner's approval.
+
+Coding agents (Copilot's coding agent, Devin, Claude, Cursor, Jules) open pull requests under their own accounts. When one
+changes a file that the repository's CODEOWNERS assigns to someone else, an owner should approve it. Many repositories
+keep a CODEOWNERS file without requiring code owner review, so nothing checks. This does.
+
+    contradish agent-check pr 42 --repo OWNER/NAME          # one pull request: allowed, needs an owner, or flagged
+    contradish agent-check scan --repo OWNER/NAME --since 2026-01-01
+                                                            # every merged agent pull request since a date
+    contradish agent-check event                            # inside GitHub Actions: the pull request that triggered it
+
+Rules, the same as the CODEOWNERS gate (docs/CODEOWNERS_GATE.md):
+  - CODEOWNERS is read at the pull request's base commit, so a pull request that edits CODEOWNERS cannot authorize itself;
+  - an approval counts only from a listed owner (or a member of an owning team, where membership can be read), as that
+    reviewer's latest decision;
+  - before merge, the approval must be on the final commit.
+
+A merged pull request is reported in the categories of the agent pull request index (docs/PRINDEX.md). It is flagged
+when nobody entitled to approve took part: no owner approved, and neither a listed owner nor anyone who might belong to
+an owning team merged it. A merge by a listed owner is reported but not flagged: merging is itself an owner's decision.
+
+Needs a token in GITHUB_TOKEN with read access to the repository (and pull-requests: write to comment). Standard
+library only. Exit status: 0 nothing flagged, 1 flagged (or, before merge, an owner's approval is missing), 2 usage.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from typing import Optional
+
+from contradish import codeowners as CO
+from contradish import prindex as P
+
+# Pull request author logins of the agents, as GitHub shows them, mapped to the index's agent names.
+AGENT_LOGINS = {
+    "copilot": "copilot", "copilot-swe-agent": "copilot", "copilot-swe-agent[bot]": "copilot",
+    "devin-ai-integration[bot]": "devin",
+    "claude[bot]": "claude",
+    "cursor[bot]": "cursor", "cursor-agent[bot]": "cursor",
+    "google-labs-jules[bot]": "jules",
+}
+MARKER = "<!-- contradish-agent-check -->"
+
+
+def agent_of(login: str, extra: tuple = ()) -> Optional[str]:
+    l = (login or "").lower()
+    if l in AGENT_LOGINS:
+        return AGENT_LOGINS[l]
+    if l in {e.lower() for e in extra}:
+        return l
+    return None
+
+
+def _teams(gh: P.GitHub, owners: list) -> dict:
+    """Members of owning teams, where the token can read them. Unknown stays unknown, and unknown is not a member."""
+    out = {}
+    for t in owners:
+        org, slug = t.lstrip("@").split("/", 1)
+        try:
+            members = gh.pages(f"/orgs/{org}/teams/{slug}/members", limit=10)
+        except Exception:
+            continue
+        if members:
+            out[t] = ["@" + m["login"].lower() for m in members]
+    return out
+
+
+def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all_authors: bool = False) -> dict:
+    pr = gh.get(f"/repos/{repo}/pulls/{number}")
+    if not pr:
+        return {"repo": repo, "number": number, "status": "skip", "reason": "pull request not found"}
+    author = pr["user"]["login"]
+    agent = agent_of(author, extra_agents)
+    out = {"repo": repo, "number": number, "url": pr.get("html_url"), "author": author, "agent": agent,
+           "merged": bool(pr.get("merged")), "merged_by": (pr.get("merged_by") or {}).get("login"),
+           "state": pr.get("state")}
+    if not agent and not all_authors:
+        return dict(out, status="skip", reason=f"{author} is not a known coding agent")
+    base, head = pr["base"]["sha"], pr["head"]["sha"]
+    loc, text = P.codeowners_at(gh, repo, base)
+    if not loc:
+        return dict(out, status="skip", reason="no CODEOWNERS at the base commit")
+    files = [f["filename"] for f in gh.pages(f"/repos/{repo}/pulls/{number}/files")]
+    reviews = gh.pages(f"/repos/{repo}/pulls/{number}/reviews")
+    reg = CO.compile_register(text, loc, ref=base, commit=base)
+    if reg["teams_unknown"]:
+        reg = CO.compile_register(text, loc, ref=base, commit=base, teams=_teams(gh, reg["teams_unknown"]))
+    approvals = CO.approvals_from_reviews(reviews)
+    actor = "@" + author.lower()
+    cert = CO.gate(reg, files, actor, approvals, head=head, base=base)
+    stale = CO.gate(reg, files, actor, approvals, head=head, stale_ok=True, base=base)
+    owned = [d for d in cert["decisions"] if d["owners"]]
+    row = dict(out, agent=agent, codeowners=True, codeowners_location=loc, base_sha=base, head_sha=head,
+               files=len(files), owned_files=len(owned), owners=sorted({o for d in owned for o in d["owners"]}),
+               team_owned=any(d.get("teams_unknown") for d in owned),
+               approvals=len(approvals), approvers=[a["by"] for a in approvals],
+               verdict_head=cert["summary"]["verdict"], verdict_any_commit=stale["summary"]["verdict"])
+    if row["merged"]:
+        category = P.classify(row)
+        # A merge by a member of an owning team whose membership could be read is a merge by an owner.
+        merger = "@" + (row.get("merged_by") or "").lower()
+        if category == "no approval, merged by someone not a listed owner" and any(
+                merger in (reg["teams"].get(o) or []) for o in row["owners"] if "/" in o):
+            category = "no approval, merged by a listed owner"
+        if category in P.STRICT:
+            status = "flagged"
+        elif category in P.UNCERTAIN:
+            status = "unsettled"
+        else:
+            status = "ok"
+    else:
+        category = "touched no owned file" if not owned else (
+            "approved by an owner" if cert["summary"]["verdict"] == "ALLOW" else "needs an owner's approval")
+        status = "needs-owner" if category == "needs an owner's approval" else "ok"
+    return dict(row, status=status, category=category, detail=CO.render(cert))
+
+
+_HEAD = {"flagged": "Merged with no approval from anyone entitled to give it",
+         "unsettled": "Merged without an owner's approval; whether the person who merged it may approve cannot be read",
+         "needs-owner": "Needs an owner's approval before it merges",
+         "ok": "No problem found",
+         "skip": "Not checked"}
+
+
+def report(r: dict) -> str:
+    """Markdown for a pull request comment or a job summary."""
+    lines = [MARKER, f"**contradish agent-check: {_HEAD[r['status']]}**", ""]
+    if r["status"] == "skip":
+        return "\n".join(lines + [r["reason"]])
+    who = f"`{r['author']}`" + (f" ({r['agent']})" if r.get("agent") else "")
+    lines.append(f"Pull request by {who}: {r['category']}.")
+    if r["merged"]:
+        lines.append(f"Merged by `{r.get('merged_by') or 'unknown'}`.")
+    if r["status"] == "flagged":
+        lines += ["", "It changed files that CODEOWNERS (at the base commit) assigns to someone else, and no listed "
+                  "owner approved or merged it. If ownership was not meant to be enforced here, this needs no action; "
+                  "otherwise an owner should review the change after the fact."]
+    elif r["status"] == "needs-owner":
+        lines += ["", "It changes files that CODEOWNERS (at the base commit) assigns to someone else. An owner's "
+                  "approval on the latest commit is needed."]
+    lines += ["", "```", r["detail"], "```", "",
+              "Rules: CODEOWNERS is read at the base commit; only a listed owner's latest review counts; before merge "
+              "it must be on the final commit. [How this is checked](https://github.com/michelejoseph/contradish/blob/"
+              "main/docs/AGENT_CHECK.md)"]
+    return "\n".join(lines)
+
+
+def _send(gh: P.GitHub, method: str, path: str, body: dict):
+    req = urllib.request.Request(P.API + path, data=json.dumps(body).encode(), method=method,
+                                 headers={"Authorization": f"Bearer {gh.token}", "Accept": "application/vnd.github+json",
+                                          "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "contradish-agent-check",
+                                          "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read() or b"null")
+
+
+def comment(gh: P.GitHub, repo: str, number: int, text: str) -> None:
+    """One comment per pull request, updated in place rather than repeated."""
+    for c in gh.pages(f"/repos/{repo}/issues/{number}/comments", limit=10):
+        if MARKER in (c.get("body") or ""):
+            if c["body"] != text:
+                _send(gh, "PATCH", f"/repos/{repo}/issues/comments/{c['id']}", {"body": text})
+            return
+    _send(gh, "POST", f"/repos/{repo}/issues/{number}/comments", {"body": text})
+
+
+def scan(gh: P.GitHub, repo: str, since: str, extra_agents: tuple = ()) -> list:
+    """Every merged pull request by a known agent since a date (search returns up to 1,000 per agent)."""
+    authors = ["app/" + a for a in P.AGENTS.values()] + list(extra_agents)
+    seen, out = set(), []
+    for who in authors:
+        q = f"repo:{repo} is:pr is:merged author:{who} merged:>={since}"
+        for page in range(1, 11):
+            got = gh.get("/search/issues", q=q, per_page=100, page=page) or {}
+            items = got.get("items") or []
+            for it in items:
+                if it["number"] not in seen:
+                    seen.add(it["number"])
+                    out.append(evaluate(gh, repo, it["number"], extra_agents))
+            if len(items) < 100:
+                break
+    return sorted(out, key=lambda r: r["number"])
+
+
+def render_scan(rows: list, repo: str, since: str) -> str:
+    checked = [r for r in rows if r["status"] != "skip"]
+    flagged = [r for r in checked if r["status"] == "flagged"]
+    unsettled = [r for r in checked if r["status"] == "unsettled"]
+    lines = [f"{len(rows)} merged agent pull requests in {repo} since {since}; {len(checked)} checked against CODEOWNERS.",
+             f"  flagged (no approval from anyone entitled to give it): {len(flagged)}",
+             f"  unsettled (merger's team membership or automation cannot be read): {len(unsettled)}"]
+    for r in flagged + unsettled:
+        lines.append(f"  #{r['number']:<6} {r['status']:9s} {r['agent'] or r['author']:8s} merged by "
+                     f"{r.get('merged_by') or '?'}: {r['category']}  {r.get('url') or ''}")
+    return "\n".join(lines)
+
+
+def _opt(argv: list, name: str, default=None):
+    return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+
+
+def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__.strip())
+        return 0 if argv else 2
+    cmd = argv[0]
+    extra = tuple(a.strip() for a in (_opt(argv, "--agents") or os.environ.get("INPUT_AGENTS") or "").split(",")
+                  if a.strip())
+    gh = gh or P.GitHub()
+    if cmd == "pr":
+        repo = _opt(argv, "--repo") or os.environ.get("GITHUB_REPOSITORY")
+        if len(argv) < 2 or not repo:
+            print("usage: contradish agent-check pr NUMBER --repo OWNER/NAME", file=sys.stderr)
+            return 2
+        r = evaluate(gh, repo, int(argv[1]), extra, "--all-authors" in argv)
+        print(report(r).replace(MARKER + "\n", ""))
+        return 1 if r["status"] in ("flagged", "needs-owner") else 0
+    if cmd == "scan":
+        repo, since = _opt(argv, "--repo"), _opt(argv, "--since", time.strftime("%Y-01-01"))
+        if not repo:
+            print("usage: contradish agent-check scan --repo OWNER/NAME [--since YYYY-MM-DD]", file=sys.stderr)
+            return 2
+        rows = scan(gh, repo, since, extra)
+        print(render_scan(rows, repo, since))
+        if _opt(argv, "--out"):
+            with open(_opt(argv, "--out"), "w") as f:
+                f.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+        return 1 if any(r["status"] == "flagged" for r in rows) else 0
+    if cmd == "event":
+        path = os.environ.get("GITHUB_EVENT_PATH")
+        if not path:
+            print("agent-check event runs inside GitHub Actions (GITHUB_EVENT_PATH is not set)", file=sys.stderr)
+            return 2
+        ev = json.load(open(path))
+        pr = ev.get("pull_request")
+        if not pr:
+            print("not a pull request event; nothing to check")
+            return 0
+        repo = ev["repository"]["full_name"]
+        r = evaluate(gh, repo, pr["number"], extra, os.environ.get("INPUT_ALL_AUTHORS", "false") == "true")
+        text = report(r)
+        summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if summary:
+            with open(summary, "a") as f:
+                f.write(text + "\n")
+        print(text.replace(MARKER + "\n", ""))
+        if r["status"] != "skip" and os.environ.get("INPUT_COMMENT", "true") == "true" and \
+                (r["status"] in ("flagged", "unsettled", "needs-owner") or r["merged"]):
+            try:
+                comment(gh, repo, pr["number"], text)
+            except Exception as e:                       # a comment that cannot be posted never hides the verdict
+                print(f"could not comment ({e}); the verdict above stands", file=sys.stderr)
+        fail_on = os.environ.get("INPUT_FAIL_ON", "flagged")
+        bad = {"flagged": ("flagged",), "needs-owner": ("flagged", "needs-owner"), "never": ()}.get(fail_on, ("flagged",))
+        return 1 if r["status"] in bad else 0
+    print(f"unknown: agent-check {cmd}. pr, scan or event", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

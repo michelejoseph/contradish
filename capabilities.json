@@ -1,7 +1,7 @@
 {
  "format": "contradish.capabilities/1",
  "name": "contradish",
- "version": "1.84.0",
+ "version": "1.85.0",
  "summary": "Checks that what an AI system is told, remembers and acts on changes only for reasons with the right to change it, including across compression (summaries, handoffs, memory), and records it so it cannot be rewritten undetected. Deterministic: no judge model.",
  "repository": "https://github.com/michelejoseph/contradish",
  "license": "MIT",

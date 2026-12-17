@@ -1,0 +1,68 @@
+# agent-check: agent pull requests that change someone else's code
+
+AI coding agents (Copilot's coding agent, Devin, Claude, Cursor, Jules) open pull requests under their own accounts. When one changes a file that your CODEOWNERS assigns to someone else, an owner should approve it. Many repositories keep a CODEOWNERS file without requiring code owner review, so nothing checks.
+
+On public GitHub, of 316 merged agent pull requests that changed files someone else owned, 42 had no approval from anyone entitled to give it, and in 12 the agent merged its own change (docs/PRINDEX.md). agent-check finds these in your repository, past and future.
+
+## See your repository's history first
+
+```
+pip3 install contradish
+export GITHUB_TOKEN=...          # read access to the repository is enough
+contradish agent-check scan --repo OWNER/NAME --since 2026-01-01
+contradish agent-check pr 42 --repo OWNER/NAME
+```
+
+## Install it as a GitHub Action
+
+Add `.github/workflows/agent-check.yml`:
+
+```yaml
+name: agent-check
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, closed]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: michelejoseph/contradish/agent-check@v1.85.0
+```
+
+It runs on agents' pull requests only (people's are skipped) and does three things:
+- **Before merge**, it reports whether every owned file the agent changed has an owner's approval on the latest commit. With `fail-on: needs-owner` the check fails until it does; make it a required status check to block the merge.
+- **After merge**, it reports who approved and who merged. It flags the pull request, and fails the job, when nobody entitled to approve took part: no owner approved, and neither a listed owner nor a member of an owning team merged it.
+- **It comments once** on the pull request and updates that comment rather than adding new ones. Set `comment: false` to report only in the job summary.
+
+| Input | Default | |
+|---|---|---|
+| `fail-on` | `flagged` | `flagged`, `needs-owner` (also fail while an owner's approval is missing), or `never` |
+| `comment` | `true` | comment on the pull request |
+| `agents` | | extra author logins to treat as agents, comma-separated |
+| `all-authors` | `false` | check every pull request, not only agents' |
+| `token` | workflow token | needs read access, and `pull-requests: write` to comment |
+
+## Why `pull_request_target` is safe here
+
+`pull_request_target` runs with the base branch's permissions, which is unsafe when a workflow checks out and runs the pull request's code. This action never does. It installs contradish from the action itself and reads the pull request through the API: its files, its reviews, and CODEOWNERS **at the base commit**. A pull request that edits CODEOWNERS or the workflow cannot change what it is checked against.
+
+## Rules
+
+The same as the CODEOWNERS gate (docs/CODEOWNERS_GATE.md):
+- CODEOWNERS is read at the base commit, never the head.
+- An approval counts only from a listed owner, or a member of an owning team, as that reviewer's latest decision.
+- Before merge, the approval must be on the final commit. After merge, an owner's approval on any commit counts.
+- A merge by a listed owner is reported but not flagged, because merging is itself an owner's decision.
+
+Merged pull requests are reported in the categories of the agent pull request index (docs/PRINDEX.md).
+
+## Limits
+
+- **Team membership.** The workflow token cannot read an organization's teams. Where a team owns a file and a team member merged without approving, the result is "unsettled", not flagged. Pass a token with `read:org` as `token` to resolve it.
+- **Agents are recognised by author.** A pull request an agent wrote but a person opened is the person's. Add other bot accounts with `agents`.
+- **It does not replace branch protection.** Requiring code owner review in branch protection blocks every such merge. agent-check is for repositories that have not turned that on, and for finding what merged before they did.

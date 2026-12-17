@@ -51,6 +51,17 @@ contradish codeowners gate --pr 42 --out cert.json        # a real pull request,
 contradish codeowners check cert.json                     # re-derive every decision, standard library only
 ```
 
+Or install it as a GitHub Action that checks every agent pull request, before and after merge, and comments when
+no one entitled to approve took part ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)):
+
+```yaml
+- uses: michelejoseph/contradish/agent-check@v1.85.0
+```
+
+```
+contradish agent-check scan --repo OWNER/NAME --since 2026-01-01   # your repository's history first
+```
+
 ([CODEOWNERS_GATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CODEOWNERS_GATE.md))
 
 ## How the work is done
@@ -63,7 +74,7 @@ manifests are sealed in an append-only record that gains an entry every day and 
 ## In CI and in agents
 
 ```yaml
-- uses: michelejoseph/contradish@v1.84.0      # no API key, no model, no network
+- uses: michelejoseph/contradish@v1.85.0      # no API key, no model, no network
 ```
 
 Also as a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish
