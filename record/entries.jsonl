@@ -24,3 +24,4 @@
 {"date": "2026-12-15", "digest": "a0c05f142d1ceea25cf84dd30f065bb7ec65dfb2f0af3c0eda847566ca6d06c2", "index": 23, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-15T01:51:44+00:00"}
 {"digest": "e19f8d6e47988bfcd92e56c75ca94c26b16c13825c876cf6e0c3ffe324c708dc", "index": 24, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-16T02:22:19+00:00"}
 {"date": "2026-12-16", "digest": "24a53e134568552fe50183cfa4780b05e42afc10fc695025f389babc95057973", "index": 25, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-16T02:22:20+00:00"}
+{"digest": "3b74a8527e4f836e29e8a9296f22b4008b04087ea98df8643efa3134a6421c74", "index": 26, "kind": "evidence", "label": "agent pull request index 2025-10 to 2026-12: manifest (data on request)", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T13:00:46+00:00"}

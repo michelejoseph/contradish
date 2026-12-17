@@ -160,6 +160,10 @@ class Seal:
 
     # -- writing --------------------------------------------------------------------------------------------
     def _append(self, kind: str, body: dict, **extra) -> dict:
+        # Check the signing key first: an entry written without a checkpoint leaves the record unsigned.
+        if not os.path.exists(os.path.join(self.path, "operator.key")):
+            raise SealError(f"no operator key at {os.path.join(self.path, 'operator.key')}: nothing was written "
+                            "(copy the record's signing key there, append, then remove it)")
         digest = sha(body)
         os.makedirs(os.path.join(self.path, "objects"), exist_ok=True)     # git does not keep an empty folder
         with open(os.path.join(self.path, "objects", digest + ".json"), "w", encoding="utf-8") as f:

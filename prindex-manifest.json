@@ -1,0 +1,23 @@
+{
+ "dataset": "agent pull request index",
+ "schema": "contradish.prindex/1",
+ "rows_sha256": "07897b482f9b03f00b702eb28668bcc439a2e1dfd3086b1a1cd704a31deff78f",
+ "pull_requests_read": 7241,
+ "created_from": "2025-10-07",
+ "created_to": "2026-12-17",
+ "repositories": 3171,
+ "merged_touching_owned": 316,
+ "merged_with_no_entitled_approval": {
+  "k": 42,
+  "n": 316,
+  "share": 0.1329,
+  "ci95": [
+   0.0999,
+   0.1748
+  ],
+  "upper_k": 68,
+  "upper_share": 0.2152
+ },
+ "merged_by_agent_itself": 12,
+ "data": "available on request"
+}
