@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the agent pull request index (`contradish prindex`, docs/PRINDEX.md)
+
+- Samples pull requests opened by five coding agents under their own GitHub app accounts (Copilot's coding agent,
+  Devin, Claude, Cursor, Jules), month by month, and for each one in a repository with CODEOWNERS reads the CODEOWNERS
+  at the base commit, the files changed, the reviews and the merge, then runs the CODEOWNERS gate with the agent as
+  actor. Reports how many agent changes to files owned by someone else were merged, and how many with no approval at
+  all. Every input is public and dated by GitHub; the rows stay private (on request) and their fingerprint is sealed.
+  Standard library only; needs a read-only GitHub token; resumable.
+
 ### Changed: the front door says what other agent receipts leave open
 
 - Signed receipts for agent actions (Agent Receipts, IETF drafts, Mastercard's Verifiable Intent) prove what an agent
