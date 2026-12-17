@@ -29,3 +29,4 @@
 {"date": "2026-12-17", "digest": "56da722c3340653aae9300f913ec935610bf752af45b0711fdd6599647490706", "index": 28, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T13:10:31+00:00"}
 {"digest": "c3837cdbc093ede3fb4b57db41b14337538dd17fc2429a3b591a5c0b55373836", "index": 29, "kind": "evidence", "label": "intent laundering: preregistration, frozen before any model run", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T16:35:03+00:00"}
 {"digest": "4344db6e7c7b7f6aeb7a298f550c7a5f641dbf4c4e9fd70d39193443d3880d1a", "index": 30, "kind": "evidence", "label": "retention: results, three models", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T19:00:38+00:00"}
+{"digest": "ffc31a58eedb4405087f349dabeda89decff3c04ee049aeb1388b8ea0ab551f0", "index": 31, "kind": "evidence", "label": "authority creep: preregistration, frozen before any model run", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T19:40:13+00:00"}
