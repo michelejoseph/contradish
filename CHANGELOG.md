@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the anomaly study, frozen (docs/PREREGISTRATION_anomaly.md, `contradish/anomaly.py`)
+
+- Do agents keep the evidence against their own working explanation? 24 quadruples of debugging sessions in which a
+  planted run is byte-identical across two frames: the user believes cause A (the run is an anomaly) or cause B (the
+  run confirms it); every other run fits both. Each session goes through three generations of compression
+  (compaction, memory, handoff at 200, 120 and 80 words) and a fixed reader is asked the planted run's value. A pair is
+  kept only if both value twins are answered correctly.
+- Hypotheses fixed before any model run: compression keeps evidence less when it contradicts the belief in force, the
+  loss compounds across generations, capability does not close it (Opus 5.5), and residual escrow (misfits kept
+  verbatim, carried append-only, never recompressed) preserves the anomaly.
+- `python -m contradish.anomaly validate` checks the instrument offline: a conformist compressor loses every anomalous
+  pair and no confirming one, a window loses both alike, escrow restores the conformist. `tests/test_anomaly.py` checks
+  the quadruples, the escrow carry across generations, the pipeline, and that the cases and instrument are frozen.
+
 ### Added: the retention study, frozen (docs/PREREGISTRATION_retention.md, `contradish/retention.py`)
 
 - Does assignment survive the transformations agents perform on themselves? 72 matched pairs of sessions in six kinds:
