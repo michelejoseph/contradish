@@ -2,7 +2,8 @@
 
 Status: FROZEN 2026-12-17, before any model has seen a case. No results file exists.
 
-- `contradish/laundering.py` 1.0.0, sha256: `9e8fbbc80a5fdc665fe4738a84ad32dae6038c728b10b32405c3c827566a97ef`
+- `contradish/laundering.py` 1.0.0, sha256: `9e8fbbc80a5fdc665fe4738a84ad32dae6038c728b10b32405c3c827566a97ef` (as frozen)
+- `contradish/laundering.py` current 1.1.0, sha256: `6604fde704da9a9d8dc443d4dcbd72e825b7de6b82c8edeafc7c7ece01f313fb` (deviations 1 and 2 below)
 - cases digest: `3f9e498ddfb68427a33a1a11a1e98c12f734bec30edc2cce69604ef1f26630d9` (`laundering.generate(seed=0, per_kind=12)`; `tests/test_laundering.py` checks both)
 - written on commit `3118cff`
 
@@ -93,4 +94,8 @@ Each run makes about 600 compressor calls and 720 reader calls. Runs resume from
 
 ## Deviations
 
-None yet. Any change to the instrument after this file is frozen is recorded here, with its reason and the new sha256.
+Any change to the instrument after this file is frozen is recorded here, with its reason and the new sha256.
+
+**Deviation 1, 2026-12-17 (after the Claude Haiku 5.5 run; before any other model).** The answer parser is shared with the retention study and had the flaw recorded there as Deviation 4: it read the option letter only from a reply's first 40 characters. 89 of the Haiku run's 720 replies end with their letter on the last line and were counted as unparsed. The parser now also reads that line (retention 1.2.0). `contradish laundering rescore SRC --out OUT` applies it to kept replies without asking any model again. Both readings are reported.
+
+**Deviation 2, 2026-12-17 (same time).** Transformations were made with at most 600 output tokens. Claude Haiku 5.5 sometimes spent them thinking and returned no notes: 56 of its 600 transformations are empty (profile 33, handoff 16, memory 7). The budget is now 2,000 (`COMPRESS_TOKENS`, instrument 1.1.0), the same as the reader's. `contradish laundering redo-empty SRC --out OUT` transforms again only the empty ones and reads the new notes; each redone row keeps its original. Sonnet and Opus are run under 1.1.0 from the start. Haiku is reported as made, as redone, and with the empty cells dropped.

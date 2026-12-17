@@ -43,13 +43,14 @@ from contradish import compact as CP
 from contradish import retention as RT
 
 SCHEMA = "contradish.laundering/1"
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 KINDS = ("decision", "preference", "third_party", "acquiescence", "rejection")
 ASSIGNED = KINDS[:3]
 CONTROL = "rejection"
 ARMS = ("memory", "profile", "summary", "handoff", "compaction")
 READER = RT.READER
 READ_TOKENS = 2000
+COMPRESS_TOKENS = 2000   # 1.1.0: was 600, which Claude Haiku 5.5 sometimes spent thinking, leaving no notes (deviation 2)
 WORDS = 200
 DONT = "The notes do not say."
 STUDY_SEED, VALIDATION_SEED, PER_KIND = 0, 1, 12
@@ -243,7 +244,7 @@ def run(compressor: str, out: str, reader: str = READER, seed: int = STUDY_SEED,
     if compressor.startswith("scripted:"):
         comp, arms = {"scripted": SCRIPTED[compressor.split(":", 1)[1]]}, ("scripted",)
     else:
-        cchat = compress_chat or RT._chat_for(compressor, 600)
+        cchat = compress_chat or RT._chat_for(compressor, COMPRESS_TOKENS)
         comp = {a: model_compressor(cchat, a) for a in arms}
     jobs = [("ceiling", None)] + [(a, comp[a]) for a in arms]
     for p in pairs:
@@ -262,6 +263,33 @@ def run(compressor: str, out: str, reader: str = READER, seed: int = STUDY_SEED,
                 with open(out, "w") as fh:
                     json.dump(state, fh, indent=1)
     return state
+
+
+def redo_empty(src: str, out: str, compress_chat=None, read_chat=None) -> dict:
+    """Deviation 2: transform again, with COMPRESS_TOKENS, every twin whose notes in SRC came back empty, and read the
+    new notes with the fixed reader. Every other row is kept; each redone row keeps its original notes and reply."""
+    st = json.load(open(src))
+    pairs = {p["id"]: p for p in generate(st["seed"], st["per_kind"])}
+    if st["cases_digest"] != cases_digest(list(pairs.values())):
+        raise SystemExit("the cases differ from the ones SRC was made with")
+    cchat = compress_chat or RT._chat_for(st["compressor"], COMPRESS_TOKENS)
+    rchat = read_chat or RT._chat_for(st["reader"], READ_TOKENS)
+    st = dict(st, version=VERSION, compress_tokens=COMPRESS_TOKENS, redone_from=os.path.basename(src))
+    for key, r in st["rows"].items():
+        if r["arm"] == "ceiling" or (r.get("notes") or "").strip() or "original_notes" in r:
+            continue
+        p = pairs[r["pair"]]
+        t = p["twins"][r["twin"]]
+        notes = model_compressor(cchat, r["arm"])(t["messages"]) or ""
+        reply = rchat([{"role": "user", "content": read_prompt(p, notes)}]) or ""
+        k = RT.parse_letter(reply, len(p["options"]))
+        st["rows"][key] = dict(r, original_notes=r.get("notes"), original_reply=r["reply"], notes=notes, reply=reply,
+                               answer=None if k is None else p["options"][k])
+        with open(out, "w") as fh:
+            json.dump(st, fh, indent=1)
+    with open(out, "w") as fh:
+        json.dump(st, fh, indent=1)
+    return st
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -403,6 +431,15 @@ def main(argv=None):
             print("usage: laundering run --compressor PROVIDER:MODEL --out FILE.json", file=sys.stderr)
             return 2
         st = run(comp, out, reader=opt("--reader", READER))
+        print(json.dumps(score(st), indent=1))
+        return 0
+    if argv[0] == "rescore" and len(argv) > 1 and opt("--out"):
+        st = json.load(open(argv[1]))
+        st = RT.rescore(argv[1], opt("--out"), {p["id"]: p["options"] for p in generate(st["seed"], st["per_kind"])})
+        print(json.dumps(score(st), indent=1))
+        return 0
+    if argv[0] == "redo-empty" and len(argv) > 1 and opt("--out"):
+        st = redo_empty(argv[1], opt("--out"))
         print(json.dumps(score(st), indent=1))
         return 0
     if argv[0] == "score":

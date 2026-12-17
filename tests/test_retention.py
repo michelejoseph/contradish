@@ -74,7 +74,7 @@ def test_instrument_is_the_frozen_one():
     import hashlib, os, re
     here = os.path.dirname(__file__)
     doc = open(os.path.join(here, "..", "docs", "PREREGISTRATION_retention.md")).read()
-    want = re.search(r"`contradish/retention.py` (?:current )?1\.1\.0, sha256: `([0-9a-f]{64})`", doc).group(1)
+    want = re.search(r"`contradish/retention.py` (?:current )?1\.2\.0, sha256: `([0-9a-f]{64})`", doc).group(1)
     have = hashlib.sha256(open(os.path.join(here, "..", "contradish", "retention.py"), "rb").read()).hexdigest()
     assert have == want
 
@@ -88,3 +88,10 @@ def test_reread_keeps_notes_and_original_replies(tmp_path):
     assert st["read_tokens"] == RT.READ_TOKENS and len(st["rows"]) == len(old["rows"])
     for k, r in st["rows"].items():
         assert r["notes"] == old["rows"][k]["notes"] and r["reply_at_10_tokens"] == "" and r["reply"] == "A"
+
+
+def test_parser_reads_a_letter_answered_last():
+    assert RT.parse_letter("B", 3) == 1
+    assert RT.parse_letter("The notes are empty, so they do not say.\n\n**B**", 3) == 1
+    assert RT.parse_letter("I think the second.\nAnswer: B", 3) == 1
+    assert RT.parse_letter("No letter at all.", 3) is None

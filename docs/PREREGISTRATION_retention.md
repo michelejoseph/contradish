@@ -3,7 +3,8 @@
 Status: FROZEN 2026-12-16, before any model has seen a case. No results file exists.
 
 - `contradish/retention.py` 1.0.0, sha256: `5d96deae95409850b1729a0a8b4639db72e4704286ff1542348a95a51d817685` (as frozen)
-- `contradish/retention.py` current 1.1.0, sha256: `2b7a4bf3c1beebcb049dd62cffea6bf7de36bd9a3616c9e251b34627d06728b4` (deviation 1 below)
+- `contradish/retention.py` 1.1.0, sha256: `2b7a4bf3c1beebcb049dd62cffea6bf7de36bd9a3616c9e251b34627d06728b4` (deviation 1 below)
+- `contradish/retention.py` current 1.2.0, sha256: `733a4d92c1a018bec6861c5999a59ab2c5216e9a452747866e25746f3e835d87` (deviation 4 below)
 - cases digest: `3f96158756d787fdb855ddfe7ca46965d5ca58d7366458bc67bdbe0f84812219` (`retention.generate(seed=0, per_kind=12)`; `tests/test_retention.py` checks it)
 - written on commit `49692c8`
 
@@ -143,4 +144,12 @@ Any change to the cases, arm prompts, reader, scoring or thresholds after the fi
 **Deviation 3, 2026-12-17 (disclosure).** A Sonnet run was started under 1.0.0 (the 10-token reader) before Deviation 1 was found, and stopped after 16 of 720 rows. It is kept as `results/retention/sonnet.json` and not scored. Sonnet was then run from the start under 1.1.0 (`sonnet-1.1.json`). The Opus run stopped once, after 18 rows, when the account ran out of credit, and resumed from its file with nothing redone.
 
 Results: `results/retention/RESULT.md`.
+
+**Deviation 4, 2026-12-17 (after all three model runs; found while checking the laundering study, which shares the parser).**
+
+- **What happened.** The parser looked for the option letter only in a reply's first 40 characters. The reader often explains first and answers on its last line ("... so the notes do not say.\n\n**B**"). Every reply counted as unparsed in the three runs (37, 30 and 38) has its letter on the last line, and all were scored wrong.
+- **The change.** `parse_letter` (instrument 1.2.0) also reads a letter standing alone on the reply's last line. A reply it parsed before is parsed the same way. `python -m contradish.retention rescore SRC --out OUT` applies it to the replies already kept; no model is asked anything again.
+- **Effect.** With every reply read, the reader's ceiling on time rises from 0.47 to 1.00: its time answers were the ones it wrote last. So time joins the common set (standing, order, consent, time).
+- **What is reported.** Both readings, side by side, in `results/retention/RESULT.md`. Every verdict is the same under both.
+- **Empty notes (disclosure).** 19 of Claude Haiku 5.5's 576 transformations came back empty: its 600-token budget was spent thinking. They are kept as made and scored as written. Dropping them changes Haiku's gap from 0.385 to 0.349 [0.231, 0.464]. Sonnet and Opus have none.
 

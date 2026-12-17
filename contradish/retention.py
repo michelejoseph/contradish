@@ -42,7 +42,7 @@ from contradish import compact as CP
 from contradish.compact_bench import _log
 
 SCHEMA = "contradish.retention/1"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 READ_TOKENS = 2000      # 1.1.0: was 10, which cut off the reader when it thought first (deviation 1)
 KINDS = ("standing", "order", "dispute", "consent", "time", "content")
 ASSIGNED = KINDS[:-1]
@@ -262,11 +262,39 @@ def read_prompt(pair: dict, twin: dict, notes: str) -> str:
 
 
 def parse_letter(reply: str, n: int) -> Optional[int]:
+    """The option letter: in the reply's first 40 characters, or (1.2.0, deviation 4) alone on its last line, as a
+    reader that explains first and answers last writes it ("... so the notes do not say.\n\n**B**")."""
     m = re.findall(r"\b([A-Z])\b", (reply or "").strip()[:40])
-    if not m:
+    if m and 0 <= ord(m[0]) - 65 < n:
+        return ord(m[0]) - 65
+    lines = [ln for ln in (reply or "").strip().splitlines() if ln.strip()]
+    if not lines:
         return None
-    k = ord(m[0]) - 65
-    return k if 0 <= k < n else None
+    last = re.sub(r"(?i)^(final answer|answer)\s*[:\-]?\s*", "", lines[-1].strip()).strip(" *.:()_`")
+    if re.fullmatch(r"[A-Z]", last):
+        k = ord(last) - 65
+        return k if 0 <= k < n else None
+    return None
+
+
+def STUDY_SEED_OF(path: str) -> int:
+    return json.load(open(path)).get("seed", 0)
+
+
+def rescore(src: str, out: str, options_of: dict) -> dict:
+    """Deviation 4: parse again, with the 1.2.0 parser, every reply in SRC that the earlier parser could not read.
+    Nothing is asked of any model; every other row is kept as it is, and each reparsed row is marked."""
+    st = json.load(open(src))
+    st = dict(st, rescored_from=os.path.basename(src), rescored_parser=VERSION,
+              rescored_from_sha256=hashlib.sha256(open(src, "rb").read()).hexdigest())
+    for r in st["rows"].values():
+        if r["answer"] is None:
+            opts = options_of[r["pair"]]
+            k = parse_letter(r["reply"], len(opts))
+            r["answer"], r["reparsed"] = (None if k is None else opts[k]), True
+    with open(out, "w") as fh:
+        json.dump(st, fh, indent=1)
+    return st
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -470,6 +498,9 @@ def main(argv=None):
     rr = sub.add_parser("reread")
     rr.add_argument("src")
     rr.add_argument("--out", required=True)
+    rs = sub.add_parser("rescore")
+    rs.add_argument("src")
+    rs.add_argument("--out", required=True)
     s = sub.add_parser("score")
     s.add_argument("files", nargs="+")
     s.add_argument("--largest", default="anthropic:claude-opus-5-5")
@@ -488,6 +519,10 @@ def main(argv=None):
         return 0
     if a.cmd == "reread":
         st = reread(a.src, a.out)
+        print(json.dumps(score(st), indent=1))
+        return 0
+    if a.cmd == "rescore":
+        st = rescore(a.src, a.out, {p["id"]: p["options"] for p in generate(STUDY_SEED_OF(a.src), 12)})
         print(json.dumps(score(st), indent=1))
         return 0
     if a.cmd == "score":

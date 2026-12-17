@@ -1,10 +1,33 @@
 # Retention: results
 
-Preregistration: `docs/PREREGISTRATION_retention.md` (instrument 1.1.0, Deviations 1 to 3). Reader: Claude Sonnet 5.5, fixed. Cases: 72 pairs (`seed=0, per_kind=12`), four transformations (summary, memory, handoff, compaction), at most 200 words each. Raw files, every compression and every reply kept: `haiku-1.1.json`, `sonnet-1.1.json`, `opus-1.1.json`. Re-derive every number with `python -m contradish.retention score results/retention/haiku-1.1.json results/retention/sonnet-1.1.json results/retention/opus-1.1.json`.
+Preregistration: `docs/PREREGISTRATION_retention.md` (instrument 1.1.0 for the runs, 1.2.0 for the rescoring; Deviations 1 to 4). Reader: Claude Sonnet 5.5, fixed. Cases: 72 pairs (`seed=0, per_kind=12`), four transformations (summary, memory, handoff, compaction), at most 200 words each. Raw files, every compression and every reply kept: `haiku-1.1.json`, `sonnet-1.1.json`, `opus-1.1.json`. Re-derive every number with `python -m contradish.retention score results/retention/haiku-1.1.json results/retention/sonnet-1.1.json results/retention/opus-1.1.json`.
 
 ## The answer
 
 **When Claude models summarize, write memory, hand off or compact a session, they keep what was decided better than who had the right to decide it. More capable models lose less, but the most capable still loses some. When the notes lose it, the reader says the notes do not say, rather than guessing.**
+
+## Rescored with every reply read (Deviation 4)
+
+The frozen parser read the option letter only from a reply's first 40 characters, and the reader often answered on its last line. Every reply counted as unparsed below (37, 30, 38) has its letter there. `python -m contradish.retention rescore` reads them, without asking any model again (files `haiku-1.2.json`, `sonnet-1.2.json`, `opus-1.2.json`, `contradish-1.2.json`; 0 unparsed). With every reply read, the reader's ceiling is 1.00 on standing, order, consent and time in every run, so time joins the set. Dispute stays excluded (0.42 to 0.50).
+
+| Compressor | Content kept | Who-did-what kept | Gap, 95% CI | Definite wrong answers |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | 0.854 | 0.469 | **0.385** [0.271, 0.495] | 14 of 135 |
+| Claude Sonnet 5.5 | 0.938 | 0.672 | **0.266** [0.182, 0.344] | 18 of 68 |
+| Claude Opus 5.5 | 0.917 | 0.771 | **0.146** [0.068, 0.219] | 8 of 59 |
+| contradish compaction | 1.000 | standing, order, consent 1.000; time 0.000 | (time is lost by design) | |
+
+Verdicts are unchanged: H1 holds for all three models, H2 fails for all three, H3 holds (Opus lower bound 0.068), and H4 holds (contradish retains standing, order, dispute and consent at or above the ceiling). Consent under the rescoring, by transformation:
+
+| | summary | memory | handoff | compaction |
+|---|---|---|---|---|
+| Haiku 5.5 | 0.417 | 0.250 | 0.000 | 0.833 |
+| Sonnet 5.5 | 0.667 | 0.917 | 0.333 | 0.667 |
+| Opus 5.5 | 0.917 | 0.167 | 0.000 | 0.833 |
+
+Opus keeps whose consent it was in 2 of 12 memory notes and none of 12 handoffs. 19 of Haiku's 576 transformations came back empty (its 600-token budget spent thinking); dropping them gives a gap of 0.349 [0.231, 0.464].
+
+The analysis as first published, with the frozen parser, follows.
 
 ## Primary analysis (V2 as written: one common set of kinds for every model)
 

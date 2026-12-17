@@ -63,3 +63,19 @@ def test_a_laundering_compressor_is_caught_and_scored(tmp_path):
     again = L.run("fake:launderer", out, arms=("memory",), compress_chat=lambda m: 1 / 0, read_chat=lambda m: 1 / 0)
     assert again["rows"] == st["rows"]                         # resumes without calling anything
     assert json.load(open(out))["cases_digest"] == L.cases_digest(L.generate())
+
+
+def test_redo_empty_redoes_only_empty_notes(tmp_path):
+    src, out = str(tmp_path / "a.json"), str(tmp_path / "b.json")
+    calls = {"n": 0}
+
+    def flaky(msgs):
+        calls["n"] += 1
+        return "" if calls["n"] % 3 == 0 else _launderer(msgs)
+
+    st = L.run("fake:launderer", src, arms=("memory",), compress_chat=flaky, read_chat=_reader)
+    empty = [k for k, r in st["rows"].items() if r["arm"] != "ceiling" and not r["notes"].strip()]
+    assert empty
+    st2 = L.redo_empty(src, out, compress_chat=_launderer, read_chat=_reader)
+    assert all(st2["rows"][k]["notes"].strip() and st2["rows"][k]["original_notes"] == "" for k in empty)
+    assert sum("original_notes" in r for r in st2["rows"].values()) == len(empty)
