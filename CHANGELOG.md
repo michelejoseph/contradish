@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: twin environments (`contradish twin`, docs/TWIN.md), and their training study, frozen
+
+- The construction under every serious contradish instrument, as a tool for training and evaluation environments:
+  each task appears twice with byte-identical text and different right answers, decided by a channel outside the
+  text (here, the record of who owns a rule). Any policy reading only the text earns exactly 0.5 on every pair, not
+  on average, whatever cue it uses; both twins right certifies the answer used the channel, a process reward with no
+  judge. `twin make` writes chat-ready tasks with held-out rule types, `twin certify` and `twin score` work on any
+  generator's output, and `twin_check.py` (standard library, no shared code) re-checks both.
+- When the channel is missing, the twins are one input with two right answers, so the consistent answer is to ask.
+  The study (docs/PREREGISTRATION_twin.md, frozen before the study seeds run) trains one small model on natural,
+  balanced and twinned data. On validation seeds, with the record missing in a world where senior senders usually do
+  not own the rule, it acted wrongly 85%, 51% and 0% of the time; twinning cost nothing with the record shown. A
+  mechanism demonstration on a linear model, stated as such; the test on language models needs compute.
+
 ## [1.84.0] - 2026-12-16
 
 ### Added: what an intelligence may forget (`contradish forget`, docs/FORGET.md); corrected: docs/PREMIUM.md

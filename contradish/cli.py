@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "twin":
+        from contradish.twin import main as _twin
+        sys.exit(_twin(_argv[1:]))
     elif _argv[0] == "forget":
         from contradish.forget import main as _forget
         sys.exit(_forget(_argv[1:]))
