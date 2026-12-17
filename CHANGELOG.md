@@ -6,6 +6,21 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the ladder, what would resolve each contradiction (`contradish ladder`, docs/LADDER.md)
+
+- Every distinction asks whether the right answer is a function of what the system has. When it is not, what would
+  tell the cases apart decides whether intelligence can help: more samples, nothing (irreducible noise), a feature to
+  measure, the context, an intervention, the record, or a decision nobody with standing has made. One witness-pair
+  theorem covers every rung with the resource as a parameter (`ladder theory` checks each exactly). Measure, context
+  and causal facts are discovered: capability finds them. Record and open facts are constituted by acts: nothing finds
+  them but the record and the owners, and as intelligence gets cheaper they become the scarce input.
+- `contradish ladder run DATA` takes cases (what the system saw, the right answer, and any channels available:
+  repeats, unseen features, context, regime, record fields) and names, for every cluster of identical observations
+  with conflicting answers, which rung resolves it, with a witness pair and the counts. A field is named only if its
+  exceptions are within the stated noise and its split survives a permutation test corrected for every field tried;
+  fields that fit equally are listed, not chosen. On 40 planted worlds it named 319 of 320 causes, never a chance
+  field. `ladder_check.py` (standard library, no shared code) re-derives every number.
+
 ### Added: the expansion study, frozen (docs/PREREGISTRATION_expansion.md, `contradish/expansion.py`)
 
 - Where should an intelligent system expand its representation? Prediction error cannot tell a missing variable from
