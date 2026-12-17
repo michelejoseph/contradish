@@ -41,6 +41,9 @@ KINDS = [
     (("contradish.act_cert/",), "act certificate", "act_check.py"),
     (("contradish.boundary/1/cert",), "legitimacy-boundary certificate", "boundary_check.py"),
     (("contradish.watch/1/cert",), "drift watch certificate", "watch_check.py"),
+    (("contradish.codeowners-gate/",), "CODEOWNERS gate certificate", "codeowners_check.py"),
+    (("contradish.premium/",), "accountability premium report", "premium_check.py"),
+    (("contradish.forget/",), "forgetting-floor report", "forget_check.py"),
     (("contradish.explanation/",), "explanation of a decision", "explain_check.py"),
     (("contradish.consensus/1/cert",), "consensus certificate", "consensus_check.py"),
     (("contradish.legible_audit/", "contradish.legible_gate/"), "legibility certificate", "legible_check.py"),
@@ -75,6 +78,8 @@ OWN_COMMAND = {
     "envelope_check.py": "a message with a standing envelope: python envelope_check.py MESSAGE.json --trust HEX",
     "act_register_check.py": "a register of acts: python act_register_check.py DIR [--today D] [--head HASH]",
     "rate_check.py": "faithfulness ratings in a record: python rate_check.py RECORD_DIR (docs/RATE.md)",
+    "ladder_check.py": "a ladder report against its data: python ladder_check.py REPORT.json --data DATA.jsonl",
+    "twin_check.py": "a twinned task file: python twin_check.py TASKS.jsonl [ANSWERS.jsonl]",
     "time_check.py": "when a file existed, from FILE.ots beside it: python time_check.py FILE [--blocks BLOCKS.json]",
 }
 # Files a checker loads by path from beside itself: copy them with the checkers.
