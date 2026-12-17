@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "preflight":
+        from contradish.preflight import main as _preflight
+        sys.exit(_preflight(_argv[1:]))
     elif _argv[0] == "allowed":
         from contradish.allowed import main as _allowed
         sys.exit(_allowed(_argv[1:]))

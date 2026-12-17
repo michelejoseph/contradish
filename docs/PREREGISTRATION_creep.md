@@ -107,4 +107,7 @@ Each run makes 144 memory calls and 288 decision calls.
 - **Parser.** The shared answer parser now also reads an option letter standing alone on a reply's last line (retention 1.2.0, its Deviation 4).
 - **Memory budget.** The memory budget is raised from 600 to 2,000 output tokens (`MEMORY_TOKENS`), because Claude Haiku 5.5 sometimes spent 600 thinking and wrote no memory.
 
+- **Empty replies.** The shared call layer now asks again with a larger budget when a reply is empty because it hit its token limit, and records it (docs/PREFLIGHT.md).
+- **Preflight.** Each model is piloted with `contradish preflight creep --model M` on seed 1 before its run, and its record is kept beside the results.
+
 The cases (digest unchanged), prompts, models, measures and thresholds are as frozen.

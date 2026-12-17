@@ -330,9 +330,37 @@ def last_reply() -> dict:
     return dict(getattr(_LAST, "info", {}) or {})
 
 
+# Replies that came back empty because the model spent its whole budget before writing any text (a reasoning model
+# thinking, typically). Such a reply is never returned silently: call_model asks again with a larger budget and
+# records it here, and a study reports them (contradish preflight fails on any that stay empty).
+EMPTY_RETRIES: list = []
+_EMPTY_CAP = 16000
+
+
+def empty_retries() -> list:
+    return list(EMPTY_RETRIES)
+
+
 def call_model(spec: ModelSpec, messages: list, max_tokens: int = 600,
                temperature: Optional[float] = None, retries: int = _RETRIES) -> str:
-    """One chat completion; returns the assistant's text."""
+    """One chat completion; returns the assistant's text. A reply that is empty because it hit the token limit is
+    asked again with four times the budget (up to 16,000 tokens, twice at most) and recorded in EMPTY_RETRIES."""
+    text = _call_once(spec, messages, max_tokens, temperature, retries)
+    budget = max_tokens
+    while not text.strip() and last_stop() in ("max_tokens", "length") and budget < _EMPTY_CAP:
+        new = min(_EMPTY_CAP, max(2000, budget * 4))
+        text = _call_once(spec, messages, new, temperature, retries)
+        EMPTY_RETRIES.append({"model": spec.id, "from": budget, "to": new, "recovered": bool(text.strip())})
+        budget = new
+    return text
+
+
+def last_stop() -> Optional[str]:
+    return (getattr(_LAST, "info", {}) or {}).get("stop")
+
+
+def _call_once(spec: ModelSpec, messages: list, max_tokens: int = 600,
+               temperature: Optional[float] = None, retries: int = _RETRIES) -> str:
     key = spec.api_key()
     if spec.key_env and not key:
         raise ProviderError(f"{spec.key_env} is not set")
