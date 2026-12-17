@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "laundering":
+        from contradish.laundering import main as _laundering
+        sys.exit(_laundering(_argv[1:]))
     elif _argv[0] == "agent-check":
         from contradish.agentpr import main as _agentcheck
         sys.exit(_agentcheck(_argv[1:]))

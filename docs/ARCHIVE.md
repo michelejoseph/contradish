@@ -2,6 +2,20 @@
 
 Everything contradish has built and studied, kept in one place. The front page ([README.md](https://github.com/michelejoseph/contradish/blob/main/README.md)) leads with the two findings; this page is the rest, as it stood on 2026-12-17.
 
+## One question
+
+Most of what follows is one project seen from different sides: **keeping a person's intent intact while AI compresses it.** What a person wants an AI to do is made by their acts (what they said, granted, refused and revoked), not by what a model predicts about them. Every personal AI compresses its person into memory, summaries, handoffs and the next model's inheritance, and each compression can quietly turn a suggestion into a decision, or a request from someone else into the person's own. The pieces below say what must survive, show where it is lost, and check it where an action happens.
+
+| | What it asks | Where |
+|---|---|---|
+| **Who may change what** | Models follow real authority outside its scope; a rightful change is told from an unauthorized one only when standing is stated | [SCOPE_CAPTURE](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md), [JURISDICTION](https://github.com/michelejoseph/contradish/blob/main/docs/JURISDICTION.md), [STANDING](https://github.com/michelejoseph/contradish/blob/main/docs/STANDING.md), [AUTHORITY](https://github.com/michelejoseph/contradish/blob/main/docs/AUTHORITY.md), [DRIFT](https://github.com/michelejoseph/contradish/blob/main/docs/DRIFT.md) |
+| **What cannot be learned from text** | Whether someone was entitled, consented, or said it at all is not in the words; no reader recovers it once dropped | [TWIN](https://github.com/michelejoseph/contradish/blob/main/docs/TWIN.md), [DISTINCTIONS](https://github.com/michelejoseph/contradish/blob/main/docs/DISTINCTIONS.md), [BOUNDARY](https://github.com/michelejoseph/contradish/blob/main/docs/BOUNDARY.md), [CHANNEL](https://github.com/michelejoseph/contradish/blob/main/docs/CHANNEL.md), [LADDER](https://github.com/michelejoseph/contradish/blob/main/docs/LADDER.md) |
+| **What survives compression** | Summaries, memory and handoffs keep what was decided and lose who decided it; what may be forgotten without taking anyone's rights | [CARRY](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md), [COMPACT](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md), [retention study](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_retention.md), [intent laundering study](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_laundering.md), [FORGET](https://github.com/michelejoseph/contradish/blob/main/docs/FORGET.md) |
+| **A record no compression rewrites** | The person's acts kept outside every model, signed, sealed and timestamped | [SEAL](https://github.com/michelejoseph/contradish/blob/main/docs/SEAL.md), [RECORD](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md), [ENVELOPE](https://github.com/michelejoseph/contradish/blob/main/docs/ENVELOPE.md), [CORE](https://github.com/michelejoseph/contradish/blob/main/docs/CORE.md) |
+| **Checked where the action happens** | Authority verified by the system that acts, with a receipt the person can check | [AGENT_RECEIPTS](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_RECEIPTS.md), [APPROVAL](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md), [CODEOWNERS_GATE](https://github.com/michelejoseph/contradish/blob/main/docs/CODEOWNERS_GATE.md), [AGENT_CHECK](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md), [EXPLAIN](https://github.com/michelejoseph/contradish/blob/main/docs/EXPLAIN.md), [SURVIVAL](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md) |
+
+The rest of this page is the archive as it stood when the front page was cut.
+
 **Receipts prove what an AI agent did. contradish proves whether whoever authorized it had the right to.**
 
 AI agents now pay bills, issue refunds and change settings inside accounts that belong to someone else. Signed

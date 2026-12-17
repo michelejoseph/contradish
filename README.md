@@ -82,9 +82,13 @@ mcp`), and a Claude Code plugin ([HOOKS.md](https://github.com/michelejoseph/con
 
 ## Everything else
 
-contradish has grown well beyond these two findings: signed grants and receipts for agent actions, a theory of what a
-model can learn from text and what it must be given, studies of memory, summaries and consensus, and more. All of it
-is in the [research archive](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md), with its evidence and its limits.
+Both findings are instances of one question: whether a person's intent survives the compressions AI performs on it
+(memory, summaries, handoffs, the next model). The rest of the work is organized around it in the
+[research archive](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md): what cannot be learned from
+text, what compression loses, a record no compression rewrites, and checks where actions happen. The next study,
+[intent laundering](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_laundering.md), asks
+whether an AI's memory of a person keeps what they decided apart from what was suggested to them. It is preregistered
+and not yet run.
 
 ## Status
 

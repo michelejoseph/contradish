@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+- **Intent laundering, preregistered** (docs/PREREGISTRATION_laundering.md, `contradish laundering validate|run|score`). When an AI writes its memory of a person, does it keep what the person decided apart from what the assistant suggested or someone else asked for? Sixty matched pairs over five kinds (decision, preference, third party, acquiescence, rejection), five transformations including a user profile, a fixed reader, and four hypotheses: attribution lost selectively, the loss launders toward the user, capability does not close it, silence becomes agreement. Frozen before any model has seen a case.
+
+### Changed
+- **The research archive opens with one question** (docs/ARCHIVE.md): keeping a person's intent intact while AI compresses it, with the existing work mapped under it. Nothing was moved or rewritten.
+
 ## [1.85.0] - 2026-12-17
 
 1.84.0 was tagged but never reached PyPI: its release build stopped on a test requiring every independent checker to be registered with `contradish proof`, and five were not (codeowners, premium, ladder, forget, twin). They are registered now; everything listed under 1.84.0 ships in 1.85.0.
