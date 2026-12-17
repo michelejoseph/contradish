@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: the expansion study, frozen (docs/PREREGISTRATION_expansion.md, `contradish/expansion.py`)
+
+- Where should an intelligent system expand its representation? Prediction error cannot tell a missing variable from
+  noise; the structure of a contradiction (whether it reproduces when the same situation is observed again, and what
+  partition it draws) can. Offline worlds with hidden variables, fresh noise and fixed noise; learners with the same
+  budget of 16 expansions that differ only in the signal: prediction error, reproducible contradiction, contradiction
+  plus probing where equally compatible alternatives disagree, random, and the greedy tree as a reference that
+  measures everything.
+- Hypotheses fixed before the study seeds run: structure beats prediction error under noise, the advantage grows with
+  noise, it costs nothing without noise, probing alternatives helps, and reproducibility alone is fooled by
+  reproducible idiosyncrasy (a predicted failure). Two changes made on validation seeds before freezing are recorded
+  in the preregistration (a biased estimator replaced; difficulty raised off a ceiling), with the validation results,
+  on which the probing hypothesis failed.
+
 ### Added: who may change what in a repository, compiled from GitHub (`contradish codeowners`, docs/CODEOWNERS_GATE.md)
 
 - Coding agents write to repositories and nobody writes a standing declaration for them; repositories already have
