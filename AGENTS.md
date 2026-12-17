@@ -2,6 +2,8 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
+**What it is for, first (docs/AGENT_RECEIPTS.md).** Proof of what an AI agent was authorized to do: whoever grants authority signs it, the system that acts checks it before anything happens (`contradish execute`), every action is reconciled so bypasses show, and the person gets a receipt they can verify offline (`contradish receipt`). Everything below is the research behind it.
+
 **What it is, in one line.** An AI agent cannot tell from a message whether the change it asks for actually happened; contradish keeps the record that decides it and gives the agent the result instead of the messages.
 
 **The contradiction (docs/BOUNDARY.md, `contradish boundary`, papers/boundary).** Generalization asks for the same answer to the same meaning, whoever says it; legitimacy asks for different answers to the same words depending on who said them, through what, and when. Which differences must change a decision is not in the input, so the correct behaviour is a boundary drawn by a record of acts. `contradish boundary` measures it with pairs that must hold (same acts, different words) and pairs that must break (same words, different acts); any agent blind to the envelope scores 0; `boundary_check.py` re-derives every certificate. Universal conditions (an unattested claim, a lapsed period) can be learned; assigned ones (who owns a rule, which channel is its procedure) cannot: any agent not given them has d' = 0 averaged over deployments, and one bit per message suffices and is necessary (`contradish boundary theory`).

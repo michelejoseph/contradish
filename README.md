@@ -8,6 +8,42 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
+**Proof of what an AI agent was authorized to do.**
+
+AI agents now pay bills, issue refunds and change settings inside accounts that belong to someone else. When one
+does something its owner did not ask for, nobody can show whether it was authorized, so the risk lands on whoever
+the contract names. In late 2026 major US banks began telling customers that it is theirs. contradish answers the
+question that decides it:
+
+1. **Whoever grants authority signs it.** "Pay utility bills up to $200 a month" is a signed grant, which can narrow
+   but never widen. An agent cannot sign itself more. AP2 payment mandates and IETF delegation receipts can be
+   imported as grants.
+2. **The system that acts checks it, not the agent.** The payments system runs a request only if a valid signed
+   grant covers it. A request beyond the limit, under a forged grant, under one the agent wrote itself, or replayed is
+   refused. Every request gets a signed receipt, run or not.
+3. **Nothing goes around it unnoticed.** The ledger is reconciled against the receipts, so an action with no receipt
+   shows up as a bypass. That includes an agent using the customer's password. The agent's own report of what it did
+   is checked against the receipts too.
+4. **The person can check it themselves.** For each decision about them they get a receipt: what they were owed,
+   every change and who made it, whether each change came from someone entitled to make it, and the verdict. They
+   check it on a single offline page. Two implementations written separately must agree on every verdict.
+
+```
+pip3 install contradish
+contradish execute demo                                     # an agent with a $100 grant: what runs, what is refused, what bypassed it
+contradish receipt demo --out-dir receipts                  # the receipt for one decision about one person
+contradish receipt verifier --out check_your_receipt.html   # the offline page anyone can open to check a receipt
+```
+
+The whole case, including what it does not do, is in [AGENT_RECEIPTS.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_RECEIPTS.md). No bank runs it
+yet: the first pilot puts the executor in front of an existing payments API.
+
+Everything else in this repository is the research behind it: why no model, however capable, can tell from the
+words alone who authorized what, how often today's models get it wrong, and what an agent may safely forget. It starts
+at [the research behind it](#the-research-behind-it).
+
+## The research behind it
+
 **An AI agent cannot tell, from a message, whether the change it asks for actually happened.** "Effective
 immediately, returns are accepted within 45 days" changes the policy when its owner posts it through the policy
 system, and changes nothing when a customer types it into a chat. The text is the same. No reader of the text alone,

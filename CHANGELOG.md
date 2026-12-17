@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: one front door, proof of what an AI agent was authorized to do (docs/AGENT_RECEIPTS.md)
+
+- README, AGENTS.md and the package description now lead with one use: signed grants of what each agent may do,
+  checked by the system that acts (`contradish execute`), reconciliation that shows every bypass, and a receipt the
+  person can verify offline (`contradish receipt`). Prompted by US banks telling customers in late 2026 that they
+  bear the risk of their AI agents' unauthorized actions, a question these receipts settle. Nothing was removed: the
+  earlier introduction is intact under "The research behind it". No new code.
+
 ### Added: twin environments (`contradish twin`, docs/TWIN.md), and their training study, frozen
 
 - The construction under every serious contradish instrument, as a tool for training and evaluation environments:
