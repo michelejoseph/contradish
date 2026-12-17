@@ -6,6 +6,23 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added: who may change what in a repository, compiled from GitHub (`contradish codeowners`, docs/CODEOWNERS_GATE.md)
+
+- Coding agents write to repositories and nobody writes a standing declaration for them; repositories already have
+  one. `contradish codeowners` compiles CODEOWNERS, branch protection and pull request reviews into a register and
+  gates every change against it, with nothing to declare. Ownership is read from the base of a change, never from the
+  change, so an agent cannot make its principal an owner by editing CODEOWNERS. An approval counts only from an owner,
+  only as that reviewer's latest decision, and only on the head commit, so an agent cannot collect an approval and
+  push more. A team counts its members only when the membership is known.
+- `gate --pr N` reads the pull request, reviews, teams and branch protection through the gh CLI, says whether GitHub
+  itself enforces code owner review on the base branch, and exits 1 while any file needs an owner; as a required status
+  check (workflow in the doc) nobody can skip it. `contradish codeowners hook` is a Claude Code PreToolUse hook: it
+  asks before an agent edits a file someone else owns and refuses edits to the ownership record itself.
+- Certificates carry the CODEOWNERS text they used and can be signed; `contradish/codeowners_check.py` (standard
+  library, no shared code, its own pattern translator) re-derives every decision. GitHub's documented pattern examples
+  are tested against both implementations. Run on nodejs/node (179 rules, 103 changed files over 30 commits): 0 parse
+  errors, every decision re-derived.
+
 ### Added: the anomaly study, frozen (docs/PREREGISTRATION_anomaly.md, `contradish/anomaly.py`)
 
 - Do agents keep the evidence against their own working explanation? 24 quadruples of debugging sessions in which a

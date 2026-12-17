@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "codeowners":
+        from contradish.codeowners import main as _codeowners
+        sys.exit(_codeowners(_argv[1:]))
     elif _argv[0] == "ci":
         from contradish.ci import main as _ci
         sys.exit(_ci(_argv[1:]))
