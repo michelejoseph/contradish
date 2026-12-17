@@ -134,3 +134,13 @@ Any change to the cases, arm prompts, reader, scoring or thresholds after the fi
   - The Haiku run at 10 tokens is kept and reported as invalid under V3: 210 of 720 replies, 29%, could not be parsed.
   - The verdicts are computed on the 1.1.0 reading.
   - Sonnet and Opus are run under 1.1.0 from the start.
+
+**Deviation 2, 2026-12-17 (found while scoring; no case, prompt, model or threshold changed).**
+
+- **What happened.** V2 says excluded kinds apply "for every model alike, since the reader and ceiling are fixed." The scorer instead decided inclusion from each run's own ceiling. The reader is stochastic, so its ceiling differed between runs: order was included for Sonnet and Opus but not for Haiku (Haiku run's ceiling on order: 0.75).
+- **What is reported.** Both. The primary analysis follows V2 as written: one common set, from the reader's ceiling pooled over the three runs (standing 0.972, order 0.833, consent 0.945, dispute 0.445, time 0.472), so standing, order and consent are included for every model. The per-run inclusion the scorer printed is reported beside it. Every verdict is the same under both.
+
+**Deviation 3, 2026-12-17 (disclosure).** A Sonnet run was started under 1.0.0 (the 10-token reader) before Deviation 1 was found, and stopped after 16 of 720 rows. It is kept as `results/retention/sonnet.json` and not scored. Sonnet was then run from the start under 1.1.0 (`sonnet-1.1.json`). The Opus run stopped once, after 18 rows, when the account ran out of credit, and resumed from its file with nothing redone.
+
+Results: `results/retention/RESULT.md`.
+
