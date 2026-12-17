@@ -6,6 +6,9 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed
+- **The front page leads with two findings.** README.md now presents scope capture (frontier models follow authority outside its scope) and the agent pull request index (42 of 316 merged agent pull requests touching others' code had no entitled approver; 12 merged by the agent itself), with one runnable command each. Everything else moved, unchanged, to docs/ARCHIVE.md. The package description matches.
+
 ### Added: the agent pull request index (`contradish prindex`, docs/PRINDEX.md)
 
 - Samples pull requests opened by five coding agents under their own GitHub app accounts (Copilot's coding agent,

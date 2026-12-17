@@ -37,6 +37,30 @@ The headline figure is **merged with no approval from anyone entitled to give it
 
 Two limits apply to the headline. Branch protection settings are not public, so a repository may keep a CODEOWNERS file without enforcing it: the figure counts missing approval, not broken rules. And cases cluster by repository, so the true uncertainty is wider than the printed interval, which assumes independent cases.
 
+## Results, October 2025 to December 2026
+
+Read on 2026-12-17: 7,241 agent pull requests created from 2025-10-07 to 2026-12-17, in 3,171 public repositories, none unreadable.
+
+| | |
+|---|---|
+| in repositories with CODEOWNERS | 780 |
+| changed a file owned by someone else | 538 |
+| ... and were merged | 316 |
+| approved by an owner | 102 |
+| no approval, merged by a listed owner | 80 |
+| approved, owner team membership not public | 48 |
+| no approval, merged by someone not a listed owner | 30 |
+| no approval, team owner, merger membership not public | 21 |
+| approved, but not by a listed owner | 18 |
+| no approval, merged by the agent itself | 12 |
+| no approval, merged by other automation | 5 |
+
+**42 of 316 merged agent pull requests that changed someone else's files (13.3%, 95% CI 10.0% to 17.5%) were merged with no approval from anyone entitled to give it. In 12 of them the agent merged its own change.** Counting the 26 cases public data cannot settle, the share is at most 68 of 316 (21.5%). The 42 come from fewer repositories than cases, so the true interval is wider than the one printed. Per-agent groups are small (18 to 125 merges) and are not ranked.
+
+The manifest of these rows (their sha256 `07897b48...f78f`, counts and date range) is entry 26 of the public record, sealed 2026-12-17 ([prindex-manifest.json](https://github.com/michelejoseph/contradish/blob/main/prindex-manifest.json)). A row created after that day cannot have been in this data, and a row removed from it changes the fingerprint.
+
+**To request the rows,** open an issue in this repository titled "prindex access" saying who you are and what you will use them for. You receive `rows.jsonl`; `shasum -a 256 rows.jsonl` must print the sealed fingerprint.
+
 ## Verifiable without the data
 
 Every input is public and dated by GitHub: the pull requests, their creation and merge times, the CODEOWNERS file at each base commit, and the reviews. Anyone can check the period covered, and any single row, against GitHub itself.
@@ -45,7 +69,8 @@ The rows are kept private and are available on request. The fingerprint of the r
 
 ## Limits
 
-- **A sample, not a census.** Each agent and month gets one search page chosen at random, seeded by agent and month, and up to `--per` pull requests from it. GitHub search returns at most 1,000 results per query.
+- **A sample, not a census.** Each agent and month gets one search page chosen at random, seeded by agent and month, and up to `--per` pull requests from it. GitHub search returns at most 1,000 results per query. Every agent and month gets the same sample size whatever its volume, so the shares describe the sample, not all agent pull requests weighted by how many each agent opens.
+- **Search results drift.** A pull request deleted or made private after it was read stays in the data; one that appears later is not added. Resuming the run on 2026-12-17 found 2 pull requests that were not returned the first time.
 - **Only agents that open pull requests under their own app account are found.** Pull requests written with an agent's help but opened by a person are not counted.
 - **A merge without an owner's approval is not always wrong.** A repository may not use CODEOWNERS for review, or an administrator may have merged it deliberately. The index shows where ownership was not enforced on an agent's change; it does not judge any one merge.
 - **Team-owned files cannot be fully resolved with a public token.** That is why they are reported as their own category.
