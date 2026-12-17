@@ -2,7 +2,7 @@
 
 You may have reached this page while researching sycophancy, prompt injection, instruction hierarchies, agent memory, belief revision or autonomous-agent reliability. Here is what this repository is and how to check it yourself.
 
-**What it is for, first (docs/AGENT_RECEIPTS.md).** Proof of what an AI agent was authorized to do: whoever grants authority signs it, the system that acts checks it before anything happens (`contradish execute`), every action is reconciled so bypasses show, and the person gets a receipt they can verify offline (`contradish receipt`). Everything below is the research behind it.
+**What it is for, first (docs/AGENT_RECEIPTS.md).** Receipts prove what an AI agent did; contradish proves whether whoever authorized it had the right to (a valid signature from someone acting outside their remit is scope capture): whoever grants authority signs it, the system that acts checks it before anything happens (`contradish execute`), every action is reconciled so bypasses show, and the person gets a receipt they can verify offline (`contradish receipt`). Everything below is the research behind it.
 
 **What it is, in one line.** An AI agent cannot tell from a message whether the change it asks for actually happened; contradish keeps the record that decides it and gives the agent the result instead of the messages.
 

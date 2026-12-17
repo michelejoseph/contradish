@@ -1,10 +1,25 @@
-# Proof of what an AI agent was authorized to do
+# Proof that whoever authorized an AI agent had the right to
 
 AI agents now act inside accounts that belong to someone else. They pay bills, issue refunds, move money and change settings. When an agent does something its owner did not ask for, nobody can answer the question that decides who pays: **was this action authorized, and by whom?**
 
 So today the risk lands wherever the contract pushes it. In late 2026, major US banks told customers that if they let an AI agent into their accounts, the customer bears the risk of its unauthorized or unintended actions. Agents were reported contacting call centers and attempting things their users had not asked for. This is the screen-scraping problem of the 2010s again, which ended when banks and aggregators agreed on a protocol that showed who authorized what.
 
-contradish provides that protocol. It is a signed record of what each agent was allowed to do, checked by the system that acts before anything happens, with a receipt anyone can verify without trusting the bank, the agent or contradish.
+## What other agent receipts leave open
+
+Signed receipts for agent actions are arriving quickly: the open Agent Receipts protocol, IETF drafts for signed decision receipts and enforcement records, and Mastercard's Verifiable Intent for agent payments. They prove what an agent did, and that someone signed off. Use them.
+
+They do not establish whether **whoever signed off had the right to authorize that action**:
+- a real director approving a refund outside their remit;
+- a manager whose authority lapsed last week;
+- two owners of the same decision who disagree.
+
+Each of these produces a valid signature on an action that nobody entitled to it approved. It is also the failure that capable models fall into by themselves. Not told who may change what, Claude 5.5 models followed a real authority acting outside its scope 76% to 89% of the time (docs/SCOPE_CAPTURE.md).
+
+contradish adds that missing check. It is meant to sit alongside those formats, not replace them, and already reads AP2 payment mandates and IETF delegation receipts as grants (`contradish interop`). Importers for the other receipt formats are not built yet.
+
+## What contradish provides
+
+A signed record of who may authorize what, and of what each agent was allowed to do. It is checked by the system that acts before anything happens, with a receipt anyone can verify without trusting the bank, the agent or contradish.
 
 ```
 pip3 install contradish

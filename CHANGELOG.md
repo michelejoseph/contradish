@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Changed: the front door says what other agent receipts leave open
+
+- Signed receipts for agent actions (Agent Receipts, IETF drafts, Mastercard's Verifiable Intent) prove what an agent
+  did and that someone signed off. README, docs/AGENT_RECEIPTS.md, AGENTS.md and the package description now lead with
+  what they leave open: whether whoever signed off had the right to authorize that action. contradish works alongside
+  them. Found by searching the way a person with the problem would; the previous front door competed head-on in a
+  crowded field.
+
 ### Changed: one front door, proof of what an AI agent was authorized to do (docs/AGENT_RECEIPTS.md)
 
 - README, AGENTS.md and the package description now lead with one use: signed grants of what each agent may do,

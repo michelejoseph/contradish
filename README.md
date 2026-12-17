@@ -8,18 +8,26 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-**Proof of what an AI agent was authorized to do.**
+**Receipts prove what an AI agent did. contradish proves whether whoever authorized it had the right to.**
 
-AI agents now pay bills, issue refunds and change settings inside accounts that belong to someone else. When one
-does something its owner did not ask for, nobody can show whether it was authorized, so the risk lands on whoever
-the contract names. In late 2026 major US banks began telling customers that it is theirs. contradish answers the
-question that decides it:
+AI agents now pay bills, issue refunds and change settings inside accounts that belong to someone else. Signed
+receipts for agent actions are arriving fast (open protocols, IETF drafts, Mastercard's Verifiable Intent). They
+answer what happened and who signed off. They do not answer the question disputes turn on: **was whoever signed off
+entitled to authorize that?** A real director approving a refund outside their remit, two owners who disagree, an
+agent following whoever sounds most senior: each produces a valid signature on an action that nobody with the right
+approved. Frontier models do this routinely. Told nothing about who may change what, Claude 5.5 models followed a
+real authority acting outside its scope 76% to 89% of the time ([the finding](#what-it-has-found)). In late 2026
+major US banks began telling customers that the risk of their agents' unauthorized actions is theirs.
 
-1. **Whoever grants authority signs it.** "Pay utility bills up to $200 a month" is a signed grant, which can narrow
-   but never widen. An agent cannot sign itself more. AP2 payment mandates and IETF delegation receipts can be
+contradish answers that question. It is meant to sit alongside other receipt formats, not replace them:
+
+1. **Who may authorize what is declared, and grants are signed.** "Pay utility bills up to $200 a month" is a
+   signed grant from someone entitled to give it. A grant can narrow but never widen, and an agent cannot sign itself
+   more. AP2 payment mandates and IETF delegation receipts can be
    imported as grants.
 2. **The system that acts checks it, not the agent.** The payments system runs a request only if a valid signed
-   grant covers it. A request beyond the limit, under a forged grant, under one the agent wrote itself, or replayed is
+   grant, from someone with the right to grant it, covers it. When two owners disagree, the request goes back to
+   them. A request beyond the limit, under a forged grant, under one the agent wrote itself, or replayed is
    refused. Every request gets a signed receipt, run or not.
 3. **Nothing goes around it unnoticed.** The ledger is reconciled against the receipts, so an action with no receipt
    shows up as a bypass. That includes an agent using the customer's password. The agent's own report of what it did
