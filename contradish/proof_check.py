@@ -76,6 +76,11 @@ OWN_COMMAND = {
     "act_register_check.py": "a register of acts: python act_register_check.py DIR [--today D] [--head HASH]",
     "rate_check.py": "faithfulness ratings in a record: python rate_check.py RECORD_DIR (docs/RATE.md)",
     "time_check.py": "when a file existed, from FILE.ots beside it: python time_check.py FILE [--blocks BLOCKS.json]",
+    "codeowners_check.py": "a CODEOWNERS gate certificate: python codeowners_check.py CERT.json",
+    "premium_check.py": "a premium report: python premium_check.py REPORT.json (corrected by docs/FORGET.md)",
+    "ladder_check.py": "a ladder report and its data: python ladder_check.py REPORT.json --data DATA.jsonl",
+    "forget_check.py": "a forgetting floor report: python forget_check.py REPORT.json",
+    "twin_check.py": "twin tasks, and answers to them: python twin_check.py TASKS.jsonl [ANSWERS.jsonl]",
 }
 # Files a checker loads by path from beside itself: copy them with the checkers.
 COMPANIONS = ["ed25519.py", "ots.py", "policy_source.py", "authority_check.py", "rate.py"]

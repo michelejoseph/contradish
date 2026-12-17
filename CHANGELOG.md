@@ -8,6 +8,8 @@ earlier releases were not retroactively documented.
 
 ## [1.85.0] - 2026-12-17
 
+1.84.0 was tagged but never reached PyPI: its release build stopped on a test requiring every independent checker to be registered with `contradish proof`, and five were not (codeowners, premium, ladder, forget, twin). They are registered now; everything listed under 1.84.0 ships in 1.85.0.
+
 ### Added
 - **agent-check: a GitHub Action that flags AI agents' pull requests that change someone else's code without an owner's approval** (`uses: michelejoseph/contradish/agent-check@v1.85.0`, `contradish agent-check pr|scan|event`, docs/AGENT_CHECK.md). Before merge it reports whether every owned file has an owner's approval on the latest commit; after merge it flags a pull request no one entitled to approve took part in, in the categories of the agent pull request index. CODEOWNERS is read at the base; the pull request's code is never checked out, so `pull_request_target` is safe. `scan` lists a repository's past cases.
 
