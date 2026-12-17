@@ -27,3 +27,4 @@
 {"digest": "3b74a8527e4f836e29e8a9296f22b4008b04087ea98df8643efa3134a6421c74", "index": 26, "kind": "evidence", "label": "agent pull request index 2025-10 to 2026-12: manifest (data on request)", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T13:00:46+00:00"}
 {"digest": "19363c6e4701c11382477d4c8956d4cd9c81cf0adcad2189c51afae9e699a396", "index": 27, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T13:10:30+00:00"}
 {"date": "2026-12-17", "digest": "56da722c3340653aae9300f913ec935610bf752af45b0711fdd6599647490706", "index": 28, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T13:10:31+00:00"}
+{"digest": "c3837cdbc093ede3fb4b57db41b14337538dd17fc2429a3b591a5c0b55373836", "index": 29, "kind": "evidence", "label": "intent laundering: preregistration, frozen before any model run", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-17T16:35:03+00:00"}
