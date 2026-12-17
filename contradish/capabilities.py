@@ -259,11 +259,11 @@ def manifest() -> dict:
         "format": FORMAT,
         "name": "contradish",
         "version": v,
-        "summary": "Checks that what an AI system is told, remembers and acts on changes only for reasons with the "
-                   "right to change it, including across compression (summaries, handoffs, memory), and records it "
-                   "so it cannot be rewritten undetected. Deterministic: no judge model.",
+        "summary": "Proof your AI was allowed: checks whether whoever asked an AI agent to act, approved what it did or "
+                   "granted it authority had the right to, outside the model, with certificates anyone can re-check; "
+                   "including across compression (summaries, handoffs, memory). Deterministic: no judge model.",
         "repository": REPO,
-        "license": "MIT",
+        "license": "Apache-2.0",
         "install": "pip install contradish",
         "requires": "Python 3.9+, no dependencies",
         "evaluate_offline": {"command": "contradish trial --json", "seconds": "about 15", "api_key": False,

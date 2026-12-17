@@ -333,7 +333,7 @@ def render_html(rep: dict) -> str:
                 f"</tr>{rows(v)}</table>")
 
     person = e(rep["grants"].get("person", "you"))
-    return f"""<!DOCTYPE html><html><head><meta charset=utf-8><title>Was it allowed?</title><style>
+    return f"""<!DOCTYPE html><html><head><meta charset=utf-8><title>Was it allowed? contradish</title><style>
 body{{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;color:#222}}
 h1{{margin-bottom:.2em}} .sub{{color:#666;margin-top:0}} table{{width:100%;border-collapse:collapse;margin-bottom:2em}}
 th,td{{text-align:left;padding:.45em .5em;border-bottom:1px solid #eee;vertical-align:top}} th{{color:#666;font-weight:600}}
@@ -351,7 +351,8 @@ covered by a grant</span><span class=stat><b>{s['mine']}</b>done yourself</span>
 (its ID goes in your mine list). If it was not, this report is your record: the grants carry your signature
 (key {e(rep['grants']['public_key'][:16])}...), and anyone can re-derive every line with
 <code>python allowed_check.py report.json</code>. It does not prove which agent acted; that takes receipts from the
-agent's provider.</p></body></html>"""
+agent's provider.</p><p class=foot><b>contradish</b>: proof your AI was allowed.
+https://github.com/michelejoseph/contradish</p></body></html>"""
 
 
 # ─────────────────────────────────────────────────────────────────────────────

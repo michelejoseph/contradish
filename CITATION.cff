@@ -9,7 +9,7 @@ authors:
     affiliation: "Contradish, Inc."
 repository-code: "https://github.com/michelejoseph/contradish"
 url: "https://contradish.com"
-license: MIT
+license: Apache-2.0
 version: "1.77.0"
 date-released: "2026-12-07"
 keywords:

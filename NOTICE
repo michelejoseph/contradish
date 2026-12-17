@@ -1,0 +1,18 @@
+contradish
+Copyright 2025-2026 Michele Joseph
+
+This product includes software developed by Michele Joseph
+(https://github.com/michelejoseph/contradish).
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). Under section 4(d) of that
+license, any redistribution or derivative work must carry this NOTICE, or its attribution
+notices, in a readable form.
+
+"contradish", "contradish-compatible", "contradish certified" and "proof your AI was allowed"
+are trademarks of Michele Joseph. The license grants no right to use them; see TRADEMARKS.md.
+
+The methods and results this software implements are described, with timestamped priority, in
+the sealed public record (record/, docs/RECORD.md) and in CITATION.cff. Work that builds on
+them should cite: Joseph, M. (2026). contradish. https://github.com/michelejoseph/contradish
+
+Versions 1.85.0 and earlier were released under the MIT License and remain available under it.

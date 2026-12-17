@@ -1,11 +1,12 @@
 # Trademark policy
 
-The contradish **code** is open source under the MIT License: anyone may use, copy, change and sell it. This policy
-covers the **names**, which the license does not grant. It exists so that "contradish-certified" keeps meaning one
-thing: a result that the project itself verified.
+The contradish **code** is open source under the Apache License 2.0: anyone may use, copy, change and sell it, provided
+they keep its NOTICE (which credits the project) with any copy or derivative work. Versions 1.85.0 and earlier remain
+available under the MIT License. This policy covers the **names**, which neither license grants. It exists so that
+"contradish-compatible" and "contradish-certified" keep meaning one thing each.
 
-The marks are "contradish", "contradish certified", "contradish-certified" and the project's logos and badges
-(together, "the marks"). They belong to Michele Joseph.
+The marks are "contradish", "contradish-compatible", "contradish certified", "contradish-certified", the phrase "proof
+your AI was allowed", and the project's logos and badges (together, "the marks"). They belong to Michele Joseph.
 
 ## Use that needs no permission
 
@@ -23,6 +24,14 @@ The marks are "contradish", "contradish certified", "contradish-certified" and t
   project published, or an entry in the project's referee ledger.
 - Saying or implying that the project endorses, sponsors or partners with you.
 - Using the marks in a logo, domain name, or as an advertising keyword.
+
+## contradish-compatible
+
+Anyone may implement contradish's open formats (the standing envelope, the seal, the grants and reports of
+`contradish allowed`) in their own code. An implementation may call itself **contradish-compatible** only if it passes
+every vector in the published conformance suite for the format it claims (`conformance/`), at a named version, and says
+which ("contradish-compatible: seal-1, envelope-1"). Anything that does not pass may describe itself as "based on" or
+"inspired by" contradish, with credit, but not as compatible.
 
 ## Results versus certification
 

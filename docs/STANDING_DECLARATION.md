@@ -130,4 +130,4 @@ Each finding comes with its fix. When there are none, the verdict is SOUND (exit
 
 ## Adopting the format elsewhere
 
-The JSON Schema (`contradish declare schema`, `contradish/templates/standing-1.schema.json`) and this page are all another implementation needs. An agent framework, MCP server, gateway or memory store can read the same file to decide whether a change has standing. contradish can then check that it decided correctly. The format is MIT-licensed like the rest of contradish.
+The JSON Schema (`contradish declare schema`, `contradish/templates/standing-1.schema.json`) and this page are all another implementation needs. An agent framework, MCP server, gateway or memory store can read the same file to decide whether a change has standing. contradish can then check that it decided correctly. The format is open under the Apache License 2.0, like the rest of contradish.

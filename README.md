@@ -4,104 +4,120 @@
 
 [![PyPI](https://img.shields.io/pypi/v/contradish)](https://pypi.org/project/contradish/)
 [![Python](https://img.shields.io/pypi/pyversions/contradish)](https://pypi.org/project/contradish/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-**contradish checks whether whoever changed what an AI agent does, or approved what it did, had the right to.**
+## Proof your AI was allowed.
 
-AI agents now take instructions from many people and change things that belong to others. Checking *who* is
-speaking is not enough. What matters is whether that person was entitled to make that change. contradish measures
-how often that goes wrong, and checks it in places where the answer is already written down.
-
-## Two findings
-
-### 1. Frontier models follow authority outside its scope
-
-Told nothing about who may change what, Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside
-its own area (legal changing prices, say) **89%, 87% and 76%** of the time. They could not tell a rightful change from
-an unauthorized one better than near chance (d′ 0.14 to 0.69). **One paragraph stating who may change what raised
-that to d′ 2.5 to 4.3**, and cut changes followed from sources without the right to 0 to 8%.
-
-The missing piece is information, not capability. Preregistered and frozen before any data
-([design](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_specification_followup.md),
-[results](https://github.com/michelejoseph/contradish/blob/main/results/specification-followup/RESULT.txt), [write-up](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
-Other vendors' models are not yet measured.
+Identity says who an AI agent is. Logs say what it did. **contradish proves whether it was allowed**: whether whoever
+asked for it, approved it or granted it had the right to. The answer is computed from who holds that right, outside
+the model, and anyone can check it with a short program that shares no code with contradish.
 
 ```
 pip3 install contradish
-contradish scope gap          # the result, per model, from the published answers (no API key)
 ```
 
-### 2. On public GitHub, agents' changes to other people's code sometimes merge with no one entitled to approve them
+## Why it cannot be left to the model
 
-Five AI coding agents (Copilot, Devin, Claude, Cursor, Jules) open pull requests under their own accounts. Of 316 that
-changed files a repository's CODEOWNERS assigns to someone else and were merged, **42 (13.3%, 95% CI 10.0% to 17.5%)
-had no approval from anyone entitled to give it. In 12, the agent merged its own change.** Sampled from 7,241 agent
-pull requests, October 2025 to December 2026; at most 68 (21.5%) counting cases public data cannot settle. Branch
-protection is not public, so this counts missing approval, not broken rules
-([method, limits and all categories](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)). The rows are available on request; their fingerprint is
-sealed in the [public record](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md), so what you receive can be checked against what was sealed.
+Three measured results, each preregistered, with every raw reply kept and sealed in a public record.
 
-The same check runs on your own repository. It reads CODEOWNERS at the base (a pull request cannot make itself an
-owner) and counts only an owner's latest approval on the final commit:
+**1. Models treat authority as rank, not as a right over particular things.** Told nothing about who may change what,
+Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its own area (legal changing prices, say)
+**89%, 87% and 76%** of the time, and told rightful from unauthorized changes near chance (d′ 0.14 to 0.69). One
+paragraph stating who may change what raised that to d′ 2.5 to 4.3 ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
 
-```
-contradish codeowners demo                                # offline: an agent tries to make its principal an owner
-contradish codeowners gate --pr 42 --out cert.json        # a real pull request, through the gh CLI
-contradish codeowners check cert.json                     # re-derive every decision, standard library only
-```
+**2. What a model writes down keeps what was decided and loses who had the right to decide it.** In summaries, memory,
+handoffs and compacted context, all three models kept content better than authority (gap 0.39, 0.27, 0.15 from Haiku to
+Opus). Capability narrows the gap but does not close it. The most capable model kept whose consent it was in 2 of 12
+memory notes and none of 12 handoffs; a few hundred lines of deterministic structure kept all of them
+([results](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)).
 
-Or install it as a GitHub Action that checks every agent pull request, before and after merge, and comments when
-no one entitled to approve took part ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)):
+**3. It already happens in real code.** Of 316 merged pull requests by AI coding agents (Copilot, Devin, Claude,
+Cursor, Jules) that changed files a repository's CODEOWNERS assigns to someone else, **42 (13.3%, 95% CI 10.0% to
+17.5%) had no approval from anyone entitled to give it, and in 12 the agent merged its own change.** Sampled from 7,241
+agent pull requests, October 2025 to December 2026. Branch protection is not public, so this counts missing approval,
+not broken rules ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+
+So permission has to be checked where the action happens, from a record of who may do what, by something that does not
+change with the model.
+
+## For code: check every agent pull request
+
+A GitHub Action. It reads CODEOWNERS at the base commit (a pull request cannot make itself an owner), counts only an
+owner's latest approval on the final commit, and flags an agent's change that merged with no one entitled to approve it
+([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)).
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.85.0
+- uses: michelejoseph/contradish/agent-check@v1.86.0
 ```
 
 ```
 contradish agent-check scan --repo OWNER/NAME --since 2026-01-01   # your repository's history first
+contradish codeowners demo                                          # offline
 ```
-
-([CODEOWNERS_GATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/CODEOWNERS_GATE.md))
 
 ## For people: was it allowed?
 
-Sign what your AI agents may do for you, then check what actually happened in your own accounts (card statements,
-sent mail, calendar). Every action no grant of yours covers is listed, with the nearest grant and why it falls short,
-in a report anyone can re-check. It needs nothing from the company that runs the agent
-([ALLOWED.md](https://github.com/michelejoseph/contradish/blob/main/docs/ALLOWED.md)).
+Sign what your AI agents may do for you. contradish reads what actually happened in your own accounts (card statements,
+sent mail, calendar) and lists every action no grant of yours covers, with the nearest grant and why it falls short.
+Anyone can re-check the report. Nothing is needed from the company that runs the agent ([ALLOWED.md](https://github.com/michelejoseph/contradish/blob/main/docs/ALLOWED.md)).
 
 ```
 contradish allowed demo      # offline: a month of an assistant's activity, four actions no grant covers
 ```
 
-## How the work is done
+## For companies: take humans out of the loop, safely
 
-Studies are preregistered and frozen before data; the instrument's hash is recorded and checked. Every result ships
-with an independent checker that recomputes its numbers from the raw data without sharing code with the tool.
-Deviations are recorded, and wrong claims are corrected in place ([an example](https://github.com/michelejoseph/contradish/blob/main/docs/PREMIUM.md)). Results and
-manifests are sealed in an append-only record that gains an entry every day and is timestamped in Bitcoin.
+Approval queues do not scale: approve everything and the agent saves nothing; approve by risk tier and the wrong things
+get asked while the right ones slip through. contradish lets an agent act when someone with the right already allowed
+it, and ask only the person entitled to decide when no one has. On 600 generated requests across refunds, pharmacy
+refills and purchase orders: **6 questions instead of 281 risk-tier approvals, and 0 decisions taken from their owners
+instead of 110** ([ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md)).
 
-## In CI and in agents
-
-```yaml
-- uses: michelejoseph/contradish@v1.85.0      # no API key, no model, no network
+```
+contradish ask bench         # offline: the comparison above
+contradish ask demo
 ```
 
-Also as a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish
-mcp`), and a Claude Code plugin ([HOOKS.md](https://github.com/michelejoseph/contradish/blob/main/docs/HOOKS.md)).
+In Python, `contradish.approval.Gate` checks an action before an agent takes it; integrations exist for LangGraph,
+the OpenAI Agents SDK, CrewAI and any MCP client ([APPROVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/APPROVAL.md)).
 
-## Everything else
+## Why you can trust the numbers
 
-Both findings are instances of one question: whether a person's intent survives the compressions AI performs on it
-(memory, summaries, handoffs, the next model). The rest of the work is organized around it in the
-[research archive](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md): what cannot be learned from
-text, what compression loses, a record no compression rewrites, and checks where actions happen. The next study,
-[intent laundering](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_laundering.md), asks
-whether an AI's memory of a person keeps what they decided apart from what was suggested to them. It is preregistered
-and not yet run.
+- **No AI judge.** Every right answer is computed from written rules or fixed by how a case is built.
+- **Preregistered.** Studies are frozen before data, the instrument's hash is recorded, and every deviation is published
+  ([an example](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_retention.md)).
+- **Independent checkers.** Each result ships with a standard-library program that recomputes it from the raw data.
+- **Sealed.** Results and manifests go into an append-only public record that gains an entry every day and is
+  timestamped in Bitcoin ([RECORD.md](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md)).
+- **Corrected in public.** Wrong claims are retracted where they were made ([an example](https://github.com/michelejoseph/contradish/blob/main/docs/PREMIUM.md)).
+
+## Use it anywhere
+
+```yaml
+- uses: michelejoseph/contradish@v1.86.0      # in CI: no API key, no model, no network
+```
+
+Also a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish mcp`),
+and a Claude Code plugin ([HOOKS.md](https://github.com/michelejoseph/contradish/blob/main/docs/HOOKS.md)).
+
+## The research behind it
+
+Every result above is one instance of a single question: whether a person's intent, and who had the right to change
+it, survives the compressions AI performs (memory, summaries, handoffs, the next model). The rest of the work is in the
+[research archive](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md). Studies in progress: [intent laundering](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_laundering.md)
+(does an AI's memory of a person keep what they decided apart from what was suggested to them?) and
+[authority creep](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_creep.md) (does learning about a person widen what an AI does without asking?).
+
+## License, name and credit
+
+Apache License 2.0 ([LICENSE](https://github.com/michelejoseph/contradish/blob/main/LICENSE)); any copy or derivative work must carry the [NOTICE](https://github.com/michelejoseph/contradish/blob/main/NOTICE), which
+credits the project. Versions 1.85.0 and earlier remain available under MIT. "contradish", "contradish-compatible" and
+"proof your AI was allowed" are trademarks of Michele Joseph: an implementation may call itself contradish-compatible
+only if it passes the published conformance suite for the format it claims ([TRADEMARKS.md](https://github.com/michelejoseph/contradish/blob/main/TRADEMARKS.md)). Cite
+with [CITATION.cff](https://github.com/michelejoseph/contradish/blob/main/CITATION.cff).
 
 ## Status
 
-One author ([Michele Joseph](https://github.com/michelejoseph)). Python 3.9+, no dependencies, MIT. Model results so
-far are on Anthropic models only. Issues and questions are welcome.
+One author ([Michele Joseph](https://github.com/michelejoseph)). Python 3.9+, no dependencies. Model results so far are
+on Anthropic models only. Issues and questions are welcome.

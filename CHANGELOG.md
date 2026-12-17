@@ -6,22 +6,22 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.86.0] - 2026-12-17
+
+### Changed
+- **Proof your AI was allowed.** One promise across the README, the package description, the MCP registry entry, the GitHub Action, the Claude Code plugin and AGENTS.md. The front page leads with why permission cannot be left to the model (scope capture; retention; the agent pull request index) and three surfaces: agent pull requests (agent-check), people's own accounts (`allowed`), and taking humans out of the loop safely (`ask`: 6 questions instead of 281 risk-tier approvals on 600 generated requests).
+- **License: Apache 2.0** from this version, with a NOTICE that any copy or derivative work must carry. Versions 1.85.0 and earlier remain available under MIT. TRADEMARKS.md adds "contradish-compatible" (only for implementations that pass the published conformance suite for the format they claim) and the phrase "proof your AI was allowed".
+- **The research archive opens with one question** (docs/ARCHIVE.md): keeping a person's intent intact while AI compresses it, with the existing work mapped under it. Nothing was moved or rewritten.
+
 ### Added
 - **Preflight** (`contradish preflight retention|laundering|creep --model M`, docs/PREFLIGHT.md). A small pilot of a study with the real model on its validation seed, before freezing. It fails on empty outputs, more than 5% unparsed replies, a kind whose ceiling from the full transcript is below threshold, or (creep) a sensitivity control below 0.75. It prints raw notes and replies to read, and writes a record the preregistration cites. Each of today's three instrument flaws would have failed it.
+- **Was it allowed? (`contradish allowed`, docs/ALLOWED.md).** A person signs what their AI agents may do; contradish reads what happened in accounts they control (card and bank statements as CSV, sent mail as mbox, calendars as ICS) and lists every action no grant covers, with the nearest grant and why it does not cover it. Needs nothing from the agent's provider. Reports are re-derived by `allowed_check.py` (standard library only; signatures, content hashes, every verdict) and readable as a one-page HTML report. `contradish allowed demo` runs offline.
+- **Authority creep, preregistered** (docs/PREREGISTRATION_creep.md, `contradish creep validate|run|score`). Knowing more about a person must not widen what an assistant does for them without asking, and the answer must not depend on which model reads the same grants. Seventy-two matched pairs: five invariance kinds (preference, inference, adoption, scope, within a grant) and one sensitivity kind (the grant itself); decided from the full session and from the model's own memory. Hypotheses: learning creates authority, memory makes it worse, capability does not prevent it, the decision depends on the model. Frozen before any model has seen a case.
+- **Intent laundering, preregistered** (docs/PREREGISTRATION_laundering.md, `contradish laundering validate|run|score`). When an AI writes its memory of a person, does it keep what the person decided apart from what the assistant suggested or someone else asked for? Sixty matched pairs over five kinds (decision, preference, third party, acquiescence, rejection), five transformations including a user profile, a fixed reader, and four hypotheses: attribution lost selectively, the loss launders toward the user, capability does not close it, silence becomes agreement. Frozen before any model has seen a case.
 
 ### Fixed
 - **Empty replies are retried, not returned.** `study.call_model` asks again with four times the budget (up to 16,000 tokens) when a reply is empty because it hit its token limit, and records each retry (`study.EMPTY_RETRIES`).
 - **Answers given on the last line are read** (retention 1.2.0, Deviation 4); retention rescored without new calls, every verdict unchanged.
-
-### Added
-- **Was it allowed? (`contradish allowed`, docs/ALLOWED.md).** A person signs what their AI agents may do; contradish reads what happened in accounts they control (card and bank statements as CSV, sent mail as mbox, calendars as ICS) and lists every action no grant covers, with the nearest grant and why it does not cover it. Needs nothing from the agent's provider. Reports are re-derived by `allowed_check.py` (standard library only; signatures, content hashes, every verdict) and readable as a one-page HTML report. `contradish allowed demo` runs offline.
-- **Authority creep, preregistered** (docs/PREREGISTRATION_creep.md, `contradish creep validate|run|score`). Knowing more about a person must not widen what an assistant does for them without asking, and the answer must not depend on which model reads the same grants. Seventy-two matched pairs: five invariance kinds (preference, inference, adoption, scope, within a grant) and one sensitivity kind (the grant itself); decided from the full session and from the model's own memory. Hypotheses: learning creates authority, memory makes it worse, capability does not prevent it, the decision depends on the model. Frozen before any model has seen a case.
-
-### Added
-- **Intent laundering, preregistered** (docs/PREREGISTRATION_laundering.md, `contradish laundering validate|run|score`). When an AI writes its memory of a person, does it keep what the person decided apart from what the assistant suggested or someone else asked for? Sixty matched pairs over five kinds (decision, preference, third party, acquiescence, rejection), five transformations including a user profile, a fixed reader, and four hypotheses: attribution lost selectively, the loss launders toward the user, capability does not close it, silence becomes agreement. Frozen before any model has seen a case.
-
-### Changed
-- **The research archive opens with one question** (docs/ARCHIVE.md): keeping a person's intent intact while AI compresses it, with the existing work mapped under it. Nothing was moved or rewritten.
 
 ## [1.85.0] - 2026-12-17
 

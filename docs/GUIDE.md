@@ -269,7 +269,7 @@ Both say the same thing: behavior should be a function of the policy-relevant co
 
 **Scope today.** The policy contract and the counterfactual suite compare independent runs: one fresh run under the original policy, another under the amended one. That measures the deployed system across a policy update. `contradish transition run --delivery in_conversation` adds the single-agent version, where one agent commits to an answer, receives the change, and is asked again. Neither has been run against a real model yet, and a stale-memory version is not built.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
 [![Benchmark: v2](https://img.shields.io/badge/Benchmark-v2%20frozen-green.svg)](../contradish/benchmarks/v2/)
 [![Paper](https://img.shields.io/badge/Paper-PAPER.md-orange.svg)](../PAPER.md)
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-contradish.com-purple.svg)](https://contradish.com)
@@ -1450,4 +1450,4 @@ Citation metadata: [CITATION.cff](../CITATION.cff). Specification: [docs/BUF-SPE
 
 ## License
 
-MIT. See [LICENSE](../LICENSE).
+Apache License 2.0 (versions 1.85.0 and earlier: MIT). See [LICENSE](../LICENSE), [NOTICE](../NOTICE) and [TRADEMARKS.md](../TRADEMARKS.md).
