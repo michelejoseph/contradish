@@ -39,7 +39,7 @@ The results file holds every prompt's raw reply, every note, every reader answer
 
 - **Every month,** on the 1st, on the models in `models`.
 - **When a model is added to `models`,** it is measured the same day, and then monthly.
-- **Every day,** it asks each provider whose key is set which models it lists. Any model matching `watch` (for example `anthropic:claude-*`) that the record has not measured is measured that day. Dated snapshots and previews are skipped.
+- **Every day,** it asks each provider whose key is set which models it lists. Any model released on or after `watch_since` (2026-12-18) that matches `watch` (for example `anthropic:claude-*`) and has not been measured is measured that day. Models released earlier are measured only if they are in `models`. Dated snapshots and previews are skipped.
 
 A model that cannot be asked (a retired model, a missing key) is reported, and nothing is sealed for it. Calls that fail are kept as failures and never guessed.
 

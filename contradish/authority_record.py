@@ -336,12 +336,21 @@ def verify(results_path: str, record_dir: str) -> Optional[dict]:
 _SNAPSHOT = re.compile(r"(-\d{4}-\d{2}-\d{2}|-\d{8}|-\d{4}|-preview.*|-latest)$")
 
 
+def _created(m: dict) -> Optional[str]:
+    """A listed model's release date as YYYY-MM-DD: Anthropic's created_at, or an OpenAI-style created timestamp."""
+    if isinstance(m.get("created_at"), str):
+        return m["created_at"][:10]
+    if isinstance(m.get("created"), (int, float)):
+        return _dt.datetime.fromtimestamp(m["created"], _dt.timezone.utc).strftime("%Y-%m-%d")
+    return None
+
+
 def list_models(provider: str) -> list:
-    """The models a provider lists now, for a provider whose key is set; [] otherwise."""
+    """(model id, release date or None) for each model a provider lists now; [] when its key is not set."""
     import urllib.request
     from contradish.study import PROVIDERS
     kind, base, env = PROVIDERS[provider]
-    key = os.environ.get(env or "", "")
+    key = os.environ.get(env or "", "").strip()
     if not key:
         return []
     req = urllib.request.Request(base.rstrip("/") + "/models" + ("?limit=1000" if kind == "anthropic" else ""))
@@ -352,12 +361,18 @@ def list_models(provider: str) -> list:
         req.add_header("Authorization", f"Bearer {key}")
     with urllib.request.urlopen(req, timeout=30) as r:
         data = json.load(r)
-    ids = [m.get("id", "") for m in data.get("data", [])]
-    return sorted({i.split("/", 1)[1] if i.startswith("models/") else i for i in ids if i})
+    out = {}
+    for m in data.get("data", []):
+        i = m.get("id", "")
+        if i:
+            out[i.split("/", 1)[1] if i.startswith("models/") else i] = _created(m)
+    return sorted(out.items())
 
 
-def new_models(patterns: list, already: set, lister: Callable[[str], list] = list_models) -> list:
-    """Listed models matching any PATTERN (provider:glob), skipping dated snapshots and previews, not yet measured."""
+def new_models(patterns: list, already: set, since: str, lister: Callable[[str], list] = list_models) -> list:
+    """Models released on or after SINCE (YYYY-MM-DD) matching any PATTERN (provider:glob), skipping dated
+    snapshots and previews, not yet measured. A model whose release date the provider does not give is never
+    taken as new: add it to the monthly list instead."""
     out = []
     for provider in sorted({p.split(":", 1)[0] for p in patterns}):
         globs = [p.split(":", 1)[1] for p in patterns if p.split(":", 1)[0] == provider]
@@ -366,8 +381,9 @@ def new_models(patterns: list, already: set, lister: Callable[[str], list] = lis
         except Exception as ex:            # a provider that cannot be listed today is skipped, not fatal
             print(f"{provider}: could not list models ({type(ex).__name__})")
             continue
-        for m in listed:
+        for m, created in listed:
             spec = f"{provider}:{m}"
-            if spec not in already and not _SNAPSHOT.search(m) and any(fnmatch.fnmatch(m, g) for g in globs):
+            if (spec not in already and created is not None and created >= since and not _SNAPSHOT.search(m)
+                    and any(fnmatch.fnmatch(m, g) for g in globs)):
                 out.append(spec)
-    return out
+    return sorted(out)

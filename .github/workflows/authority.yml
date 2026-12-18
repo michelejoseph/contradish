@@ -7,7 +7,8 @@ name: authority
 # Configuration is authority/config.json (repository variables of the same names override it):
 #   recipient   the operator's age public key (public; the private key never leaves the operator's machine)
 #   models      measured on the 1st of every month, and at once when first added to the list
-#   watch       provider:glob families; a newly listed model that matches is measured the day it appears
+#   watch       provider:glob families; a model released on or after watch_since that matches is measured
+#               the day it is listed
 # Secrets: ANTHROPIC_API_KEY (required: the fixed reader is Claude Sonnet 5.5), CONTRADISH_RECORD_KEY, and
 # OPENAI_API_KEY, GEMINI_API_KEY, XAI_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY as vendors are added.
 # Cost: contradish authority-record estimate --models "$(contradish authority-record config models)"
@@ -72,7 +73,8 @@ jobs:
               models=$(contradish authority-record pending --models "$AUTHORITY_MODELS" --record record)
             fi
             new=""
-            if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority-record watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
+            since=$(contradish authority-record config watch_since)
+            if [ -n "$AUTHORITY_WATCH" ] && [ -n "$since" ]; then new=$(contradish authority-record watch --patterns "$AUTHORITY_WATCH" --since "$since" --record record | tail -1); fi
             if [ -n "$new" ]; then echo "::notice::new models: $new"; models="${models:+$models,}$new"; fi
           fi
           models=$(python3 -c "import sys; seen=[]; [seen.append(m) for m in sys.argv[1].split(',') if m and m not in seen]; print(','.join(seen))" "$models")

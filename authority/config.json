@@ -8,5 +8,6 @@
  ],
  "watch": [
   "anthropic:claude-*"
- ]
+ ],
+ "watch_since": "2026-12-18"
 }
