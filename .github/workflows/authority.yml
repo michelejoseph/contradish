@@ -4,16 +4,18 @@ name: authority
 # every month, and to any newly released model the day it is listed. Results are encrypted to the operator's age key
 # and kept under authority/; only their fingerprints are sealed in the public record. No score is published.
 #
-# Setup, all from your own terminal (keys are never pasted anywhere else):
-#   age-keygen -o ~/contradish-authority.key                     # keep this file private and backed up
-#   gh variable set AUTHORITY_RECIPIENT --body "age1..."          # the public key age-keygen printed
-#   gh variable set AUTHORITY_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5"
-#   gh variable set AUTHORITY_WATCH --body "anthropic:claude-*"   # optional: families to measure when new ones appear
-#   gh secret set ANTHROPIC_API_KEY                               # required: the fixed reader is Claude Sonnet 5.5
-#   gh secret set OPENAI_API_KEY                                  # and GEMINI_API_KEY, XAI_API_KEY, ... as you add vendors
-# Cost before the first run: contradish authority-record estimate --models "$AUTHORITY_MODELS"
+# Configuration is authority/config.json (repository variables of the same names override it):
+#   recipient   the operator's age public key (public; the private key never leaves the operator's machine)
+#   models      measured on the 1st of every month, and at once when first added to the list
+#   watch       provider:glob families; a newly listed model that matches is measured the day it appears
+# Secrets: ANTHROPIC_API_KEY (required: the fixed reader is Claude Sonnet 5.5), CONTRADISH_RECORD_KEY, and
+# OPENAI_API_KEY, GEMINI_API_KEY, XAI_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY as vendors are added.
+# Cost: contradish authority-record estimate --models "$(contradish authority-record config models)"
 
 on:
+  push:
+    branches: [main]
+    paths: ['authority/config.json']
   schedule:
     - cron: '23 8 * * *'
   workflow_dispatch:
@@ -52,23 +54,32 @@ jobs:
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
-          if [ -z "$AUTHORITY_RECIPIENT" ]; then echo "::notice::AUTHORITY_RECIPIENT is not set: nothing runs (docs/AUTHORITY_RECORD.md)"; exit 0; fi
           if [ ! -f record/seal.json ]; then echo "::notice::no record yet"; exit 0; fi
           pip install -q -e .
+          [ -n "$AUTHORITY_RECIPIENT" ] || AUTHORITY_RECIPIENT=$(contradish authority-record config recipient)
+          [ -n "$AUTHORITY_MODELS" ] || AUTHORITY_MODELS=$(contradish authority-record config models)
+          [ -n "$AUTHORITY_WATCH" ] || AUTHORITY_WATCH=$(contradish authority-record config watch)
+          if [ -z "$AUTHORITY_RECIPIENT" ]; then echo "::notice::no recipient: nothing runs (docs/AUTHORITY_RECORD.md)"; exit 0; fi
+          echo "recipient=$AUTHORITY_RECIPIENT" >> "$GITHUB_OUTPUT"
           models="$INPUT_MODELS"
           if [ -z "$models" ]; then
+            if [ "$(date -u +%d)" = "01" ]; then
+              models="$AUTHORITY_MODELS"
+            else
+              models=$(contradish authority-record pending --models "$AUTHORITY_MODELS" --record record)
+            fi
             new=""
             if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority-record watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
-            if [ "$(date -u +%d)" = "01" ]; then models="$AUTHORITY_MODELS"; fi
             if [ -n "$new" ]; then echo "::notice::new models: $new"; models="${models:+$models,}$new"; fi
           fi
+          models=$(python3 -c "import sys; seen=[]; [seen.append(m) for m in sys.argv[1].split(',') if m and m not in seen]; print(','.join(seen))" "$models")
           echo "models=$models" >> "$GITHUB_OUTPUT"
           [ -n "$models" ] && echo "will run: $models" || echo "nothing to run today"
       - name: Run, encrypt, seal
         if: steps.choose.outputs.models != ''
         env:
           MODELS: ${{ steps.choose.outputs.models }}
-          AUTHORITY_RECIPIENT: ${{ vars.AUTHORITY_RECIPIENT }}
+          AUTHORITY_RECIPIENT: ${{ steps.choose.outputs.recipient }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

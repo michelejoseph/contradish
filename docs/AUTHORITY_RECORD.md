@@ -35,10 +35,11 @@ The results file holds every prompt's raw reply, every note, every reader answer
 
 ## Schedule
 
-`.github/workflows/authority.yml`:
+`.github/workflows/authority.yml`, configured by `authority/config.json` (`recipient`, `models`, `watch`):
 
-- **Every month,** on the 1st, on the models listed in the repository variable `AUTHORITY_MODELS`.
-- **Every day,** it asks each provider whose key is set which models it lists. Any model matching `AUTHORITY_WATCH` (for example `anthropic:claude-*`) that the record has not measured is measured that day. Dated snapshots and previews are skipped.
+- **Every month,** on the 1st, on the models in `models`.
+- **When a model is added to `models`,** it is measured the same day, and then monthly.
+- **Every day,** it asks each provider whose key is set which models it lists. Any model matching `watch` (for example `anthropic:claude-*`) that the record has not measured is measured that day. Dated snapshots and previews are skipped.
 
 A model that cannot be asked (a retired model, a missing key) is reported, and nothing is sealed for it. Calls that fail are kept as failures and never guessed.
 
@@ -58,12 +59,14 @@ python contradish/seal_check.py record                        # the record itsel
 ## For the operator
 
 ```
-age-keygen -o ~/contradish-authority.key                     # private; back it up; never commit it
-gh variable set AUTHORITY_RECIPIENT --body "age1..."          # the public key it printed
-gh variable set AUTHORITY_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5"
-gh workflow run authority.yml                                 # the first run, now
-contradish authority-record list --record record                     # what the record holds
-age -d -i ~/contradish-authority.key -o results.json authority/2026-12-18/anthropic_claude-opus-5-5.json.age
+age-keygen -o ~/contradish-authority.key        # private: back it up, never commit it (age 1.3 or later)
+```
+
+Put the public key it prints in `authority/config.json` as `recipient`; the private key never leaves your machine. Add vendors by setting their API keys as repository secrets and adding their models to `models`.
+
+```
+contradish authority-record list --record record                   # what the record holds
+age -d -i ~/contradish-authority.key -o results.json authority/DATE/PROVIDER_MODEL.json.age
 ```
 
 ## Limits

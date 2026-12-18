@@ -6,6 +6,8 @@ kept private and their fingerprints sealed (contradish/authority_record.py, docs
   contradish authority-record estimate --models SPEC[,SPEC...]
   contradish authority-record run --models SPEC[,...] --seal RECORD --recipient AGE_PUBKEY --store DIR [--max-calls N]
   contradish authority-record watch --patterns PROVIDER:GLOB[,...] [--record RECORD]
+  contradish authority-record pending --models SPEC[,...] [--record RECORD]   those the record has never measured
+  contradish authority-record config recipient|models|watch                 read authority/config.json
   contradish authority-record list --record RECORD
   contradish authority-record verify RESULTS.json --record RECORD
 
@@ -33,6 +35,12 @@ def register(sub) -> None:
     w = s.add_parser("watch")
     w.add_argument("--patterns", required=True, help="comma-separated provider:glob, e.g. anthropic:claude-*")
     w.add_argument("--record", default="record")
+    pe = s.add_parser("pending")
+    pe.add_argument("--models", required=True)
+    pe.add_argument("--record", default="record")
+    cf = s.add_parser("config")
+    cf.add_argument("field", choices=("recipient", "models", "watch"))
+    cf.add_argument("--file", default="authority/config.json")
     l = s.add_parser("list")
     l.add_argument("--record", default="record")
     v = s.add_parser("verify")
@@ -102,6 +110,14 @@ def dispatch(args) -> bool:
     if cmd == "watch":
         found = A.new_models(_specs(args.patterns), A.measured(args.record))
         print(",".join(found))
+        return True
+    if cmd == "pending":
+        done = A.measured(args.record)
+        print(",".join(m for m in _specs(args.models) if m not in done))
+        return True
+    if cmd == "config":
+        v = json.load(open(args.file)).get(args.field, "")
+        print(",".join(v) if isinstance(v, list) else v)
         return True
     if cmd == "list":
         for index, at, c in A.sealed_runs(args.record):
