@@ -7,6 +7,8 @@ keep a CODEOWNERS file without requiring code owner review, so nothing checks. T
     contradish agent-check pr 42 --repo OWNER/NAME          # one pull request: allowed, needs an owner, or flagged
     contradish agent-check scan --repo OWNER/NAME --since 2026-01-01
                                                             # every merged agent pull request since a date
+    contradish agent-check scan --repo OWNER/NAME --since 2026-01-01 --all-authors
+                                                            # agents' merges beside people's: your own baseline
     contradish agent-check event                            # inside GitHub Actions: the pull request that triggered it
     contradish agent-check history --repo OWNER/NAME        # what the sealed agent pull request index recorded about it
 
@@ -158,6 +160,7 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
               "owned": [{"path": d["path"], "owners": d["owners"]} for d in owned],
               "teams": {t: m for t, m in reg["teams"].items() if m is not None},
               "merged_at": pr.get("merged_at"), "title": pr.get("title")}
+    row["accepted_without_review"] = bool(row["merged"]) and category == "no approval, merged by a listed owner"
     if status == "ok" and row["unowned_rules_files"]:
         status = "unguarded"
     return dict(row, status=status, category=category, detail=CO.render(cert), receipt_inputs=inputs)
@@ -180,6 +183,9 @@ def report(r: dict) -> str:
     lines.append(f"Pull request by {who}: {r['category']}.")
     if r["merged"]:
         lines.append(f"Merged by `{r.get('merged_by') or 'unknown'}`.")
+    if r.get("accepted_without_review"):
+        lines.append("Accepted without review: an owner merged it without approving it. That is an owner's decision, "
+                     "so it is not flagged, but no review is on record.")
     if r.get("ai_approvers"):
         lines.append(f"Approved by an AI reviewer ({', '.join('`' + a.lstrip('@') + '`' for a in r['ai_approvers'])}): "
                      "set aside, because an AI's approval is not an owner's.")
@@ -223,22 +229,52 @@ def comment(gh: P.GitHub, repo: str, number: int, text: str) -> None:
     _send(gh, "POST", f"/repos/{repo}/issues/{number}/comments", {"body": text})
 
 
-def scan(gh: P.GitHub, repo: str, since: str, extra_agents: tuple = ()) -> list:
-    """Every merged pull request by a known agent since a date (search returns up to 1,000 per agent)."""
-    authors = ["app/" + a for a in P.AGENTS.values()] + list(extra_agents)
+def scan(gh: P.GitHub, repo: str, since: str, extra_agents: tuple = (), all_authors: bool = False) -> list:
+    """Every merged pull request by a known agent since a date (search returns up to 1,000 per agent), or with
+    ALL_AUTHORS every merged pull request (up to 1,000), so agents' can be set beside people's."""
+    authors = [None] if all_authors else ["app/" + a for a in P.AGENTS.values()] + list(extra_agents)
     seen, out = set(), []
     for who in authors:
-        q = f"repo:{repo} is:pr is:merged author:{who} merged:>={since}"
+        q = f"repo:{repo} is:pr is:merged merged:>={since}" + (f" author:{who}" if who else "")
         for page in range(1, 11):
             got = gh.get("/search/issues", q=q, per_page=100, page=page) or {}
             items = got.get("items") or []
             for it in items:
                 if it["number"] not in seen:
                     seen.add(it["number"])
-                    out.append(evaluate(gh, repo, it["number"], extra_agents))
+                    out.append(evaluate(gh, repo, it["number"], extra_agents, all_authors))
             if len(items) < 100:
                 break
     return sorted(out, key=lambda r: r["number"])
+
+
+def _group(rows: list, label: str) -> list:
+    checked = [r for r in rows if r["status"] != "skip" and r.get("merged") and r.get("owned_files")]
+    n = len(checked)
+
+    def share(k):
+        return f"{k}/{n} = {k / n:.1%}" if n else "0/0"
+    flagged = sum(r["status"] == "flagged" for r in checked)
+    accepted = sum(bool(r.get("accepted_without_review")) for r in checked)
+    approved = sum(r["category"] == "approved by an owner" for r in checked)
+    return [f"  {label}: {n} merged changing owned files",
+            f"    approved by an owner        {share(approved)}",
+            f"    accepted without review     {share(accepted)}   (an owner merged it, no approval on record)",
+            f"    no entitled approval        {share(flagged)}"]
+
+
+def render_people_and_agents(rows: list, repo: str, since: str) -> str:
+    """Agents' merges beside people's in one repository: its own baseline."""
+    agents = [r for r in rows if r.get("agent")]
+    bots = [r for r in rows if not r.get("agent") and (r.get("author") or "").lower().endswith("[bot]")]
+    people = [r for r in rows if not r.get("agent") and r not in bots]
+    lines = [f"{len(rows)} merged pull requests in {repo} since {since} ({len(agents)} by coding agents, "
+             f"{len(people)} by people, {len(bots)} by other bots).", ""]
+    lines += _group(agents, "coding agents") + _group(people, "people")
+    if agents and not [r for r in people if r["status"] != "skip"]:
+        lines += ["", "  Only agents merged changes here in this period: nobody but the agents and whoever merges "
+                      "them is reviewing, which is where entitled approval is most often missing."]
+    return "\n".join(lines)
 
 
 def render_scan(rows: list, repo: str, since: str) -> str:
@@ -247,11 +283,13 @@ def render_scan(rows: list, repo: str, since: str) -> str:
     unsettled = [r for r in checked if r["status"] == "unsettled"]
     unguarded = [r for r in checked if r["status"] == "unguarded"]
     ai = [r for r in checked if r.get("ai_approvers")]
+    accepted = [r for r in checked if r.get("accepted_without_review")]
     lines = [f"{len(rows)} merged agent pull requests in {repo} since {since}; {len(checked)} checked against CODEOWNERS.",
              f"  flagged (no approval from anyone entitled to give it): {len(flagged)}",
              f"  unsettled (merger's team membership or automation cannot be read): {len(unsettled)}",
              f"  unguarded (changed the rules agents follow, which nobody is listed as owning): {len(unguarded)}",
-             f"  approved by an AI reviewer (set aside, not counted as an owner's approval): {len(ai)}"]
+             f"  approved by an AI reviewer (set aside, not counted as an owner's approval): {len(ai)}",
+             f"  accepted without review (an owner merged it with no approval on record): {len(accepted)}"]
     for r in flagged + unsettled + unguarded:
         lines.append(f"  #{r['number']:<6} {r['status']:9s} {r['agent'] or r['author']:8s} merged by "
                      f"{r.get('merged_by') or '?'}: {r['category']}  {r.get('url') or ''}")
@@ -302,10 +340,12 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
     if cmd == "scan":
         repo, since = _opt(argv, "--repo"), _opt(argv, "--since", time.strftime("%Y-01-01"))
         if not repo:
-            print("usage: contradish agent-check scan --repo OWNER/NAME [--since YYYY-MM-DD]", file=sys.stderr)
+            print("usage: contradish agent-check scan --repo OWNER/NAME [--since YYYY-MM-DD] [--all-authors]",
+                  file=sys.stderr)
             return 2
-        rows = scan(gh, repo, since, extra)
-        print(render_scan(rows, repo, since))
+        every = "--all-authors" in argv
+        rows = scan(gh, repo, since, extra, every)
+        print(render_people_and_agents(rows, repo, since) if every else render_scan(rows, repo, since))
         if _opt(argv, "--out"):
             with open(_opt(argv, "--out"), "w") as f:
                 f.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))

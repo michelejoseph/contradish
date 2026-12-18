@@ -203,3 +203,35 @@ def test_receipts_record_ai_approvals_without_counting_them(tmp_path):
     assert rc["verdict"] == "not allowed" and rc["permission"] == []
     assert rc["ai_approvals"][0]["by"] == "@copilot-pull-request-reviewer[bot]"
     assert R._checker().check(rc) == []
+
+
+def test_an_owner_merging_without_review_is_accepted_without_review():
+    r = ev(6)                                          # merged by bob, the listed owner, with no approval
+    assert r["status"] == "ok" and r["accepted_without_review"]
+    assert "Accepted without review" in A.report(r)
+    assert not ev(9)["accepted_without_review"]        # merged by a non-owner: flagged instead
+
+
+class FakeAllAuthors(FakeGitHub):
+    def get(self, path, **params):
+        if path.strip("/").startswith("search"):
+            return {"items": [{"number": n} for n, p in self.prs.items() if p["merged"]]}
+        return super().get(path, **params)
+
+
+def test_scan_every_author_sets_agents_beside_people():
+    prs = {5: PRS[5], 6: PRS[6], 9: PRS[9],
+           20: dict(author="dana", merged=True, merged_by="bob", files=["src/payments/refund.py"], reviews=[("bob", "head2")]),
+           21: dict(author="dana", merged=True, merged_by="dana", files=["src/payments/refund.py"])}
+    rows = A.scan(FakeAllAuthors(prs), "o/r", "2026-01-01", all_authors=True)
+    assert len(rows) == 5
+    text = A.render_people_and_agents(rows, "o/r", "2026-01-01")
+    assert "3 by coding agents, 2 by people" in text
+    assert "accepted without review     1/3" in text and "no entitled approval        2/3" in text
+    assert "approved by an owner        1/2" in text
+
+
+def test_only_agents_merging_is_called_out():
+    prs = {5: PRS[5], 9: PRS[9]}
+    rows = A.scan(FakeAllAuthors(prs), "o/r", "2026-01-01", all_authors=True)
+    assert "Only agents merged" in A.render_people_and_agents(rows, "o/r", "2026-01-01")

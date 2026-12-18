@@ -35,7 +35,7 @@ jobs:
   agent-check:
     runs-on: ubuntu-latest
     steps:
-      - uses: michelejoseph/contradish/agent-check@v1.88.0
+      - uses: michelejoseph/contradish/agent-check@v1.89.0
 ```"""
 
 

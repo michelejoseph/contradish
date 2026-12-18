@@ -3,7 +3,7 @@
   "name": "io.github.michelejoseph/contradish",
   "title": "contradish",
   "description": "Proof your AI was allowed: checks whether whoever directed an agent had the right to. No judge.",
-  "version": "1.88.0",
+  "version": "1.89.0",
   "repository": {
     "url": "https://github.com/michelejoseph/contradish",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "contradish",
-      "version": "1.88.0",
+      "version": "1.89.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"

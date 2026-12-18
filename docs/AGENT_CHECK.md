@@ -31,7 +31,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: michelejoseph/contradish/agent-check@v1.88.0
+      - uses: michelejoseph/contradish/agent-check@v1.89.0
 ```
 
 It runs on agents' pull requests only (people's are skipped) and does three things:
@@ -85,3 +85,13 @@ where nobody entitled to approve took part. The index data is available on reque
   who may approve (AGENTS.md, CLAUDE.md, GEMINI.md, skills, Cursor and Copilot rules, workflows, CODEOWNERS,
   `.mcp.json`, `.claude/settings.json`) and no CODEOWNERS entry covers it, the verdict is **unguarded**, with the
   CODEOWNERS lines that would require an owner. `fail-on: unguarded` fails the job on it.
+
+## Your own baseline, and owners who merge without reviewing
+
+- `contradish agent-check scan --repo OWNER/NAME --since 2026-01-01 --all-authors` reads every merged pull request,
+  not only agents', and sets agents' beside people's: approved by an owner, accepted without review, and no entitled
+  approval. Across 128 repositories, agents' and people's merges skipped owners at about the same rate, but owners
+  merged agents' work without approving it far more often (28% against 2%, exploratory): see
+  results/prbaseline/RESULT.md. It also says when only agents merged in the period.
+- **Accepted without review:** a listed owner merged the change with no approval on record. That is an owner's
+  decision, so it is not flagged, but the comment and the scan say so.

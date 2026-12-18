@@ -24,7 +24,7 @@ from its comment. Store a key from `contradish proof keygen` as a secret to sign
 run signs with a key made for that run.
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.88.0
+- uses: michelejoseph/contradish/agent-check@v1.89.0
   with:
     receipt-key: ${{ secrets.CONTRADISH_RECEIPT_KEY }}
 ```

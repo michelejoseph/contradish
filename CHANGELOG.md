@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.89.0] - 2026-12-18
+
+### Added
+- **agent-check scan --all-authors:** agents' merged pull requests beside people's in the same repository, a
+  repository's own baseline (approved by an owner, accepted without review, no entitled approval), and a note when
+  only agents merged.
+- **Accepted without review:** a merge by a listed owner with no approval on record is labelled in comments, scans
+  and rows (not flagged: merging is the owner's decision).
+
 ## [1.88.0] - 2026-12-18
 
 ### Added
