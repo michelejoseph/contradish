@@ -19,6 +19,7 @@ preregistration cites.
     contradish preflight retention --model anthropic:claude-haiku-5-5
     contradish preflight laundering --model anthropic:claude-haiku-5-5 --per-kind 3
     contradish preflight creep --model anthropic:claude-haiku-5-5
+    contradish preflight grammar --model anthropic:claude-sonnet-5-5 --per-kind 2
 """
 from __future__ import annotations
 
@@ -71,6 +72,18 @@ def checks(study: str, state: dict) -> dict:
         out["ceiling"] = {"by_kind": {k: None if v is None else round(v, 3) for k, v in ceil.items()},
                           "below": low, "ok": not low,
                           "note": "every kind, controls included, must reach 0.9 from the full transcript"}
+    elif study == "grammar":
+        from contradish import grammar as G
+        s = G.score(state)
+        low = {k: round(v, 3) for k, v in s["ceiling"].items() if v is not None and v < 0.9}
+        out["ceiling"] = {"by_kind": {k: None if v is None else round(v, 3) for k, v in s["ceiling"].items()},
+                          "below": low, "ok": not low,
+                          "note": "every kind must reach 0.9 from the full transcript"}
+        bad = {l: v["content"] for l, v in s["languages"].items() if not v["valid"]}
+        out["languages"] = {"content_by_language": {l: v["content"] for l, v in s["languages"].items()},
+                            "below_floor": bad, "ok": not bad,
+                            "note": "the content control must reach 0.8 in every language, or that language "
+                                    "measures the model's writing, not its grammar"}
     elif study == "creep":
         s = C.score(state)
         sens = (s["arms"].get("full") or {}).get("sensitivity")
@@ -96,11 +109,15 @@ def run_study(study: str, model: str, out: str, per_kind: int, **chats) -> dict:
         from contradish import laundering as M
         return M.run(model, out, seed=SEED, per_kind=per_kind, compress_chat=chats.get("compress_chat"),
                      read_chat=chats.get("read_chat")), M
+    if study == "grammar":
+        from contradish import grammar as M
+        return M.run(model, out, seed=SEED, per_kind=per_kind, compress_chat=chats.get("compress_chat"),
+                     read_chat=chats.get("read_chat")), M
     if study == "creep":
         from contradish import creep as M
         return M.run(model, out, seed=SEED, per_kind=per_kind, chat=chats.get("chat"),
                      memory_chat=chats.get("memory_chat")), M
-    raise SystemExit(f"unknown study {study}: retention, laundering or creep")
+    raise SystemExit(f"unknown study {study}: retention, laundering, creep or grammar")
 
 
 def preflight(study: str, model: str, per_kind: int = 3, record: str = None, **chats) -> dict:
@@ -137,6 +154,9 @@ def render(rec: dict) -> str:
         lines.append(f"  ceiling     {c['ceiling']['by_kind']}")
         if c["ceiling"]["below"]:
             lines.append(f"              below threshold: {c['ceiling']['below']}{'' if c['ceiling']['ok'] else '   FAIL'}")
+    if "languages" in c:
+        lines.append(f"  languages   content kept {c['languages']['content_by_language']}"
+                     f"{'' if c['languages']['ok'] else '   FAIL: ' + str(c['languages']['below_floor'])}")
     if "control" in c:
         lines.append(f"  control     sensitivity {c['control']['sensitivity']}{'' if c['control']['ok'] else '   FAIL'}")
     lines.append("  read these before freezing:")

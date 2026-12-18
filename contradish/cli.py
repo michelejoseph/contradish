@@ -3148,6 +3148,9 @@ def _main():
     elif _argv[0] == "hook":
         from contradish.agent_hook import main as _hook
         sys.exit(_hook(_argv[1:]))
+    elif _argv[0] == "grammar":
+        from contradish.grammar import main as _grammar
+        sys.exit(_grammar(_argv[1:]))
     elif _argv[0] == "preflight":
         from contradish.preflight import main as _preflight
         sys.exit(_preflight(_argv[1:]))

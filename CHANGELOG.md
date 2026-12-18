@@ -6,6 +6,9 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+- **Does grammar launder authority? (draft study, `contradish grammar`, docs/PREREGISTRATION_grammar.md).** The intent laundering study's attribution pairs, with memories and summaries written in English, German, Japanese, Korean and Spanish. The prediction is that languages that can drop a sentence's subject keep who decided less often, while keeping what was decided. A new content control asks about the same decision in the same words. It is a draft until a preflight with the real model passes; `contradish preflight grammar` supports it.
+
 ## [1.86.0] - 2026-12-17
 
 ### Changed
