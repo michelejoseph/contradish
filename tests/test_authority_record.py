@@ -162,18 +162,27 @@ def test_encrypt_refuses_anything_but_an_age_key(tmp_path):
     assert not os.path.exists(tmp_path / "x.age")
 
 
-def test_new_models_skip_measured_snapshots_and_other_families():
-    listed = {"anthropic": ["claude-sonnet-5-5", "claude-opus-5-5", "claude-opus-6", "claude-3-haiku-20240307"],
-              "openai": ["gpt-5", "gpt-5-2025-08-07", "text-embedding-3-large", "gpt-6-preview"]}
-    found = A.new_models(["anthropic:claude-*", "openai:gpt-*"], {"anthropic:claude-sonnet-5-5"},
+def test_new_models_are_released_since_the_record_began_and_not_yet_measured():
+    listed = {"anthropic": [("claude-sonnet-5-5", "2026-11-01"), ("claude-opus-4-6", "2026-02-01"),
+                            ("claude-opus-6", "2027-01-10"), ("claude-opus-6-20270110", "2027-01-10"),
+                            ("claude-sonnet-6", "2027-01-10"), ("claude-haiku-6", "2026-12-18")],
+              "openai": [("gpt-6", "2027-02-01"), ("gpt-6-2027-02-01", "2027-02-01"),
+                         ("text-embedding-4", "2027-02-01"), ("gpt-6-preview", "2027-01-01"), ("gpt-x", None)]}
+    found = A.new_models(["anthropic:claude-*", "openai:gpt-*"], {"anthropic:claude-sonnet-6"}, "2026-12-18",
                          lister=lambda p: listed[p])
-    assert found == ["anthropic:claude-opus-5-5", "anthropic:claude-opus-6", "openai:gpt-5"]
+    assert found == ["anthropic:claude-haiku-6", "anthropic:claude-opus-6", "openai:gpt-6"]
 
 
 def test_a_provider_that_cannot_be_listed_is_skipped():
     def lister(p):
         raise OSError("down")
-    assert A.new_models(["anthropic:claude-*"], set(), lister=lister) == []
+    assert A.new_models(["anthropic:claude-*"], set(), "2026-12-18", lister=lister) == []
+
+
+def test_release_dates_from_either_listing_format():
+    assert A._created({"created_at": "2026-12-18T00:00:00Z"}) == "2026-12-18"
+    assert A._created({"created": 1797552000}) == "2026-12-18"
+    assert A._created({}) is None
 
 
 def test_laundering_dont_option_is_not_counted_as_laundering():
