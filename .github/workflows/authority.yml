@@ -11,7 +11,7 @@ name: authority
 #   gh variable set AUTHORITY_WATCH --body "anthropic:claude-*"   # optional: families to measure when new ones appear
 #   gh secret set ANTHROPIC_API_KEY                               # required: the fixed reader is Claude Sonnet 5.5
 #   gh secret set OPENAI_API_KEY                                  # and GEMINI_API_KEY, XAI_API_KEY, ... as you add vendors
-# Cost before the first run: contradish authority estimate --models "$AUTHORITY_MODELS"
+# Cost before the first run: contradish authority-record estimate --models "$AUTHORITY_MODELS"
 
 on:
   schedule:
@@ -58,7 +58,7 @@ jobs:
           models="$INPUT_MODELS"
           if [ -z "$models" ]; then
             new=""
-            if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
+            if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority-record watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
             if [ "$(date -u +%d)" = "01" ]; then models="$AUTHORITY_MODELS"; fi
             if [ -n "$new" ]; then echo "::notice::new models: $new"; models="${models:+$models,}$new"; fi
           fi
@@ -79,11 +79,11 @@ jobs:
         run: |
           if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
           sudo apt-get install -y -qq age >/dev/null
-          contradish authority estimate --models "$MODELS"
+          contradish authority-record estimate --models "$MODELS"
           umask 077
           printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
           status=0
-          contradish authority run --models "$MODELS" --seal record --recipient "$AUTHORITY_RECIPIENT" --store authority || status=$?
+          contradish authority-record run --models "$MODELS" --seal record --recipient "$AUTHORITY_RECIPIENT" --store authority || status=$?
           rm -f record/operator.key
           python -I contradish/seal_check.py record
           # a model that could not be asked is reported, and every other model's run is still kept

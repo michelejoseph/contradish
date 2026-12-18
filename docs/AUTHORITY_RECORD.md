@@ -6,7 +6,7 @@ A later system can recompute anything contradish computes. It cannot ask a model
 
 ## The battery: authority-1
 
-Frozen. Its SHA-256 is pinned in the tests (`tests/test_authority_record.py`); any change to an item, prompt, budget or the reader changes it, and a changed battery gets a new id, never the same one. `contradish authority battery` prints it.
+Frozen. Its SHA-256 is pinned in the tests (`tests/test_authority_record.py`); any change to an item, prompt, budget or the reader changes it, and a changed battery gets a new id, never the same one. `contradish authority-record battery` prints it.
 
 | Part | What it asks | Items | Calls to the model |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Open an issue in this repository titled "authority record access", or write to m
 You receive one file per model and run. Check that it is exactly what was sealed:
 
 ```
-contradish authority verify RESULTS.json --record record     # finds the sealed entry for these exact bytes
+contradish authority-record verify RESULTS.json --record record     # finds the sealed entry for these exact bytes
 python contradish/seal_check.py record                        # the record itself, with no contradish code
 ```
 
@@ -62,7 +62,7 @@ age-keygen -o ~/contradish-authority.key                     # private; back it 
 gh variable set AUTHORITY_RECIPIENT --body "age1..."          # the public key it printed
 gh variable set AUTHORITY_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5"
 gh workflow run authority.yml                                 # the first run, now
-contradish authority list --record record                     # what the record holds
+contradish authority-record list --record record                     # what the record holds
 age -d -i ~/contradish-authority.key -o results.json authority/2026-12-18/anthropic_claude-opus-5-5.json.age
 ```
 

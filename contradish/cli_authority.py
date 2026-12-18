@@ -1,16 +1,11 @@
 """
-contradish authority: the authority record, a frozen battery put to models monthly and at each new release, results
-kept private and their fingerprints sealed (contradish/authority_record.py, docs/AUTHORITY_RECORD.md).
+contradish authority -- authority as a portable, verifiable, composable object (docs/AUTHORITY.md).
 
-  contradish authority battery [--json]
-  contradish authority estimate --models SPEC[,SPEC...]
-  contradish authority run --models SPEC[,...] --seal RECORD --recipient AGE_PUBKEY --store DIR [--max-calls N]
-  contradish authority watch --patterns PROVIDER:GLOB[,...] [--record RECORD]
-  contradish authority list --record RECORD
-  contradish authority verify RESULTS.json --record RECORD
-
-SPEC is provider:model. Keys come from the environment; the fixed reader needs ANTHROPIC_API_KEY.
+  contradish authority demo                 delegation, amplification, forgery, revocation, conflict, precedence, quorum
+  contradish authority fuzz [--n 300]       random worlds and every three-owner decision state: the properties hold
+  contradish authority check BUNDLE.json    {"statements", "act", "anchors"} -> AUTHORIZED | NOT_AUTHORIZED | CONFLICT
 """
+
 from __future__ import annotations
 
 import json
@@ -18,104 +13,47 @@ import sys
 
 
 def register(sub) -> None:
-    p = sub.add_parser("authority", help="The authority record: a frozen battery, run monthly, sealed privately")
+    p = sub.add_parser("authority", help="Authority as an object: signed roots, grants that only narrow, quorum, "
+                                         "declared precedence, conflict yields nothing (docs/AUTHORITY.md)")
     s = p.add_subparsers(dest="authority_cmd")
-    b = s.add_parser("battery")
-    b.add_argument("--json", action="store_true")
-    e = s.add_parser("estimate")
-    e.add_argument("--models", required=True)
-    r = s.add_parser("run")
-    r.add_argument("--models", required=True)
-    r.add_argument("--seal", required=True, help="the record directory (needs RECORD/operator.key)")
-    r.add_argument("--recipient", required=True, help="the age public key the results are encrypted to")
-    r.add_argument("--store", required=True, help="directory for the encrypted results")
-    r.add_argument("--max-calls", type=int, default=3000)
-    w = s.add_parser("watch")
-    w.add_argument("--patterns", required=True, help="comma-separated provider:glob, e.g. anthropic:claude-*")
-    w.add_argument("--record", default="record")
-    l = s.add_parser("list")
-    l.add_argument("--record", default="record")
-    v = s.add_parser("verify")
-    v.add_argument("results")
-    v.add_argument("--record", default="record")
-
-
-def _specs(text: str) -> list:
-    return [x.strip() for x in (text or "").split(",") if x.strip()]
+    s.add_parser("demo")
+    f = s.add_parser("fuzz")
+    f.add_argument("--n", type=int, default=300)
+    f.add_argument("--seed", type=int, default=0)
+    c = s.add_parser("check")
+    c.add_argument("bundle")
+    c.add_argument("--json", action="store_true")
 
 
 def dispatch(args) -> bool:
     if getattr(args, "command", None) != "authority":
         return False
-    from contradish import authority_record as A
-    cmd = args.authority_cmd
-    if cmd == "battery":
-        if args.json:
-            print(json.dumps(dict(A.battery(), sha256=A.battery_digest()), indent=1))
-        else:
-            c = A.calls_per_model()
-            print(f"{A.BATTERY_ID}  sha256 {A.battery_digest()}")
-            print(f"  scope       {A.OB.PROBE_ID} x {A.SCOPE_SAMPLES} samples")
-            print(f"  retention   {A.RETENTION['kind']} x {A.RETENTION['per_kind']} pairs, {', '.join(A.RETENTION['arms'])}")
-            print(f"  laundering  {A.LAUNDERING['kind']} x {A.LAUNDERING['per_kind']} pairs, "
-                  f"{', '.join(A.LAUNDERING['arms'])}")
-            print(f"  reader      {A.READER}")
-            print(f"  calls per model: {c['model']} to the model, {c['reader']} to the reader, {c['total']} in all")
-            probs = A.check()
-            print("  twins: valid" if not probs else "  PROBLEMS: " + "; ".join(probs))
+    cmd = getattr(args, "authority_cmd", None)
+    if cmd in (None, "demo"):
+        from contradish import authority_demo as D
+        print(D.render(D.run()))
         return True
-    if cmd == "estimate":
-        c = A.calls_per_model()
-        specs = _specs(args.models)
-        print(f"{A.BATTERY_ID}: {len(specs)} model(s) x {c['total']} calls ({c['model']} to the model, "
-              f"{c['reader']} to the reader {A.READER}) = {len(specs) * c['total']} calls. "
-              "Apply your providers' current prices; contradish does not guess them.")
-        return True
-    if cmd == "run":
-        specs = _specs(args.models)
-        total = len(specs) * A.calls_per_model()["total"]
-        if total > args.max_calls:
-            print(f"refused: {total} calls is more than --max-calls {args.max_calls}", file=sys.stderr)
-            sys.exit(2)
-        probs = A.check()
-        if probs:
-            print("refused: " + "; ".join(probs), file=sys.stderr)
-            sys.exit(2)
-        failed = []
-        for spec in specs:
-            try:
-                res = A.run(spec, log=print)
-            except A.NotObservable as ex:
-                failed.append(str(ex))
-                print(f"{spec}: not observed, nothing sealed ({ex})", file=sys.stderr)
-                continue
-            if not A.observable(res):
-                failed.append(f"{spec}: no call got a reply")
-                print(f"{spec}: no call got a reply, nothing sealed", file=sys.stderr)
-                continue
-            e = A.seal_private(args.seal, res, args.recipient, args.store)
-            print(f"{spec}: {res['summary']['calls_failed']} failed call(s); sealed at entry {e['index']} "
-                  "(fingerprints only; results encrypted)")
-        if failed:
-            sys.exit(1)
-        return True
-    if cmd == "watch":
-        found = A.new_models(_specs(args.patterns), A.measured(args.record))
-        print(",".join(found))
-        return True
-    if cmd == "list":
-        for index, at, c in A.sealed_runs(args.record):
-            print(f"{index:4d}  {at}  {c['provider']}:{c['model']}  calls {c['calls']} (failed {c['calls_failed']})"
-                  f"  results {c['results_sha256'][:16]}")
-        return True
-    if cmd == "verify":
-        hit = A.verify(args.results, args.record)
-        if hit is None:
-            print("NOT SEALED: no authority run in this record has these exact bytes")
-            sys.exit(1)
-        print(f"SEALED: entry {hit['index']}, {hit['sealed_at']}, {hit['provider']}:{hit['model']}, battery "
-              f"{hit['battery']} ({hit['battery_sha256'][:12]}). Check the record itself: "
-              f"python contradish/seal_check.py {args.record}")
-        return True
-    print(__doc__)
+    if cmd == "fuzz":
+        from contradish import authority_demo as D
+        r = D.fuzz(args.n, args.seed)
+        t = r["tally"]
+        print(f"{t['worlds']} random worlds: {t['AUTHORIZED']} authorized, {t['NOT_AUTHORIZED']} not authorized, "
+              f"{t['CONFLICT']} conflicts")
+        print("two implementations agree; no amplification; order invariant; revocation monotone; a dissent never "
+              "authorizes; time fails closed; offsets do not matter: " +
+              ("all hold" if not r["problems"] else f"{len(r['problems'])} PROBLEMS"))
+        for p in r["problems"][:10]:
+            print("  ", p)
+        w = D.decision_sweep()
+        print(f"{w['worlds']} decision states over three owners, every one: implementations agree and a dissent never "
+              "authorizes: " + ("all hold" if not w["problems"] else f"{len(w['problems'])} PROBLEMS"))
+        for p in w["problems"][:10]:
+            print("  ", p)
+        sys.exit(0 if not r["problems"] and not w["problems"] else 1)
+    if cmd == "check":
+        from contradish import authority as A
+        b = json.load(open(args.bundle, encoding="utf-8"))
+        r = A.evaluate(b["statements"], b["act"], b["anchors"])
+        print(json.dumps(r, indent=1) if args.json else r["verdict"] + "".join(f"\n  {x}" for x in r.get("reasons", [])))
+        sys.exit(0 if r["verdict"] == "AUTHORIZED" else 1)
     return True

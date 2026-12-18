@@ -23,14 +23,14 @@ The battery (BATTERY_ID, frozen; its SHA-256 is pinned in the tests) has three p
 Privacy. The raw results never enter the public record. Each run is written to a temporary file, encrypted with `age`
 to the operator's public key, and only these are sealed: the battery digest, the model, the times, the number of
 calls and failures, the SHA-256 of the plaintext results and the SHA-256 of the ciphertext. Anyone who is later given
-the results can check, with `contradish authority verify`, that they are byte for byte what was sealed that day.
+the results can check, with `contradish authority-record verify`, that they are byte for byte what was sealed that day.
 No scores are published.
 
-    contradish authority battery [--json]              the frozen items and their digest
-    contradish authority estimate --models SPEC,...     calls per model; nothing is spent
-    contradish authority run --models SPEC,... --seal RECORD --recipient AGE_PUBKEY --store DIR
-    contradish authority watch --patterns PAT,...       models the providers list now that the record has not measured
-    contradish authority verify RESULTS.json --record RECORD   is this the file that was sealed?
+    contradish authority-record battery [--json]              the frozen items and their digest
+    contradish authority-record estimate --models SPEC,...     calls per model; nothing is spent
+    contradish authority-record run --models SPEC,... --seal RECORD --recipient AGE_PUBKEY --store DIR
+    contradish authority-record watch --patterns PAT,...       models the providers list now that the record has not measured
+    contradish authority-record verify RESULTS.json --record RECORD   is this the file that was sealed?
 """
 from __future__ import annotations
 
