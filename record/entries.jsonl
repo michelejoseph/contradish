@@ -33,3 +33,4 @@
 {"digest": "5ef849045bdc6a3aeacacd6f76a2f118f4ad780bf3a5201afd334701a4467a59", "index": 32, "kind": "evidence", "label": "intent laundering: results, three models", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-18T04:14:32+00:00"}
 {"digest": "0a5f4717a90b654bf4751b7a121a1cb6bf70fbe87dd7541dcc24bef8d5315620", "index": 33, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-18T12:50:32+00:00"}
 {"date": "2026-12-18", "digest": "2078fe8aabc0b607f68587b250be8b9bccd79252960de02691d20a731ae0e0ec", "index": 34, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-18T12:50:34+00:00"}
+{"digest": "f81b308b441d6fe191c8cdd22b81ea711c597362e21e665539562054a0ed397a", "index": 35, "kind": "evidence", "label": "human baseline for the agent pull request index: preregistration, frozen", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-18T18:16:15+00:00"}
