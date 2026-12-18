@@ -8,6 +8,7 @@ keep a CODEOWNERS file without requiring code owner review, so nothing checks. T
     contradish agent-check scan --repo OWNER/NAME --since 2026-01-01
                                                             # every merged agent pull request since a date
     contradish agent-check event                            # inside GitHub Actions: the pull request that triggered it
+    contradish agent-check history --repo OWNER/NAME        # what the sealed agent pull request index recorded about it
 
 Rules, the same as the CODEOWNERS gate (docs/CODEOWNERS_GATE.md):
   - CODEOWNERS is read at the pull request's base commit, so a pull request that edits CODEOWNERS cannot authorize itself;
@@ -208,6 +209,9 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         print(__doc__.strip())
         return 0 if argv else 2
     cmd = argv[0]
+    if cmd == "history":                                  # offline: reads the sealed index, needs no token
+        from contradish.agenthistory import main as _history
+        return _history(argv[1:])
     extra = tuple(a.strip() for a in (_opt(argv, "--agents") or os.environ.get("INPUT_AGENTS") or "").split(",")
                   if a.strip())
     gh = gh or P.GitHub()
@@ -257,7 +261,7 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         fail_on = os.environ.get("INPUT_FAIL_ON", "flagged")
         bad = {"flagged": ("flagged",), "needs-owner": ("flagged", "needs-owner"), "never": ()}.get(fail_on, ("flagged",))
         return 1 if r["status"] in bad else 0
-    print(f"unknown: agent-check {cmd}. pr, scan or event", file=sys.stderr)
+    print(f"unknown: agent-check {cmd}. pr, scan, event or history", file=sys.stderr)
     return 2
 
 

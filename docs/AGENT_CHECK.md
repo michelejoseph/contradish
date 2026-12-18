@@ -66,3 +66,11 @@ Merged pull requests are reported in the categories of the agent pull request in
 - **Team membership.** The workflow token cannot read an organization's teams. Where a team owns a file and a team member merged without approving, the result is "unsettled", not flagged. Pass a token with `read:org` as `token` to resolve it.
 - **Agents are recognised by author.** A pull request an agent wrote but a person opened is the person's. Add other bot accounts with `agents`.
 - **It does not replace branch protection.** Requiring code owner review in branch protection blocks every such merge. agent-check is for repositories that have not turned that on, and for finding what merged before they did.
+
+## What the index already recorded about a repository
+
+`contradish agent-check history --repo OWNER/NAME` prints what the agent pull request index (docs/PRINDEX.md) recorded
+about one repository: each agent pull request that changed owned files, its listed owners, who approved and who merged.
+It reads the index rows offline and needs no token. The index's fingerprint is entry 26 of the public record, sealed
+2026-12-17, so the report shows what was recorded on that date. `--all --out DIR` writes one report per repository
+where nobody entitled to approve took part. The index data is available on request.
