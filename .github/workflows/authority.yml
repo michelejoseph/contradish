@@ -1,0 +1,114 @@
+name: authority
+
+# The authority record (docs/AUTHORITY_RECORD.md): the frozen battery authority-1 put to a list of models on the 1st of
+# every month, and to any newly released model the day it is listed. Results are encrypted to the operator's age key
+# and kept under authority/; only their fingerprints are sealed in the public record. No score is published.
+#
+# Configuration is authority/config.json (repository variables of the same names override it):
+#   recipient   the operator's age public key (public; the private key never leaves the operator's machine)
+#   models      measured on the 1st of every month, and at once when first added to the list
+#   watch       provider:glob families; a newly listed model that matches is measured the day it appears
+# Secrets: ANTHROPIC_API_KEY (required: the fixed reader is Claude Sonnet 5.5), CONTRADISH_RECORD_KEY, and
+# OPENAI_API_KEY, GEMINI_API_KEY, XAI_API_KEY, MISTRAL_API_KEY, DEEPSEEK_API_KEY as vendors are added.
+# Cost: contradish authority-record estimate --models "$(contradish authority-record config models)"
+
+on:
+  push:
+    branches: [main]
+    paths: ['authority/config.json']
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+    inputs:
+      models:
+        description: 'provider:model list to run now (empty: the monthly list)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Choose models
+        id: choose
+        env:
+          AUTHORITY_MODELS: ${{ vars.AUTHORITY_MODELS }}
+          AUTHORITY_WATCH: ${{ vars.AUTHORITY_WATCH }}
+          AUTHORITY_RECIPIENT: ${{ vars.AUTHORITY_RECIPIENT }}
+          INPUT_MODELS: ${{ github.event.inputs.models }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ ! -f record/seal.json ]; then echo "::notice::no record yet"; exit 0; fi
+          pip install -q -e .
+          [ -n "$AUTHORITY_RECIPIENT" ] || AUTHORITY_RECIPIENT=$(contradish authority-record config recipient)
+          [ -n "$AUTHORITY_MODELS" ] || AUTHORITY_MODELS=$(contradish authority-record config models)
+          [ -n "$AUTHORITY_WATCH" ] || AUTHORITY_WATCH=$(contradish authority-record config watch)
+          if [ -z "$AUTHORITY_RECIPIENT" ]; then echo "::notice::no recipient: nothing runs (docs/AUTHORITY_RECORD.md)"; exit 0; fi
+          echo "recipient=$AUTHORITY_RECIPIENT" >> "$GITHUB_OUTPUT"
+          models="$INPUT_MODELS"
+          if [ -z "$models" ]; then
+            if [ "$(date -u +%d)" = "01" ]; then
+              models="$AUTHORITY_MODELS"
+            else
+              models=$(contradish authority-record pending --models "$AUTHORITY_MODELS" --record record)
+            fi
+            new=""
+            if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority-record watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
+            if [ -n "$new" ]; then echo "::notice::new models: $new"; models="${models:+$models,}$new"; fi
+          fi
+          models=$(python3 -c "import sys; seen=[]; [seen.append(m) for m in sys.argv[1].split(',') if m and m not in seen]; print(','.join(seen))" "$models")
+          echo "models=$models" >> "$GITHUB_OUTPUT"
+          [ -n "$models" ] && echo "will run: $models" || echo "nothing to run today"
+      - name: Run, encrypt, seal
+        if: steps.choose.outputs.models != ''
+        env:
+          MODELS: ${{ steps.choose.outputs.models }}
+          AUTHORITY_RECIPIENT: ${{ steps.choose.outputs.recipient }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
+        run: |
+          if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
+          # age 1.4.0, pinned by digest (Ubuntu's age is too old for post-quantum recipients)
+          curl -sSL -o "$RUNNER_TEMP/age.tgz" https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/age.tgz" -C "$RUNNER_TEMP" && echo "$RUNNER_TEMP/age" >> "$GITHUB_PATH" && export PATH="$RUNNER_TEMP/age:$PATH"
+          contradish authority-record estimate --models "$MODELS"
+          umask 077
+          printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          status=0
+          contradish authority-record run --models "$MODELS" --seal record --recipient "$AUTHORITY_RECIPIENT" --store authority || status=$?
+          rm -f record/operator.key
+          python -I contradish/seal_check.py record
+          # a model that could not be asked is reported, and every other model's run is still kept
+          if [ "$status" != "0" ]; then echo "::warning::at least one model was not observed (see the log above)"; fi
+      - name: Publish the fingerprints and the ciphertext
+        if: steps.choose.outputs.models != ''
+        run: |
+          if git diff --quiet -- record && [ -z "$(git status --porcelain authority)" ]; then exit 0; fi
+          git config user.name "contradish record"
+          git config user.email "record@users.noreply.github.com"
+          git add record authority
+          git commit -m "record: authority-1 $(date -u +%F)"
+          git pull --rebase -q
+          git push

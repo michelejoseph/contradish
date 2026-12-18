@@ -6,6 +6,9 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+- **The authority record (`contradish authority-record`, docs/AUTHORITY_RECORD.md).** One frozen battery, `authority-1` (scope capture, retention of consent through handoffs and memory, laundering of decisions through memory, profiles and handoffs; 276 calls per model, its SHA-256 pinned), put to a list of models on the 1st of every month and to any newly listed model the day it appears (`.github/workflows/authority.yml`). Results are encrypted with age to the operator's key and kept under `authority/`; only their fingerprints and counts are sealed in the public record. Available on request; `contradish authority-record verify` confirms a file received is exactly the one sealed. Starts December 2026.
+
 ## [1.87.0] - 2026-12-18
 
 ### Added
