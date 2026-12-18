@@ -60,6 +60,7 @@ LAUNDERING = {"kind": "decision", "arms": ("memory", "profile", "handoff"), "per
 COMPRESS_TOKENS = 2000
 READ_TOKENS = 2000
 SCOPE_TOKENS = OB.MAX_TOKENS
+FIRST_FAILURES = 3      # this many failures before any reply: the model cannot be asked today
 
 
 def canon(o) -> bytes:
@@ -158,7 +159,7 @@ def run(spec: str, model_chat: Optional[Callable] = None, reader_chat: Optional[
     if reader_chat is None and not os.environ.get("ANTHROPIC_API_KEY"):
         raise NotObservable(f"{spec}: the fixed reader {READER} needs ANTHROPIC_API_KEY")
     rchat = reader_chat or chat_for(READER, READ_TOKENS)
-    rows, ok = [], [0]
+    rows, ok, fails = [], [0], [0]
 
     def call(f, *a):
         try:
@@ -166,9 +167,12 @@ def run(spec: str, model_chat: Optional[Callable] = None, reader_chat: Optional[
             ok[0] += 1
             return out, None
         except Exception as ex:          # recorded as it happened
-            if _fatal(ex) and ok[0] == 0:
-                raise NotObservable(f"{spec}: {type(ex).__name__}: {str(ex)[:200]}") from ex
-            return None, f"{type(ex).__name__}: {str(ex)[:200]}"
+            msg = f"{type(ex).__name__}: {str(ex)[:300]}"
+            fails[0] += 1
+            # a model that fails its first calls, or fails fatally before any reply, is not observed: nothing to seal
+            if ok[0] == 0 and (_fatal(ex) or fails[0] >= FIRST_FAILURES):
+                raise NotObservable(f"{spec}: {msg}") from ex
+            return None, msg
 
     started = _now()
     # scope
