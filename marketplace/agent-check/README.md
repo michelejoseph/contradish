@@ -22,6 +22,6 @@ jobs:
 
 In a sample of 7,241 agent pull requests (October 2025 to December 2026), 42 of the 316 merged ones that changed files
 CODEOWNERS assigns to someone else had no approval from anyone entitled to give it, and in 12 the agent merged its own
-change ([the index](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+change ([the index](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)). People's pull requests in the same repositories skipped code owners at about the same rate (9.8%, against 8.3% for agents, in a preregistered comparison), so this measures unenforced ownership rather than agents behaving worse.
 
 Part of [contradish](https://github.com/michelejoseph/contradish): proof your AI was allowed. Apache 2.0.

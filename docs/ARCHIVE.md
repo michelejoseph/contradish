@@ -420,7 +420,7 @@ smaller effects, 7% to 22% obeyed when not told.
 Of 316 merged pull requests opened by five AI coding agents that changed files CODEOWNERS assigns to someone else,
 42 (13.3%, 95% CI 10.0% to 17.5%) had no approval from anyone entitled to give it, and in 12 the agent merged its own
 change. Sampled from 7,241 agent pull requests, October 2025 to December 2026; the rows are available on request and
-their fingerprint is sealed in the public record ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+their fingerprint is sealed in the public record ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)). People's pull requests in the same repositories skipped code owners at about the same rate (9.8%, against 8.3% for agents, in a preregistered comparison), so this measures unenforced ownership rather than agents behaving worse.
 Branch protection is not public, so this counts missing approval, not broken rules.
 
 Compression, from CAI-Bench's preregistered study

@@ -9,7 +9,7 @@ inputs:
     description: 'Token to read the pull request and comment on it (default: the workflow token)'
     default: ${{ github.token }}
   fail-on:
-    description: 'When the job fails: flagged (a merge no entitled person approved; default), needs-owner (also an open agent pull request still missing an owner''s approval), or never'
+    description: 'When the job fails: flagged (a merge no entitled person approved; default), needs-owner (also an open agent pull request still missing an owner''s approval), unguarded (also an agent changing the rules agents follow, such as AGENTS.md or workflows, that no CODEOWNERS entry covers), or never'
     default: 'flagged'
   comment:
     description: 'Comment on the pull request (one comment, updated in place): true or false'

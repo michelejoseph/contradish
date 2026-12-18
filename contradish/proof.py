@@ -54,6 +54,8 @@ def from_pr(r: dict) -> dict:
                       "sha256": i["codeowners_sha256"], "groups": _groups(i["owned"]),
                       "teams": {t: m for t, m in i["teams"].items()}},
         "permission": [{"by": a["by"], "commit": a.get("commit"), "at": a.get("at")} for a in i["approvals"]],
+        "ai_approvals": [{"by": a["by"], "commit": a.get("commit"), "at": a.get("at")}
+                         for a in i.get("ai_approvals", [])],
     }
 
 

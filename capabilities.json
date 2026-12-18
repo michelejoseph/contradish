@@ -1,7 +1,7 @@
 {
  "format": "contradish.capabilities/1",
  "name": "contradish",
- "version": "1.87.0",
+ "version": "1.88.0",
  "summary": "Proof your AI was allowed: checks whether whoever asked an AI agent to act, approved what it did or granted it authority had the right to, outside the model, with certificates anyone can re-check; including across compression (summaries, handoffs, memory). Deterministic: no judge model.",
  "repository": "https://github.com/michelejoseph/contradish",
  "license": "Apache-2.0",

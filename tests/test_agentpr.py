@@ -132,3 +132,74 @@ def test_receipts_agree_with_agent_check(tmp_path):
             rc = json.load(open(path))
             assert R._checker().check(rc) == [], n
             assert rc["verdict"] == want.get(r["status"], "allowed"), (n, teams, r["status"], r["category"], rc["verdict"])
+
+
+class FakeAIReview(FakeGitHub):
+    """Reviews may come from an AI reviewer bot."""
+    def pages(self, path, limit=3, **params):
+        if path.endswith("/reviews"):
+            n = int(path.strip("/").split("/")[4])
+            return [{"user": {"login": who}, "state": "APPROVED", "commit_id": c, "submitted_at": "2026-09-0%dT00:00:00Z" % (i + 1)}
+                    for i, (who, c) in enumerate(self.prs[n].get("reviews", []))]
+        return super().pages(path, limit, **params)
+
+
+def test_an_ai_reviewers_approval_is_not_an_owners():
+    prs = {11: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/payments/refund.py"],
+                    reviews=[("copilot-pull-request-reviewer[bot]", "head2")])}
+    r = A.evaluate(FakeAIReview(prs), "o/r", 11)
+    assert r["status"] == "flagged" and r["ai_approvers"] == ["@copilot-pull-request-reviewer[bot]"]
+    assert r["approvals"] == 0 and "set aside" in A.report(r)
+
+
+class FakeNoCatchAll(FakeGitHub):
+    """CODEOWNERS that owns payments only: AGENTS.md and workflows have no owner."""
+    def get(self, path, **params):
+        parts = path.strip("/").split("/")
+        if len(parts) > 3 and parts[3] == "contents":
+            text = "/src/payments/ @bob\n"
+            return {"encoding": "base64", "content": base64.b64encode(text.encode()).decode()} \
+                if "/".join(parts[4:]) == ".github/CODEOWNERS" else None
+        return super().get(path, **params)
+
+
+def test_an_agent_changing_unowned_rules_is_unguarded():
+    prs = {12: dict(author="Copilot", merged=False, files=["AGENTS.md", ".github/workflows/ci.yml", "README.md"])}
+    r = A.evaluate(FakeNoCatchAll(prs), "o/r", 12)
+    assert r["status"] == "unguarded"
+    assert r["unowned_rules_files"] == [".github/workflows/ci.yml", "AGENTS.md"]
+    text = A.report(r)
+    assert "/AGENTS.md @your-team" in text and "rewrite its own rules" in text
+
+
+def test_owned_rules_are_left_to_the_owners_check():
+    prs = {13: dict(author="Copilot", merged=False, files=["AGENTS.md"])}
+    r = A.evaluate(FakeGitHub(prs), "o/r", 13)          # '* @acme/eng' owns AGENTS.md
+    assert r["unowned_rules_files"] == [] and r["status"] == "needs-owner"
+
+
+class FakeNoCodeowners(FakeGitHub):
+    def get(self, path, **params):
+        parts = path.strip("/").split("/")
+        if len(parts) > 3 and parts[3] == "contents":
+            return None
+        return super().get(path, **params)
+
+
+def test_no_codeowners_but_agent_rewrote_its_rules():
+    prs = {14: dict(author="Copilot", merged=True, merged_by="Copilot", files=["CLAUDE.md", ".claude/skills/x/SKILL.md"])}
+    r = A.evaluate(FakeNoCodeowners(prs), "o/r", 14)
+    assert r["status"] == "unguarded" and r["unowned_rules_files"] == [".claude/skills/x/SKILL.md", "CLAUDE.md"]
+    prs[15] = dict(author="Copilot", merged=True, merged_by="Copilot", files=["src/a.py"])
+    assert A.evaluate(FakeNoCodeowners(prs), "o/r", 15)["status"] == "skip"
+
+
+def test_receipts_record_ai_approvals_without_counting_them(tmp_path):
+    from contradish import proof as R
+    prs = {11: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/payments/refund.py"],
+                    reviews=[("copilot-pull-request-reviewer[bot]", "head2")])}
+    r = A.evaluate(FakeAIReview(prs), "o/r", 11)
+    rc = json.load(open(A.write_receipt(r, str(tmp_path), "o/r")))
+    assert rc["verdict"] == "not allowed" and rc["permission"] == []
+    assert rc["ai_approvals"][0]["by"] == "@copilot-pull-request-reviewer[bot]"
+    assert R._checker().check(rc) == []

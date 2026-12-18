@@ -102,7 +102,7 @@ No model, no API key, no dependencies.
   contradish proof page --out verify.html                          the verify page (also https://contradish.com/verify)
   contradish proof keygen                                          a signing key
 
-On every pull request, with a receipt each time:   - uses: michelejoseph/contradish/agent-check@v1.87.0
+On every pull request, with a receipt each time:   - uses: michelejoseph/contradish/agent-check@v1.88.0
 What the sealed index already recorded about a repository:   contradish agent-check history --repo OWNER/NAME
 
 Also:

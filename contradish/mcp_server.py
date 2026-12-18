@@ -300,6 +300,27 @@ def t_start_here(_: dict) -> dict:
     }
 
 
+def t_verify_receipt(a: dict) -> dict:
+    """Check a contradish receipt (was the AI allowed?) with the independent checker."""
+    import importlib.util
+    import os
+    rc = a["receipt"]
+    if isinstance(rc, str):
+        with open(rc) as f:
+            rc = json.load(f)
+    here = os.path.dirname(os.path.abspath(__file__))
+    spec = importlib.util.spec_from_file_location("_proof_receipt_check", os.path.join(here, "proof_receipt_check.py"))
+    chk = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(chk)
+    problems = chk.check(rc)
+    act = rc.get("action", {})
+    return {"result": "VERIFIED" if not problems else "REJECTED", "verdict": rc.get("verdict"),
+            "action": act.get("ref"), "carried_out_by": act.get("carried_out_by"),
+            "permitted_by": [p.get("by") for p in rc.get("permission", [])],
+            "ai_approvals_set_aside": [p.get("by") for p in rc.get("ai_approvals", [])],
+            "problems": problems}
+
+
 def t_verify_certificate(a: dict) -> dict:
     from contradish import evidence_check as E
     cert = a["certificate"]
@@ -792,6 +813,14 @@ TOOLS: list = [
      "inputSchema": {"type": "object", "required": ["history"], "properties": {
          "history": {"type": "object", "description": "{claim, standing: [sources], events: [{id, confidence, "
                                                       "cause?}]} (docs/CERTAINTY.md)"}}}},
+    {"name": "verify_receipt", "fn": t_verify_receipt,
+     "description": "Was the AI allowed? Check a contradish receipt for an AI agent's action (for example a pull "
+                    "request): who had the right to permit it, whether one of them did, and when. The verdict is "
+                    "worked out again from the receipt's own contents by an independent checker, so an issuer "
+                    "cannot certify itself. Returns VERIFIED or REJECTED, the verdict, who permitted it, and any AI "
+                    "approvals that were set aside because an AI's approval is not an owner's.",
+     "inputSchema": {"type": "object", "required": ["receipt"], "properties": {
+         "receipt": {"type": ["object", "string"], "description": "The receipt object, or a path to it."}}}},
     {"name": "verify_certificate", "fn": t_verify_certificate,
      "description": "Received a contradish proof from someone else (a standing receipt, a certificate, a report, a "
                     "declaration, a seal or a certificate log)? Check it before relying on it. Each kind is re-derived "

@@ -110,7 +110,8 @@ function show(res) {
     h += "<table><tr><th>Touched</th><th>Entitled to permit</th><th>Permitted</th></tr>" + dv.groups.map(x =>
       "<tr><td>" + x.g.things.slice(0, 4).map(t => "<code>" + esc(t) + "</code>").join("<br>") + (x.g.things.length > 4 ? "<br>and " + (x.g.things.length - 4) + " more" : "") +
       "</td><td>" + x.g.entitled.map(esc).join(", ") + "</td><td>" + (x.ok ? "yes" : x.unknown ? "unknown (team members not readable)" : "no") + "</td></tr>").join("") + "</table>";
-    h += '<p class="foot">Approved by: ' + esc(perm) + ". Issued by " + esc(rc.issuer.name) + " on " + esc((rc.issued_at || "").slice(0, 10)) + ".</p>";
+    const ai = (rc.ai_approvals || []).map(p => p.by).join(", ");
+    h += '<p class="foot">Approved by: ' + esc(perm) + (ai ? ". AI approvals set aside: " + esc(ai) : "") + ". Issued by " + esc(rc.issuer.name) + " on " + esc((rc.issued_at || "").slice(0, 10)) + ".</p>";
   }
   o.innerHTML = h + "</div>";
 }

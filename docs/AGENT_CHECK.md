@@ -31,7 +31,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: michelejoseph/contradish/agent-check@v1.87.0
+      - uses: michelejoseph/contradish/agent-check@v1.88.0
 ```
 
 It runs on agents' pull requests only (people's are skipped) and does three things:
@@ -74,3 +74,14 @@ about one repository: each agent pull request that changed owned files, its list
 It reads the index rows offline and needs no token. The index's fingerprint is entry 26 of the public record, sealed
 2026-12-17, so the report shows what was recorded on that date. `--all --out DIR` writes one report per repository
 where nobody entitled to approve took part. The index data is available on request.
+
+## AI approvals and the rules agents follow
+
+- **An AI's approval is not an owner's.** Since September 2026 an AI review (Copilot code review, among others) can
+  count toward a repository's required approvals. agent-check reports approvals from AI reviewers and any `[bot]`
+  login, and sets them aside: they never make a change "approved by an owner". Receipts list them under
+  `ai_approvals`, and the verdict never counts them.
+- **Agents rewriting their own rules.** When an agent's pull request changes a file that steers agents or decides
+  who may approve (AGENTS.md, CLAUDE.md, GEMINI.md, skills, Cursor and Copilot rules, workflows, CODEOWNERS,
+  `.mcp.json`, `.claude/settings.json`) and no CODEOWNERS entry covers it, the verdict is **unguarded**, with the
+  CODEOWNERS lines that would require an owner. `fail-on: unguarded` fails the job on it.

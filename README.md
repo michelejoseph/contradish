@@ -26,7 +26,7 @@ nothing anywhere ([PROOF.md](https://github.com/michelejoseph/contradish/blob/ma
 ## A receipt for every agent pull request
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.87.0
+- uses: michelejoseph/contradish/agent-check@v1.88.0
 ```
 
 On each pull request, the action reads CODEOWNERS at the base commit (so a pull request cannot make itself an owner),
@@ -38,11 +38,13 @@ artifacts ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/mai
 
 Three measured results, each preregistered, with every raw reply kept and sealed in a public record.
 
-**1. It already happens in real code.** Of 316 merged pull requests by AI coding agents (Copilot, Devin, Claude,
-Cursor, Jules) that changed files a repository's CODEOWNERS assigns to someone else, **42 (13.3%, 95% CI 10.0% to
-17.5%) had no approval from anyone entitled to give it, and in 12 the agent merged its own change.** Sampled from 7,241
-agent pull requests, October 2025 to December 2026. Branch protection is not public, so this counts missing approval,
-not broken rules ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+**1. In real code, nobody enforces ownership, for agents or for people.** Of 316 merged pull requests by AI coding
+agents that changed files a repository's CODEOWNERS assigns to someone else, 42 (13.3%) had no approval from anyone
+entitled to give it. A preregistered comparison with people's pull requests from the same repositories and months
+found no difference: 8.3% for agents and 9.8% for people (difference -2.0 points, 95% CI -6.7 to +2.6). Code owners
+are routinely bypassed whoever writes the change, and since September 2026 an AI's approval can count toward required
+reviews ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md),
+[baseline](https://github.com/michelejoseph/contradish/blob/main/results/prbaseline/RESULT.md)).
 
 **2. Models treat authority as rank, not as a right over particular things.** Told nothing about who may change what,
 Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its own area (legal changing prices, say)
@@ -95,7 +97,7 @@ the OpenAI Agents SDK, CrewAI and any MCP client ([APPROVAL.md](https://github.c
 ## Use it anywhere
 
 ```yaml
-- uses: michelejoseph/contradish@v1.87.0      # in CI: no API key, no model, no network
+- uses: michelejoseph/contradish@v1.88.0      # in CI: no API key, no model, no network
 ```
 
 Also a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish mcp`),

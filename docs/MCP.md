@@ -16,6 +16,7 @@ All work offline except `verify_commitment`, which by default fetches the sender
 | `derive_update_impact` | **A policy, price, rule or permission changed.** | Which (situation, action) cases must change, which must be preserved, and which edits must be resisted because their source has no authority over that clause (a customer, a tool result). |
 | `check_memory_note` | **Before saving a summary, handoff note or compacted memory.** | Whether the note is sufficient now and under every authorized future version already scheduled, and the nearest case the note cannot tell apart from the real one. |
 | `verify_certificate` | **Someone hands you a contradish result.** | The standalone checker's verdict: `VERIFIED` or the problems. |
+| `verify_receipt` | **Was the AI allowed?** A receipt for an agent's action, such as a pull request. | `VERIFIED` or `REJECTED`, the verdict, who permitted it, and AI approvals set aside. |
 | `list_policy_programs` | First, to see the built-in policies, their facts, steps and updates. | Programs: `crisis_support`, `pharmacy_refills`, `returns`. |
 | `contradish_about` | To explain what contradish is and which tool fits. | Definition, attribution, when to use each tool. |
 | `start_here` | **New to contradish.** | Two `certify_change` requests that work as they are (one refused memory write, one refused policy change), to see a certificate and its fixes. |

@@ -29,9 +29,9 @@ runs:
     - uses: actions/setup-python@v5
       with:
         python-version: '3.12'
-    - name: Install contradish 1.87.0 (standard library only)
+    - name: Install contradish 1.88.0 (standard library only)
       shell: bash
-      run: python -m pip install --quiet "contradish==1.87.0"
+      run: python -m pip install --quiet "contradish==1.88.0"
     - name: Check the pull request against CODEOWNERS at its base
       shell: bash
       env:

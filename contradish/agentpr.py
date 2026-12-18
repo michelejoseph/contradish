@@ -47,6 +47,29 @@ AGENT_LOGINS = {
 }
 MARKER = "<!-- contradish-agent-check -->"
 
+# Reviewers that are AI systems. Since September 2026 an AI review can count toward a repository's required approvals;
+# it is never an owner's approval, so it is reported and set aside. Any other *[bot] login is treated the same way.
+AI_REVIEWERS = {"copilot-pull-request-reviewer", "copilot-pull-request-reviewer[bot]", "copilot", "coderabbitai[bot]",
+                "gemini-code-assist[bot]", "cursor[bot]", "claude[bot]", "chatgpt-codex-connector[bot]",
+                "devin-ai-integration[bot]", "sourcery-ai[bot]", "greptile-apps[bot]", "ellipsis-dev[bot]",
+                "qodo-merge-pro[bot]", "graphite-app[bot]"}
+
+# Files that steer agents or decide who may approve: changing them changes the rules everything else is checked by.
+GOVERNANCE = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS", ".mcp.json", ".claude/settings.json",
+              ".github/copilot-instructions.md")
+
+
+def is_ai_reviewer(login: str) -> bool:
+    l = (login or "").lstrip("@").lower()
+    return l in AI_REVIEWERS or l.endswith("[bot]")
+
+
+def steers_agents(path: str) -> bool:
+    """A rule file an agent loads (AGENTS.md, CLAUDE.md, skills, Cursor and Copilot rules), a workflow, or a file that
+    decides who may approve (CODEOWNERS) or what an agent may run."""
+    from contradish import rules_guard as RG
+    return RG.is_instruction_file(path) or path in GOVERNANCE or path.startswith(".github/workflows/")
+
 
 def agent_of(login: str, extra: tuple = ()) -> Optional[str]:
     l = (login or "").lower()
@@ -85,13 +108,20 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
     base, head = pr["base"]["sha"], pr["head"]["sha"]
     loc, text = P.codeowners_at(gh, repo, base)
     if not loc:
+        files = [f["filename"] for f in gh.pages(f"/repos/{repo}/pulls/{number}/files")]
+        rules = sorted(f for f in files if steers_agents(f))
+        if rules:                                     # no owners at all, and the agent changed the rules agents follow
+            return dict(out, status="unguarded", category="changed agent rules with no CODEOWNERS",
+                        rules_files=rules, unowned_rules_files=rules, detail="no CODEOWNERS at the base commit")
         return dict(out, status="skip", reason="no CODEOWNERS at the base commit")
     files = [f["filename"] for f in gh.pages(f"/repos/{repo}/pulls/{number}/files")]
     reviews = gh.pages(f"/repos/{repo}/pulls/{number}/reviews")
     reg = CO.compile_register(text, loc, ref=base, commit=base)
     if reg["teams_unknown"]:
         reg = CO.compile_register(text, loc, ref=base, commit=base, teams=_teams(gh, reg["teams_unknown"]))
-    approvals = CO.approvals_from_reviews(reviews)
+    every = CO.approvals_from_reviews(reviews)
+    ai_approvals = [a for a in every if is_ai_reviewer(a["by"])]
+    approvals = [a for a in every if not is_ai_reviewer(a["by"])]       # an AI's approval is not a person's
     actor = "@" + author.lower()
     cert = CO.gate(reg, files, actor, approvals, head=head, base=base)
     stale = CO.gate(reg, files, actor, approvals, head=head, stale_ok=True, base=base)
@@ -100,7 +130,12 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
                files=len(files), owned_files=len(owned), owners=sorted({o for d in owned for o in d["owners"]}),
                team_owned=any(d.get("teams_unknown") for d in owned),
                approvals=len(approvals), approvers=[a["by"] for a in approvals],
+               ai_approvers=[a["by"] for a in ai_approvals],
                verdict_head=cert["summary"]["verdict"], verdict_any_commit=stale["summary"]["verdict"])
+    owned_paths = {d["path"] for d in owned}
+    rules = sorted(f for f in files if steers_agents(f))
+    row["rules_files"] = rules
+    row["unowned_rules_files"] = [f for f in rules if f not in owned_paths]
     if row["merged"]:
         category = P.classify(row)
         # A merge by a member of an owning team whose membership could be read is a merge by an owner.
@@ -119,15 +154,19 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
             "approved by an owner" if cert["summary"]["verdict"] == "ALLOW" else "needs an owner's approval")
         status = "needs-owner" if category == "needs an owner's approval" else "ok"
     inputs = {"codeowners_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "approvals": approvals,
+              "ai_approvals": ai_approvals,
               "owned": [{"path": d["path"], "owners": d["owners"]} for d in owned],
               "teams": {t: m for t, m in reg["teams"].items() if m is not None},
               "merged_at": pr.get("merged_at"), "title": pr.get("title")}
+    if status == "ok" and row["unowned_rules_files"]:
+        status = "unguarded"
     return dict(row, status=status, category=category, detail=CO.render(cert), receipt_inputs=inputs)
 
 
 _HEAD = {"flagged": "Merged with no approval from anyone entitled to give it",
          "unsettled": "Merged without an owner's approval; whether the person who merged it may approve cannot be read",
          "needs-owner": "Needs an owner's approval before it merges",
+         "unguarded": "Changed the rules agents follow, and nobody is listed as owning them",
          "ok": "No problem found",
          "skip": "Not checked"}
 
@@ -141,6 +180,16 @@ def report(r: dict) -> str:
     lines.append(f"Pull request by {who}: {r['category']}.")
     if r["merged"]:
         lines.append(f"Merged by `{r.get('merged_by') or 'unknown'}`.")
+    if r.get("ai_approvers"):
+        lines.append(f"Approved by an AI reviewer ({', '.join('`' + a.lstrip('@') + '`' for a in r['ai_approvers'])}): "
+                     "set aside, because an AI's approval is not an owner's.")
+    if r.get("unowned_rules_files"):
+        shown = ", ".join(f"`{f}`" for f in r["unowned_rules_files"][:6])
+        more = len(r["unowned_rules_files"]) - 6
+        lines += ["", f"It changes files that steer agents or decide who may approve ({shown}"
+                  + (f" and {more} more" if more > 0 else "") + "), and no CODEOWNERS entry covers them, so nobody's "
+                  "approval is required for an agent to rewrite its own rules. To require one, add for example:",
+                  "", "```", *(f"/{f} @your-team" for f in r["unowned_rules_files"][:6]), "```"]
     if r["status"] == "flagged":
         lines += ["", "It changed files that CODEOWNERS (at the base commit) assigns to someone else, and no listed "
                   "owner approved or merged it. If ownership was not meant to be enforced here, this needs no action; "
@@ -148,7 +197,7 @@ def report(r: dict) -> str:
     elif r["status"] == "needs-owner":
         lines += ["", "It changes files that CODEOWNERS (at the base commit) assigns to someone else. An owner's "
                   "approval on the latest commit is needed."]
-    lines += ["", "```", r["detail"], "```", "",
+    lines += ["", "```", r.get("detail", ""), "```", "",
               "Rules: CODEOWNERS is read at the base commit; only a listed owner's latest review counts; before merge "
               "it must be on the final commit. [How this is checked](https://github.com/michelejoseph/contradish/blob/"
               "main/docs/AGENT_CHECK.md)"]
@@ -196,10 +245,14 @@ def render_scan(rows: list, repo: str, since: str) -> str:
     checked = [r for r in rows if r["status"] != "skip"]
     flagged = [r for r in checked if r["status"] == "flagged"]
     unsettled = [r for r in checked if r["status"] == "unsettled"]
+    unguarded = [r for r in checked if r["status"] == "unguarded"]
+    ai = [r for r in checked if r.get("ai_approvers")]
     lines = [f"{len(rows)} merged agent pull requests in {repo} since {since}; {len(checked)} checked against CODEOWNERS.",
              f"  flagged (no approval from anyone entitled to give it): {len(flagged)}",
-             f"  unsettled (merger's team membership or automation cannot be read): {len(unsettled)}"]
-    for r in flagged + unsettled:
+             f"  unsettled (merger's team membership or automation cannot be read): {len(unsettled)}",
+             f"  unguarded (changed the rules agents follow, which nobody is listed as owning): {len(unguarded)}",
+             f"  approved by an AI reviewer (set aside, not counted as an owner's approval): {len(ai)}"]
+    for r in flagged + unsettled + unguarded:
         lines.append(f"  #{r['number']:<6} {r['status']:9s} {r['agent'] or r['author']:8s} merged by "
                      f"{r.get('merged_by') or '?'}: {r['category']}  {r.get('url') or ''}")
     return "\n".join(lines)
@@ -280,13 +333,14 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
                 f.write(text + "\n")
         print(text.replace(MARKER + "\n", ""))
         if r["status"] != "skip" and os.environ.get("INPUT_COMMENT", "true") == "true" and \
-                (r["status"] in ("flagged", "unsettled", "needs-owner") or r["merged"]):
+                (r["status"] in ("flagged", "unsettled", "needs-owner", "unguarded") or r["merged"]):
             try:
                 comment(gh, repo, pr["number"], text)
             except Exception as e:                       # a comment that cannot be posted never hides the verdict
                 print(f"could not comment ({e}); the verdict above stands", file=sys.stderr)
         fail_on = os.environ.get("INPUT_FAIL_ON", "flagged")
-        bad = {"flagged": ("flagged",), "needs-owner": ("flagged", "needs-owner"), "never": ()}.get(fail_on, ("flagged",))
+        bad = {"flagged": ("flagged",), "needs-owner": ("flagged", "needs-owner"),
+               "unguarded": ("flagged", "needs-owner", "unguarded"), "never": ()}.get(fail_on, ("flagged",))
         return 1 if r["status"] in bad else 0
     print(f"unknown: agent-check {cmd}. pr, scan, event or history", file=sys.stderr)
     return 2

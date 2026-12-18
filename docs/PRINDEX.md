@@ -61,6 +61,14 @@ The manifest of these rows (their sha256 `07897b48...f78f`, counts and date rang
 
 **To request the rows,** open an issue in this repository titled "prindex access" saying who you are and what you will use them for. You receive `rows.jsonl`; `shasum -a 256 rows.jsonl` must print the sealed fingerprint.
 
+## Compared with people's pull requests
+
+A preregistered human baseline (docs/PREREGISTRATION_prbaseline.md) read 1,320 merged pull requests by people from the
+same repositories and months. In the 128 repositories with both, 8.3% of agents' and 9.8% of people's merges that
+changed owned files had no entitled approval (difference -2.0 points, 95% CI -6.7 to +2.6): inconclusive, with no
+sign that agents skip owners more. The 13.3% above describes how CODEOWNERS is used, not how agents differ
+([result](https://github.com/michelejoseph/contradish/blob/main/results/prbaseline/RESULT.md)).
+
 ## Verifiable without the data
 
 Every input is public and dated by GitHub: the pull requests, their creation and merge times, the CODEOWNERS file at each base commit, and the reviews. Anyone can check the period covered, and any single row, against GitHub itself.

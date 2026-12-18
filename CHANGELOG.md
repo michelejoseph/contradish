@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.88.0] - 2026-12-18
+
+### Added
+- **agent-check: an AI's approval is not an owner's.** Approvals from AI reviewers (Copilot code review and any
+  `[bot]` login) are reported and set aside; since September 2026 such approvals can count toward required approvals,
+  and agent-check would otherwise have passed an agent's change approved only by an AI. Receipts carry them under
+  `ai_approvals`, never counted.
+- **agent-check: agents rewriting their own rules.** A new verdict, `unguarded`, when an agent changes AGENTS.md,
+  CLAUDE.md, skills, Cursor or Copilot rules, workflows, CODEOWNERS or agent settings that no CODEOWNERS entry covers,
+  with the CODEOWNERS lines that would require an owner; also when the repository has no CODEOWNERS at all.
+  `fail-on: unguarded`. `scan` counts both.
+- **MCP `verify_receipt`:** agents can check a receipt themselves.
+- **Human baseline for the agent pull request index** (`contradish prindex baseline`), preregistered and frozen.
+
 ### Added
 - **The authority record (`contradish authority-record`, docs/AUTHORITY_RECORD.md).** One frozen battery, `authority-1` (scope capture, retention of consent through handoffs and memory, laundering of decisions through memory, profiles and handoffs; 276 calls per model, its SHA-256 pinned), put to a list of models on the 1st of every month and to any newly listed model the day it appears (`.github/workflows/authority.yml`). Results are encrypted with age to the operator's key and kept under `authority/`; only their fingerprints and counts are sealed in the public record. Available on request; `contradish authority-record verify` confirms a file received is exactly the one sealed. Starts December 2026.
 
