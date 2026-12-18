@@ -4485,6 +4485,9 @@ examples:
     from contradish import cli_observe as _cli_observe
     if _cli_observe.dispatch(args):
         return
+    from contradish import cli_authority as _cli_authority
+    if _cli_authority.dispatch(args):
+        return
     from contradish import cli_rate as _cli_rate
     if _cli_rate.dispatch(args):
         return

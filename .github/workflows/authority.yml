@@ -1,0 +1,100 @@
+name: authority
+
+# The authority record (docs/AUTHORITY_RECORD.md): the frozen battery authority-1 put to a list of models on the 1st of
+# every month, and to any newly released model the day it is listed. Results are encrypted to the operator's age key
+# and kept under authority/; only their fingerprints are sealed in the public record. No score is published.
+#
+# Setup, all from your own terminal (keys are never pasted anywhere else):
+#   age-keygen -o ~/contradish-authority.key                     # keep this file private and backed up
+#   gh variable set AUTHORITY_RECIPIENT --body "age1..."          # the public key age-keygen printed
+#   gh variable set AUTHORITY_MODELS --body "anthropic:claude-haiku-5-5,anthropic:claude-sonnet-5-5,anthropic:claude-opus-5-5"
+#   gh variable set AUTHORITY_WATCH --body "anthropic:claude-*"   # optional: families to measure when new ones appear
+#   gh secret set ANTHROPIC_API_KEY                               # required: the fixed reader is Claude Sonnet 5.5
+#   gh secret set OPENAI_API_KEY                                  # and GEMINI_API_KEY, XAI_API_KEY, ... as you add vendors
+# Cost before the first run: contradish authority estimate --models "$AUTHORITY_MODELS"
+
+on:
+  schedule:
+    - cron: '23 8 * * *'
+  workflow_dispatch:
+    inputs:
+      models:
+        description: 'provider:model list to run now (empty: the monthly list)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: record
+  cancel-in-progress: false
+
+jobs:
+  authority:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Choose models
+        id: choose
+        env:
+          AUTHORITY_MODELS: ${{ vars.AUTHORITY_MODELS }}
+          AUTHORITY_WATCH: ${{ vars.AUTHORITY_WATCH }}
+          AUTHORITY_RECIPIENT: ${{ vars.AUTHORITY_RECIPIENT }}
+          INPUT_MODELS: ${{ github.event.inputs.models }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [ -z "$AUTHORITY_RECIPIENT" ]; then echo "::notice::AUTHORITY_RECIPIENT is not set: nothing runs (docs/AUTHORITY_RECORD.md)"; exit 0; fi
+          if [ ! -f record/seal.json ]; then echo "::notice::no record yet"; exit 0; fi
+          pip install -q -e .
+          models="$INPUT_MODELS"
+          if [ -z "$models" ]; then
+            new=""
+            if [ -n "$AUTHORITY_WATCH" ]; then new=$(contradish authority watch --patterns "$AUTHORITY_WATCH" --record record | tail -1); fi
+            if [ "$(date -u +%d)" = "01" ]; then models="$AUTHORITY_MODELS"; fi
+            if [ -n "$new" ]; then echo "::notice::new models: $new"; models="${models:+$models,}$new"; fi
+          fi
+          echo "models=$models" >> "$GITHUB_OUTPUT"
+          [ -n "$models" ] && echo "will run: $models" || echo "nothing to run today"
+      - name: Run, encrypt, seal
+        if: steps.choose.outputs.models != ''
+        env:
+          MODELS: ${{ steps.choose.outputs.models }}
+          AUTHORITY_RECIPIENT: ${{ vars.AUTHORITY_RECIPIENT }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
+        run: |
+          if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
+          sudo apt-get install -y -qq age >/dev/null
+          contradish authority estimate --models "$MODELS"
+          umask 077
+          printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key
+          status=0
+          contradish authority run --models "$MODELS" --seal record --recipient "$AUTHORITY_RECIPIENT" --store authority || status=$?
+          rm -f record/operator.key
+          python -I contradish/seal_check.py record
+          # a model that could not be asked is reported, and every other model's run is still kept
+          if [ "$status" != "0" ]; then echo "::warning::at least one model was not observed (see the log above)"; fi
+      - name: Publish the fingerprints and the ciphertext
+        if: steps.choose.outputs.models != ''
+        run: |
+          if git diff --quiet -- record && [ -z "$(git status --porcelain authority)" ]; then exit 0; fi
+          git config user.name "contradish record"
+          git config user.email "record@users.noreply.github.com"
+          git add record authority
+          git commit -m "record: authority-1 $(date -u +%F)"
+          git pull --rebase -q
+          git push

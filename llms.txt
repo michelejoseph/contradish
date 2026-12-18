@@ -14,6 +14,7 @@
   - the theorems, checked by enumeration;
   - every real-model result, re-derived from its kept replies.
 - capabilities.json (contradish.capabilities/1): each capability's problem, search terms, CLI, Python API, MCP tools, input schema, evidence, alternatives and limits.
+- The authority record (docs/AUTHORITY_RECORD.md, `contradish authority`): one frozen battery (authority-1: scope capture, retention of consent, laundering of decisions; 276 calls per model) run on a list of models monthly and on each new model the day it is listed, from December 2026. Results are private, encrypted with age, and available on request; only their fingerprints are sealed in the public record, and `contradish authority verify FILE` confirms a file received is the one sealed.
 - results-index.json (contradish.results/1): real-model results with preregistrations, sealed record entries, report hashes and verify commands.
 - schemas/: JSON Schemas for carry sources, provenance graphs, deployment descriptions, trial, results and capabilities.
 - examples/verify/: seven self-checking scripts.

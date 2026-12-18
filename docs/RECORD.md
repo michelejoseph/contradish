@@ -49,6 +49,10 @@ Each observation records the model name as given, the time of every call, the pr
 version; failed calls are recorded as failures. The grading (`observe.grade`) reads one `{"decision": ...}` per
 reply and is recomputed by anyone from the raw replies.
 
+**How models handle authority, every month, privately.** `.github/workflows/authority.yml` puts the frozen battery
+`authority-1` to a list of models monthly and to each new model the day it is listed, encrypts the results and seals
+only their fingerprints; the results are available on request (docs/AUTHORITY_RECORD.md).
+
 **What published rules said, and when.** Each day the record fingerprints the pages in `record/policies.json` (AI
 providers' usage policies, to start) and seals the fingerprints: the HTTP status, the SHA-256 of the raw page, and
 the SHA-256 of its visible text, which flags a real change of wording while ignoring what changes on every load.
