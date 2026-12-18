@@ -6,7 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.87.0] - 2026-12-18
+
 ### Added
+- **Receipts: proof your AI was allowed (`contradish proof`, docs/PROOF.md).** One signed file per AI agent action
+  says who had the right to permit it, whether one of them did, and when. The verdict is re-derived from the receipt's
+  own contents by an independent standard-library checker (`proof_receipt_check.py`) and by a verify page that runs in
+  the browser and sends nothing, so an issuer cannot certify itself. The agent-check action now keeps a receipt for
+  each pull request it checks. The front door (`contradish` with no arguments, the README) leads with receipts.
 - `contradish agent-check history`: what the sealed agent pull request index recorded about a repository, as a report a
   maintainer can check pull request by pull request, with the date the record proves and the workflow that checks
   every future agent pull request.

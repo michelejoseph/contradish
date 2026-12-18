@@ -25,6 +25,7 @@ library only. Exit status: 0 nothing flagged, 1 flagged (or, before merge, an ow
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import sys
@@ -117,7 +118,11 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
         category = "touched no owned file" if not owned else (
             "approved by an owner" if cert["summary"]["verdict"] == "ALLOW" else "needs an owner's approval")
         status = "needs-owner" if category == "needs an owner's approval" else "ok"
-    return dict(row, status=status, category=category, detail=CO.render(cert))
+    inputs = {"codeowners_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "approvals": approvals,
+              "owned": [{"path": d["path"], "owners": d["owners"]} for d in owned],
+              "teams": {t: m for t, m in reg["teams"].items() if m is not None},
+              "merged_at": pr.get("merged_at"), "title": pr.get("title")}
+    return dict(row, status=status, category=category, detail=CO.render(cert), receipt_inputs=inputs)
 
 
 _HEAD = {"flagged": "Merged with no approval from anyone entitled to give it",
@@ -200,6 +205,24 @@ def render_scan(rows: list, repo: str, since: str) -> str:
     return "\n".join(lines)
 
 
+def write_receipt(r: dict, out_dir: str, repo: str) -> Optional[str]:
+    """A signed receipt (docs/PROOF.md) for a checked pull request. The key comes from CONTRADISH_RECEIPT_KEY (hex);
+    without one, a key made for this run signs it, which still lets anyone re-derive the verdict and detect changes."""
+    if r.get("status") == "skip" or "receipt_inputs" not in r:
+        return None
+    from contradish import ed25519 as E
+    from contradish import proof as R
+    key = (os.environ.get("CONTRADISH_RECEIPT_KEY") or "").strip()
+    seed = bytes.fromhex(key) if key else E.generate_seed()
+    issuer = os.environ.get("CONTRADISH_ISSUER") or (f"agent-check in {repo}" + ("" if key else " (key made for this run)"))
+    rc = R.sign(R.from_pr(r), seed, issuer)
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"contradish-receipt-{r['number']}.json")
+    with open(path, "w") as f:
+        f.write(json.dumps(rc, indent=2, sort_keys=True) + "\n")
+    return path
+
+
 def _opt(argv: list, name: str, default=None):
     return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
 
@@ -247,6 +270,10 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         repo = ev["repository"]["full_name"]
         r = evaluate(gh, repo, pr["number"], extra, os.environ.get("INPUT_ALL_AUTHORS", "false") == "true")
         text = report(r)
+        made = os.environ.get("CONTRADISH_RECEIPT_DIR") and write_receipt(r, os.environ["CONTRADISH_RECEIPT_DIR"], repo)
+        if made:
+            text += (f"\n\nReceipt: `{os.path.basename(made)}` in this run's artifacts. Anyone can check it at "
+                     "https://contradish.com/verify or with `contradish proof verify`.")
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a") as f:

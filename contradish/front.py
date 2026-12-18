@@ -91,33 +91,29 @@ For agents:   claude mcp add contradish -- uvx contradish mcp     (then call sta
 Everything else (studies, instruments, research):   contradish lab
 """
 
-FRONT = """contradish: the standing layer for AI. Who has the right to change what an AI believes, does and owes?
+FRONT = """contradish: proof your AI was allowed.
 
-An agent hears from many sources: the person it serves, documents, tools, its own memory, other agents. contradish
-lets you declare who may change what, checks every change against it, and writes a signed record that anyone can
-re-check without trusting the AI or whoever runs it. No model, no API key, no network, no dependencies.
+A receipt for an AI agent's action: who had the right to permit it, whether one of them did, and when. Anyone can
+check it, offline, without trusting whoever issued it: the verdict is worked out again from the receipt's own contents.
+No model, no API key, no dependencies.
 
-Start here, with your own policy (plain text is fine):
-  contradish start POLICY        from your policy to a signed receipt that anyone can check, in a few runs;
-                                 each run does what it can and tells you the one thing it needs from you
+  contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key    a receipt for an AI agent's pull request
+  contradish proof verify receipt.json                             VERIFIED or REJECTED, and the verdict
+  contradish proof page --out verify.html                          the verify page (also https://contradish.com/verify)
+  contradish proof keygen                                          a signing key
 
-Then:
+On every pull request, with a receipt each time:   - uses: michelejoseph/contradish/agent-check@v1.87.0
+What the sealed index already recorded about a repository:   contradish agent-check history --repo OWNER/NAME
+
+Also:
+  contradish allowed demo        for people: which of your AI's actions in your own accounts no grant of yours covers
+  contradish ask demo            for companies: ask only the person entitled to decide, and only when it matters
+  contradish start POLICY        from your own policy to receipts for decisions about people
   contradish lint POLICY         every contradiction between your rules, each with an example
-  contradish receipt open|close  a signed receipt for each real decision, for the person it is about
-  contradish verify FILE...      check any proof it wrote, with an independent checker; --export gives others the checkers
-  contradish stamp FILE          prove when it existed, in Bitcoin time, so no one can backdate it (sends a salted hash)
+  contradish receipt open|close  a standing receipt for one decision about one person
+  contradish verify FILE...      check any proof contradish wrote, with an independent checker
   contradish ci [DIR]            the same checks on every pull request (no model, no network)
 
-See it work first, offline:
-  contradish boundary demo       the contradiction: hold where the record says nothing changed, move where it did
-  contradish policy demo         a live policy: what the agent reads and does is computed from attested changes
-  contradish envelope demo       the standard: one signed bit with each message says whether it changed anything
-  contradish explain demo        for the person decided about: why, who set each rule, what would have changed it
-  contradish act demo            the core: the same message changes a rule in one envelope and nothing in another
-  contradish legible demo        agents talking in codes: only declared acts authorize; hidden influence is caught
-  contradish seal demo           every way to rewrite the record, including with the operator's own key, caught
-  contradish ask demo            act when no rightful answer would change the decision; otherwise ask only them
-
-Every other command (about 40):   contradish --all       Studies and judge-based research:   contradish lab
+Every other command (about 40):   contradish --all       Studies and research:   contradish lab
 For agents:   claude mcp add contradish -- uvx contradish mcp
 """

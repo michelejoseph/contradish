@@ -34,6 +34,7 @@ KINDS = [
     (("contradish.foreclose_cert/",), "foreclosure certificate", "foreclose_check.py"),
     (("contradish.intent_cert/",), "intent certificate", "intent_check.py"),
     (("contradish.allowed.report/",), "AI permission audit", "allowed_check.py"),
+    (("contradish.receipt/",), "receipt: was the AI allowed", "proof_receipt_check.py"),
     (("contradish.responsibility_cert/",), "responsibility certificate", "responsibility_check.py"),
     (("contradish.compose_cert/",), "composition certificate", "compose_check.py"),
     (("contradish.recheck_cert/",), "recheck certificate", "stale_check.py"),

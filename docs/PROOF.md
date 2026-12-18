@@ -1,0 +1,88 @@
+# Receipts: proof your AI was allowed
+
+A contradish receipt answers one question about one action an AI agent took: **was it allowed?** It names the action,
+who had the right to permit it, whether one of them did, and when. It is signed by whoever issued it, and anyone can
+check it offline.
+
+The point of a receipt is that **the issuer cannot certify itself.** The verdict is not something the issuer asserts.
+It is worked out again, by the checker, from what the receipt carries: who was entitled, who approved, who carried the
+action out. A receipt that says "allowed" when its contents do not is rejected. A receipt changed after signing is
+rejected. So a receipt from a platform about its own agent is worth as much as one from anyone else: the reader checks
+it rather than trusts it.
+
+## Issue one
+
+```
+pip3 install contradish
+contradish proof keygen                                   # issuer.key: keep it private
+export GITHUB_TOKEN=...                                   # read-only is enough for public repositories
+contradish proof pr 42 --repo OWNER/NAME --key issuer.key --out receipt.json
+```
+
+Or on every pull request, with the GitHub Action. Each run keeps the receipt in the run's artifacts and links to it
+from its comment. Store a key from `contradish proof keygen` as a secret to sign them with one key; without one, each
+run signs with a key made for that run.
+
+```yaml
+- uses: michelejoseph/contradish/agent-check@v1.87.0
+  with:
+    receipt-key: ${{ secrets.CONTRADISH_RECEIPT_KEY }}
+```
+
+## Check one
+
+- In a browser: https://contradish.com/verify, or `contradish proof page --out verify.html` for a copy that works
+  offline. The page sends nothing anywhere.
+- With Python alone: `python proof_receipt_check.py receipt.json` (it needs `ed25519.py` beside it; `contradish verify
+  --export DIR` copies both).
+- With contradish: `contradish proof verify receipt.json` or `contradish verify receipt.json`.
+
+Each prints VERIFIED or REJECTED and the verdict.
+
+## The verdict
+
+The action touched groups of things (for a pull request, files grouped by their CODEOWNERS owners at the base commit,
+so a pull request cannot make its own author an owner). A group is permitted when one of its entitled people approved
+it (before the action is carried out, on the final commit) or carried out the action themselves. Team owners count
+through the team members the receipt lists.
+
+| Verdict | Meaning |
+|---|---|
+| allowed | every group is permitted |
+| not allowed | some group is not, and nothing about it is in doubt |
+| unsettled | some group is not, but its team's members could not be read, or a bot other than the agent carried out the action, so public data cannot say |
+| needs permission | not yet carried out, and some group still lacks an entitled approval |
+
+"Not allowed" means no one entitled took part, as far as the record shows. It does not say a rule was broken: many
+repositories keep CODEOWNERS without requiring owner review. That is exactly what a receipt makes visible.
+
+## The format: contradish.receipt/1
+
+```json
+{
+  "schema": "contradish.receipt/1",
+  "action": {"kind": "pull request", "system": "github", "ref": "OWNER/NAME#42", "url": "...", "title": "...",
+             "actor": "Copilot", "agent": "copilot", "final_commit": "<sha>",
+             "carried_out_by": "someone", "carried_out_at": "2026-09-30T23:47:48Z"},
+  "authority": {"source": "CODEOWNERS", "location": ".github/CODEOWNERS", "commit": "<base sha>",
+                "sha256": "<of the CODEOWNERS text>",
+                "groups": [{"entitled": ["@owner"], "things": ["src/a.py", "src/b.py"]}],
+                "teams": {"@org/team": ["@member"]}},
+  "permission": [{"by": "@owner", "commit": "<sha>", "at": "..."}],
+  "issuer": {"name": "...", "public_key": "<ed25519, hex>"},
+  "issued_at": "...",
+  "verdict": "not allowed",
+  "digest": "sha256:<of everything above>",
+  "signature": "<ed25519 over the same bytes, hex>"
+}
+```
+
+The signed bytes are the receipt without `digest` and `signature`, as JSON with sorted keys, no spaces, UTF-8. The
+format is general: any action, any record of who may permit what. Pull requests under CODEOWNERS are the first source.
+
+## What a receipt does not prove
+
+That the facts in it are true. A receipt is only as good as its inputs; for a pull request, each one (the CODEOWNERS
+file at its commit, the reviews, who merged) can be checked on GitHub. What the receipt adds is that the verdict
+follows from them, that nothing changed after signing, and, when sealed (`contradish stamp receipt.json`), when it
+existed.

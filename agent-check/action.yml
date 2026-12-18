@@ -20,6 +20,9 @@ inputs:
   all-authors:
     description: 'Check every pull request, not only agents'' (true or false)'
     default: 'false'
+  receipt-key:
+    description: 'Hex signing key for receipts (contradish proof keygen), from a secret. Without one, each run signs with a key made for that run'
+    default: ''
 runs:
   using: 'composite'
   steps:
@@ -37,4 +40,13 @@ runs:
         INPUT_COMMENT: ${{ inputs.comment }}
         INPUT_AGENTS: ${{ inputs.agents }}
         INPUT_ALL_AUTHORS: ${{ inputs.all-authors }}
+        CONTRADISH_RECEIPT_KEY: ${{ inputs.receipt-key }}
+        CONTRADISH_RECEIPT_DIR: ${{ runner.temp }}/contradish-receipts
       run: python -m contradish agent-check event
+    - name: Keep the receipt
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: contradish-receipt-${{ github.event.pull_request.number }}
+        path: ${{ runner.temp }}/contradish-receipts/
+        if-no-files-found: ignore

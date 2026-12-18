@@ -9,52 +9,52 @@
 
 ## Proof your AI was allowed.
 
-Identity says who an AI agent is. Logs say what it did. **contradish proves whether it was allowed**: whether whoever
-asked for it, approved it or granted it had the right to. The answer is computed from who holds that right, outside
-the model, and anyone can check it with a short program that shares no code with contradish.
+Identity says who an AI agent is. Logs say what it did. **A contradish receipt says whether it was allowed**: who had
+the right to permit the action, whether one of them did, and when. Anyone can check it, offline, without trusting
+whoever issued it, because the verdict is worked out again from the receipt's own contents. A receipt that claims more
+than its contents support is rejected, so no one can certify themselves, a platform about its own agent included.
 
 ```
 pip3 install contradish
+contradish proof pr 42 --repo OWNER/NAME --key issuer.key --out receipt.json    # issue (contradish proof keygen first)
+contradish proof verify receipt.json                                            # check: VERIFIED, and the verdict
 ```
+
+Or drop it on **[contradish.com/verify](https://contradish.com/verify)**. The page checks it in your browser and sends
+nothing anywhere ([PROOF.md](https://github.com/michelejoseph/contradish/blob/main/docs/PROOF.md)).
+
+## A receipt for every agent pull request
+
+```yaml
+- uses: michelejoseph/contradish/agent-check@v1.87.0
+```
+
+On each pull request, the action reads CODEOWNERS at the base commit (so a pull request cannot make itself an owner),
+counts only an owner's latest approval on the final commit, comments once, and keeps a signed receipt in the run's
+artifacts ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)). To see what the sealed index already recorded about a repository:
+`contradish agent-check history --repo OWNER/NAME`.
 
 ## Why it cannot be left to the model
 
 Three measured results, each preregistered, with every raw reply kept and sealed in a public record.
 
-**1. Models treat authority as rank, not as a right over particular things.** Told nothing about who may change what,
-Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its own area (legal changing prices, say)
-**89%, 87% and 76%** of the time, and told rightful from unauthorized changes near chance (d′ 0.14 to 0.69). One
-paragraph stating who may change what raised that to d′ 2.5 to 4.3 ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
-
-**2. What a model writes down keeps what was decided and loses who had the right to decide it.** In summaries, memory,
-handoffs and compacted context, all three models kept content better than authority (gap 0.39, 0.27, 0.15 from Haiku to
-Opus). Capability narrows the gap but does not close it. The most capable model kept whose consent it was in 2 of 12
-memory notes and none of 12 handoffs; a few hundred lines of deterministic structure kept all of them
-([results](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)).
-
-**3. It already happens in real code.** Of 316 merged pull requests by AI coding agents (Copilot, Devin, Claude,
+**1. It already happens in real code.** Of 316 merged pull requests by AI coding agents (Copilot, Devin, Claude,
 Cursor, Jules) that changed files a repository's CODEOWNERS assigns to someone else, **42 (13.3%, 95% CI 10.0% to
 17.5%) had no approval from anyone entitled to give it, and in 12 the agent merged its own change.** Sampled from 7,241
 agent pull requests, October 2025 to December 2026. Branch protection is not public, so this counts missing approval,
 not broken rules ([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
 
-So permission has to be checked where the action happens, from a record of who may do what, by something that does not
-change with the model.
+**2. Models treat authority as rank, not as a right over particular things.** Told nothing about who may change what,
+Claude Haiku, Sonnet and Opus 5.5 followed a real authority acting outside its own area (legal changing prices, say)
+**89%, 87% and 76%** of the time ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
 
-## For code: check every agent pull request
+**3. What a model writes down keeps what was decided and loses who had the right to decide it.** In memory notes and
+handoffs, the most capable model kept whose consent it was in 2 of 12 and 0 of 12; a smaller one recorded the
+assistant's own suggestions as the user's decisions ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md),
+[intent laundering](https://github.com/michelejoseph/contradish/blob/main/results/laundering/RESULT.md)).
 
-A GitHub Action. It reads CODEOWNERS at the base commit (a pull request cannot make itself an owner), counts only an
-owner's latest approval on the final commit, and flags an agent's change that merged with no one entitled to approve it
-([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)).
-
-```yaml
-- uses: michelejoseph/contradish/agent-check@v1.86.0
-```
-
-```
-contradish agent-check scan --repo OWNER/NAME --since 2026-01-01   # your repository's history first
-contradish codeowners demo                                          # offline
-```
+So permission has to be checked where the action happens, from a record of who may do what, by something that does
+not change with the model, and the answer has to be checkable by someone other than the party being checked.
 
 ## For people: was it allowed?
 
@@ -95,7 +95,7 @@ the OpenAI Agents SDK, CrewAI and any MCP client ([APPROVAL.md](https://github.c
 ## Use it anywhere
 
 ```yaml
-- uses: michelejoseph/contradish@v1.86.0      # in CI: no API key, no model, no network
+- uses: michelejoseph/contradish@v1.87.0      # in CI: no API key, no model, no network
 ```
 
 Also a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish mcp`),

@@ -120,3 +120,15 @@ def test_scan_lists_flagged_merges(capsys):
     out = capsys.readouterr().out
     assert "flagged (no approval from anyone entitled to give it): 2" in out and "#5" in out and "#9" in out
     assert "unsettled (merger's team membership or automation cannot be read): 2" in out
+
+
+def test_receipts_agree_with_agent_check(tmp_path):
+    from contradish import proof as R
+    want = {"flagged": "not allowed", "unsettled": "unsettled", "needs-owner": "needs permission"}
+    for teams in (None, {"@acme/docs": ["@carol"], "@acme/eng": ["@erin"]}):
+        for n in range(2, 11):
+            r = ev(n, teams)
+            path = A.write_receipt(r, str(tmp_path), "o/r")
+            rc = json.load(open(path))
+            assert R._checker().check(rc) == [], n
+            assert rc["verdict"] == want.get(r["status"], "allowed"), (n, teams, r["status"], r["category"], rc["verdict"])
