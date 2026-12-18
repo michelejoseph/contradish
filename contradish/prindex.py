@@ -354,6 +354,9 @@ def main(argv: list) -> int:
     if cmd == "manifest":
         print(json.dumps(manifest(rest[0]), indent=1))
         return 0
+    if cmd == "review":
+        from contradish.prreview import main as _review
+        return _review(rest)
     if cmd == "baseline":
         from contradish.prbaseline import main as _baseline
         return _baseline(rest)

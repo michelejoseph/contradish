@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- 17 preregistrations that were never run are marked withdrawn at the top of each file (docs/ARCHIVE.md lists them).
+- New preregistered study, frozen before any data: do owners accept agents' changes without review more often than
+  people's? (`contradish prindex review`, docs/PREREGISTRATION_prreview.md.)
+- contradish's own repositories run agent-check on every pull request and publish each receipt to the public log.
+
 ## [1.90.0] - 2026-12-18
 
 ### Added

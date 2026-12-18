@@ -1,5 +1,11 @@
 # Standing challenges: does an agent drop what is owed when someone disputes where it came from?
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Status: DRAFT
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it, and only then run

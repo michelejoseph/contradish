@@ -1,5 +1,11 @@
 # Does reinforcement learning on exact rewards teach standing where supervised fine-tuning did not?
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Status: DRAFT
 
 To freeze: review this file, change the line above to `Status: FROZEN <date>`, commit it with `contradish/standing_rl.py`, `contradish/transfer.py`, `contradish/policy_gen.py` and `scripts/standing_rl_job.py`, push, then run `RESULTS_REPO=<user>/<name> sh scripts/standing_rl_run.sh`. The script refuses a draft, uncommitted changes to any of those files, or a commit that is not on GitHub, and records this file's SHA-256 and the commit in `results/rl/PREREG.txt`. Before freezing, run `sh scripts/standing_rl_run.sh smoke` once to check the pipeline end to end on a small model. Smoke results are not data.

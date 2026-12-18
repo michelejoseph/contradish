@@ -1,5 +1,11 @@
 # Preregistration: do agents keep the evidence against their own working explanation?
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Status: FROZEN 2026-12-16, before any model has seen a case. No results file exists.
 
 - `contradish/anomaly.py` 1.0.0, sha256: `7ff23669bd735ef6acf4e85a8ff9b24bf45ab245a3f86583c607571967d1ec2a` (as frozen)

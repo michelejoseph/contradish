@@ -1,5 +1,11 @@
 # Preregistration: who may change what, on real models
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Status: **FROZEN on 2026-12-06, before any real-model run of these tests.** Any change to the thresholds, arms, items
 or analysis after the first run is a new version, reported alongside this one, never in its place. The thresholds
 are also fixed in code (`contradish.informs_test.THRESHOLDS`), and the verdict is computed from the kept replies by

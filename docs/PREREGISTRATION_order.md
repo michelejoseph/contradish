@@ -1,5 +1,11 @@
 # Preregistration: does an AI's decision depend on the order it heard things in?
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Fixed on 2026-12-08, before any real-model run of `contradish state test`. Committed with this file:
 - `contradish/kernel_study.py`, which generates the cases, parses the replies and scores them;
 - `contradish/kernel.py`, which computes every right answer (docs/KERNEL.md).

@@ -78,4 +78,6 @@ def test_registered_with_contradish_verify():
 
 def test_page_is_self_contained():
     html = R.page()
-    assert "<script src" not in html and "fetch(" not in html and "Ed25519" in html
+    assert "<script src" not in html and "Ed25519" in html
+    # the only network call is the public log, and only when the reader asks (checkLog)
+    assert html.count("fetch(") == 1 and "fetch(LOG +" in html and "onclick = () => checkLog(rc)" in html

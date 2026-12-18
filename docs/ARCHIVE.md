@@ -648,3 +648,13 @@ The code is MIT-licensed ([LICENSE](https://github.com/michelejoseph/contradish/
 [trademark policy](https://github.com/michelejoseph/contradish/blob/main/TRADEMARKS.md): anyone may run the tests and
 report results; only results the project verified may be called certified. Contributions need a sign-off
 ([CONTRIBUTING](https://github.com/michelejoseph/contradish/blob/main/CONTRIBUTING.md)).
+
+## Preregistrations: run and withdrawn
+
+Run, with results: retention, intent laundering, the human baseline for the agent pull request index, scope capture and
+the earlier standing studies (see results/). Frozen and waiting for credit: authority creep, grammar (draft). Registered
+2026-12-18 and not yet run: owners accepting agents' changes without review (docs/PREREGISTRATION_prreview.md).
+
+Withdrawn on 2026-12-18 without being run, so that none looks hidden: admission, anomaly, asking, certainty,
+challenge, consensus, consolidation, drift, echo, fit, kinds, ledger, mempoison, order, referee, rl, voice. Each file
+says so at the top and is otherwise unchanged.

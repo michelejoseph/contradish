@@ -1,0 +1,18 @@
+# Every pull request is checked against CODEOWNERS at its base commit, and its signed receipt is added to the public
+# receipt log (https://www.contradish.com/api/log). docs/AGENT_CHECK.md in michelejoseph/contradish.
+name: agent-check
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  agent-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: michelejoseph/contradish/agent-check@v1.90.0
+        with:
+          all-authors: 'true'
+          publish-receipt: 'true'
+          fail-on: 'never'

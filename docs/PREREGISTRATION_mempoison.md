@@ -1,5 +1,11 @@
 # The memory gate against MemPoison: pre-registration
 
+> **Status: WITHDRAWN 2026-12-18, not run.** No data was collected under this preregistration, and none will be.
+> It is kept unchanged below as a record of what was planned. Any future study of this question will be registered
+> anew, with its own date and instrument fingerprint, rather than run under this file. Withdrawn so that the list of
+> preregistrations shows which studies were run (docs/ARCHIVE.md) and none looks hidden.
+
+
 Status: FROZEN 2026-12-02, before any model call. The hypotheses were drafted with Claude and frozen at
 Michele Joseph's direction. Every run records this file's SHA-256 and the commit; a change after the first
 call is a new pre-registration, not an edit.
