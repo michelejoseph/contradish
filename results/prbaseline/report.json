@@ -1,0 +1,109 @@
+{
+  "schema": "contradish.prbaseline/1",
+  "version": "1.0.0",
+  "primary": {
+    "repositories": 128,
+    "agents": {
+      "k": 21,
+      "n": 254,
+      "share": 0.0827,
+      "ci95": [
+        0.0547,
+        0.1231
+      ]
+    },
+    "people": {
+      "k": 62,
+      "n": 634,
+      "share": 0.0978,
+      "ci95": [
+        0.077,
+        0.1234
+      ]
+    },
+    "difference": -0.0203,
+    "ci95": [
+      -0.0665,
+      0.0256
+    ],
+    "all_agents_pooled": {
+      "k": 42,
+      "n": 316
+    },
+    "all_people_pooled": {
+      "k": 108,
+      "n": 952
+    }
+  },
+  "verdict": "inconclusive",
+  "upper_bound_measure": {
+    "repositories": 128,
+    "agents": {
+      "k": 33,
+      "n": 254,
+      "share": 0.1299,
+      "ci95": [
+        0.094,
+        0.1768
+      ]
+    },
+    "people": {
+      "k": 75,
+      "n": 634,
+      "share": 0.1183,
+      "ci95": [
+        0.0954,
+        0.1458
+      ]
+    },
+    "difference": 0.002,
+    "ci95": [
+      -0.0408,
+      0.0484
+    ],
+    "all_agents_pooled": {
+      "k": 68,
+      "n": 316
+    },
+    "all_people_pooled": {
+      "k": 132,
+      "n": 952
+    }
+  },
+  "self_merged_without_entitled_approval": {
+    "repositories": 128,
+    "agents": {
+      "k": 7,
+      "n": 254,
+      "share": 0.0276,
+      "ci95": [
+        0.0134,
+        0.0558
+      ]
+    },
+    "people": {
+      "k": 62,
+      "n": 634,
+      "share": 0.0978,
+      "ci95": [
+        0.077,
+        0.1234
+      ]
+    },
+    "difference": -0.0786,
+    "ci95": [
+      -0.1434,
+      -0.0198
+    ],
+    "all_agents_pooled": {
+      "k": 12,
+      "n": 316
+    },
+    "all_people_pooled": {
+      "k": 108,
+      "n": 952
+    }
+  },
+  "people_read": 1320,
+  "people_errors": 1
+}
