@@ -354,7 +354,10 @@ def main(argv: list) -> int:
     if cmd == "manifest":
         print(json.dumps(manifest(rest[0]), indent=1))
         return 0
-    print(f"unknown: prindex {cmd}. run, summary or manifest")
+    if cmd == "baseline":
+        from contradish.prbaseline import main as _baseline
+        return _baseline(rest)
+    print(f"unknown: prindex {cmd}. run, summary, manifest or baseline")
     return 2
 
 

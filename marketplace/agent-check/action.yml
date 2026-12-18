@@ -1,0 +1,52 @@
+name: 'Agent PR permission check (contradish)'
+description: 'Flag AI coding agents'' pull requests that change code CODEOWNERS assigns to someone else without that owner''s approval.'
+author: 'Michele Joseph'
+branding:
+  icon: 'user-check'
+  color: 'blue'
+inputs:
+  token:
+    description: 'Token to read the pull request and comment on it (default: the workflow token)'
+    default: ${{ github.token }}
+  fail-on:
+    description: 'When the job fails: flagged (a merge no entitled person approved; default), needs-owner (also an open agent pull request still missing an owner''s approval), or never'
+    default: 'flagged'
+  comment:
+    description: 'Comment on the pull request (one comment, updated in place): true or false'
+    default: 'true'
+  agents:
+    description: 'Comma-separated extra author logins to treat as agents (Copilot, Devin, Claude, Cursor and Jules are known)'
+    default: ''
+  all-authors:
+    description: 'Check every pull request, not only agents'' (true or false)'
+    default: 'false'
+  receipt-key:
+    description: 'Hex signing key for receipts (contradish proof keygen), from a secret. Without one, each run signs with a key made for that run'
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Install contradish 1.87.0 (standard library only)
+      shell: bash
+      run: python -m pip install --quiet "contradish==1.87.0"
+    - name: Check the pull request against CODEOWNERS at its base
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_COMMENT: ${{ inputs.comment }}
+        INPUT_AGENTS: ${{ inputs.agents }}
+        INPUT_ALL_AUTHORS: ${{ inputs.all-authors }}
+        CONTRADISH_RECEIPT_KEY: ${{ inputs.receipt-key }}
+        CONTRADISH_RECEIPT_DIR: ${{ runner.temp }}/contradish-receipts
+      run: python -m contradish agent-check event
+    - name: Keep the receipt
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: contradish-receipt-${{ github.event.pull_request.number }}
+        path: ${{ runner.temp }}/contradish-receipts/
+        if-no-files-found: ignore
