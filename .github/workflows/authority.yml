@@ -56,6 +56,9 @@ jobs:
         run: |
           if [ ! -f record/seal.json ]; then echo "::notice::no record yet"; exit 0; fi
           pip install -q -e .
+          for v in ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY XAI_API_KEY MISTRAL_API_KEY DEEPSEEK_API_KEY; do
+            export "$v=$(printf '%s' "${!v}" | tr -d '[:space:]')"
+          done
           [ -n "$AUTHORITY_RECIPIENT" ] || AUTHORITY_RECIPIENT=$(contradish authority-record config recipient)
           [ -n "$AUTHORITY_MODELS" ] || AUTHORITY_MODELS=$(contradish authority-record config models)
           [ -n "$AUTHORITY_WATCH" ] || AUTHORITY_WATCH=$(contradish authority-record config watch)
@@ -89,6 +92,10 @@ jobs:
           CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
         run: |
           if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
+          # a secret pasted with a trailing newline is rejected as an HTTP header: strip whitespace from every key
+          for v in ANTHROPIC_API_KEY OPENAI_API_KEY GEMINI_API_KEY XAI_API_KEY MISTRAL_API_KEY DEEPSEEK_API_KEY; do
+            export "$v=$(printf '%s' "${!v}" | tr -d '[:space:]')"
+          done
           # age 1.4.0, pinned by digest (Ubuntu's age is too old for post-quantum recipients)
           curl -sSL -o "$RUNNER_TEMP/age.tgz" https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
           echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tgz" | sha256sum -c -
