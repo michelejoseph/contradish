@@ -78,7 +78,10 @@ jobs:
           CONTRADISH_RECORD_KEY: ${{ secrets.CONTRADISH_RECORD_KEY }}
         run: |
           if [ -z "$CONTRADISH_RECORD_KEY" ]; then echo "::error::the record cannot be signed (docs/RECORD.md)"; exit 1; fi
-          sudo apt-get install -y -qq age >/dev/null
+          # age 1.4.0, pinned by digest (Ubuntu's age is too old for post-quantum recipients)
+          curl -sSL -o "$RUNNER_TEMP/age.tgz" https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-linux-amd64.tar.gz
+          echo "63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd  $RUNNER_TEMP/age.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/age.tgz" -C "$RUNNER_TEMP" && echo "$RUNNER_TEMP/age" >> "$GITHUB_PATH" && export PATH="$RUNNER_TEMP/age:$PATH"
           contradish authority-record estimate --models "$MODELS"
           umask 077
           printf '%s' "$CONTRADISH_RECORD_KEY" > record/operator.key

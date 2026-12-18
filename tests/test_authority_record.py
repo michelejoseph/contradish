@@ -142,6 +142,13 @@ def test_results_are_private_and_only_fingerprints_are_sealed(record, tmp_path):
     assert A.verify(str(out), record) is None
 
 
+def test_recipients_accepted():
+    assert A._RECIPIENT.match("age1" + "q" * 58)
+    assert A._RECIPIENT.match("age1pq1" + "q" * 1900)
+    assert not A._RECIPIENT.match("age1" + "q" * 57)
+    assert not A._RECIPIENT.match("AGE-SECRET-KEY-1" + "Q" * 58)
+
+
 def test_encrypt_refuses_anything_but_an_age_key(tmp_path):
     with pytest.raises(ValueError):
         A.encrypt(b"x", "not-a-key", str(tmp_path / "x.age"))

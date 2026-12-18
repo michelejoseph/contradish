@@ -248,7 +248,8 @@ def observable(results: dict) -> bool:
 # Keeping it private, and sealing its fingerprint
 # ─────────────────────────────────────────────────────────────────────────────
 
-_RECIPIENT = re.compile(r"^age1[0-9a-z]{58}$")
+# X25519 (age1 + 58) or the post-quantum hybrid (age1pq1..., age 1.3 and later); bech32 characters only
+_RECIPIENT = re.compile(r"^age1(pq1[02-9ac-hj-np-z]{100,4000}|[02-9ac-hj-np-z]{58})$")
 
 
 def encrypt(plaintext: bytes, recipient: str, out_path: str) -> None:
