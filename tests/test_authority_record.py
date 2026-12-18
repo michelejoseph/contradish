@@ -90,6 +90,13 @@ def test_failed_calls_are_kept_not_guessed():
     assert res["summary"]["calls_failed"] == len(bad)
 
 
+def test_a_model_whose_first_calls_all_fail_is_not_observed_and_says_why():
+    def broke(messages, max_tokens):
+        raise RuntimeError("HTTP 400: Your credit balance is too low")
+    with pytest.raises(A.NotObservable, match="credit balance"):
+        A.run("anthropic:test", model_chat=broke, reader_chat=scripted_reader)
+
+
 def test_a_model_that_cannot_be_asked_is_not_observed():
     class Gone(Exception):
         status = 404
