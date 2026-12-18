@@ -10,6 +10,8 @@ contents, so a receipt that says "allowed" when its contents do not is rejected.
                                                                a receipt for an AI agent's pull request
     contradish proof verify receipt.json                       VERIFIED or REJECTED, and the verdict
     contradish proof page --out verify.html                    the verify page: drop a receipt on it, nothing is sent
+    contradish proof publish receipt.json                      add it to the public receipt log (contradish.com/api/log)
+    contradish proof logged receipt.json                       is it in the log? the inclusion proof is checked here
 
 Today a receipt covers an agent's pull request, judged by the repository's CODEOWNERS at the base commit. The format
 (contradish.receipt/1) is general: an action, groups of things it touched, who was entitled to permit each, and who did.
@@ -129,8 +131,11 @@ def main(argv: list) -> int:
             print("usage: contradish proof verify receipt.json", file=sys.stderr)
             return 2
         return subprocess.call([sys.executable, "-I", os.path.join(HERE, "proof_receipt_check.py"), argv[1]])
+    if cmd in ("publish", "logged", "head"):
+        from contradish import translog
+        return translog.main(argv)
     if cmd == "page":
         _write(page(), _opt(argv, "--out", "verify.html"))
         return 0
-    print(f"unknown: proof {cmd}. keygen, pr, verify or page", file=sys.stderr)
+    print(f"unknown: proof {cmd}. keygen, pr, verify, page, publish, logged or head", file=sys.stderr)
     return 2

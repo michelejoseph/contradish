@@ -24,7 +24,7 @@ from its comment. Store a key from `contradish proof keygen` as a secret to sign
 run signs with a key made for that run.
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.89.0
+- uses: michelejoseph/contradish/agent-check@v1.90.0
   with:
     receipt-key: ${{ secrets.CONTRADISH_RECEIPT_KEY }}
 ```
@@ -38,6 +38,22 @@ run signs with a key made for that run.
 - With contradish: `contradish proof verify receipt.json` or `contradish verify receipt.json`.
 
 Each prints VERIFIED or REJECTED and the verdict.
+
+## The public receipt log
+
+Receipts can be added to a public, append-only log at https://www.contradish.com/api/log, a Merkle tree with RFC 6962
+hashing. It accepts only receipts that pass the checks, never overwrites an entry, and its tree head is sealed every day
+in contradish's public record, anchored in Bitcoin, so the log cannot be rewritten without that showing. Anyone can ask
+for the proof that a receipt is in it and check that proof themselves.
+
+```
+contradish proof publish receipt.json      # add it
+contradish proof logged receipt.json       # is it there? the inclusion proof is checked on your machine
+contradish proof head                      # the current tree head
+```
+
+In the GitHub Action, `publish-receipt: true` adds each pull request's receipt. The verify page checks a receipt
+against the log when asked, sending only its digest.
 
 ## The verdict
 

@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.90.0] - 2026-12-18
+
+### Added
+- **The public receipt log** (https://www.contradish.com/api/log): append-only, a Merkle tree with RFC 6962 hashing,
+  accepting only receipts that pass the checks. `contradish proof publish|logged|head`; inclusion proofs are checked
+  on the reader's machine (`contradish.translog`), never taken on the log's word. The daily record now seals the log's
+  tree head (`receipt_log` in each day's observation). The agent-check action adds each receipt with
+  `publish-receipt: true`, and the verify page checks a receipt against the log when asked.
+
 ## [1.89.0] - 2026-12-18
 
 ### Added

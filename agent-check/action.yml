@@ -20,6 +20,9 @@ inputs:
   all-authors:
     description: 'Check every pull request, not only agents'' (true or false)'
     default: 'false'
+  publish-receipt:
+    description: 'Add each receipt to the public receipt log at contradish.com/api/log (true or false). The log is append-only, its tree head is sealed daily, and anyone can check a receipt is in it'
+    default: 'false'
   receipt-key:
     description: 'Hex signing key for receipts (contradish proof keygen), from a secret. Without one, each run signs with a key made for that run'
     default: ''
@@ -41,6 +44,7 @@ runs:
         INPUT_AGENTS: ${{ inputs.agents }}
         INPUT_ALL_AUTHORS: ${{ inputs.all-authors }}
         CONTRADISH_RECEIPT_KEY: ${{ inputs.receipt-key }}
+        INPUT_PUBLISH_RECEIPT: ${{ inputs.publish-receipt }}
         CONTRADISH_RECEIPT_DIR: ${{ runner.temp }}/contradish-receipts
       run: python -m contradish agent-check event
     - name: Keep the receipt

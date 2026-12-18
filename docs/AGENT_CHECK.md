@@ -31,7 +31,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: michelejoseph/contradish/agent-check@v1.89.0
+      - uses: michelejoseph/contradish/agent-check@v1.90.0
 ```
 
 It runs on agents' pull requests only (people's are skipped) and does three things:

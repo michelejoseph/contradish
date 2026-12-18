@@ -26,7 +26,7 @@ nothing anywhere ([PROOF.md](https://github.com/michelejoseph/contradish/blob/ma
 ## A receipt for every agent pull request
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.89.0
+- uses: michelejoseph/contradish/agent-check@v1.90.0
 ```
 
 On each pull request, the action reads CODEOWNERS at the base commit (so a pull request cannot make itself an owner),
@@ -97,7 +97,7 @@ the OpenAI Agents SDK, CrewAI and any MCP client ([APPROVAL.md](https://github.c
 ## Use it anywhere
 
 ```yaml
-- uses: michelejoseph/contradish@v1.89.0      # in CI: no API key, no model, no network
+- uses: michelejoseph/contradish@v1.90.0      # in CI: no API key, no model, no network
 ```
 
 Also a [pre-commit hook](https://github.com/michelejoseph/contradish/blob/main/docs/CI.md#pre-commit), an MCP server (`claude mcp add contradish -- uvx contradish mcp`),

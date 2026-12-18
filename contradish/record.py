@@ -24,6 +24,7 @@ from contradish import seal as S
 
 BEACON = "https://beacon.nist.gov/beacon/2.0/pulse/last"
 PYPI = "https://pypi.org/pypi/contradish/json"
+RECEIPT_LOG = "https://www.contradish.com/api/log?op=sth"
 
 
 def _fetch(url: str) -> Optional[dict]:
@@ -48,6 +49,9 @@ def observe() -> dict:
                        "files": {f["filename"]: f["digests"]["sha256"] for f in p.get("urls", [])}}
     else:
         out["pypi"] = "unavailable"
+    h = _fetch(RECEIPT_LOG)
+    out["receipt_log"] = ({"tree_size": h["tree_size"], "root": h["root"]}
+                          if h and isinstance(h.get("tree_size"), int) and h.get("root") else "unavailable")
     if os.environ.get("GITHUB_SHA"):
         out["commit"] = os.environ["GITHUB_SHA"]
     return out

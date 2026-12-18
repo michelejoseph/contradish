@@ -367,6 +367,15 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         if made:
             text += (f"\n\nReceipt: `{os.path.basename(made)}` in this run's artifacts. Anyone can check it at "
                      "https://contradish.com/verify or with `contradish proof verify`.")
+            if os.environ.get("INPUT_PUBLISH_RECEIPT", "false") == "true":
+                from contradish import translog
+                try:
+                    got = translog.publish(json.load(open(made)))
+                except Exception as e:                   # the log being down never changes the verdict
+                    got = {"error": str(e)[:120]}
+                text += (f" It is entry {got['index']} of the public receipt log "
+                         "(https://www.contradish.com/api/log), whose tree head is sealed daily."
+                         if "index" in got else f" (Not added to the public receipt log: {got.get('error')}.)")
         summary = os.environ.get("GITHUB_STEP_SUMMARY")
         if summary:
             with open(summary, "a") as f:

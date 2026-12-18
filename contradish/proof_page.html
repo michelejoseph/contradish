@@ -34,7 +34,7 @@
 <body>
 <main>
   <h1>Was the AI allowed?</h1>
-  <p class="lede">Check a contradish receipt. It runs in this page: nothing is uploaded, and the verdict is worked out again here from the receipt's own contents, so an issuer cannot certify itself.</p>
+  <p class="lede">Check a contradish receipt. It runs in this page: nothing is uploaded unless you ask to check the public log, and the verdict is worked out again here from the receipt's own contents, so an issuer cannot certify itself.</p>
   <div id="drop" tabindex="0"><p><strong>Drop a receipt here</strong> or click to choose a file</p></div>
   <input id="file" type="file" accept=".json,application/json" hidden>
   <textarea id="paste" placeholder="or paste the receipt JSON"></textarea>
@@ -113,7 +113,42 @@ function show(res) {
     const ai = (rc.ai_approvals || []).map(p => p.by).join(", ");
     h += '<p class="foot">Approved by: ' + esc(perm) + (ai ? ". AI approvals set aside: " + esc(ai) : "") + ". Issued by " + esc(rc.issuer.name) + " on " + esc((rc.issued_at || "").slice(0, 10)) + ".</p>";
   }
+  if (good) h += '<p class="foot"><button id="logbtn" type="button">Check the public log</button> <span id="logres">Sends only this receipt\'s digest to contradish.com and checks the proof here.</span></p>';
   o.innerHTML = h + "</div>";
+  const b = document.getElementById("logbtn");
+  if (b) b.onclick = () => checkLog(rc);
+}
+const LOG = "https://www.contradish.com/api/log";
+async function H(...parts) {
+  const n = parts.reduce((a, p) => a + p.length, 0), buf = new Uint8Array(n); let i = 0;
+  for (const p of parts) { buf.set(p, i); i += p.length; }
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
+}
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+async function included(leaf, index, size, path, root) {
+  if (index >= size) return false;
+  let fn = index, sn = size - 1, r = leaf;
+  for (const p of path) {
+    if (sn === 0) return false;
+    if ((fn & 1) || fn === sn) {
+      r = await H(new Uint8Array([1]), p, r);
+      if (!(fn & 1)) while (!(fn & 1) && fn !== 0) { fn >>= 1; sn >>= 1; }
+    } else r = await H(new Uint8Array([1]), r, p);
+    fn >>= 1; sn >>= 1;
+  }
+  return sn === 0 && same(r, root);
+}
+async function checkLog(rc) {
+  const out = document.getElementById("logres");
+  out.textContent = "Checking...";
+  try {
+    const got = await (await fetch(LOG + "?op=proof&digest=" + encodeURIComponent(rc.digest))).json();
+    if (!got.path) { out.textContent = "Not in the public log."; return; }
+    const leaf = await H(new Uint8Array([0]), enc(rc.digest));
+    const ok = hex(leaf) === got.leaf && await included(leaf, got.index, got.tree_size, got.path.map(unhex), unhex(got.root));
+    out.textContent = ok ? "In the public log: entry " + got.index + " of " + got.tree_size + ", logged " + (got.logged_at || "").slice(0, 10) + ". The inclusion proof was checked in this page."
+                         : "The log's proof does not check out: do not rely on it.";
+  } catch (e) { out.textContent = "Could not reach the log."; }
 }
 async function run(text) {
   let rc; try { rc = JSON.parse(text); } catch (e) { show({ problems: ["That is not valid JSON."] }); return; }
