@@ -3163,6 +3163,9 @@ def _main():
     elif _argv[0] == "laundering":
         from contradish.laundering import main as _laundering
         sys.exit(_laundering(_argv[1:]))
+    elif _argv[0] == "ap2":
+        from contradish.ap2check import main as _ap2
+        sys.exit(_ap2(_argv[1:]))
     elif _argv[0] == "proof":
         from contradish.proof import main as _proof
         sys.exit(_proof(_argv[1:]))

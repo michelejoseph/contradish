@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- `contradish ap2 check` (docs/AP2_CHECK.md): independent verification of AP2 payment mandates (FIDO): the open
+  mandate's signature by the account holder, committed disclosures, the agent key binding, and every constraint, with
+  ES256 in the standard library (`contradish/p256.py`, RFC 6979 vector). contradish as the verifier of other systems'
+  records of permission, not a competing issuer.
+
 - `contradish theory contradiction` (docs/CONTRADICTION_BITS.md): twin tasks as an odd cycle in the axiomatic
   contradiction measure K(P) of "A Mathematical Theory of Contradiction" (contrakit): 0.2925 bits per pair for a reader
   of text alone that is right on both twins, 0 at exactly half, 0 with the record's bit.

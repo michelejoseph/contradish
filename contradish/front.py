@@ -105,6 +105,10 @@ No model, no API key, no dependencies.
 On every pull request, with a receipt each time:   - uses: michelejoseph/contradish/agent-check@v1.90.0
 What the sealed index already recorded about a repository:   contradish agent-check history --repo OWNER/NAME
 
+It verifies other systems' records of permission too, without trusting them:
+  contradish ap2 check --open OPEN --closed CLOSED --user-key USER.jwk   an AP2 payment mandate (FIDO): was this
+                                                                         payment within what the account holder signed?
+
 Also:
   contradish allowed demo        for people: which of your AI's actions in your own accounts no grant of yours covers
   contradish ask demo            for companies: ask only the person entitled to decide, and only when it matters
