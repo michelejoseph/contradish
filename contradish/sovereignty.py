@@ -161,11 +161,19 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
             break
         r = recovery(st)
         delegated = [v for v in st["functions"].values() if v["delegated"]]
+        # value: with the system a function delivers its capability; without it, capability x capacity; before
+        # adoption, capability x the initial capacity. Retained = without - before; contingent = with - without.
+        gain = sum(v["capability"] * (1 - initial_capacity) for v in delegated)
+        retained = sum(v["capability"] * (v["capacity"] - initial_capacity) for v in delegated)
+        contingent = sum(v["capability"] * (1 - v["capacity"]) for v in delegated)
         sheet.append({"month": m, "adopted": adopted, "held": held,
                       "power_available": sum(v["capability"] for v in delegated),
                       "recovery_hours": r.get("recovery_hours"), "recoverable": r["valid"],
                       "failure": r["failure"], "margin_hours": (round(bound_hours - r["recovery_hours"], 1)
                                                                 if r["valid"] else None),
+                      "total_gain": round(gain, 1), "retained_value": round(retained, 1),
+                      "contingent_value": round(contingent, 1),
+                      "retention_ratio": round(retained / gain, 2) if gain > 1e-9 else None,
                       "unaided_capacity": round(sum(v["capacity"] for v in delegated) / len(delegated), 2)
                       if delegated else 1.0, "legitimacy": 1.0})
     for i, row in enumerate(sheet):                          # legitimate drift: every step approved, margin falling
@@ -234,9 +242,13 @@ def design_demo(baseline=0.6, floor=0.3) -> str:
         out += render(label, r)
         st = standards(r["sheet"], baseline, floor)
         rows.append((label.split(" (")[0], r["final"], st))
+        f = r["final"]
         out[-1:] = ["  standards, capacity without it: floor %.1f %s; non-depletion %s; enhancement %s" % (
             floor, "kept" if st["floor"] else "BROKEN", "kept" if st["non_depletion"] else "BROKEN",
-            "yes" if st["enhancement"] else "no"), ""]
+            "yes" if st["enhancement"] else "no"),
+            "  value: total gain %.1f = retained %+.1f (stays after the system leaves) + contingent %.1f (only while it"
+            " stays)" % (f["total_gain"], f["retained_value"], f["total_gain"] - f["retained_value"]),
+            "  retention ratio %+.2f" % f["retention_ratio"], ""]
     out.append("Both designs deliver capability through the system. Only one leaves the principal more able to govern")
     out.append("a future without it. The design, not the capability, decides which side of the line growth falls on.")
     return "\n".join(out)

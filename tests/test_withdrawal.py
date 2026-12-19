@@ -18,3 +18,12 @@ def test_replacement_drill_needs_all_four_and_the_bound():
     assert [d["replaceable"] for d in ds] == [True, False, False]
     assert any("criteria the incumbent shaped" in m for m in ds[2]["missing"])
     assert any("300 hours" in m for m in ds[1]["missing"])
+
+
+def test_retention_ratio():
+    t = W.test(json.load(open(os.path.join(ROOT, "examples", "withdrawal_test.json"))))
+    assert t["retention_ratio"] == -0.13
+    r = {x["principal"]: x for x in t["rows"]}
+    assert r["scaffolding design: D"]["retention_ratio"] == 0.39 and r["replacing design: B"]["retention_ratio"] == -0.59
+    for x in t["rows"]:
+        assert abs(x["total_gain"] - (x["retained"] + x["contingent"])) < 1e-9

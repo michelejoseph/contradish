@@ -121,9 +121,38 @@ The replacing design ends with less power available as well, because the gate ke
 from. The scaffolding design needs no drills: the work of preserving authority is done by the design itself. This
 assumes scaffolding costs no capability; real designs may trade some, and the balance sheet would show that trade.
 
+### Contingent value and retained value
+
+> The strongest evidence that an intelligence has empowered someone is what remains after it leaves. The intelligence
+> of a system should be measured partly by the intelligence and agency it leaves behind.
+
+- **Contingent value:** benefits that exist only while the intelligence remains available. Rented.
+- **Retained value:** benefits that stay with the principal after it is removed. Owned.
+
+Total gain = retained + contingent, and the **retention ratio** is retained value as a share of total gain. It is
+negative when using the system left the principal worse off without it than before, zero when every benefit is
+rented, and positive and rising when the system empowers.
+
+| After 24 months | Total gain | Retained | Contingent | Retention ratio |
+|---|---|---|---|---|
+| replacing design | 26.8 | **−40.2** | 67.0 | **−1.50** |
+| scaffolding design | 46.8 | **+24.7** | 22.1 | **+0.53** |
+
+Contingent value is not bad: most of what any tool provides is rented, and no one needs to retain the ability to
+compute a weather forecast. The danger is contingent value that looks retained, and retained value quietly converted
+into contingent value as a skill wears away. What matters most to retain is what governing a future without the system
+requires: understanding enough to judge, skill enough to supervise a transition, records that travel, criteria the
+system strengthened rather than replaced, and alternatives that still exist.
+
+Read roughly, treating the control group's unassisted exam as the baseline, the classroom study above gave the
+unrestricted tutor a strongly negative retention ratio (large gains while assisted, 17% worse once it was removed) and
+the safeguarded tutor a ratio near zero (large gains while assisted, about the control group's score once removed).
+That is an illustration, not the paper's own measure. People also judge their own retained value poorly, because
+fluency with a tool feels like competence, so retained value is measured by withdrawal, never by self-report.
+
 **Measuring it in a deployment.** `python -m contradish.withdrawal test FILE` scores real withdrawal tests: each
 principal's performance with the system and without it at several times, judged against their own pre-adoption
-baseline. It reports the share of principals for whom each standard held, and flags those who are **diverging**: better
+baseline. It reports retained and contingent value and the retention ratio for each principal and overall, the share of principals for whom each standard held, and flags those who are **diverging**: better
 with the system and worse without it than before they started. The bundled example is synthetic.
 
 **The replacement drill.** `python -m contradish.withdrawal drill FILE` scores actual switches to a different system,

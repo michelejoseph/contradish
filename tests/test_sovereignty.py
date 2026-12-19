@@ -57,3 +57,12 @@ def test_design_decides_capacity_without_it():
     assert not (a["floor"] or a["non_depletion"] or a["enhancement"])
     assert b["floor"] and b["non_depletion"] and b["enhancement"] and b["final"] == 0.81
     assert round(sca["final"]["recovery_hours"]) == 232 and sca["maintenance_hours"] == 0
+
+
+def test_retained_and_contingent_value():
+    rep = S.simulate(gate=True, repairs=True, initial_capacity=0.6, decay=0.08)["final"]
+    sca = S.simulate(gate=True, repairs=True, initial_capacity=0.6, growth=0.06)["final"]
+    for f in (rep, sca):
+        assert abs(f["total_gain"] - (f["retained_value"] + f["contingent_value"])) < 0.15
+    assert rep["retention_ratio"] == -1.5 and sca["retention_ratio"] == 0.53
+    assert S.simulate()["final"]["retention_ratio"] is None              # no gain over in-house: ratio undefined

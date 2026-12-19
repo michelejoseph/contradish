@@ -6,6 +6,10 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Contingent and retained value** (docs/SOVEREIGNTY.md): total gain split into what exists only while the system
+  stays and what stays after it leaves, with the retention ratio (retained / total gain) on the balance sheet and in
+  the withdrawal test. Same delegations: replacing design −1.50, scaffolding design +0.53.
+
 - **Capacity without it** (docs/SOVEREIGNTY.md; `python -m contradish.sovereignty design`; `python -m contradish.withdrawal`):
   sustainable intelligence does not deplete principals' independent capacity to govern, correct or replace it. The
   balance sheet reports capacity with the system removed against three standards (floor, non-depletion, enhancement).

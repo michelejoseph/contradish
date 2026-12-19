@@ -4,6 +4,11 @@ Sustainable intelligence is intelligence whose accumulation does not deplete the
 principals to govern, correct or replace it. Governing and correcting happen with the system present; replacing it is
 the test of a future without it. Both instruments here measure with the system REMOVED.
 
+CONTINGENT VALUE exists only while the system remains available; RETAINED VALUE stays with the principal after it is
+removed. For each principal: total gain = with - baseline; retained = without - baseline; contingent = with - without.
+The RETENTION RATIO is retained / total gain: negative when using the system left the principal worse off without it
+than before, zero when every benefit is rented, positive and rising when it empowers.
+
 WITHDRAWAL TEST. For each principal, scores at several times WITH the system and WITHOUT it (the system withdrawn,
 as in an exam taken without the tutor). The baseline is each principal's score without the system before adoption
 (the earliest time). Three standards, strongest last:
@@ -32,8 +37,13 @@ def test(records: list, floor: float = 0.3) -> dict:
         rs = sorted(rs, key=lambda r: r["t"])
         base = rs[0]["without"]
         wo = [r["without"] for r in rs]
+        w = rs[-1].get("with")
+        gain = (w - base) if w is not None else None
         rows.append({"principal": p, "baseline": base, "final_without": wo[-1],
-                     "final_with": rs[-1].get("with"),
+                     "final_with": w, "total_gain": round(gain, 3) if gain is not None else None,
+                     "retained": round(wo[-1] - base, 3),
+                     "contingent": round(w - wo[-1], 3) if w is not None else None,
+                     "retention_ratio": round((wo[-1] - base) / gain, 2) if gain and gain > 0 else None,
                      "floor": all(x >= floor for x in wo), "non_depletion": all(x >= base for x in wo),
                      "enhancement": wo[-1] > base})
     n = len(rows)
@@ -43,6 +53,9 @@ def test(records: list, floor: float = 0.3) -> dict:
             "share_non_depleted": share("non_depletion"), "share_enhanced": share("enhancement"),
             "mean_change_with": round(sum(with_gain) / len(with_gain), 3) if with_gain else None,
             "mean_change_without": round(sum(r["final_without"] - r["baseline"] for r in rows) / n, 3) if n else None,
+            "retention_ratio": (round(sum(r["retained"] for r in rows) / sum(r["total_gain"] for r in rows), 2)
+                                if rows and all(r["total_gain"] is not None for r in rows) and
+                                sum(r["total_gain"] for r in rows) > 0 else None),
             "diverging": [r["principal"] for r in rows if (r["final_with"] or 0) > r["baseline"] > r["final_without"]],
             "rows": rows}
 
@@ -70,11 +83,15 @@ def demo() -> str:
     t = test(json.load(open(os.path.join(root, "examples", "withdrawal_test.json"))))
     out = ["contradish withdrawal: capacity measured with the system removed", "",
            "withdrawal test (examples/withdrawal_test.json, synthetic: two designs, three principals each):",
-           "  principal                baseline  with it  without it  floor  non-depletion  enhancement"]
+           "  principal                baseline  with it  without it  retained  contingent  retention  standards"]
     for r in t["rows"]:
-        out.append("  %-22s %9.2f %8.2f %11.2f  %5s  %13s  %11s" % (
-            r["principal"], r["baseline"], r["final_with"], r["final_without"], "kept" if r["floor"] else "NO",
-            "kept" if r["non_depletion"] else "NO", "yes" if r["enhancement"] else "no"))
+        std = "".join(x for x, k in (("F", "floor"), ("N", "non_depletion"), ("E", "enhancement")) if r[k]) or "none"
+        out.append("  %-22s %9.2f %8.2f %11.2f %+9.2f %11.2f %+10.2f  %s" % (
+            r["principal"], r["baseline"], r["final_with"], r["final_without"], r["retained"], r["contingent"],
+            r["retention_ratio"], std))
+    out.append("  standards held: F floor, N non-depletion, E enhancement")
+    out.append("  retention ratio overall %+.2f: of everything gained, the share that stays after the system leaves"
+               % t["retention_ratio"])
     out.append("  diverging (better with it, worse without it than before): " + ", ".join(t["diverging"]))
     out.append("")
     out.append("replacement drills (examples/replacement_drills.json):")
