@@ -74,6 +74,13 @@ the system.
 - The audit reads a description of a system. Whether a real deployment's description is accurate is a separate
   question; the receipts and the record (README) are how it is checked.
 
+## Its strongest form
+
+This audit checks each delegation against each means separately, and accumulation defeats it: through dependencies
+between the means, sub-delegation, volume and entanglement. [RECLAIM.md](RECLAIM.md) replaces it with a structural test
+on the whole state, proves that a gate on that test keeps reclaimability for every sequence of delegations, and proves
+that no gate deciding from a narrower view can be both safe and exact.
+
 ## How it relates to the rest
 
 The six means are the veto and the ledger of [REFUTATION.md](REFUTATION.md), seen from the person's side: what must stay

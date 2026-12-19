@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Reclaimability** (docs/RECLAIM.md, `python -m contradish.reclaim`, formal/reclaim.py): can legitimate delegations
+  add up to control? A structural test on the whole state (discover, revoke with cascade, verify, bounded effort, no
+  forfeiture; prerequisites as a least fixpoint) and a gate that keeps it as an invariant. Demo: every step legitimate
+  and passing the per-means audit, end not reclaimable (77 capability); the state gate keeps it (58); with four repairs
+  (cascade, record, bulk revoke, keep a copy) the same delegations are admitted at 77. Exhaustive search: 210 of 516
+  sequences defeat step checks, 0 defeat the state gate. Z3: the invariant by induction; a gate on a narrower view
+  cannot be safe and exact; 5/5 results, 4/4 hypotheses necessary.
+
 - **Delegation** (docs/DELEGATION.md, `python -m contradish.delegation`): delegating power versus delegating the means
   of reclaiming it. Six means (revoke, refuse, verify, read, exit, deliberate) scored by their best path outside the
   system; expertise disqualifies a path; unaided decision capacity is reported beside capability. A gate holds
