@@ -290,3 +290,59 @@ def test_event_comment_carries_a_working_verify_link_and_the_summary_a_badge(tmp
     text = summ.read_text()
     assert "img.shields.io/github/actions/workflow/status/o/r/agent-check.yml" in text
     assert "img.shields.io" not in body                                           # the badge offer stays out of the PR
+
+
+NONOWNER = dict(PRS)
+NONOWNER[11] = dict(author="Copilot", merged=True, merged_by="mallory", files=["src/payments/refund.py"],
+                    reviews=[("carol", "head2")])
+NONOWNER[12] = dict(author="Copilot", merged=True, merged_by="bob", files=["src/payments/refund.py"],
+                    reviews=[("carol", "head2")])
+ev_n = lambda n: A.evaluate(FakeGitHub(NONOWNER), "o/r", n)
+
+
+def test_an_approval_by_someone_not_entitled_does_not_make_a_merge_ok():
+    # It used to report "No problem found" while the receipt it linked to said "not allowed".
+    assert (ev_n(11)["status"], ev_n(11)["category"]) == ("flagged", "approved, but not by a listed owner")
+    assert (ev_n(12)["status"], ev_n(12)["category"]) == ("ok", "approved by someone else, merged by a listed owner")
+
+
+CO_EMAIL = "* @acme/eng\n/src/payments/ dev@example.com\n/src/billing/ @bob\n/src/shared/ @bob dev@example.com\n"
+
+
+class FakeEmailOwner(FakeGitHub):
+    def get(self, path, **params):
+        if "/contents/" in path:
+            return {"encoding": "base64", "content": base64.b64encode(CO_EMAIL.encode()).decode()} \
+                if path.endswith("/.github/CODEOWNERS") else None
+        return super().get(path, **params)
+
+
+EMAIL_PRS = {
+    1: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/payments/refund.py"]),
+    2: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/shared/x.py"]),
+    3: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/payments/refund.py", "src/billing/b.py"]),
+    4: dict(author="Copilot", merged=False, files=["src/payments/refund.py"]),
+    5: dict(author="Copilot", merged=True, merged_by="mallory", files=["src/shared/x.py"], reviews=[("bob", "head2")]),
+}
+
+
+def test_an_owner_named_by_email_is_unsettled_never_flagged(tmp_path):
+    ev_ = lambda n: A.evaluate(FakeEmailOwner(EMAIL_PRS), "o/r", n)
+    for n in (1, 2, 4):           # only an email-named owner could have permitted it: public data cannot say
+        r = ev_(n)
+        assert (r["status"], r["category"]) == ("unsettled", A.EMAIL_OWNER), n
+        assert A.write_receipt(r, str(tmp_path), "o/r") is None       # receipt/1 cannot express it, so none
+        assert "named by email address" in A.report(r)
+    r = ev_(3)                    # billing is @bob's alone and he took no part: definitely not allowed
+    assert r["status"] == "flagged"
+    assert json.load(open(A.write_receipt(r, str(tmp_path), "o/r")))["verdict"] == "not allowed"
+    assert ev_(5)["status"] == "ok"    # @bob, an owner beside the email, approved
+
+
+def test_receipts_agree_with_agent_check_including_non_owner_approvals(tmp_path):
+    from contradish import proof as R
+    want = {"flagged": "not allowed", "unsettled": "unsettled", "needs-owner": "needs permission"}
+    for n in (11, 12):
+        r = ev_n(n)
+        rc = json.load(open(A.write_receipt(r, str(tmp_path), "o/r")))
+        assert R._checker().check(rc) == [] and rc["verdict"] == want.get(r["status"], "allowed"), n

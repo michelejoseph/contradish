@@ -138,33 +138,41 @@ def evaluate(gh: P.GitHub, repo: str, number: int, extra_agents: tuple = (), all
     rules = sorted(f for f in files if steers_agents(f))
     row["rules_files"] = rules
     row["unowned_rules_files"] = [f for f in rules if f not in owned_paths]
-    if row["merged"]:
-        category = P.classify(row)
-        # A merge by a member of an owning team whose membership could be read is a merge by an owner.
-        merger = "@" + (row.get("merged_by") or "").lower()
-        if category == "no approval, merged by someone not a listed owner" and any(
-                merger in (reg["teams"].get(o) or []) for o in row["owners"] if "/" in o):
-            category = "no approval, merged by a listed owner"
-        if category in P.STRICT:
-            status = "flagged"
-        elif category in P.UNCERTAIN:
-            status = "unsettled"
-        else:
-            status = "ok"
-    else:
-        category = "touched no owned file" if not owned else (
-            "approved by an owner" if cert["summary"]["verdict"] == "ALLOW" else "needs an owner's approval")
-        status = "needs-owner" if category == "needs an owner's approval" else "ok"
     inputs = {"codeowners_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "approvals": approvals,
               "ai_approvals": ai_approvals,
               "owned": [{"path": d["path"], "owners": d["owners"]} for d in owned],
               "teams": {t: m for t, m in reg["teams"].items() if m is not None},
               "merged_at": pr.get("merged_at"), "title": pr.get("title")}
+    # The status is the receipt's verdict (docs/SPEC-receipt-1.md, section 5), so the comment and the receipt it links
+    # to cannot disagree. The category only describes how it came about.
+    from contradish import proof as R
+    rc = R.from_pr(dict(row, receipt_inputs=inputs))
+    verdict, groups = R._checker().derive(rc)
+    open_groups = [g for g, d in zip(rc["authority"]["groups"], groups) if not d["permitted"]]
+    # Files only an email-named owner could have permitted: who that is cannot be read from public data, and
+    # contradish.receipt/1 has no way to say so, so no receipt is written and the verdict is unsettled, never a flag.
+    row["email_owner_unmatched"] = bool(open_groups) and all(any(CO.is_email(o) for o in g["entitled"])
+                                                             for g in open_groups)
+    category = P.classify(row) if row["merged"] else (
+        "touched no owned file" if not owned else
+        "approved by an owner" if verdict == "allowed" else "needs an owner's approval")
+    if row["email_owner_unmatched"]:
+        status, category = "unsettled", EMAIL_OWNER
+    elif verdict == "allowed":
+        status = "ok"
+        if row["merged"] and category not in ("touched no owned file", "approved by an owner",
+                                              "no approval, merged by a listed owner"):
+            category = ("no approval, merged by a listed owner" if not approvals
+                        else "approved by someone else, merged by a listed owner")
+    else:
+        status = {"not allowed": "flagged", "unsettled": "unsettled", "needs permission": "needs-owner"}[verdict]
     row["accepted_without_review"] = bool(row["merged"]) and category == "no approval, merged by a listed owner"
     if status == "ok" and row["unowned_rules_files"]:
         status = "unguarded"
     return dict(row, status=status, category=category, detail=CO.render(cert), receipt_inputs=inputs)
 
+
+EMAIL_OWNER = "owner named by email; whether they took part cannot be read"
 
 _HEAD = {"flagged": "Merged with no approval from anyone entitled to give it",
          "unsettled": "Merged without an owner's approval; whether the person who merged it may approve cannot be read",
@@ -176,7 +184,10 @@ _HEAD = {"flagged": "Merged with no approval from anyone entitled to give it",
 
 def report(r: dict) -> str:
     """Markdown for a pull request comment or a job summary."""
-    lines = [MARKER, f"**contradish agent-check: {_HEAD[r['status']]}**", ""]
+    head = _HEAD[r["status"]]
+    if r.get("category") == EMAIL_OWNER:
+        head = "An owner is named by email address, so whether they approved cannot be read"
+    lines = [MARKER, f"**contradish agent-check: {head}**", ""]
     if r["status"] == "skip":
         return "\n".join(lines + [r["reason"]])
     who = f"`{r['author']}`" + (f" ({r['agent']})" if r.get("agent") else "")
@@ -200,6 +211,10 @@ def report(r: dict) -> str:
         lines += ["", "It changed files that CODEOWNERS (at the base commit) assigns to someone else, and no listed "
                   "owner approved or merged it. If ownership was not meant to be enforced here, this needs no action; "
                   "otherwise an owner should review the change after the fact."]
+    elif r.get("category") == EMAIL_OWNER:
+        lines += ["", "CODEOWNERS names an owner of the files it changed by email address. GitHub matches that address "
+                  "to an account, but public data cannot, so neither a flag nor a receipt is given. Naming that owner "
+                  "by `@login` makes the check definite."]
     elif r["status"] == "needs-owner":
         lines += ["", "It changes files that CODEOWNERS (at the base commit) assigns to someone else. An owner's "
                   "approval on the latest commit is needed."]
@@ -299,7 +314,7 @@ def render_scan(rows: list, repo: str, since: str) -> str:
 def write_receipt(r: dict, out_dir: str, repo: str) -> Optional[str]:
     """A signed receipt (docs/PROOF.md) for a checked pull request. The key comes from CONTRADISH_RECEIPT_KEY (hex);
     without one, a key made for this run signs it, which still lets anyone re-derive the verdict and detect changes."""
-    if r.get("status") == "skip" or "receipt_inputs" not in r:
+    if r.get("status") == "skip" or "receipt_inputs" not in r or r.get("email_owner_unmatched"):
         return None
     from contradish import ed25519 as E
     from contradish import proof as R

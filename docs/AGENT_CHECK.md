@@ -34,9 +34,16 @@ jobs:
       - uses: michelejoseph/contradish/agent-check@v1.90.0
 ```
 
-It runs on agents' pull requests only (people's are skipped) and does three things:
+It runs on agents' pull requests only (people's are skipped):
 - **Before merge**, it reports whether every owned file the agent changed has an owner's approval on the latest commit. With `fail-on: needs-owner` the check fails until it does; make it a required status check to block the merge.
 - **After merge**, it reports who approved and who merged. It flags the pull request, and fails the job, when nobody entitled to approve took part: no owner approved, and neither a listed owner nor a member of an owning team merged it.
+- **Its status is the receipt's verdict** ([SPEC-receipt-1.md](SPEC-receipt-1.md), section 5): allowed is no problem,
+  not allowed is flagged, needs permission is needs-owner. The comment and the receipt it links to cannot disagree.
+- **An owner named by email address** (`/src/ dev@example.com`) is one GitHub matches to an account and public data
+  cannot. Where only such an owner could have permitted a change, the result is unsettled, never flagged, and no
+  receipt is written. Name the owner by `@login` to make the check definite.
+- **CODEOWNERS is read as GitHub reads it**, including this: a line naming an owner GitHub cannot read (`bob` without
+  `@`) is skipped whole, so an earlier line still owns those files.
 - **It comments once** on the pull request and updates that comment rather than adding new ones. Set `comment: false` to report only in the job summary.
 
 | Input | Default | |

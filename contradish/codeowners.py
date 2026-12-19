@@ -112,11 +112,16 @@ def parse(text: str) -> tuple:
         if "[" in pat or pat.startswith("!"):
             errors.append(f"line {n}: {pat!r} uses syntax GitHub does not support in CODEOWNERS; skipped")
             continue
-        if bad:
-            errors.append(f"line {n}: not an owner: {', '.join(bad)}")
-            owners = [o for o in owners if o not in bad]
+        if bad:                                   # GitHub skips a line with invalid syntax whole, so an earlier rule applies
+            errors.append(f"line {n}: not an owner: {', '.join(bad)}; GitHub skips this line")
+            continue
         rules.append({"line": n, "pattern": pat, "owners": [o.lower() for o in owners]})
     return rules, errors
+
+
+def is_email(owner: str) -> bool:
+    """An owner named by email address. GitHub maps it to an account; public data cannot."""
+    return not owner.startswith("@") and "@" in owner
 
 
 def owners_of(rules: list, path: str) -> tuple:

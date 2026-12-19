@@ -6,6 +6,18 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Fixed** (agent-check gave a wrong or missing flag in three cases; each now has a test):
+  - A merged agent pull request approved only by someone who is not an owner, and merged by someone who is not an
+    owner either, was reported "No problem found" while the receipt it linked to said "not allowed". The status is
+    now the receipt's verdict, so the two cannot disagree. Such merges are now flagged, as docs/AGENT_CHECK.md always
+    said they would be. The sealed index and `agent-check history` keep their preregistered definition (no approval
+    at all), so the published counts are unchanged and remain a lower bound.
+  - CODEOWNERS may name an owner by email address. contradish could not match it to anyone, so a merge that only
+    that owner could have permitted was flagged "not allowed" even if they approved. It is now unsettled, and no
+    receipt is written, because contradish.receipt/1 (frozen) cannot say "this owner could not be identified".
+  - A CODEOWNERS line naming an owner GitHub cannot read (`/docs/ @alice bob`) was kept with the readable owners;
+    GitHub skips such a line whole, so an earlier line owns those files. contradish now does the same.
+
 - **The receipt format is frozen:** docs/SPEC-receipt-1.md specifies `contradish.receipt/1` (members, canonical form,
   digest, signature, the verdict rule, how to check, what a receipt does not prove) with a compatibility promise: a
   receipt valid today stays valid with the same verdict, and any change in meaning gets `contradish.receipt/2`.

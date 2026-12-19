@@ -174,3 +174,16 @@ def test_pr_mode_through_gh(repo, monkeypatch, tmp_path):
                                       "required_approving_review_count": 1, "dismiss_stale_reviews": False,
                                       "enforce_admins": False}
     assert "NOT required" in CO.render(c) and CC.main([out]) == 0
+
+
+def test_a_line_with_an_unreadable_owner_is_skipped_whole_as_github_does():
+    # GitHub skips a line with invalid syntax, so the earlier rule still owns those files.
+    rules, errors = CO.parse("* @eng\n/docs/ @alice bob\n")
+    assert CO.owners_of(rules, "docs/a.md")[0] == ["@eng"]
+    assert errors == ["line 2: not an owner: bob; GitHub skips this line"]
+
+
+def test_email_owners_are_recognized():
+    assert CO.is_email("dev@example.com") and not CO.is_email("@dev") and not CO.is_email("@org/team")
+    rules, errors = CO.parse("*.py dev@example.com\n")
+    assert errors == [] and CO.owners_of(rules, "a.py")[0] == ["dev@example.com"]
