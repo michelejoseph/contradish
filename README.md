@@ -37,7 +37,9 @@ change prices but not the refund rule, and no ranking says both.
 
 ## What it found
 
-**1. From inside: compression keeps the content and loses the authority.** When Claude models summarized, wrote memory,
+**1. From inside: compression keeps the content and loses the authority.** The full map, by transformation and by
+distinction, with what is proved and what is measured:
+[INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md). When Claude models summarized, wrote memory,
 handed off or compacted a session, they kept what was decided far better than who had the right to decide it:
 
 | Compressor | What was decided, kept | Who decided, kept | Gap |

@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The invariance map** (docs/INVARIANCE.md): for each transformation of an AI system's own state, which distinctions
+  about what happened survive it, after Klein's Erlangen program. Six theorems machine-checked with Z3
+  (`python formal/invariance.py`): a class preserves exactly what its reachable states determine (I1); invariants
+  shrink as transformations grow (I2); arbitrary change preserves nothing that varies (I3); content-only compression
+  preserves content and cannot preserve authority (I4); an outside record is invariant under every class (I5); a
+  preserving representation must register every legitimate act (I6). The measured map is regenerated from the
+  retention runs by `python scripts/invariance_map.py`, and shows capability recovering who had the right and order
+  but not consent or time in force. tests/test_invariance.py keeps the page and the data in sync.
+
 - **Theorem: persistent autonomous systems require independently protected institutional state** to preserve
   legitimate human authority through arbitrary internal transformations (docs/INSTITUTIONAL_STATE.md). Ten theorems,
   machine-checked with Z3 over uninterpreted types, so for every domain size (`pip install z3-solver`, then

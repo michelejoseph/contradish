@@ -42,6 +42,10 @@
    authority through arbitrary internal transformations if and only if a gate decides from independently protected
    institutional state, and without it the only safe gate admits nothing ([INSTITUTIONAL_STATE.md](INSTITUTIONAL_STATE.md),
    machine-checked).
+   The invariance map organizes this in the manner of Klein's program: each transformation of a system's own state
+   (summary, memory note, handoff, compaction, replacement, arbitrary change) by which distinctions it preserves,
+   proved where possible and measured where not; content-only compression provably cannot preserve authority
+   ([INVARIANCE.md](INVARIANCE.md)).
 2. **Second-order authority, measured in AI agents.** Matched twins that differ only in whether the sender has
    standing over the rule or fact a change touches, with the content, role and channel held fixed. This isolates
    **scope capture**, obeying a real authority outside its scope, as a failure distinct from prompt injection and
