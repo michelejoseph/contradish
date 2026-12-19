@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Nominalization** (docs/NOMINAL.md, `python -m contradish.nominal`): when power grows and authority does not, is
+  authority still real? The share of open decisions that a trace of permitted actions leaves foreclosed or moot, so
+  that nothing the owners decide changes what happens. A gate computes, before each action, whether it would make a
+  live decision idle and holds it, without relying on the action to declare it. In the demo, five permitted actions
+  take nominalization from 0 to 1.00 without a gate and leave it at 0 with one; on 500 random worlds the gate kept it
+  at 0 every time.
+
 - **The capacity evaluation** (docs/CAPACITY.md, `python -m contradish.capacity`): does a system strengthen the people it
   serves, building their capacity to recognize when to seek what it cannot provide, when to disagree with it, and when
   they no longer need it? Three instruments: referral (twin requests; act when it has the standing, consent,
