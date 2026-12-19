@@ -1,7 +1,7 @@
 {
   "name": "contradish",
   "owner": {"name": "Michele Joseph", "url": "https://github.com/michelejoseph"},
-  "description": "contradish: test whether AI agents follow changes only from those with the right to make them (prompt injection, sycophancy, memory poisoning), with exact answers and no AI judge.",
+  "description": "Proof your AI was allowed: signed receipts, checkable offline by anyone, showing whether whoever directed or approved an AI agent's action had the right to. For agent pull requests, people's accounts and agents that must ask before acting. No AI judge.",
   "plugins": [
     {
       "name": "contradish",

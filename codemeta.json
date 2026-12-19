@@ -2,7 +2,7 @@
  "@context": "https://w3id.org/codemeta/3.0",
  "@type": "SoftwareSourceCode",
  "name": "contradish",
- "description": "Checks that what an AI system is told, remembers and acts on changes only for reasons with the right to change it, including across compression (summaries, handoffs, memory), and records it so it cannot be rewritten undetected. Deterministic, no judge model.",
+ "description": "Proof your AI was allowed: signed receipts, checkable offline by anyone, showing whether whoever directed or approved an AI agent's action had the right to. For agent pull requests, people's accounts and agents that must ask before acting. No AI judge.",
  "version": "1.77.0",
  "dateModified": "2026-12-07",
  "license": "https://spdx.org/licenses/MIT",

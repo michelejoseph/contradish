@@ -235,3 +235,58 @@ def test_only_agents_merging_is_called_out():
     prs = {5: PRS[5], 9: PRS[9]}
     rows = A.scan(FakeAllAuthors(prs), "o/r", "2026-01-01", all_authors=True)
     assert "Only agents merged" in A.render_people_and_agents(rows, "o/r", "2026-01-01")
+
+
+def test_receipt_note_links_the_receipt_in_the_fragment(tmp_path):
+    import urllib.parse
+    rc = {"schema": "contradish.receipt/1", "verdict": "allowed", "note": "a (b) & c #d"}
+    path = tmp_path / "contradish-receipt-7.json"
+    path.write_text(json.dumps(rc, indent=2))
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "99"}
+    note = A.receipt_note(str(path), env)
+    link = note.split("](", 1)[1].split(")", 1)[0]
+    assert link.startswith(A.VERIFY_PAGE + "#")
+    assert json.loads(urllib.parse.unquote(link.split("#", 1)[1])) == rc
+    assert "(" not in link and ")" not in link               # a markdown link survives any receipt text
+    assert "https://github.com/o/r/actions/runs/99" in note and "contradish proof verify contradish-receipt-7.json" in note
+
+
+def test_receipt_note_without_link_when_too_long(tmp_path, monkeypatch):
+    path = tmp_path / "r.json"
+    path.write_text(json.dumps({"schema": "contradish.receipt/1", "pad": "x" * 200}))
+    monkeypatch.setattr(A, "MAX_LINK", 50)
+    note = A.receipt_note(str(path), {})
+    assert "#" not in note and A.VERIFY_PAGE in note and "in this run's artifacts" in note
+
+
+def test_badge_snippet():
+    env = {"GITHUB_REPOSITORY": "o/r", "GITHUB_WORKFLOW_REF": "o/r/.github/workflows/agent-check.yml@refs/pull/7/merge"}
+    s = A.badge_snippet(env)
+    assert "img.shields.io/github/actions/workflow/status/o/r/agent-check.yml" in s
+    assert "(https://github.com/o/r/actions/workflows/agent-check.yml)" in s
+    assert A.badge_snippet({}) == "" and A.badge_snippet({"GITHUB_REPOSITORY": "o/r"}) == ""
+
+
+def test_event_comment_carries_a_working_verify_link_and_the_summary_a_badge(tmp_path, monkeypatch):
+    import urllib.parse
+    from contradish import proof as R
+    gh = FakeGitHub(PRS)
+    bodies = []
+    monkeypatch.setattr(A, "_send", lambda g, m, p, b: bodies.append(b["body"]))
+    evp = tmp_path / "event.json"
+    evp.write_text(json.dumps({"pull_request": {"number": 9}, "repository": {"full_name": "o/r"}}))
+    summ = tmp_path / "summary.md"
+    for k, v in {"GITHUB_EVENT_PATH": str(evp), "GITHUB_STEP_SUMMARY": str(summ), "INPUT_FAIL_ON": "never",
+                 "CONTRADISH_RECEIPT_DIR": str(tmp_path / "rc"), "GITHUB_REPOSITORY": "o/r", "GITHUB_RUN_ID": "5",
+                 "GITHUB_WORKFLOW_REF": "o/r/.github/workflows/agent-check.yml@refs/pull/9/merge"}.items():
+        monkeypatch.setenv(k, v)
+    assert A.main(["event"], gh) == 0
+    body = bodies[-1]
+    link = body.split("**[check it in your browser](", 1)[1].split(")", 1)[0]
+    rc = json.loads(urllib.parse.unquote(link.split("#", 1)[1]))
+    assert R._checker().check(rc) == [] and rc["verdict"] == "not allowed"       # the linked receipt verifies as is
+    assert rc == json.load(open(tmp_path / "rc" / "contradish-receipt-9.json"))
+    assert "github.com/o/r/actions/runs/5" in body
+    text = summ.read_text()
+    assert "img.shields.io/github/actions/workflow/status/o/r/agent-check.yml" in text
+    assert "img.shields.io" not in body                                           # the badge offer stays out of the PR

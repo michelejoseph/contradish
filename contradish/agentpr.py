@@ -314,6 +314,44 @@ def write_receipt(r: dict, out_dir: str, repo: str) -> Optional[str]:
     return path
 
 
+VERIFY_PAGE = "https://contradish.com/verify"
+MAX_LINK = 16000            # a link longer than this is left out (GitHub comments allow 65,536 characters)
+
+
+def receipt_note(path: str, env=None) -> str:
+    """The comment's lines about a receipt: a link that opens the verify page with the receipt in it, and where the
+    file is kept. The receipt travels after the link's '#', which browsers do not send to the server, so the page
+    receives nothing; it re-derives the verdict and checks the signature itself (docs/PROOF.md)."""
+    env = os.environ if env is None else env
+    rc = json.load(open(path))
+    link = VERIFY_PAGE + "#" + urllib.parse.quote(json.dumps(rc, separators=(",", ":"), sort_keys=True), safe="")
+    name = os.path.basename(path)
+    run = (f"{env.get('GITHUB_SERVER_URL', 'https://github.com')}/{env['GITHUB_REPOSITORY']}/actions/runs/"
+           f"{env['GITHUB_RUN_ID']}") if env.get("GITHUB_REPOSITORY") and env.get("GITHUB_RUN_ID") else ""
+    where = f"in this run's [artifacts]({run})" if run else "in this run's artifacts"
+    if len(link) <= MAX_LINK:
+        return (f"Receipt: **[check it in your browser]({link})**. The receipt is carried in the link after `#`, "
+                "which browsers do not send, so the page receives nothing; it checks the signature and works the "
+                f"verdict out again itself. The file `{name}` is {where}; `contradish proof verify {name}` checks it "
+                "offline.")
+    return (f"Receipt: `{name}` {where}. Anyone can check it at {VERIFY_PAGE} or with "
+            f"`contradish proof verify {name}`.")
+
+
+def badge_snippet(env=None) -> str:
+    """Markdown for a README badge showing this repository's own agent-check status, for the job summary only."""
+    env = os.environ if env is None else env
+    repo = env.get("GITHUB_REPOSITORY")
+    ref = env.get("GITHUB_WORKFLOW_REF", "")
+    wf = ref.split("@")[0].rsplit("/", 1)[-1] if "/.github/workflows/" in ref else ""
+    if not repo or not wf.endswith((".yml", ".yaml")):
+        return ""
+    img = (f"https://img.shields.io/github/actions/workflow/status/{repo}/{wf}"
+           "?label=contradish%20agent-check")
+    return ("To show in your README that agent pull requests here are checked against CODEOWNERS, paste:\n\n"
+            f"```markdown\n[![contradish agent-check]({img})](https://github.com/{repo}/actions/workflows/{wf})\n```\n")
+
+
 def _opt(argv: list, name: str, default=None):
     return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
 
@@ -365,8 +403,7 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         text = report(r)
         made = os.environ.get("CONTRADISH_RECEIPT_DIR") and write_receipt(r, os.environ["CONTRADISH_RECEIPT_DIR"], repo)
         if made:
-            text += (f"\n\nReceipt: `{os.path.basename(made)}` in this run's artifacts. Anyone can check it at "
-                     "https://contradish.com/verify or with `contradish proof verify`.")
+            text += "\n\n" + receipt_note(made)
             if os.environ.get("INPUT_PUBLISH_RECEIPT", "false") == "true":
                 from contradish import translog
                 try:
@@ -380,6 +417,8 @@ def main(argv: list, gh: Optional[P.GitHub] = None) -> int:
         if summary:
             with open(summary, "a") as f:
                 f.write(text + "\n")
+                if badge_snippet():
+                    f.write("\n" + badge_snippet())
         print(text.replace(MARKER + "\n", ""))
         if r["status"] != "skip" and os.environ.get("INPUT_COMMENT", "true") == "true" and \
                 (r["status"] in ("flagged", "unsettled", "needs-owner", "unguarded") or r["merged"]):

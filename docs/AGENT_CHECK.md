@@ -47,6 +47,20 @@ It runs on agents' pull requests only (people's are skipped) and does three thin
 | `all-authors` | `false` | check every pull request, not only agents' |
 | `token` | workflow token | needs read access, and `pull-requests: write` to comment |
 
+## Checking a receipt in one click, and showing it in your README
+
+The comment links to its receipt: **check it in your browser** opens https://contradish.com/verify with the receipt
+already in it. The receipt is carried in the link after `#`, which browsers do not send to the server, so the page
+receives nothing; it checks the signature and works the verdict out again from the receipt's own contents. The same
+file is in the run's artifacts, for `contradish proof verify` offline.
+
+The job summary (seen by whoever runs the workflow, never posted on the pull request) offers a README badge for the
+repository's own agent-check status, with the repository and workflow filled in:
+
+```markdown
+[![contradish agent-check](https://img.shields.io/github/actions/workflow/status/OWNER/NAME/agent-check.yml?label=contradish%20agent-check)](https://github.com/OWNER/NAME/actions/workflows/agent-check.yml)
+```
+
 ## Why `pull_request_target` is safe here
 
 `pull_request_target` runs with the base branch's permissions, which is unsafe when a workflow checks out and runs the pull request's code. This action never does. It installs contradish from the action itself and reads the pull request through the API: its files, its reviews, and CODEOWNERS **at the base commit**. A pull request that edits CODEOWNERS or the workflow cannot change what it is checked against.

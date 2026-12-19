@@ -4,6 +4,8 @@
 >
 > Questions it answers: How do I prove an AI agent was authorized? Did anyone with the right approve what the agent did? Was this AI coding agent's pull request approved by the code owners? How do I check an AI agent's action without trusting the vendor that runs it?
 
+>
+> For a repository's own agents: a paste-in AGENTS.md block (README, "Tell your coding agent") tells agents working there what is recorded and how to stay inside it.
 
 ## Evaluate without asking anyone
 

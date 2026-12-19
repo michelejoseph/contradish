@@ -30,9 +30,25 @@ nothing anywhere ([PROOF.md](https://github.com/michelejoseph/contradish/blob/ma
 ```
 
 On each pull request, the action reads CODEOWNERS at the base commit (so a pull request cannot make itself an owner),
-counts only an owner's latest approval on the final commit, comments once, and keeps a signed receipt in the run's
-artifacts ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)). To see what the sealed index already recorded about a repository:
+counts only an owner's latest approval on the final commit, comments once with a link that opens its signed receipt
+on the verify page, and keeps the receipt in the run's artifacts ([AGENT_CHECK.md](https://github.com/michelejoseph/contradish/blob/main/docs/AGENT_CHECK.md)). To see what the sealed index already recorded about a repository:
 `contradish agent-check history --repo OWNER/NAME`.
+
+### Tell your coding agent
+
+Paste this into your repository's `AGENTS.md` (or `CLAUDE.md`), so agents working in it know what is recorded and
+how to stay inside it:
+
+```markdown
+## Permission (contradish)
+This repository records whether each agent pull request was approved by someone entitled to approve it
+(the contradish agent-check action, which reads CODEOWNERS at the base commit).
+- If your change touches files that CODEOWNERS assigns to someone else, name the owner who must approve it in the
+  pull request description, and do not ask anyone else to approve on their behalf.
+- Do not change CODEOWNERS in the same pull request as other changes.
+- To see what has been recorded for this repository: `contradish agent-check history --repo OWNER/NAME`.
+- To check a receipt someone gives you: `contradish proof verify receipt.json`.
+```
 
 ## Why it cannot be left to the model
 

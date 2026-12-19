@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- agent-check: the pull request comment links to its receipt ("check it in your browser"), opening the verify page
+  with the receipt carried after `#`, which browsers do not send, so the page receives nothing; and it links the run's
+  artifacts. The job summary offers a README badge for the repository's own agent-check status (docs/AGENT_CHECK.md).
+  Nothing new is posted on the pull request.
+
+- One description everywhere: the Claude Code marketplace entry, codemeta.json and .zenodo.json now lead with the
+  README's "Proof your AI was allowed" (they still described the earlier tester and Behavioral Update Fidelity).
+  README: a paste-in AGENTS.md block ("Tell your coding agent"); llms.txt points to it.
+
 - `contradish ap2 check` (docs/AP2_CHECK.md): independent verification of AP2 payment mandates (FIDO): the open
   mandate's signature by the account holder, committed disclosures, the agent key binding, and every constraint, with
   ES256 in the standard library (`contradish/p256.py`, RFC 6979 vector). contradish as the verifier of other systems'
