@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Correctability can only be spent inside the system** (theorem C7, formal/correctability.py, now 8 of 8 proved):
+  along any chain of internal transformations, once a challenge becomes undecidable no later step restores it; held in
+  a protected record, it is untouched (C2). **And it is now measured** next to capability
+  (`python scripts/correctability_report.py`, docs/CORRECTABILITY.md section 4): the share of challenge-relevant
+  distinctions still decidable after each transformation. It rises with capability on average (0.47, 0.67, 0.77 for
+  Claude Haiku, Sonnet and Opus 5.5) while hiding the consent collapse in Opus's memory notes, so it is reported with
+  its weakest distinction.
+
 - **Correctability** (docs/CORRECTABILITY.md): the question under every part of contradish, answered three ways.
   (1) A characterization theorem, machine-checked with Z3 (`python formal/correctability.py`): a class of
   transformations preserves correctability if and only if every challenge stays decidable from what lies outside it;

@@ -147,11 +147,34 @@ phi2i = Function("phi2i", K, V)
 two_indep = ForAll([h, s], Implies(RSc(h, s), agg(phi1(s), phi2i(k(p0, h))) == f(p0, h)))
 side_separates = k(p0, h1) != k(p0, h2)
 
+# C7: inside the system, correctability can only be spent ---------------------------------------------------------
+enc = Function("enc", H, S)
+t1 = Function("t1", S, S)
+t2 = Function("t2", S, S)
+g = Function("g", H, D)
+dec = Function("dec", S, D)
+dec_after = Function("dec_after", S, D)
+after_both = ForAll([h], dec(t2(t1(enc(h)))) == g(h))
+compose = ForAll([s], dec_after(s) == dec(t2(s)))
+prove("C7", [after_both, compose], ForAll([h], dec_after(t1(enc(h))) == g(h)),
+      "Along any chain of internal transformations, whatever is decidable after a later step was decidable after "
+      "every earlier one. Equivalently: once a step makes a challenge undecidable, no later internal step, however "
+      "intelligent, makes it decidable again. Inside the system, correctability can only be spent.")
+
 print()
 bites("C2", [RRp_def, arbitrary], determined(RSany, RRp), "a record that keeps what parties may establish")
 bites("C3", [arbitrary, writable], Not(determined(RSany, RRw)), "a gap in the party's own information")
 bites("C4", [RRp_def, rec_content, arbitrary], Not(determined(RSany, RRp)), "twins that share content")
 bites("C5", [RRp_def, keeps, arbitrary, self_certifying, contestable], Not(correctable_c), "capture of the criteria")
+dec1 = Function("dec1", S, D)
+after_first = ForAll([h], dec1(t1(enc(h))) == g(h))
+loss = Exists([h1, h2], And(t2(t1(enc(h1))) == t2(t1(enc(h2))), g(h1) != g(h2)))
+sv = Solver()
+sv.add(after_first, loss)
+strict = sv.check() == sat
+BITES.append(strict)
+print("%-4s %-12s %s" % ("C7", "strict" if strict else "NOT STRICT",
+                         "a challenge decidable after an earlier step can be lost at a later one: the direction is one-way"))
 bites("C6", [collide, side_separates], Not(two_indep), "the challengers' dependence on the system")
 
 print()

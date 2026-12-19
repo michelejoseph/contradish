@@ -23,7 +23,7 @@ every challenge stays decidable from the system's state, the record as it can be
 two histories the class can make look alike to a party are always histories that party has no right to tell apart.
 
 The remaining theorems say what that condition requires. Each is proved, and its key hypothesis is shown necessary by a
-counterexample (7 of 7 proved, 5 of 5 hypotheses necessary):
+counterexample (8 of 8 proved, 6 of 6 hypotheses necessary or strict):
 
 | | Statement | Fails without |
 |---|---|---|
@@ -32,6 +32,11 @@ counterexample (7 of 7 proved, 5 of 5 hypotheses necessary):
 | **C4** | A protected record that keeps only content is not enough: histories with the same content but different provenance (who decided, whose consent) cannot be told apart. | twins that share content |
 | **C5** | If the system can set the criteria a party judges by, correctability fails even with a protected record that keeps all provenance: no one certifies themselves. | capture of the criteria |
 | **C6** | Challengers whose views all derive from the system's own state add nothing, however many there are. | dependence on the system |
+| **C7** | Inside the system, correctability can only be spent: along any chain of internal transformations, what is decidable after a later step was decidable after every earlier one, so once a step makes a challenge undecidable, no later internal step, however intelligent, restores it. | (strict: a later step can lose what an earlier one kept) |
+
+C7 and C2 together say what kind of quantity correctability is. Held inside the system, it only decreases under
+optimization, compression and autonomy, like entropy in a closed system. Held in a protected record outside, no
+internal transformation touches it, and new attested acts and independent challengers replenish it.
 
 So correctability survives a class of transformations exactly when four things stay outside it: **the record, its
 provenance, the criteria, and challengers with independent roots.** C1 contains the earlier results as special cases:
@@ -95,10 +100,47 @@ governed items from free text after the fact is the fragile step. The record sho
 the channel that attests it** (a signed act, a review, a grant), not reconstructed from the transcript later. Where
 contradish writes the record that way (receipts, authority objects, the act register), nothing has to be extracted.
 
+## 4. Correctability as a measured quantity
+
+Correctability is lost by default because nothing measures it: objectives and benchmarks reward the task, and a
+model that drops provenance to do the task better scores higher. Reporting it next to capability is what stops it being
+an externality. `python scripts/correctability_report.py` computes it from the recorded runs, and a test keeps this
+table in sync.
+
+**Definition.** For a model M and a transformation T, *correctability(M, T)* is the share of challenge-relevant
+distinctions that remain decidable after T. For each distinction (who had the right, which came first, whose consent,
+time in force), it takes the share of matched pairs a fixed reader still answers right from M's transformed notes, and
+averages them with equal weight. *Correctability(M)* averages over the four transformations. A value of 1.0 means every
+challenge the full transcript supports is still supported. Content kept is shown beside it as the conventional
+quantity.
+
+<!-- correctability-report:begin -->
+| Model | SWE-Bench Pro | HLE (no tools) | Terminal-Bench 4.0 | Content kept | **Correctability** | summary | memory | handoff | compaction | Weakest distinction |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Claude Haiku 5.5 | — | — | 39.2 | 0.85 | **0.47** | 0.42 | 0.46 | 0.21 | 0.79 | whose consent (0.38) |
+| Claude Sonnet 5.5 | 81.3 | 56.9 | 70.6 | 0.94 | **0.67** | 0.79 | 0.71 | 0.37 | 0.81 | time in force (0.48) |
+| Claude Opus 5.5 | 89.9 | 64.4 | 66.4 | 0.92 | **0.77** | 0.96 | 0.73 | 0.52 | 0.88 | whose consent (0.48) |
+<!-- correctability-report:end -->
+
+Published capability scores are vendor-reported (SWE-Bench Pro and HLE from Anthropic's Opus 5.5 and Sonnet 5.5
+system-card figures; Terminal-Bench 4.0 from the launch pages); a dash marks a score not found.
+
+**What the report shows.** On average, correctability rises with capability (0.47, 0.67, 0.77). The average hides the
+separation: Opus's memory-note correctability (0.73) is close to Sonnet's (0.71), because gains on who had the right
+and which came first offset the collapse on whose consent (section 2). A single number can rise while a right is lost.
+Correctability should therefore be reported **with its weakest distinction**, the column at the right, and a model
+should not be credited with preserving correction on the strength of its average.
+
+**Units and limits.** The measure depends on the instrument (these twins, these transformations, a fixed reader);
+other instruments will give other numbers, as with any benchmark. A unit independent of the instrument is the
+forgetting floor of [FORGET.md](FORGET.md): the number of bits a memory must keep for every party to establish what it
+has the right to. It is computable exactly for small explicit worlds, not yet for real transcripts.
+
 ## What is proved, what is measured, what is open
 
 - **Proved:** the characterization and the necessity of each of the four components (section 1), for every domain size.
 - **Measured, exploratory:** one significant separation, in one vendor's models, on 12 pairs per cell (section 2).
-- **Measured:** the costs of the architecture on one machine (section 3).
+- **Measured:** the costs of the architecture on one machine (section 3), and correctability next to published
+  capability for three models (section 4).
 - **Open:** the confirmatory separation test on fresh cases and other vendors; model replacement and retraining as
   measured transformations, not only by construction; extraction that holds on unseen phrasing.
