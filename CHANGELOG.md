@@ -6,6 +6,20 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Correctability** (docs/CORRECTABILITY.md): the question under every part of contradish, answered three ways.
+  (1) A characterization theorem, machine-checked with Z3 (`python formal/correctability.py`): a class of
+  transformations preserves correctability if and only if every challenge stays decidable from what lies outside it;
+  a protected record that keeps what parties may establish is sufficient; a writable record, a record without
+  provenance, criteria the system can set, and challengers derived from the system each break it (7 theorems, 5 key
+  hypotheses shown necessary). (2) A measured separation (`python scripts/separation.py`, exploratory): of 48
+  Holm-corrected comparisons between Claude 5.5 tiers, Opus (ahead on SWE-Bench Pro and HLE) keeps whose consent it
+  was in 2 of 12 memory notes against Sonnet's 11; without any reader, its notes mention the consent at all in 5 of
+  24 against 23 of 24. docs/PREREGISTRATION_separation.md drafts the confirmatory test. (3) The architecture's costs
+  (`python scripts/architecture_bench.py`): inclusion proofs of 17 hashes for 100,000 entries, 0.004 ms per message
+  at the gate, about 3 ms per delegation link in pure Python, compaction at 27% of the transcript, zero entries
+  rewritten on model replacement; and the weak point measured: on held-out phrasings the compaction extractor leaked
+  an override in 18 of 30 sessions, so the record should be written at decision time, not extracted afterwards.
+
 - **Three layers, one record.** README, the front door, POSITIONING, llms.txt and AGENTS.md now frame contradish's
   answer as human authority over an AI system in three layers: over decisions, over the information they rest on
   (which sources count and what stays establishable, not what is true), and over which questions stay open. All three

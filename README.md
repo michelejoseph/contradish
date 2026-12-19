@@ -207,6 +207,15 @@ The closest work, what is prior and what is new: [POSITIONING.md](https://github
 - **Sealed.** Results go into an append-only public record that gains an entry every day
   ([RECORD.md](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md)).
 
+## Correctability: the general result
+
+The pieces above are cases of one question: when can an AI system transform its representation of reality without
+destroying the means to challenge and correct it? Exactly when four things stay outside the transformation: the
+record, its provenance, the criteria it is judged by, and challengers with independent roots (proved, every component
+shown necessary). A model more capable by published benchmarks was measured keeping one of these significantly worse
+(exploratory). And the architecture that keeps all four costs milliseconds:
+[CORRECTABILITY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CORRECTABILITY.md).
+
 ## The lab
 
 contradish grew out of a wider research program. Work that does not answer the question above (the CAI-Bench

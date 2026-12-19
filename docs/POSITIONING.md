@@ -58,6 +58,11 @@
 5. **Receipts for standing** whose verdict any reader re-derives offline, under a frozen specification with
    conformance vectors and two independent checkers ([SPEC-receipt-1.md](SPEC-receipt-1.md)).
 
+6. **Correctability, characterized, separated and constructed** ([CORRECTABILITY.md](CORRECTABILITY.md)): a class of
+   transformations preserves the means of correction exactly when the record, its provenance, the criteria and
+   independent challengers stay outside it (machine-checked, each component necessary); a measured case of a model
+   more capable by published benchmarks keeping one of these worse (exploratory); and the costs of the architecture.
+
 **Open:** results on models from other vendors, for scope capture and retention; the regrade run on other groups' instruction-hierarchy items; an
 independent replication.
 
