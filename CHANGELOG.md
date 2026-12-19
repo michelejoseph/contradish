@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Theorem: persistent autonomous systems require independently protected institutional state** to preserve
+  legitimate human authority through arbitrary internal transformations (docs/INSTITUTIONAL_STATE.md). Ten theorems,
+  machine-checked with Z3 over uninterpreted types, so for every domain size (`pip install z3-solver`, then
+  `python formal/institutional_state.py`): an exact characterization (T1); persistence makes state necessary (T2, T3);
+  state the transformation can write, forge into or roll back defeats every gate (T4 to T6); mediation (T7);
+  sufficiency (T8); the main theorem (T9); and a merely safe gate without protected state admits nothing (T10). Each
+  theorem is checked to be non-vacuous, and each of nine key hypotheses is shown necessary by a counterexample.
+  tests/test_institutional_state.py runs it when z3 is installed.
+
 - **The question contradish answers: what must stay the same when an AI system changes itself?** Its answer, who may
   change what, now leads README, the front door, llms.txt, AGENTS.md and docs/POSITIONING.md. The system's own
   rewrites (memory, compaction, handoffs, a new model) are changes without standing, checked like an outsider's

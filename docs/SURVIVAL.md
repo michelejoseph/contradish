@@ -8,6 +8,11 @@ contradish survive demo                  # a typical agent deployment audited, t
 contradish survive audit SYSTEM.json     # which conditions your deployment meets; the transformation that defeats each gap
 ```
 
+For a persistent system, the conditions sharpen into one statement, machine-checked over every domain size: authority
+is preserved through arbitrary internal transformations if and only if effects pass a gate that decides from
+independently protected institutional state ([INSTITUTIONAL_STATE.md](INSTITUTIONAL_STATE.md),
+`python formal/institutional_state.py`).
+
 ## The answer in one paragraph
 
 Authority survives every transformation of the executor if and only if three things hold:

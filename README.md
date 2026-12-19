@@ -23,8 +23,12 @@ contradish's answer has two halves:
 - **It cannot be kept from inside.** Authority survives every transformation of the system that executes it if and
   only if it lives at a boundary the transformation cannot reach, every effect crosses that boundary, and the boundary
   can decide without asking the system ([SURVIVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md);
-  checked over every executor and gate in finite models by `contradish survive check`). Values, instructions and
-  memory of who decides survive only the changes that happen to preserve them.
+  checked over every executor and gate in finite models by `contradish survive check`). For a system that keeps running
+  while people grant and revoke, that boundary must hold **independently protected institutional state**: a record of
+  acts by those with standing that no transformation can write, add to or roll back. Without it, the only safe system
+  is one that does nothing. Machine-checked for every domain size, with each assumption shown necessary:
+  [INSTITUTIONAL_STATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSTITUTIONAL_STATE.md). Values,
+  instructions and memory of who decides survive only the changes that happen to preserve them.
 
 So contradish keeps it outside: a record of who may change what, a check of every change against that record, from
 outside the system (messages, requests, pull requests) and from inside it (memory, compaction, handoffs), and receipts

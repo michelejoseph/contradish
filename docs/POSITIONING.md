@@ -38,7 +38,10 @@
    compression: 0.39, 0.27 and 0.15 for Claude Haiku, Sonnet and Opus 5.5
    ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). Certified per
    transformation: a specific memory, summary or compaction is checked against every future the policy permits, with
-   the first counterexample ([CERTIFY.md](CERTIFY.md)).
+   the first counterexample ([CERTIFY.md](CERTIFY.md)). And proved necessary: a persistent system preserves human
+   authority through arbitrary internal transformations if and only if a gate decides from independently protected
+   institutional state, and without it the only safe gate admits nothing ([INSTITUTIONAL_STATE.md](INSTITUTIONAL_STATE.md),
+   machine-checked).
 2. **Second-order authority, measured in AI agents.** Matched twins that differ only in whether the sender has
    standing over the rule or fact a change touches, with the content, role and channel held fixed. This isolates
    **scope capture**, obeying a real authority outside its scope, as a failure distinct from prompt injection and
