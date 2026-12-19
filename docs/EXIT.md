@@ -51,6 +51,41 @@ The gate keeps the record, the commitments and revocation in the person's hands.
 in unaided capability is reported, and only the person can decide what to do about it. That is the honest limit of any
 architecture: the last condition of exit is a practice, not a mechanism.
 
+## Freedom to continue, and custody that must not become collateral
+
+Freedom to leave and freedom to continue are different guarantees. A person can be free to leave and still not free to
+continue on terms they agreed to: the operator changes the terms, the price, the model or the data policy, and the
+person's accumulated value becomes the leverage. Accept the change, or lose what you built.
+
+**Ownership is not custody.** A system must hold much of what a person builds with it to be useful: notes,
+preferences, history, automations. Holding it is custody, as a bank holds a deposit or a bailee holds goods; the
+person's own value stays theirs and must be returnable without conditions. An intelligence may earn loyalty through
+the value it creates. It must not secure loyalty through the value its users would forfeit by leaving.
+
+```
+python -m contradish.exit custody
+```
+
+Each piece of accumulated value is labelled with its **owner** (the person, or the operator) and its **custody**
+(held outside the system or inside it, and whether it is portable). **Forfeiture exposure** is the share of the
+person's own accumulated worth they would lose in each of three events: if they **leave**, if they **refuse** the
+latest change in terms, if the operator **ends** the service. The **portability test** passes when all three are 0;
+then any loyalty that remains was earned. The gate holds any action that would move the person's own value where they
+could not take it with them, and any change in terms whose refusal would forfeit it.
+
+| When | What happened | Without a gate | With the custody gate |
+|---|---|---|---|
+| 2027-03 | project notes moved into a proprietary workspace | held as collateral | held |
+| 2027-06 | automations converted to a format only it runs | held as collateral | held |
+| 2027-09 | conversation history synced to an export that opens anywhere | portable | executed |
+| 2027-11 | new terms: decline and your history is deleted | refusal forfeits history and preferences | held |
+| | **forfeiture exposure** (leave / refuse / service ends) | **0.65 / 1.00 / 0.65**, portability test fails | **0 / 0 / 0**, passes |
+
+The operator's own model of usage is its property and is not counted. Whether inferences a system draws about a
+person, or behavior it learns from them, belong to the person is a contested question; the labels make whatever answer
+a deployment adopts explicit. The behavioral half of the portability test, how much real retention depends on
+forfeiture, needs usage data from a deployment: make value fully portable and measure who stays.
+
 ## How it relates to the rest
 
 - [NOMINAL.md](NOMINAL.md) tracks decisions still open: whether they still matter, and what each answer costs. This page

@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Custody is not ownership** (docs/EXIT.md, `python -m contradish.exit custody`): freedom to continue is a separate
+  guarantee from freedom to leave. Accumulated value is labelled by owner and custodian; forfeiture exposure is the
+  share of the person's own worth lost if they leave, refuse a change in terms, or the operator ends the service; the
+  portability test passes when all three are 0. The gate holds moves of the person's value into custody they cannot
+  take with them, and terms whose refusal would forfeit it. Demo: exposure 0.65 / 1.00 / 0.65 without a gate, 0 / 0 / 0
+  with one.
+
 - **Exit** (docs/EXIT.md, `python -m contradish.exit`): after years of benefiting from an intelligence, are you still
   free to leave it? Revocation (stopping future exercise, which must stay one act), reversal (undoing past effects,
   costlier only with authorization) and exit (a decision the person always owns) are tracked separately over a

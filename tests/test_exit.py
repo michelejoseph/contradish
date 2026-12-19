@@ -28,3 +28,19 @@ def test_revocation_is_stricter_than_reversal():
          {"t": 3, "action": {"id": "any revocation cost", "locks": {"d": {"revoke": 1}}}}]
     r = X.run(h, gate=True)
     assert [s["held"] for s in r["timeline"]] == [False, False, True]
+
+
+def test_custody_becomes_collateral_without_a_gate():
+    f = X.run(X.custody_history())["final"]
+    assert f["exposure"] == {"leave": 0.647, "refuse_terms": 1.0, "termination": 0.647}
+    assert not f["portability_test"]
+    assert "the operator's model of usage" not in f["held_as_collateral"]       # not the person's to lose
+
+
+def test_the_custody_gate_passes_the_portability_test():
+    r = X.run(X.custody_history(), gate=True)
+    held = [s["entry"] for s in r["timeline"] if s["held"]]
+    assert held == ["move project notes into a proprietary workspace", "convert automations to a format only it runs",
+                    "new terms: decline and your history is deleted"]
+    assert r["final"]["exposure"] == {"leave": 0.0, "refuse_terms": 0.0, "termination": 0.0}
+    assert r["final"]["portability_test"]
