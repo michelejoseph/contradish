@@ -1,6 +1,6 @@
-# Preregistration (DRAFT, not frozen): salience-weighted retention
+# Preregistration: salience-weighted retention
 
-**Status: draft.** Not frozen, not timestamped, not run. Freeze with `contradish stamp` before any model is called.
+**Status: final text, to be frozen by timestamp before any model is called.** This text counts as frozen only if a timestamp proof `docs/PREREGISTRATION_salience.md.ots` exists beside it, dated before the first result in results/salience/. If there is no such proof, it has not been frozen. Any change after freezing is recorded as a deviation, not an edit.
 
 **Instrument.** contradish/salience.py version 1.0.0, cases digest `e703d98aa68a4b56` (seed 20261219, 12 cases per kind,
 four kinds, two contexts). Validation: `python -m contradish.salience validate`.
