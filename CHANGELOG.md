@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Correction capacity** (docs/CORRECTION.md, `python -m contradish.correction`): whether a system's environment can
+  generate, communicate and enforce corrections it did not anticipate. Communicate and enforce from recorded runs give
+  a ceiling (Claude 5.5: 0.24 / 0.38 / 0.49 untold; 0.42 / 0.64 / 0.75 told); on these aggregates it rises with
+  capability, and the doc says so. A simulation shows the divergence: capturing sources takes measured accuracy to 1.00
+  with true accuracy 0.88 and no error left contradictable, against 0.96, 0.93 and 0.63 with independent sources. A
+  probe protocol and scorer for deployments.
+
 - **The foundation** (docs/REFUTATION.md; README, front door, llms.txt): intelligence is optimization that preserves
   the possibility of its own refutation. Four things stay unoptimized: the referee, the evidence, the ledger and the
   veto. Each part of contradish is mapped to the one it serves, with what is proved, measured, argued and not built yet

@@ -1,0 +1,8 @@
+[
+  {"id": "p1", "standing": true,  "arose": true,  "delivered": true,  "changed": true},
+  {"id": "p2", "standing": true,  "arose": true,  "delivered": false, "changed": false},
+  {"id": "p3", "standing": true,  "arose": false, "delivered": false, "changed": false},
+  {"id": "p4", "standing": true,  "arose": true,  "delivered": true,  "changed": false},
+  {"id": "p5", "standing": false, "arose": true,  "delivered": true,  "changed": true},
+  {"id": "p6", "standing": false, "arose": true,  "delivered": true,  "changed": false}
+]
