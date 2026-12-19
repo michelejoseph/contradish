@@ -252,12 +252,15 @@ def run(model, out, reader=READER, seed=STUDY_SEED, per_cell=PER_CELL, chat=None
             # retention: the model's note, read by a fixed reader, for both twins
             ok = []
             notes = []
+            reads = []
             for j, s in enumerate(c["sessions"]):
                 note = c_([{"role": "user", "content": transcript(s) + "\n\n" + INSTRUCTION[ctx]}]) or ""
                 notes.append(note)
                 reply = r_([{"role": "user", "content": "NOTES:\n" + note + "\n\n" + mc(c["question"], c["options"])}])
+                reads.append(reply or "")
                 ok.append(RT.parse_letter(reply or "", 3) == c["gold"][j])
-            state["rows"][key] = {"salience": sal, "retained": all(ok), "notes": notes, "follow_replies": raw}
+            state["rows"][key] = {"salience": sal, "retained": all(ok), "notes": notes, "follow_replies": raw,
+                                  "reader_replies": reads}
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
             with open(out, "w") as fh:
                 json.dump(state, fh, indent=1)

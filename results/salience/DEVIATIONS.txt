@@ -1,0 +1,5 @@
+Deviations from docs/PREREGISTRATION_salience.md (frozen 2026-12-19, timestamp docs/PREREGISTRATION_salience.md.ots)
+
+1. 2026-12-19, after the Haiku run: the runner now also saves the reader's raw replies ("reader_replies"). Logging
+   only: no case, prompt, measure or hypothesis changed. The Haiku run (haiku.json) was made before this change and
+   has no reader replies, so its reader answers cannot be audited.

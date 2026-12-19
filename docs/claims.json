@@ -241,18 +241,20 @@
  {
   "id": "salience-retention",
   "claim": "Models keep a distinction in proportion to how much it changes their own predictions (predictive salience), not how much it matters; this explains why who decided and whose consent are lost, and making them matter to the task restores them.",
-  "status": "protocol",
+  "status": "measured",
   "evidence": [
    "contradish/salience.py",
    "docs/SALIENCE.md",
-   "docs/PREREGISTRATION_salience.md"
+   "docs/PREREGISTRATION_salience.md",
+   "results/salience/RESULT_haiku.md"
   ],
   "refuted_if": "The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).",
   "against": [
-   "Not yet run on models.",
-   "Attribution loss in summaries and LLM salience are already studied (Trienes et al. 2025 and others); the contribution is the causal account and its tests."
+   "Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution.",
+   "Decision ('who decided') stayed low even when salient (0.17 at salience 0.54).",
+   "One model; reader replies not saved in the first run."
   ],
-  "next": "Freeze and run, including another vendor's model."
+  "next": "Run Sonnet, Opus and another vendor (H2); test the exploratory attribution discount directly."
  },
  {
   "id": "rate-gate",
