@@ -25,9 +25,16 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-29 claims: 5 proved, 6 measured, 7 modeled, 6 argued, 3 protocol, 2 open. 25 have results recorded against them.
+30 claims: 6 proved, 6 measured, 7 modeled, 6 argued, 3 protocol, 2 open. 26 have results recorded against them.
 
 ### Proved
+
+**non-closure.** Correction is guaranteed against every strategy a system can adopt, including opposing it, if and only if each of four stages (access, recognition, authority, reach) has a mechanism the system neither controls nor can remove; recursion alone and exclusivity alone do not seal; self-imposed commitments do not count; detection is not escape.
+
+- *Evidence:* `formal/non_closure.py`, `docs/NON_CLOSURE.md`
+- *Refuted if:* A counterexample to the model; or a real case of guaranteed correction of a system that controls every mechanism at some stage.
+- *Against:* The four stages are a proposed decomposition; the theorem holds for the abstract model. The project itself currently violates it at the authority stage (see register-correction-authority).
+- *Next:* Independent challenge of the decomposition; closing the register's own authority stage.
 
 **institutional-state.** For a persistent system, human authority survives arbitrary internal transformation only through a gate deciding from independently protected institutional state.
 
@@ -239,6 +246,6 @@ run.
 
 - *Evidence:* `docs/register-standing.json`, `scripts/claims.py`
 - *Refuted if:* A known weakness, not a claim: rights to downgrade, record results against and add tests are declared for every claim, but no change lands without the author.
-- *Against:* Declared 100% of claims, enforced 0%: the author merges every change.
+- *Against:* Declared 100% of claims, enforced 0%: the author merges every change. By non-closure the register is self-sealing at the authority stage.
 - *Next:* The owner decides whether changes the declaration admits merge without the author, or adds independent maintainers.
 <!-- register:end -->

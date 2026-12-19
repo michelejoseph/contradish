@@ -16,7 +16,8 @@
 > contradish keeps those four outside and checks every change against them. Human authority, below, is the most
 > developed instance. What is proved, measured and still open:
 > [REFUTATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/REFUTATION.md). A science of
-> correctability should itself stay correctable: every claim, what would refute it, and the results against it are in
+> correctability should itself stay correctable. Underneath all of it is one principle, **non-closure**: no system
+> should control all the mechanisms by which it could be revised ([NON_CLOSURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/NON_CLOSURE.md)). And: every claim, what would refute it, and the results against it are in
 > the [refutation register](https://github.com/michelejoseph/contradish/blob/main/docs/REFUTATIONS.md).
 
 ## What must stay the same when an AI system changes itself?

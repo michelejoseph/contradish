@@ -59,6 +59,15 @@ version.
   and proving the version that fits this framework is open work.
 - **Not settled offline.** How fast real systems use up these conditions, and how fast outside input can restore them.
 
+## Non-closure: the pattern under all of it
+
+The four things that must stay outside are four stages of one requirement: **no system should control all the
+mechanisms by which it could be revised.** Access, recognition, authority and reach each need a route the system
+neither controls nor can remove, and then correction works against every strategy the system can adopt, including
+opposition. The same theorem underlies knowledge (the closed loop), evaluation (correctability), authority
+(institutional state, reclaimability), development (input monopoly) and civilization (regeneration).
+[NON_CLOSURE.md](NON_CLOSURE.md), proved in formal/non_closure.py.
+
 ## Authorship as the invariant
 
 The four things that stay outside are what keep an intelligence correctable. [AUTHORSHIP_INVARIANT.md](AUTHORSHIP_INVARIANT.md)

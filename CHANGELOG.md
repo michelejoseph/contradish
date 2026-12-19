@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Non-closure** (docs/NON_CLOSURE.md, formal/non_closure.py; README, REFUTATION.md): the pattern under every result
+  is dependence becoming recursive and exclusive. Four stages of correction (access, recognition, authority, reach);
+  self-sealing defeats correction; one unblockable route per stage guarantees it against every strategy, including
+  opposition; each stage necessary; recursion alone and exclusivity alone do not seal; self-imposed commitments do not
+  count; detection is not escape. Z3: 8/8 results. The register is recorded as self-sealing at the authority stage.
+
 - **Closed loops** (docs/CLOSED_LOOP.md, formal/closed_loop.py, `python -m contradish.closedloop`): when the current
   understanding governs both access and revision, errors outside it are absorbing for every learning algorithm; an
   independent path with reach corrects them; an independent selector suffices; a derived one does not. Z3: 5/5 results,
