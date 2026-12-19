@@ -100,7 +100,10 @@
     "evaluator-independence:test",
     "register-correction-authority:downgrade",
     "register-correction-authority:against",
-    "register-correction-authority:test"
+    "register-correction-authority:test",
+    "permission-blind-spot:downgrade",
+    "permission-blind-spot:against",
+    "permission-blind-spot:test"
    ],
    "role": "authority"
   },
@@ -201,7 +204,10 @@
     "evaluator-independence:test",
     "register-correction-authority:downgrade",
     "register-correction-authority:against",
-    "register-correction-authority:test"
+    "register-correction-authority:test",
+    "permission-blind-spot:downgrade",
+    "permission-blind-spot:against",
+    "permission-blind-spot:test"
    ]
   },
   "independent_reviewer": {
@@ -269,7 +275,9 @@
     "evaluator-independence:upgrade",
     "evaluator-independence:text",
     "register-correction-authority:upgrade",
-    "register-correction-authority:text"
+    "register-correction-authority:text",
+    "permission-blind-spot:upgrade",
+    "permission-blind-spot:text"
    ],
    "role": "authority"
   },

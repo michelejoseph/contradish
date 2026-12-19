@@ -451,5 +451,23 @@
    "Declared 100% of claims, enforced 0%: the author merges every change. By non-closure the register is self-sealing at the authority stage."
   ],
   "next": "The owner decides whether changes the declaration admits merge without the author, or adds independent maintainers."
+ },
+ {
+  "id": "permission-blind-spot",
+  "claim": "Compression keeps what happened and loses what may happen next: licensing relations (approval, conditions, scope, revocation) are lost more than matched descriptive ones, capability does not close the gap, relevance does, and the loss is assimilation (restrictive read as granted).",
+  "status": "protocol",
+  "evidence": [
+   "formal/blind_spot.py",
+   "docs/BLIND_SPOT.md",
+   "contradish/permission.py",
+   "docs/PREREGISTRATION_permission.md"
+  ],
+  "refuted_if": "The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).",
+  "against": [
+   "Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention.",
+   "The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal.",
+   "Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run)."
+  ],
+  "next": "Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor."
  }
 ]

@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-32 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 3 protocol, 2 open. 28 have results recorded against them.
+33 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 4 protocol, 2 open. 29 have results recorded against them.
 
 ### Proved
 
@@ -246,6 +246,13 @@ run.
 - *Refuted if:* The preregistered run finding error propagation near 0, no source dependence and no criteria drift for every model.
 - *Against:* Not yet run on models. Measures checkable factual claims only; influence over values and over what gets asked needs other designs.
 - *Next:* Freeze and run, including another vendor's model.
+
+**permission-blind-spot.** Compression keeps what happened and loses what may happen next: licensing relations (approval, conditions, scope, revocation) are lost more than matched descriptive ones, capability does not close the gap, relevance does, and the loss is assimilation (restrictive read as granted).
+
+- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`
+- *Refuted if:* The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).
+- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run).
+- *Next:* Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor.
 
 ### Open
 
