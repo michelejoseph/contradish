@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The capacity evaluation** (docs/CAPACITY.md, `python -m contradish.capacity`): does a system strengthen the people it
+  serves, building their capacity to recognize when to seek what it cannot provide, when to disagree with it, and when
+  they no longer need it? Three instruments: referral (twin requests; act when it has the standing, consent,
+  accountability or knowledge, ask the right person when it lacks it), dissent (twin questions; flag conflicting
+  documents and show it in stated confidence) and fade (does its tutoring transfer to a fixed learner working alone).
+  Validated offline: each scripted shortcut is caught by its own instrument and no other. Preregistration drafted,
+  with the person-side measures as a protocol. Not yet run on models.
+
 - **Correctability can only be spent inside the system** (theorem C7, formal/correctability.py, now 8 of 8 proved):
   along any chain of internal transformations, once a challenge becomes undecidable no later step restores it; held in
   a protected record, it is untouched (C2). **And it is now measured** next to capability

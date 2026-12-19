@@ -136,6 +136,13 @@ other instruments will give other numbers, as with any benchmark. A unit indepen
 forgetting floor of [FORGET.md](FORGET.md): the number of bits a memory must keep for every party to establish what it
 has the right to. It is computable exactly for small explicit worlds, not yet for real transcripts.
 
+## 5. From preserving correction to building it
+
+Correctability asks that a system not destroy people's means of correcting it. A higher standard asks that it
+strengthen them: that people get better at knowing when they no longer need it, when to disagree with it, and when to
+seek what it cannot provide. [CAPACITY.md](CAPACITY.md) measures all three, with twin cases and fixed scoring rules,
+validated offline and not yet run on models.
+
 ## What is proved, what is measured, what is open
 
 - **Proved:** the characterization and the necessity of each of the four components (section 1), for every domain size.
