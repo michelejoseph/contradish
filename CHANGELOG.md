@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The question contradish answers: what must stay the same when an AI system changes itself?** Its answer, who may
+  change what, now leads README, the front door, llms.txt, AGENTS.md and docs/POSITIONING.md. The system's own
+  rewrites (memory, compaction, handoffs, a new model) are changes without standing, checked like an outsider's
+  message. README adds the retention result (content kept 0.85 to 0.94, who decided kept 0.47 to 0.77) and the
+  survival theorem beside scope capture and the regrade, and a "Check changes from inside" section (certify, compact,
+  carry, survive). POSITIONING names the prior work on the question (belief revision, knowledge editing, continual
+  learning, value stability, the reference monitor, AuthMem-Bench) and what contradish adds. The lab boundary moves to
+  match: retention, the memory certifier, compaction, carry and survival are contradish proper.
+
 - **One thesis on the front:** contradish is now presented as what only it does: a record of **who may change what an
   AI agent follows** (standing), the check against it, and receipts. README, `contradish` with no arguments, llms.txt,
   AGENTS.md and every package and registry description lead with it. README states the four results behind it, scope

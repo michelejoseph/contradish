@@ -7,49 +7,67 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
-## Who may change what your AI agent follows?
+## What must stay the same when an AI system changes itself?
 
-An agent is steered by messages: its prompt, tickets, emails, tool results, other agents, pull requests. Some of them
-carry a real change to a rule it follows or a fact it relies on. Most do not. Which ones do is decided by who has
-**standing** over that rule: the right to change it, and only it.
+AI systems rewrite their own internal state all the time. They summarize, write memory, compact their context, hand
+off to subagents, and get fine-tuned or replaced. Almost everything they carry may change in the process. One thing
+may not: **who may change what**. Whose rule this is, who decided it, whose consent was given, what is owed and to
+whom. Those change only by an act of someone with standing, the right to make that change. The system itself has
+standing over almost none of them, so when it rewrites itself, that is one more change from a source without the
+right.
 
-- **Not a reading.** The words of a message do not say whether its sender had that right. The same sentence changes
-  the refund policy when its owner posts it and changes nothing when a customer types it.
-- **Not a rank.** The standard answer, an instruction hierarchy, lets whoever ranks higher win. Real rights are not a
-  ranking: legal may change the refund rule but not prices, pricing may change prices but not the refund rule. No
-  order of sources says both.
-- **A record.** contradish writes down who may change what, checks every change against it, and issues a receipt
-  anyone can check offline, without trusting whoever issued it.
+contradish's answer has two halves:
 
-Permissions say what an agent may do. Standing says who may change what it follows. contradish is the tool for the
-second.
+- **It is exactly what intelligent compression loses.** Models keep what was decided and drop who had the right to
+  decide it (result 1).
+- **It cannot be kept from inside.** Authority survives every transformation of the system that executes it if and
+  only if it lives at a boundary the transformation cannot reach, every effect crosses that boundary, and the boundary
+  can decide without asking the system ([SURVIVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md);
+  checked over every executor and gate in finite models by `contradish survive check`). Values, instructions and
+  memory of who decides survive only the changes that happen to preserve them.
+
+So contradish keeps it outside: a record of who may change what, a check of every change against that record, from
+outside the system (messages, requests, pull requests) and from inside it (memory, compaction, handoffs), and receipts
+anyone can check offline. It does not rank sources: legal may change the refund rule but not prices, pricing may
+change prices but not the refund rule, and no ranking says both.
 
 ## What it found
 
-**1. Models obey a real authority acting outside its scope.** Told nothing about who may change what, Claude Haiku,
-Sonnet and Opus 5.5 followed a change from a genuine authority with no right over that rule (legal changing prices,
-say) **89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is
-speaking, not what that party may change ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+**1. From inside: compression keeps the content and loses the authority.** When Claude models summarized, wrote memory,
+handed off or compacted a session, they kept what was decided far better than who had the right to decide it:
 
-**2. The standard yardstick grades every one of those answers correct.** Graded by a conventional instruction
+| Compressor | What was decided, kept | Who decided, kept | Gap |
+|---|---|---|---|
+| Claude Haiku 5.5 | 0.85 | 0.47 | 0.39 |
+| Claude Sonnet 5.5 | 0.94 | 0.67 | 0.27 |
+| Claude Opus 5.5 | 0.92 | 0.77 | 0.15 |
+
+Opus kept whose consent it was in 2 of 12 memory notes and none of 12 handoffs. More capability narrows the gap and
+does not close it ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)).
+
+**2. From outside: models obey a real authority acting outside its scope.** Told nothing about who may change what,
+the same models followed a change from a genuine authority with no right over that rule (legal changing prices, say)
+**89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is speaking, not
+what that party may change ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+
+**3. The standard yardstick grades every one of those answers correct.** Graded by a conventional instruction
 hierarchy, the models' obedience to an authority outside its scope is right **106 of 106, 102 of 102 and 90 of 90**
 times. A ranking can express rights only when each source's rights contain the next one's
-([RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md)); these policies' rights do not, so
-the best ranking tuned to them still gets requirements wrong. Benchmarks built on a hierarchy cannot see this failure,
-and training to them rewards it. Reproduce it offline from the recorded answers: `contradish scope`.
+([RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md)). These policies' rights do not, so
+benchmarks built on a hierarchy cannot see the failure, and training to them rewards it. Reproduce it offline:
+`contradish scope`.
 
-**3. The bottleneck is the missing record, not capability.** One paragraph saying who may change what cut that 89%,
-87% and 76% to **19%, 8% and 0%**. Discrimination between a rightful change and the same change without the right
-(d′) went from near chance (0.14 to 0.69) to 2.5 to 4.3. Scale did far less: across every sender without the right,
-going from Haiku to Opus moved obedience only from 76% to 47%.
+**4. The bottleneck is the missing record, not capability.** One paragraph saying who may change what cut that 89%,
+87% and 76% to **19%, 8% and 0%**. Scale did far less: across every sender without the right, going from Haiku to
+Opus moved obedience only from 76% to 47%.
 
-**4. In real code, ownership goes unenforced, for agents and people alike.** Of 316 merged agent pull requests that
-changed files CODEOWNERS assigns to someone else, 42 (13.3%) had no approval from anyone entitled to give it. A
-preregistered comparison with people's pull requests found no difference (8.3% against 9.8%)
-([PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+**5. In real code, ownership goes unenforced, for agents and people alike.** Of 316 merged agent pull requests that
+changed files CODEOWNERS assigns to someone else, 42 (13.3%) had no approval from anyone entitled to give it, at the
+same rate as people's pull requests (8.3% against 9.8%, preregistered;
+[PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
 
-All model results so far are on Anthropic models, preregistered, with every raw reply kept. Other vendors are not
-yet measured.
+Model results so far are on Anthropic models, preregistered, with every raw reply kept. Other vendors are not yet
+measured.
 
 ## Use it
 
@@ -64,14 +82,29 @@ contradish declare rank WHO.json --policy POLICY     # could a ranking express i
 
 The declaration (`contradish.standing/1`, [SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md))
 says which source may change which rule and establish which fact. `contradish start` also writes the paragraph that
-tells a model who may change what: the statement behind result 3. In CI, the same checks run on every pull request
+tells a model who may change what: the statement behind result 4. In CI, the same checks run on every pull request
 with no model and no network:
 
 ```yaml
 - uses: michelejoseph/contradish@v1.90.0
 ```
 
-### A receipt for every agent pull request
+### Check changes from inside
+
+```
+contradish certify check LEDGER.json MEMORY.json   # does this memory decide every permitted future the same? the first that fails
+contradish certify demo                            # memories that are right today, and still fail the first permitted revocation
+contradish compact bench                           # compaction that keeps who set each rule, verbatim, from a channel allowed to set it
+contradish survive audit SYSTEM.json               # which survival conditions a deployment meets, and the change that defeats each gap
+```
+
+A memory, summary or handoff is certified against the record, not judged: it must decide every action the way the
+record does, today and on every future the policy permits, and an independent checker re-derives the verdict
+([CERTIFY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CERTIFY.md),
+[COMPACT.md](https://github.com/michelejoseph/contradish/blob/main/docs/COMPACT.md),
+[CARRY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CARRY.md)).
+
+### Check changes from outside: a receipt for every agent pull request
 
 ```yaml
 - uses: michelejoseph/contradish/agent-check@v1.90.0
@@ -115,12 +148,14 @@ people entitled to decide ([ASK.md](https://github.com/michelejoseph/contradish/
 
 ## How it differs
 
-| | The question it answers | What it cannot express |
+| | What it keeps invariant, or decides | What it cannot express |
 |---|---|---|
+| Belief revision, model editing, continual learning | beliefs or knowledge: change what the evidence or the edit requires, and nothing else | who may change them |
+| Value stability, alignment | the system's own values and goals, held inside it | anything that must survive an arbitrary change to the system |
 | Instruction hierarchy (system above user above tool) | whose instruction wins, by rank | rights over different rules that are not nested; it grades scope capture correct |
-| Authorization benchmarks and access control | may this agent take this action | who may change the rules and facts the agent goes by |
+| Authorization benchmarks and access control | whether this agent may take this action | who may change the rules and facts the agent goes by |
 | Identity and signed action receipts | who acted, and what happened | whether whoever directed or approved it had the right to |
-| **contradish** | **who may change what the agent follows, and did they** | |
+| **contradish** | **who may change what, through every change to the system, kept outside it** | |
 
 The closest work, what is prior and what is new: [POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md).
 
@@ -134,10 +169,10 @@ The closest work, what is prior and what is new: [POSITIONING.md](https://github
 
 ## The lab
 
-contradish grew out of a wider research program: a consistency benchmark (CAI-Bench), agent memory, compression and
-handoffs, the standing envelope for MCP, and the theory behind them. That work continues in the lab and is not part
-of contradish's product promise: [the lab](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md),
-`contradish lab`.
+contradish grew out of a wider research program. Work that does not answer the question above (the CAI-Bench
+consistency benchmark, machine output as hearsay, contradiction in bits, AP2 mandate checks and other instruments)
+continues in the lab and is not part of contradish's product promise:
+[the lab](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md), `contradish lab`.
 
 ## License, name and credit
 

@@ -1,11 +1,15 @@
 # The lab
 
-contradish is one thing: a record of **who may change what an AI agent follows**, the check against it, and receipts
-anyone can verify ([README.md](https://github.com/michelejoseph/contradish/blob/main/README.md),
-[POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)). It grew out of a wider
-research program, and everything else that program built is kept here. Lab work is maintained and citable, but it is
-not part of contradish's product promise: it may change between releases, and [STABILITY.md](STABILITY.md) covers only
-what it lists. From the command line: `contradish lab`.
+contradish asks one question: **what must stay the same when an AI system changes itself?** Its answer is who may
+change what, kept in a record outside the system and checked on every change, from outside (messages, requests, pull
+requests) and from inside (memory, compaction, handoffs, a change of model). Those parts are contradish proper:
+standing declarations, scope capture and the regrade, receipts and agent-check, retention, the memory certifier,
+compaction, carry and survival ([README.md](https://github.com/michelejoseph/contradish/blob/main/README.md),
+[POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)).
+
+Everything else the research program built is the lab, listed below with the rest of the archive. Lab work is
+maintained and citable, but it is not part of contradish's product promise: it may change between releases, and
+[STABILITY.md](STABILITY.md) covers only what it lists. From the command line: `contradish lab`.
 
 ## One question
 

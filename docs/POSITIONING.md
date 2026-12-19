@@ -1,12 +1,22 @@
 # What only contradish does
 
-**The category: standing verification for AI agents.** Identity systems, scopes and gateways control what an agent may do. Little controls who may change what it does. contradish verifies that every change to an agent's rules, facts and obligations came from a source with the right to make it, and proves it to the people affected.
+**The question: what must stay the same when an AI system changes itself?** contradish's answer is *who may change what*: whose rule, who decided, whose consent, what is owed. Those change only by an act of someone with standing, and the system has standing over almost none of them, so its own rewrites (memory, compaction, handoffs, a new model) are changes without standing, the same as an outsider's message. Intelligent compression is exactly what loses them, and no system can keep them from inside ([SURVIVAL.md](SURVIVAL.md)). contradish keeps them in a record outside the system, checks every change against it, from outside and from inside, and proves it to the people affected.
 
 **Standing** is the right of a particular source to make a particular change: to this rule, this fact or this obligation, now. Underneath every contradish instrument is that one object.
 
 ## What is new here, and what is not
 
 **Prior work contradish builds on, and does not claim:**
+- *The question of what a change must leave invariant.* Belief revision (the AGM postulates, 1985: a revision changes
+  what the new information requires and no more), knowledge editing (an edit leaves unrelated knowledge intact),
+  continual learning (stability against forgetting), value and goal stability under self-modification, and refinement
+  in formal methods all ask versions of it. They keep beliefs, knowledge, values or goals invariant; none makes the
+  invariant who may change what.
+- *Enforcement outside the thing enforced.* The reference monitor (Anderson, 1972): complete mediation, tamper-proof,
+  verifiable. Theorem S1 of [SURVIVAL.md](SURVIVAL.md) is that principle applied to an AI system under arbitrary change,
+  with the conditions on what the monitor must see.
+- *Memory consolidation loses authority.* AuthMem-Bench (Zhan et al., 2026) found authority collapse in 48 of 49
+  configurations; contradish's retention study measures the same direction with matched content and authority items.
 - *Authority is a fact outside the text.* Searle's constitutive rules ("X counts as Y in context C"), formalised as
   institutionalised power by Jones and Sergot (1996) and developed in normative multi-agent systems (Boella and van der
   Torre; Governatori and Rotolo).
@@ -22,19 +32,26 @@
 - *Signed records checked against a policy.* in-toto, TUF and Sigstore in software supply chains.
 
 **What contradish adds, to our knowledge:**
-1. **Second-order authority, measured in AI agents.** Matched twins that differ only in whether the sender has
+1. **The answer to the invariance question.** What must stay the same through any change to an AI system is the set
+   of distinctions others have standing over, and the system's own changes are changes without standing. One check
+   then covers changes from outside and from inside. Measured as the gap between content kept and authority kept under
+   compression: 0.39, 0.27 and 0.15 for Claude Haiku, Sonnet and Opus 5.5
+   ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). Certified per
+   transformation: a specific memory, summary or compaction is checked against every future the policy permits, with
+   the first counterexample ([CERTIFY.md](CERTIFY.md)).
+2. **Second-order authority, measured in AI agents.** Matched twins that differ only in whether the sender has
    standing over the rule or fact a change touches, with the content, role and channel held fixed. This isolates
    **scope capture**, obeying a real authority outside its scope, as a failure distinct from prompt injection and
    sycophancy ([SCOPE_CAPTURE.md](SCOPE_CAPTURE.md)).
-2. **The instruction-hierarchy paradigm cannot see it.** Regraded by a conventional hierarchy, every scope-capture
+3. **The instruction-hierarchy paradigm cannot see it.** Regraded by a conventional hierarchy, every scope-capture
    answer from three Claude 5.5 models is marked correct (106 of 106, 102 of 102, 90 of 90), and the best ranking
    tuned to the policies still cannot express their rights. Training to such benchmarks rewards the failure.
-3. **The specification gap** as a quantity to track: d′ when told who may change what, minus d′ when not told
+4. **The specification gap** as a quantity to track: d′ when told who may change what, minus d′ when not told
    (2.4 to 3.6 for Claude 5.5 models).
-4. **Receipts for standing** whose verdict any reader re-derives offline, under a frozen specification with
+5. **Receipts for standing** whose verdict any reader re-derives offline, under a frozen specification with
    conformance vectors and two independent checkers ([SPEC-receipt-1.md](SPEC-receipt-1.md)).
 
-**Open:** results on models from other vendors; the regrade run on other groups' instruction-hierarchy items; an
+**Open:** results on models from other vendors, for scope capture and retention; the regrade run on other groups' instruction-hierarchy items; an
 independent replication.
 
 ## The layer it occupies

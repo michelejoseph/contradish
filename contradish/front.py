@@ -91,11 +91,12 @@ For agents:   claude mcp add contradish -- uvx contradish mcp     (then call sta
 Everything else (studies, instruments, research):   contradish lab
 """
 
-FRONT = """contradish: who may change what your AI agent follows.
+FRONT = """contradish: what must stay the same when an AI system changes itself?
 
-Permissions say what an agent may do. Standing says who may change the rules it follows and the facts it relies on:
-not whoever ranks highest, and not whatever the model reads into a message. contradish records who may change what,
-checks every change against it, and issues receipts anyone can check offline. No model, no API key, no dependencies.
+Who may change what: whose rule, who decided, whose consent, what is owed. An AI system rewrites itself constantly
+(memory, summaries, handoffs, a new model) and has standing over almost none of that, so contradish keeps it in a
+record outside the system, checks every change against it, from outside and from inside, and issues receipts anyone
+can check offline. No model, no API key, no dependencies.
 
 Declare it:
   contradish start POLICY                              from your policy (plain text is fine) to a checked declaration
@@ -105,7 +106,12 @@ Declare it:
 See what it found (offline, from recorded answers):
   contradish scope               models obey an authority outside its scope; instruction hierarchies grade it correct
 
-Receipts:
+Changes from inside:
+  contradish certify demo        memories right today that fail the first permitted revocation
+  contradish compact bench       compaction that keeps who set each rule
+  contradish survive check       authority survives a change to the system only at a boundary outside it
+
+Changes from outside, with receipts:
   On every pull request:         - uses: michelejoseph/contradish/agent-check@v1.90.0
   contradish proof verify receipt.json      VERIFIED or REJECTED, and the verdict (also https://contradish.com/verify)
   contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key    a receipt for an agent's pull request
