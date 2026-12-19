@@ -91,33 +91,25 @@ For agents:   claude mcp add contradish -- uvx contradish mcp     (then call sta
 Everything else (studies, instruments, research):   contradish lab
 """
 
-FRONT = """contradish: proof your AI was allowed.
+FRONT = """contradish: who may change what your AI agent follows.
 
-A receipt for an AI agent's action: who had the right to permit it, whether one of them did, and when. Anyone can
-check it, offline, without trusting whoever issued it: the verdict is worked out again from the receipt's own contents.
-No model, no API key, no dependencies.
+Permissions say what an agent may do. Standing says who may change the rules it follows and the facts it relies on:
+not whoever ranks highest, and not whatever the model reads into a message. contradish records who may change what,
+checks every change against it, and issues receipts anyone can check offline. No model, no API key, no dependencies.
 
-  contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key    a receipt for an AI agent's pull request
-  contradish proof verify receipt.json                             VERIFIED or REJECTED, and the verdict
-  contradish proof page --out verify.html                          the verify page (also https://contradish.com/verify)
-  contradish proof keygen                                          a signing key
+Declare it:
+  contradish start POLICY                              from your policy (plain text is fine) to a checked declaration
+  contradish declare check WHO.json --policy POLICY    SOUND, OPEN or INVALID
+  contradish declare rank WHO.json --policy POLICY     could a ranking express it? if not, the two sources that prove it
 
-On every pull request, with a receipt each time:   - uses: michelejoseph/contradish/agent-check@v1.90.0
-What the sealed index already recorded about a repository:   contradish agent-check history --repo OWNER/NAME
+See what it found (offline, from recorded answers):
+  contradish scope               models obey an authority outside its scope; instruction hierarchies grade it correct
 
-It verifies other systems' records of permission too, without trusting them:
-  contradish ap2 check --open OPEN --closed CLOSED --user-key USER.jwk   an AP2 payment mandate (FIDO): was this
-                                                                         payment within what the account holder signed?
+Receipts:
+  On every pull request:         - uses: michelejoseph/contradish/agent-check@v1.90.0
+  contradish proof verify receipt.json      VERIFIED or REJECTED, and the verdict (also https://contradish.com/verify)
+  contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key    a receipt for an agent's pull request
 
-Also:
-  contradish allowed demo        for people: which of your AI's actions in your own accounts no grant of yours covers
-  contradish ask demo            for companies: ask only the person entitled to decide, and only when it matters
-  contradish start POLICY        from your own policy to receipts for decisions about people
-  contradish lint POLICY         every contradiction between your rules, each with an example
-  contradish receipt open|close  a standing receipt for one decision about one person
-  contradish verify FILE...      check any proof contradish wrote, with an independent checker
-  contradish ci [DIR]            the same checks on every pull request (no model, no network)
-
-Every other command (about 40):   contradish --all       Studies and research:   contradish lab
-For agents:   claude mcp add contradish -- uvx contradish mcp
+In an agent:   claude mcp add contradish -- uvx contradish mcp        In CI:   contradish ci [DIR]
+Every command:   contradish --all          The research lab:   contradish lab
 """

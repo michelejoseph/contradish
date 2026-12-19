@@ -2,7 +2,7 @@
  "format": "contradish.capabilities/1",
  "name": "contradish",
  "version": "1.90.0",
- "summary": "Proof your AI was allowed: checks whether whoever asked an AI agent to act, approved what it did or granted it authority had the right to, outside the model, with certificates anyone can re-check; including across compression (summaries, handoffs, memory). Deterministic: no judge model.",
+ "summary": "Who may change what an AI agent follows: checks every change to its rules and facts against a record of standing (which source may change what), outside the model, with certificates and receipts anyone can re-check. Deterministic: no judge model.",
  "repository": "https://github.com/michelejoseph/contradish",
  "license": "Apache-2.0",
  "install": "pip install contradish",

@@ -526,7 +526,7 @@ def test_main_bare_no_args_shows_the_front_door_even_with_an_api_key(monkeypatch
         cli.main()
     assert exc_info.value.code == 0
     out = capsys.readouterr().out
-    assert "contradish lint POLICY" in out and "contradish lab" in out
+    assert "contradish declare check" in out and "contradish lab" in out
 
 
 def test_main_bare_no_args_without_api_key_prints_help_and_exits_zero(monkeypatch, capsys):

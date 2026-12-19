@@ -2,7 +2,7 @@
   "name": "contradish",
   "displayName": "contradish",
   "version": "1.90.0",
-  "description": "Proof your AI was allowed. Decide whether an AI agent should act or ask, and whom: act when no answer from those with the right to decide would change it, otherwise ask only the questions that matter, of the right people. Also test and enforce whether an agent follows changes only from those with the right to make them (prompt injection, pressure, memory poisoning). Exact answers from your own policy, no AI judge. Adds the contradish MCP server and four skills.",
+  "description": "Who may change what an AI agent follows. Check changes against a record of standing (which source may change which rule or fact), decide whether an agent should act or ask, and whom, and verify receipts offline. No AI judge.",
   "author": {
     "name": "Michele Joseph",
     "url": "https://github.com/michelejoseph"

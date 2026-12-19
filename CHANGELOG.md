@@ -6,6 +6,17 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **One thesis on the front:** contradish is now presented as what only it does: a record of **who may change what an
+  AI agent follows** (standing), the check against it, and receipts. README, `contradish` with no arguments, llms.txt,
+  AGENTS.md and every package and registry description lead with it. README states the four results behind it, scope
+  capture, the regrade (instruction hierarchies grade every scope-capture answer correct), the specification gap and
+  the CODEOWNERS index, and says plainly that model results are on Anthropic models only.
+- docs/POSITIONING.md gains "What is new here, and what is not": the prior work contradish builds on and does not claim
+  (institutionalised power, normative positions, lattice access control, SudoBench and AuthorizationBench, supply-chain
+  attestations), what it adds, and what is still open. SudoBench and AuthorizationBench join the comparison table.
+- The research archive is now the lab (docs/ARCHIVE.md): maintained and citable, outside contradish's product
+  promise. Nothing was removed; every command still runs (`contradish --all`, `contradish lab`).
+
 - **Fixed** (agent-check gave a wrong or missing flag in three cases; each now has a test):
   - A merged agent pull request approved only by someone who is not an owner, and merged by someone who is not an
     owner either, was reported "No problem found" while the receipt it linked to said "not allowed". The status is

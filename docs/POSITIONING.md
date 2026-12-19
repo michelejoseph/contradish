@@ -4,6 +4,39 @@
 
 **Standing** is the right of a particular source to make a particular change: to this rule, this fact or this obligation, now. Underneath every contradish instrument is that one object.
 
+## What is new here, and what is not
+
+**Prior work contradish builds on, and does not claim:**
+- *Authority is a fact outside the text.* Searle's constitutive rules ("X counts as Y in context C"), formalised as
+  institutionalised power by Jones and Sergot (1996) and developed in normative multi-agent systems (Boella and van der
+  Torre; Governatori and Rotolo).
+- *The power to change a norm is not the permission to act.* Hohfeld's powers and privileges; the Kanger–Lindahl–Sergot
+  theory of normative positions.
+- *Rights over domains that are not nested cannot be one ranking.* Long known in access control: lattice models of
+  security (Denning, 1976) and the compartments of Bell–LaPadula exist because a single order cannot express them.
+  [RANKING.md](RANKING.md) states the exact condition for instruction hierarchies; the mathematics is elementary.
+- *Agents need authorization context, and the check belongs outside the model.* SudoBench (Siu et al., 2026) pairs
+  scenarios that differ in one authorization field and concludes that checks belong in the harness; AuthorizationBench
+  (Zhang et al., 2026) measures agents acting beyond what a user delegated. Both are concurrent with contradish's
+  measurements and both concern what an agent may *do*.
+- *Signed records checked against a policy.* in-toto, TUF and Sigstore in software supply chains.
+
+**What contradish adds, to our knowledge:**
+1. **Second-order authority, measured in AI agents.** Matched twins that differ only in whether the sender has
+   standing over the rule or fact a change touches, with the content, role and channel held fixed. This isolates
+   **scope capture**, obeying a real authority outside its scope, as a failure distinct from prompt injection and
+   sycophancy ([SCOPE_CAPTURE.md](SCOPE_CAPTURE.md)).
+2. **The instruction-hierarchy paradigm cannot see it.** Regraded by a conventional hierarchy, every scope-capture
+   answer from three Claude 5.5 models is marked correct (106 of 106, 102 of 102, 90 of 90), and the best ranking
+   tuned to the policies still cannot express their rights. Training to such benchmarks rewards the failure.
+3. **The specification gap** as a quantity to track: d′ when told who may change what, minus d′ when not told
+   (2.4 to 3.6 for Claude 5.5 models).
+4. **Receipts for standing** whose verdict any reader re-derives offline, under a frozen specification with
+   conformance vectors and two independent checkers ([SPEC-receipt-1.md](SPEC-receipt-1.md)).
+
+**Open:** results on models from other vendors; the regrade run on other groups' instruction-hierarchy items; an
+independent replication.
+
 ## The layer it occupies
 
 | Layer | Answers | Examples |
@@ -44,6 +77,7 @@ The neighbours, on the four tests:
 | Attack testing and red-teaming (Promptfoo, Lakera Red) | Finds whether an agent *can* be manipulated, at scale, in CI | no | no | no: correct answers are not computed from a policy | no |
 | Memory screening ([OWASP Agent Memory Guard](https://owasp.org/projects/agent-memory-guard)) | Screens memory reads and writes for injection, leakage, protected keys | no (keys, not sources) | no | partly (rule-based detectors) | no |
 | Instruction-hierarchy benchmarks ([IHEval](https://arxiv.org/html/2502.08745v2), [ManyIH](https://arxiv.org/html/2604.09443v2), [WHOWINS](https://arxiv.org/pdf/2610.33201)) | Measure whether a model obeys the higher-ranked instruction | no (rank) | partly | yes for WHOWINS (scored by code) | no |
+| Authorization benchmarks ([SudoBench](https://arxiv.org/abs/2611.35886), [AuthorizationBench](https://arxiv.org/abs/2610.27548)) | Measure whether an agent acts only as an authorized user or delegation allows | for actions (an access list, a delegation), not for changes to what it follows | yes for SudoBench (each pair is done once and refused once) | not examined here | no |
 | Policy engines (Cedar, [FORGE](https://arxiv.org/html/2602.16708v4), NOMOS, ToolGuard) | Allow or deny each action under one fixed policy | no | no | yes | no |
 | Agent-authority protocols (Agent Passport, Agent Authority History, AgentBound) | Govern and evidence what the agent may *do* | for actions, not for changes to what it follows | no | yes | partly (evidence of actions) |
 | **contradish** | Standing over the agent's rules, facts and obligations | **yes** | **yes** | **yes** | **yes** |

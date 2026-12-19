@@ -21,7 +21,8 @@ def run(*args, cwd=None):
 def test_bare_command_is_the_front_door():
     r = run()
     assert r.returncode == 0
-    for c in ("start POLICY", "lint POLICY", "receipt open|close", "verify FILE", "ci [DIR]", "--all", "lab"):
+    for c in ("who may change what", "start POLICY", "declare check", "declare rank", "contradish scope",
+              "agent-check@", "proof verify", "ci [DIR]", "--all", "lab"):
         assert c in r.stdout
     every = run("--all")
     assert every.returncode == 0

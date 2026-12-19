@@ -1,6 +1,11 @@
-# The research archive
+# The lab
 
-Everything contradish has built and studied, kept in one place. The front page ([README.md](https://github.com/michelejoseph/contradish/blob/main/README.md)) leads with the two findings; this page is the rest, as it stood on 2026-12-17.
+contradish is one thing: a record of **who may change what an AI agent follows**, the check against it, and receipts
+anyone can verify ([README.md](https://github.com/michelejoseph/contradish/blob/main/README.md),
+[POSITIONING.md](https://github.com/michelejoseph/contradish/blob/main/docs/POSITIONING.md)). It grew out of a wider
+research program, and everything else that program built is kept here. Lab work is maintained and citable, but it is
+not part of contradish's product promise: it may change between releases, and [STABILITY.md](STABILITY.md) covers only
+what it lists. From the command line: `contradish lab`.
 
 ## One question
 

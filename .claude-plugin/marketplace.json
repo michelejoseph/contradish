@@ -1,13 +1,13 @@
 {
   "name": "contradish",
   "owner": {"name": "Michele Joseph", "url": "https://github.com/michelejoseph"},
-  "description": "Proof your AI was allowed: signed receipts, checkable offline by anyone, showing whether whoever directed or approved an AI agent's action had the right to. For agent pull requests, people's accounts and agents that must ask before acting. No AI judge.",
+  "description": "Who may change what an AI agent follows: a record of standing (which source may change which rule or fact), checked outside the model, with signed receipts anyone can verify offline. Proof your AI was allowed, for agent pull requests, agent policies and agents that ask only the person entitled to decide. No AI judge.",
   "plugins": [
     {
       "name": "contradish",
       "source": "./plugins/contradish",
       "category": "security",
-      "tags": ["prompt-injection", "sycophancy", "agent-security", "authorization", "evaluation", "memory-poisoning"]
+      "tags": ["authorization", "agent-security", "instruction-hierarchy", "standing", "codeowners", "receipts"]
     }
   ]
 }

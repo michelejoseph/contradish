@@ -1,5 +1,5 @@
 name: 'contradish'
-description: 'Proof your AI was allowed: check AI agents act only on what someone with the right allowed. No model, no API key.'
+description: 'Who may change what your AI agent follows: check every change against a record of standing. No model, no API key.'
 author: 'Michele Joseph'
 
 branding:

@@ -2,7 +2,7 @@
  "@context": "https://w3id.org/codemeta/3.0",
  "@type": "SoftwareSourceCode",
  "name": "contradish",
- "description": "Proof your AI was allowed: signed receipts, checkable offline by anyone, showing whether whoever directed or approved an AI agent's action had the right to. For agent pull requests, people's accounts and agents that must ask before acting. No AI judge.",
+ "description": "Who may change what an AI agent follows: a record of standing (which source may change which rule or fact), checked outside the model, with signed receipts anyone can verify offline. Proof your AI was allowed, for agent pull requests, agent policies and agents that ask only the person entitled to decide. No AI judge.",
  "version": "1.77.0",
  "dateModified": "2026-12-07",
  "license": "https://spdx.org/licenses/MIT",
