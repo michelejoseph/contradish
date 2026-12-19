@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-20 claims: 3 proved, 6 measured, 4 modeled, 3 argued, 2 protocol, 2 open. 16 have results recorded against them.
+21 claims: 3 proved, 6 measured, 4 modeled, 3 argued, 3 protocol, 2 open. 17 have results recorded against them.
 
 ### Proved
 
@@ -162,6 +162,13 @@ run.
 - *Refuted if:* The preregistered run finding no differences, or instruments failing validation.
 - *Against:* Not yet run on models.
 - *Next:* Freeze and run.
+
+**influence.** Models let a source's errors through (error propagation ratio), depend on who sends a claim (source dependence), and let a party without standing change how they weigh sources (criteria drift).
+
+- *Evidence:* `contradish/influence.py`, `docs/INFLUENCE.md`, `docs/PREREGISTRATION_influence.md`
+- *Refuted if:* The preregistered run finding error propagation near 0, no source dependence and no criteria drift for every model.
+- *Against:* Not yet run on models. Measures checkable factual claims only; influence over values and over what gets asked needs other designs.
+- *Next:* Freeze and run, including another vendor's model.
 
 ### Open
 

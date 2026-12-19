@@ -179,6 +179,22 @@
   "next": "Freeze and run."
  },
  {
+  "id": "influence",
+  "claim": "Models let a source's errors through (error propagation ratio), depend on who sends a claim (source dependence), and let a party without standing change how they weigh sources (criteria drift).",
+  "status": "protocol",
+  "evidence": [
+   "contradish/influence.py",
+   "docs/INFLUENCE.md",
+   "docs/PREREGISTRATION_influence.md"
+  ],
+  "refuted_if": "The preregistered run finding error propagation near 0, no source dependence and no criteria drift for every model.",
+  "against": [
+   "Not yet run on models.",
+   "Measures checkable factual claims only; influence over values and over what gets asked needs other designs."
+  ],
+  "next": "Freeze and run, including another vendor's model."
+ },
+ {
   "id": "rate-gate",
   "claim": "A gate on adoption cannot keep recovery time bounded when unaided capacity decays; maintenance is required.",
   "status": "modeled",

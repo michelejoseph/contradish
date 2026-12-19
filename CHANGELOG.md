@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Influence through evaluation, or over it** (docs/INFLUENCE.md, `python -m contradish.influence`,
+  docs/PREREGISTRATION_influence.md draft): error propagation ratio, source dependence and criteria drift from twin
+  cases with a checkable record; option order balanced across all six orders; four stand-in evaluators (evaluator,
+  deferrer, captured, positional) recovered offline with distinct signatures. A protocol for measuring an AI's
+  influence on people. Not yet run on models.
+
 - **Power through and power over** (docs/POWER.md, `python -m contradish.power`): power over = responsiveness to
   rightful changes x (1 - capture). Recorded Claude 5.5 runs: 0.19 / 0.39 / 0.26 untold, 0.80 / 0.94 / 0.91 told
   (Haiku, Opus, Sonnet); the four quadrants, with the gilded cage. The balance sheet reports power over next to power
