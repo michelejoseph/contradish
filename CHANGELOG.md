@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Delegation** (docs/DELEGATION.md, `python -m contradish.delegation`): delegating power versus delegating the means
+  of reclaiming it. Six means (revoke, refuse, verify, read, exit, deliberate) scored by their best path outside the
+  system; expertise disqualifies a path; unaided decision capacity is reported beside capability. A gate holds
+  delegations that would seal a means, or admits them as an added path with the unaided one kept. Demo: 85 / 0.25
+  without a gate, 62 / 1.00 holding, 85 / 1.00 adding instead of replacing.
+
 - **Correction capacity** (docs/CORRECTION.md, `python -m contradish.correction`): whether a system's environment can
   generate, communicate and enforce corrections it did not anticipate. Communicate and enforce from recorded runs give
   a ceiling (Claude 5.5: 0.24 / 0.38 / 0.49 untold; 0.42 / 0.64 / 0.75 told); on these aggregates it rises with
