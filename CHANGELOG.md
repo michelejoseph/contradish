@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Closed loops** (docs/CLOSED_LOOP.md, formal/closed_loop.py, `python -m contradish.closedloop`): when the current
+  understanding governs both access and revision, errors outside it are absorbing for every learning algorithm; an
+  independent path with reach corrects them; an independent selector suffices; a derived one does not. Z3: 5/5 results,
+  4/4 hypotheses necessary. Simulation: 44% persistent errors closed, 8% with a chance path; independent selectors
+  limited by reach and by converging on shared value. The developmental test (an open future, structurally).
+
 - **Independence over channels** (formal/authorship_invariant.py A9-A13, docs/AUTHORSHIP_INVARIANT.md): independence
   is keeping a channel the transformer does not control. Authorship survives any influence that leaves such a channel;
   it is lost with no choice ever set, by input monopoly or by persuasion tailored from a model of the person; a

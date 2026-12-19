@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-27 claims: 4 proved, 6 measured, 6 modeled, 6 argued, 3 protocol, 2 open. 23 have results recorded against them.
+29 claims: 5 proved, 6 measured, 7 modeled, 6 argued, 3 protocol, 2 open. 25 have results recorded against them.
 
 ### Proved
 
@@ -56,6 +56,13 @@ run.
 - *Refuted if:* A counterexample to the model; or evidence that the four conditions miss what authorship requires in real institutions.
 - *Against:* The four conditions are a proposal; the theorems hold for the abstract model, not by themselves for real institutions. Whether preserving them stays affordable as transformations grow more powerful is open.
 - *Next:* Independent challenge of the four conditions; contingency measured in a richer model.
+
+**closed-loop.** If an intelligence's current understanding governs both what information reaches it and how it is revised, errors outside what it finds relevant are absorbing for every learning algorithm; one independent path with reach keeps them correctable; selection by an independent party suffices; a selector derived from the understanding does not.
+
+- *Evidence:* `formal/closed_loop.py`, `docs/CLOSED_LOOP.md`
+- *Refuted if:* A counterexample to the model; or real learners whose relevance-gated access corrects errors outside their relevance without any independent path.
+- *Against:* The model abstracts information into items that either are or are not admitted; partial, noisy or indirect evidence is not modeled.
+- *Next:* Measure, for real systems and people, the share of inputs admitted by paths not gated by the current model.
 
 ### Measured
 
@@ -144,6 +151,13 @@ run.
 - *Refuted if:* Richer models or real cases where shaping choices does not separate sensitivity from contingency.
 - *Against:* A toy: six alternatives and simple majority; the gate's capability cost (66 to 28) is not offset by repairs in this model.
 - *Next:* A richer model with repairs; ways to estimate contingency for real institutions.
+
+**closed-loop-simulation.** Relevance-gated learners fail to correct errors after the world changes; a small chance path fixes most of it; independent selectors help only where their criteria reach, and their reach shrinks as they converge on a shared notion of value; derived selectors do not help.
+
+- *Evidence:* `contradish/closedloop.py`, `docs/CLOSED_LOOP.md`
+- *Refuted if:* Richer models where independent selectors with converging criteria keep full reach, or where gated learners self-correct.
+- *Against:* A toy with 20 regions and chosen parameters; independent selectors helped less than expected (34% and 28% persistent errors against 8% for chance).
+- *Next:* Selectors with deliberately different objectives, to test whether diversity of criteria restores reach.
 
 ### Argued
 
