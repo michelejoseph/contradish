@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The refutation register** (docs/REFUTATIONS.md, docs/claims.json, `python scripts/claims.py --check`): every claim,
+  its status, what would refute it, and the results already known against it (14 of 18), kept as visibly as the
+  support and checked against the repository. Linked from the README.
+- **Option value under shocks** (`python -m contradish.sovereignty shocks`): substitutive against enhancing design under
+  random outages with overhead charged. Renting wins at low disruption rates; with 10% overhead the enhancing design
+  wins over ten years above about 0.65 three-month outages a year. Recorded as a qualification of the compounding claim.
+
 - **Contingent and retained value** (docs/SOVEREIGNTY.md): total gain split into what exists only while the system
   stays and what stays after it leaves, with the retention ratio (retained / total gain) on the balance sheet and in
   the withdrawal test. Same delegations: replacing design −1.50, scaffolding design +0.53.

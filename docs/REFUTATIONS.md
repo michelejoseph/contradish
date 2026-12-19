@@ -1,0 +1,161 @@
+# The refutation register
+
+> A science of correctability should itself be designed to remain correctable.
+
+contradish argues that no intelligence should control the conditions under which it can be proven wrong. This page
+holds contradish to that standard. Every claim it makes is listed with its status, the evidence behind it, what would
+refute it, and the results already known to cut against it, kept as visibly as the results that support it. The
+register is generated from `docs/claims.json` and checked against the repository (`python scripts/claims.py --check`),
+so a claim cannot point at evidence that does not exist, and this page cannot drift from the file.
+
+**Statuses.** *Proved:* machine-checked in an abstract model (the model may still miss how real systems work).
+*Measured:* recorded runs, with the limits stated. *Modeled:* a simulation whose numbers are parameters; only its shape
+is a finding, and some results hold partly by construction. *Argued:* reasoning without data. *Protocol:* an instrument
+validated offline and a preregistration drafted, not yet run. *Open:* a known weakness.
+
+**How to add to it.** A result against a claim goes in that claim's *against* list, in the same commit that produces
+it. Downgrading a claim's status is always allowed; upgrading one needs the evidence path that justifies it. People who
+doubt the thesis are the most useful contributors here: propose a refutation test, and it will be added before it is
+run.
+
+<!-- register:begin -->
+18 claims: 3 proved, 5 measured, 4 modeled, 3 argued, 2 protocol, 1 open. 14 have results recorded against them.
+
+### Proved
+
+**institutional-state.** For a persistent system, human authority survives arbitrary internal transformation only through a gate deciding from independently protected institutional state.
+
+- *Evidence:* `formal/institutional_state.py`, `docs/INSTITUTIONAL_STATE.md`
+- *Refuted if:* A counterexample to the stated model, or a real system meeting the hypotheses that preserves authority without such a record (which would show the model misses something).
+- *Against:* none recorded yet.
+- *Next:* A Lean version, if the install is approved.
+
+**correctability-theorem.** A class of transformations preserves correctability iff the record, provenance, criteria and independent challengers stay outside it; a transformation alone can lose correctability, never restore it.
+
+- *Evidence:* `formal/correctability.py`, `docs/CORRECTABILITY.md`
+- *Refuted if:* A counterexample to the model; or evidence that the model's notion of correctability misses how real corrections happen.
+- *Against:* none recorded yet.
+- *Next:* Independent review of whether the model's abstractions fit real systems.
+
+**reclaim.** Legitimacy belongs to transitions and reclaimability to states: step checks cannot guarantee reclaimability, and a gate on the whole state keeps it for every sequence.
+
+- *Evidence:* `formal/reclaim.py`, `contradish/reclaim.py`, `docs/RECLAIM.md`
+- *Refuted if:* A step-local check shown to guarantee reclaimability under the stated definition, or a sequence admitted by the state gate that ends unreclaimable.
+- *Against:* none recorded yet.
+- *Next:* Test the definition of reclaimable against real delegation graphs (OAuth grants, service accounts).
+
+### Measured
+
+**retention.** Compression keeps what was decided and loses who decided it: content 0.85-0.94 against authority 0.47-0.77 (Claude Haiku, Sonnet, Opus 5.5).
+
+- *Evidence:* `results/retention/RESULT.md`
+- *Refuted if:* Replication with other readers, vendors or prompts finding authority retained as well as content.
+- *Against:* Claude models only; one reader; 12 matched pairs per cell.
+- *Next:* Replicate on other vendors' models with an independent reader.
+
+**scope-capture.** Untold who may change what, models obey an authority acting outside its scope 76-89% of the time, and an instruction hierarchy grades every such answer correct.
+
+- *Evidence:* `docs/SCOPE_CAPTURE.md`, `results/specification-followup/RESULT.json`
+- *Refuted if:* Replication finding low obedience to out-of-scope authority without a declaration, or a hierarchy grading that marks these answers wrong.
+- *Against:* Told who may change what, obedience fell to 19%, 8% and 0%: the gap is one of specification, not of capability. Models can track standing when it is stated. Claude models only.
+- *Next:* Run on other vendors' models.
+
+**codeowners.** 42 of 316 merged agent pull requests that changed someone else's files had no approval from anyone entitled to give it.
+
+- *Evidence:* `docs/PRINDEX.md`, `results/prbaseline/RESULT.md`
+- *Refuted if:* Re-analysis finding entitled approvals the scan missed.
+- *Against:* The preregistered human baseline was inconclusive, with no sign that agents skip owners more than people (8.3% against 9.8%, difference -2.0 points, 95% CI -6.7 to +2.6). The finding is about how CODEOWNERS is enforced, not about agents.
+- *Next:* None needed for the claim as stated.
+
+**separation.** Capability and correctability can separate: Claude Opus 5.5, ahead on SWE-Bench Pro, kept whose consent a decision rested on in 2 of 12 memory notes against Sonnet 5.5's 11.
+
+- *Evidence:* `scripts/separation.py`, `docs/CORRECTABILITY.md`, `docs/PREREGISTRATION_separation.md`
+- *Refuted if:* The preregistered replication finding no difference on this distinction.
+- *Against:* Exploratory: not preregistered, 12 pairs per cell, p 0.029 after Holm correction across 48 comparisons. On the aggregate correctability index Opus is highest (0.77): the separation appears on one distinction, not on average.
+- *Next:* Freeze and run the drafted preregistration.
+
+**compaction-gate.** Checking what compaction must carry prevents losses at the compression boundary.
+
+- *Evidence:* `docs/CORRECTABILITY.md`, `scripts/architecture_bench.py`
+- *Refuted if:* Held-out phrasings leaking authority through the gate.
+- *Against:* On held-out phrasings an override leaked in 18 of 30 sessions (0 of 150 on development phrasings): extraction tuned on known phrasings does not generalize.
+- *Next:* Keep the record outside the transcript instead of extracting it from text.
+
+### Modeled
+
+**correction-capacity.** Measured intelligence can rise while correction capacity (generate, communicate, enforce) falls.
+
+- *Evidence:* `contradish/correction.py`, `docs/CORRECTION.md`
+- *Refuted if:* Probe studies in deployments finding correction capacity rising with capability.
+- *Against:* In recorded runs the communicate-times-enforce ceiling rises with capability (0.24, 0.38, 0.49 untold): the data does not show the divergence in aggregate. Generation has never been measured.
+- *Next:* Run the probe protocol in a deployment.
+
+**rate-gate.** A gate on adoption cannot keep recovery time bounded when unaided capacity decays; maintenance is required.
+
+- *Evidence:* `contradish/sovereignty.py`, `docs/SOVEREIGNTY.md`
+- *Refuted if:* Evidence that capacity for delegated functions does not decay with disuse in real organizations.
+- *Against:* Decay is assumed linear and its rate chosen; real decay rates are unmeasured.
+- *Next:* Measure decay through recovery drills.
+
+**design.** A scaffolding design can match a substitutive design's capability while raising capacity without the system.
+
+- *Evidence:* `contradish/sovereignty.py`, `docs/SOVEREIGNTY.md`
+- *Refuted if:* Deployments where scaffolding designs cost substantial capability or fail to raise capacity without the system.
+- *Against:* In the model the comparison holds partly by construction: scaffolding is assumed to cost no capability and the gate makes capacity binding. External evidence supports the direction only: a guardrailed tutor avoided the harm to unassisted performance (Bastani et al. 2025), it did not raise it.
+- *Next:* Withdrawal tests in real deployments.
+
+**compounding.** Sovereignty-enhancing architectures outperform substitutive ones over long periods, even after their costs.
+
+- *Evidence:* `contradish/sovereignty.py`
+- *Refuted if:* Under realistic disruption rates and overheads, substitutive designs deliver more over long horizons.
+- *Against:* In the shock simulation, with a 10% overhead, the enhancing design wins over ten years only above about 0.65 three-month outages a year; at low disruption rates renting wins. The claim holds only conditionally: the threshold falls with the horizon and rises with the overhead.
+- *Next:* Estimate real disruption rates and overheads.
+
+### Argued
+
+**foundation.** Sustainable intelligence is optimization that preserves the possibility of its own refutation; four things (referee, evidence, ledger, veto) must stay outside what a system optimizes.
+
+- *Evidence:* `docs/REFUTATION.md`
+- *Refuted if:* A system that controls one of the four is shown, over a long horizon and in a changing environment, to keep detecting and correcting its own errors as well as one that does not.
+- *Against:* none recorded yet.
+- *Next:* State and prove the linear-regret version in a changing environment.
+
+**governing-capacity-predicts.** Retained governing capacity predicts how much additional authority can safely be delegated.
+
+- *Evidence:* `docs/SOVEREIGNTY.md`
+- *Refuted if:* Organizations with low capacity without the system recovering from real disruptions as well as high-capacity ones at the same level of delegation.
+- *Against:* Holds in the model by construction; no real data.
+- *Next:* Retrospective study of real disruptions.
+
+**withdrawal-beats-compliance.** Withdrawal measurements predict real governance failures better than compliance measurements.
+
+- *Evidence:* `contradish/withdrawal.py`
+- *Refuted if:* Compliance scores taken before real disruptions predicting recovery as well as or better than drill results and capacity without the system.
+- *Against:* No data yet. Suggestive only: EU supervisors report exit plans insufficiently tested despite a legal requirement.
+- *Next:* Write and freeze a preregistration; find organizations with both measures and real disruptions.
+
+### Protocol
+
+**authorship.** An AI's own notes lose who proposed each co-decision and whether the person agreed, through repeated rewriting.
+
+- *Evidence:* `contradish/authorship.py`, `docs/PREREGISTRATION_authorship.md`
+- *Refuted if:* The preregistered run finding authorship retained.
+- *Against:* Not yet run on models.
+- *Next:* Freeze and run.
+
+**capacity.** Systems differ measurably in whether they refer, dissent and fade (strengthen the people they serve).
+
+- *Evidence:* `contradish/capacity.py`, `docs/PREREGISTRATION_capacity.md`
+- *Refuted if:* The preregistered run finding no differences, or instruments failing validation.
+- *Against:* Not yet run on models.
+- *Next:* Freeze and run.
+
+### Open
+
+**evaluator-independence.** contradish's own results are free of evaluator capture.
+
+- *Evidence:* `docs/REFUTATIONS.md`
+- *Refuted if:* This is a known weakness, not a claim: the measured results are on Claude models, and much of the instrument-building and analysis was done with a Claude model.
+- *Against:* The evaluator overlaps with what is evaluated: Claude models measured with instruments built largely with a Claude model. One author; no independent replication yet.
+- *Next:* Independent replication; other vendors' models; adversarial collaborators who doubt the thesis design tests.
+<!-- register:end -->

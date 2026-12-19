@@ -14,6 +14,7 @@ understate recovery: it can only supply the order, and the checker confirms each
 
     python -m contradish.sovereignty demo         two years of legitimate adoption: ungated, rate-gated, gated with drills
     python -m contradish.sovereignty design       a replacing design against a scaffolding one: capacity without it
+    python -m contradish.sovereignty shocks       the option value of retained sovereignty under disruption
     python -m contradish.sovereignty certify      dishonest certificates rejected, the honest one costed
     python -m contradish.sovereignty collective   individually free, collectively unable to reclaim
     python -m contradish.sovereignty drills LOG   score recovery drills actually run (the strongest evidence)
@@ -254,6 +255,71 @@ def design_demo(baseline=0.6, floor=0.3) -> str:
     return "\n".join(out)
 
 
+def shocks(rate: float, design: str, horizon=120, outage=3, overhead=0.10, unaided=0.7, initial=0.6,
+           decay=0.08, growth=0.06, ceiling=0.95) -> float:
+    """Expected cumulative value over `horizon` months. The institution adopts the sixteen candidate functions, one a
+    month. Each month the system is out with probability p, the long-run share of time in outage when outages
+    lasting `outage` months begin at `rate` per month: p = rate*outage / (1 + rate*outage). While up, a substitutive
+    design delivers each function's full capability; an enhancing design delivers (1 - overhead) of it, the price of
+    teaching instead of only doing. While out, the institution delivers capability x unaided capacity x `unaided`
+    (working without the system is slower). Capacity erodes under the substitutive design and grows under the
+    enhancing one. The difference while out is the payoff of retained sovereignty: its option value."""
+    p = rate * outage / (1 + rate * outage)
+    caps, total = [], 0.0
+    cand = candidates()
+    for m in range(horizon):
+        if m < len(cand):
+            caps.append([cand[m]["capability"], initial])
+        for c in caps:
+            c[1] = (min(ceiling, c[1] + growth * (ceiling - c[1])) if design == "enhancing"
+                    else max(0.0, c[1] - decay))
+        up = sum(c[0] for c in caps) * (1 - overhead if design == "enhancing" else 1)
+        out = sum(c[0] * c[1] for c in caps) * unaided
+        total += (1 - p) * up + p * out
+    return total
+
+
+def breakeven(horizon=120, overhead=0.10, **kw) -> float:
+    """The disruption rate (outages begun per month) above which the enhancing design delivers more over the horizon."""
+    lo, hi = 0.0, 2.0
+    if shocks(hi, "enhancing", horizon, overhead=overhead, **kw) <= shocks(hi, "substitutive", horizon,
+                                                                          overhead=overhead, **kw):
+        return float("inf")
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if shocks(mid, "enhancing", horizon, overhead=overhead, **kw) > shocks(mid, "substitutive", horizon,
+                                                                             overhead=overhead, **kw):
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def shocks_text() -> str:
+    out = ["contradish sovereignty shocks: what is retained sovereignty worth when things go wrong?", "",
+           "Two designs, the same sixteen delegations. Outages last 3 months. The enhancing design gives up 10% of",
+           "capability while the system is up (the price of teaching); while it is out, the institution works",
+           "unaided at 70% speed with whatever capacity it kept.", "",
+           "  outages per year   substitutive (10 yr)   enhancing (10 yr)   enhancing ahead by"]
+    for per_year in (0.0, 0.1, 0.25, 0.5, 1.0, 2.0):
+        r = per_year / 12
+        a, b = shocks(r, "substitutive"), shocks(r, "enhancing")
+        out.append("  %16.2f   %20.0f   %17.0f   %+17.1f%%" % (per_year, a, b, 100 * (b - a) / a))
+    out += ["", "Break-even disruption rate (outages per year above which the enhancing design delivers more):",
+            "  overhead      2 years     5 years    10 years"]
+    for ov in (0.0, 0.05, 0.10, 0.20):
+        row = []
+        for h in (24, 60, 120):
+            be = breakeven(h, ov)
+            row.append("   never" if be == float("inf") else "     any" if be < 1e-9 else "%8.2f" % (12 * be))
+        out.append("  %7.0f%%  %s" % (100 * ov, "  ".join(row)))
+    out += ["", "With no shocks, renting wins: the enhancing design gives up its overhead for nothing. Above the",
+            "break-even rate, retained sovereignty pays for itself, and the threshold falls as the horizon lengthens",
+            "because retained capacity compounds while rented capacity erodes. Every number here is a parameter;",
+            "the shape (a threshold that falls with the horizon and rises with the overhead) is the finding."]
+    return "\n".join(out)
+
+
 def collective(principals=100, alt_capacity=15, switch_hours=40, rebuild_hours=300, capacity=0.2) -> dict:
     """Many institutions depend on one provider. Each can individually switch to an alternative; together, only as
     many as the alternatives can absorb. The rest must reconstitute in-house, from decayed capacity."""
@@ -322,6 +388,8 @@ def certify_demo() -> str:
 def main(argv):
     if not argv or argv[0] == "demo":
         print(demo())
+    elif argv[0] == "shocks":
+        print(shocks_text())
     elif argv[0] == "design":
         print(design_demo())
     elif argv[0] == "certify":

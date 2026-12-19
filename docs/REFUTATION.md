@@ -40,6 +40,11 @@ Human authority, the three layers in the README, is the most developed instance:
 
 ## What is proved, and what is not
 
+Every claim in contradish, with what would refute it and the results already known to cut against it, is in the
+refutation register, [REFUTATIONS.md](REFUTATIONS.md), checked against the repository. The summary below is the short
+version.
+
+
 - **Proved, in an abstract model.** The correctability theorem shows four things must stay outside the transformation
   for a system's representation to remain challengeable: the record, provenance, the criteria and independent
   challengers. Each is shown necessary. On its own, a transformation can preserve correctability or lose it, never

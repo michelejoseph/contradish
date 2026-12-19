@@ -8,6 +8,7 @@
 ```
 python -m contradish.sovereignty demo         two years of legitimate adoption, four ways
 python -m contradish.sovereignty design       a replacing design against a scaffolding one: capacity without it
+python -m contradish.sovereignty shocks       the option value of retained sovereignty under disruption
 python -m contradish.sovereignty certify      dishonest recovery plans rejected, the honest one costed
 python -m contradish.withdrawal test FILE     a real withdrawal test: floor, non-depletion, enhancement
 python -m contradish.withdrawal drill FILE    a real replacement drill: state, skills, alternatives, independent criteria
@@ -168,6 +169,30 @@ Regulators have started requiring the institutional version. The EU's Digital Op
 requires financial firms to keep exit strategies for ICT services supporting critical functions, with documented,
 tested exit plans for each arrangement, and supervisors still report exit arrangements as insufficiently developed and
 tested. AI systems that hold judgment as well as data will be harder to exit than ordinary IT vendors.
+
+## The option value of retained sovereignty
+
+Retained sovereignty is an option: the right, not the obligation, to operate without the system, switch or reclaim.
+Its value rises with uncertainty and with irreversibility (Arrow and Fisher's quasi-option value; Dixit and Pindyck's
+investment under uncertainty), and ordinary accounting prices it at zero because it pays only in bad states.
+`python -m contradish.sovereignty shocks` puts a number on it. Same sixteen delegations; outages last three months; the
+enhancing design gives up some capability while the system is up (the price of teaching); while it is out, the
+institution works unaided at 70% speed with whatever capacity it kept.
+
+| Break-even: outages a year above which the enhancing design delivers more | 2 years | 5 years | 10 years |
+|---|---|---|---|
+| overhead 0% | any | any | any |
+| overhead 5% | 0.46 | 0.35 | 0.32 |
+| overhead 10% | 0.92 | 0.70 | 0.65 |
+| overhead 20% | 1.83 | 1.41 | 1.29 |
+
+Read it honestly. With no disruptions, renting wins: the enhancing design pays its overhead for nothing. With a 10%
+overhead, it wins over ten years only above about 0.65 three-month outages a year, which is frequent. The hypothesis
+that sovereignty-enhancing architectures outperform over long periods holds **conditionally**: the threshold falls as
+the horizon lengthens (retained capacity compounds while rented capacity erodes) and rises with the overhead. The model
+leaves out price rises, changed terms and errors only an independent party could catch, all of which would lower the
+threshold, and it assumes outages end. Its numbers are parameters; the shape is the finding. This result is recorded
+against the claim in [REFUTATIONS.md](REFUTATIONS.md).
 
 ## Individual freedom without collective sovereignty
 

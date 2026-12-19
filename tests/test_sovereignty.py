@@ -66,3 +66,11 @@ def test_retained_and_contingent_value():
         assert abs(f["total_gain"] - (f["retained_value"] + f["contingent_value"])) < 0.15
     assert rep["retention_ratio"] == -1.5 and sca["retention_ratio"] == 0.53
     assert S.simulate()["final"]["retention_ratio"] is None              # no gain over in-house: ratio undefined
+
+
+def test_option_value_threshold_falls_with_horizon_and_rises_with_overhead():
+    assert S.shocks(0, "substitutive") > S.shocks(0, "enhancing")               # no shocks: renting wins
+    assert S.shocks(2 / 12, "enhancing") > S.shocks(2 / 12, "substitutive")     # frequent shocks: retaining wins
+    b = {(h, o): S.breakeven(h, o) for h in (24, 120) for o in (0.05, 0.10)}
+    assert b[(120, 0.10)] < b[(24, 0.10)] and b[(120, 0.05)] < b[(120, 0.10)]
+    assert round(12 * b[(120, 0.10)], 2) == 0.65
