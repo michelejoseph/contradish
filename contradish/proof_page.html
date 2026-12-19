@@ -45,10 +45,53 @@
 <script>
 "use strict";
 const SCHEMA = "contradish.receipt/1";
+const VERDICTS = ["allowed", "not allowed", "unsettled", "needs permission"];
+function byCodePoint(a, b) {   // member names sort by Unicode code point, not UTF-16 unit (docs/SPEC-receipt-1.md, 4)
+  const A = Array.from(a, c => c.codePointAt(0)), B = Array.from(b, c => c.codePointAt(0));
+  for (let i = 0; i < Math.min(A.length, B.length); i++) if (A[i] !== B[i]) return A[i] - B[i];
+  return A.length - B.length;
+}
 function canon(v) {
   if (v === null || typeof v !== "object") return JSON.stringify(v);
   if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
-  return "{" + Object.keys(v).sort().map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}";
+  return "{" + Object.keys(v).sort(byCodePoint).map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}";
+}
+const isObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+const isStr = x => typeof x === "string";
+const strs = x => Array.isArray(x) && x.every(isStr);
+const hexN = (x, n) => isStr(x) && x.length === n && /^[0-9a-f]*$/.test(x);
+function valuesOk(v) {
+  if (v === null) return true;
+  if (isStr(v)) return !/[\uD800-\uDFFF]/.test(v.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, ""));
+  if (Array.isArray(v)) return v.every(valuesOk);
+  if (isObj(v)) return Object.keys(v).every(k => valuesOk(k) && valuesOk(v[k]));
+  return false;
+}
+function shape(rc) {
+  if (!valuesOk(rc)) return ["The receipt holds a number, a boolean or text that is not valid Unicode."];
+  const p = [], act = rc.action, auth = rc.authority, has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (!isObj(act)) p.push("action is missing");
+  else {
+    if (!(isStr(act.final_commit) && act.final_commit)) p.push("action.final_commit must be a non-empty string");
+    const c = has(act, "carried_out_by") ? act.carried_out_by : null;
+    if (!(c === null || (isStr(c) && c))) p.push("action.carried_out_by must be a non-empty string or null");
+    if (has(act, "actor") && !(act.actor === null || isStr(act.actor))) p.push("action.actor must be a string or null");
+  }
+  if (!isObj(auth)) p.push("authority is missing");
+  else {
+    if (!(Array.isArray(auth.groups) && auth.groups.every(g => isObj(g) && strs(g.entitled) && strs(g.things)))) p.push("authority.groups is malformed");
+    if (has(auth, "teams")) {
+      const t = auth.teams;
+      if (!(isObj(t) && Object.values(t).every(strs))) p.push("authority.teams is malformed");
+      else if (new Set(Object.keys(t).map(k => k.toLowerCase())).size !== Object.keys(t).length) p.push("authority.teams names a team twice");
+    }
+  }
+  if (has(rc, "permission") && !(Array.isArray(rc.permission) && rc.permission.every(a => isObj(a) && isStr(a.by) && a.by &&
+      (!has(a, "commit") || a.commit === null || isStr(a.commit))))) p.push("permission is malformed");
+  if (!(isObj(rc.issuer) && hexN(rc.issuer.public_key, 64))) p.push("issuer.public_key must be 64 lower-case hex digits");
+  if (!hexN(rc.signature, 128)) p.push("signature must be 128 lower-case hex digits");
+  if (!VERDICTS.includes(rc.verdict)) p.push("verdict is not one of the four");
+  return p;
 }
 const enc = s => new TextEncoder().encode(s);
 const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
@@ -76,7 +119,9 @@ function derive(rc) {
 }
 async function check(rc) {
   const out = [];
-  if (rc.schema !== SCHEMA) return { problems: ["This is not a contradish receipt."], rc };
+  if (!isObj(rc) || rc.schema !== SCHEMA) return { problems: ["This is not a contradish receipt."], rc };
+  const bad = shape(rc);
+  if (bad.length) return { problems: ["This receipt is malformed: " + bad.join("; ") + "."], rc };
   const body = {}; for (const k of Object.keys(rc)) if (k !== "signature" && k !== "digest") body[k] = rc[k];
   const bytes = enc(canon(body));
   const d = "sha256:" + hex(await crypto.subtle.digest("SHA-256", bytes));

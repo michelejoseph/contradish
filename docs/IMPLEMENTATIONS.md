@@ -14,7 +14,23 @@ node impl/js/transform.mjs < conformance/transform/05.json
 python conformance/run.py --impl-cmd "node impl/js/transform.mjs"      # all 12 vectors
 ```
 
-## How agreement is checked
+## Receipts (contradish.receipt/1)
+
+Receipts ([SPEC-receipt-1.md](SPEC-receipt-1.md)) have two checkers that share no code: `contradish/proof_receipt_check.py`
+(Python, standard library, runs alone beside `ed25519.py`) and the verify page (`contradish/proof_page.html`, browser
+JavaScript with WebCrypto Ed25519). Both pass all 49 vectors in `conformance/receipt-1.json`, and the page accepts every
+receipt the issuer emits (tests/test_receipt_conformance.py, which runs the page's own script in Node).
+
+```bash
+python conformance/run_receipt.py                             # the Python checker
+python conformance/run_receipt.py --page                      # the verify page
+python conformance/run_receipt.py --impl-cmd "YOUR-CHECKER"   # yours: one receipt on stdin, {"valid","verdict"} out
+```
+
+A checker written by someone other than contradish's maintainer, in any language, is the most useful contribution to
+this format: open an issue or a pull request adding it to this page once it passes the vectors.
+
+## How agreement is checked (memory-transform verdicts)
 
 Every push runs all of the following on Node 18 and Node 22 (the `javascript` job in `.github/workflows/test.yml`).
 

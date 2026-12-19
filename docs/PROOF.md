@@ -74,6 +74,9 @@ repositories keep CODEOWNERS without requiring owner review. That is exactly wha
 
 ## The format: contradish.receipt/1
 
+The normative definition, frozen with a compatibility promise and 49 conformance vectors, is
+[SPEC-receipt-1.md](SPEC-receipt-1.md). This section is a summary.
+
 ```json
 {
   "schema": "contradish.receipt/1",

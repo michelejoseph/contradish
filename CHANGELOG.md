@@ -6,6 +6,24 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The receipt format is frozen:** docs/SPEC-receipt-1.md specifies `contradish.receipt/1` (members, canonical form,
+  digest, signature, the verdict rule, how to check, what a receipt does not prove) with a compatibility promise: a
+  receipt valid today stays valid with the same verdict, and any change in meaning gets `contradish.receipt/2`.
+  `conformance/receipt-1.json` holds 49 vectors (every verdict, 23 ways to be invalid), run by
+  `conformance/run_receipt.py`, against any implementation with `--impl-cmd` and against the verify page's own script
+  with `--page`. Both checkers pass all of them; tests/test_receipt_conformance.py keeps it so.
+
+- **Fixed** (stricter, as STABILITY.md allows), found by the new vectors. No receipt contradish has issued is affected:
+  its issuer has always written these members with these types.
+  - The verify page accepted receipts the Python checker rejected: `permission` or `teams` set to null, a number or
+    boolean anywhere, upper-case hex, a missing `things`, an empty `carried_out_by` or approver name, two team names
+    differing only in case, and a null `final_commit`. The last let a signed "allowed" stand when an approval with no
+    commit matched an action with no commit. Both checkers now reject all of these.
+  - The verify page sorted member names by UTF-16 code unit, not by code point as the issuer signs, so it rejected
+    valid receipts with non-ASCII member names. It now sorts by code point.
+  - `proof_receipt_check.py` crashed on a receipt holding a lone surrogate escape (`"\udc00"`); it now rejects it. It
+    also accepted upper-case hex in `signature` and `issuer.public_key`; version 1 is lower-case only.
+
 - agent-check: the pull request comment links to its receipt ("check it in your browser"), opening the verify page
   with the receipt carried after `#`, which browsers do not send, so the page receives nothing; and it links the run's
   artifacts. The job summary offers a README badge for the repository's own agent-check status (docs/AGENT_CHECK.md).

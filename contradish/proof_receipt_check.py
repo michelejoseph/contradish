@@ -18,6 +18,8 @@ lists; a team whose members could not be read leaves its group unsettled.
     unsettled      a group is not permitted, and its team members could not be read or a bot other than the agent
                    carried out the action, so public data cannot say
     needs permission   (before the action is carried out) a group still lacks an entitled approval
+
+The format is frozen: docs/SPEC-receipt-1.md, conformance vectors in conformance/receipt-1.json.
 """
 import hashlib
 import importlib.util
@@ -26,6 +28,8 @@ import os
 import sys
 
 SCHEMA = "contradish.receipt/1"
+VERDICTS = ("allowed", "not allowed", "unsettled", "needs permission")
+HEXDIGITS = set("0123456789abcdef")
 
 
 def canon(obj):
@@ -38,6 +42,72 @@ def _ed25519():
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def _hex(x, n):
+    return isinstance(x, str) and len(x) == n and set(x) <= HEXDIGITS
+
+
+def _values_ok(v):
+    """Version 1 holds strings (valid Unicode), null, arrays and objects only: no numbers, no booleans."""
+    if v is None:
+        return True
+    if isinstance(v, str):
+        return not any(0xD800 <= ord(c) <= 0xDFFF for c in v)
+    if isinstance(v, list):
+        return all(_values_ok(x) for x in v)
+    if isinstance(v, dict):
+        return all(_values_ok(k) and _values_ok(x) for k, x in v.items())
+    return False
+
+
+def _strs(x):
+    return isinstance(x, list) and all(isinstance(i, str) for i in x)
+
+
+def shape(rc):
+    """What makes a receipt malformed (SPEC-receipt-1 section 3), before any signature is looked at."""
+    if not _values_ok(rc):
+        return ["the receipt holds a number, a boolean or text that is not valid Unicode, which version 1 does not allow"]
+    p = []
+    act, auth = rc.get("action"), rc.get("authority")
+    if not isinstance(act, dict):
+        p.append("action is missing or not an object")
+    else:
+        if not (isinstance(act.get("final_commit"), str) and act["final_commit"]):
+            p.append("action.final_commit must be a non-empty string")
+        cob = act.get("carried_out_by")
+        if not (cob is None or (isinstance(cob, str) and cob)):
+            p.append("action.carried_out_by must be a non-empty string or null")
+        if not (act.get("actor") is None or isinstance(act.get("actor"), str)):
+            p.append("action.actor must be a string or null")
+    if not isinstance(auth, dict):
+        p.append("authority is missing or not an object")
+    else:
+        gs = auth.get("groups")
+        if not (isinstance(gs, list) and all(isinstance(g, dict) and _strs(g.get("entitled")) and _strs(g.get("things"))
+                                             for g in gs)):
+            p.append("authority.groups must be a list of {entitled: [strings], things: [strings]}")
+        if "teams" in auth:
+            t = auth["teams"]
+            if not (isinstance(t, dict) and all(_strs(m) for m in t.values())):
+                p.append("authority.teams must be an object of team name to a list of members")
+            elif len({k.lower() for k in t}) != len(t):
+                p.append("authority.teams names the same team twice, differing only in case")
+    if "permission" in rc:
+        pm = rc["permission"]
+        if not (isinstance(pm, list) and all(isinstance(a, dict) and isinstance(a.get("by"), str) and a["by"]
+                                             and (a.get("commit") is None or isinstance(a.get("commit"), str))
+                                             for a in pm)):
+            p.append("permission must be a list of {by: non-empty string, commit: string or null}")
+    iss = rc.get("issuer")
+    if not (isinstance(iss, dict) and _hex(iss.get("public_key"), 64)):
+        p.append("issuer.public_key must be 64 lower-case hex digits")
+    if not _hex(rc.get("signature"), 128):
+        p.append("signature must be 128 lower-case hex digits")
+    if rc.get("verdict") not in VERDICTS:
+        p.append("verdict must be one of: " + ", ".join(VERDICTS))
+    return p
 
 
 def derive(rc):
@@ -74,9 +144,11 @@ def derive(rc):
 
 
 def check(rc):
-    problems = []
-    if rc.get("schema") != SCHEMA:
-        return ["not a contradish receipt (schema %r)" % rc.get("schema")]
+    if not isinstance(rc, dict) or rc.get("schema") != SCHEMA:
+        return ["not a contradish receipt (schema %r)" % (rc.get("schema") if isinstance(rc, dict) else None)]
+    problems = shape(rc)
+    if problems:
+        return problems
     body = {k: v for k, v in rc.items() if k not in ("signature", "digest")}
     if rc.get("digest") != "sha256:" + hashlib.sha256(canon(body)).hexdigest():
         problems.append("the digest does not match the receipt's contents")
@@ -95,18 +167,28 @@ def check(rc):
     return problems
 
 
+def check_text(text):
+    """Check a receipt given as UTF-8 JSON text (bytes or str). Returns the list of problems; empty means valid."""
+    try:
+        rc = json.loads(text.decode("utf-8") if isinstance(text, bytes) else text)
+    except (ValueError, UnicodeDecodeError) as e:
+        return ["not JSON (%s)" % e]
+    return check(rc)
+
+
 def main(argv):
     if len(argv) != 1:
         print(__doc__.strip())
         return 2
     try:
-        with open(argv[0]) as f:
-            rc = json.load(f)
-    except (OSError, ValueError) as e:
+        with open(argv[0], "rb") as f:
+            rc = json.loads(f.read().decode("utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError) as e:
         print("REJECTED  %s: cannot read a receipt (%s)" % (argv[0], e))
         return 1
     problems = check(rc)
-    act = rc.get("action", {})
+    rc = rc if isinstance(rc, dict) else {}
+    act = rc.get("action") if isinstance(rc.get("action"), dict) else {}
     print("%s  %s: %s" % ("VERIFIED" if not problems else "REJECTED", act.get("ref", "?"), rc.get("verdict")))
     for p in problems:
         print("  " + p)

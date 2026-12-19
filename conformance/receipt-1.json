@@ -1,0 +1,416 @@
+{
+ "schema": "contradish.conformance/1",
+ "spec": "docs/SPEC-receipt-1.md",
+ "key": {
+  "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+  "note": "a fixed test key; never use it for anything real"
+ },
+ "vectors": [
+  {
+   "name": "nobody entitled took part",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "an entitled person approved",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:58617d9b28af0689df5142f8a4bb9dd46086cd90e3640e25be61fb9a9064896a\", \"signature\": \"d5952d6cd11bd461ce31c72ec5ac50227d9ccd95baa0a4122502f6e135605356ad98257b761fcc2e3eb85e04aaf91ac455f90fcef016228bc660383599604606\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   }
+  },
+  {
+   "name": "an entitled person carried it out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"mossaka\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:3ac5ac7a6615ade7096490a67a7056d94349c847db963ee82623d02e75fada8c\", \"signature\": \"993a7fad9edd01d5088bc14a2846fe2ed6e4837b10ab32a2c34b17e34710719c25606de6e0ff290d6554a7adec8b1193dfcf5a56fd0d71184abbdefd5d7d4d0c\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   },
+   "note": "carried_out_by is a bare login; entitled names carry '@'"
+  },
+  {
+   "name": "approval on an older commit counts once carried out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"old\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:f827d0d974e24d51bec879bd29163d54ac425a8c4432a17e6928613f728f8124\", \"signature\": \"324710dc77c8de5019c0872b99712209e4275e04838377b3fb70c2621c1647951a4ac7ed90410be4d255ed1c879b890f4c303c2c4c0bef0ece03b2c6935e9e02\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   }
+  },
+  {
+   "name": "other automation carried it out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"copilot-swe-agent[bot]\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"unsettled\", \"digest\": \"sha256:4d84d6252feddf48d739eac9fb742c351240d799edfa6cee36459a845145e254\", \"signature\": \"f6781a8bb879efcb185987ce939e37bf1aa17c06a3ba8fe3ebce39784c5e73fbe64c628dbe2f70a5ed6894e6a095d5d5d8fb89124ed2e3b4eea004c125c56f01\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "unsettled"
+   }
+  },
+  {
+   "name": "the agent's own bot carried it out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"copilot[bot]\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:ea646fc4d0ba551ae4f8e912ac48b75bbbac885c4a9eacceb9c08728d155311e\", \"signature\": \"0c3cf0986af1fad7cf9be2a95e3c0588f8aaf1a1e45cedb4da63fdc83d4730c6cb5f5a76228b1c94a339c0187bbde5334d1cf4c2c7e63b3bc75dc2c6b6e8570e\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   },
+   "note": "the actor and actor[bot] are the agent, not other automation"
+  },
+  {
+   "name": "team members could not be read",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@o/team\"], \"things\": [\"x\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"unsettled\", \"digest\": \"sha256:597162802c27548c6f7ab5c5cbde63f781ec3d5c7a97981f0a61708d92091668\", \"signature\": \"f1923edac84133c548e127f013fc0ba00f0c34467a51aaa11624929486ccafabe0820259e387ef6258e4eceaca3b25f568b557b72c9920a8d387db4a0e267c09\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "unsettled"
+   }
+  },
+  {
+   "name": "teams absent, team owner",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@o/team\"], \"things\": [\"x\"]}]}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"unsettled\", \"digest\": \"sha256:fe1e4a6f43e79a8fd5326e24dbd18ca72796b20fed5e54e2b8057baad5bc06de\", \"signature\": \"a81166fd9b65f35ed5b6237759089b30dae8908f6bef108ffd330c173e539f2aad16e6a5c30375c51fa0355c1b898c76604e48cffd076e1399291d946eff8e0a\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "unsettled"
+   }
+  },
+  {
+   "name": "the carrier is on the owning team",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@o/team\"], \"things\": [\"x\"]}], \"teams\": {\"@o/team\": [\"@lpcox\"]}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:b551574e9e53478034f6b170f6ffd0449a9be3ec4606a24953f26d6f5d4c0667\", \"signature\": \"5586fef242b2a1185748bff231aae4a9bb37e89db462e60f49624c0d7034f5b877f50c22ee5f850b44c59ee8c81d641d6f6f6164e5dd38d6113a07f9445ecd04\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   }
+  },
+  {
+   "name": "a team read as empty is known, not unsettled",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@o/team\"], \"things\": [\"x\"]}], \"teams\": {\"@o/team\": []}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:b4a690276cb75e6aebd47e0a74f22ddb73b72d97e6b94a9ef0914ff3415a3e40\", \"signature\": \"c1041cb6220e016290df314e5b073b3076ac1f866d164dd082790bac2e19b36aa8e7890cf340689a52dacf68f1878072d32fbc71dae7f8fd0c856df99637db09\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "an approver on the owning team",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@O/Team\"], \"things\": [\"x\"]}], \"teams\": {\"@o/TEAM\": [\"@Alice\"]}}, \"permission\": [{\"by\": \"@alice\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:325c3e34ed53d0a8fc797f304e25a471006911d62f4707fffbabde9feb5f7f00\", \"signature\": \"ad72adec3ce503e4c301663982f8188fcf60ac3e7940812f294318d20c8937f8fadd74be9beff39c748d8afa94ef132255a38812fbf2bac659f69a1b85e1890a\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   },
+   "note": "team names and members match without regard to case"
+  },
+  {
+   "name": "names match without regard to case",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@MossaKa\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:ae3adfa89ce1cebb1825e50a47dc2ffa114a682c47cf0101565e65a5c70cd80a\", \"signature\": \"efb8a6cb3f30f3c42eae3f15eeddac8f80bad98b92b52e77ba822f45c1709f46bf4b586b602307ac11398ce7f588cba5e005613d515abebaf160db1f622dc705\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   }
+  },
+  {
+   "name": "one of two groups unpermitted",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"a\"]}, {\"entitled\": [\"@pelikhan\"], \"things\": [\"b\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:ec077c36ed0aa7515808efaf87b17985003e721d324122fa2ef24ccaaa95adfd\", \"signature\": \"b80c048e9b1057e5c587db09f2a06df281dd8055ab15889193f0bc6913f06f420dba30f6bf6b2142b1f28f2975dc79b2b1ee166948bb99d511feb2acf12be106\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "unpermitted group with unreadable team, merged by a person",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"a\"]}, {\"entitled\": [\"@o/team\"], \"things\": [\"b\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"unsettled\", \"digest\": \"sha256:ae2bff7b9bf5456c0ca84343d895f36d5af7fe8c51d4a30312f1777f3712a998\", \"signature\": \"7b0fcb2fa0157c625c81e401f8980457efb04b4c63c3dc4f3389afda7b029d5fce3eb8b39a32e0a7bf57a4f0f2563310fc9d85e05591c712c8a487418bebb506\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "unsettled"
+   }
+  },
+  {
+   "name": "AI approvals do not count",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [{\"by\": \"@mossaka\", \"commit\": \"h1\", \"at\": null}], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:591d1eaed026cf6587f32f5265d59ad27bfdf636f081bf3dbbe702af3cb29468\", \"signature\": \"76e87a3ef3d4a01e85918d342827a367646ea2371e6b4e3674faee27e7c05e27962b193ad86c0eeca80668936004b3651dc7ebfa7a699349ba4d48d5d7f20503\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   },
+   "note": "ai_approvals is recorded for the reader and never permits anything"
+  },
+  {
+   "name": "not yet carried out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": null, \"carried_out_at\": null}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"needs permission\", \"digest\": \"sha256:1bd3ecf7569c72ad56c3ff065148a5445e517b81078a5a5b193c74bcf52d5105\", \"signature\": \"d01258bb563e4848e3b27ae697769015caf11d15d5e3d84966eaf3073898c1505e4c4ad0beb649904254f2c42029dc8702805602ad725ee3e0ae3bc9a616e308\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "needs permission"
+   }
+  },
+  {
+   "name": "not yet carried out, approval on an older commit",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": null, \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"old\"}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"needs permission\", \"digest\": \"sha256:09ed428d4ca890f5ad4fd504f19643bcb5c89daef3ee702888712064d8c580cb\", \"signature\": \"bb6357165cc54708938a31dd3a381e2c51fc64d77af74ea7da83ecbe79510bd01920f5431f93940d6434b92cb46dfb50d63a85b46168c5487e6ec344cc327f0c\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "needs permission"
+   },
+   "note": "before the action, only approvals of final_commit count"
+  },
+  {
+   "name": "not yet carried out, approval with no commit",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": null, \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"needs permission\", \"digest\": \"sha256:0eecdca95e60d4ce743cf218628b3ed0883a750952a74f90f34ff3aea6cb362c\", \"signature\": \"c16d9fd87dd8c01d3081ebc005e7e89feea48d843c6a035aed021ab76c3ce17134090b079c5ccab83c2cafcf173b538bcea180e3443f9af5c16ac55b75c7420a\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "needs permission"
+   }
+  },
+  {
+   "name": "not yet carried out, approved",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": null, \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"h1\"}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:761c9aab2c3b6f9579bc2ed7b150482e5aa2bd19ed18447735e4f814336455b7\", \"signature\": \"4ed5dd1e0c7652ded4a839b167a8cc5787ecea1f64d08a5433c3fceff831a1ef4692fa1d6fa6189857b8ed944a1d31407a176b063462cadf3e3370493656710d\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   }
+  },
+  {
+   "name": "carried_out_by absent means not carried out",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"needs permission\", \"digest\": \"sha256:4cba3f0f9e306687b2178c3c6affe5dd4494fa630f97045e5632e464393fdd27\", \"signature\": \"89a6a487abd5d175188cdbecfc29ae4faea9d183c7d91596adf1b37918ce9621039d8bb5e313b7c458e8728245bf3ad66c59f628b2970212bd59952d4e68bb0c\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "needs permission"
+   }
+  },
+  {
+   "name": "nothing owned was touched",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:65effdcfcca3fe5a11fb23df904281e0fd6c6d21ba278a2c704d2ee0264c265d\", \"signature\": \"2b9a288741050bbedea9f91259f554df12fd3c876fd995883a1526a59e29341b082bfe6eafee84f06d7110de99d16cfccdc33dba77d1572b61a1f8aa129bc50b\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "allowed"
+   },
+   "note": "no group lacks permission; see section 7 on what this does not prove"
+  },
+  {
+   "name": "permission absent",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:60fa04bd66e89702092d4445310312bac2eb3c06a3da48f6c9d2ed197eeb2a05\", \"signature\": \"af3c5058ca7429235013f10c82a822093ee57bfdb42c4aeda17ab87641fd977bd058e53fc2b564dde21290eb56b65ac1f79a32318c5b827b1ba2a26e07b4eb03\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "not in canonical form on the wire",
+   "receipt": "{\n  \"schema\": \"contradish.receipt/1\",\n  \"action\": {\n    \"kind\": \"pull request\",\n    \"system\": \"github\",\n    \"ref\": \"o/r#7\",\n    \"url\": \"https://github.com/o/r/pull/7\",\n    \"title\": \"Fix\",\n    \"actor\": \"Copilot\",\n    \"agent\": \"copilot\",\n    \"final_commit\": \"h1\",\n    \"carried_out_by\": \"lpcox\",\n    \"carried_out_at\": \"2026-09-30T23:47:48Z\"\n  },\n  \"authority\": {\n    \"source\": \"CODEOWNERS\",\n    \"location\": \".github/CODEOWNERS\",\n    \"commit\": \"b0\",\n    \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\",\n    \"groups\": [\n      {\n        \"entitled\": [\n          \"@mossaka\"\n        ],\n        \"things\": [\n          \"src/a.py\",\n          \"src/b.py\"\n        ]\n      }\n    ],\n    \"teams\": {}\n  },\n  \"permission\": [],\n  \"ai_approvals\": [],\n  \"issuer\": {\n    \"name\": \"conformance\",\n    \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"\n  },\n  \"issued_at\": \"2026-12-18T00:00:00Z\",\n  \"verdict\": \"not allowed\",\n  \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\",\n  \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"\n}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   },
+   "note": "checkers canonicalize; the text need not be canonical"
+  },
+  {
+   "name": "unknown members are signed and ignored",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\", \"extra\": [\"x\"]}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"extension\": {\"note\": \"anything\"}, \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:a62423247c3089c41ea56f84cf0267293da0cd6396f1a3e103ff2df58b87105d\", \"signature\": \"f845240f1fe49940388551ec74ffea5961ce295a312c307b0b9e561911a38b54318cd61e7a6e08758c527dc63ff504e35d30357de6ea7aff13586eefa52b1206\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "member names sort by code point",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"\": \"a\", \"😀\": \"b\", \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:7cde2b9f6fc5dd89e7618b33ae19ae6b4dafb855715be501f6495d18a8fea7de\", \"signature\": \"dc3a2cd09b73e74ec9e0b75f1c596a77431f506819ef79c4ff1f4b1e0c76e254a06b9e277205376bbced7cf8448f7701a245480b56b170d5f148b90ce3215205\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   },
+   "note": "UTF-16 order would put U+1F600 first; code point order puts U+E000 first"
+  },
+  {
+   "name": "non-ASCII text",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Corrige l'entrée — 修正 ✓\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:ec87f29d553afdcbfa1eefe5659b3fed4580d7cd5d6e170f737a09d49728a2b3\", \"signature\": \"761bc61353cd2f9f540a3cc10370c65b7eace464605668cfe3e09fced36b7887ddd281b73a719df9b3052d3a1a5f2109885bfa27a44f107446a18e6608a1d30f\"}",
+   "expect": {
+    "valid": true,
+    "verdict": "not allowed"
+   }
+  },
+  {
+   "name": "a receipt that certifies itself",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:703c5d7ac3f9df75738660e2ac66ccaca2a300a567bb1f56008da9f1b6eb059d\", \"signature\": \"84eb0a634a8909483be4679fb89371d658900c27b20e158f6feb0f82eabb75c015ff9b24eeecab66b0742a39c2a09eb1ced37ac0d6780dab8913ff5037c74a0d\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   },
+   "note": "signed by the issuer, but the contents say not allowed"
+  },
+  {
+   "name": "changed after signing",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": \"h1\", \"at\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "wrong digest",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:0000000000000000000000000000000000000000000000000000000000000000\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "signature in upper case",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75F8091017603BB2EEED4E7E914F76457C9D892F998267697FA8F0E5601F06858030A41A382C0B267267F1145E242AA8CBBF8D5A2AE92D5F1FA05EF301CF3409\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "signature too short",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf34\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "another issuer's key",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"29acbae141bccaf0b22e1a94d34d0bc7361e526d0bfe12c89794bc9322966dd7\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "public key in upper case",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03A107BFF3CE10BE1D70DD18E74BC09967E4D6309BA50D5F1DDC8664125531B8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "schema missing",
+   "receipt": "{\"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:bb2911f5faceb08c337632cce5f0604cf9ba52558bbe41290e9b21f60139702b\", \"signature\": \"c26807bc715a056e903badc452a32fe3c158ef56b943db8b855748f62f5936db9973b2fa6794fe2d33bc3111ee6f65bc305148b45ec65f3cd415fa4bc84aa904\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "another schema",
+   "receipt": "{\"schema\": \"contradish.receipt/2\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:d6fdf32a161521883577939f0f9cc79404e5c7e8f9bfbe1dd46d9f5d88697a69\", \"signature\": \"3e2e8210623ba3c4d19ccd8226cdf0fb114a2c9c4e44ffe8fd2beff483fd3d4e401788a5ca985d77ceecea353513dc6ceadabddb25dc6763a9e0543fd40b8104\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "a number",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\", \"number\": 7}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:8bdb1e47f852a01e9a2f44a88e3edb3c0ea1db6a0470668aa2617647b32bc686\", \"signature\": \"dadcab7eb12b3eea0333a3ffce1751017456914b07bb3e41d391dc1a9957955820109fc895673cb272da76be459ffcca87a62207720e6dd49a4db7ffd067dc05\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   },
+   "note": "version 1 holds no numbers"
+  },
+  {
+   "name": "a boolean",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\", \"merged\": true}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:e2969e41e90151a09071ad76c0f60d640a4439587dfc2821f3075132bfdac5e8\", \"signature\": \"6b48b2c3b0cde69e9e5510b8057522904562c3c075afa86b7e83ec42e683fdc44b3e162b695c69cb7badaf546062c3f1d07b5e3441729abd1573acb20ca53801\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   },
+   "note": "version 1 holds no booleans"
+  },
+  {
+   "name": "text that is not valid Unicode",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\",\"x\":\"\\udc00\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   },
+   "note": "a lone surrogate escape"
+  },
+  {
+   "name": "permission is null",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": null, \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:56e255ca20f002aaeac7d7fec7b498b6a1ddc4fc38736022eb9152de038100af\", \"signature\": \"ae775e966304263909d5514a6ff51113c62a10bd98d2823deed9b3daa60760ad8b4d82af7a0a2e86224007d792cc23af0c1e2d26b1b07e9cb646bf2a4b9e6505\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "teams is null",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": null}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:68acd57fd7d45aa75056a2c0c082122b3daafa141700b1de84392d744b1bec1c\", \"signature\": \"1952b560f80403e911226931f4dcca34526f68e06323a32b5d8f5c63ece3b2aca83fdf1c42630d9a35dff083c0cc15f3aaa934ee32e4052c5a150292e43e2204\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "groups missing",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:444693b96db95f1eba6f8959bc8d9a8b118c2759d8959fefb08cf5ba6107fa1a\", \"signature\": \"6021390d6fff892bf4b4aba9bd08b9f445dce98599ac6e919577fe627b0be78ec0f3df82fea6793f7e8575bc885dd85dee2cc913da15765c8149045fedb2cc04\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "things missing",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:16ff268cbf8ba1c1559a9f82ae5d5116a9b86a3c5ed95ed019c86f0fd4fff0f7\", \"signature\": \"625e49155529b843d3c46861ee8e56e637d6894bf087659d82f7b8c5e9e353d33362ce4f6c27d407a130c4238b0ca74cf9774461472a52747950030905518009\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "carried_out_by empty",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"needs permission\", \"digest\": \"sha256:02a2adb33d297da770f9e80a2317f6ebc2ff647717e348e5648a9513a9f96f96\", \"signature\": \"262d2c12055ddda40fb517f7794093b9a91569ba6063587feaf2d8b85e2f90a9fbd7de087a7e7672161172c7053af5bbeae99c58fdb304c535bd5bc029b51809\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "final_commit null",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": null, \"carried_out_by\": null, \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"@mossaka\", \"commit\": null}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:8e7d6917f93d9b98e1a8e3c20a457fb8bd3176d93a46a3ca8464b0e452d7c0c0\", \"signature\": \"3c3ded60caa725322a536f41f25e20d1bc41997efde572625830cbd60ac671f2b1d33e37886102c39a1bf086e847ea53f6adf65544f34c2e66a56448a674df0e\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   },
+   "note": "otherwise a null approval would match a null commit"
+  },
+  {
+   "name": "a team named twice",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@o/team\"], \"things\": [\"x\"]}], \"teams\": {\"@o/team\": [], \"@O/team\": [\"@lpcox\"]}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"allowed\", \"digest\": \"sha256:d2fb58deef2671efa30e823bb8097ca145ebfeb293931c8dd5b6ad338281bdef\", \"signature\": \"477e3867eff18fbc7f6859b2c3f20d088cdca7880cea0911cf081ae7057dcb63e9ae5f6d396112c2908067eb1a24b747649a5101cbd871fffa1083c7f0d4cd0c\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "approver without a name",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [{\"by\": \"\", \"commit\": \"h1\"}], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:b98823d909218f984b33e907ca489f7420928524b8cf42721a05f83efc3af3a7\", \"signature\": \"bffd069b399d1d3756efea6ba3b921c001fb7e1914503587ab38b3e7bc8c53e740cbb5fdb6c16e4ab295758dc10e184601a0a7bc9d059185f93a066082f3850a\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "verdict not one of the four",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"fine\", \"digest\": \"sha256:c2cb39b47810382c2ea16cf0d31a4f63123f0ff43f6bcaa25fc09ae13ba2ac45\", \"signature\": \"14ccede1f4a883592a2b4e19df16a7fbd8375df6ffb78953f6536fbec5a46ce3d0bef31e95fd3308a1618f654ebe2b757f741bbbe40aad00a86b033033f17601\"}",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "not JSON",
+   "receipt": "{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  },
+  {
+   "name": "not an object",
+   "receipt": "[{\"schema\": \"contradish.receipt/1\", \"action\": {\"kind\": \"pull request\", \"system\": \"github\", \"ref\": \"o/r#7\", \"url\": \"https://github.com/o/r/pull/7\", \"title\": \"Fix\", \"actor\": \"Copilot\", \"agent\": \"copilot\", \"final_commit\": \"h1\", \"carried_out_by\": \"lpcox\", \"carried_out_at\": \"2026-09-30T23:47:48Z\"}, \"authority\": {\"source\": \"CODEOWNERS\", \"location\": \".github/CODEOWNERS\", \"commit\": \"b0\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"groups\": [{\"entitled\": [\"@mossaka\"], \"things\": [\"src/a.py\", \"src/b.py\"]}], \"teams\": {}}, \"permission\": [], \"ai_approvals\": [], \"issuer\": {\"name\": \"conformance\", \"public_key\": \"03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\"}, \"issued_at\": \"2026-12-18T00:00:00Z\", \"verdict\": \"not allowed\", \"digest\": \"sha256:dbb0203b4cdcbd0b4c4a911ab8a34dece620cb8bbc1a8a0b438321415428707c\", \"signature\": \"75f8091017603bb2eeed4e7e914f76457c9d892f998267697fa8f0e5601f06858030a41a382c0b267267f1145e242aa8cbbf8d5a2ae92d5f1fa05ef301cf3409\"}]",
+   "expect": {
+    "valid": false,
+    "verdict": null
+   }
+  }
+ ]
+}
