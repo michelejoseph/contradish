@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Independence over channels** (formal/authorship_invariant.py A9-A13, docs/AUTHORSHIP_INVARIANT.md): independence
+  is keeping a channel the transformer does not control. Authorship survives any influence that leaves such a channel;
+  it is lost with no choice ever set, by input monopoly or by persuasion tailored from a model of the person; a
+  standpoint no message can offset survives even that. 15/15 results, 12/12 hypotheses necessary. The contingency model
+  gains a scenario in which no choice is set: sensitivity 1.00, contingency 0.17.
+
 - **Authorship as an invariant under delegation** (docs/AUTHORSHIP_INVARIANT.md, formal/authorship_invariant.py,
   `python -m contradish.contingency`): record, reach, exogeneity and regeneration, kept by a whole-state gate, survive
   every finite sequence of delegations; each condition necessary; exogeneity separates authorship from counterfactual

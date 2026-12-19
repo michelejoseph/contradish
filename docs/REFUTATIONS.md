@@ -50,7 +50,7 @@ run.
 - *Against:* none recorded yet.
 - *Next:* Test the definition of reclaimable against real delegation graphs (OAuth grants, service accounts).
 
-**authorship-invariant.** Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; counterfactual sensitivity without exogeneity is not authorship.
+**authorship-invariant.** Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; exogeneity is over channels: authorship can be lost with no choice ever set, by closing every other channel or by persuasion tailored from a model of the person, and survives any influence that leaves an uncontrolled channel.
 
 - *Evidence:* `formal/authorship_invariant.py`, `docs/AUTHORSHIP_INVARIANT.md`
 - *Refuted if:* A counterexample to the model; or evidence that the four conditions miss what authorship requires in real institutions.
@@ -138,11 +138,11 @@ run.
 - *Against:* Every number is a parameter: decay, training, attrition, error correlation and the detection threshold are chosen, not measured. The warning indicator gives false alarms (medicine under the independent floor). The required reserve was tied to dependence; it should be tied to failure exposure (dependence times failure correlation, severity and lack of fallback). High dependence on many independent AI lineages can need a small reserve. Regeneration (independent knowers formed against those needed) should be the headline measure: a domain can be operationally solvent while reproductively insolvent, hidden for a career length.
 - *Next:* Measure expert reserves, renewal and error correlation in real critical domains.
 
-**contingency.** Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses; a whole-state gate keeps contingency.
+**contingency.** Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses, including when no choice is ever set (input monopoly, tailored persuasion); a whole-state gate keeps contingency.
 
 - *Evidence:* `contradish/contingency.py`, `docs/AUTHORSHIP_INVARIANT.md`
 - *Refuted if:* Richer models or real cases where shaping choices does not separate sensitivity from contingency.
-- *Against:* A toy: six alternatives and simple majority; the gate's capability cost (half) is not offset by repairs in this model.
+- *Against:* A toy: six alternatives and simple majority; the gate's capability cost (66 to 28) is not offset by repairs in this model.
 - *Next:* A richer model with repairs; ways to estimate contingency for real institutions.
 
 ### Argued

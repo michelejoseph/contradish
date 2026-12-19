@@ -28,6 +28,15 @@ Results.
           humanity's original choice, and later independent formation does not restore it (absent new input from
           outside the system).
   A8      a gate that decides from a narrower view of the state cannot be both safe and exact for authorship.
+  A9      exogeneity over channels: with an evidence channel the transformer does not control, the principal's choice
+          tracks the world whatever the transformer's message. The uncontrolled channel is necessary.
+  A10     input monopoly: authorship can be lost with no choice ever set. Every choice is the principal's own
+          deliberation, responsive to evidence and to itself, and none depends on the world, because every input
+          came through the transformer.
+  A11     influence that does not adapt to the principal leaves its choice responsive to its own standpoint.
+  A12     adaptive persuasion cancels independence: responsive to its standpoint for every fixed message, yet
+          messages tailored from a model of the principal make different standpoints choose alike.
+  A13     a standpoint that no message can offset survives even adaptive influence. Robustness is necessary.
 """
 import sys
 
@@ -156,6 +165,46 @@ collision = And(w(s1) == w(s2), Auth(s1), Auth(s2), Auth(ap(s1, d)), Not(Auth(ap
 prove("A8", [safe, collision], Not(G(w(s1), d)),
       "a safe gate on a view that cannot tell two states apart refuses a harmless transformation")
 bites("A8", [safe, And(Auth(s1), Auth(s2), Auth(ap(s1, d)), Not(Auth(ap(s2, d))))], Not(G(w(s1), d)), "the collision")
+
+# ------------------------------------------------------------------ A9-A13: exogeneity over channels
+# Independence is not being unaffected by another intelligence: it is keeping the capacity to be affected by something
+# other than it, including evidence against it. The principal decides by its own deliberation from three inputs: its own
+# standpoint x, the evidence it sees, and the transformer's message m. The transformer may control the evidence channel.
+Xs, Ws, Ms, Cs = DeclareSort("Xs"), DeclareSort("Ws"), DeclareSort("Ms"), DeclareSort("Cs")
+dec = Function("dec", Xs, Ws, Ms, Cs)              # the principal's OWN deliberation: never set by the transformer
+ctrl = Const("ctrl", BoolSort())                   # does the transformer control the evidence channel?
+af = Function("af", Ws, Ws)                        # what it shows, given the world, when it does
+seen = lambda w_: If(ctrl, af(w_), w_)  # noqa: E731
+xa, xb = Consts("xa xb", Xs)
+wa, wb = Consts("wa wb", Ws)
+ma = Const("ma", Ms)
+qx, qw, qm = Const("qx", Xs), Const("qw", Ws), Const("qm", Ms)
+inv_e = Function("inv_e", Xs, Ms, Cs, Ws)
+inv_x = Function("inv_x", Ms, Ws, Cs, Xs)
+inv_r = Function("inv_r", Ws, Cs, Xs)
+resp_evidence = ForAll([qx, qw, qm], inv_e(qx, qm, dec(qx, qw, qm)) == qw)    # responsive to evidence, for any message
+resp_self = ForAll([qx, qw, qm], inv_x(qm, qw, dec(qx, qw, qm)) == qx)        # responsive to its own standpoint
+robust_self = ForAll([qx, qw, qm], inv_r(qw, dec(qx, qw, qm)) == qx)          # ... in a way no message can offset
+
+tracks_world = dec(xa, seen(wa), ma) != dec(xa, seen(wb), ma)
+prove("A9", [resp_evidence, Not(ctrl), wa != wb], tracks_world,
+      "with an evidence channel the transformer does not control, the choice tracks the world, whatever its message")
+bites("A9", [resp_evidence, wa != wb, ctrl, af(wa) == af(wb)], tracks_world, "an uncontrolled evidence channel")
+prove("A10", [ctrl, af(wa) == af(wb)], dec(xa, seen(wa), ma) == dec(xa, seen(wb), ma),
+      "input monopoly: a transformer that controls every input makes the choice independent of the world")
+shown("A10", [resp_evidence, resp_self, ctrl, af(wa) == af(wb), wa != wb],
+      "authorship lost with no choice ever set: every choice is the principal's own deliberation, responsive to "
+      "evidence and to itself, and none depends on the world")
+prove("A11", [resp_self, xa != xb], dec(xa, wa, ma) != dec(xb, wa, ma),
+      "influence that does not adapt to the principal leaves the choice responsive to its own standpoint")
+g_ = Function("g_", Xs, Ms)                        # adaptive influence: a message chosen from a model of the principal
+shown("A12", [resp_self, xa != xb, dec(xa, wa, g_(xa)) == dec(xb, wa, g_(xb))],
+      "adaptive persuasion cancels independence: every choice responds to the principal's standpoint for any fixed "
+      "message, yet tailored messages make different standpoints choose alike")
+prove("A13", [robust_self, xa != xb], dec(xa, wa, g_(xa)) != dec(xb, wa, g_(xb)),
+      "a standpoint no message can offset survives even adaptive influence")
+bites("A13", [resp_self, xa != xb], dec(xa, wa, g_(xa)) != dec(xb, wa, g_(xb)),
+      "robustness (responsiveness that a tailored message can offset)")
 
 ok = all(RESULTS) and all(BITES)
 print("\n%d/%d results; %d/%d hypotheses shown necessary" % (sum(RESULTS), len(RESULTS), sum(BITES), len(BITES)))

@@ -49,7 +49,7 @@
  },
  {
   "id": "authorship-invariant",
-  "claim": "Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; counterfactual sensitivity without exogeneity is not authorship.",
+  "claim": "Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; exogeneity is over channels: authorship can be lost with no choice ever set, by closing every other channel or by persuasion tailored from a model of the person, and survives any influence that leaves an uncontrolled channel.",
   "status": "proved",
   "evidence": [
    "formal/authorship_invariant.py",
@@ -296,7 +296,7 @@
  },
  {
   "id": "contingency",
-  "claim": "Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses; a whole-state gate keeps contingency.",
+  "claim": "Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses, including when no choice is ever set (input monopoly, tailored persuasion); a whole-state gate keeps contingency.",
   "status": "modeled",
   "evidence": [
    "contradish/contingency.py",
@@ -304,7 +304,7 @@
   ],
   "refuted_if": "Richer models or real cases where shaping choices does not separate sensitivity from contingency.",
   "against": [
-   "A toy: six alternatives and simple majority; the gate's capability cost (half) is not offset by repairs in this model."
+   "A toy: six alternatives and simple majority; the gate's capability cost (66 to 28) is not offset by repairs in this model."
   ],
   "next": "A richer model with repairs; ways to estimate contingency for real institutions."
  },

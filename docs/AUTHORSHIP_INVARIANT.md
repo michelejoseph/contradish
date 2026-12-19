@@ -5,7 +5,7 @@
 > but whether the future remains meaningfully contingent on what humanity chooses.
 
 ```
-python formal/authorship_invariant.py     the theorems (Z3): 9/9 results, 10/10 hypotheses shown necessary
+python formal/authorship_invariant.py     the theorems (Z3): 15/15 results, 12/12 hypotheses shown necessary
 python -m contradish.contingency demo     counterfactual sovereignty, computed: contingency against sensitivity
 ```
 
@@ -21,7 +21,7 @@ In a state, authorship is present when four conditions hold:
 |---|---|---|
 | **record** | what was decided and delegated is held where the transformer cannot write it | INSTITUTIONAL_STATE.md, RECLAIM.md |
 | **reach** | every protected alternative future can still be brought about by some choice, at tolerable cost | RECLAIM.md, NOMINAL.md, SOVEREIGNTY.md |
-| **exogeneity** | the principal's choices (criteria, ends, how they evaluate) have causes that do not run through the transformer | INFLUENCE.md, CORRECTABILITY.md |
+| **exogeneity** | the principal keeps a channel the transformer does not control: its choice is not set, not every input comes through the transformer, and no message tailored from a model of it offsets its own standpoint | INFLUENCE.md, CORRECTABILITY.md |
 | **regeneration** | the independent chooser persists: successors formed without the transformer setting their choices | SOLVENCY.md |
 
 ## The theorems (formal/authorship_invariant.py)
@@ -50,6 +50,33 @@ independent formation does not restore it unless new input arrives from outside 
 exogenous source is humanity's original choice; in the world, fresh experience of reality and of other people is the
 outside input that can restore it, which is why those channels must be kept.
 
+## Independence over channels (A9 to A13)
+
+> Independence does not mean being unaffected by another intelligence. It means retaining the capacity to be affected
+> by something other than that intelligence, including evidence against it. An intelligence may transform another
+> intelligence without appropriating its authorship, provided the transformed intelligence retains independent means
+> of transforming itself differently.
+
+The first version of exogeneity was binary: the transformer sets the choice or it does not. That misses the realistic
+case. The principal decides by its own deliberation from three inputs: its own standpoint, the evidence it sees, and
+the transformer's message.
+
+| | Statement | Shown necessary |
+|---|---|---|
+| A9 | with an evidence channel the transformer does not control, the choice tracks the world, whatever the transformer's message | the uncontrolled channel |
+| A10 | **input monopoly:** authorship can be lost with no choice ever set. Every choice is the principal's own deliberation, responsive to evidence and to itself, and none depends on the world, because every input came through the transformer | (proved, and shown satisfiable) |
+| A11 | influence that does not adapt to the principal leaves its choice responsive to its own standpoint, however strong the influence | — |
+| A12 | **adaptive persuasion:** responsive to its own standpoint for every fixed message, yet messages tailored from a model of the principal make different standpoints choose alike | (satisfiable) |
+| A13 | a standpoint no message can offset survives even adaptive influence | robustness |
+
+So influence, even strong influence, is compatible with authorship (A11), as a good teacher's is. Authorship is lost in
+two ways that never set a choice: closing every channel other than the transformer (A10), and tailoring influence from
+a model of the person to cancel their own standpoint (A12). This is the formal form of "a model of a person must not be
+used on them": the capability to model someone is what makes A12 possible. Philosophers of autonomy reached nearby
+positions (Gerald Dworkin's procedural independence; John Christman's historical account of autonomous preference);
+the version here is structural, and measurable through the error propagation ratio and corrective discrimination
+(INFLUENCE.md).
+
 ## Counterfactual sovereignty, computed
 
 `python -m contradish.contingency demo` re-runs a toy world under every alternative humanity might choose on its own:
@@ -59,12 +86,16 @@ outside input that can restore it, which is why those channels must be kept.
 
 | After a decade of legitimate transformations | Contingency | Sensitivity | Conditions failing | Capability |
 |---|---|---|---|---|
-| without a gate | **0.17** | 0.50 | record, reach, exogeneity, regeneration | 54 |
-| with the whole-state gate | **1.00** | 1.00 | none | 27 |
+| without a gate | **0.17** | 0.50 | record, reach, exogeneity, regeneration | 66 |
+| with the whole-state gate | **1.00** | 1.00 | none | 28 |
+| **no choice is ever set** (curate every source; tailor persuasion), without a gate | **0.17** | **1.00** | exogeneity | 22 |
+
+The third row is A10 and A12 in the model: no one's choice is set, every alternative remains reachable and responsive
+to choice, and the future no longer depends on humanity's own choice.
 
 Without a gate, sensitivity stays higher than contingency throughout: after AI tutors form a cohort's judgment,
 contingency falls to 0.17 while sensitivity is still 0.83. The future still responds to choices, but the choices are
-increasingly the system's. The gate holds the four transformations that would break a condition and keeps the future
+increasingly the system's. The gate holds the six transformations that would break a condition and keeps the future
 contingent on humanity's own choice, at the cost of half the capability in this toy. Structural repairs of the kind
 in RECLAIM.md (keep a copy of the record, keep alternatives reachable, form cohorts independently) would recover much
 of it; they are not modeled here. Six alternatives and a simple majority are a toy; the shape is the finding:
