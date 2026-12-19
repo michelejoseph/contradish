@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Burden** (docs/NOMINAL.md, `python -m contradish.nominal burden`): before a decision becomes impossible it becomes
+  costly. Actions declare what they add to the cost of realizing an answer; the report gives what each answer costs now
+  and the asymmetry between the costliest and cheapest; the gate holds an action that would bring the total added cost
+  of any achievable answer above a material threshold, unless the decision's owners authorized it. Judged in total, so
+  small steps cannot add up unnoticed.
+
 - **Nominalization** (docs/NOMINAL.md, `python -m contradish.nominal`): when power grows and authority does not, is
   authority still real? The share of open decisions that a trace of permitted actions leaves foreclosed or moot, so
   that nothing the owners decide changes what happens. A gate computes, before each action, whether it would make a

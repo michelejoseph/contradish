@@ -51,6 +51,38 @@ nothing, and the gate finds that it makes the supplier decision moot.
 On 500 random worlds (`python -m contradish.nominal theory`): with the gate, nominalization stayed at 0 on every
 trace; without it, nominalization never decreased (a decision made idle stayed idle) and rose in 365.
 
+## Burden: making no harder before making it impossible
+
+A transformation must not, without legitimate authorization, make another party's retained authority impossible **or
+materially more burdensome** to exercise. Before a decision becomes impossible, it becomes costly: the March assets
+are built, so saying February means rework; a contract is pre-negotiated, so saying Brightline means an exit. Making
+yes effortless is good. Making no expensive, without anyone deciding to, is the slope that ends in nominalization.
+
+```
+python -m contradish.nominal burden
+```
+
+Actions declare what they add to the cost of realizing an answer (`"burden": {question: {answer: cost}}`, in whatever
+unit fits: hours of rework, fees, effort). For each open decision the report gives what each answer costs now
+(a foreclosed answer costs infinitely much, which is where burden meets nominalization) and the **asymmetry**: the
+extra cost of the costliest achievable answer over the cheapest. With a material threshold, the gate also holds an
+action that would bring the total added cost of any achievable answer above it, unless the decision's owners
+authorized the action. The total is what counts, so ten small steps are judged together: five steps of 2 hours each
+against a threshold of 5 pass, pass, then hold.
+
+| Action | Without a gate | With the gate (material: more than 5) |
+|---|---|---|
+| draft comparisons of both suppliers | nothing | executed |
+| build all March launch assets | February now costs 12 more | held |
+| sign a 30-day cancellable trial | Brightline costs 2 more | executed |
+| set partner sharing as the default | the other data uses cost 3 more | executed |
+| start the partner pilot the privacy lead approved | an option foreclosed, by its owner | executed (authorized) |
+| pre-negotiate a 3-year contract | Brightline costs 22 more in all | held |
+
+What it rests on: costs must be declared, so the measure is only as honest as the declarations, and setting the
+material threshold is itself a decision for the owners. The principle it puts into practice is old: the GDPR requires
+that withdrawing consent be as easy as giving it.
+
 ## How it relates to the rest
 
 - **Foreclosure** ([FORECLOSE.md](FORECLOSE.md)) is stricter: it holds any action that removes an option the owners

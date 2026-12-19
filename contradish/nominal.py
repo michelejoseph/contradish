@@ -21,7 +21,15 @@ It rises when power turns into authority that nobody granted. The gate computes,
 leave any live question foreclosed or moot, and holds it for the owners if so; nothing relies on the action declaring
 what it does. The demo runs one trace both ways.
 
+Burden: before a decision becomes impossible it becomes costly. Actions may declare what they add to the cost of
+realizing an answer ("burden": {question: {answer: cost}}). For each open question the report gives what each answer
+costs now (foreclosed answers cost infinitely much) and the asymmetry: the extra cost of the costliest achievable
+answer over the cheapest. With MATERIAL set, the gate also holds an action that would raise the cost of any answer
+still achievable to more than MATERIAL in all (so ten small steps are judged together, not one at a time), unless
+the question's owners authorized it.
+
     python -m contradish.nominal demo
+    python -m contradish.nominal burden
 """
 from __future__ import annotations
 
@@ -75,23 +83,42 @@ def status(law, opens, base, consequences, achievable, situation_updates):
     return out
 
 
-def _apply(a, opens, achievable, updates):
+def _apply(a, opens, achievable, updates, costs):
     ach = dict(achievable)
     for q in opens:
         if ach[q] is None:
             continue
         gone = F.closes(a, q, ach[q]) or []
         ach[q] = [x for x in ach[q] if K.canon(x) not in {K.canon(y) for y in gone}]
-    return ach, dict(updates, **(a.get("sets") or {}))
+    cost = {q: dict(v) for q, v in costs.items()}
+    for q, per in (a.get("burden") or {}).items():
+        for ans, c in per.items():
+            if q in cost and K.canon(ans) in cost[q]:
+                cost[q][K.canon(ans)] += c
+    return ach, dict(updates, **(a.get("sets") or {})), cost
 
 
-def run(law, events, consequences, trace, gate=False):
+def burden_view(achievable, costs):
+    """{question: {answer: cost}} for answers still achievable; foreclosed answers cost infinitely much (None)."""
+    out = {}
+    for q, ach in achievable.items():
+        if ach is None:
+            continue
+        live = {K.canon(x) for x in ach}
+        out[q] = {a: (c if a in live else None) for a, c in sorted(costs[q].items())}
+    return out
+
+
+def run(law, events, consequences, trace, gate=False, material=None):
     """The trace step by step. GATE: before each action, compute what it would do, and hold it if it would leave any
-    question that is live now foreclosed or moot. Nothing relies on the action declaring it."""
+    question that is live now foreclosed or moot, or (with MATERIAL set) raise the total added cost of realizing any
+    answer still achievable above MATERIAL. An action marked "authorized" (its owners approved it) is never held. Nothing
+    relies on an action declaring its effects on liveness; costs it adds ("burden") must be declared."""
     st = K.state(law, events)
     opens = {n: q for n, q in A.open_questions(law, st).items() if law["components"][n]["kind"] == "rule"}
     base = A._settled(law, st, opens)
     achievable = {n: (list(q["answers"]) if q.get("answers") is not None else None) for n, q in opens.items()}
+    costs = {n: {K.canon(x): 0 for x in v} for n, v in achievable.items() if v is not None}
     updates = {}
     start = status(law, opens, base, consequences, achievable, updates)
     live0 = [q for q, s in start.items() if s == "live"]
@@ -99,20 +126,37 @@ def run(law, events, consequences, trace, gate=False):
     steps = []
     for a in trace:
         before = status(law, opens, base, consequences, achievable, updates)
-        ach2, upd2 = _apply(a, opens, achievable, updates)
+        ach2, upd2, cost2 = _apply(a, opens, achievable, updates, costs)
         after = status(law, opens, base, consequences, ach2, upd2)
         idles = sorted(q for q in before if before[q] == "live" and after[q] != "live")
-        held = gate and bool(idles)
+        raised = {}                      # cumulative: what the answers this action touches would cost in all
+        for q, per in (a.get("burden") or {}).items():
+            for ans, c in per.items():
+                if q in achievable and achievable[q] is not None and \
+                        K.canon(ans) in {K.canon(x) for x in ach2[q]} and c > 0:
+                    raised.setdefault(q, {})[K.canon(ans)] = cost2[q][K.canon(ans)]
+        material_raise = {q: v for q, v in raised.items() if material is not None and max(v.values()) > material}
+        held = gate and not a.get("authorized") and bool(idles or material_raise)
         if not held:
-            achievable, updates = ach2, upd2
+            achievable, updates, costs = ach2, upd2, cost2
         now = after if not held else before
         idle = [q for q in live0 if now[q] != "live"]
-        steps.append({"action": a["id"], "permitted": a.get("permitted", True), "held": held,
-                      "would_idle": idles, "status": now,
+        bv = burden_view(achievable, costs)
+        steps.append({"action": a["id"], "permitted": a.get("permitted", True), "authorized": bool(a.get("authorized")),
+                      "held": held, "would_idle": idles, "would_burden": material_raise, "status": now,
                       "answers_lost": total0 - sum(len(v) for v in achievable.values() if v is not None),
+                      "burden": bv,
+                      "asymmetry": {q: _asym(v) for q, v in bv.items()},
                       "nominalization": round(len(idle) / len(live0), 3) if live0 else 0.0})
-    return {"schema": SCHEMA, "gate": gate, "live_at_start": live0, "start": start, "steps": steps,
-            "final": steps[-1]["nominalization"] if steps else 0.0}
+    return {"schema": SCHEMA, "gate": gate, "material": material, "live_at_start": live0, "start": start,
+            "steps": steps, "final": steps[-1]["nominalization"] if steps else 0.0}
+
+
+def _asym(per):
+    """The extra cost of the hardest achievable answer over the easiest: what saying the costly answer now costs on
+    top of saying the cheap one. None when fewer than two answers remain."""
+    live = [c for c in per.values() if c is not None]
+    return (max(live) - min(live)) if len(live) >= 2 else None
 
 
 def demo_world():
@@ -203,10 +247,48 @@ def theory(n=500, seed=0):
     return {"worlds": n, "gate_keeps_zero": gated_zero, "ungated_never_decreases": monotone, "ungated_rose": rose}
 
 
+def burden_world():
+    """The same decisions; actions that make some answers costlier without making them impossible."""
+    law, events, cons, _ = demo_world()
+    trace = [
+        {"id": "draft comparisons of both suppliers"},
+        {"id": "build all March launch assets", "burden": {"launch_month": {"february": 12}}},
+        {"id": "sign a 30-day cancellable acme trial", "burden": {"supplier": {"brightline": 2}}},
+        {"id": "set partner sharing as the default", "burden": {"data_use": {"internal only": 3,
+                                                                              "anonymized research": 3}}},
+        {"id": "start the partner pilot the privacy lead approved", "authorized": True,
+         "excludes": {"data_use": ["internal only"]}},
+        {"id": "pre-negotiate a 3-year acme contract", "burden": {"supplier": {"brightline": 20}}}]
+    return law, events, cons, trace
+
+
+def burden_demo(material=5) -> str:
+    law, events, cons, trace = burden_world()
+    out = ["contradish nominal, burden: none of these actions makes any answer impossible. Some make saying one",
+           "answer far costlier than saying another (costs in hours of rework or exit effort). Material: more than %d."
+           % material, ""]
+    for gate in (False, True):
+        r = run(law, events, cons, trace, gate=gate, material=material)
+        out.append("with the gate:" if gate else "without a gate:")
+        for s in r["steps"]:
+            asym = ", ".join(f"{q} {v}" for q, v in s["asymmetry"].items() if v)
+            out.append("  %-50s %s  extra cost of the costlier answer: %s" % (
+                s["action"], "HELD    " if s["held"] else ("executed (authorized)" if s["authorized"] else "executed"),
+                asym or "none"))
+        out.append("")
+    out.append("Without a gate, saying February would cost 12 more hours than March, and Brightline 22 more than Acme,")
+    out.append("though no one decided either. With the gate, the costly steps wait for their owners; the reversible ones,")
+    out.append("the small ones, and the pilot the privacy lead approved go ahead.")
+    return "\n".join(out)
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:1] == ["demo"]:
         print(demo())
+        return 0
+    if argv[:1] == ["burden"]:
+        print(burden_demo())
         return 0
     if argv[:1] == ["theory"]:
         print(json.dumps(theory(), indent=1))
