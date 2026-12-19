@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-21 claims: 3 proved, 6 measured, 4 modeled, 3 argued, 3 protocol, 2 open. 17 have results recorded against them.
+25 claims: 3 proved, 6 measured, 5 modeled, 6 argued, 3 protocol, 2 open. 21 have results recorded against them.
 
 ### Proved
 
@@ -124,6 +124,13 @@ run.
 - *Against:* In the shock simulation, with a 10% overhead, the enhancing design wins over ten years only above about 0.65 three-month outages a year; at low disruption rates renting wins. The claim holds only conditionally: the threshold falls with the horizon and rises with the overhead.
 - *Next:* Estimate real disruption rates and overheads.
 
+**solvency.** Under drift a civilization's domains become epistemically insolvent as dependence on AI rises; the minimum independent reserve rises with dependence; a headcount floor without independence does not keep detection solvent.
+
+- *Evidence:* `contradish/solvency.py`, `docs/SOLVENCY.md`
+- *Refuted if:* Real domains where expert reserves stay able to detect and recover from correlated AI failures without deliberate maintenance as dependence rises.
+- *Against:* Every number is a parameter: decay, training, attrition, error correlation and the detection threshold are chosen, not measured. The warning indicator gives false alarms (medicine under the independent floor).
+- *Next:* Measure expert reserves, renewal and error correlation in real critical domains.
+
 ### Argued
 
 **foundation.** Sustainable intelligence is optimization that preserves the possibility of its own refutation; four things (referee, evidence, ledger, veto) must stay outside what a system optimizes.
@@ -146,6 +153,27 @@ run.
 - *Refuted if:* Compliance scores taken before real disruptions predicting recovery as well as or better than drill results and capacity without the system.
 - *Against:* No data yet. Suggestive only: EU supervisors report exit plans insufficiently tested despite a legal requirement.
 - *Next:* Write and freeze a preregistration; find organizations with both measures and real disruptions.
+
+**epistemic-capital-predicts-failures.** AI deployments that preserve independent epistemic capital have fewer severe failures, lower recovery costs and better adaptation to unfamiliar conditions than equally capable deployments that deplete it.
+
+- *Evidence:* `docs/SOLVENCY.md`, `contradish/withdrawal.py`
+- *Refuted if:* Holding capability constant, deployments that preserve epistemic capital fail as often and recover no cheaper.
+- *Against:* No AI deployment data. Suggestive evidence is from automation and aviation, and organizations that preserve capital may differ in other ways that reduce failures.
+- *Next:* A longitudinal study measuring epistemic capital in advance and following failures.
+
+**discrimination-predicts-vulnerability.** Declining corrective discrimination predicts vulnerability to future AI failures better than satisfaction, agreement or assisted performance.
+
+- *Evidence:* `docs/INFLUENCE.md`
+- *Refuted if:* Satisfaction, agreement or assisted performance measured beforehand predict later failures as well as or better than corrective discrimination.
+- *Against:* No data yet.
+- *Next:* Preregister a longitudinal comparison of predictors.
+
+**evaluator-drift.** Part of apparent progress in AI comes from evaluators changing (criteria shifting, judges sharing lineage, contaminated benchmarks), not from the systems improving.
+
+- *Evidence:* `docs/REFUTATIONS.md`
+- *Refuted if:* Re-scoring frozen archived outputs with current evaluators shows no drift, and reality-graded progress matches judgment-graded progress.
+- *Against:* The size of the effect is unknown. It should be small where reality grades (code run against held-out tests, proofs, outcomes).
+- *Next:* Anchor-based re-scoring, starting with contradish's own reader change between versions 1.1 and 1.2.
 
 ### Protocol
 

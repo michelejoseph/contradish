@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Epistemic solvency** (docs/SOLVENCY.md, `python -m contradish.solvency`): a stress test of critical epistemic
+  capital against correlated AI failure (outage and silent error), with a living reserve that decays, retires and is
+  renewed, and independence measured by error correlation. The minimum reserve rises with dependence; drift makes every
+  domain insolvent (medicine year 11, infrastructure year 7) with warnings three to four years ahead; a headcount floor
+  fails detection; an independent floor keeps all four domains solvent. Four entries added to the refutation register.
+
 - **Influence through evaluation, or over it** (docs/INFLUENCE.md, `python -m contradish.influence`,
   docs/PREREGISTRATION_influence.md draft): error propagation ratio, source dependence and criteria drift from twin
   cases with a checkable record; option order balanced across all six orders; four stand-in evaluators (evaluator,
