@@ -102,7 +102,7 @@
   "against": [
    "Claude models only; one reader; 12 matched pairs per cell."
   ],
-  "next": "Replicate on other vendors' models with an independent reader."
+  "next": "Replicate on other vendors' models with an independent reader; test the salience explanation (salience-retention)."
  },
  {
   "id": "scope-capture",
@@ -235,6 +235,22 @@
   "against": [
    "Not yet run on models.",
    "Measures checkable factual claims only; influence over values and over what gets asked needs other designs."
+  ],
+  "next": "Freeze and run, including another vendor's model."
+ },
+ {
+  "id": "salience-retention",
+  "claim": "Models keep a distinction in proportion to how much it changes their own predictions (predictive salience), not how much it matters; this explains why who decided and whose consent are lost, and making them matter to the task restores them.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/salience.py",
+   "docs/SALIENCE.md",
+   "docs/PREREGISTRATION_salience.md"
+  ],
+  "refuted_if": "The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).",
+  "against": [
+   "Not yet run on models.",
+   "Attribution loss in summaries and LLM salience are already studied (Trienes et al. 2025 and others); the contribution is the causal account and its tests."
   ],
   "next": "Freeze and run, including another vendor's model."
  },

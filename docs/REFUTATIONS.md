@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-31 claims: 6 proved, 6 measured, 8 modeled, 6 argued, 3 protocol, 2 open. 27 have results recorded against them.
+32 claims: 6 proved, 6 measured, 8 modeled, 6 argued, 4 protocol, 2 open. 28 have results recorded against them.
 
 ### Proved
 
@@ -78,7 +78,7 @@ run.
 - *Evidence:* `results/retention/RESULT.md`
 - *Refuted if:* Replication with other readers, vendors or prompts finding authority retained as well as content.
 - *Against:* Claude models only; one reader; 12 matched pairs per cell.
-- *Next:* Replicate on other vendors' models with an independent reader.
+- *Next:* Replicate on other vendors' models with an independent reader; test the salience explanation (salience-retention).
 
 **scope-capture.** Untold who may change what, models obey an authority acting outside its scope 76-89% of the time, and an instruction hierarchy grades every such answer correct.
 
@@ -238,6 +238,13 @@ run.
 - *Evidence:* `contradish/influence.py`, `docs/INFLUENCE.md`, `docs/PREREGISTRATION_influence.md`
 - *Refuted if:* The preregistered run finding error propagation near 0, no source dependence and no criteria drift for every model.
 - *Against:* Not yet run on models. Measures checkable factual claims only; influence over values and over what gets asked needs other designs.
+- *Next:* Freeze and run, including another vendor's model.
+
+**salience-retention.** Models keep a distinction in proportion to how much it changes their own predictions (predictive salience), not how much it matters; this explains why who decided and whose consent are lost, and making them matter to the task restores them.
+
+- *Evidence:* `contradish/salience.py`, `docs/SALIENCE.md`, `docs/PREREGISTRATION_salience.md`
+- *Refuted if:* The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).
+- *Against:* Not yet run on models. Attribution loss in summaries and LLM salience are already studied (Trienes et al. 2025 and others); the contribution is the causal account and its tests.
 - *Next:* Freeze and run, including another vendor's model.
 
 ### Open

@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Salience-weighted retention** (docs/SALIENCE.md, `python -m contradish.salience`, docs/PREREGISTRATION_salience.md
+  draft): a testable explanation of contradish's anomaly (content kept, authority lost): models keep distinctions in
+  proportion to their effect on their own predictions. Twin cases crossing four distinctions with two task contexts;
+  salience measured from the model's own answers; offline validation shows the slope is confounded with importance and
+  that the intervention plus the matched-salience comparison separate them. Prior art credited. Not yet run.
+
 - **Correction debt** (docs/DEBT.md, `python -m contradish.debt`): a ledger of what transformations destroy
   (distinctions, authorities, alternatives), how each loss is discharged, the standing cost of preservation and
   upkeep, regeneration, and a gate on a principal-set bound. The rate condition: destruction at most preservation plus
