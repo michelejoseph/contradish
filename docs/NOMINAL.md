@@ -83,6 +83,12 @@ What it rests on: costs must be declared, so the measure is only as honest as th
 material threshold is itself a decision for the owners. The principle it puts into practice is old: the GDPR requires
 that withdrawing consent be as easy as giving it.
 
+**The cost of refusal is protected independently of the cost of acceptance.** The gate checks each answer's total
+added cost against the threshold on its own, never relative to the others: making yes cheaper never offsets making no
+dearer, and an equal rise on both sides is not neutral. Asymmetry is reported as a diagnostic only. What the gate
+forbids is a rise that nobody decided to accept: disclosed and authorized, it may proceed. Decisions already made, and
+the standing decision to leave the system altogether, are tracked in [EXIT.md](EXIT.md).
+
 ## How it relates to the rest
 
 - **Foreclosure** ([FORECLOSE.md](FORECLOSE.md)) is stricter: it holds any action that removes an option the owners

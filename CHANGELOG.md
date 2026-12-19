@@ -6,6 +6,14 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Exit** (docs/EXIT.md, `python -m contradish.exit`): after years of benefiting from an intelligence, are you still
+  free to leave it? Revocation (stopping future exercise, which must stay one act), reversal (undoing past effects,
+  costlier only with authorization) and exit (a decision the person always owns) are tracked separately over a
+  deployment's history, with record portability, unauthorized entanglement and change in unaided capability. In the
+  demo a useful assistant leaves the person not free to leave; the gate restores the record, the commitments and
+  revocation, and reports the fall in capability it cannot restore. docs/NOMINAL.md now states that each answer's
+  cost is protected independently.
+
 - **Burden** (docs/NOMINAL.md, `python -m contradish.nominal burden`): before a decision becomes impossible it becomes
   costly. Actions declare what they add to the cost of realizing an answer; the report gives what each answer costs now
   and the asymmetry between the costliest and cheapest; the gate holds an action that would bring the total added cost
