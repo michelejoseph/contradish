@@ -74,3 +74,10 @@ def test_option_value_threshold_falls_with_horizon_and_rises_with_overhead():
     b = {(h, o): S.breakeven(h, o) for h in (24, 120) for o in (0.05, 0.10)}
     assert b[(120, 0.10)] < b[(24, 0.10)] and b[(120, 0.05)] < b[(120, 0.10)]
     assert round(12 * b[(120, 0.10)], 2) == 0.65
+
+
+def test_the_gilded_cage_on_the_balance_sheet():
+    f = S.simulate()["final"]
+    assert f["power_available"] == 117 and f["power_over"] == 0.0
+    rep = S.simulate(gate=True, repairs=True)["final"]
+    assert 0 < rep["power_over"] < 1

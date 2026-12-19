@@ -16,6 +16,8 @@ python -m contradish.sovereignty collective   individually free, collectively un
 python -m contradish.sovereignty drills LOG   score recovery drills actually run
 ```
 
+The balance sheet reports **power over** next to **power through** each month ([POWER.md](POWER.md)).
+
 This module moves contradish from *detecting* sovereignty loss to *requiring constructive evidence* that sovereignty
 remains recoverable. It builds on [RECLAIM.md](RECLAIM.md) (whether a recovery plan exists) by adding how long recovery
 would take, and how that changes over time.

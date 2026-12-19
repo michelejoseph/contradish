@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Power through and power over** (docs/POWER.md, `python -m contradish.power`): power over = responsiveness to
+  rightful changes x (1 - capture). Recorded Claude 5.5 runs: 0.19 / 0.39 / 0.26 untold, 0.80 / 0.94 / 0.91 told
+  (Haiku, Opus, Sonnet); the four quadrants, with the gilded cage. The balance sheet reports power over next to power
+  through.
+- **The register governs itself** (docs/register-standing.json, `python scripts/claims.py propose|authority`): a
+  contradish.standing/1 declaration, checked with the independent implementation. Anyone with evidence may downgrade,
+  record results against, or add preregistered tests; upgrades need an independent reviewer. Correction authority:
+  declared 100%, enforced 0%.
+
 - **The refutation register** (docs/REFUTATIONS.md, docs/claims.json, `python scripts/claims.py --check`): every claim,
   its status, what would refute it, and the results already known against it (14 of 18), kept as visibly as the
   support and checked against the repository. Linked from the README.

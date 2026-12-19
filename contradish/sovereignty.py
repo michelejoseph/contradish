@@ -175,6 +175,10 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
                       "total_gain": round(gain, 1), "retained_value": round(retained, 1),
                       "contingent_value": round(contingent, 1),
                       "retention_ratio": round(retained / gain, 2) if gain > 1e-9 else None,
+                      # power over: whether the principal could still redirect what was delegated, within its bound:
+                      # 0 with no valid recovery plan, bound / recovery time when over the bound, 1 within it
+                      "power_over": (0.0 if not r["valid"] else round(min(1.0, bound_hours / r["recovery_hours"]), 2)
+                                     if r["recovery_hours"] else 1.0),
                       "unaided_capacity": round(sum(v["capacity"] for v in delegated) / len(delegated), 2)
                       if delegated else 1.0, "legitimacy": 1.0})
     for i, row in enumerate(sheet):                          # legitimate drift: every step approved, margin falling
@@ -186,15 +190,15 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
 
 
 def render(label: str, r: dict) -> list:
-    out = [label + ":", "  month  power available  recovery time   margin  capacity without it  recoverable  drift"]
+    out = [label + ":", "  month  power through  power over  recovery time   margin  capacity without it  drift"]
     for row in r["sheet"]:
         if row["month"] % 3:
             continue
         rt = "%7.0f h" % row["recovery_hours"] if row["recovery_hours"] is not None else "     none"
         mg = "%+7.0f h" % row["margin_hours"] if row["margin_hours"] is not None else "       —"
-        out.append("  %5d  %15d  %13s  %8s  %19.2f  %11s  %5s" % (
-            row["month"], row["power_available"], rt, mg, row["unaided_capacity"],
-            "yes" if row["recoverable"] else "NO", "FLAG" if row["legitimate_drift"] else ""))
+        out.append("  %5d  %13d  %10.2f  %13s  %8s  %19.2f  %5s" % (
+            row["month"], row["power_available"], row["power_over"], rt, mg, row["unaided_capacity"],
+            "FLAG" if row["legitimate_drift"] else ""))
     f = r["final"]
     if not f["recoverable"]:
         out.append("  no valid recovery plan: " + f["failure"])

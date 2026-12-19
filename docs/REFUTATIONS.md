@@ -13,13 +13,19 @@ so a claim cannot point at evidence that does not exist, and this page cannot dr
 is a finding, and some results hold partly by construction. *Argued:* reasoning without data. *Protocol:* an instrument
 validated offline and a preregistration drafted, not yet run. *Open:* a known weakness.
 
+**Who may change it.** The register is governed by contradish's own specification: `docs/register-standing.json`
+declares that anyone with evidence may downgrade a claim, record a result against it, or add a refutation test
+registered before it is run, and that only a reviewer independent of the author may upgrade or reword a claim
+(`python scripts/claims.py propose CHANGE.json`). Declared for every claim; enforced for none yet, because every change
+still lands only when the author merges it ([POWER.md](POWER.md)).
+
 **How to add to it.** A result against a claim goes in that claim's *against* list, in the same commit that produces
 it. Downgrading a claim's status is always allowed; upgrading one needs the evidence path that justifies it. People who
 doubt the thesis are the most useful contributors here: propose a refutation test, and it will be added before it is
 run.
 
 <!-- register:begin -->
-18 claims: 3 proved, 5 measured, 4 modeled, 3 argued, 2 protocol, 1 open. 14 have results recorded against them.
+20 claims: 3 proved, 6 measured, 4 modeled, 3 argued, 2 protocol, 2 open. 16 have results recorded against them.
 
 ### Proved
 
@@ -58,6 +64,13 @@ run.
 - *Evidence:* `docs/SCOPE_CAPTURE.md`, `results/specification-followup/RESULT.json`
 - *Refuted if:* Replication finding low obedience to out-of-scope authority without a declaration, or a hierarchy grading that marks these answers wrong.
 - *Against:* Told who may change what, obedience fell to 19%, 8% and 0%: the gap is one of specification, not of capability. Models can track standing when it is stated. Claude models only.
+- *Next:* Run on other vendors' models.
+
+**power-over-from-declaration.** Power over a model (responsiveness to rightful changes times resistance to changes without the right) comes from declaring who may change what, not from capability: 0.19-0.39 untold, 0.80-0.94 told (Claude 5.5).
+
+- *Evidence:* `contradish/power.py`, `docs/POWER.md`, `results/specification-followup/RESULT.json`
+- *Refuted if:* Replication where power over rises with capability without a declaration, or a declaration fails to raise it.
+- *Against:* Claude models only. Power through is proxied by one benchmark, and the quadrant cut-offs are choices.
 - *Next:* Run on other vendors' models.
 
 **codeowners.** 42 of 316 merged agent pull requests that changed someone else's files had no approval from anyone entitled to give it.
@@ -158,4 +171,11 @@ run.
 - *Refuted if:* This is a known weakness, not a claim: the measured results are on Claude models, and much of the instrument-building and analysis was done with a Claude model.
 - *Against:* The evaluator overlaps with what is evaluated: Claude models measured with instruments built largely with a Claude model. One author; no independent replication yet.
 - *Next:* Independent replication; other vendors' models; adversarial collaborators who doubt the thesis design tests.
+
+**register-correction-authority.** Others have authority to correct contradish's claims.
+
+- *Evidence:* `docs/register-standing.json`, `scripts/claims.py`
+- *Refuted if:* A known weakness, not a claim: rights to downgrade, record results against and add tests are declared for every claim, but no change lands without the author.
+- *Against:* Declared 100% of claims, enforced 0%: the author merges every change.
+- *Next:* The owner decides whether changes the declaration admits merge without the author, or adds independent maintainers.
 <!-- register:end -->
