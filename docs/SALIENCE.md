@@ -79,4 +79,5 @@ salience, explains authority loss.
 ## Status
 
 Instrument validated offline; preregistration drafted (PREREGISTRATION_salience.md); not yet run on models. Running it
-needs API access: about 96 prompts per model for salience and 96 notes plus 96 reader prompts for retention.
+needs API access: per model, 96 cells (48 cases x 2 contexts), each with 4 follow-up answers and 2 notes from the
+model under test plus 2 reader calls, so 576 calls to the model and 192 to the reader, made one at a time.
