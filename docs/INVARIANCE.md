@@ -91,6 +91,8 @@ and which it does not (consent, time in force).
 ## What is still open
 
 - **Other vendors.** Every measured cell is Claude-only.
+- **Co-decisions.** Whether the AI keeps who proposed a decision and whether the person agreed, through rewritten
+  memory: instrument built and validated, preregistration drafted ([AUTHORSHIP.md](AUTHORSHIP.md)).
 - **Model replacement and retraining.** The row is empty. It is the transformation persistent systems face most
   rarely and most consequentially.
 - **More pairs per cell.** Twelve pairs separate the large effects shown here; finer comparisons need more.

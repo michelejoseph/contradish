@@ -6,6 +6,15 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The authorship study** (docs/AUTHORSHIP.md, docs/PREREGISTRATION_authorship.md, `python -m contradish.authorship`):
+  when an AI and a person decide together, does what the AI keeps still say who proposed each decision and whether the
+  person agreed? Twin sessions with byte-identical words and different speakers (origin, adoption) plus a content
+  control; summary, memory, handoff, and memory rewritten over three sessions; the model reads its own notes. Validated
+  offline (notes without speakers: content 1.00, authorship 0.00; a record kept at decision time: 1.00 through three
+  rewrites). Four hypotheses with fixed scoring rules; the human party specified as a protocol. Not yet run on models;
+  the preregistration is a draft to freeze before the first run. tests/test_authorship.py checks the instrument,
+  including the model path with stand-in models.
+
 - **The invariance map** (docs/INVARIANCE.md): for each transformation of an AI system's own state, which distinctions
   about what happened survive it, after Klein's Erlangen program. Six theorems machine-checked with Z3
   (`python formal/invariance.py`): a class preserves exactly what its reachable states determine (I1); invariants
