@@ -14,11 +14,16 @@ def register(sub) -> None:
                                       "propositions, checked (docs/FIDELITY.md)")
     s = p.add_subparsers(dest="theory_cmd")
     s.add_parser("check")
+    s.add_parser("contradiction", help="Twin tasks as contradiction, in bits: why a reader without the record is held "
+                                       "to chance (docs/CONTRADICTION_BITS.md)")
 
 
 def dispatch(args) -> bool:
     if getattr(args, "command", None) != "theory":
         return False
+    if getattr(args, "theory_cmd", None) == "contradiction":
+        from contradish import contradiction_bits as CB
+        sys.exit(CB.main([]))
     from contradish import fidelity as F
     r = F.check()
     print(F.render(r))

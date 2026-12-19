@@ -6,6 +6,10 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- `contradish theory contradiction` (docs/CONTRADICTION_BITS.md): twin tasks as an odd cycle in the axiomatic
+  contradiction measure K(P) of "A Mathematical Theory of Contradiction" (contrakit): 0.2925 bits per pair for a reader
+  of text alone that is right on both twins, 0 at exactly half, 0 with the record's bit.
+
 - 17 preregistrations that were never run are marked withdrawn at the top of each file (docs/ARCHIVE.md lists them).
 - New preregistered study, frozen before any data: do owners accept agents' changes without review more often than
   people's? (`contradish prindex review`, docs/PREREGISTRATION_prreview.md.)
