@@ -7,6 +7,16 @@
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/michelejoseph/contradish/blob/main/LICENSE)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)](https://github.com/michelejoseph/contradish/blob/main/pyproject.toml)
 
+> **Intelligence is optimization that preserves the possibility of its own refutation.**
+>
+> An AI system may improve almost everything it holds. Four things must stay outside what it optimizes, or it loses
+> the ability to find out it is wrong: **the referee** (the criteria it is judged by), **the evidence** (reality it did
+> not shape), **the ledger** (what was decided and claimed, fixed before the outcome) and **the veto** (people with
+> standing to overrule it). It can generate challenges to itself, but it cannot manufacture independent corroboration.
+> contradish keeps those four outside and checks every change against them. Human authority, below, is the most
+> developed instance. What is proved, measured and still open:
+> [REFUTATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/REFUTATION.md).
+
 ## What must stay the same when an AI system changes itself?
 
 AI systems rewrite their own internal state all the time. They summarize, write memory, compact their context, hand

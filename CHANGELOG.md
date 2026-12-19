@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **The foundation** (docs/REFUTATION.md; README, front door, llms.txt): intelligence is optimization that preserves
+  the possibility of its own refutation. Four things stay unoptimized: the referee, the evidence, the ledger and the
+  veto. Each part of contradish is mapped to the one it serves, with what is proved, measured, argued and not built yet
+  stated separately.
+
 - **Custody is not ownership** (docs/EXIT.md, `python -m contradish.exit custody`): freedom to continue is a separate
   guarantee from freedom to leave. Accumulated value is labelled by owner and custodian; forfeiture exposure is the
   share of the person's own worth lost if they leave, refuse a change in terms, or the operator ends the service; the

@@ -91,7 +91,10 @@ For agents:   claude mcp add contradish -- uvx contradish mcp     (then call sta
 Everything else (studies, instruments, research):   contradish lab
 """
 
-FRONT = """contradish: what must stay the same when an AI system changes itself?
+FRONT = """contradish: intelligence is optimization that preserves the possibility of its own refutation.
+An AI system may optimize almost everything, but not its referee, its evidence, its ledger or its veto (docs/REFUTATION.md).
+
+Its question: what must stay the same when an AI system changes itself?
 
 Human authority over it, in three layers: over decisions, over the information they rest on, and over which
 questions stay open. An AI system rewrites itself constantly (memory, summaries, handoffs, a new model) and has
