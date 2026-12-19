@@ -93,10 +93,10 @@ Everything else (studies, instruments, research):   contradish lab
 
 FRONT = """contradish: what must stay the same when an AI system changes itself?
 
-Who may change what: whose rule, who decided, whose consent, what is owed. An AI system rewrites itself constantly
-(memory, summaries, handoffs, a new model) and has standing over almost none of that, so contradish keeps it in a
-record outside the system, checks every change against it, from outside and from inside, and issues receipts anyone
-can check offline. No model, no API key, no dependencies.
+Human authority over it, in three layers: over decisions, over the information they rest on, and over which
+questions stay open. An AI system rewrites itself constantly (memory, summaries, handoffs, a new model) and has
+standing over almost none of that, so contradish keeps one record outside the system, checks every change against
+it, from outside and from inside, and issues receipts anyone can check offline. No model, no API key, no dependencies.
 
 Declare it:
   contradish start POLICY                              from your policy (plain text is fine) to a checked declaration

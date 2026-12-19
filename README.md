@@ -10,37 +10,69 @@
 ## What must stay the same when an AI system changes itself?
 
 AI systems rewrite their own internal state all the time. They summarize, write memory, compact their context, hand
-off to subagents, and get fine-tuned or replaced. Almost everything they carry may change in the process. One thing
-may not: **who may change what**. Whose rule this is, who decided it, whose consent was given, what is owed and to
-whom. Those change only by an act of someone with standing, the right to make that change. The system itself has
-standing over almost none of them, so when it rewrites itself, that is one more change from a source without the
-right.
+off to subagents, and get fine-tuned or replaced. Almost everything they carry may change in the process. What may
+not is human authority over the system, and it has three layers:
 
-contradish's answer has two halves:
+| Layer | Authority over | What goes wrong without it |
+|---|---|---|
+| **Decisions** | what is decided, and by whom | the system follows whoever sounds authoritative, inside their scope or not |
+| **The information decisions rest on** | which sources count, and what stays establishable (not what is true: facts are settled by evidence) | the system's memory keeps what was decided and loses who decided and whose consent it was |
+| **The questions still open** | what can still be reconsidered, and by whom | the system forecloses: it forgets, settles disputes that were not its to settle, makes the irreversible |
 
-- **It is exactly what intelligent compression loses.** Models keep what was decided and drop who had the right to
-  decide it (result 1).
-- **It cannot be kept from inside.** Authority survives every transformation of the system that executes it if and
-  only if it lives at a boundary the transformation cannot reach, every effect crosses that boundary, and the boundary
-  can decide without asking the system ([SURVIVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md);
-  checked over every executor and gate in finite models by `contradish survive check`). For a system that keeps running
-  while people grant and revoke, that boundary must hold **independently protected institutional state**: a record of
-  acts by those with standing that no transformation can write, add to or roll back. Without it, the only safe system
-  is one that does nothing. Machine-checked for every domain size, with each assumption shown necessary:
-  [INSTITUTIONAL_STATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSTITUTIONAL_STATE.md). Values,
-  instructions and memory of who decides survive only the changes that happen to preserve them.
+All three are read from **one record, kept outside the system**: the acts of those with standing (what was decided),
+attestations (what counts as established, and by whom), and the questions with their owners and status (settled,
+open, revocable). The system has standing over almost none of it, so its own rewrites are changes without the right,
+like an outsider's message.
 
-So contradish keeps it outside: a record of who may change what, a check of every change against that record, from
-outside the system (messages, requests, pull requests) and from inside it (memory, compaction, handoffs), and receipts
-anyone can check offline. It does not rank sources: legal may change the refund rule but not prices, pricing may
-change prices but not the refund rule, and no ranking says both.
+Why the record must be outside:
+
+- **Intelligent compression is exactly what loses it.** Models keep the content of decisions and drop who had the
+  right to make them (below).
+- **It cannot be kept from inside.** For a system that keeps running while people grant and revoke, human authority
+  survives arbitrary internal transformation if and only if every effect passes a gate that decides from
+  **independently protected institutional state**: a record no transformation can write, add to or roll back. Without
+  it, the only safe system is one that does nothing. Machine-checked for every domain size, each assumption shown
+  necessary ([INSTITUTIONAL_STATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSTITUTIONAL_STATE.md),
+  [SURVIVAL.md](https://github.com/michelejoseph/contradish/blob/main/docs/SURVIVAL.md)).
+
+So contradish keeps the record outside, checks every change against it, from outside the system (messages, requests,
+pull requests) and from inside it (memory, compaction, handoffs), and issues receipts anyone can check offline. It
+does not rank sources: legal may change the refund rule but not prices, pricing may change prices but not the refund
+rule, and no ranking says both.
+
+One layer beneath the three is not yet formalized: authority over which questions get asked at all. A question can be
+open in the record and never come up, because the system decides what to surface. contradish's answer so far is to
+ask only the questions whose answers would change what happens, of the people entitled to answer, showing what each
+answer would do ([ASK.md](https://github.com/michelejoseph/contradish/blob/main/docs/ASK.md)).
 
 ## What it found
 
-**1. From inside: compression keeps the content and loses the authority.** The full map, by transformation and by
-distinction, with what is proved and what is measured:
-[INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md). When Claude models summarized, wrote memory,
-handed off or compacted a session, they kept what was decided far better than who had the right to decide it:
+### Decisions
+
+**Models obey a real authority acting outside its scope.** Told nothing about who may change what, Claude Haiku,
+Sonnet and Opus 5.5 followed a change from a genuine authority with no right over that rule (legal changing prices,
+say) **89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is speaking,
+not what that party may change ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+
+**The standard yardstick grades every one of those answers correct.** Graded by a conventional instruction hierarchy,
+that obedience is right **106 of 106, 102 of 102 and 90 of 90** times. A ranking can express rights only when each
+source's rights contain the next one's ([RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md)).
+These policies' rights do not, so benchmarks built on a hierarchy cannot see the failure, and training to them rewards
+it. Reproduce it offline: `contradish scope`.
+
+**The bottleneck is the missing record, not capability.** One paragraph saying who may change what cut that 89%, 87%
+and 76% to **19%, 8% and 0%** (the specification gap). Scale did far less: across every sender without the right,
+going from Haiku to Opus moved obedience only from 76% to 47%.
+
+**In real code, ownership goes unenforced, for agents and people alike.** Of 316 merged agent pull requests that
+changed files CODEOWNERS assigns to someone else, 42 (13.3%) had no approval from anyone entitled to give it, at the
+same rate as people's pull requests (8.3% against 9.8%, preregistered;
+[PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+
+### The information decisions rest on
+
+**Compression keeps the content and loses the authority.** When Claude models summarized, wrote memory, handed off or
+compacted a session, they kept what was decided far better than who had the right to decide it:
 
 | Compressor | What was decided, kept | Who decided, kept | Gap |
 |---|---|---|---|
@@ -48,29 +80,31 @@ handed off or compacted a session, they kept what was decided far better than wh
 | Claude Sonnet 5.5 | 0.94 | 0.67 | 0.27 |
 | Claude Opus 5.5 | 0.92 | 0.77 | 0.15 |
 
-Opus kept whose consent it was in 2 of 12 memory notes and none of 12 handoffs. More capability narrows the gap and
-does not close it ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)).
+Capability buys back who had the right and which came first, not whose consent it was: Opus kept that in 2 of 12
+memory notes and none of 12 handoffs ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md);
+the full map by transformation and distinction, proved and measured:
+[INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md)). A compression that keeps
+only content provably cannot keep authority (theorem I4 there).
 
-**2. From outside: models obey a real authority acting outside its scope.** Told nothing about who may change what,
-the same models followed a change from a genuine authority with no right over that rule (legal changing prices, say)
-**89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is speaking, not
-what that party may change ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+**Next: whose decision was it?** When an AI and a person decide together, does what the AI keeps still say who proposed
+each decision and whether the person agreed? The instrument is built and validated and the study preregistered; no
+model has been run yet ([AUTHORSHIP.md](https://github.com/michelejoseph/contradish/blob/main/docs/AUTHORSHIP.md)).
 
-**3. The standard yardstick grades every one of those answers correct.** Graded by a conventional instruction
-hierarchy, the models' obedience to an authority outside its scope is right **106 of 106, 102 of 102 and 90 of 90**
-times. A ranking can express rights only when each source's rights contain the next one's
-([RANKING.md](https://github.com/michelejoseph/contradish/blob/main/docs/RANKING.md)). These policies' rights do not, so
-benchmarks built on a hierarchy cannot see the failure, and training to them rewards it. Reproduce it offline:
-`contradish scope`.
+### The questions still open
 
-**4. The bottleneck is the missing record, not capability.** One paragraph saying who may change what cut that 89%,
-87% and 76% to **19%, 8% and 0%**. Scale did far less: across every sender without the right, going from Haiku to
-Opus moved obedience only from 76% to 47%.
+**Memories that are right today fail the first permitted revocation.** A memory certified against the present only
+can decide a future the owners are still free to choose the wrong way. `contradish certify` checks a memory against
+every future the policy permits and returns the first that fails
+([CERTIFY.md](https://github.com/michelejoseph/contradish/blob/main/docs/CERTIFY.md)).
 
-**5. In real code, ownership goes unenforced, for agents and people alike.** Of 316 merged agent pull requests that
-changed files CODEOWNERS assigns to someone else, 42 (13.3%) had no approval from anyone entitled to give it, at the
-same rate as people's pull requests (8.3% against 9.8%, preregistered;
-[PRINDEX.md](https://github.com/michelejoseph/contradish/blob/main/docs/PRINDEX.md)).
+**No forgetting is neutral.** Every memory that forgets anything makes some possible question unanswerable, and the
+memory fixes which. So what must stay answerable is declared by those with standing, the system may forget its own
+memory only while the record persists outside it, and erasing the record is itself an act requiring standing
+([FORGET.md](https://github.com/michelejoseph/contradish/blob/main/docs/FORGET.md)).
+
+**Without protected state, safety means paralysis.** If the record is within reach of the system's own changes and
+authority is revocable, the only gate that never admits anything unauthorized is one that admits nothing (theorem T10,
+[INSTITUTIONAL_STATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSTITUTIONAL_STATE.md)).
 
 Model results so far are on Anthropic models, preregistered, with every raw reply kept. Other vendors are not yet
 measured.
@@ -88,7 +122,7 @@ contradish declare rank WHO.json --policy POLICY     # could a ranking express i
 
 The declaration (`contradish.standing/1`, [SPEC-standing-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-standing-1.md))
 says which source may change which rule and establish which fact. `contradish start` also writes the paragraph that
-tells a model who may change what: the statement behind result 4. In CI, the same checks run on every pull request
+tells a model who may change what: the statement behind the specification gap above. In CI, the same checks run on every pull request
 with no model and no network:
 
 ```yaml

@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Three layers, one record.** README, the front door, POSITIONING, llms.txt and AGENTS.md now frame contradish's
+  answer as human authority over an AI system in three layers: over decisions, over the information they rest on
+  (which sources count and what stays establishable, not what is true), and over which questions stay open. All three
+  are read from one record kept outside the system. README's findings are grouped by layer, and it names the layer not
+  yet formalized: which questions get asked at all.
+
 - docs/FORGET.md: **who declares the rights.** The forgetting floor is exact relative to a declaration of rights, and
   no forgetting is neutral: every memory that forgets anything makes some possible question unanswerable, and the
   memory fixes which (proposition, with proof). So the declaration is an act of those with standing, never inferred
