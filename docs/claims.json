@@ -307,6 +307,21 @@
   "next": "Write and freeze a preregistration; find organizations with both measures and real disruptions."
  },
  {
+  "id": "correction-debt",
+  "claim": "Power is sustainable while correction debt (destroyed and unrestored distinctions, authorities and alternatives) stays bounded: destruction rate at most preservation plus regeneration; preserved conditions lapse back into debt when their upkeep is underfunded.",
+  "status": "modeled",
+  "evidence": [
+   "contradish/debt.py",
+   "docs/DEBT.md"
+  ],
+  "refuted_if": "Cases where conditions of correction, once destroyed without discharge, are reliably restored, or where preserved conditions stay effective without upkeep.",
+  "against": [
+   "Weights, costs, regeneration and upkeep rates are chosen, not measured.",
+   "The ledger depends on transformations declaring what they destroy; an undeclared loss is invisible to it."
+  ],
+  "next": "Estimate weights and upkeep from real cases; tie declarations to receipts so undeclared losses can be detected."
+ },
+ {
   "id": "solvency",
   "claim": "Under drift a civilization's domains become epistemically insolvent as dependence on AI rises; the minimum independent reserve rises with dependence; a headcount floor without independence does not keep detection solvent.",
   "status": "modeled",

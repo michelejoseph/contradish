@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-30 claims: 6 proved, 6 measured, 7 modeled, 6 argued, 3 protocol, 2 open. 26 have results recorded against them.
+31 claims: 6 proved, 6 measured, 8 modeled, 6 argued, 3 protocol, 2 open. 27 have results recorded against them.
 
 ### Proved
 
@@ -144,6 +144,13 @@ run.
 - *Refuted if:* Under realistic disruption rates and overheads, substitutive designs deliver more over long horizons.
 - *Against:* In the shock simulation, with a 10% overhead, the enhancing design wins over ten years only above about 0.65 three-month outages a year; at low disruption rates renting wins. The claim holds only conditionally: the threshold falls with the horizon and rises with the overhead.
 - *Next:* Estimate real disruption rates and overheads.
+
+**correction-debt.** Power is sustainable while correction debt (destroyed and unrestored distinctions, authorities and alternatives) stays bounded: destruction rate at most preservation plus regeneration; preserved conditions lapse back into debt when their upkeep is underfunded.
+
+- *Evidence:* `contradish/debt.py`, `docs/DEBT.md`
+- *Refuted if:* Cases where conditions of correction, once destroyed without discharge, are reliably restored, or where preserved conditions stay effective without upkeep.
+- *Against:* Weights, costs, regeneration and upkeep rates are chosen, not measured. The ledger depends on transformations declaring what they destroy; an undeclared loss is invisible to it.
+- *Next:* Estimate weights and upkeep from real cases; tie declarations to receipts so undeclared losses can be detected.
 
 **solvency.** Under drift a civilization's domains become epistemically insolvent as dependence on AI rises; the minimum independent reserve rises with dependence; a headcount floor without independence does not keep detection solvent.
 

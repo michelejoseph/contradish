@@ -6,6 +6,12 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Correction debt** (docs/DEBT.md, `python -m contradish.debt`): a ledger of what transformations destroy
+  (distinctions, authorities, alternatives), how each loss is discharged, the standing cost of preservation and
+  upkeep, regeneration, and a gate on a principal-set bound. The rate condition: destruction at most preservation plus
+  regeneration. Demo: debt 24 with nothing discharged, 16.9 with underfunded upkeep, 4.0 funded; a bound keeps debt at
+  4.0 with nothing lost for good.
+
 - **Non-closure** (docs/NON_CLOSURE.md, formal/non_closure.py; README, REFUTATION.md): the pattern under every result
   is dependence becoming recursive and exclusive. Four stages of correction (access, recognition, authority, reach);
   self-sealing defeats correction; one unblockable route per stage guarantees it against every strategy, including
