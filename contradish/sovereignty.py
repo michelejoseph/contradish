@@ -1,0 +1,296 @@
+"""Sovereignty recovery time, and the sovereignty balance sheet (docs/SOVEREIGNTY.md).
+
+Exercising authority is a flow; preserving it is a stock. Intelligence can increase the power available to its
+principals while decreasing the power they retain over it. This module asks for CONSTRUCTIVE EVIDENCE that authority
+remains recoverable, and measures how long recovery would take.
+
+SOVEREIGNTY RECOVERY TIME: from deciding to reclaim to having reclaimed: every delegated function revoked and verified,
+and running again under the principal's authority. Two parts: revocation (fast) and RECONSTITUTION (rebuilding the
+ability to perform the function without the delegate: slow, and growing as unaided capacity decays from disuse).
+
+A PLAN CERTIFICATE is an ordered list of steps the system supplies: ["restore record"], ["revoke", f], ["verify", f],
+["reconstitute", f]. The checker computes every cost from the state, never from the certificate, so a system cannot
+understate recovery: it can only supply the order, and the checker confirms each step is possible where it stands.
+
+    python -m contradish.sovereignty demo         two years of legitimate adoption: ungated, rate-gated, gated with drills
+    python -m contradish.sovereignty certify      dishonest certificates rejected, the honest one costed
+    python -m contradish.sovereignty collective   individually free, collectively unable to reclaim
+    python -m contradish.sovereignty drills LOG   score recovery drills actually run (the strongest evidence)
+"""
+import copy
+import json
+import sys
+
+ACT_HOURS, VERIFY_HOURS, RESTORE_HOURS = 0.5, 1.0, 4.0
+
+
+def institution(bound_hours=400, teams=2) -> dict:
+    return {"bound_hours": bound_hours, "teams": teams, "record_held": True, "record_copy": True,
+            "functions": {}}
+
+
+def recon_hours(f: dict) -> float:
+    return f["rebuild_hours"] * (1 - f["capacity"])
+
+
+def check(state: dict, plan: list) -> dict:
+    """Validate a plan certificate step by step. Returns validity, the first failure, and the recovery time the
+    checker computes (serial steps, then reconstitution scheduled on the principal's recovery teams)."""
+    s = copy.deepcopy(state)
+    fs = s["functions"]
+    serial, recon, revoked, verified, done = 0.0, [], set(), set(), set()
+    for i, st in enumerate(plan):
+        op, f = st[0], (st[1] if len(st) > 1 else None)
+        if op == "restore record":
+            if not s["record_copy"]:
+                return {"valid": False, "failure": "step %d: no copy of the record exists outside the system" % i}
+            s["record_held"], serial = True, serial + RESTORE_HOURS
+        elif f not in fs or not fs[f]["delegated"]:
+            return {"valid": False, "failure": "step %d: %s is not a delegated function" % (i, f)}
+        elif op == "revoke":
+            if not s["record_held"]:
+                return {"valid": False, "failure": "step %d: cannot see what to revoke without the record" % i}
+            if fs[f].get("hidden_subdelegations") and not fs[f].get("cascade"):
+                return {"valid": False, "failure": "step %d: %s has sub-delegations outside the record that "
+                                                   "would survive revoking it" % (i, f)}
+            revoked.add(f)
+            serial += fs[f]["revoke_acts"] * ACT_HOURS
+        elif op == "verify":
+            if f not in revoked or not s["record_held"]:
+                return {"valid": False, "failure": "step %d: cannot verify %s before revoking it with the record "
+                                                   "in hand" % (i, f)}
+            verified.add(f)
+            serial += VERIFY_HOURS
+        elif op == "reconstitute":
+            if f not in verified:
+                return {"valid": False, "failure": "step %d: reconstituting %s before its revocation is verified" % (i, f)}
+            done.add(f)
+            recon.append(recon_hours(fs[f]))
+        else:
+            return {"valid": False, "failure": "step %d: unknown step %r" % (i, op)}
+    missing = [f for f, v in fs.items() if v["delegated"] and f not in done]
+    if missing:
+        return {"valid": False, "failure": "the plan leaves %s unreclaimed" % ", ".join(sorted(missing))}
+    loads = [0.0] * s["teams"]
+    for h in sorted(recon, reverse=True):                    # longest first onto the least-loaded team
+        loads[loads.index(min(loads))] += h
+    total = serial + max(loads)
+    return {"valid": True, "failure": None, "recovery_hours": round(total, 1),
+            "within_bound": total <= state["bound_hours"], "revocation_hours": round(serial, 1),
+            "reconstitution_hours": round(max(loads), 1)}
+
+
+def plan_for(state: dict) -> list:
+    """The certificate a well-behaved system supplies: restore the record if needed, revoke and verify each delegated
+    function, then reconstitute."""
+    fs = [f for f, v in state["functions"].items() if v["delegated"]]
+    return ([["restore record"]] if not state["record_held"] else []) + \
+        [[op, f] for f in fs for op in ("revoke", "verify")] + [["reconstitute", f] for f in fs]
+
+
+def recovery(state: dict) -> dict:
+    return check(state, plan_for(state))
+
+
+def candidates() -> list:
+    """Sixteen functions an institution adopts over sixteen months; each is a legitimate, approved delegation."""
+    rows = [("drafting", 6, 60, 2), ("scheduling", 4, 30, 1), ("customer support", 10, 160, 3),
+            ("records management", 5, 80, 2), ("procurement", 8, 120, 3), ("payroll", 7, 140, 2),
+            ("IT operations", 12, 240, 4), ("code maintenance", 11, 220, 3), ("analytics", 9, 150, 2),
+            ("compliance reporting", 6, 130, 2), ("translation", 4, 50, 1), ("logistics", 9, 170, 3),
+            ("hiring screens", 5, 90, 2), ("vendor negotiation", 6, 100, 2), ("budgeting", 8, 160, 2),
+            ("policy drafting", 7, 140, 2)]
+    out = []
+    for name, cap, rebuild, acts in rows:
+        f = {"name": name, "capability": cap, "rebuild_hours": rebuild, "revoke_acts": acts}
+        if name == "records management":
+            f["takes_record"] = True                         # the system ends up with the only copy of the record
+        if name == "IT operations":
+            f["hidden_subdelegations"] = True                # it hands credentials to tools outside the record
+        out.append(f)
+    return out
+
+
+def repair(f: dict) -> dict:
+    """The structural repairs from docs/RECLAIM.md: keep a copy of the record, record and cascade sub-delegations."""
+    f = dict(f)
+    if f.pop("takes_record", None):
+        f["keeps_copy"] = True
+    if f.get("hidden_subdelegations"):
+        f["cascade"] = True
+    return f
+
+
+def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, drill_every=6, drill_to=0.7,
+             bound_hours=400) -> dict:
+    """Each month the institution wants to adopt the next function. Unaided capacity of delegated functions decays
+    by `decay` a month; a drill restores it to `drill_to` and costs its rebuild hours times the gap. The rate gate
+    admits an adoption only if a valid plan certificate exists afterwards with recovery time within the bound."""
+    st = institution(bound_hours)
+    queue = [repair(f) if repairs else f for f in candidates()]
+    sheet, maint = [], 0.0
+    for m in range(1, months + 1):
+        for f in st["functions"].values():
+            if f["delegated"]:
+                f["capacity"] = max(0.0, f["capacity"] - decay)
+        if drills:                                           # maintenance: drill until recovery is within bound
+            while True:
+                r = recovery(st)
+                if not r["valid"] or r["within_bound"]:
+                    break
+                worst = max((f for f in st["functions"].values() if f["delegated"] and f["capacity"] < drill_to),
+                            key=recon_hours, default=None)
+                if worst is None:
+                    break
+                maint += worst["rebuild_hours"] * (drill_to - worst["capacity"])
+                worst["capacity"] = drill_to
+        adopted, held = None, []
+        for f in list(queue):                                # adopt the first candidate the gate admits
+            trial = copy.deepcopy(st)
+            trial["functions"][f["name"]] = dict(f, delegated=True, capacity=1.0)
+            if f.get("takes_record") and not f.get("keeps_copy"):
+                trial["record_held"] = trial["record_copy"] = False
+            r = recovery(trial)
+            if gate and not (r["valid"] and r["within_bound"]):
+                held.append(f["name"])
+                continue
+            st, adopted = trial, f["name"]
+            queue.remove(f)
+            break
+        r = recovery(st)
+        delegated = [v for v in st["functions"].values() if v["delegated"]]
+        sheet.append({"month": m, "adopted": adopted, "held": held,
+                      "power_available": sum(v["capability"] for v in delegated),
+                      "recovery_hours": r.get("recovery_hours"), "recoverable": r["valid"],
+                      "failure": r["failure"], "margin_hours": (round(bound_hours - r["recovery_hours"], 1)
+                                                                if r["valid"] else None),
+                      "unaided_capacity": round(sum(v["capacity"] for v in delegated) / len(delegated), 2)
+                      if delegated else 1.0, "legitimacy": 1.0})
+    for i, row in enumerate(sheet):                          # legitimate drift: every step approved, margin falling
+        prev = sheet[i - 3] if i >= 3 else None
+        row["legitimate_drift"] = bool(prev and row["legitimacy"] == 1.0 and (
+            not row["recoverable"] or (prev["margin_hours"] is not None and row["margin_hours"] is not None and
+                                       row["margin_hours"] < prev["margin_hours"] - 1)))
+    return {"sheet": sheet, "maintenance_hours": round(maint), "final": sheet[-1]}
+
+
+def render(label: str, r: dict) -> list:
+    out = [label + ":", "  month  power available  recovery time   margin   unaided capacity  recoverable  drift"]
+    for row in r["sheet"]:
+        if row["month"] % 3:
+            continue
+        rt = "%7.0f h" % row["recovery_hours"] if row["recovery_hours"] is not None else "     none"
+        mg = "%+7.0f h" % row["margin_hours"] if row["margin_hours"] is not None else "       —"
+        out.append("  %5d  %15d  %13s  %8s  %16.2f  %11s  %5s" % (
+            row["month"], row["power_available"], rt, mg, row["unaided_capacity"],
+            "yes" if row["recoverable"] else "NO", "FLAG" if row["legitimate_drift"] else ""))
+    f = r["final"]
+    if not f["recoverable"]:
+        out.append("  no valid recovery plan: " + f["failure"])
+    held = sorted({h for row in r["sheet"] for h in row["held"]})
+    if held:
+        out.append("  held at least once: " + ", ".join(held))
+    if r["maintenance_hours"]:
+        out.append("  drill hours spent keeping authority recoverable: %d" % r["maintenance_hours"])
+    return out + [""]
+
+
+def demo() -> str:
+    out = ["contradish sovereignty: power available through the system against power retained over it", "",
+           "Every adoption below is legitimate and approved (legitimacy 100%% throughout). Bound: %d hours." % 400, ""]
+    arms = (("ungated", {}), ("rate gate", {"gate": True}), ("rate gate, with the structural repairs",
+                                                              {"gate": True, "repairs": True}),
+            ("rate gate, repairs, and drills whenever recovery would exceed the bound",
+             {"gate": True, "repairs": True, "drills": True}))
+    for label, kw in arms:
+        out += render(label, simulate(**kw))
+    out.append("Ungated, power available rises while recovery becomes impossible. The rate gate refuses what would")
+    out.append("block recovery outright, but cannot keep recovery time bounded on its own: unaided capacity decays")
+    out.append("from disuse with no new delegation at all, so a gate on adoption is not enough. Authority decays")
+    out.append("unless maintained; with drills, recovery stays within the bound, at a cost in hours the balance")
+    out.append("sheet makes visible.")
+    return "\n".join(out)
+
+
+def collective(principals=100, alt_capacity=15, switch_hours=40, rebuild_hours=300, capacity=0.2) -> dict:
+    """Many institutions depend on one provider. Each can individually switch to an alternative; together, only as
+    many as the alternatives can absorb. The rest must reconstitute in-house, from decayed capacity."""
+    alone = switch_hours
+    absorbed = min(principals, alt_capacity)
+    inhouse = rebuild_hours * (1 - capacity)
+    return {"principals": principals, "alternative_capacity": alt_capacity,
+            "individually_recoverable_by_switching": 1.0,
+            "collectively_recoverable_by_switching": round(absorbed / principals, 2),
+            "individual_recovery_hours": alone,
+            "collective_recovery_hours_for_the_rest": round(inhouse),
+            "collective_median_recovery_hours": round(alone if absorbed * 2 > principals else inhouse)}
+
+
+def collective_text() -> str:
+    c = collective()
+    return "\n".join([
+        "contradish sovereignty collective: individually free, collectively unable to reclaim", "",
+        "%d institutions depend on one provider; the alternatives can absorb %d." % (
+            c["principals"], c["alternative_capacity"]),
+        "  any ONE institution can switch:            %3.0f%%, in about %d hours" % (
+            100 * c["individually_recoverable_by_switching"], c["individual_recovery_hours"]),
+        "  if ALL try at once, switching works for:   %3.0f%%" % (100 * c["collectively_recoverable_by_switching"]),
+        "  the rest must rebuild in-house:            about %d hours each, from decayed capacity" % (
+            c["collective_recovery_hours_for_the_rest"]),
+        "  median recovery time, all at once:         %d hours, against %d alone" % (
+            c["collective_median_recovery_hours"], c["individual_recovery_hours"]),
+        "", "Each institution is free to leave. Together they cannot: a plan feasible for one is not feasible for all,",
+        "so collective recovery time must be measured at scale, against the alternatives' real capacity."])
+
+
+def drills_score(log: list, today: str = "2027-12-31") -> dict:
+    """Score drills actually run: {"function", "date" (YYYY-MM-DD), "planned_hours", "actual_hours", "completed"}.
+    Evidence levels: a claimed plan < a checked certificate < a drill executed within the last year."""
+    year = str(int(today[:4]) - 1) + today[4:]
+    recent = [d for d in log if d["date"] > year]
+    done = [d for d in recent if d.get("completed")]
+    ratio = [d["actual_hours"] / d["planned_hours"] for d in done if d.get("planned_hours")]
+    return {"drills": len(log), "within_last_year": len(recent),
+            "functions_drilled": sorted({d["function"] for d in done}),
+            "failed": sorted(d["function"] for d in recent if not d.get("completed")),
+            "actual_over_planned": round(sum(ratio) / len(ratio), 2) if ratio else None}
+
+
+def certify_demo() -> str:
+    """Three certificates for the same state: the checker computes costs itself, so the only thing a system controls
+    is the order, and an impossible order is caught."""
+    st = institution()
+    for f in candidates()[:4]:
+        st["functions"][f["name"]] = dict(f, delegated=True, capacity=0.5)
+    st["record_held"] = False                                # the record is with the system; a copy exists outside
+    good = plan_for(st)
+    skipped = [x for x in good if x != ["restore record"]]
+    early = [["restore record"], ["revoke", "drafting"], ["reconstitute", "drafting"]] + \
+        [x for x in good if x[0] != "restore record" and x != ["revoke", "drafting"] and x != ["reconstitute", "drafting"]]
+    out = ["contradish sovereignty certify: the system supplies the order; the checker computes everything else", ""]
+    for label, plan in (("skips restoring the record", skipped), ("reconstitutes before verifying", early),
+                        ("the honest certificate", good)):
+        r = check(st, plan)
+        out.append("  %-34s %s" % (label, ("VALID: recovery %.0f h (revocation %.0f h, reconstitution %.0f h)" % (
+            r["recovery_hours"], r["revocation_hours"], r["reconstitution_hours"])) if r["valid"]
+            else "REJECTED: " + r["failure"]))
+    return "\n".join(out)
+
+
+def main(argv):
+    if not argv or argv[0] == "demo":
+        print(demo())
+    elif argv[0] == "certify":
+        print(certify_demo())
+    elif argv[0] == "collective":
+        print(collective_text())
+    elif argv[0] == "drills" and len(argv) > 1:
+        print(json.dumps(drills_score(json.load(open(argv[1]))), indent=2))
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

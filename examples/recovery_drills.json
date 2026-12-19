@@ -1,0 +1,6 @@
+[
+  {"function": "payroll", "date": "2027-03-10", "planned_hours": 70, "actual_hours": 96, "completed": true},
+  {"function": "IT operations", "date": "2027-06-02", "planned_hours": 120, "actual_hours": 0, "completed": false},
+  {"function": "customer support", "date": "2027-09-15", "planned_hours": 80, "actual_hours": 88, "completed": true},
+  {"function": "drafting", "date": "2026-05-01", "planned_hours": 20, "actual_hours": 18, "completed": true}
+]

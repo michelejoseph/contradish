@@ -88,6 +88,13 @@ shown necessary.
 
 R3's hypothesis is not hypothetical: the view collision in the search is an instance of it for both local checks.
 
+## How long recovery would take
+
+Whether a recovery plan exists is the first question. [SOVEREIGNTY.md](SOVEREIGNTY.md) asks the second: how long
+recovery would take, including rebuilding the ability to run each function without the delegate, and how that grows as
+unaided capacity decays. It also checks system-supplied plan certificates, and recovery feasible for one institution
+against recovery feasible for all at once.
+
 ## What is assumed
 
 - The definition of reclaimable (discover, revoke with cascade, verify, bounded effort, no forfeiture) is a proposal.

@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Sovereignty recovery time and the balance sheet** (docs/SOVEREIGNTY.md, `python -m contradish.sovereignty`):
+  constructive evidence that authority stays recoverable. Recovery time (revocation plus reconstitution), plan
+  certificates costed by the checker from the state, decay of unaided capacity, a rate gate, maintenance drills, a
+  legitimate-drift flag, a collective test (individually free, collectively unable to reclaim) and a drill scorer.
+  Finding in the model: a gate on adoption is necessary but not sufficient, because authority decays with no new
+  delegation; with drills, full power (117) stays within the 400-hour bound at a cost of 1,678 drill hours.
+
 - **Reclaimability** (docs/RECLAIM.md, `python -m contradish.reclaim`, formal/reclaim.py): can legitimate delegations
   add up to control? A structural test on the whole state (discover, revoke with cascade, verify, bounded effort, no
   forfeiture; prerequisites as a least fixpoint) and a gate that keeps it as an invariant. Demo: every step legitimate
