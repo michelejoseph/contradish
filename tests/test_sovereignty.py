@@ -47,3 +47,13 @@ def test_collective_and_drills():
     d = S.drills_score(json.load(open(os.path.join(ROOT, "examples", "recovery_drills.json"))))
     assert d == {"drills": 4, "within_last_year": 3, "functions_drilled": ["customer support", "payroll"],
                  "failed": ["IT operations"], "actual_over_planned": 1.24}
+
+
+def test_design_decides_capacity_without_it():
+    rep = S.simulate(gate=True, repairs=True, initial_capacity=0.6, decay=0.08)
+    sca = S.simulate(gate=True, repairs=True, initial_capacity=0.6, growth=0.06)
+    assert rep["final"]["power_available"] == 67 and sca["final"]["power_available"] == 117
+    a, b = S.standards(rep["sheet"], 0.6, 0.3), S.standards(sca["sheet"], 0.6, 0.3)
+    assert not (a["floor"] or a["non_depletion"] or a["enhancement"])
+    assert b["floor"] and b["non_depletion"] and b["enhancement"] and b["final"] == 0.81
+    assert round(sca["final"]["recovery_hours"]) == 232 and sca["maintenance_hours"] == 0

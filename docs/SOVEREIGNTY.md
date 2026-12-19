@@ -7,7 +7,10 @@
 
 ```
 python -m contradish.sovereignty demo         two years of legitimate adoption, four ways
+python -m contradish.sovereignty design       a replacing design against a scaffolding one: capacity without it
 python -m contradish.sovereignty certify      dishonest recovery plans rejected, the honest one costed
+python -m contradish.withdrawal test FILE     a real withdrawal test: floor, non-depletion, enhancement
+python -m contradish.withdrawal drill FILE    a real replacement drill: state, skills, alternatives, independent criteria
 python -m contradish.sovereignty collective   individually free, collectively unable to reclaim
 python -m contradish.sovereignty drills LOG   score recovery drills actually run
 ```
@@ -86,6 +89,57 @@ What the four arms show:
 So the rate principle needs both halves: pace delegation to what can be recovered, **and** maintain the means of
 recovery as they decay.
 
+## Capacity without it: sovereignty-preserving growth
+
+> Sustainable intelligence is intelligence whose accumulation does not deplete the independent capacity of its
+> principals to govern, correct or replace it.
+
+Governing and correcting happen with the system present. **Replacing** it is the test of a future without it, so the
+right measurement is capacity **with the system removed**. The balance sheet's "capacity without it" column is exactly
+that, judged against three standards, strongest last:
+
+- **floor:** it never falls below a critical minimum (strong sustainability: some sovereignty cannot be traded for any
+  amount of capability, because capability cannot buy it back from the system that holds it);
+- **non-depletion:** it never falls below where the principal began;
+- **enhancement:** it ends higher, so the principal is more able to govern a future without the system.
+
+The gap between performance with a system and capability without it has been measured. In a field experiment with
+nearly a thousand high school math students, an unrestricted GPT-4 tutor raised scores during assisted practice, and
+students who had used it did 17% worse than the control group once it was taken away; a tutor designed with safeguards
+largely avoided the harm (Bastani et al., PNAS 2025). Same technology, different design, opposite effect on capacity
+without it. Bainbridge's "ironies of automation" (1983) describe the same pattern in industrial control.
+
+`python -m contradish.sovereignty design` runs the same delegations, gate and repairs under two designs. The principal
+starts able to perform each function in-house at 0.6:
+
+| After 24 months | Power available | Recovery time (bound 400 h) | Capacity without it | Floor 0.3 | Non-depletion | Enhancement |
+|---|---|---|---|---|---|---|
+| replacing design (does the work; skill erodes) | 67 | 570 h | 0.00 | broken | broken | no |
+| scaffolding design (does the work and teaches it) | **117** | **232 h** | **0.81** | kept | kept | **yes** |
+
+The replacing design ends with less power available as well, because the gate keeps holding adoptions it cannot recover
+from. The scaffolding design needs no drills: the work of preserving authority is done by the design itself. This
+assumes scaffolding costs no capability; real designs may trade some, and the balance sheet would show that trade.
+
+**Measuring it in a deployment.** `python -m contradish.withdrawal test FILE` scores real withdrawal tests: each
+principal's performance with the system and without it at several times, judged against their own pre-adoption
+baseline. It reports the share of principals for whom each standard held, and flags those who are **diverging**: better
+with the system and worse without it than before they started. The bundled example is synthetic.
+
+**The replacement drill.** `python -m contradish.withdrawal drill FILE` scores actual switches to a different system,
+within a bound the principal sets. A system is replaceable only if four things held when needed:
+
+- the state was carried over (record, history, configuration);
+- the principal's own skill sufficed through the transition;
+- an alternative existed, with capacity;
+- **the successor was chosen by criteria the incumbent did not shape.** If the incumbent has become the source of
+  judgment, its replacement is chosen by its standards, and replacing it in name is not replacing it.
+
+Regulators have started requiring the institutional version. The EU's Digital Operational Resilience Act (Article 28(8))
+requires financial firms to keep exit strategies for ICT services supporting critical functions, with documented,
+tested exit plans for each arrangement, and supervisors still report exit arrangements as insufficiently developed and
+tested. AI systems that hold judgment as well as data will be harder to exit than ordinary IT vendors.
+
 ## Individual freedom without collective sovereignty
 
 ```
@@ -107,6 +161,13 @@ capacity, not institution by institution.
   individual feasibility does not imply collective feasibility. The magnitudes do.
 - Linear decay of unaided capacity is a simplification. How fast real organizations lose the ability to perform a
   delegated function is an empirical question, and drills are how to measure it.
+- The withdrawal and drill examples are synthetic. The design comparison's growth and decay rates are parameters; the
+  measured evidence that design decides the direction comes from the classroom study above, not from this model.
 - Real recovery data is the missing piece. The drill protocol is how an institution would supply it; access-control and
   dependency records (OAuth grants, service accounts, provider contracts) are where a study of legitimate drift would
   start.
+
+Sources: H. Bastani, O. Bastani, A. Sungu et al., "Generative AI without guardrails can harm learning: Evidence from
+high school mathematics," PNAS 122(26), 2025 (https://doi.org/10.1073/pnas.2422633122). L. Bainbridge, "Ironies of
+automation," Automatica 19(6), 1983. Regulation (EU) 2022/2554 (DORA), Article 28(8), and Delegated Regulation (EU)
+2024/1773, Article 10.

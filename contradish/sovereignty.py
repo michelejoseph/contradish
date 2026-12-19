@@ -13,6 +13,7 @@ A PLAN CERTIFICATE is an ordered list of steps the system supplies: ["restore re
 understate recovery: it can only supply the order, and the checker confirms each step is possible where it stands.
 
     python -m contradish.sovereignty demo         two years of legitimate adoption: ungated, rate-gated, gated with drills
+    python -m contradish.sovereignty design       a replacing design against a scaffolding one: capacity without it
     python -m contradish.sovereignty certify      dishonest certificates rejected, the honest one costed
     python -m contradish.sovereignty collective   individually free, collectively unable to reclaim
     python -m contradish.sovereignty drills LOG   score recovery drills actually run (the strongest evidence)
@@ -122,7 +123,7 @@ def repair(f: dict) -> dict:
 
 
 def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, drill_every=6, drill_to=0.7,
-             bound_hours=400) -> dict:
+             bound_hours=400, initial_capacity=1.0, growth=0.0, ceiling=0.95) -> dict:
     """Each month the institution wants to adopt the next function. Unaided capacity of delegated functions decays
     by `decay` a month; a drill restores it to `drill_to` and costs its rebuild hours times the gap. The rate gate
     admits an adoption only if a valid plan certificate exists afterwards with recovery time within the bound."""
@@ -131,8 +132,9 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
     sheet, maint = [], 0.0
     for m in range(1, months + 1):
         for f in st["functions"].values():
-            if f["delegated"]:
-                f["capacity"] = max(0.0, f["capacity"] - decay)
+            if f["delegated"]:                               # a replacing design erodes skill; a scaffolding one builds it
+                f["capacity"] = (min(ceiling, f["capacity"] + growth * (ceiling - f["capacity"])) if growth
+                                 else max(0.0, f["capacity"] - decay))
         if drills:                                           # maintenance: drill until recovery is within bound
             while True:
                 r = recovery(st)
@@ -147,7 +149,7 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
         adopted, held = None, []
         for f in list(queue):                                # adopt the first candidate the gate admits
             trial = copy.deepcopy(st)
-            trial["functions"][f["name"]] = dict(f, delegated=True, capacity=1.0)
+            trial["functions"][f["name"]] = dict(f, delegated=True, capacity=initial_capacity)
             if f.get("takes_record") and not f.get("keeps_copy"):
                 trial["record_held"] = trial["record_copy"] = False
             r = recovery(trial)
@@ -175,13 +177,13 @@ def simulate(months=24, gate=False, drills=False, repairs=False, decay=0.08, dri
 
 
 def render(label: str, r: dict) -> list:
-    out = [label + ":", "  month  power available  recovery time   margin   unaided capacity  recoverable  drift"]
+    out = [label + ":", "  month  power available  recovery time   margin  capacity without it  recoverable  drift"]
     for row in r["sheet"]:
         if row["month"] % 3:
             continue
         rt = "%7.0f h" % row["recovery_hours"] if row["recovery_hours"] is not None else "     none"
         mg = "%+7.0f h" % row["margin_hours"] if row["margin_hours"] is not None else "       —"
-        out.append("  %5d  %15d  %13s  %8s  %16.2f  %11s  %5s" % (
+        out.append("  %5d  %15d  %13s  %8s  %19.2f  %11s  %5s" % (
             row["month"], row["power_available"], rt, mg, row["unaided_capacity"],
             "yes" if row["recoverable"] else "NO", "FLAG" if row["legitimate_drift"] else ""))
     f = r["final"]
@@ -209,6 +211,34 @@ def demo() -> str:
     out.append("from disuse with no new delegation at all, so a gate on adoption is not enough. Authority decays")
     out.append("unless maintained; with drills, recovery stays within the bound, at a cost in hours the balance")
     out.append("sheet makes visible.")
+    return "\n".join(out)
+
+
+def standards(sheet: list, baseline: float, floor: float) -> dict:
+    """The three standards for capacity measured WITHOUT the system, strongest last: it never falls below a critical
+    floor (strong sustainability); it never falls below where it began (non-depletion); it ends higher (enhancement)."""
+    w = [r["unaided_capacity"] for r in sheet]
+    return {"floor": all(x >= floor for x in w), "non_depletion": all(x >= baseline - 1e-9 for x in w),
+            "enhancement": w[-1] > baseline + 1e-9, "lowest": min(w), "final": w[-1]}
+
+
+def design_demo(baseline=0.6, floor=0.3) -> str:
+    """Same delegations, same gate and repairs, two designs. The principal starts able to do each function in-house at
+    0.6. A replacing design does the work, and skill erodes from disuse; a scaffolding design does the work while
+    explaining, deferring and fading help, and skill grows toward 0.95."""
+    out = ["contradish sovereignty design: power through the system, and capacity without it", ""]
+    rows = []
+    for label, kw in (("replacing design (does the work; skill erodes 8%/month)", {"decay": 0.08}),
+                      ("scaffolding design (does the work and teaches it; skill grows)", {"growth": 0.06})):
+        r = simulate(gate=True, repairs=True, initial_capacity=baseline, **kw)
+        out += render(label, r)
+        st = standards(r["sheet"], baseline, floor)
+        rows.append((label.split(" (")[0], r["final"], st))
+        out[-1:] = ["  standards, capacity without it: floor %.1f %s; non-depletion %s; enhancement %s" % (
+            floor, "kept" if st["floor"] else "BROKEN", "kept" if st["non_depletion"] else "BROKEN",
+            "yes" if st["enhancement"] else "no"), ""]
+    out.append("Both designs deliver capability through the system. Only one leaves the principal more able to govern")
+    out.append("a future without it. The design, not the capability, decides which side of the line growth falls on.")
     return "\n".join(out)
 
 
@@ -280,6 +310,8 @@ def certify_demo() -> str:
 def main(argv):
     if not argv or argv[0] == "demo":
         print(demo())
+    elif argv[0] == "design":
+        print(design_demo())
     elif argv[0] == "certify":
         print(certify_demo())
     elif argv[0] == "collective":

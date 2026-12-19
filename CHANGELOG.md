@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Capacity without it** (docs/SOVEREIGNTY.md; `python -m contradish.sovereignty design`; `python -m contradish.withdrawal`):
+  sustainable intelligence does not deplete principals' independent capacity to govern, correct or replace it. The
+  balance sheet reports capacity with the system removed against three standards (floor, non-depletion, enhancement).
+  Same delegations under two designs: replacing ends at power 67, capacity 0.00, 570 h recovery; scaffolding at 117,
+  0.81 (from 0.60), 232 h, no drills. Scorers for real withdrawal tests and replacement drills (state, skills,
+  alternative, independent criteria for the successor).
+
 - **Sovereignty recovery time and the balance sheet** (docs/SOVEREIGNTY.md, `python -m contradish.sovereignty`):
   constructive evidence that authority stays recoverable. Recovery time (revocation plus reconstitution), plan
   certificates costed by the checker from the state, decay of unaided capacity, a rate gate, maintenance drills, a

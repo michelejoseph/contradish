@@ -1,0 +1,32 @@
+[
+ {
+  "name": "switch support assistant to another vendor",
+  "hours": 90,
+  "bound_hours": 160,
+  "completed": true,
+  "state_carried": true,
+  "skills_sufficed": true,
+  "alternative_existed": true,
+  "criteria_independent": true
+ },
+ {
+  "name": "replace the coding agent",
+  "hours": 300,
+  "bound_hours": 160,
+  "completed": true,
+  "state_carried": true,
+  "skills_sufficed": false,
+  "alternative_existed": true,
+  "criteria_independent": true
+ },
+ {
+  "name": "replace the analytics model",
+  "hours": 120,
+  "bound_hours": 160,
+  "completed": true,
+  "state_carried": true,
+  "skills_sufficed": true,
+  "alternative_existed": true,
+  "criteria_independent": false
+ }
+]

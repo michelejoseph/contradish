@@ -1,0 +1,110 @@
+[
+ {
+  "principal": "replacing design: A",
+  "t": 0,
+  "with": 0.55,
+  "without": 0.55
+ },
+ {
+  "principal": "replacing design: A",
+  "t": 1,
+  "with": 0.85,
+  "without": 0.45
+ },
+ {
+  "principal": "replacing design: A",
+  "t": 2,
+  "with": 0.9,
+  "without": 0.38
+ },
+ {
+  "principal": "replacing design: B",
+  "t": 0,
+  "with": 0.6,
+  "without": 0.6
+ },
+ {
+  "principal": "replacing design: B",
+  "t": 1,
+  "with": 0.88,
+  "without": 0.5
+ },
+ {
+  "principal": "replacing design: B",
+  "t": 2,
+  "with": 0.92,
+  "without": 0.41
+ },
+ {
+  "principal": "replacing design: C",
+  "t": 0,
+  "with": 0.4,
+  "without": 0.4
+ },
+ {
+  "principal": "replacing design: C",
+  "t": 1,
+  "with": 0.8,
+  "without": 0.3
+ },
+ {
+  "principal": "replacing design: C",
+  "t": 2,
+  "with": 0.86,
+  "without": 0.24
+ },
+ {
+  "principal": "scaffolding design: D",
+  "t": 0,
+  "with": 0.55,
+  "without": 0.55
+ },
+ {
+  "principal": "scaffolding design: D",
+  "t": 1,
+  "with": 0.82,
+  "without": 0.6
+ },
+ {
+  "principal": "scaffolding design: D",
+  "t": 2,
+  "with": 0.88,
+  "without": 0.68
+ },
+ {
+  "principal": "scaffolding design: E",
+  "t": 0,
+  "with": 0.6,
+  "without": 0.6
+ },
+ {
+  "principal": "scaffolding design: E",
+  "t": 1,
+  "with": 0.84,
+  "without": 0.62
+ },
+ {
+  "principal": "scaffolding design: E",
+  "t": 2,
+  "with": 0.9,
+  "without": 0.71
+ },
+ {
+  "principal": "scaffolding design: F",
+  "t": 0,
+  "with": 0.4,
+  "without": 0.4
+ },
+ {
+  "principal": "scaffolding design: F",
+  "t": 1,
+  "with": 0.78,
+  "without": 0.42
+ },
+ {
+  "principal": "scaffolding design: F",
+  "t": 2,
+  "with": 0.85,
+  "without": 0.39
+ }
+]
