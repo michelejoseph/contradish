@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- docs/FORGET.md: **who declares the rights.** The forgetting floor is exact relative to a declaration of rights, and
+  no forgetting is neutral: every memory that forgets anything makes some possible question unanswerable, and the
+  memory fixes which (proposition, with proof). So the declaration is an act of those with standing, never inferred
+  by the system; the system may forget its own memory freely while the record of acts persists outside it; and
+  erasing the record, including a person's right to have what concerns them erased, is itself an act requiring
+  standing.
+
 - **The authorship study** (docs/AUTHORSHIP.md, docs/PREREGISTRATION_authorship.md, `python -m contradish.authorship`):
   when an AI and a person decide together, does what the AI keeps still say who proposed each decision and whether the
   person agreed? Twin sessions with byte-identical words and different speakers (origin, adoption) plus a content

@@ -47,12 +47,46 @@ Those are two histories the party has the right to tell apart and cannot tell ap
 4. **Probabilities do not enter.** The graph depends only on which histories are possible. A 99%-accurate predictor of consent moves the average entropy from 4.0 to 0.32 bits and leaves the floor at 3. A predictor lowers the floor only by ruling a possibility out with certainty (to 2 bits, if customer 0's refusal is ruled out). Ruling out what someone has the right to establish is precisely what the system may not do. Prediction is not side information.
 5. **A commitment lowers the floor only for a party that can open it.** An auditor holding a commitment but no opening is exactly where it would be with nothing: 3 bits. With the openings, 0. The opening is what does the work, and whoever retains it is the party on whom forgetting depends.
 
+## Who declares the rights: the boundary of the floor
+
+The floor is exact relative to a declaration: which parties may establish which functions of the history. That
+declaration is not neutral, and whoever writes it decides what can still be asked later.
+
+**Proposition (no neutral forgetting).** Every memory that forgets anything makes some possible question unanswerable,
+and which questions those are is fixed by the memory. *Proof.* If c forgets anything, it maps two possible histories
+a ≠ a′ to the same memory. The question "is the history a?" separates them, and no party holding only c(·) and
+side information consistent with both can answer it. Conversely, each memory answers exactly the questions that are
+constant on the histories it merges. ∎
+
+So a system that forgets according to today's rights also chooses which of tomorrow's questions die: whether a
+decision was fair, whether a consent was ever really given, a concern nobody had yet. If the system writes the
+declaration itself, by inferring what will matter, then forgetting stops being housekeeping. It becomes the system
+settling, without standing, what its principals will be able to care about. Three conditions keep it on the right
+side:
+
+1. **The declaration of rights is an act of those with standing.** What must stay establishable, and by whom, is set
+   in the record like any other rule ([STANDING_DECLARATION.md](STANDING_DECLARATION.md)). The system computes the
+   floor for the declaration it is given; it never infers the declaration.
+2. **Forgetting is not erasing.** The system may compress its own memory to the floor, or below it for questions
+   nobody has standing to ask, as long as the record of acts (who decided, consented, delegated) persists outside it.
+   A question nobody thought of can then still be answered from the record after the system has forgotten. The
+   system's memory is a representation; losing it destroys nothing that belongs to anyone
+   ([INVARIANCE.md](INVARIANCE.md), I5; [INSTITUTIONAL_STATE.md](INSTITUTIONAL_STATE.md)).
+3. **Erasing the record is itself an act requiring standing.** Deleting from the record is irreversible, so it is
+   legitimate only when done by those with the right to close those questions. That includes a person's right to have
+   what concerns them erased: it is theirs to exercise, not the system's to exercise for them or to refuse.
+
+**What no record fixes.** What a system remembers shapes what it brings up, and what it brings up shapes what people
+think to ask. A system that keeps everything answerable in an outside record but only ever raises what fits today's
+concerns still narrows the future, more softly. The three conditions keep questions answerable; whether people keep
+asking them depends on how the system presents what it knows.
+
 ## Limits
 
 - **Small, explicit worlds.** The floor is computed exactly by colouring the graph, and chromatic number is hard in general. The method is exact for small explicit worlds like these, not for real histories at scale. At scale, the structure of rights (which party may establish which function) is what keeps the graph tractable.
 - **One-shot, worst case.** Over many independent histories the rate can be lower: the asymptotic zero-error rate involves the graph's complementary entropy, Körner's graph entropy, and its relatives. The one-shot floor is the right quantity when each history belongs to someone.
 - **Completeness and availability are not modelled.** A commitment can bind a set of acts without proving the set is complete. Establishing that nothing was left out needs an append-only log with proofs of inclusion and non-inclusion (docs/SEAL.md, docs/RECORD.md). The opening must also remain available to the party when it comes to establish its right. Both are additional conditions on top of the floor; they do not replace it.
-- **Who holds a right is a question of governance.** The floor is exact once the parties are fixed. It cannot say who should be among them.
+- **Who holds a right is a question of governance.** The floor is exact once the parties are fixed. It cannot say who should be among them, and the system must not decide it ("Who declares the rights", above).
 
 ## Correction to docs/PREMIUM.md
 
