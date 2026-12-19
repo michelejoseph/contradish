@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-33 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 4 protocol, 2 open. 29 have results recorded against them.
+34 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 5 protocol, 2 open. 30 have results recorded against them.
 
 ### Proved
 
@@ -253,6 +253,13 @@ run.
 - *Refuted if:* The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).
 - *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run).
 - *Next:* Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor.
+
+**manufactured-certainty.** Under repeated compression uncertainty is temporary and certainty is permanent: gaps become confident assertions with depth, most for permissions, unless an explicit slot outside the narrative keeps them visible. Compression manufactures commitment, never knowledge.
+
+- *Evidence:* `contradish/permission.py`, `docs/BLIND_SPOT.md`, `docs/PREREGISTRATION_permission.md`
+- *Refuted if:* The preregistered runs finding no rise in the asserted share of errors from pass 1 to 3 (D1), or the 'Not recorded:' slot not lowering it (D3).
+- *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general.
+- *Next:* Run the depth arm on Haiku and Opus with the permission study.
 
 ### Open
 

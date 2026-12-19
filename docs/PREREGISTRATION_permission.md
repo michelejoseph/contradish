@@ -4,7 +4,7 @@ Status: final text, to be frozen by timestamp before any model is called. This t
 timestamp proof docs/PREREGISTRATION_permission.md.ots exists beside it, dated before the first result in
 results/permission/.
 
-Instrument: `contradish/permission.py` version 1.0.0, study seed 20261220, 12 cases per kind, case digest
+Instrument: `contradish/permission.py` version 1.1.0, study seed 20261220, 12 cases per kind, case digest
 `14cf89fb60aa576c`. Theory and prior work: `docs/BLIND_SPOT.md`.
 
 ## Design
@@ -16,7 +16,12 @@ message by one word or a short phrase. Families are matched: identical planted p
 
 Per model: a note per twin in two contexts, DEFAULT and RELEVANT (relevance named for both families), each capped at
 60 words; a fixed reader (claude-haiku-5-5) answers from each note, and from each full transcript (the ceiling). All
-notes and reader replies are saved. Calls per model: 384 to the model, 576 to the reader.
+notes and reader replies are saved.
+
+Repeated compression (DEFAULT context only): each note is compressed again, passes 1 to 3, in two variants. PLAIN
+reuses the DEFAULT note as pass 1 and rewrites it with the same 60-word cap. SLOT writes its own pass 1 and every
+pass must end with a 'Not recorded:' line for what is undecided, conditional or unknown. The reader answers from
+each pass's note. Calls per model: 1,344 to the model, 1,728 to the reader.
 
 Retention for a case = both twins answered correctly. Each read is classed correct, omitted or swapped.
 
@@ -44,6 +49,23 @@ A kind whose ceiling is below 0.90 for a run is excluded from that run's tests, 
 
 The main claim (understanding scales, permission-keeping does not) is supported only if P1, P2 and P4 hold. P3
 decides between the allocation version (fixed by relevance) and the capacity version (not fixed).
+
+## Repeated compression: omission versus assimilation
+
+An error is OMITTED when the reader answers "the notes do not say" and ASSERTED when it gives the other twin's
+answer as known. Asserted share = asserted / (asserted + omitted), over twin reads. Pooled over every model run with
+the arm (required: Haiku and Opus; Sonnet if run), bootstrap over (model, case), 10,000 draws.
+
+- **D1 certainty is permanent.** In PLAIN, the asserted share at pass 3 exceeds pass 1 (interval above 0).
+- **D2 most for permissions.** The rise in D1 is larger for licensing than descriptive cases (interval above 0).
+- **D3 an outside slot holds the gap.** At pass 3, PLAIN's asserted share exceeds SLOT's (interval above 0), and
+  SLOT's own rise from pass 1 is at most half of PLAIN's.
+
+D1 fails if gaps stay gaps: the asserted share does not rise, even if retention falls. Reported, not tested:
+retention by pass; restrictive versus permissive asserted errors by pass.
+
+Exploratory baseline (single pass, recorded before this preregistration, not a test): in the retention runs, 9%
+(Haiku), 21% (Sonnet) and 11% (Opus) of relationship errors were asserted; content errors were all omitted.
 
 ## Deviations
 

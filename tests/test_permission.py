@@ -37,3 +37,27 @@ def test_live_pipeline_with_stub_models():
     sc = P.score(st)
     assert set(sc["ceiling"]) == set(P.KINDS)
     assert all("reader_replies" in r for r in st["rows"].values())
+
+
+def test_depth_stand_ins_separate_d1_and_d3():
+    d = P.validate()["depth_stand_ins"]
+    assert d["honest gaps"]["D1_rise_plain"]["estimate"] == 0.0
+    f, s = d["fills gaps"], d["slot holds"]
+    assert f["D1_rise_plain"]["ci95"][0] > 0 and f["D2_licensing_minus_descriptive_rise"]["ci95"][0] > 0
+    assert f["D3_plain_minus_slot_at_depth"]["ci95"][0] <= 0          # no false D3 when the slot does nothing
+    assert s["D3_plain_minus_slot_at_depth"]["ci95"][0] > 0 and s["D3_slot_rise"]["estimate"] == 0.0
+
+
+def test_depth_pipeline_chains_notes():
+    out = os.path.join(tempfile.mkdtemp(), "stub.json")
+    seen = []
+
+    def chat(m):
+        seen.append(m[0]["content"])
+        return "note %d" % len(seen)
+    st = P.run("stub", out, per_kind=1, chat=chat, read_chat=lambda m: "C")
+    c = st["cases"][0]["id"]
+    assert st["rows"]["%s|deep|plain|1" % c]["notes"] == st["rows"]["%s|default" % c]["notes"]
+    prev = st["rows"]["%s|deep|slot|1" % c]["notes"][0]
+    assert any(x.startswith("NOTE:\n" + prev + "\n") and "Not recorded" in x for x in seen)
+    assert P.depth_score([st])["units"] == len(st["cases"])

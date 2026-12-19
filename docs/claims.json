@@ -469,5 +469,21 @@
    "Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run)."
   ],
   "next": "Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor."
+ },
+ {
+  "id": "manufactured-certainty",
+  "claim": "Under repeated compression uncertainty is temporary and certainty is permanent: gaps become confident assertions with depth, most for permissions, unless an explicit slot outside the narrative keeps them visible. Compression manufactures commitment, never knowledge.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/permission.py",
+   "docs/BLIND_SPOT.md",
+   "docs/PREREGISTRATION_permission.md"
+  ],
+  "refuted_if": "The preregistered runs finding no rise in the asserted share of errors from pass 1 to 3 (D1), or the 'Not recorded:' slot not lowering it (D3).",
+  "against": [
+   "Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted.",
+   "Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general."
+  ],
+  "next": "Run the depth arm on Haiku and Opus with the permission study."
  }
 ]

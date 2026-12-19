@@ -65,6 +65,26 @@ Pure blind-spot theory predicts incidental details are erased too; Haiku kept th
 invisibility acts on permissions. The working hypothesis is assimilation: compression rewrites conditional and
 withheld permissions into the nearest event ("suggested" becomes "chosen"). Claim 4 tests it.
 
+## Omission versus assimilation: can compression manufacture certainty?
+
+Knowledge cannot grow along a chain of notes: each is a function of the last (data processing). Expressed certainty
+can. The difference, what a note asserts minus what its information supports, is **manufactured certainty**, and the
+decoder decides whether it appears. If each pass keeps a withheld permission with probability q (prior 0.7 granted):
+an OMITTING decoder states it as fact with probability q^k and never falsely; a decoder that FILLS gaps with the
+likeliest value always states it, falsely 0.3(1 - q^k) of the time, every error withheld-read-as-granted; a SAMPLING
+decoder errs 0.42(1 - q^k), both ways.
+
+Known: iterated Bayesian learners converge to their prior (Griffiths and Kalish 2007); LLM telephone chains drift to
+attractors (Perez et al. 2024); expressed certainty in AI-to-AI chains converges to moderate confidence (Lost Before
+Translation, arXiv:2602.17674). So the arrow points to the prior, not to confidence in general: tone moderates while
+missing facts are filled with the default. What compression manufactures is commitment.
+
+contradish's single-pass data (retention runs, corrected count): most relationship errors are honest gaps; only 9%
+(Haiku), 21% (Sonnet), 11% (Opus) are asserted, concentrated on time and, for Haiku, consent. Opus loses consent
+honestly (38 of 39 errors omitted). The claim under test (D1-D3 in the preregistration): notes rarely record what
+they do not know, so a gap does not survive the next pass as a gap; under repeated compression uncertainty is
+temporary and certainty is permanent, unless a slot outside the narrative ('Not recorded:') keeps it.
+
 ## How CAI and contradish fit
 
 CAI maps a system's blind spot: what its signal cannot see, and so what compression erases. contradish supplies what
