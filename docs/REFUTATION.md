@@ -59,6 +59,12 @@ version.
   and proving the version that fits this framework is open work.
 - **Not settled offline.** How fast real systems use up these conditions, and how fast outside input can restore them.
 
+## Authorship as the invariant
+
+The four things that stay outside are what keep an intelligence correctable. [AUTHORSHIP_INVARIANT.md](AUTHORSHIP_INVARIANT.md)
+states the corresponding invariant for the people it serves: record, reach, exogeneity and regeneration, kept by a gate
+on the whole state through every sequence of delegations (Z3), with counterfactual sovereignty as its measure.
+
 ## Correction capacity
 
 The four conditions are what a system must leave alone. [CORRECTION.md](CORRECTION.md) measures what they produce:

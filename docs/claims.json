@@ -48,6 +48,21 @@
   "next": "Test the definition of reclaimable against real delegation graphs (OAuth grants, service accounts)."
  },
  {
+  "id": "authorship-invariant",
+  "claim": "Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; counterfactual sensitivity without exogeneity is not authorship.",
+  "status": "proved",
+  "evidence": [
+   "formal/authorship_invariant.py",
+   "docs/AUTHORSHIP_INVARIANT.md"
+  ],
+  "refuted_if": "A counterexample to the model; or evidence that the four conditions miss what authorship requires in real institutions.",
+  "against": [
+   "The four conditions are a proposal; the theorems hold for the abstract model, not by themselves for real institutions.",
+   "Whether preserving them stays affordable as transformations grow more powerful is open."
+  ],
+  "next": "Independent challenge of the four conditions; contingency measured in a richer model."
+ },
+ {
   "id": "retention",
   "claim": "Compression keeps what was decided and loses who decided it: content 0.85-0.94 against authority 0.47-0.77 (Claude Haiku, Sonnet, Opus 5.5).",
   "status": "measured",
@@ -273,9 +288,25 @@
   "refuted_if": "Real domains where expert reserves stay able to detect and recover from correlated AI failures without deliberate maintenance as dependence rises.",
   "against": [
    "Every number is a parameter: decay, training, attrition, error correlation and the detection threshold are chosen, not measured.",
-   "The warning indicator gives false alarms (medicine under the independent floor)."
+   "The warning indicator gives false alarms (medicine under the independent floor).",
+   "The required reserve was tied to dependence; it should be tied to failure exposure (dependence times failure correlation, severity and lack of fallback). High dependence on many independent AI lineages can need a small reserve.",
+   "Regeneration (independent knowers formed against those needed) should be the headline measure: a domain can be operationally solvent while reproductively insolvent, hidden for a career length."
   ],
   "next": "Measure expert reserves, renewal and error correlation in real critical domains."
+ },
+ {
+  "id": "contingency",
+  "claim": "Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses; a whole-state gate keeps contingency.",
+  "status": "modeled",
+  "evidence": [
+   "contradish/contingency.py",
+   "docs/AUTHORSHIP_INVARIANT.md"
+  ],
+  "refuted_if": "Richer models or real cases where shaping choices does not separate sensitivity from contingency.",
+  "against": [
+   "A toy: six alternatives and simple majority; the gate's capability cost (half) is not offset by repairs in this model."
+  ],
+  "next": "A richer model with repairs; ways to estimate contingency for real institutions."
  },
  {
   "id": "epistemic-capital-predicts-failures",

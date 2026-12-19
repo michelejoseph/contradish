@@ -6,6 +6,13 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Authorship as an invariant under delegation** (docs/AUTHORSHIP_INVARIANT.md, formal/authorship_invariant.py,
+  `python -m contradish.contingency`): record, reach, exogeneity and regeneration, kept by a whole-state gate, survive
+  every finite sequence of delegations; each condition necessary; exogeneity separates authorship from counterfactual
+  sensitivity; regeneration lost through one generation is not restored from inside. Z3: 9/9 results, 10/10 hypotheses
+  necessary. Contingency computed against sensitivity. Two corrections recorded against the solvency claim (reserve
+  tied to failure exposure, not dependence; regeneration as the headline).
+
 - **Epistemic solvency** (docs/SOLVENCY.md, `python -m contradish.solvency`): a stress test of critical epistemic
   capital against correlated AI failure (outage and silent error), with a living reserve that decays, retires and is
   renewed, and independence measured by error correlation. The minimum reserve rises with dependence; drift makes every

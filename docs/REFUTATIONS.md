@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-25 claims: 3 proved, 6 measured, 5 modeled, 6 argued, 3 protocol, 2 open. 21 have results recorded against them.
+27 claims: 4 proved, 6 measured, 6 modeled, 6 argued, 3 protocol, 2 open. 23 have results recorded against them.
 
 ### Proved
 
@@ -49,6 +49,13 @@ run.
 - *Refuted if:* A step-local check shown to guarantee reclaimability under the stated definition, or a sequence admitted by the state gate that ends unreclaimable.
 - *Against:* none recorded yet.
 - *Next:* Test the definition of reclaimable against real delegation graphs (OAuth grants, service accounts).
+
+**authorship-invariant.** Authorship survives every finite sequence of delegations if and only if a gate on the whole state preserves record, reach, exogeneity and regeneration; counterfactual sensitivity without exogeneity is not authorship.
+
+- *Evidence:* `formal/authorship_invariant.py`, `docs/AUTHORSHIP_INVARIANT.md`
+- *Refuted if:* A counterexample to the model; or evidence that the four conditions miss what authorship requires in real institutions.
+- *Against:* The four conditions are a proposal; the theorems hold for the abstract model, not by themselves for real institutions. Whether preserving them stays affordable as transformations grow more powerful is open.
+- *Next:* Independent challenge of the four conditions; contingency measured in a richer model.
 
 ### Measured
 
@@ -128,8 +135,15 @@ run.
 
 - *Evidence:* `contradish/solvency.py`, `docs/SOLVENCY.md`
 - *Refuted if:* Real domains where expert reserves stay able to detect and recover from correlated AI failures without deliberate maintenance as dependence rises.
-- *Against:* Every number is a parameter: decay, training, attrition, error correlation and the detection threshold are chosen, not measured. The warning indicator gives false alarms (medicine under the independent floor).
+- *Against:* Every number is a parameter: decay, training, attrition, error correlation and the detection threshold are chosen, not measured. The warning indicator gives false alarms (medicine under the independent floor). The required reserve was tied to dependence; it should be tied to failure exposure (dependence times failure correlation, severity and lack of fallback). High dependence on many independent AI lineages can need a small reserve. Regeneration (independent knowers formed against those needed) should be the headline measure: a domain can be operationally solvent while reproductively insolvent, hidden for a career length.
 - *Next:* Measure expert reserves, renewal and error correlation in real critical domains.
+
+**contingency.** Counterfactual sensitivity can stay high while contingency on humanity's own choice collapses; a whole-state gate keeps contingency.
+
+- *Evidence:* `contradish/contingency.py`, `docs/AUTHORSHIP_INVARIANT.md`
+- *Refuted if:* Richer models or real cases where shaping choices does not separate sensitivity from contingency.
+- *Against:* A toy: six alternatives and simple majority; the gate's capability cost (half) is not offset by repairs in this model.
+- *Next:* A richer model with repairs; ways to estimate contingency for real institutions.
 
 ### Argued
 
