@@ -117,10 +117,10 @@ run.
 
 **salience-retention.** Models keep a distinction in proportion to how much it changes their own predictions (predictive salience), not how much it matters; this explains why who decided and whose consent are lost, and making them matter to the task restores them.
 
-- *Evidence:* `contradish/salience.py`, `docs/SALIENCE.md`, `docs/PREREGISTRATION_salience.md`, `results/salience/RESULT_haiku.md`
+- *Evidence:* `contradish/salience.py`, `docs/SALIENCE.md`, `docs/PREREGISTRATION_salience.md`, `results/salience/RESULT_haiku.md`, `results/salience/RESULT_sonnet.md`
 - *Refuted if:* The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).
-- *Against:* Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution. Decision ('who decided') stayed low even when salient (0.17 at salience 0.54). One model; reader replies not saved in the first run.
-- *Next:* Run Sonnet, Opus and another vendor (H2); test the exploratory attribution discount directly.
+- *Against:* Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution. Decision ('who decided') stayed low even when salient (0.17 at salience 0.54). One model; reader replies not saved in the first run. Claude Sonnet 5.5: H3 not supported (intervention 0.125, CI -0.125 to 0.375); gap at low salience only -0.25. An audit of its six failures found three reader misreads and three omissions of an unaccepted suggestion, no assimilation: the attribution discount is much smaller than Haiku's and partly the reader's.
+- *Next:* Opus (H2); then decide whether the salience account survives at all, given that Sonnet's losses are small and partly reader error.
 
 ### Modeled
 
