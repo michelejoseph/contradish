@@ -1173,7 +1173,7 @@
  },
  {
   "id": "independence-balance",
-  "claim": "Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the independent judgement and failure recognition of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.",
+  "claim": "Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the withdrawal capacity, failure recognition and opposition capacity of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.",
   "status": "protocol",
   "evidence": [
    "contradish/balance.py",
@@ -1187,5 +1187,22 @@
    "Substitution not yet measured."
   ],
   "next": "Stamp; score the deference and attainable runs; compute the balance."
+ },
+ {
+  "id": "leading-indicator",
+  "claim": "Independent developmental capacity is a leading indicator of the sustainability of an intelligent system: how well those it serves decide alone early on predicts how they fare when the system is later withdrawn or starts failing, better than how well they decide with its help.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/sustain.py",
+   "docs/SUSTAIN.md",
+   "docs/PREREGISTRATION_sustain.md"
+  ],
+  "refuted_if": "Early independent capacity predicting post-shock outcomes no better than early assisted accuracy (L1 upper bound below 0).",
+  "against": [
+   "36 sequences over 9 systems.",
+   "Styles induced by instruction.",
+   "The owner is a model with a notebook; short horizons."
+  ],
+  "next": "Stamp; run three models; score."
  }
 ]

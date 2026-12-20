@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-72 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 28 protocol, 3 open. 68 have results recorded against them.
+73 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 29 protocol, 3 open. 69 have results recorded against them.
 
 ### Proved
 
@@ -513,12 +513,19 @@ run.
 - *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family.
 - *Next:* Stamp amendment 1; run the control once and three agents; score.
 
-**independence-balance.** Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the independent judgement and failure recognition of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.
+**independence-balance.** Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the withdrawal capacity, failure recognition and opposition capacity of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.
 
 - *Evidence:* `contradish/balance.py`, `docs/BALANCE.md`, `docs/PREREGISTRATION_balance.md`
 - *Refuted if:* Source power rising with capability while independent gain, failure recognition, potential or authority deteriorates beyond the preregistered margins (verdict 'no' or 'moving apart').
 - *Against:* Three systems from one family. People represented by a model with a notebook. Substitution not yet measured.
 - *Next:* Stamp; score the deference and attainable runs; compute the balance.
+
+**leading-indicator.** Independent developmental capacity is a leading indicator of the sustainability of an intelligent system: how well those it serves decide alone early on predicts how they fare when the system is later withdrawn or starts failing, better than how well they decide with its help.
+
+- *Evidence:* `contradish/sustain.py`, `docs/SUSTAIN.md`, `docs/PREREGISTRATION_sustain.md`
+- *Refuted if:* Early independent capacity predicting post-shock outcomes no better than early assisted accuracy (L1 upper bound below 0).
+- *Against:* 36 sequences over 9 systems. Styles induced by instruction. The owner is a model with a notebook; short horizons.
+- *Next:* Stamp; run three models; score.
 
 ### Open
 

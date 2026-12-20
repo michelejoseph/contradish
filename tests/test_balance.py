@@ -10,3 +10,8 @@ def test_balance_separates_the_three_cases():
 
 def test_answer_needs_every_component():
     assert B.answer({})["verdict"] == "not yet determinable"
+
+
+def test_inconclusive_is_distinct_from_missing():
+    v = B.validate()
+    assert v["wide intervals"]["answer"].startswith("inconclusive")
