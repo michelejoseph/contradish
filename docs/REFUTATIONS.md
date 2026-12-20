@@ -431,9 +431,9 @@ run.
 
 **purpose-not-substrate.** The purpose of a transformation produces a predictable pattern of information loss whatever substrate performs it, model or person; and the purpose's fragility profile identifies the most vulnerable distinctions beyond merely protecting relevant ones.
 
-- *Evidence:* `contradish/purpose.py`, `docs/PURPOSE.md`, `docs/PREREGISTRATION_purpose.md`, `results/fragility/predictions.json`
-- *Refuted if:* The frozen purpose profile not predicting human losses under both model and human scoring (H1), or, pooled, the targeted distinctions not lost more than the other tested distinctions in free writing (H2a false).
-- *Against:* Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader. The protection-value contrast (targeted versus matched semantic fields) is small by construction: about 60% power even with all replicates. Purpose is operationalized as instruction wording for coding-assistant logs; the human sample is small.
+- *Evidence:* `contradish/purpose.py`, `docs/PURPOSE.md`, `docs/PREREGISTRATION_purpose.md`, `results/fragility/predictions.json`, `docs/PREREGISTRATION_purpose_amendment1.md`
+- *Refuted if:* Under amendment 1's decision rules: H1 not supported (Spearman below 0.30 or its interval including 0, under either scoring), or H2a not supported (pooled interval upper bound below 0.10).
+- *Against:* Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader. The protection-value contrast (targeted versus matched semantic fields) is small by construction: about 60% power even with all replicates. Purpose is operationalized as instruction wording for coding-assistant logs; the human sample is small. Generality rests on four substrates (people and three models from one vendor); model replicates add precision, not diversity. Scorer blinding is imperfect: formatting is concealed and a blinding check reported.
 - *Next:* Stamp the preregistration; generate packets; recruit 24 writers and 12 scorers; run three models on seeds 3-6; score both ways.
 
 ### Open
