@@ -467,9 +467,9 @@ run.
 **meaning-degradation-structure.** Lossy intelligence can produce new, unsupported meaning through omission, and its direction can be predicted from the structure of what survives: a lost limit is inferred as no limit, a lost exception as no exception, a lost party as anyone, while a visibly broken remainder is noticed; the meaning is inferred from an accurately perceived record, not misremembered; and a rule derived only from AI agents in calibration domains predicts, in numbers, what AI agents and people in lottery-drawn domains wrongly infer and do.
 
 - *Evidence:* `contradish/degradation.py`, `docs/DEGRADATION.md`, `docs/PREREGISTRATION_degradation.md`
-- *Refuted if:* Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40), or for people the AI-derived rule's cell error above 0.20 (Q1 lower bound) or no better than knowing people's averages (Q3 lower bound above 0).
-- *Against:* P1 largely set by the generation design. One generator model; AI readers from one family. Single decisions, not tasks.
-- *Next:* Stamp the instrument and preregistration; generate calibration items and run the three AI readers; derive and stamp the rule before 2026-12-23 18:00 UTC; run the lottery; generate, code, read, recruit; score.
+- *Refuted if:* Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40, for AI readers or for people), or for people the AI-derived rule's structure predicting no better than averages (X3 lower bound above 0). Failing exact agreement (X1, H1) refutes the strong hypothesis, not the principle.
+- *Against:* P1 largely set by the generation design. One generator model; AI readers from one family. Single decisions, not tasks. Questions can induce awareness; mitigated by decisions-first, clause-free options and a pre-specified early-trials rule, not eliminated.
+- *Next:* Stamp the instrument and preregistration; calibrate (four domains, three readers) and derive the rule; generate items for all twelve domains; stamp all before 2026-12-23 18:00 UTC; select; code; read; recruit; score.
 
 ### Open
 

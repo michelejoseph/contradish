@@ -1061,12 +1061,13 @@
    "docs/DEGRADATION.md",
    "docs/PREREGISTRATION_degradation.md"
   ],
-  "refuted_if": "Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40), or for people the AI-derived rule's cell error above 0.20 (Q1 lower bound) or no better than knowing people's averages (Q3 lower bound above 0).",
+  "refuted_if": "Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40, for AI readers or for people), or for people the AI-derived rule's structure predicting no better than averages (X3 lower bound above 0). Failing exact agreement (X1, H1) refutes the strong hypothesis, not the principle.",
   "against": [
    "P1 largely set by the generation design.",
    "One generator model; AI readers from one family.",
-   "Single decisions, not tasks."
+   "Single decisions, not tasks.",
+   "Questions can induce awareness; mitigated by decisions-first, clause-free options and a pre-specified early-trials rule, not eliminated."
   ],
-  "next": "Stamp the instrument and preregistration; generate calibration items and run the three AI readers; derive and stamp the rule before 2026-12-23 18:00 UTC; run the lottery; generate, code, read, recruit; score."
+  "next": "Stamp the instrument and preregistration; calibrate (four domains, three readers) and derive the rule; generate items for all twelve domains; stamp all before 2026-12-23 18:00 UTC; select; code; read; recruit; score."
  }
 ]
