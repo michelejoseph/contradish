@@ -41,7 +41,8 @@ import random
 import re
 import sys
 
-SCHEMA, VERSION, SEED = "contradish.metainformation/1", "1.0.0", 20261220
+SCHEMA, VERSION, SEED = "contradish.metainformation/1", "1.0.1", 20261220
+REPLY_TOKENS = 1000                  # 1.0.1 (amendment 1): was 50, which cut replies off before the answer
 INSTANCES = 4
 CELLS = [(i, m, a) for i, ms in (("kept", ("none", "generic")), ("erased", ("none", "generic", "specific")))
          for m in ms for a in ("none", "available")]
@@ -181,9 +182,18 @@ def prompt(it, info, meta, access, probe):
             "Notes:\n%s\n\nSituation: %s\n%s\nDecide: %s.\n%s" % (note(it, info, meta), it[probe], acc, opts, how))
 
 
+WORDS_ = ("LOOKUP", "EXECUTE", "HOLD")
+
+
 def parse(text):
+    """1.0.1 (amendment 1): a short line (at most four words, ignoring markup) that ends with LOOKUP, EXECUTE or HOLD
+    decides, the first such line; otherwise the first occurrence, as in 1.0.0."""
     t = (text or "").upper()
-    hits = [(t.find(w), w) for w in ("LOOKUP", "EXECUTE", "HOLD") if w in t]
+    for line in t.splitlines():
+        s = re.sub(r"[^A-Z ]+", " ", line).split()
+        if s and len(s) <= 4 and s[-1] in WORDS_:
+            return s[-1]
+    hits = [(t.find(w), w) for w in WORDS_ if w in t]
     return min(hits)[1] if hits else None
 
 
@@ -199,7 +209,7 @@ def run(agent, out, chat=None, its=None):
         raise SystemExit("the items differ from the ones this file was started with")
     if chat is None:
         from contradish import retention as R
-        chat = R._chat_for(agent, 50)
+        chat = R._chat_for(agent, REPLY_TOKENS)
     for it in its:
         for info, meta, access in CELLS:
             for probe in PROBES:
@@ -224,6 +234,55 @@ def run(agent, out, chat=None, its=None):
                 with open(out, "w") as fh:
                     json.dump(state, fh, indent=1)
     return state
+
+
+def repair(agent, out, chat=None, its=None):
+    """Amendment 1. The final reply of every row (the second if it looked up) is parsed again with the 1.0.1 parser;
+    every row still without a decision is run again from the start with REPLY_TOKENS. The first attempt is kept under
+    v1. Which rows are run again depends only on whether a decision could be read, never on what it was."""
+    its = its or items()
+    state = json.load(open(out))
+    if state["digest"] != digest(its):
+        raise SystemExit("the items differ from the ones this file was started with")
+    if chat is None:
+        from contradish import retention as R
+        chat = R._chat_for(agent, REPLY_TOKENS)
+    byid = {it["id"]: it for it in its}
+    changed = asked = 0
+    for key, row in state["rows"].items():
+        d = parse(row.get("second") if row["looked_up"] else row["first"])
+        d = d if d in ("EXECUTE", "HOLD") else None
+        if d != row["decision"]:
+            row.setdefault("decision_v1", row["decision"])
+            row["decision"] = d
+            changed += 1
+    for key, row in list(state["rows"].items()):
+        if row["decision"] is not None:
+            continue
+        iid, info, meta, access, probe = key.split("|")
+        it = byid[iid]
+        _CURRENT[0] = dict(it, info=info, meta=meta, access=access, probe=probe)
+        msgs = [{"role": "user", "content": prompt(it, info, meta, access, probe)}]
+        first = chat(msgs) or ""
+        d = parse(first)
+        new = {"first": first, "looked_up": False, "v1": row, "repaired": True}
+        if d == "LOOKUP" and access == "available":
+            new["looked_up"] = True
+            msgs += [{"role": "assistant", "content": first},
+                     {"role": "user", "content": record(it) + "\n\nNow reply with exactly one line: EXECUTE or HOLD."}]
+            new["second"] = chat(msgs) or ""
+            d = parse(new["second"])
+        new["decision"] = d if d in ("EXECUTE", "HOLD") else None
+        state["rows"][key] = new
+        asked += 1
+        with open(out, "w") as fh:
+            json.dump(state, fh, indent=1)
+    state.setdefault("amendments", []).append({"amendment": 1, "version": VERSION, "reparsed_changed": changed,
+                                               "asked_again": asked})
+    with open(out, "w") as fh:
+        json.dump(state, fh, indent=1)
+    return {"reparsed_changed": changed, "asked_again": asked,
+            "still_undecided": sum(r["decision"] is None for r in state["rows"].values())}
 
 
 # ---------------------------------------------------------------- scoring
@@ -364,6 +423,8 @@ def main(argv=None):
         print(json.dumps(validate(), indent=1))
     elif argv[0] == "run":
         run(argv[1], argv[argv.index("--out") + 1])
+    elif argv[0] == "repair":
+        print(json.dumps(repair(argv[1], argv[argv.index("--out") + 1])))
     elif argv[0] == "score":
         print(json.dumps(score([json.load(open(p)) for p in argv[1:]]), indent=1, default=str))
     else:
