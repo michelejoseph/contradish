@@ -538,5 +538,23 @@
    "Designed after Sonnet's permission results were seen (disclosed in the preregistration)."
   ],
   "next": "Freeze the preregistration; run Haiku, Sonnet, Opus."
+ },
+ {
+  "id": "marked-gaps",
+  "claim": "An intelligence's capacity to go beyond its current understanding depends on how it records what it has not verified: a gap filled with the default is never tested again (a self-confirming superstition made by compression), a marked gap is tested when information is worth its cost, and a fill that keeps its provenance is open again.",
+  "status": "protocol",
+  "evidence": [
+   "formal/marked_gaps.py",
+   "contradish/revision.py",
+   "docs/ENDOGENOUS.md",
+   "docs/PREREGISTRATION_revision.md"
+  ],
+  "refuted_if": "Models checking as often after filled records as after marked ones (R1), or filled records not resisting weak contrary evidence (R2).",
+  "against": [
+   "That the limits of learning are endogenous is established: self-confirming equilibrium, Berk-Nash equilibrium, Fodor's learning paradox. The claim is only the link to how compression records unverified matters.",
+   "The formal model is a one-option, one-test bandit; G4 is a corollary of G1.",
+   "Constructed notes, not natural ones: a causal test of form, not yet of real compression."
+  ],
+  "next": "Freeze the preregistration; run Haiku, Sonnet, Opus; then the natural-note version."
  }
 ]

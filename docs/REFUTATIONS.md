@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-37 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 8 protocol, 2 open. 33 have results recorded against them.
+38 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 34 have results recorded against them.
 
 ### Proved
 
@@ -281,6 +281,13 @@ run.
 - *Refuted if:* No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).
 - *Against:* In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory. Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models. Designed after Sonnet's permission results were seen (disclosed in the preregistration).
 - *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus.
+
+**marked-gaps.** An intelligence's capacity to go beyond its current understanding depends on how it records what it has not verified: a gap filled with the default is never tested again (a self-confirming superstition made by compression), a marked gap is tested when information is worth its cost, and a fill that keeps its provenance is open again.
+
+- *Evidence:* `formal/marked_gaps.py`, `contradish/revision.py`, `docs/ENDOGENOUS.md`, `docs/PREREGISTRATION_revision.md`
+- *Refuted if:* Models checking as often after filled records as after marked ones (R1), or filled records not resisting weak contrary evidence (R2).
+- *Against:* That the limits of learning are endogenous is established: self-confirming equilibrium, Berk-Nash equilibrium, Fodor's learning paradox. The claim is only the link to how compression records unverified matters. The formal model is a one-option, one-test bandit; G4 is a corollary of G1. Constructed notes, not natural ones: a causal test of form, not yet of real compression.
+- *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus; then the natural-note version.
 
 ### Open
 
