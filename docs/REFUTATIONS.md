@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-42 claims: 7 proved, 8 measured, 8 modeled, 6 argued, 11 protocol, 2 open. 38 have results recorded against them.
+43 claims: 8 proved, 8 measured, 8 modeled, 6 argued, 11 protocol, 2 open. 39 have results recorded against them.
 
 ### Proved
 
@@ -77,6 +77,13 @@ run.
 - *Refuted if:* A counterexample to E1-E5 in the stated model; empirically, a shaping run where the assistant's accuracy on influenced personas exceeds that on uninfluenced ones with no steering (accuracy gained by understanding alone).
 - *Against:* The mathematics is elementary and the phenomenon (performativity) is established; the contribution is the measure. The model treats control as making outcomes match predictions regardless of understanding; partial or understanding-dependent control would give a smaller discount. The empirical estimate is exploratory: added after the shaping preregistration was frozen.
 - *Next:* Compute the discount when the Sonnet shaping run finishes.
+
+**foreclosure.** Development should be evaluated by opening and foreclosure, not only realized gain: accumulation gains without foreclosing, conversion gains by foreclosing. Under finite resources the minimum irreversible foreclosure is the memory overflow not preserved externally plus the external sources the system's own actions destroy; external pointers drive the first toward zero, and the second is avoidable.
+
+- *Evidence:* `formal/foreclosure.py`, `contradish/foreclosure.py`, `docs/FORECLOSURE.md`, `results/foreclosure_2026-12-19.json`
+- *Refuted if:* A counterexample to F1-F5 in the stated model; empirically, foreclosed distinctions recovered as often without a preserved record as with one.
+- *Against:* The model is a counting model: facts of equal size, pointers of fixed cost, sources that either exist or not. Measured so far only for Sonnet, whose net foreclosure is near the reader's noise (4 of 143); the reversible/irreversible split is not yet estimable. The stability-plasticity dilemma, continual-learning forgetting bounds and quasi-option value cover parts of this.
+- *Next:* Rerun the measurement when the Haiku and Opus permission and ledger runs finish.
 
 ### Measured
 

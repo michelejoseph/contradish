@@ -130,7 +130,10 @@
     "diversity-of-intelligence:test",
     "four-axes:downgrade",
     "four-axes:against",
-    "four-axes:test"
+    "four-axes:test",
+    "foreclosure:downgrade",
+    "foreclosure:against",
+    "foreclosure:test"
    ],
    "role": "authority"
   },
@@ -261,7 +264,10 @@
     "diversity-of-intelligence:test",
     "four-axes:downgrade",
     "four-axes:against",
-    "four-axes:test"
+    "four-axes:test",
+    "foreclosure:downgrade",
+    "foreclosure:against",
+    "foreclosure:test"
    ]
   },
   "independent_reviewer": {
@@ -349,7 +355,9 @@
     "diversity-of-intelligence:upgrade",
     "diversity-of-intelligence:text",
     "four-axes:upgrade",
-    "four-axes:text"
+    "four-axes:text",
+    "foreclosure:upgrade",
+    "foreclosure:text"
    ],
    "role": "authority"
   },

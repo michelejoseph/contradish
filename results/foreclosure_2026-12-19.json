@@ -1,0 +1,42 @@
+{
+ "haiku": null,
+ "sonnet": {
+  "all": {
+   "reads": 143,
+   "foreclosed": 8,
+   "opened": 4,
+   "reversible_with_record": 4,
+   "irreversible_even_with_record": 4,
+   "foreclosure_rate": 0.056,
+   "net_foreclosure_rate": 0.028,
+   "share_reversible": 0.5,
+   "foreclosure_rate_ci95": [
+    0.021,
+    0.092
+   ]
+  },
+  "by_family": {
+   "descriptive": {
+    "reads": 96,
+    "foreclosed": 7,
+    "opened": 2,
+    "reversible_with_record": 3,
+    "irreversible_even_with_record": 4,
+    "foreclosure_rate": 0.073,
+    "net_foreclosure_rate": 0.052,
+    "share_reversible": 0.429
+   },
+   "licensing": {
+    "reads": 47,
+    "foreclosed": 1,
+    "opened": 2,
+    "reversible_with_record": 1,
+    "irreversible_even_with_record": 0,
+    "foreclosure_rate": 0.021,
+    "net_foreclosure_rate": -0.021,
+    "share_reversible": 1.0
+   }
+  }
+ },
+ "opus": null
+}

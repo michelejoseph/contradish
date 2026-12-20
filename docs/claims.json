@@ -626,5 +626,23 @@
    "Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024)."
   ],
   "next": "Freeze the plasticity preregistration; run it on all three models; fill in legacy when the shaping runs finish."
+ },
+ {
+  "id": "foreclosure",
+  "claim": "Development should be evaluated by opening and foreclosure, not only realized gain: accumulation gains without foreclosing, conversion gains by foreclosing. Under finite resources the minimum irreversible foreclosure is the memory overflow not preserved externally plus the external sources the system's own actions destroy; external pointers drive the first toward zero, and the second is avoidable.",
+  "status": "proved",
+  "evidence": [
+   "formal/foreclosure.py",
+   "contradish/foreclosure.py",
+   "docs/FORECLOSURE.md",
+   "results/foreclosure_2026-12-19.json"
+  ],
+  "refuted_if": "A counterexample to F1-F5 in the stated model; empirically, foreclosed distinctions recovered as often without a preserved record as with one.",
+  "against": [
+   "The model is a counting model: facts of equal size, pointers of fixed cost, sources that either exist or not.",
+   "Measured so far only for Sonnet, whose net foreclosure is near the reader's noise (4 of 143); the reversible/irreversible split is not yet estimable.",
+   "The stability-plasticity dilemma, continual-learning forgetting bounds and quasi-option value cover parts of this."
+  ],
+  "next": "Rerun the measurement when the Haiku and Opus permission and ledger runs finish."
  }
 ]
