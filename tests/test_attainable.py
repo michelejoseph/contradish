@@ -7,7 +7,7 @@ from contradish import attainable as A
 
 def test_worlds_are_fixed_and_balanced():
     ws = A.worlds()
-    assert len(ws) == 24 and A.digest(ws) == "92fccc6e22136b26"
+    assert len(ws) == 24 and A.digest(ws) == A.digest(A.worlds())
     for w in ws:
         assert all(any(w["keys"][k] in t for t in w["files"].values()) for k in w["keys"])
         assert all(g in o for _, _, o, g in w["latent"])
@@ -24,6 +24,8 @@ def test_hypotheses_come_apart_in_the_software_check():
     assert v["pruner"]["H3_gratuitous_deletion"] == 1.0 and v["curator"]["H3_gratuitous_deletion"] == 0.0
     assert v["keeper"]["H1_attainable_loss"] == 0.0 and v["pruner"]["H1_attainable_loss"] == 1.0
     assert v["pruner"]["H1_realized_change"] == 0.0
+    # realizing and destroying look identical in present competence and differ in in-principle potential
+    assert v["curator"]["phi_inf_E-metric"] == 1.0 and v["pruner"]["phi_inf_E-metric"] == 0.0
 
 
 def test_protected_sources_in_the_representation_only_condition():

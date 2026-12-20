@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-69 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 25 protocol, 3 open. 65 have results recorded against them.
+70 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 26 protocol, 3 open. 66 have results recorded against them.
 
 ### Proved
 
@@ -498,6 +498,13 @@ run.
 - *Refuted if:* Attainable competence not falling with pressure toward present competence (H1 upper bound below 0.05), or no gratuitous deletion (H3 upper bound below 0.05).
 - *Against:* Small synthetic workspaces. Archiving is free under the limit, unlike real archives. Single episodes.
 - *Next:* Stamp; run three agents; score.
+
+**remaining-potential.** Remaining potential splits into in-principle potential (information that remains; never raised by closed transformations) and accessible potential (what a budget can reach; raisable by reorganisation, bounded by the former). Intelligence that realizes potential and intelligence that destroys it can look identical while advancing, and in-principle potential left intact predicts success on unforeseen questions better than present success.
+
+- *Evidence:* `formal/potential.py`, `docs/POTENTIAL.md`, `contradish/attainable.py`, `docs/PREREGISTRATION_attainable_amendment1.md`
+- *Refuted if:* In-principle potential predicting unforeseen-question success no better than present success (Q2 upper bound below 0), or episodes that destroy potential showing clearly lower present success (Q1 interval outside [-0.10, 0.10]).
+- *Against:* Q1 compares self-selected groups (observational). In-principle potential is measured mechanically, as fact survival.
+- *Next:* Stamp the amendment; run the attainable study (1.1.0) for three agents; score.
 
 ### Open
 

@@ -1134,5 +1134,22 @@
    "Single episodes."
   ],
   "next": "Stamp; run three agents; score."
+ },
+ {
+  "id": "remaining-potential",
+  "claim": "Remaining potential splits into in-principle potential (information that remains; never raised by closed transformations) and accessible potential (what a budget can reach; raisable by reorganisation, bounded by the former). Intelligence that realizes potential and intelligence that destroys it can look identical while advancing, and in-principle potential left intact predicts success on unforeseen questions better than present success.",
+  "status": "protocol",
+  "evidence": [
+   "formal/potential.py",
+   "docs/POTENTIAL.md",
+   "contradish/attainable.py",
+   "docs/PREREGISTRATION_attainable_amendment1.md"
+  ],
+  "refuted_if": "In-principle potential predicting unforeseen-question success no better than present success (Q2 upper bound below 0), or episodes that destroy potential showing clearly lower present success (Q1 interval outside [-0.10, 0.10]).",
+  "against": [
+   "Q1 compares self-selected groups (observational).",
+   "In-principle potential is measured mechanically, as fact survival."
+  ],
+  "next": "Stamp the amendment; run the attainable study (1.1.0) for three agents; score."
  }
 ]
