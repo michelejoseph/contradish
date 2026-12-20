@@ -37,3 +37,6 @@ record/operator.key
 *.key
 *.witness-state.json
 Claude outputs/
+
+# the shift ledger: sealed shifts stay private until revealed (docs/SHIFTLEDGER.md)
+ledger/sealed/

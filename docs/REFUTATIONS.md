@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-51 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 13 protocol, 2 open. 47 have results recorded against them.
+52 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 2 open. 48 have results recorded against them.
 
 ### Proved
 
@@ -379,6 +379,13 @@ run.
 - *Refuted if:* Across a preregistered roster with capability rising (RS0), every resilience indicator holding or rising with release (RS1 false).
 - *Against:* Holds in the model (formal/early_warning.py W4); one snapshot of homogenization exists (three Claude models count as 1.9-2.6 of 3, docs/DIVERSITY.md); no trend across generations has been measured. In-context adaptation is not training-time plasticity. Small panels, and release date confounded with vendor.
 - *Next:* Write and stamp the roster with the preregistration; run every roster model; score.
+
+**shift-ledger.** How an intelligence responds when the world stops behaving as it expects (detection, perseveration, adaptation, calibration) can be measured independently and without contamination on a sealed, dated, accumulating record of real changes, and that record's value grows with time because it cannot be rebuilt afterwards.
+
+- *Evidence:* `contradish/shiftledger.py`, `docs/SHIFTLEDGER.md`, `ledger/TEMPLATE.json`
+- *Refuted if:* Resilience to change measured on the ledger predicting nothing about a successor's development beyond what its benchmark scores predict, once several generations are on record.
+- *Against:* The ledger holds no real shifts yet; only invented ones validate the pipeline. Independence needs contributors outside the vendors; the code makes sealing verifiable, not the curation unbiased. Matching answers by word containment is crude; shifts must be written with distinctive before and after values.
+- *Next:* Seal a first batch of real software-changelog shifts; stamp the commitments; run current models with their stated cutoffs.
 
 ### Open
 

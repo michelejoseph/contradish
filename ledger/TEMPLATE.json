@@ -1,0 +1,13 @@
+[
+ {
+  "id": "sw-0001",
+  "domain": "software",
+  "question": "In LIBRARY version X and later, what does FUNCTION do by default when CONDITION? Answer in a few words.",
+  "before": "the behaviour before the change, in a few distinctive words",
+  "after": "the behaviour after the change, in different distinctive words",
+  "changed_on": "YYYY-MM-DD (the release date of the version that changed it; null for a stable control record)",
+  "evidence": "One sentence a reader could check, paraphrasing the changelog or release notes, with the version number.",
+  "contributor": "your name or handle",
+  "source": "URL of the changelog or release notes"
+ }
+]

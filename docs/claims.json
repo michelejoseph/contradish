@@ -805,5 +805,22 @@
    "Small panels, and release date confounded with vendor."
   ],
   "next": "Write and stamp the roster with the preregistration; run every roster model; score."
+ },
+ {
+  "id": "shift-ledger",
+  "claim": "How an intelligence responds when the world stops behaving as it expects (detection, perseveration, adaptation, calibration) can be measured independently and without contamination on a sealed, dated, accumulating record of real changes, and that record's value grows with time because it cannot be rebuilt afterwards.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/shiftledger.py",
+   "docs/SHIFTLEDGER.md",
+   "ledger/TEMPLATE.json"
+  ],
+  "refuted_if": "Resilience to change measured on the ledger predicting nothing about a successor's development beyond what its benchmark scores predict, once several generations are on record.",
+  "against": [
+   "The ledger holds no real shifts yet; only invented ones validate the pipeline.",
+   "Independence needs contributors outside the vendors; the code makes sealing verifiable, not the curation unbiased.",
+   "Matching answers by word containment is crude; shifts must be written with distinctive before and after values."
+  ],
+  "next": "Seal a first batch of real software-changelog shifts; stamp the commitments; run current models with their stated cutoffs."
  }
 ]
