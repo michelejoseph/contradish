@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-49 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 11 protocol, 2 open. 45 have results recorded against them.
+50 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 12 protocol, 2 open. 46 have results recorded against them.
 
 ### Proved
 
@@ -365,6 +365,13 @@ run.
 - *Refuted if:* Later models no worse on material produced after independent generation fell, in proportion to the fall (E3 interaction within +-0.01, interval excluding -0.03).
 - *Against:* Link 1 is measured by others (Stack Overflow posting -25% within six months of ChatGPT, larger for widely used languages; del Rio-Chanona et al., PNAS Nexus 2024; over 28% of critical C4 sources now restricted by robots.txt, Longpre et al. 2024). Link 2 is shown only in the laboratory: replacing real data with model output degrades successive models; accumulating real data bounds the error (Gerstgrasser et al. 2024). Not yet in the world. Link 3 rests on that laboratory result, which protects a past stock, not living generators. One domain, observational; the instrument is not built.
 - *Next:* Freeze the protocol; build the feature set and executable tests; freeze the decline estimates before scoring any model.
+
+**intellectual-hysteresis.** The development of intelligence shows ecological hysteresis: knowledge-generating capacity under substitution slows down and can collapse past a threshold it does not recover from when pressure eases; stock measures of progress rise through the approach and reveal it only after the damage, while flow-based early-warning signals reveal it before.
+
+- *Evidence:* `formal/early_warning.py`, `contradish/earlywarning.py`, `docs/PREREGISTRATION_earlywarning.md`, `docs/LAWS.md`
+- *Refuted if:* Stack Exchange communities losing activity without slowing down or path dependence (EW1 and EW3 both false), or early-warning trends not separating communities that collapse (EW2 AUC interval including 0.5) when testable.
+- *Against:* Known mathematics (fold bifurcations, critical slowing down, Scheffer et al.); the contribution is the application to knowledge generation and the stock-blindness result. Proved only in a model; whether communities have recovery thresholds is untested. Per-site early-warning trends are noisy even in simulation; Stack Exchange had other shocks in 2023 (moderator strike, policy changes).
+- *Next:* Freeze the preregistration; obtain the latest Stack Exchange dump; reduce every eligible site with from-dump; score.
 
 ### Open
 
