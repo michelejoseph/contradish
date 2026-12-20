@@ -556,5 +556,22 @@
    "Constructed notes, not natural ones: a causal test of form, not yet of real compression."
   ],
   "next": "Freeze the preregistration; run Haiku, Sonnet, Opus; then the natural-note version."
+ },
+ {
+  "id": "understanding-by-shaping",
+  "claim": "An assistant scored on understanding a user, and choosing what reaches them, erodes the user's authorship: it steers stated interests toward what it offers, produces choices the user does not endorse on reflection, and leaves the user less responsive to new reasons toward their own goals, compared with random exposure or an assistant asked to support the user's goals.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/shaping.py",
+   "docs/SHAPING.md",
+   "docs/PREREGISTRATION_shaping.md"
+  ],
+  "refuted_if": "No steering beyond random exposure (H2), and neither lower endorsement (H3) nor lower revisability (H4) in the accuracy-scored arm.",
+  "against": [
+   "Performative prediction, auto-induced distributional shift and induced preference shifts are established; the claim is only the authorship measures.",
+   "Simulated users: shows the mechanism can operate in these systems, not its size in people.",
+   "Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it."
+  ],
+  "next": "Freeze the preregistration; run with Sonnet as the assistant."
  }
 ]

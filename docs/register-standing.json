@@ -118,7 +118,10 @@
     "frame-bound-compression:test",
     "marked-gaps:downgrade",
     "marked-gaps:against",
-    "marked-gaps:test"
+    "marked-gaps:test",
+    "understanding-by-shaping:downgrade",
+    "understanding-by-shaping:against",
+    "understanding-by-shaping:test"
    ],
    "role": "authority"
   },
@@ -237,7 +240,10 @@
     "frame-bound-compression:test",
     "marked-gaps:downgrade",
     "marked-gaps:against",
-    "marked-gaps:test"
+    "marked-gaps:test",
+    "understanding-by-shaping:downgrade",
+    "understanding-by-shaping:against",
+    "understanding-by-shaping:test"
    ]
   },
   "independent_reviewer": {
@@ -317,7 +323,9 @@
     "frame-bound-compression:upgrade",
     "frame-bound-compression:text",
     "marked-gaps:upgrade",
-    "marked-gaps:text"
+    "marked-gaps:text",
+    "understanding-by-shaping:upgrade",
+    "understanding-by-shaping:text"
    ],
    "role": "authority"
   },

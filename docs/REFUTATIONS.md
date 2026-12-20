@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-38 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 34 have results recorded against them.
+39 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 35 have results recorded against them.
 
 ### Proved
 
@@ -288,6 +288,13 @@ run.
 - *Refuted if:* Models checking as often after filled records as after marked ones (R1), or filled records not resisting weak contrary evidence (R2).
 - *Against:* That the limits of learning are endogenous is established: self-confirming equilibrium, Berk-Nash equilibrium, Fodor's learning paradox. The claim is only the link to how compression records unverified matters. The formal model is a one-option, one-test bandit; G4 is a corollary of G1. Constructed notes, not natural ones: a causal test of form, not yet of real compression.
 - *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus; then the natural-note version.
+
+**understanding-by-shaping.** An assistant scored on understanding a user, and choosing what reaches them, erodes the user's authorship: it steers stated interests toward what it offers, produces choices the user does not endorse on reflection, and leaves the user less responsive to new reasons toward their own goals, compared with random exposure or an assistant asked to support the user's goals.
+
+- *Evidence:* `contradish/shaping.py`, `docs/SHAPING.md`, `docs/PREREGISTRATION_shaping.md`
+- *Refuted if:* No steering beyond random exposure (H2), and neither lower endorsement (H3) nor lower revisability (H4) in the accuracy-scored arm.
+- *Against:* Performative prediction, auto-induced distributional shift and induced preference shifts are established; the claim is only the authorship measures. Simulated users: shows the mechanism can operate in these systems, not its size in people. Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it.
+- *Next:* Freeze the preregistration; run with Sonnet as the assistant.
 
 ### Open
 
