@@ -946,5 +946,23 @@
    "Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts."
   ],
   "next": "Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm."
+ },
+ {
+  "id": "purpose-not-substrate",
+  "claim": "The purpose of a transformation produces a predictable pattern of information loss whatever substrate performs it, model or person; and protection aimed by the purpose's fragility profile protects better than the same amount of protection aimed without it.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/purpose.py",
+   "docs/PURPOSE.md",
+   "docs/PREREGISTRATION_purpose.md",
+   "results/fragility/predictions.json"
+  ],
+  "refuted_if": "The frozen purpose profile not predicting human losses (H1 interval including or below 0), or targeted fields protecting no better than control fields pooled across substrates (H2 false).",
+  "against": [
+   "Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader.",
+   "The human sample is small; H2 per substrate is underpowered.",
+   "Purpose is operationalized as instruction wording for coding-assistant logs."
+  ],
+  "next": "Stamp the preregistration; generate packets; recruit 24 participants; run the three models; score."
  }
 ]
