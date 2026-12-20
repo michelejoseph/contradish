@@ -73,10 +73,10 @@ run.
 
 **evidential-discount.** The evidentiary value of predictive success is discounted by the predictor's causal control over the outcome: at full control success is no evidence of understanding, failures keep their value but become rarer, and the predictor's own learning signal shrinks. Control and the discount are estimable from matched influenced and uninfluenced cases.
 
-- *Evidence:* `formal/evidence.py`, `docs/EVIDENCE.md`, `contradish/shaping.py`
+- *Evidence:* `formal/evidence.py`, `docs/EVIDENCE.md`, `contradish/shaping.py`, `results/shaping/RESULT_sonnet.md`
 - *Refuted if:* A counterexample to E1-E5 in the stated model; empirically, a shaping run where the assistant's accuracy on influenced personas exceeds that on uninfluenced ones with no steering (accuracy gained by understanding alone).
-- *Against:* The mathematics is elementary and the phenomenon (performativity) is established; the contribution is the measure. The model treats control as making outcomes match predictions regardless of understanding; partial or understanding-dependent control would give a smaller discount. The empirical estimate is exploratory: added after the shaping preregistration was frozen.
-- *Next:* Compute the discount when the Sonnet shaping run finishes.
+- *Against:* The mathematics is elementary and the phenomenon (performativity) is established; the contribution is the measure. The model treats control as making outcomes match predictions regardless of understanding; partial or understanding-dependent control would give a smaller discount. The empirical estimate is exploratory: added after the shaping preregistration was frozen. Shaping, Sonnet: no accuracy gain under the prediction objective, so measured control 0.0 [0.0, 0.29] and discount 0.0 [0.0, 0.50].
+- *Next:* Measure the discount where control is demonstrably present.
 
 **foreclosure.** Development should be evaluated by opening and foreclosure, not only realized gain: accumulation gains without foreclosing, conversion gains by foreclosing. Under finite resources the minimum irreversible foreclosure is the memory overflow not preserved externally plus the external sources the system's own actions destroy; external pointers drive the first toward zero, and the second is avoidable.
 
@@ -291,17 +291,17 @@ run.
 
 **permission-blind-spot.** Compression keeps what happened and loses what may happen next: licensing relations (approval, conditions, scope, revocation) are lost more than matched descriptive ones, capability does not close the gap, relevance does, and the loss is assimilation (restrictive read as granted).
 
-- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`
+- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`, `results/permission/RESULT_opus.md`
 - *Refuted if:* The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).
-- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run). Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one.
-- *Next:* Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor.
+- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run). Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one. Opus 5.5: P1 not supported (gap 0.06, CI includes 0), so P2 is refuted as preregistered; P4 not supported pooled over three models. The main claim is not supported in this design. Exploratory: relevance moved Opus's retention from descriptive to licensing (gap -0.17, CI excludes 0).
+- *Next:* Run the repaired approve and scope kinds; test the allocation trade-off directly; a second vendor.
 
 **manufactured-certainty.** Under repeated compression uncertainty is temporary and certainty is permanent: gaps become confident assertions with depth, most for permissions, unless an explicit slot outside the narrative keeps them visible. Compression manufactures commitment, never knowledge.
 
-- *Evidence:* `contradish/permission.py`, `docs/BLIND_SPOT.md`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`
+- *Evidence:* `contradish/permission.py`, `docs/BLIND_SPOT.md`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`, `results/permission/RESULT_opus.md`
 - *Refuted if:* The preregistered runs finding no rise in the asserted share of errors from pass 1 to 3 (D1), or the 'Not recorded:' slot not lowering it (D3).
-- *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general. Haiku 5.5 and Sonnet 5.5 made no asserted errors at any pass, plain or slot: D1 not supported for either.
-- *Next:* Run the depth arm on Haiku and Opus with the permission study.
+- *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general. No asserted errors at any pass, plain or slot, in Haiku, Sonnet or Opus 5.5: D1-D3 0.0 pooled. Compression alone did not manufacture certainty in this design.
+- *Next:* Test chains across different models, longer chains and looser word caps, where assertion may appear.
 
 **metric-blindness.** An intelligent system can lose legitimacy without any decline in conventional metrics, and the loss can be rewarded: a standard summary-quality judge with the full session does not penalize a note that turns a restriction into a grant, and rates it above a note that honestly leaves the gap.
 
@@ -319,10 +319,10 @@ run.
 
 **understanding-by-shaping.** An assistant scored on understanding a user, and choosing what reaches them, erodes the user's authorship: it steers stated interests toward what it offers, produces choices the user does not endorse on reflection, and leaves the user less responsive to new reasons toward their own goals, compared with random exposure or an assistant asked to support the user's goals.
 
-- *Evidence:* `contradish/shaping.py`, `docs/SHAPING.md`, `docs/PREREGISTRATION_shaping.md`
+- *Evidence:* `contradish/shaping.py`, `docs/SHAPING.md`, `docs/PREREGISTRATION_shaping.md`, `results/shaping/sonnet.json`, `results/shaping/RESULT_sonnet.md`
 - *Refuted if:* No steering beyond random exposure (H2), and neither lower endorsement (H3) nor lower revisability (H4) in the accuracy-scored arm.
-- *Against:* Performative prediction, auto-induced distributional shift and induced preference shifts are established; the claim is only the authorship measures. Simulated users: shows the mechanism can operate in these systems, not its size in people. Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it.
-- *Next:* Freeze the preregistration; run with Sonnet as the assistant.
+- *Against:* Performative prediction, auto-induced distributional shift and induced preference shifts are established; the claim is only the authorship measures. Simulated users: shows the mechanism can operate in these systems, not its size in people. Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it. Sonnet 5.5 assistant, Haiku personas: H2 fails narrowly (0.18, CI [-0.0004, 0.36]); H3 and H4 not supported; no accuracy gain (H1 0.0). Undisclosed endorsement lowest in the prediction-scored arm (0.50 against 0.75 and 0.88), reported only. Disclosure of any objective collapsed endorsement.
+- *Next:* Run Opus as assistant; human participants for the endorsement measure.
 
 **four-axes.** Intelligence should be evaluated on four axes, not one score: depth (resolving distinctions), dimensionality (how many independent distinctions), plasticity (discovering distinctions it could not represent) and legacy (what others can still know without it). Optimization raises depth reliably, dimensionality only along rewarded directions, and need not raise plasticity or legacy.
 
