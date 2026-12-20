@@ -17,4 +17,4 @@ def test_exogeneity_checks_pass():
 
 
 def test_regeneration_checks_pass():
-    assert _run("regeneration.py").count("CHECKED") == 9
+    assert _run("regeneration.py").count("CHECKED") == 13

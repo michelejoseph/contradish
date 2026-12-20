@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-48 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 10 protocol, 2 open. 44 have results recorded against them.
+49 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 11 protocol, 2 open. 45 have results recorded against them.
 
 ### Proved
 
@@ -99,7 +99,7 @@ run.
 - *Against:* The inequality is elementary (chain rule, data processing); related ideas: Schmidhuber's compression progress, open-endedness as observer-relative novelty and learnability (Hughes et al.), model collapse (Shumailov et al.). The contribution is identifying the common quantity. Necessary, not sufficient: memory and the power to act are also required. The exogenous surprise rate is proposed, not yet measured on any real system.
 - *Next:* Measure the exogenous surprise rate on a real development process (successive model generations, or a research field over time).
 
-**regeneration-law.** When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling.
+**regeneration-law.** When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling. When influence suppresses regeneration (substitution), the ceiling falls; if substitution grows with capability, long-run capability saturates at sqrt(r0 K/(4 kappa delta)) whatever the efficiency; protecting a share of generators restores growth.
 
 - *Evidence:* `formal/regeneration.py`, `docs/LAWS.md`
 - *Refuted if:* Intelligence not depending on independent resources in this form (no depletion, no regeneration limit); or a counterexample to G1-G9 in the model.
@@ -358,6 +358,13 @@ run.
 - *Refuted if:* No concealment penalty (O2 false) when the verifier verifies well (O1 true), or independent experts adding nothing beyond questioning the author (O4 false) across pairs.
 - *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only.
 - *Next:* Freeze the preregistration; run the three pairs.
+
+**epistemic-ecology.** Intelligence has an ecology: its influence lowers the rate at which its environment produces independently discoverable information, that lower rate later constrains its own development, and protecting independent generators prevents the decline.
+
+- *Evidence:* `docs/PREREGISTRATION_ecology.md`, `formal/regeneration.py`, `docs/LAWS.md`
+- *Refuted if:* Later models no worse on material produced after independent generation fell, in proportion to the fall (E3 interaction within +-0.01, interval excluding -0.03).
+- *Against:* Link 1 is measured by others (Stack Overflow posting -25% within six months of ChatGPT, larger for widely used languages; del Rio-Chanona et al., PNAS Nexus 2024; over 28% of critical C4 sources now restricted by robots.txt, Longpre et al. 2024). Link 2 is shown only in the laboratory: replacing real data with model output degrades successive models; accumulating real data bounds the error (Gerstgrasser et al. 2024). Not yet in the world. Link 3 rests on that laboratory result, which protects a past stock, not living generators. One domain, observational; the instrument is not built.
+- *Next:* Freeze the protocol; build the feature set and executable tests; freeze the decline estimates before scoring any model.
 
 ### Open
 

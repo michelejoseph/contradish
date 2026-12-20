@@ -738,7 +738,7 @@
  },
  {
   "id": "regeneration-law",
-  "claim": "When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling.",
+  "claim": "When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling. When influence suppresses regeneration (substitution), the ceiling falls; if substitution grows with capability, long-run capability saturates at sqrt(r0 K/(4 kappa delta)) whatever the efficiency; protecting a share of generators restores growth.",
   "status": "proved",
   "evidence": [
    "formal/regeneration.py",
@@ -751,5 +751,23 @@
    "The net producer grows without bound because the model has no other limit."
   ],
   "next": "Estimate r and K for human-generated data and independent evaluation, and q for current training practice; place current AI development relative to q*."
+ },
+ {
+  "id": "epistemic-ecology",
+  "claim": "Intelligence has an ecology: its influence lowers the rate at which its environment produces independently discoverable information, that lower rate later constrains its own development, and protecting independent generators prevents the decline.",
+  "status": "protocol",
+  "evidence": [
+   "docs/PREREGISTRATION_ecology.md",
+   "formal/regeneration.py",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "Later models no worse on material produced after independent generation fell, in proportion to the fall (E3 interaction within +-0.01, interval excluding -0.03).",
+  "against": [
+   "Link 1 is measured by others (Stack Overflow posting -25% within six months of ChatGPT, larger for widely used languages; del Rio-Chanona et al., PNAS Nexus 2024; over 28% of critical C4 sources now restricted by robots.txt, Longpre et al. 2024).",
+   "Link 2 is shown only in the laboratory: replacing real data with model output degrades successive models; accumulating real data bounds the error (Gerstgrasser et al. 2024). Not yet in the world.",
+   "Link 3 rests on that laboratory result, which protects a past stock, not living generators.",
+   "One domain, observational; the instrument is not built."
+  ],
+  "next": "Freeze the protocol; build the feature set and executable tests; freeze the decline estimates before scoring any model."
  }
 ]

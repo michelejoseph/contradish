@@ -30,6 +30,23 @@ at rate delta as the world changes:
   G9  net production: when the intelligence returns gamma s per unit capability to the stock, the stock never falls
       below its natural trajectory iff gamma s >= q (exact); simulated, a net producer passes the extractive ceiling
       C_max, which no consuming intelligence can exceed (in this model, which has no other limit)
+
+Substitution (G10-G13). The evidence suggests influence acts less by depleting the stock than by suppressing its
+renewal: people ask the intelligence instead of producing independent knowledge (Stack Overflow fell about 25% after
+ChatGPT, most for the languages models handle best). So let regeneration fall with capability,
+r(C) = r0 [pi + (1 - pi)/(1 + sigma C)], where sigma is substitution and pi the share of generators protected from it.
+
+  G10 the self-lowering ceiling: with sigma > 0 the best sustainable capability falls below eta r0 K/(4 delta) and keeps
+      falling as sigma rises, even at the best consumption intensity
+  G11 saturation: if substitution grows with capability (sigma = kappa eta: more capable systems are substituted for
+      more), then for every eta and q, C* <= sqrt(r0 K/(4 kappa delta)): efficiency can no longer raise long-run
+      capability past a fixed bound, though without substitution the ceiling rises linearly in eta. Proof: C* <=
+      sqrt(r0 a/(sigma q)) with a = 1 - delta/(eta q K); with y = eta q this is sqrt(r0 (1 - delta/(y K))/(kappa y)),
+      largest at y = 2 delta/K. Checked on a grid of eta and q, and the approach to the bound numerically
+  G12 protection restores the ceiling: the best sustainable capability rises with the protected share pi and equals
+      eta r0 K/(4 delta) at pi = 1
+  G13 protection restores growth: with any protected share pi > 0, the ceiling is at least pi eta r0 K/(4 delta), so
+      long-run capability again grows without bound in efficiency, even when substitution scales with capability
 """
 import sys
 from fractions import Fraction as F
@@ -168,6 +185,65 @@ check("G9 net production: the stock never falls below its natural trajectory iff
       "passes the consumers' ceiling C_max", g9 and past and all(y[0] >= K - 1e-9 for _, y in tr),
       "exact over the grid; producer (gamma s = 1.5 q) passes C_max = %.2f at t=%.1f with its stock at or above K"
       % (Cmax, min(past) if past else -1))
+
+
+# ---------------------------------------------------------------- substitution (G10-G13)
+import math
+
+
+def cstar_sub(q, r0, K, eta, d, sigma, pi=0.0):
+    """Interior equilibrium capability when regeneration is r0 [pi + (1 - pi)/(1 + sigma C)]: solve
+    r(C) (1 - R*/K) = q C with R* = d/(eta q), by bisection (the left side falls in C, the right rises)."""
+    a = 1 - d / (eta * q * K)
+    if a <= 0:
+        return 0.0
+    f = lambda C: r0 * (pi + (1 - pi) / (1 + sigma * C)) * a - q * C  # noqa: E731
+    lo, hi = 0.0, r0 * a / q + 1e-12
+    for _ in range(200):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) > 0 else (lo, mid)
+    return (lo + hi) / 2
+
+
+def best(r0, K, eta, d, sigma, pi=0.0):
+    qmin = d / (eta * K)
+    return max(cstar_sub(qmin * (1 + k / 200), r0, K, eta, d, sigma, pi) for k in range(1, 4001))
+
+
+r0, K, d = 1.0, 1.0, 0.5
+base = 2.0 * r0 * K / (4 * d)
+sig = [best(r0, K, 2.0, d, s) for s in (0.0, 0.5, 1, 2, 5, 20)]
+check("G10 the self-lowering ceiling: substitution lowers the best sustainable capability, more as it rises",
+      abs(sig[0] - base) < 1e-3 and all(x > y for x, y in zip(sig, sig[1:])),
+      "eta = 2: C_max %.3f at sigma 0, then %s" % (sig[0], ", ".join("%.3f" % x for x in sig[1:])))
+
+kappa = 1.0
+bound = math.sqrt(r0 * K / (4 * kappa * d))
+g11, curve = True, []
+for eta in (0.5, 1, 2, 4, 8, 16, 64, 256):
+    for k in range(1, 400):
+        q = d / (eta * K) * (1 + k / 20)
+        g11 &= cstar_sub(q, r0, K, eta, d, kappa * eta) <= bound + 1e-9
+    curve.append(best(r0, K, eta, d, kappa * eta))
+check("G11 saturation: if substitution grows with capability, long-run capability never exceeds sqrt(r0 K/(4 kappa "
+      "delta)) whatever the efficiency", g11 and all(x <= bound + 1e-9 for x in curve) and curve[-1] > 0.97 * bound,
+      "bound %.3f; best capability at eta 0.5 .. 256: %s (without substitution: %.2f .. %.1f)"
+      % (bound, ", ".join("%.3f" % x for x in curve), 0.5 * r0 * K / (4 * d), 256 * r0 * K / (4 * d)))
+
+pis = (0.0, 0.1, 0.25, 0.5, 1.0)
+prot = [best(r0, K, 2.0, d, 5.0, p) for p in pis]
+check("G12 protection restores the ceiling: best capability rises with the protected share and equals eta r0 K/(4 "
+      "delta) at pi = 1", all(x < y for x, y in zip(prot, prot[1:])) and abs(prot[-1] - base) < 1e-3,
+      "sigma 5, eta 2: %s" % ", ".join("pi %.2f: %.3f" % (p, x) for p, x in zip(pis, prot)))
+
+g13, grow = True, []
+for eta in (1, 4, 16, 64, 256):
+    c = best(r0, K, eta, d, kappa * eta, 0.1)
+    g13 &= c >= 0.1 * eta * r0 * K / (4 * d) - 1e-6
+    grow.append(c)
+check("G13 protection restores growth: with 10% of generators protected, capability again grows without bound in "
+      "efficiency (at least pi eta r0 K/(4 delta))", g13 and grow[-1] > 10 * bound,
+      "eta 1 .. 256: %s (saturation bound without protection %.3f)" % (", ".join("%.2f" % x for x in grow), bound))
 
 for nm, c, dt in OK:
     print("%-8s %s%s" % ("CHECKED" if c else "FAILED", nm, ("  [" + dt + "]") if dt else ""))
