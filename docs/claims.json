@@ -891,5 +891,22 @@
    "Assumes reliable routes and archives out of the compressor's reach, and a constant recovery cost."
   ],
   "next": "Estimate tails and recovery costs in real summarization and handoff pipelines; build an escape-marking compressor and measure its overhead."
+ },
+ {
+  "id": "active-recoverable",
+  "claim": "Effective intelligence is active plus independently recoverable before the deadline; forgetting is safe exactly when what remains active serves every urgent decision and everything forgotten is marked with an independent, timely route; the active minimum is set by urgency; and an intelligence's limit can fall, invisibly to every measure of active capability, as its routes decay.",
+  "status": "proved",
+  "evidence": [
+   "formal/recoverable.py",
+   "docs/RECOVERABLE.md",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "A counterexample to R1-R6 in the stated model; or, empirically, systems whose effective decision quality does not depend on the reachability of outside routes.",
+  "against": [
+   "Extended and distributed cognition (Clark and Chalmers; Hutchins), transactive memory (Wegner) and memory hierarchies are established; the contribution is the decision-theoretic separation and the exact conditions.",
+   "Small model: eight situations, one urgent class, fixed recovery cost and latency, all-or-nothing routes.",
+   "Recoverable intelligence has not been measured in any real system."
+  ],
+  "next": "Measure routes in real deployments: whether originals, records and holders are reachable, independent and fast enough when a summary proves insufficient."
  }
 ]

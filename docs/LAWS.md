@@ -58,6 +58,17 @@ and usually the cheaper one. Its minimum price under compression is one reserved
 dropped, and recovery on the tail: rate R costs bits x R + tail(2^R - 1) x (archive + recovery), achieved by an escape
 code, while sufficiency for unknown objectives would require lossless coding (`formal/minimum_cost.py`, M1-M6).
 
+## Active and recoverable intelligence
+
+> Effective intelligence is what a system holds actively plus what it can independently recover before the decision.
+> Forgetting never removes the ability to establish and correct a consequential error if and only if what remains
+> active serves every urgent decision and everything forgotten is marked, with an independent route that answers in
+> time (`formal/recoverable.py`, R1-R6; `docs/RECOVERABLE.md`).
+
+The active minimum is set by urgency, not by the number of possible objectives (R3). A captured route adds nothing (R4).
+As routes decay, the limit of an intelligence rises toward its active-only floor while every measure of what it holds
+stays the same (R5): recoverable intelligence is a flow to sustain (R6).
+
 ## The resources behind it
 
 

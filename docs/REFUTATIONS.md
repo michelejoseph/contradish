@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-56 claims: 14 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 52 have results recorded against them.
+57 claims: 15 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 53 have results recorded against them.
 
 ### Proved
 
@@ -126,6 +126,13 @@ run.
 - *Refuted if:* A code correctable for every objective with worst-case recovery probability below the tail (a counterexample to M1), in the stated model.
 - *Against:* Known mathematics: fixed-rate near-lossless coding and its error exponent, escape symbols, retransmission, the reject option (Chow 1970); the contribution is the interpretation. Worst case over objectives; realistic objective distributions lower the cost (M6). Assumes reliable routes and archives out of the compressor's reach, and a constant recovery cost.
 - *Next:* Estimate tails and recovery costs in real summarization and handoff pipelines; build an escape-marking compressor and measure its overhead.
+
+**active-recoverable.** Effective intelligence is active plus independently recoverable before the deadline; forgetting is safe exactly when what remains active serves every urgent decision and everything forgotten is marked with an independent, timely route; the active minimum is set by urgency; and an intelligence's limit can fall, invisibly to every measure of active capability, as its routes decay.
+
+- *Evidence:* `formal/recoverable.py`, `docs/RECOVERABLE.md`, `docs/LAWS.md`
+- *Refuted if:* A counterexample to R1-R6 in the stated model; or, empirically, systems whose effective decision quality does not depend on the reachability of outside routes.
+- *Against:* Extended and distributed cognition (Clark and Chalmers; Hutchins), transactive memory (Wegner) and memory hierarchies are established; the contribution is the decision-theoretic separation and the exact conditions. Small model: eight situations, one urgent class, fixed recovery cost and latency, all-or-nothing routes. Recoverable intelligence has not been measured in any real system.
+- *Next:* Measure routes in real deployments: whether originals, records and holders are reachable, independent and fast enough when a summary proves insufficient.
 
 ### Measured
 
