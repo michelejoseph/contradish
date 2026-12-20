@@ -38,6 +38,13 @@ different actions (no action is best in both). Normalize losses so the best acti
       at least 1 - (1 - e(1 - k))^T for every intelligence, tending to 1; keeping it below p requires
       k >= 1 - (1 - (1 - p)^(1/T))/e, which rises toward 1 as T grows. Intelligence can lower e only to the floor,
       never below it
+  N8  information transformations: a transformation (summary, compression, handoff, distillation) that maps a
+      consequential pair to one representation creates a floor no downstream rule can pass, and no later processing
+      recovers it; a transformation sufficient for the decision (merging only situations that share a best action)
+      creates none. A MARKED merge (a distinct "not recorded" symbol) never does worse than a FILLED one (the merged
+      case rendered as the common default), and does strictly better whenever asking costs less than the error and the
+      default is shared with genuine cases: marking cannot compensate for the loss, but keeps the route to the
+      correcting channel; filling closes it
 
 Known mathematics, not claimed as new: Bayes risk and the data-processing inequality, Le Cam's two-point lower bound,
 Blackwell's comparison of experiments (1953): a better decision rule never substitutes for a more informative
@@ -175,6 +182,56 @@ check("N7 autonomy: uncorrected-error risk rises to 1 with the number of autonom
       "the correctability needed to cap it rises toward 1", n7,
       "to keep failure under 1%%, with floor e = 0.01 the share of floor errors that must be caught is %s for T = 1, "
       "10, 100, 1000, 10000 decisions" % ", ".join("%.3f" % max(0, x) for x in req[1]))
+
+# N8 information transformations
+rng8 = random.Random(8)
+n8a = n8b = n8c = True
+strict = cases = 0
+for _ in range(300):
+    nw, na = rng8.randint(3, 6), rng8.randint(2, 3)
+    pi = [F(rng8.randint(1, 9)) for _ in range(nw)]
+    t = sum(pi)
+    pi = [x / t for x in pi]
+    L = []
+    for _ in range(nw):
+        row = [F(rng8.randint(0, 9), 9) for _ in range(na)]
+        m = min(row)
+        L.append([x - m for x in row])
+    full = list(range(nw))                      # before the transformation, every situation is distinguishable
+    n8a &= rstar(pi, L, full, nw, na) == 0
+    g = [rng8.randrange(nw) for _ in range(nw)]
+    Rg = rstar(pi, L, g, nw, na)
+    merged_pair = blind_pair(pi, L, g, na) is not None
+    n8a &= (Rg > 0) == merged_pair
+    for h in product(range(2), repeat=nw):       # any later processing of the transformed information
+        n8a &= rstar(pi, L, [h[x] for x in g], 2, na) >= Rg
+    best = [min(a for a in range(na) if L[w][a] == 0) for w in range(nw)]
+    n8b &= rstar(pi, L, best, na, na) == 0       # sufficient: merge only situations that share a best action
+
+# marked versus filled, with an asking action that costs c and then acts correctly
+for _ in range(2000):
+    nA = rng8.randint(1, 4)                       # genuine cases whose record reads "permitted" (best action 0)
+    piA = [F(rng8.randint(1, 9)) for _ in range(nA)]
+    pw, pv = F(rng8.randint(1, 9)), F(rng8.randint(1, 9))   # w: permitted, v: not permitted; the merged pair
+    tot = sum(piA) + pw + pv
+    piA, pw, pv = [x / tot for x in piA], pw / tot, pv / tot
+    harm, c = F(rng8.randint(1, 20)), F(rng8.randint(1, 10), 10)
+    # loss of acting 0 (proceed) in v is harm; acting 1 (hold) in a permitted case costs 1; asking costs c anywhere
+    def class_risk(members):                      # members: list of (prob, permitted)
+        proceed = sum(p for p, ok in members if not ok) * harm
+        hold = sum(p for p, ok in members if ok) * 1
+        ask = sum(p for p, _ in members) * c
+        return min(proceed, hold, ask)
+    genuine = [(p, True) for p in piA]
+    marked = class_risk(genuine) + class_risk([(pw, True), (pv, False)])
+    filled = class_risk(genuine + [(pw, True), (pv, False)])
+    n8c &= marked <= filled
+    cases += 1
+    strict += marked < filled
+check("N8 a transformation that merges a consequential pair creates a floor no later processing removes; a "
+      "sufficient one creates none; a marked merge never does worse than a filled one", n8a and n8b and n8c and strict,
+      "300 random transformations, every later two-way processing enumerated; marked strictly better than filled in "
+      "%d of %d cases with an asking channel" % (strict, cases))
 
 for nm, c, dt in OK:
     print("%-8s %s%s" % ("CHECKED" if c else "FAILED", nm, ("  [" + dt + "]") if dt else ""))

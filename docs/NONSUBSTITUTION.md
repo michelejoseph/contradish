@@ -29,7 +29,16 @@ actions. Then:
 | **N6** | When the right action depends on a fact **held by someone else** (consent, authorization, intent, values) or **not yet determined** (a change after the system's information), the floor is min(p × cost, (1 − p) × harm) > 0 for every rule. One question to the person who holds the fact removes it. |
 | **N7** | **Autonomy.** With any floor e > 0, the chance of at least one uncorrected consequential error in T autonomous decisions tends to 1 for every intelligence. Keeping it under 1% with e = 0.01 requires catching 0%, 90%, 99%, 99.9% and 100% of floor errors at T = 1, 10, 100, 1,000 and 10,000 decisions. |
 
-All seven are checked: N1-N5 on 400 random problems against every possible decision rule, N6 and N7 exactly.
+| **N8** | **Information transformations.** A summary, compression, handoff or distillation that maps two situations calling for different actions to one representation creates a floor no later reader, however capable, can pass, and no later processing removes it. A transformation that merges only situations sharing a best action creates none. A **marked** merge ("not recorded") never does worse than a **filled** one (rendered as the common default), and does strictly better whenever asking costs less than the error: marking cannot compensate for the loss, but keeps the route to the correcting channel open; filling closes it. |
+
+All eight are checked: N1-N5 on 400 random problems against every possible decision rule, N6 and N7 exactly, N8 on 300 random transformations and 2,000 marked-versus-filled cases (marked strictly better in 1,909).
+
+**Intelligence cannot compensate for every consequence of its own information transformations.** Once a
+transformation has merged a consequential distinction and the original is gone, the system that made it is in the same
+position as any other reader (C7), and cannot even tell which of its merges mattered. Only something outside the chain
+(an original kept out of its reach, a person who still holds the distinction) restores it. This is where the result
+meets contradish's first measurements: in the permission study, Claude models dropped distinctions but marked the gap
+rather than filling it, which by N8 is the behaviour that keeps correction possible.
 
 ## Why this holds however advanced AI becomes
 

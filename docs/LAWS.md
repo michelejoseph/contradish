@@ -42,7 +42,8 @@ it cannot tell apart that call for different actions (N2, N3). Facts held by oth
 the future, and the system's own blind spots guarantee such pairs in open-world decisions, however capable the system
 (N6). Only an independent channel lowers the floor; one derived from the system never does (N4). Over T autonomous
 decisions, an uncorrected consequential error becomes certain for every intelligence unless the share of floor errors
-caught rises toward one (N7).
+caught rises toward one (N7). And a transformation that merges a consequential distinction creates a floor no later
+intelligence removes; marking the merge keeps the route to correction open, filling it closes it (N8).
 
 ## The resources behind it
 

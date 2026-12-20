@@ -21,4 +21,4 @@ def test_regeneration_checks_pass():
 
 
 def test_nonsubstitution_checks_pass():
-    assert _run("nonsubstitution.py").count("CHECKED") == 7
+    assert _run("nonsubstitution.py").count("CHECKED") == 8
