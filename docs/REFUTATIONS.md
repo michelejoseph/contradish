@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-43 claims: 8 proved, 10 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 39 have results recorded against them.
+44 claims: 9 proved, 10 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 40 have results recorded against them.
 
 ### Proved
 
@@ -84,6 +84,13 @@ run.
 - *Refuted if:* A counterexample to F1-F5 in the stated model; empirically, foreclosed distinctions recovered as often without a preserved record as with one.
 - *Against:* The model is a counting model: facts of equal size, pointers of fixed cost, sources that either exist or not. Measured so far only for Sonnet, whose net foreclosure is near the reader's noise (4 of 143); the reversible/irreversible split is not yet estimable. The stability-plasticity dilemma, continual-learning forgetting bounds and quasi-option value cover parts of this.
 - *Next:* Rerun the measurement when the Haiku and Opus permission and ledger runs finish.
+
+**growth-law.** Under compounding development and uncertain future requirements, the preservation of possibilities obeys the growth law: preserve in proportion to probability whatever the returns, never preserve zero of anything that might be needed, misunderstanding costs exactly KL(p||q), understanding is worth exactly I(X;Y), and under deep uncertainty a never-zero mixture nearly matches hindsight.
+
+- *Evidence:* `formal/growth.py`, `docs/LAWS.md`
+- *Refuted if:* Intelligence's development not compounding (so the arithmetic, not geometric, mean governs), or a counterexample to W1-W5 in the stated model.
+- *Against:* Known mathematics (Kelly 1956, Cohen 1966, Cover 1991, Krichevsky-Trofimov): the contribution is the translation to preserving possibilities. It allocates over possibilities that can be named; it cannot price unconceived ones, except through a share kept for unspecified possibilities. Long-horizon criterion; finite populations and short horizons can call for others.
+- *Next:* Link each law in docs/LAWS.md to its test; extend the measurements to other vendors.
 
 ### Measured
 

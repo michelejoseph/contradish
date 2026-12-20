@@ -133,7 +133,10 @@
     "four-axes:test",
     "foreclosure:downgrade",
     "foreclosure:against",
-    "foreclosure:test"
+    "foreclosure:test",
+    "growth-law:downgrade",
+    "growth-law:against",
+    "growth-law:test"
    ],
    "role": "authority"
   },
@@ -267,7 +270,10 @@
     "four-axes:test",
     "foreclosure:downgrade",
     "foreclosure:against",
-    "foreclosure:test"
+    "foreclosure:test",
+    "growth-law:downgrade",
+    "growth-law:against",
+    "growth-law:test"
    ]
   },
   "independent_reviewer": {
@@ -357,7 +363,9 @@
     "four-axes:upgrade",
     "four-axes:text",
     "foreclosure:upgrade",
-    "foreclosure:text"
+    "foreclosure:text",
+    "growth-law:upgrade",
+    "growth-law:text"
    ],
    "role": "authority"
   },

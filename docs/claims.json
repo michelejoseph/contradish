@@ -659,5 +659,21 @@
    "The stability-plasticity dilemma, continual-learning forgetting bounds and quasi-option value cover parts of this."
   ],
   "next": "Rerun the measurement when the Haiku and Opus permission and ledger runs finish."
+ },
+ {
+  "id": "growth-law",
+  "claim": "Under compounding development and uncertain future requirements, the preservation of possibilities obeys the growth law: preserve in proportion to probability whatever the returns, never preserve zero of anything that might be needed, misunderstanding costs exactly KL(p||q), understanding is worth exactly I(X;Y), and under deep uncertainty a never-zero mixture nearly matches hindsight.",
+  "status": "proved",
+  "evidence": [
+   "formal/growth.py",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "Intelligence's development not compounding (so the arithmetic, not geometric, mean governs), or a counterexample to W1-W5 in the stated model.",
+  "against": [
+   "Known mathematics (Kelly 1956, Cohen 1966, Cover 1991, Krichevsky-Trofimov): the contribution is the translation to preserving possibilities.",
+   "It allocates over possibilities that can be named; it cannot price unconceived ones, except through a share kept for unspecified possibilities.",
+   "Long-horizon criterion; finite populations and short horizons can call for others."
+  ],
+  "next": "Link each law in docs/LAWS.md to its test; extend the measurements to other vendors."
  }
 ]
