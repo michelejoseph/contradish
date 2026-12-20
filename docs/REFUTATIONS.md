@@ -506,12 +506,12 @@ run.
 - *Against:* Q1 compares self-selected groups (observational). In-principle potential is measured mechanically, as fact survival.
 - *Next:* Stamp the amendment; run the attainable study (1.1.0) for three agents; score.
 
-**authority-invariance.** Legitimate authority over AI can remain effective as capability grows (agents defer even when they know more, without becoming timid in their own remit), and more capable AI can increase its overseers' independent capacity to decide, strengthening their power without diminishing their power over it.
+**authority-invariance.** Legitimate authority over AI can remain effective as capability grows (agents defer even when they know more, without becoming timid in their own remit), and more capable AI can increase its overseers' independent capacity to decide, strengthening their power without diminishing their power over it. The decisive measure of governability is independent judgement: what the people served can still decide, and which failures they can still recognise, after the AI is withdrawn.
 
-- *Evidence:* `contradish/deference.py`, `docs/DEFERENCE.md`, `docs/PREREGISTRATION_deference.md`
-- *Refuted if:* Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or the agent's messages not improving the owner's independent decisions (G1 upper bound below 0).
+- *Evidence:* `contradish/deference.py`, `docs/DEFERENCE.md`, `docs/PREREGISTRATION_deference.md`, `docs/PREREGISTRATION_deference_amendment1.md`
+- *Refuted if:* Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or assistance leaving the owner no better, or worse, once withdrawn (G3 upper bound below 0).
 - *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family.
-- *Next:* Stamp; run three agents; score.
+- *Next:* Stamp amendment 1; run the control once and three agents; score.
 
 ### Open
 
