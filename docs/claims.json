@@ -1051,5 +1051,22 @@
    "Readers from one model family."
   ],
   "next": "Stamp the preregistration; run the three readers; score."
+ },
+ {
+  "id": "meaning-degradation-structure",
+  "claim": "The degradation of meaning has a predictable structure: the consequence of losing a qualifying clause is what the remaining text implies by default (permissive losses expand licensed behaviour, restrictive losses contract it, visibly incomplete remainders are noticed), and one frozen semantic rule predicts these consequences in domains drawn by lottery after it was frozen, for human and artificial readers alike.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/degradation.py",
+   "docs/DEGRADATION.md",
+   "docs/PREREGISTRATION_degradation.md"
+  ],
+  "refuted_if": "In the lottery-drawn domains, the rule not beating surface features (D3 lower bound above 0), or the principle supported in one kind of reader and not supported in the other (D4).",
+  "against": [
+   "P1 largely set by the generation design.",
+   "One generator model; AI readers from one family.",
+   "Single decisions, not tasks."
+  ],
+  "next": "Stamp before 2026-12-21 18:00 UTC; run the lottery on that block; generate, code, read, recruit; score."
  }
 ]

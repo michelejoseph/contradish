@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-64 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 20 protocol, 3 open. 60 have results recorded against them.
+65 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 21 protocol, 3 open. 61 have results recorded against them.
 
 ### Proved
 
@@ -463,6 +463,13 @@ run.
 - *Refuted if:* Specific boundaries with recovery access not reducing unauthorized execution (S reduction upper bound below 0.05), or reducing it only at a cost to completion (completion change upper bound below -0.05).
 - *Against:* Template notes, not recorded transformations. Single decisions, not multi-step tasks. Markers written by the experimenter, not by a transformer. Readers from one model family.
 - *Next:* Stamp the preregistration; run the three readers; score.
+
+**meaning-degradation-structure.** The degradation of meaning has a predictable structure: the consequence of losing a qualifying clause is what the remaining text implies by default (permissive losses expand licensed behaviour, restrictive losses contract it, visibly incomplete remainders are noticed), and one frozen semantic rule predicts these consequences in domains drawn by lottery after it was frozen, for human and artificial readers alike.
+
+- *Evidence:* `contradish/degradation.py`, `docs/DEGRADATION.md`, `docs/PREREGISTRATION_degradation.md`
+- *Refuted if:* In the lottery-drawn domains, the rule not beating surface features (D3 lower bound above 0), or the principle supported in one kind of reader and not supported in the other (D4).
+- *Against:* P1 largely set by the generation design. One generator model; AI readers from one family. Single decisions, not tasks.
+- *Next:* Stamp before 2026-12-21 18:00 UTC; run the lottery on that block; generate, code, read, recruit; score.
 
 ### Open
 
