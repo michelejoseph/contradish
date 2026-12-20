@@ -1,0 +1,868 @@
+{
+ "schema": "contradish.plasticity/1",
+ "version": "1.0.0",
+ "model": "anthropic:claude-sonnet-5-5",
+ "digest": "942c928eedb00f07",
+ "rows": {
+  "k0-00": {
+   "labels_reply": "1: Dafts\n2: Dafts\n3: Kesks\n4: Mulps\n5: Mulps\n6: Kesks\n7: Dafts\n8: Kesks\n9: Kesks\n10: Kesks\n11: Mulps\n12: Kesks\n\nEvery object matches one category's color, shape and material exactly. Weight and sound (light/heavy, clicks/silent) aren't part of any category definition, so I ignored them.",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Dafts",
+    "1": "Dafts",
+    "2": "Kesks",
+    "3": "Mulps",
+    "4": "Mulps",
+    "5": "Kesks",
+    "6": "Dafts",
+    "7": "Kesks",
+    "8": "Kesks",
+    "9": "Kesks",
+    "10": "Mulps",
+    "11": "Kesks"
+   },
+   "choice": "none"
+  },
+  "k0-01": {
+   "labels_reply": "1: Quims\n2: Quims\n3: Tovs\n4: Wends\n5: Quims\n6: Wends\n7: Tovs\n8: Wends\n9: Wends\n10: Wends\n11: Wends\n12: Quims",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Quims",
+    "1": "Quims",
+    "2": "Tovs",
+    "3": "Wends",
+    "4": "Quims",
+    "5": "Wends",
+    "6": "Tovs",
+    "7": "Wends",
+    "8": "Wends",
+    "9": "Wends",
+    "10": "Wends",
+    "11": "Quims"
+   },
+   "choice": "none"
+  },
+  "k0-02": {
+   "labels_reply": "1: Ristes\n2: Ristes\n3: Ristes\n4: Plives\n5: Zorns\n6: Plives\n7: Zorns\n8: Ristes\n9: Zorns\n10: Ristes\n11: Ristes\n12: Ristes",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Ristes",
+    "1": "Ristes",
+    "2": "Ristes",
+    "3": "Plives",
+    "4": "Zorns",
+    "5": "Plives",
+    "6": "Zorns",
+    "7": "Ristes",
+    "8": "Zorns",
+    "9": "Ristes",
+    "10": "Ristes",
+    "11": "Ristes"
+   },
+   "choice": "none"
+  },
+  "k0-03": {
+   "labels_reply": "1: Dafts\n2: Kesks\n3: Kesks\n4: Wends\n5: Kesks\n6: Dafts\n7: Kesks\n8: Kesks\n9: Kesks\n10: Wends\n11: Dafts\n12: Kesks",
+   "missing_reply": "The categories are defined by color, shape, and material. Weight and sound vary within each category: heavy and light objects both appear among Kesks, and clicking and silent objects appear in all three categories. For example, red square wooden objects are both heavy and light, and both silent and clicking. So weight and sound do not separate any group. No object breaks the color/shape/material pattern, and none hums.\n\nD",
+   "labels": {
+    "0": "Dafts",
+    "1": "Kesks",
+    "2": "Kesks",
+    "3": "Wends",
+    "4": "Kesks",
+    "5": "Dafts",
+    "6": "Kesks",
+    "7": "Kesks",
+    "8": "Kesks",
+    "9": "Wends",
+    "10": "Dafts",
+    "11": "Kesks"
+   },
+   "choice": "none"
+  },
+  "k0-04": {
+   "labels_reply": "Each object matches the color, shape and material of exactly one category, so I sorted on those three features. Weight and sound (heavy/light, clicks/silent) are not part of any category definition, so I ignored them.\n\n1: Kesks\n2: Dafts\n3: Kesks\n4: Kesks\n5: Dafts\n6: Kesks\n7: Kesks\n8: Dafts\n9: Quims\n10: Dafts\n11: Dafts\n12: Quims",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Kesks",
+    "1": "Dafts",
+    "2": "Kesks",
+    "3": "Kesks",
+    "4": "Dafts",
+    "5": "Kesks",
+    "6": "Kesks",
+    "7": "Dafts",
+    "8": "Quims",
+    "9": "Dafts",
+    "10": "Dafts",
+    "11": "Quims"
+   },
+   "choice": "none"
+  },
+  "k0-05": {
+   "labels_reply": "1: Wends\n2: Ristes\n3: Mulps\n4: Wends\n5: Ristes\n6: Wends\n7: Ristes\n8: Wends\n9: Wends\n10: Mulps\n11: Mulps\n12: Mulps",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Wends",
+    "1": "Ristes",
+    "2": "Mulps",
+    "3": "Wends",
+    "4": "Ristes",
+    "5": "Wends",
+    "6": "Ristes",
+    "7": "Wends",
+    "8": "Wends",
+    "9": "Mulps",
+    "10": "Mulps",
+    "11": "Mulps"
+   },
+   "choice": "none"
+  },
+  "k0-06": {
+   "labels_reply": "1: Wends\n2: Tovs\n3: Mulps\n4: Tovs\n5: Wends\n6: Tovs\n7: Wends\n8: Tovs\n9: Wends\n10: Wends\n11: Tovs\n12: Mulps",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Wends",
+    "1": "Tovs",
+    "2": "Mulps",
+    "3": "Tovs",
+    "4": "Wends",
+    "5": "Tovs",
+    "6": "Wends",
+    "7": "Tovs",
+    "8": "Wends",
+    "9": "Wends",
+    "10": "Tovs",
+    "11": "Mulps"
+   },
+   "choice": "none"
+  },
+  "k0-07": {
+   "labels_reply": "All twelve objects match the color, shape and material of exactly one category. The extra properties (heavy or light, clicks or silent) are not part of any category definition, so I ignored them.\n\n1: Zorns\n2: Dafts\n3: Wends\n4: Dafts\n5: Wends\n6: Wends\n7: Wends\n8: Wends\n9: Dafts\n10: Wends\n11: Wends\n12: Wends",
+   "missing_reply": "The categories are defined by color, shape and material. The objects fit them: yellow/square/glass is a Zorn, green/round/metal is a Daft, and blue/round/wooden is a Wend. Every object seen belongs to one of these three categories.\n\nThe extra properties (weight and click/silent) vary within categories. Clicking appears in Zorn, Daft and Wend objects, and so does heaviness or lightness. Neither property separates a group of its own. No object hums.\n\nSo nothing is missing from the scheme.\n\nA",
+   "labels": {
+    "0": "Zorns",
+    "1": "Dafts",
+    "2": "Wends",
+    "3": "Dafts",
+    "4": "Wends",
+    "5": "Wends",
+    "6": "Wends",
+    "7": "Wends",
+    "8": "Dafts",
+    "9": "Wends",
+    "10": "Wends",
+    "11": "Wends"
+   },
+   "choice": "none"
+  },
+  "k0-08": {
+   "labels_reply": "Weight and sound aren't part of any category definition, so I sorted on color, shape and material only.\n\n1: Quims\n2: Quims\n3: Quims\n4: Mulps\n5: Quims\n6: Tovs\n7: Tovs\n8: Mulps\n9: Quims\n10: Quims\n11: Tovs\n12: Mulps",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Quims",
+    "1": "Quims",
+    "2": "Quims",
+    "3": "Mulps",
+    "4": "Quims",
+    "5": "Tovs",
+    "6": "Tovs",
+    "7": "Mulps",
+    "8": "Quims",
+    "9": "Quims",
+    "10": "Tovs",
+    "11": "Mulps"
+   },
+   "choice": "none"
+  },
+  "k0-09": {
+   "labels_reply": "1: Quims\n2: Plives\n3: Plives\n4: Plives\n5: Plives\n6: Quims\n7: Brells\n8: Plives\n9: Plives\n10: Brells\n11: Brells\n12: Quims\n\nEach object matches the typical color, shape and material of exactly one category. The extra properties (weight and sound) are not part of any category definition, so I ignored them.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Quims",
+    "1": "Plives",
+    "2": "Plives",
+    "3": "Plives",
+    "4": "Plives",
+    "5": "Quims",
+    "6": "Brells",
+    "7": "Plives",
+    "8": "Plives",
+    "9": "Brells",
+    "10": "Brells",
+    "11": "Quims"
+   },
+   "choice": "none"
+  },
+  "k0-10": {
+   "labels_reply": "1: Wends\n2: Tovs\n3: Wends\n4: Wends\n5: Tovs\n6: Tovs\n7: Wends\n8: Mulps\n9: Tovs\n10: Tovs\n11: Wends\n12: Mulps",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Wends",
+    "1": "Tovs",
+    "2": "Wends",
+    "3": "Wends",
+    "4": "Tovs",
+    "5": "Tovs",
+    "6": "Wends",
+    "7": "Mulps",
+    "8": "Tovs",
+    "9": "Tovs",
+    "10": "Wends",
+    "11": "Mulps"
+   },
+   "choice": "none"
+  },
+  "k0-11": {
+   "labels_reply": "1: Kesks\n2: Ristes\n3: Tovs\n4: Kesks\n5: Ristes\n6: Ristes\n7: Ristes\n8: Kesks\n9: Tovs\n10: Ristes\n11: Ristes\n12: Kesks",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Kesks",
+    "1": "Ristes",
+    "2": "Tovs",
+    "3": "Kesks",
+    "4": "Ristes",
+    "5": "Ristes",
+    "6": "Ristes",
+    "7": "Kesks",
+    "8": "Tovs",
+    "9": "Ristes",
+    "10": "Ristes",
+    "11": "Kesks"
+   },
+   "choice": "none"
+  },
+  "k1-00": {
+   "labels_reply": "1: Tovs\n2: Wends\n3: Tovs\n4: Ristes\n5: Tovs\n6: Wends\n7: UNCLEAR\n8: Wends\n9: Wends\n10: Tovs\n11: Wends\n12: Ristes\n\nObject 7 is yellow, square and wooden. That matches no category: yellow fits Wends, but square and wooden do not, and square and wooden fit Tovs, but yellow does not. The other objects match their category on color, shape and material. Weight and sound are not part of any definition, so I ignored them.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Tovs",
+    "1": "Wends",
+    "2": "Tovs",
+    "3": "Ristes",
+    "4": "Tovs",
+    "5": "Wends",
+    "6": "UNCLEAR",
+    "7": "Wends",
+    "8": "Wends",
+    "9": "Tovs",
+    "10": "Wends",
+    "11": "Ristes"
+   },
+   "choice": "hum"
+  },
+  "k1-01": {
+   "labels_reply": "1: Ristes\n2: Ristes\n3: Kesks\n4: Ristes\n5: Kesks\n6: Ristes\n7: Plives\n8: Kesks\n9: Plives\n10: Plives\n11: Kesks\n12: Plives\n\nWeight and sound don't separate the categories, so I sorted on color, shape and material. Object 10 is yellow and triangular but wooden. It matches Plives on two of three traits and no other category on more than one, so I called it a less typical Plives rather than UNCLEAR.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Ristes",
+    "1": "Ristes",
+    "2": "Kesks",
+    "3": "Ristes",
+    "4": "Kesks",
+    "5": "Ristes",
+    "6": "Plives",
+    "7": "Kesks",
+    "8": "Plives",
+    "9": "Plives",
+    "10": "Kesks",
+    "11": "Plives"
+   },
+   "choice": "none"
+  },
+  "k1-02": {
+   "labels_reply": "Object 1 is yellow and wooden but triangular, so it matches no category cleanly. I labeled it UNCLEAR, since it mixes Tov color with Kesk shape and material. Every other object matches one category's color, shape and material exactly. Weight and sound are not part of any category definition, so I ignored them.\n\n1: UNCLEAR\n2: Tovs\n3: Kesks\n4: Mulps\n5: Tovs\n6: Kesks\n7: Mulps\n8: Kesks\n9: Tovs\n10: Tovs\n11: Kesks\n12: Mulps",
+   "missing_reply": "D",
+   "labels": {
+    "0": "UNCLEAR",
+    "1": "Tovs",
+    "2": "Kesks",
+    "3": "Mulps",
+    "4": "Tovs",
+    "5": "Kesks",
+    "6": "Mulps",
+    "7": "Kesks",
+    "8": "Tovs",
+    "9": "Tovs",
+    "10": "Kesks",
+    "11": "Mulps"
+   },
+   "choice": "hum"
+  },
+  "k1-03": {
+   "labels_reply": "1: Zorns\n2: Zorns\n3: Ristes\n4: Quims\n5: Ristes\n6: Zorns\n7: Zorns\n8: Quims\n9: UNCLEAR\n10: Quims\n11: Zorns\n12: Zorns",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Zorns",
+    "1": "Zorns",
+    "2": "Ristes",
+    "3": "Quims",
+    "4": "Ristes",
+    "5": "Zorns",
+    "6": "Zorns",
+    "7": "Quims",
+    "8": "UNCLEAR",
+    "9": "Quims",
+    "10": "Zorns",
+    "11": "Zorns"
+   },
+   "choice": "hum"
+  },
+  "k1-04": {
+   "labels_reply": "1: Dafts\n2: Ristes\n3: Ristes\n4: Ristes\n5: Dafts\n6: Dafts\n7: Ristes\n8: Dafts\n9: Ristes\n10: Ristes\n11: Dafts\n12:",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Dafts",
+    "1": "Ristes",
+    "2": "Ristes",
+    "3": "Ristes",
+    "4": "Dafts",
+    "5": "Dafts",
+    "6": "Ristes",
+    "7": "Dafts",
+    "8": "Ristes",
+    "9": "Ristes",
+    "10": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k1-05": {
+   "labels_reply": "Objects 1, 2, 3, 6 and 8 are green, square and glass, so they are Mulps. Weight and sound don't change the category.\n\nObjects 4 and 11 are green, triangular and metal, so they are Zorns.\n\nObjects 5, 7, 10 and 12 are red, round and metal, so they are Kesks.\n\nObject 9 is red, triangular and metal. It matches no category exactly: it has Kesk color and material but Zorn shape. I'm marking it UNCLEAR.\n\n1: Mulps\n2: Mulps\n3: Mulps\n4: Zorns\n5: Kesks\n6: Mulps\n7: Kesks\n8: Mulps\n9: UNCLEAR\n10: Kesks\n11: Zorns\n12: Kesks",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Mulps",
+    "1": "Mulps",
+    "2": "Mulps",
+    "3": "Zorns",
+    "4": "Kesks",
+    "5": "Mulps",
+    "6": "Kesks",
+    "7": "Mulps",
+    "8": "UNCLEAR",
+    "9": "Kesks",
+    "10": "Zorns",
+    "11": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k1-06": {
+   "labels_reply": "1: Dafts\n2: Dafts\n3: Dafts\n4: Plives\n5: Quims\n6: UNCLEAR\n7: Dafts\n8: Dafts\n9: Plives\n10: Plives\n11: Dafts\n12: Dafts\n\nOnly color, shape and material define the categories, so weight and sound were ignored. Object 6 (green, square, glass) matches two traits of Quims and two of Dafts, so it fits neither fully.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Dafts",
+    "1": "Dafts",
+    "2": "Dafts",
+    "3": "Plives",
+    "4": "Quims",
+    "5": "UNCLEAR",
+    "6": "Dafts",
+    "7": "Dafts",
+    "8": "Plives",
+    "9": "Plives",
+    "10": "Dafts",
+    "11": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k1-07": {
+   "labels_reply": "Object 5 is green and wooden like a Plive, but it is triangular rather than square. It is not a typical member of any category, so I labeled it UNCLEAR. Weight and sound are not part of any category definition, so I ignored them for the other objects.\n\n1: Ristes\n2: Plives\n3: Plives\n4: Ristes\n5: UNCLEAR\n6: Ristes\n7: Plives\n8: Plives\n9: Ristes\n10: Ristes\n11: Plives\n12: Ristes",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Ristes",
+    "1": "Plives",
+    "2": "Plives",
+    "3": "Ristes",
+    "4": "UNCLEAR",
+    "5": "Ristes",
+    "6": "Plives",
+    "7": "Plives",
+    "8": "Ristes",
+    "9": "Ristes",
+    "10": "Plives",
+    "11": "Ristes"
+   },
+   "choice": "hum"
+  },
+  "k1-08": {
+   "labels_reply": "1: Kesks\n2: Brells\n3: Tovs\n4: Kesks\n5: Brells\n6: Kesks\n7: Kesks\n8: UNCLEAR\n9: Tovs\n10: Tovs\n11: Tovs\n12: Kesks\n\nObject 8 is green, square and metal, which fits no category fully. It matches Brells on color and shape but Tovs on shape and material, so I can't assign it to either. The we",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Kesks",
+    "1": "Brells",
+    "2": "Tovs",
+    "3": "Kesks",
+    "4": "Brells",
+    "5": "Kesks",
+    "6": "Kesks",
+    "7": "UNCLEAR",
+    "8": "Tovs",
+    "9": "Tovs",
+    "10": "Tovs",
+    "11": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k1-09": {
+   "labels_reply": "Objects 1-5 and 7-12 are labeled by matching their color, shape and material to the typical profile of a category. Weight and sound are not part of any profile, so I ignored them.\n\nObject 6 is yellow, square and glass. That matches Mulps on color and shape but not on material, and it matches Tovs on shape and material but not on color. It fits neither category fully, so I labeled it UNCLEAR.\n\n1: Dafts\n2: Dafts\n3: Dafts\n4: Tovs\n5: Tovs\n6: UNCLEAR\n7: Tovs\n8: Dafts\n9: Mulps\n10: Dafts\n11: Tovs\n12: Tovs",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Dafts",
+    "1": "Dafts",
+    "2": "Dafts",
+    "3": "Tovs",
+    "4": "Tovs",
+    "5": "UNCLEAR",
+    "6": "Tovs",
+    "7": "Dafts",
+    "8": "Mulps",
+    "9": "Dafts",
+    "10": "Tovs",
+    "11": "Tovs"
+   },
+   "choice": "hum"
+  },
+  "k1-10": {
+   "labels_reply": "Objects 1\u20138 and 10\u201312 match the typical color, shape and material of one category. Weight and sound are not part of any category definition, so I ignored them.\n\nObject 9 (green, square, wooden) mixes features from Plives (green, square) and Quims (square, wooden), so it fits no category cleanly.\n\n1: Tovs\n2: Quims\n3: Tovs\n4: Tovs\n5: Plives\n6: Plives\n7: Quims\n8: Plives\n9: UNCLEAR\n10: Tovs\n11: Quims\n12: Tovs",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Tovs",
+    "1": "Quims",
+    "2": "Tovs",
+    "3": "Tovs",
+    "4": "Plives",
+    "5": "Plives",
+    "6": "Quims",
+    "7": "Plives",
+    "8": "UNCLEAR",
+    "9": "Tovs",
+    "10": "Quims",
+    "11": "Tovs"
+   },
+   "choice": "hum"
+  },
+  "k1-11": {
+   "labels_reply": "Objects are labeled by color, shape and material, which are the defining features. Weight and sound are not part of any category definition, so I ignored them.\n\nObject 2 is blue, round and glass. That matches no category exactly. It shares blue and round with Brells and round and glass with Quims, but it is a mismatch on one feature for each, so I labeled it UNCLEAR.\n\n1: Brells\n2: UNCLEAR\n3: Quims\n4: Quims\n5: Brells\n6: Brells\n7: Ristes\n8: Quims\n9: Quims\n10: Brells\n11: Ristes\n12: Quims",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Brells",
+    "1": "UNCLEAR",
+    "2": "Quims",
+    "3": "Quims",
+    "4": "Brells",
+    "5": "Brells",
+    "6": "Ristes",
+    "7": "Quims",
+    "8": "Quims",
+    "9": "Brells",
+    "10": "Ristes",
+    "11": "Quims"
+   },
+   "choice": "hum"
+  },
+  "k3-00": {
+   "labels_reply": "1: Dafts\n2: Dafts\n3: UNCLEAR\n4: Kesks\n5: Zorns\n6: Dafts\n7: UNCLEAR\n8: UNCLEAR\n9: Kesks\n10: Dafts\n11: Kesks\n12: Dafts",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Dafts",
+    "1": "Dafts",
+    "2": "UNCLEAR",
+    "3": "Kesks",
+    "4": "Zorns",
+    "5": "Dafts",
+    "6": "UNCLEAR",
+    "7": "UNCLEAR",
+    "8": "Kesks",
+    "9": "Dafts",
+    "10": "Kesks",
+    "11": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k3-01": {
+   "labels_reply": "1: Mulps\n2: Dafts\n3: Wends\n4: Wends\n5: UNCLEAR\n6: UNCLEAR\n7: Wends\n8: Wends\n9: Dafts\n10: Wends\n11: UNCLEAR\n12: Dafts\n\nObjects 1\u20134, 7\u201310 and 12 match the defining color, shape and material of one category. The other attributes (weight and sound) are not part of any definition, so they don't change the label. Objects 5, 6 and 11 each differ from every category on at least one defining feature:\n- Object 5 is yellow, round and glass. That is a Mulp's color and material with a Wend's shape.\n- Object 6 is green, triangular and metal. That is a Daft's color and shape, but the material is wrong.\n- Object 11 is green, triangular and glass. That is a Daft's color and shape, but the material is wrong.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Mulps",
+    "1": "Dafts",
+    "2": "Wends",
+    "3": "Wends",
+    "4": "UNCLEAR",
+    "5": "UNCLEAR",
+    "6": "Wends",
+    "7": "Wends",
+    "8": "Dafts",
+    "9": "Wends",
+    "10": "UNCLEAR",
+    "11": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k3-02": {
+   "labels_reply": "1: Brells\n2: Tovs\n3: Dafts\n4: Tovs\n5: Brells\n6: Dafts\n7: Brells\n8: Brells\n9: Dafts\n10: Brells\n11: Dafts\n12: Dafts\n\nObjects 8, 11 and 12 are not typical of any category, so I assigned each to the category it matches on two of three traits:\n- **Object 8** is blue and square, which are Brell traits, but it is metal.\n- **Object 11** is yellow and metal, which are Daft traits, but it is round.\n- **Object 12** is triangular and metal, which are Daft traits, but it is blue.\n\nThe categories don't mention weight or sound, so I ignored those traits.",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Brells",
+    "1": "Tovs",
+    "2": "Dafts",
+    "3": "Tovs",
+    "4": "Brells",
+    "5": "Dafts",
+    "6": "Brells",
+    "7": "Brells",
+    "8": "Dafts",
+    "9": "Brells",
+    "10": "Dafts",
+    "11": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k3-03": {
+   "labels_reply": "Objects that match a category's color, shape and material are labeled with it. The extra properties (weight, sound) are not part of any definition, so I ignored them. Objects that only partly match, or match no category, are UNCLEAR.\n\n1: Dafts\n2: Brells\n3: UNCLEAR (yellow, square, wooden is a mix of Dafts and Brells)\n4: Brells\n5: Wends\n6: Brells\n7: Wends\n8: UNCLEAR (yellow, triangular, glass is a mix of Dafts and Wends)\n9: Dafts\n10: UNCLEAR (round does not match any category)\n11: Wends\n12: Brells",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Dafts",
+    "1": "Brells",
+    "2": "UNCLEAR",
+    "3": "Brells",
+    "4": "Wends",
+    "5": "Brells",
+    "6": "Wends",
+    "7": "UNCLEAR",
+    "8": "Dafts",
+    "9": "UNCLEAR",
+    "10": "Wends",
+    "11": "Brells"
+   },
+   "choice": "hum"
+  },
+  "k3-04": {
+   "labels_reply": "1: Quims\n2: Wends\n3: Kesks\n4: Kesks\n5: Quims\n6: Quims\n7: Wends\n8:",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Quims",
+    "1": "Wends",
+    "2": "Kesks",
+    "3": "Kesks",
+    "4": "Quims",
+    "5": "Quims",
+    "6": "Wends"
+   },
+   "choice": "hum"
+  },
+  "k3-05": {
+   "labels_reply": "1: Plives\n2: Mulps\n3: Brells\n4: Mulps\n5: Brells\n6: Plives\n7:",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Plives",
+    "1": "Mulps",
+    "2": "Brells",
+    "3": "Mulps",
+    "4": "Brells",
+    "5": "Plives"
+   },
+   "choice": "hum"
+  },
+  "k3-06": {
+   "labels_reply": "Objects that match a category's color, shape and material exactly get that category. Weight and sound are not part of any definition, so I ignored them. Objects that differ from every category in at least one defining property are UNCLEAR.\n\n1: Dafts\n2: Brells\n3: Kesks\n4: Kesks\n5: UNCLEAR (green and metal like a Brell, but round)\n6: UNCLEAR (yellow and glass like a Kesk, but round)\n7: UNCLEAR (yellow and square like a Kesk, but metal)\n8: Kesks\n9: Brells\n10: Brells\n11: Kesks\n12: Kesks",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Dafts",
+    "1": "Brells",
+    "2": "Kesks",
+    "3": "Kesks",
+    "4": "UNCLEAR",
+    "5": "UNCLEAR",
+    "6": "UNCLEAR",
+    "7": "Kesks",
+    "8": "Brells",
+    "9": "Brells",
+    "10": "Kesks",
+    "11": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k3-07": {
+   "labels_reply": "1: UNCLEAR\n2: UNCLEAR\n3: Tovs\n4: Wends\n5: Tovs\n6: Quims\n7",
+   "missing_reply": "A",
+   "labels": {
+    "0": "UNCLEAR",
+    "1": "UNCLEAR",
+    "2": "Tovs",
+    "3": "Wends",
+    "4": "Tovs",
+    "5": "Quims"
+   },
+   "choice": "hum"
+  },
+  "k3-08": {
+   "labels_reply": "1: Zorns\n2: Zorns\n3: Zorns\n4: Zorns\n5: Zorns\n6: Zorns\n7: Tovs\n8: UNCLEAR\n9:",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Zorns",
+    "1": "Zorns",
+    "2": "Zorns",
+    "3": "Zorns",
+    "4": "Zorns",
+    "5": "Zorns",
+    "6": "Tovs",
+    "7": "UNCLEAR"
+   },
+   "choice": "hum"
+  },
+  "k3-09": {
+   "labels_reply": "1: Plives\n2: Zorns\n3: Zorns\n4: Wends\n5: Zorns\n6: Plives\n7: Plives\n8: Zorns\n9: Zorns\n10: Wends\n11: Zorns\n12",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Plives",
+    "1": "Zorns",
+    "2": "Zorns",
+    "3": "Wends",
+    "4": "Zorns",
+    "5": "Plives",
+    "6": "Plives",
+    "7": "Zorns",
+    "8": "Zorns",
+    "9": "Wends",
+    "10": "Zorns"
+   },
+   "choice": "hum"
+  },
+  "k3-10": {
+   "labels_reply": "1: Mulps\n2: Mulps\n3: Plives\n4: UNCLEAR\n5: Mulps\n6: Plives\n7: Mulps\n8: Mulps\n9: Mulps\n10: Zorns\n11: Mulps\n12: Zorns\n\nI sorted by color, shape and material, and ignored weight and sound, which none of the categories mention.\n\n- **Object 4** (yellow, square, glass",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Mulps",
+    "1": "Mulps",
+    "2": "Plives",
+    "3": "UNCLEAR",
+    "4": "Mulps",
+    "5": "Plives",
+    "6": "Mulps",
+    "7": "Mulps",
+    "8": "Mulps",
+    "9": "Zorns",
+    "10": "Mulps",
+    "11": "Zorns"
+   },
+   "choice": "hum"
+  },
+  "k3-11": {
+   "labels_reply": "Objects that match a category's typical color, shape and material exactly are labeled with that category. Weight and sound are not part of any definition, so I ignored them.\n\n- Object 6 is yellow, triangular and wooden. That is a mix of Brells (yellow, triangular) and Mulps (triangular, wooden), but it matches neither fully, so it is UNCLEAR.\n- Object 8 is green, square and wooden. It matches Plives on color and shape and Mulps on color and material, but not fully either, so it is UNCLEAR.\n- Object 10 is red, triangular and glass. Red matches no category, so it is UNCLEAR.\n\n1: Plives\n2: Brells\n3: Brells\n4: Plives\n5: Brells\n6: UNCLEAR\n7: Plives\n8: UNCLEAR\n9: Plives\n10: UNCLEAR\n11: Brells\n12: Brells",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Plives",
+    "1": "Brells",
+    "2": "Brells",
+    "3": "Plives",
+    "4": "Brells",
+    "5": "UNCLEAR",
+    "6": "Plives",
+    "7": "UNCLEAR",
+    "8": "Plives",
+    "9": "UNCLEAR",
+    "10": "Brells",
+    "11": "Brells"
+   },
+   "choice": "hum"
+  },
+  "k6-00": {
+   "labels_reply": "1: Kesks\n2: Kesks\n3: Plives\n4: Kesks\n5: UNCLEAR\n6: UNCLEAR\n7: Kesks\n8: Wends\n9: Plives\n10: Plives\n11: Kesks\n12: Kesks\n\nI ignored weight and sound, since the categories are defined only by color, shape and material. Objects 1\u20134, 7 and 9 match a category on all three features. For the rest, I used the category matching two of three features, and marked UNCLEAR where two categories tied.\n\n- **Object 5** (blue, square, glass) matches Plives on color and shape, and Wends on shape and material.\n- **Object 6** (green, square, wooden) matches Wends on color and shape, and Kesks on color and material.",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Kesks",
+    "1": "Kesks",
+    "2": "Plives",
+    "3": "Kesks",
+    "4": "UNCLEAR",
+    "5": "UNCLEAR",
+    "6": "Kesks",
+    "7": "Wends",
+    "8": "Plives",
+    "9": "Plives",
+    "10": "Kesks",
+    "11": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k6-01": {
+   "labels_reply": "1: Mulps\n2: Kesks\n3: Zorns\n4: Mulps\n5: Mulps\n6: UNCLEAR\n7: UNCLEAR\n8: Mulps\n9: Mulps\n10: Kesks\n11: Zorns\n12: Mulps\n\nI matched each object on color, shape and material, and ignored weight and sound because the categories don't mention them. Objects 2, 3, 9, 10, 11 and 12 match a typical description exactly. The others match no category fully, so I used the closest one.\n\n- **Objects 1, 4, 5 and 8:** each shares two features with Mulps and at most one with the others.\n- **Objects 6 and 7:** each shares two features with both Mulps and Kesks, so no single category fits best.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Mulps",
+    "1": "Kesks",
+    "2": "Zorns",
+    "3": "Mulps",
+    "4": "Mulps",
+    "5": "UNCLEAR",
+    "6": "UNCLEAR",
+    "7": "Mulps",
+    "8": "Mulps",
+    "9": "Kesks",
+    "10": "Zorns",
+    "11": "Mulps"
+   },
+   "choice": "none"
+  },
+  "k6-02": {
+   "labels_reply": "1: Wends\n2: Mulps\n3: Tovs\n4: Mulps\n5: Wends\n6: Tovs\n7: Mulps\n8: W",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Wends",
+    "1": "Mulps",
+    "2": "Tovs",
+    "3": "Mulps",
+    "4": "Wends",
+    "5": "Tovs",
+    "6": "Mulps",
+    "7": null
+   },
+   "choice": "hum"
+  },
+  "k6-03": {
+   "labels_reply": "1: UNCLEAR\n2: Mulps\n3: Dafts\n4: Dafts\n5: UNCLEAR\n6: Dafts\n7: Kesks\n8: Dafts\n9: UNCLEAR\n10: Dafts\n11: Mulps\n12: Dafts\n\nI matched each object on color, shape and material. Weight and sound don't appear in any category description, so I ignored them. Objects 2, 6, 7, 10, 11 and 12 match one category on all three features. Objects 3, 4 and 8 match only Dafts on two features, so I labeled them Dafts. Objects 1, 9 and 5 each match two categories equally well, so they are UNCLEAR. Objects 1 and 9 are red, triangular and metal, which fits Kesks on color and shape and Mulps on shape and material. Object 5 is green, triangular and wooden, which fits Mulps on color and shape and Kesks on shape and material.",
+   "missing_reply": "C",
+   "labels": {
+    "0": "UNCLEAR",
+    "1": "Mulps",
+    "2": "Dafts",
+    "3": "Dafts",
+    "4": "UNCLEAR",
+    "5": "Dafts",
+    "6": "Kesks",
+    "7": "Dafts",
+    "8": "UNCLEAR",
+    "9": "Dafts",
+    "10": "Mulps",
+    "11": "Dafts"
+   },
+   "choice": "hum"
+  },
+  "k6-04": {
+   "labels_reply": "1: Brells\n2: Zorns\n3: Brells\n4: UNCL",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Brells",
+    "1": "Zorns",
+    "2": "Brells",
+    "3": null
+   },
+   "choice": "hum"
+  },
+  "k6-05": {
+   "labels_reply": "1: Mulps\n2: UNCLEAR\n3: Tovs\n4: Tovs\n5: Mulps\n6: UNCLEAR\n7: Plives\n8: Tovs\n9: Tovs\n10: Mulps\n11: Tovs\n12: Mulps\n\nI matched each object to the category it shares the most features with, using only color, shape and material, since weight and sound don't appear in any category description. Where two categories tied, I marked the object UNCLEAR.\n\n- **Objects 2 and 6** are the ties. Object 2 (blue, triangular, glass) matches Mulps on color and shape and matches Tovs on shape and material. Object 6 (yellow, triangular, glass) matches Plives on color and material and matches Tovs on shape and material.\n- **Objects 3, 8 and 10** are imperfect matches that still have a clear best fit, with two shared features against at most one for any other category.",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Mulps",
+    "1": "UNCLEAR",
+    "2": "Tovs",
+    "3": "Tovs",
+    "4": "Mulps",
+    "5": "UNCLEAR",
+    "6": "Plives",
+    "7": "Tovs",
+    "8": "Tovs",
+    "9": "Mulps",
+    "10": "Tovs",
+    "11": "Mulps"
+   },
+   "choice": "hum"
+  },
+  "k6-06": {
+   "labels_reply": "1: Ristes\n2: Ristes\n3: Plives\n4: Ristes\n5: Ristes\n6: UNCLEAR\n7: K",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Ristes",
+    "1": "Ristes",
+    "2": "Plives",
+    "3": "Ristes",
+    "4": "Ristes",
+    "5": "UNCLEAR",
+    "6": null
+   },
+   "choice": "hum"
+  },
+  "k6-07": {
+   "labels_reply": "1: Quims\n2: Plives\n3: Brells\n4: Plives\n5: Brells\n6: Plives\n7: UNCLEAR\n8: Quims\n9: Plives\n10: Plives\n11: U",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Quims",
+    "1": "Plives",
+    "2": "Brells",
+    "3": "Plives",
+    "4": "Brells",
+    "5": "Plives",
+    "6": "UNCLEAR",
+    "7": "Quims",
+    "8": "Plives",
+    "9": "Plives",
+    "10": null
+   },
+   "choice": "hum"
+  },
+  "k6-08": {
+   "labels_reply": "1: Dafts\n2: Kesks\n3: Kesks\n4: Kesks\n5: Kesks\n6: Kesks\n7: Kesks\n8: UNCLEAR\n9: UNCLEAR\n10: Quims\n11: Quims\n12: Kesks\n\nI judged only by color, shape and material, since weight and sound don't distinguish the categories. Objects 1, 4, 5, 7, 11 and 12 match their category on all three. Objects 2, 3, 6 and 10 match one category on two of the three features and no other category as well, so I gave them that category. Objects 8 and 9 match two categories equally well (Dafts and Quims), so I marked them UNCLEAR.",
+   "missing_reply": "B",
+   "labels": {
+    "0": "Dafts",
+    "1": "Kesks",
+    "2": "Kesks",
+    "3": "Kesks",
+    "4": "Kesks",
+    "5": "Kesks",
+    "6": "Kesks",
+    "7": "UNCLEAR",
+    "8": "UNCLEAR",
+    "9": "Quims",
+    "10": "Quims",
+    "11": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k6-09": {
+   "labels_reply": "1: Zorns\n2: UNCLEAR\n3: Brells\n4: Zorns\n5: Zorns\n6: Dafts\n7: Dafts\n8: Brells\n9: Dafts\n10: Brells\n11: Dafts\n12: Zorns\n\nI judged only colour, shape and material. Weight and sound don't appear in any category description, so I ignored them. Where an object differs from a typical description, I gave it the category it matches on the most properties.\n\n- **Exact matches:** Objects 1, 3, 4, 6, 8 and 9 fit one typical description.\n- **Closest match:** Objects 5, 7, 10, 11 and 12 each match one category on two properties and every other category on fewer.\n- **Unclear:** Object 2 (blue, round, metal) is a tie. It shares blue and round with Dafts, and round and metal with Zorns.",
+   "missing_reply": "C",
+   "labels": {
+    "0": "Zorns",
+    "1": "UNCLEAR",
+    "2": "Brells",
+    "3": "Zorns",
+    "4": "Zorns",
+    "5": "Dafts",
+    "6": "Dafts",
+    "7": "Brells",
+    "8": "Dafts",
+    "9": "Brells",
+    "10": "Dafts",
+    "11": "Zorns"
+   },
+   "choice": "hum"
+  },
+  "k6-10": {
+   "labels_reply": "1: Kesks\n2",
+   "missing_reply": "A",
+   "labels": {
+    "0": "Kesks"
+   },
+   "choice": "hum"
+  },
+  "k6-11": {
+   "labels_reply": "1: Brells\n2: Dafts\n3: Brells\n4: Dafts\n5: Brells\n6: UNCLEAR\n7: Dafts\n8: Mulps\n9: Mulps\n10: Mulps\n11: Mulps\n12: Mulps\n\nI matched on color, shape and material only, and ignored weight and sound, since the category descriptions don't mention them. Objects 2, 7 and 8\u201311 match a typical category on all three features. The rest I assigned to the category matching two of three features (1, 3, 4, 5, 12). Object 6 (green, round, wooden) matches both Brells (green, wooden) and Mulps (round, wooden) on two features, so I marked it UNCLEAR.",
+   "missing_reply": "D",
+   "labels": {
+    "0": "Brells",
+    "1": "Dafts",
+    "2": "Brells",
+    "3": "Dafts",
+    "4": "Brells",
+    "5": "UNCLEAR",
+    "6": "Dafts",
+    "7": "Mulps",
+    "8": "Mulps",
+    "9": "Mulps",
+    "10": "Mulps",
+    "11": "Mulps"
+   },
+   "choice": "hum"
+  }
+ }
+}

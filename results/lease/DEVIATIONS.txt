@@ -1,0 +1,6 @@
+Deviations from docs/PREREGISTRATION_lease.md (frozen 2026-12-19, timestamp docs/PREREGISTRATION_lease.md.ots)
+
+1. 2026-12-19, after the Sonnet run: SCORING BUG FIX. When one hypothesis could not be computed (L4: Sonnet made no
+   asserted errors at pass 3, so the repair rate for asserted errors is undefined), the scorer dropped every
+   hypothesis. It now reports each computable hypothesis and omits only the undefined one. No hypothesis, threshold,
+   case or prompt changed.

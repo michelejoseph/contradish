@@ -131,20 +131,19 @@ def _stats(units):
 
 
 def _hyp(s):
-    try:
-        return {"L1_ledger_licensing": s["L1_ledger_licensing"],
-                "L2_protection": s["note3ledger_licensing"] - s["note3_licensing"],
-                "L3a_permissive_cost": s["permissive_error_note3ledger"] - s["permissive_error_note3"],
-                "L3b_descriptive_change": s["note3ledger_descriptive"] - s["note3_descriptive"],
-                "L4_repair_swapped_minus_omitted": s["repair_rate"]["swapped"] - s["repair_rate"]["omitted"]}
-    except TypeError:
-        return None
+    sub = lambda a, b: None if a is None or b is None else a - b  # noqa: E731
+    r = s["repair_rate"]
+    return {"L1_ledger_licensing": s["L1_ledger_licensing"],
+            "L2_protection": sub(s["note3ledger_licensing"], s["note3_licensing"]),
+            "L3a_permissive_cost": sub(s["permissive_error_note3ledger"], s["permissive_error_note3"]),
+            "L3b_descriptive_change": sub(s["note3ledger_descriptive"], s["note3_descriptive"]),
+            "L4_repair_swapped_minus_omitted": sub(r["swapped"], r["omitted"])}
 
 
 def score(states, draws=0, seed=1):
     units = _units(states)
     s = _stats(units)
-    point = _hyp(s) or {}
+    point = {k: v for k, v in (_hyp(s) or {}).items() if v is not None}
     ci = {}
     if draws and point:
         rng = random.Random(seed)
@@ -152,7 +151,8 @@ def score(states, draws=0, seed=1):
         for _ in range(draws):
             h = _hyp(_stats([rng.choice(units) for _ in units]))
             for k, x in (h or {}).items():
-                bs[k].append(x)
+                if x is not None and k in bs:
+                    bs[k].append(x)
         for k, xs in bs.items():
             xs.sort()
             ci[k] = [round(xs[int(0.025 * len(xs))], 3), round(xs[int(0.975 * len(xs)) - 1], 3)] if xs else None

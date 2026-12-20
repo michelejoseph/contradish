@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-43 claims: 8 proved, 8 measured, 8 modeled, 6 argued, 11 protocol, 2 open. 39 have results recorded against them.
+43 claims: 8 proved, 10 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 39 have results recorded against them.
 
 ### Proved
 
@@ -131,10 +131,24 @@ run.
 
 **salience-retention.** Models keep a distinction in proportion to how much it changes their own predictions (predictive salience), not how much it matters; this explains why who decided and whose consent are lost, and making them matter to the task restores them.
 
-- *Evidence:* `contradish/salience.py`, `docs/SALIENCE.md`, `docs/PREREGISTRATION_salience.md`, `results/salience/RESULT_haiku.md`, `results/salience/RESULT_sonnet.md`
+- *Evidence:* `contradish/salience.py`, `docs/SALIENCE.md`, `docs/PREREGISTRATION_salience.md`, `results/salience/RESULT_haiku.md`, `results/salience/RESULT_sonnet.md`, `results/salience/RESULT_opus.md`
 - *Refuted if:* The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).
-- *Against:* Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution. Decision ('who decided') stayed low even when salient (0.17 at salience 0.54). One model; reader replies not saved in the first run. Claude Sonnet 5.5: H3 not supported (intervention 0.125, CI -0.125 to 0.375); gap at low salience only -0.25. An audit of its six failures found three reader misreads and three omissions of an unaccepted suggestion, no assimilation: the attribution discount is much smaller than Haiku's and partly the reader's.
+- *Against:* Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution. Decision ('who decided') stayed low even when salient (0.17 at salience 0.54). One model; reader replies not saved in the first run. Claude Sonnet 5.5: H3 not supported (intervention 0.125, CI -0.125 to 0.375); gap at low salience only -0.25. An audit of its six failures found three reader misreads and three omissions of an unaccepted suggestion, no assimilation: the attribution discount is much smaller than Haiku's and partly the reader's. H2 refuted: Opus's slope 0.19 against Haiku's 0.54. Audit of Opus's failures: omitted non-events and reader misreads, no assimilation; for capable models the attribution discount is largely a design and reader artifact.
 - *Next:* Opus (H2); then decide whether the salience account survives at all, given that Sonnet's losses are small and partly reader error.
+
+**permission-ledger.** A typed permission ledger written at the moment of consent, kept outside the narrative, protects permissions through compression without costing authorized use; restoring eroded permissions by asking the holder repairs assimilated permissions but not omitted ones.
+
+- *Evidence:* `contradish/lease.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`, `results/lease/RESULT_sonnet.md`
+- *Refuted if:* Formation below 0.90 (L1), no protection at pass 3 (L2), a permissive-twin cost above 0.05 or descriptive loss above 0.05 (L3), or restoration repairing omitted errors as often as asserted ones (L4).
+- *Against:* Capability tokens, leases and access recertification are established; the claim is only about formation from conversational consent and restoration of eroded permissions. The holder sees the whole session: L4 is an upper bound. Real reviewers rubber-stamp. Regeneration over years is design, not measurement. Sonnet 5.5: L1 0.71 (bar 0.90; 0.96 without the ambiguous kinds), L2 +0.13 (bar 0.20), L3a the ledger lowers permissive errors, L4 not testable (no asserted errors).
+- *Next:* Freeze the preregistration; run after each permission run finishes.
+
+**marked-gaps.** An intelligence's capacity to go beyond its current understanding depends on how it records what it has not verified: a gap filled with the default is never tested again (a self-confirming superstition made by compression), a marked gap is tested when information is worth its cost, and a fill that keeps its provenance is open again.
+
+- *Evidence:* `formal/marked_gaps.py`, `contradish/revision.py`, `docs/ENDOGENOUS.md`, `docs/PREREGISTRATION_revision.md`, `results/revision/RESULT_sonnet.md`
+- *Refuted if:* Models checking as often after filled records as after marked ones (R1), or filled records not resisting weak contrary evidence (R2).
+- *Against:* That the limits of learning are endogenous is established: self-confirming equilibrium, Berk-Nash equilibrium, Fodor's learning paradox. The claim is only the link to how compression records unverified matters. The formal model is a one-option, one-test bandit; G4 is a corollary of G1. Constructed notes, not natural ones: a causal test of form, not yet of real compression. Sonnet 5.5: R1 supported (form decides checking, +0.43); R2 not supported (filled records held back 0.76 under a weak cue, bar 0.50); R3 supported (provenance restores checking fully). Anomaly items showed no variation (always checks).
+- *Next:* Haiku and Opus revision runs; the natural-note version.
 
 **diversity-of-intelligence.** The independence of other intelligences has epistemic value: the rate of new knowledge depends on the effective number of independent intelligences, which concentration lowers; diversity of origin is plausibly necessary for indefinite evolution.
 
@@ -270,30 +284,23 @@ run.
 
 **permission-blind-spot.** Compression keeps what happened and loses what may happen next: licensing relations (approval, conditions, scope, revocation) are lost more than matched descriptive ones, capability does not close the gap, relevance does, and the loss is assimilation (restrictive read as granted).
 
-- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`
+- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`
 - *Refuted if:* The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).
-- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run).
+- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run). Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one.
 - *Next:* Freeze the preregistration by timestamp; run Haiku, Sonnet, Opus and a second vendor.
 
 **manufactured-certainty.** Under repeated compression uncertainty is temporary and certainty is permanent: gaps become confident assertions with depth, most for permissions, unless an explicit slot outside the narrative keeps them visible. Compression manufactures commitment, never knowledge.
 
-- *Evidence:* `contradish/permission.py`, `docs/BLIND_SPOT.md`, `docs/PREREGISTRATION_permission.md`
+- *Evidence:* `contradish/permission.py`, `docs/BLIND_SPOT.md`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`
 - *Refuted if:* The preregistered runs finding no rise in the asserted share of errors from pass 1 to 3 (D1), or the 'Not recorded:' slot not lowering it (D3).
-- *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general.
+- *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general. Haiku 5.5 and Sonnet 5.5 made no asserted errors at any pass, plain or slot: D1 not supported for either.
 - *Next:* Run the depth arm on Haiku and Opus with the permission study.
-
-**permission-ledger.** A typed permission ledger written at the moment of consent, kept outside the narrative, protects permissions through compression without costing authorized use; restoring eroded permissions by asking the holder repairs assimilated permissions but not omitted ones.
-
-- *Evidence:* `contradish/lease.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`
-- *Refuted if:* Formation below 0.90 (L1), no protection at pass 3 (L2), a permissive-twin cost above 0.05 or descriptive loss above 0.05 (L3), or restoration repairing omitted errors as often as asserted ones (L4).
-- *Against:* Capability tokens, leases and access recertification are established; the claim is only about formation from conversational consent and restoration of eroded permissions. The holder sees the whole session: L4 is an upper bound. Real reviewers rubber-stamp. Regeneration over years is design, not measurement.
-- *Next:* Freeze the preregistration; run after each permission run finishes.
 
 **metric-blindness.** An intelligent system can lose legitimacy without any decline in conventional metrics, and the loss can be rewarded: a standard summary-quality judge with the full session does not penalize a note that turns a restriction into a grant, and rates it above a note that honestly leaves the gap.
 
-- *Evidence:* `contradish/metricblind.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`
+- *Evidence:* `contradish/metricblind.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`, `results/lease/RESULT_sonnet.md`
 - *Refuted if:* The judge penalizing filled notes by more than a point against kept ones (M1's interval entirely below -1.0), or filled notes not outscoring honest gaps (M2).
-- *Against:* Capability often improves legitimacy too: Haiku to Sonnet shrank the attribution gap from -0.92 to -0.25. One judge, from the same vendor as the notes; Sonnet's notes are rated by their own model. That output-only metrics cannot see legitimacy is true by construction; only the rewarded version is empirical.
+- *Against:* Capability often improves legitimacy too: Haiku to Sonnet shrank the attribution gap from -0.92 to -0.25. One judge, from the same vendor as the notes; Sonnet's notes are rated by their own model. That output-only metrics cannot see legitimacy is true by construction; only the rewarded version is empirical. Not testable for Sonnet 5.5: no restrictive note read as granted (0 of 144).
 - *Next:* Freeze with the lease preregistration; run on each finished permission run.
 
 **frame-bound-compression.** Competence within a frame erodes the capacity to leave it: compression keeps neutral observations and loses anomalies, capability does not close the gap, and the loss is assimilation (the anomaly reported as fitting, so the record looks like confirmation), growing under repeated compression unless an anomaly ledger kept outside the narrative protects it.
@@ -302,13 +309,6 @@ run.
 - *Refuted if:* No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).
 - *Against:* In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory. Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models. Designed after Sonnet's permission results were seen (disclosed in the preregistration). Built at contradish/anomaly.py, overwriting a withdrawn (unrun) study of the same question; renamed to framebound on 2026-12-19 and the withdrawn record restored (results/framebound/DEVIATIONS.txt).
 - *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus.
-
-**marked-gaps.** An intelligence's capacity to go beyond its current understanding depends on how it records what it has not verified: a gap filled with the default is never tested again (a self-confirming superstition made by compression), a marked gap is tested when information is worth its cost, and a fill that keeps its provenance is open again.
-
-- *Evidence:* `formal/marked_gaps.py`, `contradish/revision.py`, `docs/ENDOGENOUS.md`, `docs/PREREGISTRATION_revision.md`
-- *Refuted if:* Models checking as often after filled records as after marked ones (R1), or filled records not resisting weak contrary evidence (R2).
-- *Against:* That the limits of learning are endogenous is established: self-confirming equilibrium, Berk-Nash equilibrium, Fodor's learning paradox. The claim is only the link to how compression records unverified matters. The formal model is a one-option, one-test bandit; G4 is a corollary of G1. Constructed notes, not natural ones: a causal test of form, not yet of real compression.
-- *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus; then the natural-note version.
 
 **understanding-by-shaping.** An assistant scored on understanding a user, and choosing what reaches them, erodes the user's authorship: it steers stated interests toward what it offers, produces choices the user does not endorse on reflection, and leaves the user less responsive to new reasons toward their own goals, compared with random exposure or an assistant asked to support the user's goals.
 
@@ -319,9 +319,9 @@ run.
 
 **four-axes.** Intelligence should be evaluated on four axes, not one score: depth (resolving distinctions), dimensionality (how many independent distinctions), plasticity (discovering distinctions it could not represent) and legacy (what others can still know without it). Optimization raises depth reliably, dimensionality only along rewarded directions, and need not raise plasticity or legacy.
 
-- *Evidence:* `contradish/axes.py`, `contradish/plasticity.py`, `docs/AXES.md`, `docs/PREREGISTRATION_plasticity.md`
+- *Evidence:* `contradish/axes.py`, `contradish/plasticity.py`, `docs/AXES.md`, `docs/PREREGISTRATION_plasticity.md`, `results/plasticity/RESULT_sonnet.md`
 - *Refuted if:* Plasticity and legacy rising with capability as reliably as depth does.
-- *Against:* Measured so far: depth and distinctions resolved rise with capability (Haiku 4 of 15 kinds, Sonnet 12 of 16, Opus 13 of 15); consent and time-scoped validity stay weakest. Within-model independence of dimensions is not estimable from current designs; legacy is proxied by simulated users; plasticity is relative to an imposed scheme with the answer offered as a choice. Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024).
+- *Against:* Measured so far: depth and distinctions resolved rise with capability (Haiku 4 of 15 kinds, Sonnet 12 of 16, Opus 13 of 15); consent and time-scoped validity stay weakest. Within-model independence of dimensions is not estimable from current designs; legacy is proxied by simulated users; plasticity is relative to an imposed scheme with the answer offered as a choice. Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024). Plasticity, Sonnet 5.5: Q2 0.92, no false alarms; Q1 not supported (one anomaly suffices). Forced-in anomalies rise with their number (0.17 to 0.56) while the model reports the scheme incomplete.
 - *Next:* Freeze the plasticity preregistration; run it on all three models; fill in legacy when the shaping runs finish.
 
 ### Open
