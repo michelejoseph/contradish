@@ -54,20 +54,24 @@ intelligence removes; marking the merge keeps the route to correction open, fill
 
 No choice of what to keep is sufficient for every unknown future objective, but marking what was dropped is optimal for
 all of them at once (N9). Preserving the boundaries of knowledge is a separate obligation from preserving knowledge,
-and usually the cheaper one. Its minimum price under compression is one reserved codeword, archiving only what was
-dropped, and recovery on the tail: rate R costs bits x R + tail(2^R - 1) x (archive + recovery), achieved by an escape
-code, while sufficiency for unknown objectives would require lossless coding (`formal/minimum_cost.py`, M1-M6).
+and usually the cheaper one. Its minimum price under compression is marking (free in storage), archiving only what was
+dropped, and recovery on the tail: rate R costs bits x R + rho(2^R) x (archive + recovery), with rho(k) = tail(k - 1)
+below the lossless boundary and 0 at or beyond it, achieved by an escape code; sufficiency for unknown objectives would
+require lossless coding (`formal/minimum_cost.py`, M1-M7). Correctability trades storage for a recovery system whose
+cost is real and recurring.
 
 ## Active and recoverable intelligence
 
-> Effective intelligence is what a system holds actively plus what it can independently recover before the decision.
+> Effective intelligence is what a system holds actively joined with what it can independently recover before the
+> decision (in one unit, without double counting).
 > Forgetting never removes the ability to establish and correct a consequential error if and only if what remains
 > active serves every urgent decision and everything forgotten is marked, with an independent route that answers in
 > time (`formal/recoverable.py`, R1-R6; `docs/RECOVERABLE.md`).
 
-The active minimum is set by urgency, not by the number of possible objectives (R3). A captured route adds nothing (R4).
-As routes decay, the limit of an intelligence rises toward its active-only floor while every measure of what it holds
-stays the same (R5): recoverable intelligence is a flow to sustain (R6).
+The active minimum is set by urgency, not by the number of possible objectives (R3). An editable archive can be useful
+but guarantees correction only with tamper evidence and an independent fallback (R4). As routes decay, the limit of an
+intelligence rises toward its active-only floor while every internal measure stays the same (R5), though external
+availability checks detect it (R8): recoverable intelligence is a flow to sustain and audit (R6).
 
 ## The resources behind it
 

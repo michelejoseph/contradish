@@ -13,9 +13,11 @@ distinction some objective needs, so it must be marked and routed (I0). Archivin
   M1  lower bound: for every partition of the situations into k cells, the worst case over all objectives of the
       probability of needing recovery equals the probability of the cells that stand for several situations, and is
       at least the TAIL: the probability outside the k - 1 most likely situations
-  M2  achieved: the ESCAPE scheme (the k - 1 most likely situations get their own representation, the last one is a
-      marked "not recorded: see archive", every escaped original archived at compression time) meets M1 exactly. So the
-      minimum total cost at rate R is (bit cost) x R + tail(2^R - 1) x (a + c)
+  M2  achieved below the lossless boundary: when there are more situations n than representations k, the ESCAPE scheme
+      (the k - 1 most likely situations get their own representation, the last one is a marked "not recorded: see
+      archive", every escaped original archived at compression time) meets M1 exactly. The minimum worst-case recovery
+      probability is rho(k) = tail(k - 1) for k < n and 0 for k >= n; the minimum total cost at rate R is
+      (bit cost) x R + rho(2^R) x (a + c)
   M3  sufficiency is what is expensive: being sufficient for every objective needs every situation distinguished
       (lossless: at least H(X) bits on average, log2 of the number of situations at fixed size); correctability at any
       rate needs only the escape mark, and recovery where the tail is hit
@@ -24,7 +26,13 @@ distinction some objective needs, so it must be marked and routed (I0). Archivin
       takes records at face value it turns tail x c into an uncorrected tail x harm for some objective
   M5  long sequences: compressing n independent situations together at R bits each, the escape probability falls toward
       0 (exponentially in n) when R > H(X) and rises toward 1 when R < H(X): entropy is where correctability turns from
-      rare recovery into constant recovery, while the storage it adds stays one codeword
+      rare recovery into constant recovery
+  M7  the lossless boundary, and the real price: at k >= n the minimum is 0, not tail(k - 1) (an earlier statement of
+      this file gave tail(2^R - 1) at every rate, which wrongly reserves an escape where none is needed). The mark
+      itself needs no extra representation compared with an unmarked code of the same partition (the merged cell exists
+      anyway; marking is knowing it is merged), but correctability's full price, rho x (archive + recovery) plus the
+      upkeep of routes (formal/recoverable.py R6), is large at low rates and reaches 0 only at the lossless boundary.
+      It is cheap only compared with sufficiency for every objective, and only in storage
   M6  when objectives are not adversarial (each depends on dimension j with probability w_j), the least expected
       recovery under a budget keeps the dimensions most likely to matter and marks the rest; expected recovery is the
       relevance left in the marked dimensions (checked over every subset)
@@ -90,8 +98,8 @@ for n in (3, 4, 5, 6, 7):
             m2 &= v == tail(pi, k - 1) == escape
 check("M1 worst-case recovery probability of any k-cell code = mass of its multi-situation cells >= tail(k-1)", m1,
       "every partition of 3-7 situations (%d codes); every binary objective enumerated up to 5 situations; exact" % cases)
-check("M2 the escape scheme achieves the bound: minimum cost = bits x R + tail(2^R - 1) x (archive + recovery)", m2,
-      "exact, every alphabet and rate checked")
+check("M2 below the lossless boundary the escape scheme achieves the bound: minimum cost = bits x R + tail(k - 1) x "
+      "(archive + recovery)", m2, "exact, every alphabet and every k < n checked")
 
 # M3: sufficiency versus correctability
 m3 = True
@@ -177,6 +185,24 @@ for _ in range(200):
     m6 &= best == greedy
 check("M6 non-adversarial objectives: keep the dimensions most likely to matter, mark the rest; expected recovery = the "
       "relevance left in marked dimensions", m6, "200 random relevance profiles, every subset enumerated")
+
+# M7 the lossless boundary and the real price
+m7, rows7 = True, []
+for n in (3, 4, 5, 6, 7):
+    raw = [F(rng.randint(1, 20)) for _ in range(n)]
+    t = sum(raw)
+    pi = [x / t for x in raw]
+    best_at_n = min(sum(sum(pi[w] for w in b) for b in part if len(b) > 1) for part in partitions(list(range(n)))
+                    if len(part) == n)
+    m7 &= best_at_n == 0 and tail(pi, n - 1) > 0           # the uncorrected formula would say tail(n - 1) > 0
+    a_, c_ = F(1), F(1, 10)
+    rho = lambda k: tail(pi, k - 1) if k < n else F(0)  # noqa: E731
+    price = [rho(k) * (a_ + c_) for k in range(1, n + 1)]
+    m7 &= all(x >= y for x, y in zip(price, price[1:])) and price[-1] == 0 and price[0] == a_ + c_
+    rows7.append("n=%d: %s" % (n, ", ".join("%.2f" % float(x) for x in price)))
+check("M7 at the lossless boundary the minimum recovery is 0, not tail(k - 1); correctability's full price is large at "
+      "low rates and vanishes only at the boundary", m7,
+      "price (archive 1 + recovery 0.1) x rho for k = 1..n: %s" % "; ".join(rows7[:2]))
 
 for nm, c_, dt in OK:
     print("%-8s %s%s" % ("CHECKED" if c_ else "FAILED", nm, ("  [" + dt + "]") if dt else ""))

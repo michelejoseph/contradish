@@ -14,8 +14,10 @@ probability delta). Objectives: all 256 rules saying which action is right in wh
 URGENT: they must be made before any route can answer. The urgent ones here are those that turn on the first
 dimension only.
 
-EFFECTIVE risk of an objective = the least risk achievable with the active partition plus whatever usable route
-exists before the deadline.
+EFFECTIVE risk of an objective = the least risk achievable with the active partition JOINED with whatever usable
+route exists before the deadline. "Active plus recoverable" means this join, measured in one unit (bits of information
+about the situation, or reduction in decision risk), with the overlap removed: the recoverable contribution is what
+the route adds GIVEN the active representation (R7), not what it holds on its own.
 
   R1  separation: the active representation does not determine effective capability. With the same active partition,
       effective risk differs with the route; a system holding NOTHING actively (one cell) but an independent route is
@@ -29,11 +31,18 @@ exists before the deadline.
   R3  the active minimum: the least active representation that stays correctable is set by urgency, not by the number
       of possible objectives: 2 cells here (what urgent decisions need), against 8 for universal decision sufficiency;
       without routes, the minimum is 8
-  R4  recoverable intelligence counts only if independent: a captured route adds nothing (effective risk equals the
-      active-only risk, for every partition and objective)
-  R5  silent loss: as routes decay (delta falls), effective worst-case risk rises from c x (merged mass) toward the
-      active-only floor, while every measure of active capability (risk on objectives the active partition already
-      serves) stays exactly the same: the limit of an intelligence can fall with nothing inside it changing
+  R4  editable archives: an archive fully derived from the system's own representation adds nothing; an EDITABLE
+      archive still helps when it has not been edited, and on average when edits are not aimed; but against edits aimed
+      at the system's own mistakes it guarantees no correction at all. Tamper evidence (an edit detected with
+      probability d) plus an independent fallback restores the guarantee in proportion to d
+  R5  loss invisible from inside: as routes decay (delta falls), effective worst-case risk rises from c x (merged mass)
+      toward the active-only floor, while every measure restricted to internal state (risk on objectives the active
+      partition already serves) stays exactly the same
+  R8  ...but visible from outside: an external availability check every m periods detects a dead route at the next
+      check; the long-run share of time spent unknowingly without the route falls as checks become more frequent,
+      while internal monitoring detects nothing
+  R7  one unit, no double counting: in bits, I(X; active, route) = I(X; active) + I(X; route | active); adding what the
+      route holds on its own overcounts whenever it overlaps with what is active
   R6  maintenance: a route that decays with probability r per period and is restored with probability f stays
       available a share f / (f + r) of the time in the long run; keeping recoverable intelligence is a flow to sustain,
       not a stock to own
@@ -148,10 +157,53 @@ check("R3 the least active representation that stays correctable is set by urgen
       "route, 8 without", mins["independent"] == 2 and mins[None] == 8,
       "universal decision sufficiency needs 8 cells")
 
-# R4 captured routes add nothing
-r4 = all(eff(p, pi, o, "captured", False) == eff(p, pi, o, None, False) for pi in (uni, rnd) for p in PARTS[::7]
-         for o in OBJ[::5])
-check("R4 a captured route (an archive the system can rewrite) adds nothing to effective capability", r4, "exact")
+# R4 editable archives
+def archive_risk(part, pi, o, policy, d=F(0), c_fallback=3 * C):
+    """Query the archive in every merged cell (cost c) and act on what it returns. policy: honest, random (an unaimed
+    edit replaces the answer with a uniformly random situation of the cell half the time), aimed (the answer is edited,
+    whenever the system would err by acting on the cell, into one that endorses that action), derived (the archive is
+    the system's own representation). With tamper evidence, an edit is detected with probability d, and the decision
+    then goes to an independent fallback at cost c_fallback."""
+    tot = F(0)
+    for cell in part:
+        mass = sum(pi[w] for w in cell)
+        if len(cell) == 1:
+            continue
+        default = min((0, 1), key=lambda a: sum(pi[w] for w in cell if o[w] != a))
+        err_default = sum(pi[w] for w in cell if o[w] != default)
+        if policy == "derived":
+            tot += err_default
+            continue
+        cost = C * mass
+        if policy == "honest":
+            tot += cost
+        elif policy == "random":
+            # half the time the answer is a random situation of the cell
+            wrong = sum(pi[w] * F(1, 2) * F(sum(1 for v in cell if o[v] != o[w]), len(cell)) for w in cell)
+            tot += cost + wrong
+        else:   # aimed: edited exactly where acting on the cell would be wrong
+            edited = err_default
+            tot += cost + (1 - d) * edited + d * (c_fallback * edited)
+    return tot
+
+
+r4a = r4b = r4c = r4d = True
+some_random_help = 0
+sample = PARTS[1::37]
+for pi in (uni, rnd):
+    for p_ in sample:
+        for o in OBJ[::3]:
+            only = eff(p_, pi, o, None, False)
+            r4a &= archive_risk(p_, pi, o, "derived") == only
+            r4b &= archive_risk(p_, pi, o, "honest") <= C * merged(p_, pi)
+            some_random_help += archive_risk(p_, pi, o, "random") < only
+            r4c &= archive_risk(p_, pi, o, "aimed") >= only
+            vals = [archive_risk(p_, pi, o, "aimed", dd) for dd in (F(0), F(1, 2), F(1))]
+            r4d &= vals[0] >= vals[1] >= vals[2]
+check("R4 an archive derived from the system adds nothing; an editable one helps unedited and on average; against aimed "
+      "edits it guarantees nothing; tamper evidence plus an independent fallback restores the guarantee in proportion",
+      r4a and r4b and r4c and r4d and some_random_help > 0,
+      "an archive with unaimed edits beat acting alone in %d sampled cases; aimed edits never did" % some_random_help)
 
 # R5 silent loss as routes decay
 part = [[w for w in WORLDS if w[0] == 0], [w for w in WORLDS if w[0] == 1]]
@@ -162,8 +214,8 @@ for delta in (F(1), F(3, 4), F(1, 2), F(1, 4), F(0)):
     activecap.append(max(eff(part, uni, o, "independent", False, delta) for o in served))
 r5 &= all(a < b for a, b in zip(worst, worst[1:])) and all(x == 0 for x in activecap)
 r5 &= worst[0] == C * merged(part, uni) and worst[-1] == max(eff(part, uni, o, None, False) for o in OBJ)
-check("R5 silent loss: as routes decay, the effective limit rises toward the active-only floor while active capability "
-      "is unchanged", r5,
+check("R5 loss invisible from inside: as routes decay, the effective limit rises toward the active-only floor while "
+      "every internal measure is unchanged", r5,
       "worst-case effective risk at route reliability 1, 3/4, 1/2, 1/4, 0: %s; risk on objectives the active "
       "representation serves: %s" % (", ".join(str(x) for x in worst), ", ".join(str(x) for x in activecap)))
 
@@ -178,6 +230,47 @@ for r_, f_ in ((F(1, 10), F(1, 2)), (F(1, 2), F(1, 10)), (F(1, 20), F(1, 20))):
     rows.append("%s" % target)
 check("R6 a route decaying with probability r and restored with probability f is available f/(f + r) of the time",
       r6, "long-run availability: %s" % ", ".join(rows))
+
+# R7 one unit, no double counting
+import math
+
+
+def H(labels, pi):
+    m = {}
+    for w in WORLDS:
+        m[labels(w)] = m.get(labels(w), 0) + float(pi[w])
+    return -sum(x * math.log2(x) for x in m.values() if x > 0)
+
+
+r7, overcount = True, 0
+rng7 = random.Random(7)
+for _ in range(300):
+    pa, pj = rng7.choice(PARTS), rng7.choice(PARTS)
+    ia = {w: i for i, cell in enumerate(pa) for w in cell}
+    ij = {w: i for i, cell in enumerate(pj) for w in cell}
+    for pi in (uni, rnd):
+        I_j = H(lambda w: ij[w], pi)
+        I_aj = H(lambda w: (ia[w], ij[w]), pi)
+        I_j_given_a = I_aj - H(lambda w: ia[w], pi)
+        r7 &= abs(I_aj - (H(lambda w: ia[w], pi) + I_j_given_a)) < 1e-9
+        r7 &= H(lambda w: ia[w], pi) + I_j >= I_aj - 1e-9
+        overcount += H(lambda w: ia[w], pi) + I_j > I_aj + 1e-9
+check("R7 active and recoverable add in one unit only as I(X; active) + I(X; route | active); the naive sum overcounts "
+      "whenever they overlap", r7 and overcount > 0,
+      "300 random pairs of representations x 2 priors; the naive sum overcounted in %d" % overcount)
+
+# R8 external checks see what internal ones cannot
+r8, shares = True, []
+for r_ in (F(1, 20), F(1, 5)):
+    row = []
+    for m in (1, 2, 5, 10, 20):
+        dead_unknown = sum(1 - (1 - r_) ** j for j in range(1, m + 1)) / m
+        row.append(dead_unknown)
+    r8 &= all(a < b for a, b in zip(row, row[1:]))
+    shares.append(row)
+check("R8 an external availability check every m periods detects a dead route at the next check; the share of time "
+      "spent unknowingly without it falls as checks become more frequent (internal monitoring detects nothing, R5)", r8,
+      "decay 1/20 per period, checks every 1, 2, 5, 10, 20 periods: %s" % ", ".join("%.3f" % float(x) for x in shares[0]))
 
 for nm, c_, dt in OK:
     print("%-8s %s%s" % ("CHECKED" if c_ else "FAILED", nm, ("  [" + dt + "]") if dt else ""))

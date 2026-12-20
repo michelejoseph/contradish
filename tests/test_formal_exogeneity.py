@@ -29,8 +29,8 @@ def test_correction_invariants_checks_pass():
 
 
 def test_minimum_cost_checks_pass():
-    assert _run("minimum_cost.py").count("CHECKED") == 6
+    assert _run("minimum_cost.py").count("CHECKED") == 7
 
 
 def test_recoverable_checks_pass():
-    assert _run("recoverable.py").count("CHECKED") == 6
+    assert _run("recoverable.py").count("CHECKED") == 8
