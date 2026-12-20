@@ -30,6 +30,20 @@ the **exogenous surprise rate**: how often a system meets consequential outcomes
 predict. If it falls faster than about 1/t, development is bounded, whatever capability curves show. Necessary, not
 sufficient: memory and the power to act are also required (the five conditions below).
 
+## Why correctability cannot be replaced by intelligence
+
+> Under identifiable conditions, no improvement in intelligence, reasoning or accuracy compensates for the loss of
+> correctability, and greater autonomy makes it more necessary (`formal/nonsubstitution.py`, N1-N7;
+> `docs/NONSUBSTITUTION.md`).
+
+Every possible intelligence is a function of its information; correctability is a channel it does not control. A
+floor that no intelligence can go below exists exactly when the system has a consequential blind pair: two situations
+it cannot tell apart that call for different actions (N2, N3). Facts held by others (consent, authorization, intent),
+the future, and the system's own blind spots guarantee such pairs in open-world decisions, however capable the system
+(N6). Only an independent channel lowers the floor; one derived from the system never does (N4). Over T autonomous
+decisions, an uncorrected consequential error becomes certain for every intelligence unless the share of floor errors
+caught rises toward one (N7).
+
 ## The resources behind it
 
 

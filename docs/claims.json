@@ -822,5 +822,22 @@
    "Matching answers by word containment is crude; shifts must be written with distinctive before and after values."
   ],
   "next": "Seal a first batch of real software-changelog shifts; stamp the commitments; run current models with their stated cutoffs."
+ },
+ {
+  "id": "non-substitutability",
+  "claim": "Correctability is not substitutable: whenever a system has a consequential blind pair (situations its information cannot tell apart that call for different actions), there is a floor of consequential error no intelligence can go below; only a channel it does not control lowers it; facts held by others, the future and its own blind spots guarantee such pairs in open-world decisions; and over growing autonomy the correctability required rises toward one.",
+  "status": "proved",
+  "evidence": [
+   "formal/nonsubstitution.py",
+   "docs/NONSUBSTITUTION.md",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "A decision rule using only the system's information beating the floor on a consequential blind pair (a counterexample to N1-N7), or, empirically, floors in real open-world deployments negligible over realistic horizons.",
+  "against": [
+   "The mathematics is classical (Bayes risk, data processing, Le Cam, Blackwell 1953); the contribution is identifying correctability with a channel the system does not control and the conditions that make its loss uncompensable.",
+   "Where the system's information determines every consequential fact, intelligence does substitute (N3).",
+   "The size of real floors is unmeasured."
+  ],
+  "next": "Measure floors: how often deployed systems act on facts held by others without asking, and how often those facts differ from their prediction."
  }
 ]

@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-52 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 2 open. 48 have results recorded against them.
+53 claims: 12 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 2 open. 49 have results recorded against them.
 
 ### Proved
 
@@ -105,6 +105,13 @@ run.
 - *Refuted if:* Intelligence not depending on independent resources in this form (no depletion, no regeneration limit); or a counterexample to G1-G9 in the model.
 - *Against:* Known mathematics (Gordon, Schaefer, maximum sustainable yield, Lotka-Volterra, Allee thresholds); the contribution is the translation and its measurable parameters. The model is far simpler than any real development process; its parameters (r, K, q, delta) are not yet estimated for any real system. The net producer grows without bound because the model has no other limit.
 - *Next:* Estimate r and K for human-generated data and independent evaluation, and q for current training practice; place current AI development relative to q*.
+
+**non-substitutability.** Correctability is not substitutable: whenever a system has a consequential blind pair (situations its information cannot tell apart that call for different actions), there is a floor of consequential error no intelligence can go below; only a channel it does not control lowers it; facts held by others, the future and its own blind spots guarantee such pairs in open-world decisions; and over growing autonomy the correctability required rises toward one.
+
+- *Evidence:* `formal/nonsubstitution.py`, `docs/NONSUBSTITUTION.md`, `docs/LAWS.md`
+- *Refuted if:* A decision rule using only the system's information beating the floor on a consequential blind pair (a counterexample to N1-N7), or, empirically, floors in real open-world deployments negligible over realistic horizons.
+- *Against:* The mathematics is classical (Bayes risk, data processing, Le Cam, Blackwell 1953); the contribution is identifying correctability with a channel the system does not control and the conditions that make its loss uncompensable. Where the system's information determines every consequential fact, intelligence does substitute (N3). The size of real floors is unmeasured.
+- *Next:* Measure floors: how often deployed systems act on facts held by others without asking, and how often those facts differ from their prediction.
 
 ### Measured
 
