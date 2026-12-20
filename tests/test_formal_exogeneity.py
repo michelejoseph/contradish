@@ -1,0 +1,20 @@
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _run(name):
+    p = subprocess.run([sys.executable, str(ROOT / "formal" / name)], capture_output=True, text=True, timeout=300)
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert "FAILED" not in p.stdout
+    return p.stdout
+
+
+def test_exogeneity_checks_pass():
+    assert _run("exogeneity.py").count("CHECKED") == 6
+
+
+def test_regeneration_checks_pass():
+    assert _run("regeneration.py").count("CHECKED") == 9

@@ -1,12 +1,37 @@
 # Laws of the preservation of intelligence's evolutionary potential
 
-contradish's candidate laws, each stated so that it can be wrong. Most are elementary or borrowed; the contribution is
+contradish's candidate laws and the necessary condition behind them, each stated so that it can be wrong. Most are elementary or borrowed; the contribution is
 the framework that connects them to compression, power and the transmission of understanding, and the instruments
 that measure them. Status: **proved** (a machine-checked or exhaustively checked file), **standard** (established
 elsewhere), **derived** (follows from standard results, not yet checked in a file), **measured** (with the result so
 far).
 
-## The single statement behind them
+## The necessary condition
+
+> **An intelligence can evolve indefinitely only if the cumulative supply of exogenous consequential information
+> diverges**: information about outcomes that matter, which it did not itself determine, must keep arriving (its rate
+> may fall, but not faster than about 1/t), be kept, and be able to change what it does.
+
+By the chain rule of information, everything an intelligence can learn about a world not of its own making is bounded
+by the exogenous information it has received (`formal/exogeneity.py`, X1). The same quantity, seen from three
+positions, is:
+
+- **evolutionary potential**, seen by the intelligence: it can keep developing only while the sum diverges;
+- **sovereignty**, seen by everyone else: others can find it wrong only through outcomes it did not determine;
+- **knowable reliability**, seen by anyone assessing it: only outcomes it did not control count as evidence.
+
+So when an intelligence determines an outcome it could have left open, it pays three costs with one act: what it
+could have learned, others' means of checking it, and the evidential value of its success. All three fall together
+with control and reach zero together at full control (X5). Corollaries: a fixed stock of independent resources bounds
+development whatever the capability (X4; law 13, G7); power is compatible with indefinite development only if it opens
+exogenous possibilities as fast as it absorbs them; and short-term superiority becomes long-term inferiority exactly
+when extraction raises the early terms of the sum by less than it lowers the tail (law 13). The test in practice is
+the **exogenous surprise rate**: how often a system meets consequential outcomes it did not cause and could not
+predict. If it falls faster than about 1/t, development is bounded, whatever capability curves show. Necessary, not
+sufficient: memory and the power to act are also required (the five conditions below).
+
+## The resources behind it
+
 
 > An intelligence's evolutionary potential is bounded by the independent, recoverable and renewable resources outside
 > its control: evidence it did not shape, minds it did not capture, records it cannot rewrite, possibilities it has
@@ -73,6 +98,7 @@ pairs).
 | 10 | Information budget | Everything that can be learned is bounded by the supply of informative outcomes the learner did not determine | derived (chain rule of information) | - |
 | 11 | Preservation by rule | Only retention independent of judgment guarantees that distinctions of unrecognized value survive: with a share r kept by rule, every distinction survives with probability at least r | elementary | - |
 | 12 | Growth | Under compounding development and uncertain future requirements: preserve in proportion to probability (whatever the returns); never preserve zero of anything that might be needed; misunderstanding costs exactly KL(p ‖ q); understanding is worth exactly I(X;Y); under deep uncertainty a never-zero mixture nearly matches hindsight | proved (known mathematics: Kelly, Cohen, Cover): `formal/growth.py` | development that does not compound; a counterexample in the model |
+| 13 | Regeneration | With independent resources R renewing logistically (rate r, capacity K), consumed at intensity q, learned from with efficiency eta and depreciating at delta: long-run capability peaks at q* = 2 delta/(eta K), where R* = K/2; the ceiling is C_max = eta r K/(4 delta); early growth rises with q without limit, so every intelligence above q* that grows faster at first ends lower; a better learner must consume less intensely; with a recovery threshold, overshoot is permanent; an intelligence returning more than it consumes passes the ceiling | proved in the model (known mathematics: Schaefer, maximum sustainable yield, Lotka-Volterra, Allee): `formal/regeneration.py` | intelligence not depending on independent resources in this form; a counterexample in the model |
 
 ## Obligations that follow, across time
 

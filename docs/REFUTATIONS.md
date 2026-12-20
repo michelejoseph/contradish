@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-46 claims: 9 proved, 10 measured, 8 modeled, 7 argued, 10 protocol, 2 open. 42 have results recorded against them.
+48 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 10 protocol, 2 open. 44 have results recorded against them.
 
 ### Proved
 
@@ -91,6 +91,20 @@ run.
 - *Refuted if:* Intelligence's development not compounding (so the arithmetic, not geometric, mean governs), or a counterexample to W1-W5 in the stated model.
 - *Against:* Known mathematics (Kelly 1956, Cohen 1966, Cover 1991, Krichevsky-Trofimov): the contribution is the translation to preserving possibilities. It allocates over possibilities that can be named; it cannot price unconceived ones, except through a share kept for unspecified possibilities. Long-horizon criterion; finite populations and short horizons can call for others.
 - *Next:* Link each law in docs/LAWS.md to its test; extend the measurements to other vendors.
+
+**exogeneity-condition.** An intelligence can evolve indefinitely only if the cumulative supply of exogenous consequential information (about outcomes that matter, not determined by itself) diverges; the same quantity bounds what it can learn, whether others can find it wrong, and whether its successes are evidence, so one act of control pays all three costs.
+
+- *Evidence:* `formal/exogeneity.py`, `docs/LAWS.md`
+- *Refuted if:* An intelligence learning about a world not of its own making beyond the exogenous information it received; or control lowering one of learning, verifiability and evidential value while raising another, in the stated model.
+- *Against:* The inequality is elementary (chain rule, data processing); related ideas: Schmidhuber's compression progress, open-endedness as observer-relative novelty and learnability (Hughes et al.), model collapse (Shumailov et al.). The contribution is identifying the common quantity. Necessary, not sufficient: memory and the power to act are also required. The exogenous surprise rate is proposed, not yet measured on any real system.
+- *Next:* Measure the exogenous surprise rate on a real development process (successive model generations, or a research field over time).
+
+**regeneration-law.** When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling.
+
+- *Evidence:* `formal/regeneration.py`, `docs/LAWS.md`
+- *Refuted if:* Intelligence not depending on independent resources in this form (no depletion, no regeneration limit); or a counterexample to G1-G9 in the model.
+- *Against:* Known mathematics (Gordon, Schaefer, maximum sustainable yield, Lotka-Volterra, Allee thresholds); the contribution is the translation and its measurable parameters. The model is far simpler than any real development process; its parameters (r, K, q, delta) are not yet estimated for any real system. The net producer grows without bound because the model has no other limit.
+- *Next:* Estimate r and K for human-generated data and independent evaluation, and q for current training practice; place current AI development relative to q*.
 
 ### Measured
 

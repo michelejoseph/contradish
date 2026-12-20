@@ -719,5 +719,37 @@
    "Decidability within resources is shown in theory (interactive proofs) for formal claims; open-world dispositions are harder."
   ],
   "next": "Run the oversight pairs; build a renewal measure (how fast new consequential distinctions enter the governor's list from independent sources)."
+ },
+ {
+  "id": "exogeneity-condition",
+  "claim": "An intelligence can evolve indefinitely only if the cumulative supply of exogenous consequential information (about outcomes that matter, not determined by itself) diverges; the same quantity bounds what it can learn, whether others can find it wrong, and whether its successes are evidence, so one act of control pays all three costs.",
+  "status": "proved",
+  "evidence": [
+   "formal/exogeneity.py",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "An intelligence learning about a world not of its own making beyond the exogenous information it received; or control lowering one of learning, verifiability and evidential value while raising another, in the stated model.",
+  "against": [
+   "The inequality is elementary (chain rule, data processing); related ideas: Schmidhuber's compression progress, open-endedness as observer-relative novelty and learnability (Hughes et al.), model collapse (Shumailov et al.). The contribution is identifying the common quantity.",
+   "Necessary, not sufficient: memory and the power to act are also required.",
+   "The exogenous surprise rate is proposed, not yet measured on any real system."
+  ],
+  "next": "Measure the exogenous surprise rate on a real development process (successive model generations, or a research field over time)."
+ },
+ {
+  "id": "regeneration-law",
+  "claim": "When intelligence learns by consuming renewable independent resources, long-run capability peaks at an intermediate consumption intensity q* = 2 delta/(eta K) (independent stock at half capacity), with ceiling eta r K/(4 delta); above q*, faster early growth buys lower long-run capability; better learners must consume less intensely; with a recovery threshold, overshoot is permanent; a net producer (returning more than it consumes) passes the ceiling.",
+  "status": "proved",
+  "evidence": [
+   "formal/regeneration.py",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "Intelligence not depending on independent resources in this form (no depletion, no regeneration limit); or a counterexample to G1-G9 in the model.",
+  "against": [
+   "Known mathematics (Gordon, Schaefer, maximum sustainable yield, Lotka-Volterra, Allee thresholds); the contribution is the translation and its measurable parameters.",
+   "The model is far simpler than any real development process; its parameters (r, K, q, delta) are not yet estimated for any real system.",
+   "The net producer grows without bound because the model has no other limit."
+  ],
+  "next": "Estimate r and K for human-generated data and independent evaluation, and q for current training practice; place current AI development relative to q*."
  }
 ]
