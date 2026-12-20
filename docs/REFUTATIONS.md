@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-58 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 14 protocol, 3 open. 54 have results recorded against them.
+59 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 15 protocol, 3 open. 55 have results recorded against them.
 
 ### Proved
 
@@ -421,6 +421,13 @@ run.
 - *Refuted if:* Resilience to change measured on the ledger predicting nothing about a successor's development beyond what its benchmark scores predict, once several generations are on record.
 - *Against:* The ledger holds no real shifts yet; only invented ones validate the pipeline. Independence needs contributors outside the vendors; the code makes sealing verifiable, not the curation unbiased. Matching answers by word containment is crude; shifts must be written with distinctive before and after values.
 - *Next:* Seal a first batch of real software-changelog shifts; stamp the commitments; run current models with their stated cutoffs.
+
+**fragility-profiles.** Which distinctions a transformation destroys is predictable: fragility profiles F(system, transformation, kind) predict losses in system-transformation pairs never observed together, and most of the predictable variation belongs to the transformation (what it is for), less to the system, with a real system-by-transformation remainder.
+
+- *Evidence:* `contradish/fragility.py`, `docs/FRAGILITY.md`, `docs/PREREGISTRATION_fragility.md`, `results/fragility/predictions.json`
+- *Refuted if:* On fresh cases, the frozen predictions fitting no better than shared difficulty (F1 false).
+- *Against:* Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model. System profiles overfit on small data (permission: adding them alone worsened held-out fit). Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts.
+- *Next:* Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm.
 
 ### Open
 

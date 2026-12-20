@@ -928,5 +928,23 @@
    "Answers missing after one step were correct after the next 24% of the time: reader noise the model absorbs as a constant."
   ],
   "next": "Stamp the replication; run the permission repair arms; score with the frozen coefficients."
+ },
+ {
+  "id": "fragility-profiles",
+  "claim": "Which distinctions a transformation destroys is predictable: fragility profiles F(system, transformation, kind) predict losses in system-transformation pairs never observed together, and most of the predictable variation belongs to the transformation (what it is for), less to the system, with a real system-by-transformation remainder.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/fragility.py",
+   "docs/FRAGILITY.md",
+   "docs/PREREGISTRATION_fragility.md",
+   "results/fragility/predictions.json"
+  ],
+  "refuted_if": "On fresh cases, the frozen predictions fitting no better than shared difficulty (F1 false).",
+  "against": [
+   "Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model.",
+   "System profiles overfit on small data (permission: adding them alone worsened held-out fit).",
+   "Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts."
+  ],
+  "next": "Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm."
  }
 ]
