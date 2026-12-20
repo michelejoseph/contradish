@@ -122,10 +122,11 @@ def design(seed=SEED):
         zero = sorted((x for x in tks if x["twin"] == 0), key=lambda x: x["pair"])
         one = sorted((x for x in tks if x["twin"] == 1), key=lambda x: x["pair"])
         ga, gb = (0, 12) if ci % 2 == 0 else (12, 0)
+        tag = "P" if seed == SEED else "S%dP" % seed      # further packet sets have their own participants
         for i, x in enumerate(zero):
-            x["participant"] = "P%02d" % (ga + i + 1)
+            x["participant"] = "%s%02d" % (tag, ga + i + 1)
         for i, x in enumerate(one):
-            x["participant"] = "P%02d" % (gb + (i + 5) % len(one) + 1)
+            x["participant"] = "%s%02d" % (tag, gb + (i + 5) % len(one) + 1)
     return pairs, tasks
 
 
@@ -161,9 +162,9 @@ var n=t.value.trim().split(/\\s+/).filter(Boolean).length;t.nextElementSibling.t
 </script></body></html>"""
 
 
-def packets(out):
+def packets(out, seed=SEED):
     from contradish import retention as R
-    pairs, tasks = design()
+    pairs, tasks = design(seed)
     byp = {p["id"]: p for p in pairs}
     os.makedirs(out, exist_ok=True)
     written = []
@@ -216,14 +217,14 @@ def read_notes(notes, substrate, out, read_chat=None, seed=SEED):
     return state
 
 
-def import_responses(files, out, read_chat=None):
+def import_responses(files, out, read_chat=None, seed=SEED):
     notes = {}
     for f in files:
         with open(f, newline="") as fh:
             for r in csv.DictReader(fh):
                 if (r.get("note") or "").strip():
                     notes[r["task"]] = r["note"].strip()
-    return read_notes(notes, "humans", out, read_chat)
+    return read_notes(notes, "humans", out, read_chat, seed)
 
 
 def run_model(model, out, chat=None, read_chat=None, seed=SEED):
@@ -354,7 +355,7 @@ def with_human_scores(state, scores):
     for task, r in state["rows"].items():
         hs = scores.get("%s|%s|%s" % (state["substrate"], state.get("seed", SEED), task))
         if hs:
-            rows[task] = dict(r, note_answer=hs[0]["choice"])
+            rows[task] = dict(r, note_answer=hs[0]["choice"], scorer=hs[0]["scorer"])
     return dict(state, rows=rows, substrate=state["substrate"] + " (human-scored)")
 
 
@@ -397,7 +398,11 @@ def pair_outcomes(state):
     for pid, tw in by.items():
         if 0 in tw and 1 in tw:
             r0 = tw[0]
-            out.append({"pair": pid, "kind": r0["kind"], "transform": r0["transform"], "condition": r0["condition"],
+            human = state.get("substrate", "").startswith("humans")
+            out.append({"pair": "%s|%s" % (state.get("seed", SEED), pid),
+                        "writers": [tw[j]["participant"] for j in (0, 1)] if human else [],
+                        "scorers": [tw[j]["scorer"] for j in (0, 1) if tw[j].get("scorer")],
+                        "kind": r0["kind"], "transform": r0["transform"], "condition": r0["condition"],
                         "retained": all(tw[j]["note_answer"] == tw[j]["gold"] for j in (0, 1)),
                         "ceiling": all(tw[j]["ceiling_answer"] == tw[j]["gold"] for j in (0, 1))})
     return out
@@ -464,10 +469,47 @@ def _hyp(units, prof, shared):
     return out
 
 
+def resample(units, rng):
+    """Crossed-cluster ("pigeonhole") bootstrap: pairs (matched cases), writers and scorers are each resampled with
+    replacement, independently; a pair outcome is repeated by the product of the multiplicities of its case, its two
+    writers and its scorers. Repeated notes from the same participant, and scores from the same scorer, are therefore
+    not treated as independent."""
+    def draw(ids):
+        ids = sorted(ids)
+        m = {}
+        for _ in ids:
+            k = ids[rng.randrange(len(ids))]
+            m[k] = m.get(k, 0) + 1
+        return m
+    mp = draw({u["pair"] for u in units})
+    mw = draw({w for u in units for w in u.get("writers", [])})
+    ms = draw({x for u in units for x in u.get("scorers", [])})
+    out = []
+    for u in units:
+        w = mp.get(u["pair"], 0)
+        for x in u.get("writers", []):
+            w *= mw.get(x, 0)
+        for x in u.get("scorers", []):
+            w *= ms.get(x, 0)
+        out.extend([u] * w)
+    return out
+
+
+def family(substrate):
+    """Kinds of intelligence for pooling: people, and each vendor's model family (not each model)."""
+    s_ = substrate.lower()
+    if s_.startswith("humans"):
+        return "people"
+    if "claude" in s_ or s_.startswith("anthropic:"):
+        return "Claude models"
+    return s_.split(":")[0] + " models"
+
+
 def score(states, draws=10000, seed=1, profile_path="results/fragility/predictions.json"):
     """Per substrate (replicate runs of one model on fresh cases are merged into that model: they add precision, not
-    diversity), and pooled as the equal-weight mean of the substrates' estimates, with a bootstrap over pairs stratified
-    by substrate. Only the substrates themselves count toward generality."""
+    diversity), with crossed-cluster bootstrap intervals (cases, writers, scorers). Pooled estimates weight each FAMILY
+    (people; each vendor's models) equally and each model within a family equally: three related Claude models are one
+    kind of intelligence, not three."""
     prof, shared = profile_prediction(profile_path)
     groups = {}
     for st in states:
@@ -483,7 +525,7 @@ def score(states, draws=10000, seed=1, profile_path="results/fragility/predictio
             rng = random.Random(seed)
             bs = {k: [] for k in point}
             for _ in range(draws):
-                h = _hyp([rng.choice(units) for _ in units], prof, shared)
+                h = _hyp(resample(units, rng), prof, shared)
                 for k, x in h.items():
                     if x is not None and k in bs:
                         bs[k].append(x)
@@ -503,23 +545,32 @@ def score(states, draws=10000, seed=1, profile_path="results/fragility/predictio
             cross["%s~%s" % (a_, b_)] = spearman([allp[a_][c] for c in cs], [allp[b_][c] for c in cs])
     res["H4_cross_substrate_rank_corr"] = cross
     keys = sorted({k for p in point_by.values() for k in p if k.startswith("H2")})
+    fams = {}
+    for n in groups:
+        fams.setdefault(family(n), []).append(n)
+    res["families"] = fams
+
+    def pool(vals_by_sub):
+        # equal weight per family (kind of intelligence), equal weight per model within a family
+        per_f = []
+        for f, ns in fams.items():
+            v = [vals_by_sub[n] for n in ns if vals_by_sub.get(n) is not None]
+            if v:
+                per_f.append(sum(v) / len(v))
+        return sum(per_f) / len(per_f) if per_f else None
     pooled = {}
     rng = random.Random(seed)
     for k in keys:
-        vals = [point_by[n][k] for n in groups if k in point_by[n]]
-        if not vals:
+        est = pool({n: point_by[n].get(k) for n in groups})
+        if est is None:
             continue
         bs = []
         for _ in range(draws if draws else 0):
-            ests = []
-            for n, units in groups.items():
-                h = _hyp([rng.choice(units) for _ in units], prof, shared)
-                if h.get(k) is not None:
-                    ests.append(h[k])
-            if ests:
-                bs.append(sum(ests) / len(ests))
+            v = pool({n: _hyp(resample(units, rng), prof, shared).get(k) for n, units in groups.items()})
+            if v is not None:
+                bs.append(v)
         bs.sort()
-        pooled[k] = {"estimate": round(sum(vals) / len(vals), 3), "substrates": len(vals),
+        pooled[k] = {"estimate": round(est, 3), "families": len(fams),
                      "ci95": [round(bs[int(0.025 * len(bs))], 3), round(bs[int(0.975 * len(bs)) - 1], 3)] if bs else None}
     res["pooled"] = pooled
     return res
@@ -572,10 +623,10 @@ def main(argv=None):
     if argv[0] == "validate":
         print(json.dumps(validate(), indent=1, default=str))
     elif argv[0] == "packets":
-        print("\n".join(packets(g("--out"))))
+        print("\n".join(packets(g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)))
     elif argv[0] == "import":
-        files = [f for f in argv[1:argv.index("--out")]]
-        st = import_responses(files, g("--out"))
+        files = [f for f in argv[1:argv.index("--out")] if not f.startswith("--")]
+        st = import_responses(files, g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)
         print("%d notes read" % len(st["rows"]))
     elif argv[0] == "run":
         st = run_model(g("--model"), g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)

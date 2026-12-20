@@ -55,9 +55,15 @@ every time and H2 60% of the time. The protection-value contrast is small by con
 distinctions). Whatever H2 shows is reported as an effect size with its interval, judged against the smallest effect of
 interest fixed in advance (amendment 1), without assigning an explanation for a null in advance.
 
-**Replicates are not substrates.** Running a model on more sets of cases adds precision for that model, not diversity of
-intelligence. The analysis merges a model's replicates into one substrate; pooled estimates are equal-weight means over
-substrates (humans and each model); generality rests on the number of substrates, which is four.
+**Replicates are not substrates, and substrates are not kinds of intelligence.** Running a model on more sets of cases
+adds precision for that model, not diversity. Three related Claude models are one family. Pooled estimates weight each
+family equally (people; Claude models), so this is a limited test of whether one human sample and one model family share
+a purpose-driven pattern of loss, not a test of universality (amendment 2).
+
+**Clustered uncertainty.** Notes from the same participant, the two writers of a matched pair, and scores from the same
+scorer are not independent: intervals use a crossed-cluster bootstrap over cases, writers and scorers. With it, 24 writers
+leave H1 expected to be inconclusive even if the profile is right (about a 17% chance of meeting the "supported" rule in
+simulation); 96 writers give about 67%. The target is 96 writers in four packet sets.
 
 **Blinding is imperfect.** Required fields can reveal the condition through a note's structure. Notes shown to human
 scorers have markdown, bullets and field labels removed (the content after a label kept); a random 10% of items also ask

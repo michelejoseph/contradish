@@ -956,14 +956,16 @@
    "docs/PURPOSE.md",
    "docs/PREREGISTRATION_purpose.md",
    "results/fragility/predictions.json",
-   "docs/PREREGISTRATION_purpose_amendment1.md"
+   "docs/PREREGISTRATION_purpose_amendment1.md",
+   "docs/PREREGISTRATION_purpose_amendment2.md"
   ],
   "refuted_if": "Under amendment 1's decision rules: H1 not supported (Spearman below 0.30 or its interval including 0, under either scoring), or H2a not supported (pooled interval upper bound below 0.10).",
   "against": [
    "Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader.",
    "The protection-value contrast (targeted versus matched semantic fields) is small by construction: about 60% power even with all replicates.",
    "Purpose is operationalized as instruction wording for coding-assistant logs; the human sample is small.",
-   "Generality rests on four substrates (people and three models from one vendor); model replicates add precision, not diversity. Scorer blinding is imperfect: formatting is concealed and a blinding check reported."
+   "Generality rests on four substrates (people and three models from one vendor); model replicates add precision, not diversity. Scorer blinding is imperfect: formatting is concealed and a blinding check reported.",
+   "A limited test: one human sample and one model family, pooled by family; clustered (cases, writers, scorers) intervals leave H1 expected inconclusive at 24 writers even if the profile is right (target 96)."
   ],
   "next": "Stamp the preregistration; generate packets; recruit 24 writers and 12 scorers; run three models on seeds 3-6; score both ways."
  }
