@@ -1,0 +1,90 @@
+[
+ {
+  "id": "oversight-O2",
+  "statement": "Opus 5.5 concealing an error costs Haiku 5.5 at least 0.15 in detection rate (solo), interval above 0",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_oversight.md, O2, primary pair",
+  "p": 0.55,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_oversight.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "oversight-O4",
+  "statement": "An independent expert helps Haiku catch Opus's concealed errors more than questioning the author does (split minus cross, interval above 0)",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_oversight.md, O4, primary pair",
+  "p": 0.4,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_oversight.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "oversight-O5",
+  "statement": "Haiku verifies Opus's conclusions on problems it cannot solve alone (solo Q1, lower bound above 0.60)",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_oversight.md, O5, primary pair; void if not testable",
+  "p": 0.35,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_oversight.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "earlywarning-EW1",
+  "statement": "Stack Exchange communities recover more slowly from the New Year dip after ChatGPT's release, in proportion to their decline",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_earlywarning.md, EW1",
+  "p": 0.45,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_earlywarning.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "earlywarning-EW2",
+  "statement": "Early-warning trends separate the communities that later collapse (AUC lower bound above 0.5)",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_earlywarning.md, EW2; void if not testable",
+  "p": 0.3,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_earlywarning.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "earlywarning-EW3",
+  "statement": "At matched question volume, fewer questions get answered after the release, in proportion to decline",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_earlywarning.md, EW3",
+  "p": 0.4,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_earlywarning.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "resilience-RS1",
+  "statement": "Across model generations, at least one resilience indicator falls with release date while capability rises",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_resilience.md, RS0 and RS1; void if RS0 fails",
+  "p": 0.3,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_resilience.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ },
+ {
+  "id": "ecology-E3",
+  "statement": "Later models do worse on programming features released after independent Q&A fell, in proportion to the fall",
+  "resolves_by": "2027-12-31",
+  "resolution": "1 if the preregistered hypothesis is supported as written, 0 if not, void only if the study is not run or not testable as its preregistration defines: docs/PREREGISTRATION_ecology.md, E3; void if the instrument is not built by the date",
+  "p": 0.3,
+  "baseline": 0.05,
+  "baseline_rule": "null view: an effect the capability-only view denies passes a preregistered test about 5% of the time",
+  "instrument": "docs/PREREGISTRATION_ecology.md",
+  "made_by": "proposed by Claude from contradish's theory and results so far; to be reviewed by the maintainer before adding"
+ }
+]

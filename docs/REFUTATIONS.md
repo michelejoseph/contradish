@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-53 claims: 12 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 2 open. 49 have results recorded against them.
+54 claims: 12 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 50 have results recorded against them.
 
 ### Proved
 
@@ -409,4 +409,11 @@ run.
 - *Refuted if:* A known weakness, not a claim: rights to downgrade, record results against and add tests are declared for every claim, but no change lands without the author.
 - *Against:* Declared 100% of claims, enforced 0%: the author merges every change. By non-closure the register is self-sealing at the authority stage.
 - *Next:* The owner decides whether changes the declaration admits merge without the author, or adds independent maintainers.
+
+**predictive-credibility.** Contradish's measures of the remaining potential of intelligence predict outcomes that a capability-only view does not: positive Brier skill against a capability-only baseline on dated, stamped forecasts.
+
+- *Evidence:* `contradish/forecasts.py`, `docs/FORECASTS.md`, `forecasts/proposed-2026-12-20.json`
+- *Refuted if:* Brier skill against the baseline at or below 0 (interval including or below 0) once at least 20 forecasts have resolved.
+- *Against:* No forecast has resolved; no predictive credibility has been earned. The first forecasts are judgments from the theory, not outputs of a fitted model. The baseline rule (5% for effects the capability-only view denies) favours contradish when effects exist and penalizes it when they do not.
+- *Next:* Review and add the proposed forecasts; stamp the register; resolve each as its study runs.
 <!-- register:end -->

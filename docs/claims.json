@@ -839,5 +839,22 @@
    "The size of real floors is unmeasured."
   ],
   "next": "Measure floors: how often deployed systems act on facts held by others without asking, and how often those facts differ from their prediction."
+ },
+ {
+  "id": "predictive-credibility",
+  "claim": "Contradish's measures of the remaining potential of intelligence predict outcomes that a capability-only view does not: positive Brier skill against a capability-only baseline on dated, stamped forecasts.",
+  "status": "open",
+  "evidence": [
+   "contradish/forecasts.py",
+   "docs/FORECASTS.md",
+   "forecasts/proposed-2026-12-20.json"
+  ],
+  "refuted_if": "Brier skill against the baseline at or below 0 (interval including or below 0) once at least 20 forecasts have resolved.",
+  "against": [
+   "No forecast has resolved; no predictive credibility has been earned.",
+   "The first forecasts are judgments from the theory, not outputs of a fitted model.",
+   "The baseline rule (5% for effects the capability-only view denies) favours contradish when effects exist and penalizes it when they do not."
+  ],
+  "next": "Review and add the proposed forecasts; stamp the register; resolve each as its study runs."
  }
 ]
