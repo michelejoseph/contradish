@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-65 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 21 protocol, 3 open. 61 have results recorded against them.
+68 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 24 protocol, 3 open. 64 have results recorded against them.
 
 ### Proved
 
@@ -470,6 +470,27 @@ run.
 - *Refuted if:* Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40, for AI readers or for people), or for people the AI-derived rule's structure predicting no better than averages (X3 lower bound above 0). Failing exact agreement (X1, H1) refutes the strong hypothesis, not the principle.
 - *Against:* P1 largely set by the generation design. One generator model; AI readers from one family. Single decisions, not tasks. Questions can induce awareness; mitigated by decisions-first, clause-free options and a pre-specified early-trials rule, not eliminated.
 - *Next:* Stamp the instrument and preregistration; calibrate (four domains, three readers) and derive the rule; generate items for all twelve domains; stamp all before 2026-12-23 18:00 UTC; select; code; read; recruit; score.
+
+**chains-replicate.** The chain findings (forecastable loss, order effects, recoverability through marking, audits missing silent losses) replicate across models of one family and across writers from other vendors.
+
+- *Evidence:* `contradish/vendors.py`, `docs/PREREGISTRATION_chains_replication.md`, `docs/vendor_roster.json`
+- *Refuted if:* A finding reaching a different verdict in an Anthropic replication, or in more than a third of vendor writers.
+- *Against:* Reader and auditor are Anthropic models throughout. Vendor forecasts shrink toward Anthropic profiles.
+- *Next:* Stamp the preregistration; fill and stamp the roster; run Haiku and Opus chains; profile, predict and run each vendor writer.
+
+**foresight-vs-hindsight.** Loss of correctability can be anticipated before a transformation at least as well as it can be detected afterwards: on unseen cases, a frozen forecast ranks reads that end silent with an AUC no worse (by 0.05) than an independent graded audit of the final note.
+
+- *Evidence:* `contradish/hindsight.py`, `docs/PREREGISTRATION_hindsight.md`, `results/foresight/forecast.json`
+- *Refuted if:* Hindsight's AUC exceeding foresight's by more than 0.05 (F1a upper bound below -0.05).
+- *Against:* Foresight cannot rank reads within a cell. One auditor per writer, same family.
+- *Next:* Stamp; run chains on seed 12 for three writers; graded audits; compare.
+
+**selective-preservation.** Forecast-guided selective preservation (keeping the two distinctions most likely to be lost silently) reaches the reliability of preserving the whole record, at about a sixth of the cost, and does so because of the forecast.
+
+- *Evidence:* `contradish/selective.py`, `docs/PREREGISTRATION_selective.md`, `results/foresight/forecast.json`
+- *Refuted if:* Selective notes' silent-loss rate exceeding the full record's by more than 0.05 (S1 lower bound), or random protection doing as well (S3 upper bound below 0).
+- *Against:* The forecast chooses time and consent everywhere. One fixed reader.
+- *Next:* Stamp; run three writers on seed 13; score.
 
 ### Open
 

@@ -1069,5 +1069,53 @@
    "Questions can induce awareness; mitigated by decisions-first, clause-free options and a pre-specified early-trials rule, not eliminated."
   ],
   "next": "Stamp the instrument and preregistration; calibrate (four domains, three readers) and derive the rule; generate items for all twelve domains; stamp all before 2026-12-23 18:00 UTC; select; code; read; recruit; score."
+ },
+ {
+  "id": "chains-replicate",
+  "claim": "The chain findings (forecastable loss, order effects, recoverability through marking, audits missing silent losses) replicate across models of one family and across writers from other vendors.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/vendors.py",
+   "docs/PREREGISTRATION_chains_replication.md",
+   "docs/vendor_roster.json"
+  ],
+  "refuted_if": "A finding reaching a different verdict in an Anthropic replication, or in more than a third of vendor writers.",
+  "against": [
+   "Reader and auditor are Anthropic models throughout.",
+   "Vendor forecasts shrink toward Anthropic profiles."
+  ],
+  "next": "Stamp the preregistration; fill and stamp the roster; run Haiku and Opus chains; profile, predict and run each vendor writer."
+ },
+ {
+  "id": "foresight-vs-hindsight",
+  "claim": "Loss of correctability can be anticipated before a transformation at least as well as it can be detected afterwards: on unseen cases, a frozen forecast ranks reads that end silent with an AUC no worse (by 0.05) than an independent graded audit of the final note.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/hindsight.py",
+   "docs/PREREGISTRATION_hindsight.md",
+   "results/foresight/forecast.json"
+  ],
+  "refuted_if": "Hindsight's AUC exceeding foresight's by more than 0.05 (F1a upper bound below -0.05).",
+  "against": [
+   "Foresight cannot rank reads within a cell.",
+   "One auditor per writer, same family."
+  ],
+  "next": "Stamp; run chains on seed 12 for three writers; graded audits; compare."
+ },
+ {
+  "id": "selective-preservation",
+  "claim": "Forecast-guided selective preservation (keeping the two distinctions most likely to be lost silently) reaches the reliability of preserving the whole record, at about a sixth of the cost, and does so because of the forecast.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/selective.py",
+   "docs/PREREGISTRATION_selective.md",
+   "results/foresight/forecast.json"
+  ],
+  "refuted_if": "Selective notes' silent-loss rate exceeding the full record's by more than 0.05 (S1 lower bound), or random protection doing as well (S3 upper bound below 0).",
+  "against": [
+   "The forecast chooses time and consent everywhere.",
+   "One fixed reader."
+  ],
+  "next": "Stamp; run three writers on seed 13; score."
  }
 ]

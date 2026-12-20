@@ -1,0 +1,8 @@
+{
+ "_instructions": "List at least three writers from at least three vendors other than Anthropic. 'spec' is a contradish model specification (provider:model, see PROVIDERS in contradish/study.py); 'name' is a short identifier that appears inside 'spec'. Replace the placeholders, then stamp this file before the first profile run. Writers may not be added or removed after stamping.",
+ "writers": [
+  {"vendor": "VENDOR_1", "spec": "PROVIDER:MODEL_ID_1", "name": "SHORT_1"},
+  {"vendor": "VENDOR_2", "spec": "PROVIDER:MODEL_ID_2", "name": "SHORT_2"},
+  {"vendor": "VENDOR_3", "spec": "PROVIDER:MODEL_ID_3", "name": "SHORT_3"}
+ ]
+}
