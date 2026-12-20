@@ -41,7 +41,7 @@ each assigned to one of 16 purpose × condition cells (two pairs of each kind pe
 by different writers. **Humans:** 24 participants, 16 notes each, one per cell (about 80 minutes). **Models:** the same
 384 notes per model, and further replicates on fresh cases (`--seed`), which add power to the pooled tests.
 
-**Scoring, twice.** The fixed reader model (claude-sonnet-5-5) answers each twin's question from its note. Independently,
+**Scoring, twice** (see amendment 1 for blinding and effect sizes). The fixed reader model (claude-sonnet-5-5) answers each twin's question from its note. Independently,
 **human scorers**, blind to who wrote the note and under which condition, answer the same questions from the same notes:
 every note written by people and by one model, shuffled, 12 scorers, 20% scored twice for reliability. Agreement between
 the model reader and the human scorers, and between human scorers, is reported, and every hypothesis is scored both ways.
@@ -52,7 +52,16 @@ A writer whose losses follow the purpose profile gives a positive rank correlati
 follow its own idiosyncrasies does not (−0.11). **Power, honestly:** with the profile true, pooling four substrates
 detects H2a 93% of the time and H2 only 33%; pooling 13 (humans, three models, four replicates each) detects H2a and H2b
 every time and H2 60% of the time. The protection-value contrast is small by construction (it differs on two of five
-distinctions), so a null H2 with a positive H2a should be read as underpowered, not as a refutation of the profile.
+distinctions). Whatever H2 shows is reported as an effect size with its interval, judged against the smallest effect of
+interest fixed in advance (amendment 1), without assigning an explanation for a null in advance.
+
+**Replicates are not substrates.** Running a model on more sets of cases adds precision for that model, not diversity of
+intelligence. The analysis merges a model's replicates into one substrate; pooled estimates are equal-weight means over
+substrates (humans and each model); generality rests on the number of substrates, which is four.
+
+**Blinding is imperfect.** Required fields can reveal the condition through a note's structure. Notes shown to human
+scorers have markdown, bullets and field labels removed (the content after a label kept); a random 10% of items also ask
+the scorer whether the note looked written to a form, and the accuracy of those guesses is reported against chance.
 
 ## Practical stakes
 

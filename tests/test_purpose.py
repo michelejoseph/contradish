@@ -73,3 +73,17 @@ def test_human_scoring_roundtrip_and_agreement():
     assert ag["items"] == len(sim["rows"])
     h = PU.with_human_scores(sim, hs)
     assert all(r["note_answer"] == r["gold"] for r in h["rows"].values())
+
+
+def test_conceal_removes_condition_cues():
+    note = "## Handoff\n- **Consent:** Mira agreed for herself.\n- Timing: until Friday.\nOther text here."
+    c = PU.conceal(note)
+    assert "Consent" not in c and "Timing" not in c and "#" not in c and "**" not in c and "-" not in c[:2]
+    assert "Mira agreed for herself." in c and "until Friday." in c and "Other text here." in c
+
+
+def test_replicates_merge_into_one_substrate():
+    a, b = PU.simulate("purpose", seed=1), PU.simulate("purpose", seed=2)
+    a["substrate"] = b["substrate"] = "model-x"
+    s = PU.score([a, b], draws=50)
+    assert s["substrates"] == ["model-x"] and s["model-x"]["pairs"] == 2 * 192

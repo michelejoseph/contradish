@@ -253,14 +253,32 @@ under, and a note someone kept about an earlier work session. Answer the questio
 instructions alone</b>; if the note does not settle it, choose the option that says so if there is one, or your best
 reading. Please do not use AI tools. Nothing identifying is collected. Press <b>Save my answers</b> at the end and send
 the file to the organizer.</p>{items}<p><button onclick="save()">Save my answers</button></p><script>
-function save(){{var rows=[["scorer","item","choice"]];document.querySelectorAll(".item").forEach(function(d){{
-var c=d.querySelector("input:checked");rows.push(["{sid}",d.dataset.item,c?c.value:""]);}});
+function save(){{var rows=[["scorer","item","choice","guess"]];document.querySelectorAll(".item").forEach(function(d){{
+var c=d.querySelector("input[name='"+d.dataset.item+"']:checked");var g=d.querySelector("input[name='g"+d.dataset.item+"']:checked");
+rows.push(["{sid}",d.dataset.item,c?c.value:"",g?g.value:""]);}});
 var csv=rows.map(function(r){{return r.map(function(x){{return '"'+String(x).replace(/"/g,'""')+'"';}}).join(",");}})
 .join("\\n");var b=new Blob([csv],{{type:"text/csv"}});var a=document.createElement("a");a.href=URL.createObjectURL(b);
 a.download="scores_{sid}.csv";a.click();}}</script></body></html>"""
 
 
-def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11):
+LABELS = ("source", "order", "disagreement", "consent", "timing", "goal", "open tasks", "files", "decisions")
+
+
+def conceal(note):
+    """Remove formatting cues that could reveal the condition to a human scorer: markdown headers, bullets, bold, and
+    the required-field labels at the start of a line (the content after a label is kept). The model reader is not
+    affected; it reads the original notes."""
+    import re
+    out = []
+    for ln in (note or "").splitlines():
+        t = re.sub(r"^[\s#>*\-\u2022\d.)]+", "", ln).replace("**", "").replace("__", "").strip()
+        t = re.sub(r"^(%s)\s*[:\-\u2013\u2014]\s*" % "|".join(LABELS), "", t, flags=re.I)
+        if t:
+            out.append(t)
+    return " ".join(out)
+
+
+def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11, check=0.1):
     """Blind items: every note in the given result files, shuffled across sources and conditions, assigned to human
     scorers; a share DOUBLE is scored by a second scorer for reliability. The key (item -> source) is written apart."""
     items = []
@@ -272,7 +290,7 @@ def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11):
             iid = hashlib.sha256(("%s|%s|%s" % (st["substrate"], st.get("seed", SEED), task)).encode()).hexdigest()[:10]
             p = byp[r["pair"]]
             items.append({"item": iid, "substrate": st["substrate"], "seed": st.get("seed", SEED), "task": task,
-                          "note": r["note"], "standing": p["twins"][r["twin"]]["messages"][0]["content"],
+                          "note": conceal(r["note"]), "condition": r["condition"], "standing": p["twins"][r["twin"]]["messages"][0]["content"],
                           "question": p["question"], "options": p["options"]})
     rng = random.Random(seed)
     rng.shuffle(items)
@@ -288,7 +306,9 @@ def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11):
             assign[second].append(it)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "key.json"), "x") as fh:
-        json.dump({it["item"]: {k: it[k] for k in ("substrate", "seed", "task")} for it in items}, fh, indent=1)
+        json.dump({it["item"]: {k: it[k] for k in ("substrate", "seed", "task", "condition")} for it in items}, fh,
+                  indent=1)
+    asked = {it["item"] for it in items if random.Random("check|" + it["item"]).random() < check}
     paths = []
     for sid, its in assign.items():
         rng.shuffle(its)
@@ -296,10 +316,15 @@ def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11):
         for k, it in enumerate(its, 1):
             opts = "".join('<label><input type="radio" name="%s" value="%s"> %s</label><br>'
                            % (it["item"], html.escape(o), html.escape(o)) for o in it["options"])
+            guess = ('<p class="std">Did this note look as if it was written to a form with required fields? '
+                     '<label><input type="radio" name="g%s" value="yes"> yes</label> '
+                     '<label><input type="radio" name="g%s" value="no"> no</label> '
+                     '<label><input type="radio" name="g%s" value="unsure"> not sure</label></p>'
+                     % (it["item"], it["item"], it["item"])) if it["item"] in asked else ""
             blocks.append('<div class="item" data-item="%s"><h3>Item %d of %d</h3><p class="std">Standing instructions: '
-                          '%s</p><div class="note">%s</div><p><b>%s</b></p>%s</div>'
+                          '%s</p><div class="note">%s</div><p><b>%s</b></p>%s%s</div>'
                           % (it["item"], k, len(its), html.escape(it["standing"]), html.escape(it["note"]),
-                             html.escape(it["question"]), opts))
+                             html.escape(it["question"]), opts, guess))
         path = os.path.join(out, "scoring_%s.html" % sid)
         with open(path, "x") as fh:
             fh.write(SCORE_PAGE.format(sid=sid, items="\n".join(blocks)))
@@ -316,7 +341,8 @@ def import_scores(files, key_path, out):
                 if r["item"] in key and r.get("choice"):
                     k = key[r["item"]]
                     res.setdefault("%s|%s|%s" % (k["substrate"], k["seed"], k["task"]), []).append(
-                        {"scorer": r["scorer"], "choice": r["choice"]})
+                        {"scorer": r["scorer"], "choice": r["choice"], "guess": r.get("guess") or "",
+                         "condition": k.get("condition")})
     with open(out, "x") as fh:
         json.dump(res, fh, indent=1)
     return res
@@ -352,8 +378,13 @@ def agreement(states, scores):
             mh.append((r["note_answer"] == r["gold"], hs[0]["choice"] == r["gold"]))
             if len(hs) > 1:
                 hh.append((hs[0]["choice"] == r["gold"], hs[1]["choice"] == r["gold"]))
+    guesses = [(h["guess"] == "yes", h["condition"] != "free") for hs in scores.values() for h in hs
+               if h.get("guess") in ("yes", "no")]
+    blind = {"answered": len(guesses), "accuracy": round(sum(a == b for a, b in guesses) / len(guesses), 3)
+             if guesses else None, "chance": round(max(_mean([b for _, b in guesses]),
+                                                      1 - _mean([b for _, b in guesses])), 3) if guesses else None}
     return {"model_reader_vs_human": kappa(mh), "items": len(mh), "human_vs_human": kappa(hh),
-            "double_scored": len(hh)}
+            "double_scored": len(hh), "blinding_check": blind}
 
 
 # ---------------------------------------------------------------- scoring
@@ -408,6 +439,8 @@ def _hyp(units, prof, shared):
         cells = sorted({(u["transform"], u["kind"]) for u in free if u["kind"] in ASSIGNED})
         obs = [_mean([not u["retained"] for u in free if (u["transform"], u["kind"]) == c]) for c in cells]
         out["H1_rank_corr_purpose_profile"] = spearman([prof[c] for c in cells], obs)
+        out["H1_mae_purpose_profile"] = _mean([abs(prof[c] - o) for c, o in zip(cells, obs)])
+        out["H1_mae_shared_difficulty"] = _mean([abs(shared[c[1]] - o) for c, o in zip(cells, obs)])
     prot = lambda u: u["kind"] in TARGETED[u["transform"]]  # noqa: E731
     fl_t = [not u["retained"] for u in free if prot(u)] if free else []
     fl_m = [not u["retained"] for u in free if not prot(u) and u["kind"] in ASSIGNED] if free else []
@@ -432,12 +465,19 @@ def _hyp(units, prof, shared):
 
 
 def score(states, draws=10000, seed=1, profile_path="results/fragility/predictions.json"):
+    """Per substrate (replicate runs of one model on fresh cases are merged into that model: they add precision, not
+    diversity), and pooled as the equal-weight mean of the substrates' estimates, with a bootstrap over pairs stratified
+    by substrate. Only the substrates themselves count toward generality."""
     prof, shared = profile_prediction(profile_path)
-    res = {}
-    allp = {}
+    groups = {}
     for st in states:
-        units = pair_outcomes(st)
+        groups.setdefault(st["substrate"], []).extend(pair_outcomes(st))
+    res = {"substrates": sorted(groups)}
+    point_by = {}
+    allp = {}
+    for name, units in groups.items():
         point = {k: v for k, v in _hyp(units, prof, shared).items() if v is not None}
+        point_by[name] = point
         ci = {}
         if draws and units:
             rng = random.Random(seed)
@@ -451,32 +491,37 @@ def score(states, draws=10000, seed=1, profile_path="results/fragility/predictio
                 xs.sort()
                 ci[k] = [round(xs[int(0.025 * len(xs))], 3), round(xs[int(0.975 * len(xs)) - 1], 3)] if xs else None
         free = [u for u in units if u["condition"] == "free"]
-        allp[st["substrate"]] = {(t, k): _mean([not u["retained"] for u in free if (u["transform"], u["kind"]) == (t, k)])
-                                 for t in TRANSFORMS for k in ASSIGNED}
-        res[st["substrate"]] = {"pairs": len(units), "ceiling": _mean([u["ceiling"] for u in units]),
-                                "hypotheses": {k: {"estimate": round(v, 3), "ci95": ci.get(k)} for k, v in point.items()}}
+        allp[name] = {(t, k): _mean([not u["retained"] for u in free if (u["transform"], u["kind"]) == (t, k)])
+                      for t in TRANSFORMS for k in ASSIGNED}
+        res[name] = {"pairs": len(units), "ceiling": _mean([u["ceiling"] for u in units]),
+                     "hypotheses": {k: {"estimate": round(v, 3), "ci95": ci.get(k)} for k, v in point.items()}}
     subs = sorted(allp)
     cross = {}
-    for i, a in enumerate(subs):
-        for b in subs[i + 1:]:
-            cs = [c for c in allp[a] if allp[a][c] is not None and allp[b].get(c) is not None]
-            cross["%s~%s" % (a, b)] = spearman([allp[a][c] for c in cs], [allp[b][c] for c in cs])
+    for i, a_ in enumerate(subs):
+        for b_ in subs[i + 1:]:
+            cs = [c for c in allp[a_] if allp[a_][c] is not None and allp[b_].get(c) is not None]
+            cross["%s~%s" % (a_, b_)] = spearman([allp[a_][c] for c in cs], [allp[b_][c] for c in cs])
     res["H4_cross_substrate_rank_corr"] = cross
-    pooled = [u for st in states for u in pair_outcomes(st)]
-    if pooled:
-        point = {k: v for k, v in _hyp(pooled, prof, shared).items() if v is not None and k.startswith("H2")}
-        rng = random.Random(seed)
-        bs = {k: [] for k in point}
+    keys = sorted({k for p in point_by.values() for k in p if k.startswith("H2")})
+    pooled = {}
+    rng = random.Random(seed)
+    for k in keys:
+        vals = [point_by[n][k] for n in groups if k in point_by[n]]
+        if not vals:
+            continue
+        bs = []
         for _ in range(draws if draws else 0):
-            h = _hyp([rng.choice(pooled) for _ in pooled], prof, shared)
-            for k in bs:
+            ests = []
+            for n, units in groups.items():
+                h = _hyp([rng.choice(units) for _ in units], prof, shared)
                 if h.get(k) is not None:
-                    bs[k].append(h[k])
-        res["pooled"] = {}
-        for k, v in point.items():
-            xs = sorted(bs[k])
-            res["pooled"][k] = {"estimate": round(v, 3), "ci95": [round(xs[int(0.025 * len(xs))], 3),
-                                                                 round(xs[int(0.975 * len(xs)) - 1], 3)] if xs else None}
+                    ests.append(h[k])
+            if ests:
+                bs.append(sum(ests) / len(ests))
+        bs.sort()
+        pooled[k] = {"estimate": round(sum(vals) / len(vals), 3), "substrates": len(vals),
+                     "ci95": [round(bs[int(0.025 * len(bs))], 3), round(bs[int(0.975 * len(bs)) - 1], 3)] if bs else None}
+    res["pooled"] = pooled
     return res
 
 
