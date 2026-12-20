@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-34 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 5 protocol, 2 open. 30 have results recorded against them.
+35 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 6 protocol, 2 open. 31 have results recorded against them.
 
 ### Proved
 
@@ -260,6 +260,13 @@ run.
 - *Refuted if:* The preregistered runs finding no rise in the asserted share of errors from pass 1 to 3 (D1), or the 'Not recorded:' slot not lowering it (D3).
 - *Against:* Single-pass data shows mostly honest gaps: 9-21% of relationship errors asserted. Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general.
 - *Next:* Run the depth arm on Haiku and Opus with the permission study.
+
+**permission-ledger.** A typed permission ledger written at the moment of consent, kept outside the narrative, protects permissions through compression without costing authorized use; restoring eroded permissions by asking the holder repairs assimilated permissions but not omitted ones.
+
+- *Evidence:* `contradish/lease.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`
+- *Refuted if:* Formation below 0.90 (L1), no protection at pass 3 (L2), a permissive-twin cost above 0.05 or descriptive loss above 0.05 (L3), or restoration repairing omitted errors as often as asserted ones (L4).
+- *Against:* Capability tokens, leases and access recertification are established; the claim is only about formation from conversational consent and restoration of eroded permissions. The holder sees the whole session: L4 is an upper bound. Real reviewers rubber-stamp. Regeneration over years is design, not measurement.
+- *Next:* Freeze the preregistration; run after each permission run finishes.
 
 ### Open
 

@@ -106,7 +106,10 @@
     "permission-blind-spot:test",
     "manufactured-certainty:downgrade",
     "manufactured-certainty:against",
-    "manufactured-certainty:test"
+    "manufactured-certainty:test",
+    "permission-ledger:downgrade",
+    "permission-ledger:against",
+    "permission-ledger:test"
    ],
    "role": "authority"
   },
@@ -213,7 +216,10 @@
     "permission-blind-spot:test",
     "manufactured-certainty:downgrade",
     "manufactured-certainty:against",
-    "manufactured-certainty:test"
+    "manufactured-certainty:test",
+    "permission-ledger:downgrade",
+    "permission-ledger:against",
+    "permission-ledger:test"
    ]
   },
   "independent_reviewer": {
@@ -285,7 +291,9 @@
     "permission-blind-spot:upgrade",
     "permission-blind-spot:text",
     "manufactured-certainty:upgrade",
-    "manufactured-certainty:text"
+    "manufactured-certainty:text",
+    "permission-ledger:upgrade",
+    "permission-ledger:text"
    ],
    "role": "authority"
   },

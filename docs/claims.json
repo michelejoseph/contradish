@@ -487,5 +487,22 @@
    "Prior work: iterated learning converges to the prior; AI-to-AI chains moderate expressed certainty rather than raising it, so the arrow is toward the default, not toward confidence in general."
   ],
   "next": "Run the depth arm on Haiku and Opus with the permission study."
+ },
+ {
+  "id": "permission-ledger",
+  "claim": "A typed permission ledger written at the moment of consent, kept outside the narrative, protects permissions through compression without costing authorized use; restoring eroded permissions by asking the holder repairs assimilated permissions but not omitted ones.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/lease.py",
+   "docs/LEASE.md",
+   "docs/PREREGISTRATION_lease.md"
+  ],
+  "refuted_if": "Formation below 0.90 (L1), no protection at pass 3 (L2), a permissive-twin cost above 0.05 or descriptive loss above 0.05 (L3), or restoration repairing omitted errors as often as asserted ones (L4).",
+  "against": [
+   "Capability tokens, leases and access recertification are established; the claim is only about formation from conversational consent and restoration of eroded permissions.",
+   "The holder sees the whole session: L4 is an upper bound. Real reviewers rubber-stamp.",
+   "Regeneration over years is design, not measurement."
+  ],
+  "next": "Freeze the preregistration; run after each permission run finishes."
  }
 ]
