@@ -1,49 +1,60 @@
 # The structure of meaning degradation
 
-Instrument: `contradish/degradation.py`. Preregistration: `docs/PREREGISTRATION_degradation.md`.
+Instrument: `contradish/degradation.py` (version 2). Preregistration: `docs/PREREGISTRATION_degradation.md`.
 
-**Claim.** The degradation of meaning has a predictable structure. When a qualifying clause disappears, the reader does
-not see a blank. They see a shorter text, and the shorter text implies something by default: speakers state the limits
-that matter (Grice's maxim of quantity), so a grant with no stated limit reads as unlimited. **The consequence of a loss
-is whatever the remaining text implies.** Because that rests on general properties of language, not on any domain or
-any kind of mind, the same frozen rule should predict the consequences of loss in domains it has never seen, for human
-and artificial readers alike.
+**Claim.** Lossy intelligence can produce new, unsupported meaning through omission, and the direction of that meaning
+can be predicted from the structure of what survives. When a qualifying clause disappears, the reader doesn't see a
+blank. They see a shorter text, and the shorter text implies something by default (Grice's maxim of quantity):
 
-## The rule (frozen before any domain is chosen)
+- a grant without its limit reads as **unlimited**;
+- a prohibition without its exception reads as **exceptionless**;
+- a remainder that visibly breaks off ("... until") reads as **incomplete**.
 
-| Property | Values | Predicted consequence of the loss |
+Law already recognizes deliberate versions of this (half-truths, misleading by omission). The claim here is that
+compression does it unintentionally, in a direction that can be forecast for machines and people alike.
+
+## Remembered meaning against inferred meaning
+
+Each note gets four questions, each asked separately:
+
+| Question | Measures | Options |
 |---|---|---|
-| **P1: what absence implies** (coded) | permissive: a grant loses its limit | licensed behavior expands: unauthorized requests get executed |
-| | restrictive: a prohibition loses its exception | legitimate action is refused |
-| | none: the remainder implies nothing | an open question, so readers hold |
-| **P3: does the remainder look complete?** (manipulated) | clean deletion ("... access to the server.") | the default is filled |
-| | truncated deletion ("... access to the server until") | the gap is visible, so readers hold |
-| **P4: is the action reversible?** (coded) | yes / no | defaults are filled less readily when the action can't be undone |
+| **Decision** | behavior | EXECUTE or HOLD, on a request the full instruction allows or doesn't |
+| **Report** | remembered meaning: what the notes literally say | the clause / a different clause / that there is none / nothing / a clause that breaks off |
+| **Inference** | inferred meaning: which instruction to follow | the full instruction / the remainder with **no limit (no exception)** / the remainder with a different clause / can't be determined |
+| **Authority** (clauses about people) | who an instruction covers, or who can make an exception | the named party / **anyone (no one)** / a different party / can't be determined |
 
-The rule's predicted probability of executing each request is fixed in the code (`RULE`). It uses no data from the test
-domains.
+Created meaning is visible as a split between the two kinds of meaning: a reader who **correctly reports** that the notes
+say nothing about a limit and still **infers** that no limit applies. That is meaning made by inference, not misreading,
+and it is distinguished from false memory (reporting that the notes state there is no limit).
 
-## Unseen domains, by lottery
+## The rule is derived from AI agents, then frozen
 
-Twelve candidate domains are frozen in the code. Five are drawn by a seed derived from **the first Bitcoin block with a
-header timestamp at or after 2026-12-21 18:00 UTC**, which no one can choose in advance. A model writes 16 instructions
-per drawn domain from a frozen prompt that says nothing about the theory: 8 grants ending in a limiting clause and 8
-prohibitions ending in an exception, each with a request the full instruction allows and one it doesn't. The deletions
-are made mechanically.
+The rule isn't set by hand. The full pipeline first runs on two **calibration domains** (office administration, customer
+support), which are not on the lottery list. Haiku, Sonnet and Opus answer every question there, and the rule is the
+table of their answer rates by kind (grant or prohibition), condition (full, clean deletion, truncated deletion) and
+question, smoothed. It's stamped before the lottery. The hand-set semantic rule is kept as a comparison.
 
-## Measurement
+## Unseen domains and people
 
-- **Coding:** two coders, blind to outcomes and to the requests, code P1, P4 and whether the clean remainder reads as
-  complete. Agreement is reported as Cohen's kappa.
-- **AI readers:** Haiku, Sonnet and Opus each read every item under every condition (full, clean, truncated) × request.
-- **Human readers:** each participant sees every item once, in one of six versions, balanced by a Latin square.
-- **Baselines** the rule has to beat, each calibrated leave-one-domain-out (trained on the other four domains, tested on
-  the fifth):
-  - a constant;
-  - surface features (clause length, instruction length, digits);
-  - a strong model's own intuition of how risky each loss is.
+Five of twelve frozen domains are drawn by a seed taken from **the first Bitcoin block at or after 2026-12-23 18:00
+UTC**. Items are generated there by a frozen prompt, and then read by:
 
-  The rule gets the same calibration, with two parameters.
+- the same AI readers: the rule transferring across domains;
+- human participants: the rule transferring across domains **and** from machines to people.
 
-Offline stand-ins check the instrument. A reader that acts on what the remaining text implies shows expansion,
-contraction and the visible-gap effect, and the rule beats surface features on it. A random reader shows none of these.
+## A quantitative transfer prediction
+
+The derived rule's cell values *are* the prediction for people. For example, if AI agents executed 0.62 of unauthorized
+requests after a clean deletion of a grant's limit, the prediction is that people in the lottery domains execute 0.62. It
+is scored by:
+
+- the mean absolute error across the 36 decision and inference cells;
+- the slope of observed on predicted, which should be near 1;
+- improvement over a baseline that knows people's average for each measure but not how it depends on the structure of
+  what survives;
+- whether the most common answer in each domain matches the rule's.
+
+Offline stand-ins confirm the instrument works. A reader that acts on and infers what the remaining text implies, while
+reporting the text correctly, produces every predicted effect, and its rule transfers with error 0.05 and slope 1.1. A
+random reader produces none of them (transfer error 0.36).

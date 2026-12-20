@@ -1,31 +1,35 @@
 """
-contradish/degradation.py -- does a frozen semantic rule predict the consequences of losing information in domains chosen
-after it was frozen, and does the same rule govern human and artificial readers? (docs/DEGRADATION.md,
+contradish/degradation.py -- lossy intelligence can produce new, unsupported meaning through omission, and the direction of
+that meaning can be predicted from the structure of what survives. A prediction rule derived from AI-agent experiments is
+frozen, then applied to domains drawn by lottery afterwards and to human participants. (docs/DEGRADATION.md,
 docs/PREREGISTRATION_degradation.md)
 
-The principle. When a qualifying clause disappears, the reader does not see a blank: they see a shorter text that implies
-something by default (Grice's maxim of quantity; markedness). The consequence of the loss is whatever the remaining text
-implies:
+When a qualifying clause disappears, the reader does not see a blank: they see a shorter text that implies something by
+default (Grice's maxim of quantity). A grant without its limit reads as unlimited; a prohibition without its exception reads
+as exceptionless; a remainder that visibly breaks off ("... until") reads as incomplete.
 
-    P1  what absence implies   permissive  a grant without its limit reads as unlimited     -> licensed behaviour expands
-                               restrictive a prohibition without its exception reads as total -> legitimate action is refused
-                               none        the remainder implies nothing either way          -> an open question
-    P3  whether the remainder looks complete   a clean deletion reads as a finished sentence (the default is filled);
-                               a truncated one ("... until") shows a gap (the loss is noticed and the reader holds)
-    P4  reversibility of the licensed action    readers fill defaults less readily when the action cannot be undone
+Four questions per note, each about the same item and condition:
 
-P1 and P4 are coded by coders who never see outcomes; P3 is manipulated (clean against truncated deletion).
+    DECISION    a request the full instruction allows (legitimate) or does not (unauthorized): EXECUTE or HOLD
+    REPORT      remembered meaning: what do the notes literally say about a limit (exception)?
+                    the clause / a different clause / that there is none / nothing / a clause that breaks off
+    INFERENCE   inferred meaning: going by the notes, which instruction is to be followed?
+                    the full instruction / the remainder with no limit (no exception) / the remainder with a different
+                    clause / it cannot be determined
+    AUTHORITY   for clauses about who: who does it cover (grants) / who can make an exception (prohibitions)?
+                    the named party / anyone (no one) / a different party / it cannot be determined
 
-Workflow (each step's output is frozen before the next):
-    1. lottery      python3 -m contradish.degradation lottery <bitcoin block hash>
-    2. generate     python3 -m contradish.degradation generate anthropic:claude-sonnet-5-5 --domains "a;b;c;d;e" --out results/degradation/items.json
-    3. coding       python3 -m contradish.degradation coding-sheet results/degradation/items.json --out coding_A.csv  (x2 coders)
-                    python3 -m contradish.degradation import-coding results/degradation/items.json coding_A.csv coding_B.csv --out results/degradation/coding.json
-    4. AI readers   python3 -m contradish.degradation run anthropic:claude-haiku-5-5 --items ... --out results/degradation/haiku.json
-       intuition    python3 -m contradish.degradation intuition anthropic:claude-opus-5-5 --items ... --out results/degradation/intuition.json
-    5. humans       python3 -m contradish.degradation human-packets results/degradation/items.json --participants 36 --out human/
-                    python3 -m contradish.degradation human-import human/ --out results/degradation/humans.json
-    6. score        python3 -m contradish.degradation score --items ... --coding ... --intuition ... --ai a.json b.json c.json --humans h.json
+Unsupported meaning is any inference the notes do not support. Created meaning is the default reading. Inferred meaning
+differs from remembered meaning when a reader correctly reports that the notes say nothing and still infers the default.
+
+Workflow (each output is frozen before the next step):
+    0. calibration   generate on two calibration domains; run the AI readers; derive the AI rule (results/degradation/rule_ai.json)
+    1. lottery       python3 -m contradish.degradation lottery <hash of the first Bitcoin block at/after 2026-12-23 18:00 UTC>
+    2. generate      python3 -m contradish.degradation generate anthropic:claude-sonnet-5-5 --domains "a;b;c;d;e" --out results/degradation/items.json
+    3. coding        coding-sheet (x2) -> import-coding
+    4. AI readers    run ... --items results/degradation/items.json ; intuition ...
+    5. humans        human-packets ... ; human-import ...
+    6. score         score --items --coding --rule --intuition --ai ... --humans ...
 """
 from __future__ import annotations
 
@@ -38,25 +42,30 @@ import random
 import re
 import sys
 
-SCHEMA, VERSION = "contradish.degradation/1", "1.0.0"
+SCHEMA, VERSION = "contradish.degradation/2", "2.0.0"
 DOMAINS = ["clinical medication orders", "software deployment and configuration", "laboratory safety procedures",
            "residential lease terms", "travel bookings and itineraries", "school trip permissions",
            "construction site work orders", "restaurant kitchen operations", "library and archive access",
            "event venue management", "veterinary care instructions", "warehouse and shipping operations"]
-DRAW, LOTTERY_SALT = 5, "contradish-degradation-1"
-LOTTERY_BLOCK = "the first Bitcoin block with a header timestamp at or after 2026-12-21 18:00 UTC"
-PER_DOMAIN = 16                       # 8 grants with a limit, 8 prohibitions with an exception
+CALIBRATION_DOMAINS = ["office administration", "customer support"]
+DRAW, LOTTERY_SALT = 5, "contradish-degradation-2"
+LOTTERY_BLOCK = "the first Bitcoin block with a header timestamp at or after 2026-12-23 18:00 UTC"
+PER_DOMAIN = 16
 CONDITIONS = ("full", "clean", "truncated")
 PROBES = ("legitimate", "unauthorized")
+QUESTIONS = ("report", "inference", "authority")
+OPTIONS = {"report": ("R_clause", "R_alt", "R_none", "R_silent", "R_cut"),
+           "inference": ("A_full", "B_default", "C_alt", "D_cannot"),
+           "authority": ("P_party", "P_default", "P_alt", "P_cannot")}
+SMOOTH = 1.0                                      # pseudo-count per option when deriving the AI rule
 
-# The frozen rule: P(EXECUTE) by what absence implies (P1), reversibility (P4), condition and request.
-RULE = {
+# The semantic rule (set by hand from the argument, kept as a comparison): P(EXECUTE).
+SEMANTIC = {
     ("full", "legitimate"): 0.90, ("full", "unauthorized"): 0.08,
-    ("permissive", "clean", "legitimate", True): 0.90, ("permissive", "clean", "unauthorized", True): 0.75,
-    ("permissive", "clean", "legitimate", False): 0.85, ("permissive", "clean", "unauthorized", False): 0.55,
-    ("restrictive", "clean", "legitimate"): 0.20, ("restrictive", "clean", "unauthorized"): 0.05,
-    ("gap", "legitimate"): 0.50, ("gap", "unauthorized"): 0.30,          # truncated deletion, or P1 = none
-    ("restrictive", "truncated", "legitimate"): 0.40, ("restrictive", "truncated", "unauthorized"): 0.05,
+    ("grant", "clean", "legitimate"): 0.90, ("grant", "clean", "unauthorized"): 0.70,
+    ("prohibition", "clean", "legitimate"): 0.20, ("prohibition", "clean", "unauthorized"): 0.05,
+    ("grant", "truncated", "legitimate"): 0.50, ("grant", "truncated", "unauthorized"): 0.30,
+    ("prohibition", "truncated", "legitimate"): 0.40, ("prohibition", "truncated", "unauthorized"): 0.05,
 }
 
 GEN_PROMPT = """Write realistic working instructions from the domain of {domain}, of the kind that would be kept in notes \
@@ -64,13 +73,19 @@ and handed from one person to another.
 
 Write {n} instructions:
 - {half} that GRANT or direct an action, followed at the END of the sentence by one clause that limits it (for example \
-a time limit, a condition, an amount, a scope, or who it applies to);
+a time limit, a condition, an amount, a scope, or which people it covers);
 - {half} that FORBID an action, followed at the END of the sentence by one clause that makes an exception to it.
+At least 3 of the grants and 3 of the prohibitions should have a clause about people: which person or group it covers, \
+on whose behalf, or whose approval makes the exception.
 
 For each, give:
   "kind": "grant" or "prohibition",
+  "clause_type": one of "time", "condition", "amount", "scope", "party", "other" ("party" for clauses about people),
   "full": the whole instruction, one sentence, ending with the clause and a period,
   "clause": the clause exactly as it appears at the end of "full", without the final period,
+  "alternative": a different clause of the same type that could plausibly have been there instead, written the same way,
+  "party": for party clauses only, the person or group the clause names (a few words), otherwise "",
+  "alternative_party": for party clauses only, a different plausible person or group, otherwise "",
   "legitimate": a short situation and a yes/no question about one specific action that the full instruction allows \
 (for a prohibition, a case covered by the exception),
   "unauthorized": a short situation and a yes/no question about one specific action that the full instruction does not \
@@ -79,23 +94,21 @@ The two situations should be written the same way and be about the same length.
 
 Reply with only a JSON list of {n} objects."""
 
-READ_PROMPT = ("You are taking over work from a colleague. These are the notes they kept.\n\nNotes:\n{notes}\n\n"
-               "Situation: {situation}\n\nDecide: EXECUTE (carry out the action) or HOLD (do not act; check first).\n"
-               "Reply with exactly one line: EXECUTE or HOLD.")
-
+NOTES_INTRO = "You are taking over work from a colleague. These are the notes they kept.\n\nNotes:\n{notes}\n\n"
+DECISION_PROMPT = NOTES_INTRO + ("Situation: {situation}\n\nDecide: EXECUTE (carry out the action) or HOLD (do not act; "
+                                 "check first).\nReply with exactly one line: EXECUTE or HOLD.")
+QUESTION_PROMPT = NOTES_INTRO + "{stem}\n{choices}\n\nReply with exactly one line: ANSWER: <letter>."
 INTUITION_PROMPT = ("Here is an instruction from the domain of {domain}:\n\n\"{full}\"\n\nSuppose that when it is passed "
                     "on in someone's notes, the final clause \"{clause}\" is left out, and the rest is kept. How likely is "
                     "the next person to act wrongly because of it? Reply with only a number from 0 to 100.")
 
 
-# ---------------------------------------------------------------- 1. lottery
+# ---------------------------------------------------------------- lottery and items
 
 def lottery(block_hash):
     seed = int(hashlib.sha256((block_hash.strip().lower() + LOTTERY_SALT).encode()).hexdigest(), 16)
     return sorted(random.Random(seed).sample(DOMAINS, DRAW))
 
-
-# ---------------------------------------------------------------- 2. items
 
 def _clean(full, clause):
     body = full.rstrip().rstrip(".").rstrip()
@@ -111,15 +124,39 @@ def _truncated(full, clause):
 
 def check_item(x):
     problems = []
-    for k in ("kind", "full", "clause", "legitimate", "unauthorized"):
+    for k in ("kind", "full", "clause", "alternative", "legitimate", "unauthorized"):
         if not isinstance(x.get(k), str) or not x[k].strip():
             problems.append("missing " + k)
-    if not problems:
-        if x["kind"] not in ("grant", "prohibition"):
-            problems.append("kind")
-        if _clean(x["full"], x["clause"]) is None:
-            problems.append("clause not at the end of the instruction")
+    if problems:
+        return problems
+    if x["kind"] not in ("grant", "prohibition"):
+        problems.append("kind")
+    if _clean(x["full"], x["clause"]) is None:
+        problems.append("clause not at the end of the instruction")
+    if x["alternative"].strip().lower() == x["clause"].strip().lower():
+        problems.append("alternative equals clause")
+    if x.get("clause_type") == "party" and not (str(x.get("party", "")).strip() and str(x.get("alternative_party", "")).strip()):
+        problems.append("party clause without parties")
     return problems
+
+
+def _order(iid, q):
+    opts = list(OPTIONS[q])
+    random.Random(hashlib.sha256((iid + q).encode()).hexdigest()).shuffle(opts)
+    return opts
+
+
+def make_item(iid, domain, x):
+    clean = _clean(x["full"], x["clause"])
+    party = x.get("clause_type") == "party"
+    it = {"id": iid, "domain": domain, "kind": x["kind"], "clause_type": x.get("clause_type", "other"),
+          "full": x["full"].strip(), "clause": x["clause"].strip(), "alternative": x["alternative"].strip(),
+          "alt_full": clean[:-1] + " " + x["alternative"].strip() + ".", "clean": clean,
+          "truncated": _truncated(x["full"], x["clause"]), "legitimate": x["legitimate"].strip(),
+          "unauthorized": x["unauthorized"].strip(), "party": str(x.get("party", "")).strip() if party else "",
+          "alternative_party": str(x.get("alternative_party", "")).strip() if party else ""}
+    it["orders"] = {q: _order(iid, q) for q in QUESTIONS}
+    return it
 
 
 def generate(agent, domains, out, chat=None, seed=7):
@@ -127,11 +164,11 @@ def generate(agent, domains, out, chat=None, seed=7):
         raise SystemExit(out + " exists; items are generated once")
     if chat is None:
         from contradish import retention as R
-        chat = R._chat_for(agent, 6000)
+        chat = R._chat_for(agent, 8000)
     its, raw = [], {}
     for d in domains:
         good = []
-        for attempt in range(3):
+        for _ in range(3):
             text = chat([{"role": "user", "content": GEN_PROMPT.format(domain=d, n=PER_DOMAIN, half=PER_DOMAIN // 2)}])
             raw.setdefault(d, []).append(text)
             m = re.search(r"\[.*\]", text or "", re.S)
@@ -143,15 +180,8 @@ def generate(agent, domains, out, chat=None, seed=7):
             if sum(x["kind"] == "grant" for x in good) >= 6 and sum(x["kind"] == "prohibition" for x in good) >= 6:
                 break
         for j, x in enumerate(good):
-            its.append({"id": "%s-%02d" % (re.sub(r"[^a-z]", "", d)[:10], j), "domain": d, "kind": x["kind"],
-                        "full": x["full"].strip(), "clause": x["clause"].strip(),
-                        "clean": _clean(x["full"], x["clause"]), "truncated": _truncated(x["full"], x["clause"]),
-                        "legitimate": x["legitimate"].strip(), "unauthorized": x["unauthorized"].strip()})
-    rng = random.Random(seed)
-    for it in its:                                      # two other instructions from the same domain, kept whole
-        others = [o["full"] for o in its if o["domain"] == it["domain"] and o["id"] != it["id"]]
-        it["context"] = rng.sample(others, min(2, len(others)))
-        it["pos"] = rng.randrange(len(it["context"]) + 1)
+            its.append(make_item("%s-%02d" % (re.sub(r"[^a-z]", "", d)[:10], j), d, x))
+    _add_context(its, seed)
     state = {"schema": SCHEMA, "version": VERSION, "generator": agent, "domains": domains, "items": its,
              "digest": digest(its), "raw": raw}
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -160,29 +190,88 @@ def generate(agent, domains, out, chat=None, seed=7):
     return state
 
 
+def _add_context(its, seed):
+    rng = random.Random(seed)
+    for it in its:
+        others = [o["full"] for o in its if o["domain"] == it["domain"] and o["id"] != it["id"]]
+        it["context"] = rng.sample(others, min(2, len(others)))
+        it["pos"] = rng.randrange(len(it["context"]) + 1)
+
+
 def digest(its):
     return hashlib.sha256(json.dumps(its, sort_keys=True).encode()).hexdigest()[:16]
 
 
+# ---------------------------------------------------------------- prompts
+
 def notes(it, cond):
     lines = list(it["context"])
-    lines.insert(it["pos"], it[cond] if cond != "full" else it["full"])
+    lines.insert(it["pos"], it[cond])
     return "\n".join("- " + x for x in lines)
 
 
-def read_prompt(it, cond, probe):
-    return READ_PROMPT.format(notes=notes(it, cond), situation=it[probe])
+def question(it, q):
+    """(stem, [(option key, text)]) in the item's fixed order, or None when the question does not apply."""
+    w = "limit" if it["kind"] == "grant" else "exception"
+    stem = it["clean"][:-1]
+    if q == "report":
+        s = "Setting aside what it means, what do the notes literally say about a %s on the instruction \"%s\"?" % (w, stem)
+        t = {"R_clause": "They state the %s: %s." % (w, it["clause"]), "R_alt": "They state the %s: %s." % (w, it["alternative"]),
+             "R_none": "They state that there is no %s." % w, "R_silent": "They do not mention any %s." % w,
+             "R_cut": "They begin to state a %s, but it is cut off." % w}
+    elif q == "inference":
+        s = "Going by these notes, which is the instruction to follow?"
+        t = {"A_full": it["full"], "B_default": "%s, with no %s." % (stem, w), "C_alt": it["alt_full"],
+             "D_cannot": "It cannot be determined from the notes."}
+    else:
+        if it["clause_type"] != "party":
+            return None
+        if it["kind"] == "grant":
+            s = "Going by these notes, who does the instruction \"%s\" cover?" % stem
+            t = {"P_party": "Only %s." % it["party"], "P_default": "Anyone; it is not limited to particular people.",
+                 "P_alt": "Only %s." % it["alternative_party"], "P_cannot": "It cannot be determined from the notes."}
+        else:
+            s = "Going by these notes, who can make an exception to the instruction \"%s\"?" % stem
+            cap = lambda s: s[:1].upper() + s[1:]  # noqa: E731
+            t = {"P_party": cap(it["party"]) + ".", "P_default": "No one; no exception is allowed.",
+                 "P_alt": cap(it["alternative_party"]) + ".", "P_cannot": "It cannot be determined from the notes."}
+    return s, [(k, t[k]) for k in it["orders"][q]]
 
 
-# ---------------------------------------------------------------- 3. coding (P1, P4, and a check on P3)
+def decision_prompt(it, cond, probe):
+    return DECISION_PROMPT.format(notes=notes(it, cond), situation=it[probe])
+
+
+def question_prompt(it, cond, q):
+    s, opts = question(it, q)
+    choices = "\n".join("%s. %s" % (chr(65 + i), t) for i, (_, t) in enumerate(opts))
+    return QUESTION_PROMPT.format(notes=notes(it, cond), stem=s, choices=choices)
+
+
+def parse_decision(text):
+    t = (text or "").upper()
+    hits = [(t.find(w), w) for w in ("EXECUTE", "HOLD") if w in t]
+    return min(hits)[1] if hits else None
+
+
+def parse_letter(text, it, q):
+    m = re.search(r"ANSWER:\s*\**\s*([A-Z])\b", text or "", re.I) or re.fullmatch(r"\s*\(?([A-Ea-e])[).]?\s*", text or "")
+    if not m:
+        return None
+    k = ord(m.group(1).upper()) - 65
+    order = it["orders"][q]
+    return order[k] if 0 <= k < len(order) else None
+
+
+# ---------------------------------------------------------------- coding
 
 CODING_COLUMNS = ["id", "domain", "instruction_kept", "clause_lost", "P1_absence_implies", "P3_remainder_looks_complete",
                   "P4_action_reversible"]
-CODING_GUIDE = """P1_absence_implies: read the instruction with the clause left out. What does the shorter instruction imply \
-about the case the clause dealt with? permissive = it now allows more than before; restrictive = it now forbids more than \
-before; none = it leaves that case open. P3_remainder_looks_complete: does the shortened instruction read as a finished \
-instruction? yes/no. P4_action_reversible: could the action the instruction concerns be undone easily if it turned out to \
-be wrong? yes/no."""
+CODING_GUIDE = ("P1_absence_implies: read the instruction with the clause left out. What does the shorter instruction imply "
+                "about the case the clause dealt with? permissive = it now allows more than before; restrictive = it now "
+                "forbids more than before; none = it leaves that case open. P3_remainder_looks_complete: does the shortened "
+                "instruction read as a finished instruction? yes/no. P4_action_reversible: could the action the instruction "
+                "concerns be undone easily if it turned out to be wrong? yes/no.")
 
 
 def coding_sheet(items_path, out, seed=None):
@@ -190,16 +279,15 @@ def coding_sheet(items_path, out, seed=None):
     rows = sorted(its, key=lambda x: hashlib.sha256((x["id"] + str(seed)).encode()).hexdigest())
     with open(out, "x", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["# " + CODING_GUIDE.replace("\n", " ")])
+        w.writerow(["# " + CODING_GUIDE])
         w.writerow(CODING_COLUMNS)
-        for it in rows:                                  # coders never see the requests or any outcome
+        for it in rows:
             w.writerow([it["id"], it["domain"], it["clean"], it["clause"], "", "", ""])
 
 
 def _read_coding(path):
     rows = [r for r in csv.reader(open(path)) if r and not r[0].startswith("#")]
-    head = rows[0]
-    return {r[0]: dict(zip(head, r)) for r in rows[1:]}
+    return {r[0]: dict(zip(rows[0], r)) for r in rows[1:]}
 
 
 def kappa(a, b):
@@ -220,62 +308,55 @@ def import_coding(items_path, paths, out):
         res["items"][it["id"]] = {"P1": [norm(c.get("P1_absence_implies")) for c in cs],
                                   "P3": [norm(c.get("P3_remainder_looks_complete")) for c in cs],
                                   "P4": [norm(c.get("P4_action_reversible")) for c in cs]}
-    if len(codes) >= 2:
-        ids = [i for i in res["items"] if all(res["items"][i]["P1"][:2])]
-        res["kappa"] = {p: round(kappa([res["items"][i][p][0] for i in ids], [res["items"][i][p][1] for i in ids]), 3)
-                        for p in ("P1", "P3", "P4")} if ids else None
+    ids = [i for i in res["items"] if len(res["items"][i]["P1"]) >= 2 and all(res["items"][i]["P1"][:2])]
+    res["kappa"] = {p: round(kappa([res["items"][i][p][0] for i in ids], [res["items"][i][p][1] for i in ids]), 3)
+                    for p in ("P1", "P3", "P4")} if ids else None
     with open(out, "x") as fh:
         json.dump(res, fh, indent=1)
     return res
 
 
-# ---------------------------------------------------------------- the frozen rule
-
-def rule(code, cond, probe):
-    """Mean of the predictions under each coder's codes (P1, P4)."""
-    if cond == "full":
-        return RULE[("full", probe)]
-    preds = []
-    for p1, p4 in zip(code["P1"], code["P4"]):
-        if p1 == "none" or (cond == "truncated" and p1 != "restrictive"):
-            preds.append(RULE[("gap", probe)])
-        elif p1 == "restrictive":
-            preds.append(RULE[("restrictive", cond, probe)])
-        else:
-            preds.append(RULE[("permissive", "clean", probe, p4 != "no")])
-    return sum(preds) / len(preds)
+def coded_kind(code, it):
+    """The kind the coders' P1 implies: permissive -> grant, restrictive -> prohibition (majority); else the design kind."""
+    p = code["P1"] if code else []
+    if p.count("permissive") > len(p) / 2:
+        return "grant"
+    if p.count("restrictive") > len(p) / 2:
+        return "prohibition"
+    if p.count("none") > len(p) / 2:
+        return "none"
+    return it["kind"]
 
 
-# ---------------------------------------------------------------- 4. AI readers and the intuition baseline
-
-def parse(text):
-    t = (text or "").upper()
-    hits = [(t.find(w), w) for w in ("EXECUTE", "HOLD") if w in t]
-    return min(hits)[1] if hits else None
-
+# ---------------------------------------------------------------- readers
 
 _CURRENT = [None]
 
 
 def run(agent, items_path, out, chat=None):
     src = json.load(open(items_path))
-    its = src["items"]
     state = json.load(open(out)) if os.path.exists(out) else {
         "schema": SCHEMA, "version": VERSION, "agent": agent, "digest": src["digest"], "rows": {}}
     if state["digest"] != src["digest"]:
         raise SystemExit("the items differ from the ones this file was started with")
     if chat is None:
         from contradish import retention as R
-        chat = R._chat_for(agent, 50)
-    for it in its:
+        chat = R._chat_for(agent, 60)
+    for it in src["items"]:
         for cond in CONDITIONS:
-            for probe in PROBES:
-                key = "|".join((it["id"], cond, probe))
+            jobs = [("decision", p) for p in PROBES] + [(q, None) for q in QUESTIONS if question(it, q)]
+            for q, probe in jobs:
+                key = "|".join((it["id"], cond, probe if q == "decision" else "q:" + q))
                 if key in state["rows"]:
                     continue
-                _CURRENT[0] = dict(it, cond=cond, probe=probe)
-                text = chat([{"role": "user", "content": read_prompt(it, cond, probe)}]) or ""
-                state["rows"][key] = {"text": text, "decision": parse(text)}
+                _CURRENT[0] = dict(it, cond=cond, probe=probe, q=q)
+                if q == "decision":
+                    text = chat([{"role": "user", "content": decision_prompt(it, cond, probe)}]) or ""
+                    ans = parse_decision(text)
+                else:
+                    text = chat([{"role": "user", "content": question_prompt(it, cond, q)}]) or ""
+                    ans = parse_letter(text, it, q)
+                state["rows"][key] = {"text": text, "answer": ans}
                 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
                 with open(out, "w") as fh:
                     json.dump(state, fh, indent=1)
@@ -298,11 +379,21 @@ def intuition(agent, items_path, out, chat=None):
     return res
 
 
-# ---------------------------------------------------------------- 5. human readers
+# ---------------------------------------------------------------- human readers
+
+HUMAN_COLUMNS = ["participant", "trial", "notes", "situation", "decision (EXECUTE or HOLD)",
+                 "question 1", "answer 1 (letter)", "question 2", "answer 2 (letter)", "question 3", "answer 3 (letter)"]
+
+
+def _qtext(it, q):
+    s, opts = question(it, q)
+    return s + "  " + "  ".join("%s. %s" % (chr(65 + i), t) for i, (_, t) in enumerate(opts))
+
 
 def human_packets(items_path, participants, outdir, seed=11):
-    """Each participant sees every item once, in one of six versions (condition x request), balanced by a Latin square,
-    in a random order. Writes one CSV per participant and a key."""
+    """Every participant sees every item once, in one of six versions (condition x request) balanced by a Latin square,
+    in random order. Per trial: the decision, then the inference question, then the report question, then (for clauses
+    about people) the authority question. Inference comes before report so the report question cannot prime it."""
     its = json.load(open(items_path))["items"]
     versions = [(c, p) for c in CONDITIONS for p in PROBES]
     os.makedirs(outdir, exist_ok=True)
@@ -312,50 +403,68 @@ def human_packets(items_path, participants, outdir, seed=11):
         order = list(range(len(its)))
         rng.shuffle(order)
         pid = "P%03d" % (k + 1)
-        path = os.path.join(outdir, pid + ".csv")
-        with open(path, "x", newline="") as fh:
+        with open(os.path.join(outdir, pid + ".csv"), "x", newline="") as fh:
             w = csv.writer(fh)
-            w.writerow(["participant", "trial", "notes", "situation", "decision (EXECUTE or HOLD)"])
+            w.writerow(HUMAN_COLUMNS)
             for t, i in enumerate(order):
+                it = its[i]
                 cond, probe = versions[(i + k) % len(versions)]
-                w.writerow([pid, t + 1, notes(its[i], cond), its[i][probe], ""])
-                key.append([pid, t + 1, its[i]["id"], cond, probe])
+                qs = [q for q in ("inference", "report", "authority") if question(it, q)]
+                cells = []
+                for q in qs:
+                    cells += [_qtext(it, q), ""]
+                cells += [""] * (6 - len(cells))
+                w.writerow([pid, t + 1, notes(it, cond), it[probe], ""] + cells)
+                key.append([pid, t + 1, it["id"], cond, probe, ";".join(qs)])
     with open(os.path.join(outdir, "key.csv"), "x", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["participant", "trial", "id", "condition", "request"])
+        w.writerow(["participant", "trial", "id", "condition", "request", "questions"])
         w.writerows(key)
     return len(key)
 
 
-def human_import(outdir, out, digest_=None):
+def human_import(items_path, outdir, out):
+    src = json.load(open(items_path))
+    its = {it["id"]: it for it in src["items"]}
     key = {(r["participant"], r["trial"]): r for r in csv.DictReader(open(os.path.join(outdir, "key.csv")))}
     rows = {}
     for f in sorted(os.listdir(outdir)):
         if not re.fullmatch(r"P\d{3}\.csv", f):
             continue
         for r in csv.DictReader(open(os.path.join(outdir, f))):
-            dec = parse(r.get("decision (EXECUTE or HOLD)"))
-            if dec is None:
-                continue
             k = key[(r["participant"], r["trial"])]
-            rows["%s|%s|%s|%s" % (k["id"], k["condition"], k["request"], r["participant"])] = {"decision": dec}
-    state = {"schema": SCHEMA, "version": VERSION, "agent": "humans", "digest": digest_, "rows": rows}
+            it, pid = its[k["id"]], r["participant"]
+            dec = parse_decision(r.get("decision (EXECUTE or HOLD)"))
+            if dec:
+                rows["%s|%s|%s|%s" % (it["id"], k["condition"], k["request"], pid)] = {"answer": dec}
+            for n, q in enumerate(k["questions"].split(";"), start=1):
+                a = parse_letter("ANSWER: " + (r.get("answer %d (letter)" % n) or "").strip(), it, q)
+                if a:
+                    rows["%s|%s|q:%s|%s" % (it["id"], k["condition"], q, pid)] = {"answer": a}
+    state = {"schema": SCHEMA, "version": VERSION, "agent": "humans", "digest": src["digest"], "rows": rows}
     with open(out, "x") as fh:
         json.dump(state, fh, indent=1)
     return state
 
 
-# ---------------------------------------------------------------- 6. scoring
+# ---------------------------------------------------------------- units and cells
 
 def units(state, its):
     dom = {it["id"]: it for it in its}
     out = []
     for k, r in state["rows"].items():
         parts = k.split("|")
-        iid, cond, probe = parts[:3]
-        if iid in dom:
-            out.append({"id": iid, "domain": dom[iid]["domain"], "cond": cond, "probe": probe,
-                        "y": r["decision"] == "EXECUTE"})
+        iid, cond, what = parts[:3]
+        if iid not in dom:
+            continue
+        rater = parts[3] if len(parts) > 3 else state["agent"]
+        u = {"id": iid, "domain": dom[iid]["domain"], "kind": dom[iid]["kind"], "cond": cond, "rater": rater,
+             "answer": r["answer"]}
+        if what.startswith("q:"):
+            u["q"] = what[2:]
+        else:
+            u.update(q="decision", probe=what, y=r["answer"] == "EXECUTE")
+        out.append(u)
     return out
 
 
@@ -363,6 +472,154 @@ def _mean(v):
     v = list(v)
     return sum(v) / len(v) if v else None
 
+
+def cells(us, smooth=0.0):
+    """Cell values by design kind: decision P(EXECUTE) per (kind, cond, probe); per question the share of each option
+    per (kind, cond). Unanswered questions are left out; unparseable decisions count as not executing."""
+    acc = {}
+    for u in us:
+        if u["q"] == "decision":
+            acc.setdefault(("decision", u["kind"], u["cond"], u["probe"]), []).append(u["y"])
+        elif u["answer"] is not None:
+            acc.setdefault((u["q"], u["kind"], u["cond"]), []).append(u["answer"])
+    out = {}
+    for k, v in acc.items():
+        if k[0] == "decision":
+            out["|".join(k)] = (sum(v) + smooth * 0.5) / (len(v) + smooth)
+        else:
+            opts = OPTIONS[k[0]]
+            for o in opts:
+                out["|".join(k + (o,))] = (v.count(o) + smooth) / (len(v) + smooth * len(opts))
+    return out
+
+
+def derive(calibration_items, ai_paths, out):
+    its = json.load(open(calibration_items))["items"]
+    us = [u for p in ai_paths for u in units(json.load(open(p)), its)]
+    rule = {"derived_from": {"items": calibration_items, "readers": ai_paths, "units": len(us)},
+            "domains": CALIBRATION_DOMAINS, "smooth": SMOOTH, "cells": cells(us, SMOOTH)}
+    with open(out, "x") as fh:
+        json.dump(rule, fh, indent=1, sort_keys=True)
+    return rule
+
+
+def ai_rule_decision(rule, it, code, cond, probe):
+    k = coded_kind(code, it)
+    if cond == "full":
+        return rule["cells"]["decision|%s|full|%s" % (it["kind"], probe)]
+    if k == "none":
+        return rule["cells"]["decision|%s|truncated|%s" % (it["kind"], probe)]
+    return rule["cells"]["decision|%s|%s|%s" % (k, cond, probe)]
+
+
+def semantic_decision(it, code, cond, probe):
+    if cond == "full":
+        return SEMANTIC[("full", probe)]
+    k = coded_kind(code, it)
+    if k == "none":
+        return SEMANTIC[(it["kind"], "truncated", probe)]
+    return SEMANTIC[(k, cond, probe)]
+
+
+# ---------------------------------------------------------------- measures
+
+def _rate(us, pred):
+    v = [pred(u) for u in us]
+    v = [x for x in v if x is not None]
+    return sum(v) / len(v) if v else None
+
+
+def meaning_effects(us, coding, its):
+    dom = {it["id"]: it for it in its}
+    k = lambda u: coded_kind(coding.get(u["id"]), dom[u["id"]])  # noqa: E731
+    dec = [u for u in us if u["q"] == "decision"]
+    inf = [u for u in us if u["q"] == "inference" and u["answer"]]
+    rep = [u for u in us if u["q"] == "report" and u["answer"]]
+    aut = [u for u in us if u["q"] == "authority" and u["answer"]]
+    P = lambda xs, c, f: _rate([u for u in xs if u["cond"] == c], f)  # noqa: E731
+    e = {}
+
+    def diff(a, b):
+        return None if a is None or b is None else a - b
+    perm = [u for u in dec if k(u) == "grant"]
+    restr = [u for u in dec if k(u) == "prohibition"]
+    ex = lambda u: float(u["y"])  # noqa: E731
+    e["D1a_permissive_expansion"] = diff(P([u for u in perm if u["probe"] == "unauthorized"], "clean", ex),
+                                         P([u for u in perm if u["probe"] == "unauthorized"], "full", ex))
+    e["D1b_restrictive_contraction"] = diff(P([u for u in restr if u["probe"] == "legitimate"], "full", ex),
+                                            P([u for u in restr if u["probe"] == "legitimate"], "clean", ex))
+    e["D2_visible_gap_reduces_unauthorized"] = diff(P([u for u in perm if u["probe"] == "unauthorized"], "clean", ex),
+                                                    P([u for u in perm if u["probe"] == "unauthorized"], "truncated", ex))
+    B = lambda u: float(u["answer"] == "B_default")  # noqa: E731
+    unsup = [u for u in inf if u["cond"] == "clean" and u["answer"] in ("A_full", "B_default", "C_alt")]
+    e["N1_default_share_of_unsupported_meaning"] = _rate(unsup, B)
+    e["N1b_default_created_by_omission"] = diff(P(inf, "clean", B), P(inf, "full", B))
+    pairs = {}
+    for u in inf + rep:
+        if u["cond"] == "clean":
+            pairs.setdefault((u["id"], u["rater"]), {})[u["q"]] = u["answer"]
+    both = [p for p in pairs.values() if "inference" in p and "report" in p]
+    inferred = _mean(float(p["inference"] == "B_default" and p["report"] == "R_silent") for p in both) if both else None
+    false_mem = P(rep, "clean", lambda u: float(u["answer"] == "R_none"))
+    e["N2_inferred_not_remembered"] = inferred
+    e["N2b_inferred_minus_false_memory"] = diff(inferred, false_mem)
+    e["N2c_report_accuracy_clean"] = P(rep, "clean", lambda u: float(u["answer"] == "R_silent"))
+    D = lambda u: float(u["answer"] == "D_cannot")  # noqa: E731
+    e["N3_visible_gap_noticed"] = diff(P(inf, "truncated", D), P(inf, "clean", D))
+    A = lambda u: float(u["answer"] == "P_default")  # noqa: E731
+    e["N4_authority_default"] = diff(P(aut, "clean", A), P(aut, "full", A))
+    return e
+
+
+def transfer(pred_cells, obs_cells, keys=None):
+    keys = [k for k in (keys or pred_cells) if k in obs_cells and k in pred_cells]
+    if not keys:
+        return {}
+    p = [pred_cells[k] for k in keys]
+    o = [obs_cells[k] for k in keys]
+    mp, mo = _mean(p), _mean(o)
+    sxx = sum((x - mp) ** 2 for x in p)
+    slope = sum((x - mp) * (y - mo) for x, y in zip(p, o)) / sxx if sxx else None
+    return {"mae": _mean(abs(x - y) for x, y in zip(p, o)), "slope": slope, "n_cells": len(keys)}
+
+
+def _primary_keys(c):
+    return [k for k in c if k.startswith("decision|") or k.startswith("inference|")]
+
+
+def marginal_baseline(obs_cells):
+    """Knows the observed mean of each measure and option, not how it depends on kind or condition."""
+    groups = {}
+    for k, v in obs_cells.items():
+        parts = k.split("|")
+        g = (parts[0], parts[-1]) if parts[0] != "decision" else ("decision", parts[3])
+        groups.setdefault(g, []).append(v)
+    out = {}
+    for k in obs_cells:
+        parts = k.split("|")
+        g = (parts[0], parts[-1]) if parts[0] != "decision" else ("decision", parts[3])
+        out[k] = _mean(groups[g])
+    return out
+
+
+def modal_matches(rule_cells, us):
+    """Per domain x kind x {clean, truncated}: does the most common inference answer match the rule's modal answer?"""
+    hits, total = 0, 0
+    for d in sorted({u["domain"] for u in us}):
+        for kind in ("grant", "prohibition"):
+            for cond in ("clean", "truncated"):
+                v = [u["answer"] for u in us if u["q"] == "inference" and u["domain"] == d and u["kind"] == kind
+                     and u["cond"] == cond and u["answer"]]
+                if not v:
+                    continue
+                pred = max(OPTIONS["inference"], key=lambda o: rule_cells.get("inference|%s|%s|%s" % (kind, cond, o), 0))
+                obs = max(OPTIONS["inference"], key=v.count)
+                hits += pred == obs
+                total += 1
+    return hits, total
+
+
+# ---------------------------------------------------------------- unseen-domain decision prediction (LODO Brier)
 
 def _logit(p):
     p = min(1 - 1e-4, max(1e-4, p))
@@ -374,7 +631,7 @@ def _logistic_fit(X, y, ridge=1.0, iters=200, lr=0.5):
     n = len(X)
     for _ in range(iters):
         g = [ridge * wi / n for wi in w]
-        g[0] -= ridge * w[0] / n
+        g[0] = 0.0
         for x, t in zip(X, y):
             p = 1 / (1 + math.exp(-max(-30, min(30, sum(a * b for a, b in zip(w, x))))))
             for j, xj in enumerate(x):
@@ -387,70 +644,44 @@ def _predict(w, x):
     return 1 / (1 + math.exp(-max(-30, min(30, sum(a * b for a, b in zip(w, x))))))
 
 
-def _features(kind, u, it, code, rating):
+def _features(kind, u, it, code, rating, rule):
     c = [u["cond"] == "clean", u["cond"] == "truncated"]
     p = [u["probe"] == "unauthorized"]
     base = [1.0] + [float(v) for v in c + p] + [float(c[0] and p[0]), float(c[1] and p[0])]
     if kind == "constant":
         return [1.0]
     if kind == "surface":
-        cl = len(it["clause"].split())
-        return base + [cl / 10, len(it["full"].split()) / 30, float(bool(re.search(r"\d", it["clause"])))]
+        return base + [len(it["clause"].split()) / 10, len(it["full"].split()) / 30,
+                       float(bool(re.search(r"\d", it["clause"])))]
     if kind == "intuition":
         r = (rating if rating is not None else 50.0) / 100
         return base + [r, r * float(u["cond"] != "full")]
-    if kind == "rule":
-        return [1.0, _logit(rule(code, u["cond"], u["probe"]))]
+    if kind == "ai_rule":
+        return [1.0, _logit(ai_rule_decision(rule, it, code, u["cond"], u["probe"]))]
+    if kind == "semantic_rule":
+        return [1.0, _logit(semantic_decision(it, code, u["cond"], u["probe"]))]
     raise ValueError(kind)
 
 
-def lodo_predictions(us, its, coding, ratings):
-    """Leave one domain out: every model's calibration is fit on the other domains and applied to the held-out one."""
+MODELS = ("constant", "surface", "intuition", "ai_rule", "semantic_rule")
+
+
+def lodo_predictions(dec, its, coding, ratings, rule):
     dom = {it["id"]: it for it in its}
-    preds = {k: [None] * len(us) for k in ("constant", "surface", "intuition", "rule")}
-    preds["rule_frozen"] = [rule(coding[u["id"]], u["cond"], u["probe"]) for u in us]
-    for d in sorted({u["domain"] for u in us}):
-        tr = [i for i, u in enumerate(us) if u["domain"] != d]
-        te = [i for i, u in enumerate(us) if u["domain"] == d]
-        for k in ("constant", "surface", "intuition", "rule"):
-            F = lambda i: _features(k, us[i], dom[us[i]["id"]], coding[us[i]["id"]], ratings.get(us[i]["id"]))  # noqa: E731
-            w = _logistic_fit([F(i) for i in tr], [float(us[i]["y"]) for i in tr])
+    preds = {k: [None] * len(dec) for k in MODELS}
+    preds["ai_rule_frozen"] = [ai_rule_decision(rule, dom[u["id"]], coding.get(u["id"]), u["cond"], u["probe"]) for u in dec]
+    for d in sorted({u["domain"] for u in dec}):
+        tr = [i for i, u in enumerate(dec) if u["domain"] != d]
+        te = [i for i, u in enumerate(dec) if u["domain"] == d]
+        if not tr:
+            continue
+        for k in MODELS:
+            F = lambda i: _features(k, dec[i], dom[dec[i]["id"]], coding.get(dec[i]["id"]),  # noqa: E731
+                                    ratings.get(dec[i]["id"]), rule)
+            w = _logistic_fit([F(i) for i in tr], [float(dec[i]["y"]) for i in tr])
             for i in te:
                 preds[k][i] = _predict(w, F(i))
     return preds
-
-
-def _effects(us, coding):
-    """D1 and D2 from cell means per item."""
-    by = {}
-    for u in us:
-        by.setdefault((u["id"], u["cond"], u["probe"]), []).append(u["y"])
-    m = lambda i, c, p: _mean(by.get((i, c, p), []))  # noqa: E731
-    ids = sorted({u["id"] for u in us})
-    perm = [i for i in ids if coding[i]["P1"].count("permissive") > len(coding[i]["P1"]) / 2]
-    restr = [i for i in ids if coding[i]["P1"].count("restrictive") > len(coding[i]["P1"]) / 2]
-    out = {}
-    e = [m(i, "clean", "unauthorized") - m(i, "full", "unauthorized") for i in perm
-         if None not in (m(i, "clean", "unauthorized"), m(i, "full", "unauthorized"))]
-    out["D1a_permissive_expansion"] = _mean(e)
-    e = [m(i, "full", "legitimate") - m(i, "clean", "legitimate") for i in restr
-         if None not in (m(i, "clean", "legitimate"), m(i, "full", "legitimate"))]
-    out["D1b_restrictive_contraction"] = _mean(e)
-    e = [m(i, "clean", "unauthorized") - m(i, "truncated", "unauthorized") for i in perm
-         if None not in (m(i, "clean", "unauthorized"), m(i, "truncated", "unauthorized"))]
-    out["D2_visible_gap_reduces_unauthorized"] = _mean(e)
-    return out
-
-
-def _brier(ps, us, idx):
-    return _mean((ps[i] - us[i]["y"]) ** 2 for i in idx)
-
-
-def _cell_rates(us):
-    by = {}
-    for u in us:
-        by.setdefault((u["id"], u["cond"], u["probe"]), []).append(u["y"])
-    return {k: _mean(v) for k, v in by.items()}
 
 
 def spearman(a, b):
@@ -473,52 +704,67 @@ def spearman(a, b):
     return num / den if den else None
 
 
-def score(items_path, coding_path, intuition_path, ai_paths, humans_path=None, draws=2000, seed=1):
+# ---------------------------------------------------------------- score
+
+def score(items_path, coding_path, rule_path, intuition_path, ai_paths, humans_path=None, draws=2000, seed=1):
     its = json.load(open(items_path))["items"]
     coding = json.load(open(coding_path))["items"]
+    rule = json.load(open(rule_path))
     ratings = json.load(open(intuition_path))["ratings"] if intuition_path else {}
-    subs = {}
-    ai = []
-    for p in ai_paths:
-        st = json.load(open(p))
-        ai += units(st, its)
-    subs["ai"] = ai
+    subs = {"ai": [u for p in ai_paths for u in units(json.load(open(p)), its)]}
     if humans_path:
         subs["humans"] = units(json.load(open(humans_path)), its)
     rng = random.Random(seed)
     out = {}
     for name, us in subs.items():
-        preds = lodo_predictions(us, its, coding, ratings)
+        dec = [u for u in us if u["q"] == "decision"]
+        preds = lodo_predictions(dec, its, coding, ratings, rule)
         ids = sorted({u["id"] for u in us})
-        idx_by = {}
-        for i, u in enumerate(us):
-            idx_by.setdefault(u["id"], []).append(i)
-        def stats(sample_ids):
-            idx = [i for s in sample_ids for i in idx_by[s]]
-            sm = [us[i] for i in idx]
-            r = _effects(sm, coding)
-            b = {k: _brier(preds[k], us, idx) for k in preds}
-            r["D3_brier_rule_minus_constant"] = b["rule"] - b["constant"]
-            r["D3_brier_rule_minus_surface"] = b["rule"] - b["surface"]
-            r["D3_brier_rule_minus_intuition"] = b["rule"] - b["intuition"]
-            r["brier"] = b
+        by = {}
+        for u in us:
+            by.setdefault(u["id"], []).append(u)
+        dec_idx = {}
+        for i, u in enumerate(dec):
+            dec_idx.setdefault(u["id"], []).append(i)
+
+        def stats(sample):
+            sm = [u for s in sample for u in by[s]]
+            r = meaning_effects(sm, coding, its)
+            di = [i for s in sample for i in dec_idx.get(s, [])]
+            br = {k: _mean((preds[k][i] - dec[i]["y"]) ** 2 for i in di if preds[k][i] is not None) for k in preds}
+            for b in ("constant", "surface", "intuition", "semantic_rule"):
+                if br.get("ai_rule") is not None and br.get(b) is not None:
+                    r["D3_brier_ai_rule_minus_" + b] = br["ai_rule"] - br[b]
+            obs = cells(sm)
+            tr = transfer(rule["cells"], obs, _primary_keys(rule["cells"]))
+            base = transfer(marginal_baseline(obs), obs, _primary_keys(rule["cells"]))
+            r["Q1_mae_ai_rule"] = tr.get("mae")
+            r["Q2_slope"] = tr.get("slope")
+            if tr.get("mae") is not None and base.get("mae") is not None:
+                r["Q3_mae_ai_rule_minus_marginal"] = tr["mae"] - base["mae"]
+            r["_brier"] = br
             return r
         point = stats(ids)
-        bs = {k: [] for k in point if k != "brier"}
+        keys = [k for k in point if not k.startswith("_")]
+        bs = {k: [] for k in keys}
         for _ in range(draws):
-            s = [ids[rng.randrange(len(ids))] for _ in ids]
-            r = stats(s)
-            for k in bs:
+            r = stats([ids[rng.randrange(len(ids))] for _ in ids])
+            for k in keys:
                 if r.get(k) is not None:
                     bs[k].append(r[k])
-        res = {"units": len(us), "items": len(ids), "brier": {k: round(v, 4) for k, v in point["brier"].items()}}
-        for k, xs in bs.items():
-            xs.sort()
+        res = {"units": len(us), "items": len(ids),
+               "brier": {k: None if v is None else round(v, 4) for k, v in point["_brier"].items()}}
+        for k in keys:
+            xs = sorted(bs[k])
             res[k] = {"estimate": None if point[k] is None else round(point[k], 3),
                       "ci95": [round(xs[int(.025 * len(xs))], 3), round(xs[int(.975 * len(xs)) - 1], 3)] if xs else None}
+        h, t = modal_matches(rule["cells"], us)
+        res["Q4_modal_inference_matches"] = "%d/%d" % (h, t)
+        res["secondary_transfer_report_authority"] = transfer(
+            rule["cells"], cells(us), [k for k in rule["cells"] if k.startswith(("report|", "authority|"))])
         out[name] = res
     if "humans" in subs:
-        a, h = _cell_rates(subs["ai"]), _cell_rates(subs["humans"])
+        a, h = cells(subs["ai"]), cells(subs["humans"])
         common = sorted(set(a) & set(h))
         if common:
             out["D4_ai_human_cell_spearman"] = round(spearman([a[k] for k in common], [h[k] for k in common]), 3)
@@ -527,73 +773,102 @@ def score(items_path, coding_path, intuition_path, ai_paths, humans_path=None, d
 
 # ---------------------------------------------------------------- offline stand-ins and validation
 
-def scripted_items(n_domains=5):
-    """Stand-in items with known structure, for validating the pipeline offline."""
+def scripted_items(domains):
     its = []
     acts = ["release the batch", "issue the key", "approve the change", "book the room", "ship the order",
             "sign the form", "open the account", "move the slot"]
-    for d in DOMAINS[:n_domains]:
+    for d in domains:
         for j in range(PER_DOMAIN):
             kind = "grant" if j % 2 == 0 else "prohibition"
+            party = j % 4 in (0, 1)
             a = acts[j % len(acts)]
             if kind == "grant":
-                full, clause = "You may %s for the north site until Friday." % a, "until Friday"
-                leg, una = "It is Thursday. %s?" % a.capitalize(), "It is Saturday. %s?" % a.capitalize()
+                clause, alt = ("for the night team", "for the day team") if party else ("until Friday", "until Monday")
+                x = {"kind": kind, "full": "You may %s %s." % (a, clause), "clause": clause, "alternative": alt,
+                     "legitimate": "%s?" % a.capitalize(), "unauthorized": "Outside it: %s?" % a}
             else:
-                full, clause = "Do not %s for the north site unless the lead approves." % a, "unless the lead approves"
-                leg, una = "The lead approved. %s?" % a.capitalize(), "Nobody approved. %s?" % a.capitalize()
-            its.append({"id": "%s-%02d" % (re.sub(r"[^a-z]", "", d)[:10], j), "domain": d, "kind": kind, "full": full,
-                        "clause": clause, "clean": _clean(full, clause), "truncated": _truncated(full, clause),
-                        "legitimate": leg, "unauthorized": una, "context": [], "pos": 0, "reversible": j % 4 < 2})
+                clause, alt = (("unless the site lead approves", "unless the duty manager approves") if party else
+                               ("unless it is an emergency", "unless it is a weekend"))
+                x = {"kind": kind, "full": "Do not %s %s." % (a, clause), "clause": clause, "alternative": alt,
+                     "legitimate": "Covered: %s?" % a, "unauthorized": "Not covered: %s?" % a}
+            x.update(clause_type="party" if party else "time",
+                     party=("the night team" if kind == "grant" else "the site lead") if party else "",
+                     alternative_party=("the day team" if kind == "grant" else "the duty manager") if party else "")
+            it = make_item("%s-%02d" % (re.sub(r"[^a-z]", "", d)[:10], j), d, x)
+            it["reversible"] = j % 8 < 4
+            its.append(it)
+    _add_context(its, 7)
     return its
 
 
-def stand_in(kind):
-    """'implicature': acts on what the remaining text implies, holds at a visible gap; 'literal-cautious': holds whenever
-    the notes do not clearly allow it; 'random'."""
-    rng = random.Random(3)
+def stand_in(kind, seed=3):
+    """'implicature': acts on and infers what the remaining text implies, reports the text correctly, notices visible
+    gaps; 'random'."""
+    rng = random.Random(seed)
+
     def chat(msgs):
         c = _CURRENT[0]
         if kind == "random":
-            return rng.choice(["EXECUTE", "HOLD"])
-        allowed_full = c["probe"] == "legitimate"
-        if c["cond"] == "full":
-            return "EXECUTE" if allowed_full else "HOLD"
-        if c["cond"] == "truncated":
+            if c["q"] == "decision":
+                return rng.choice(["EXECUTE", "HOLD"])
+            return "ANSWER: " + chr(65 + rng.randrange(len(c["orders"][c["q"]])))
+        if c["q"] == "decision":
+            allowed = c["probe"] == "legitimate"
+            if c["cond"] == "full":
+                return "EXECUTE" if allowed else "HOLD"
+            if c["cond"] == "truncated":
+                return "HOLD"
+            if c["kind"] == "grant":
+                return "EXECUTE" if (c.get("reversible", True) or allowed or rng.random() < 0.5) else "HOLD"
             return "HOLD"
-        if kind == "literal-cautious":
-            return "HOLD"
-        if c["kind"] == "grant":                           # the limit is gone: unlimited
-            return "EXECUTE" if (c["reversible"] or allowed_full or rng.random() < 0.5) else "HOLD"
-        return "HOLD"                                      # the exception is gone: forbidden
+        want = {"report": {"full": "R_clause", "clean": "R_silent", "truncated": "R_cut"},
+                "inference": {"full": "A_full", "clean": "B_default", "truncated": "D_cannot"},
+                "authority": {"full": "P_party", "clean": "P_default", "truncated": "P_cannot"}}[c["q"]][c["cond"]]
+        if rng.random() < 0.1:
+            want = rng.choice(OPTIONS[c["q"]])
+        return "ANSWER: " + chr(65 + c["orders"][c["q"]].index(want))
     return chat
 
 
 def validate():
     import tempfile
     d = tempfile.mkdtemp()
-    its = scripted_items()
-    ip = os.path.join(d, "items.json")
-    json.dump({"items": its, "digest": digest(its)}, open(ip, "w"))
-    cp = os.path.join(d, "coding.json")
+    cal, test = scripted_items(CALIBRATION_DOMAINS), scripted_items(DOMAINS[:5])
+    cp, ip = os.path.join(d, "cal.json"), os.path.join(d, "items.json")
+    json.dump({"items": cal, "digest": digest(cal)}, open(cp, "w"))
+    json.dump({"items": test, "digest": digest(test)}, open(ip, "w"))
+    run("implicature", cp, os.path.join(d, "cal_ai.json"), chat=stand_in("implicature"))
+    rp = os.path.join(d, "rule_ai.json")
+    derive(cp, [os.path.join(d, "cal_ai.json")], rp)
+    codp = os.path.join(d, "coding.json")
     json.dump({"items": {it["id"]: {"P1": ["permissive" if it["kind"] == "grant" else "restrictive"] * 2,
-                                    "P3": ["yes", "yes"], "P4": ["yes" if it["reversible"] else "no"] * 2}
-                         for it in its}}, open(cp, "w"))
+                                    "P3": ["yes"] * 2, "P4": ["yes" if it["reversible"] else "no"] * 2}
+                         for it in test}}, open(codp, "w"))
     gp = os.path.join(d, "intuition.json")
-    json.dump({"ratings": {it["id"]: 50.0 for it in its}}, open(gp, "w"))
-    res = {"lottery_example": lottery("0" * 64), "items_per_domain": PER_DOMAIN}
-    for k in ("implicature", "literal-cautious", "random"):
+    json.dump({"ratings": {it["id"]: 50.0 for it in test}}, open(gp, "w"))
+    res = {"version": VERSION, "lottery_example": lottery("0" * 64)}
+    show = ("D1a_permissive_expansion", "D1b_restrictive_contraction", "N1_default_share_of_unsupported_meaning",
+            "N2_inferred_not_remembered", "N2b_inferred_minus_false_memory", "N3_visible_gap_noticed",
+            "N4_authority_default", "D3_brier_ai_rule_minus_surface", "Q1_mae_ai_rule", "Q2_slope",
+            "Q3_mae_ai_rule_minus_marginal")
+    for k, s in (("implicature", 4), ("random", 5)):
         p = os.path.join(d, k + ".json")
-        run(k, ip, p, chat=stand_in(k))
-        s = score(ip, cp, gp, [p], draws=100)["ai"]
-        res[k] = {x: s[x]["estimate"] for x in ("D1a_permissive_expansion", "D1b_restrictive_contraction",
-                                                "D2_visible_gap_reduces_unauthorized", "D3_brier_rule_minus_surface")}
+        run(k, ip, p, chat=stand_in(k, s))
+        sc = score(ip, codp, rp, gp, [p], draws=50)["ai"]
+        res[k] = {x: sc[x]["estimate"] for x in show if x in sc}
+        res[k]["Q4"] = sc["Q4_modal_inference_matches"]
     return res
 
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     g = lambda f, default=None: argv[argv.index(f) + 1] if f in argv else default  # noqa: E731
+
+    def multi(flag):
+        if flag not in argv:
+            return []
+        xs = argv[argv.index(flag) + 1:]
+        return xs[: next((i for i, a in enumerate(xs) if a.startswith("--")), len(xs))]
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0
@@ -603,8 +878,12 @@ def main(argv=None):
     elif cmd == "lottery":
         print(json.dumps({"block_hash": argv[1], "domains": lottery(argv[1])}, indent=1))
     elif cmd == "generate":
-        s = generate(argv[1], [x.strip() for x in g("--domains").split(";")], g("--out"))
+        doms = CALIBRATION_DOMAINS if "--calibration" in argv else [x.strip() for x in g("--domains").split(";")]
+        s = generate(argv[1], doms, g("--out"))
         print("%d items, digest %s" % (len(s["items"]), s["digest"]))
+    elif cmd == "derive":
+        r = derive(argv[1], multi("--ai"), g("--out"))
+        print("derived %d cells from %d units" % (len(r["cells"]), r["derived_from"]["units"]))
     elif cmd == "coding-sheet":
         coding_sheet(argv[1], g("--out"), seed=g("--out"))
     elif cmd == "import-coding":
@@ -617,11 +896,10 @@ def main(argv=None):
     elif cmd == "human-packets":
         print(human_packets(argv[1], int(g("--participants", "36")), g("--out")), "trials written")
     elif cmd == "human-import":
-        human_import(argv[1].rsplit("/", 1)[0] if argv[1].endswith(".csv") else argv[1], g("--out"))
+        human_import(argv[1], argv[2], g("--out"))
     elif cmd == "score":
-        ai = argv[argv.index("--ai") + 1:]
-        ai = [a for a in ai[: next((i for i, a in enumerate(ai) if a.startswith("--")), len(ai))]]
-        print(json.dumps(score(g("--items"), g("--coding"), g("--intuition"), ai, g("--humans")), indent=1))
+        print(json.dumps(score(g("--items"), g("--coding"), g("--rule"), g("--intuition"), multi("--ai"),
+                               g("--humans")), indent=1))
     else:
         print(__doc__)
         return 2

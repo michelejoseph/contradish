@@ -7,43 +7,39 @@ from contradish import degradation as DG
 
 
 def test_lottery_is_deterministic_and_draws_five():
-    a, b = DG.lottery("ab" * 32), DG.lottery("AB" * 32)
-    assert a == b and len(a) == 5 and set(a) <= set(DG.DOMAINS)
-    assert DG.lottery("cd" * 32) != a or DG.lottery("ef" * 32) != a
+    a = DG.lottery("ab" * 32)
+    assert a == DG.lottery("AB" * 32) and len(a) == 5 and set(a) <= set(DG.DOMAINS)
+    assert not set(DG.CALIBRATION_DOMAINS) & set(DG.DOMAINS)
 
 
-def test_deletions_and_item_checks():
+def test_deletions_questions_and_parsing():
     full, clause = "Give the contractor access to the server until March 10.", "until March 10"
     assert DG._clean(full, clause) == "Give the contractor access to the server."
     assert DG._truncated(full, clause) == "Give the contractor access to the server until"
-    assert DG.check_item({"kind": "grant", "full": full, "clause": "until May", "legitimate": "a", "unauthorized": "b"})
+    it = DG.scripted_items(["x"])[0]
+    for q in ("report", "inference", "authority"):
+        s, opts = DG.question(it, q)
+        assert sorted(k for k, _ in opts) == sorted(DG.OPTIONS[q]) and all(t for _, t in opts)
+        letter = chr(65 + [k for k, _ in opts].index(DG.OPTIONS[q][1]))
+        assert DG.parse_letter("ANSWER: " + letter, it, q) == DG.OPTIONS[q][1]
+    assert DG.question(DG.scripted_items(["x"])[2], "authority") is None
 
 
-def test_rule_direction_and_gap():
-    perm = {"P1": ["permissive"] * 2, "P4": ["yes"] * 2}
-    restr = {"P1": ["restrictive"] * 2, "P4": ["yes"] * 2}
-    assert DG.rule(perm, "clean", "unauthorized") > DG.rule(perm, "full", "unauthorized")
-    assert DG.rule(restr, "clean", "legitimate") < DG.rule(restr, "full", "legitimate")
-    assert DG.rule(perm, "truncated", "unauthorized") < DG.rule(perm, "clean", "unauthorized")
+def test_stand_ins_separate_and_rule_transfers():
+    v = DG.validate()
+    imp, rnd = v["implicature"], v["random"]
+    assert imp["N1_default_share_of_unsupported_meaning"] > 0.8 and rnd["N1_default_share_of_unsupported_meaning"] < 0.5
+    assert imp["N2b_inferred_minus_false_memory"] > 0.5 and imp["Q1_mae_ai_rule"] < 0.1 and rnd["Q1_mae_ai_rule"] > 0.2
 
 
-def test_generation_coding_and_human_round_trip():
+def test_generation_and_human_round_trip():
     d = tempfile.mkdtemp()
-    its = DG.scripted_items(2)
-    fake = [{k: it[k] for k in ("kind", "full", "clause", "legitimate", "unauthorized")} for it in its[:16]]
+    src = DG.scripted_items(["y"])
+    fake = [{k: it[k] for k in ("kind", "clause_type", "full", "clause", "alternative", "party", "alternative_party",
+                                "legitimate", "unauthorized")} for it in src]
     ip = os.path.join(d, "items.json")
     s = DG.generate("x", [DG.DOMAINS[0]], ip, chat=lambda m: json.dumps(fake))
-    assert len(s["items"]) == 16 and all(len(it["context"]) == 2 for it in s["items"])
-    for c in ("A", "B"):
-        DG.coding_sheet(ip, os.path.join(d, c + ".csv"), seed=c)
-        rows = list(csv.reader(open(os.path.join(d, c + ".csv"))))
-        with open(os.path.join(d, c + "2.csv"), "w", newline="") as fh:
-            w = csv.writer(fh)
-            w.writerow(rows[1])
-            for r in rows[2:]:
-                w.writerow(r[:4] + ["permissive" if "may" in r[2] else "restrictive", "yes", "yes"])
-    r = DG.import_coding(ip, [os.path.join(d, "A2.csv"), os.path.join(d, "B2.csv")], os.path.join(d, "coding.json"))
-    assert r["kappa"]["P1"] == 1.0
+    assert len(s["items"]) == 16
     n = DG.human_packets(ip, 6, os.path.join(d, "h"))
     assert n == 96
     for f in os.listdir(os.path.join(d, "h")):
@@ -54,6 +50,7 @@ def test_generation_coding_and_human_round_trip():
                 w = csv.writer(fh)
                 w.writerow(rows[0])
                 for x in rows[1:]:
-                    w.writerow(x[:4] + ["HOLD"])
-    h = DG.human_import(os.path.join(d, "h"), os.path.join(d, "humans.json"))
-    assert len(h["rows"]) == 96
+                    w.writerow(x[:4] + ["HOLD", x[5], "B", x[7], "A", x[9], "C" if x[9] else ""])
+    h = DG.human_import(ip, os.path.join(d, "h"), os.path.join(d, "humans.json"))
+    assert sum(k.split("|")[2] == "q:inference" for k in h["rows"]) == 96
+    assert sum(k.split("|")[2] == "q:authority" for k in h["rows"]) == 48

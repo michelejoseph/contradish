@@ -464,12 +464,12 @@ run.
 - *Against:* Template notes, not recorded transformations. Single decisions, not multi-step tasks. Markers written by the experimenter, not by a transformer. Readers from one model family.
 - *Next:* Stamp the preregistration; run the three readers; score.
 
-**meaning-degradation-structure.** The degradation of meaning has a predictable structure: the consequence of losing a qualifying clause is what the remaining text implies by default (permissive losses expand licensed behaviour, restrictive losses contract it, visibly incomplete remainders are noticed), and one frozen semantic rule predicts these consequences in domains drawn by lottery after it was frozen, for human and artificial readers alike.
+**meaning-degradation-structure.** Lossy intelligence can produce new, unsupported meaning through omission, and its direction can be predicted from the structure of what survives: a lost limit is inferred as no limit, a lost exception as no exception, a lost party as anyone, while a visibly broken remainder is noticed; the meaning is inferred from an accurately perceived record, not misremembered; and a rule derived only from AI agents in calibration domains predicts, in numbers, what AI agents and people in lottery-drawn domains wrongly infer and do.
 
 - *Evidence:* `contradish/degradation.py`, `docs/DEGRADATION.md`, `docs/PREREGISTRATION_degradation.md`
-- *Refuted if:* In the lottery-drawn domains, the rule not beating surface features (D3 lower bound above 0), or the principle supported in one kind of reader and not supported in the other (D4).
+- *Refuted if:* Unsupported meaning not concentrating on the default reading (N1 upper bound below 0.40), or for people the AI-derived rule's cell error above 0.20 (Q1 lower bound) or no better than knowing people's averages (Q3 lower bound above 0).
 - *Against:* P1 largely set by the generation design. One generator model; AI readers from one family. Single decisions, not tasks.
-- *Next:* Stamp before 2026-12-21 18:00 UTC; run the lottery on that block; generate, code, read, recruit; score.
+- *Next:* Stamp the instrument and preregistration; generate calibration items and run the three AI readers; derive and stamp the rule before 2026-12-23 18:00 UTC; run the lottery; generate, code, read, recruit; score.
 
 ### Open
 
