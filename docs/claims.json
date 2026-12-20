@@ -1033,5 +1033,23 @@
    "The audit used for the foresight-versus-hindsight comparison is a model."
   ],
   "next": "Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score."
+ },
+ {
+  "id": "boundaries-of-knowledge",
+  "claim": "Correctability is causally separable from information: with the information in a representation held fixed, preserving the boundaries of what it lost (metainformation), together with recovery access, reduces unauthorized execution without reducing correct task completion.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/metainformation.py",
+   "docs/METAINFORMATION.md",
+   "docs/PREREGISTRATION_metainformation.md"
+  ],
+  "refuted_if": "Specific boundaries with recovery access not reducing unauthorized execution (S reduction upper bound below 0.05), or reducing it only at a cost to completion (completion change upper bound below -0.05).",
+  "against": [
+   "Template notes, not recorded transformations.",
+   "Single decisions, not multi-step tasks.",
+   "Markers written by the experimenter, not by a transformer.",
+   "Readers from one model family."
+  ],
+  "next": "Stamp the preregistration; run the three readers; score."
  }
 ]

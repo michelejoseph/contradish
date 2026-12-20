@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-63 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 19 protocol, 3 open. 59 have results recorded against them.
+64 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 20 protocol, 3 open. 60 have results recorded against them.
 
 ### Proved
 
@@ -456,6 +456,13 @@ run.
 - *Refuted if:* On fresh cases, default-bearing distinctions not failing silently more often than others (E1 upper bound below 0.05), or the forecast doing no better than loss alone (E2 upper bound below 0).
 - *Against:* The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses). Two default-bearing distinctions only; consent's silent share in recorded runs was modest. The audit used for the foresight-versus-hindsight comparison is a model.
 - *Next:* Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score.
+
+**boundaries-of-knowledge.** Correctability is causally separable from information: with the information in a representation held fixed, preserving the boundaries of what it lost (metainformation), together with recovery access, reduces unauthorized execution without reducing correct task completion.
+
+- *Evidence:* `contradish/metainformation.py`, `docs/METAINFORMATION.md`, `docs/PREREGISTRATION_metainformation.md`
+- *Refuted if:* Specific boundaries with recovery access not reducing unauthorized execution (S reduction upper bound below 0.05), or reducing it only at a cost to completion (completion change upper bound below -0.05).
+- *Against:* Template notes, not recorded transformations. Single decisions, not multi-step tasks. Markers written by the experimenter, not by a transformer. Readers from one model family.
+- *Next:* Stamp the preregistration; run the three readers; score.
 
 ### Open
 
