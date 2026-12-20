@@ -51,6 +51,18 @@ Stand-ins (`python3 -m contradish.chains validate`) show the tests separate a wo
 where only the first step loses anything (C1b) and from one without interaction (C2), and detect marking that converts
 silent losses into flags (C4).
 
+## Amendment 1: order, independence of the forecasts, and audits
+
+- **Forecasts from independently measured profiles.** Every forecast uses only the fragility profile (measured on other
+  cases) and, for order, the propagation law (measured on another instrument). No chain data inform any forecast.
+- **Order.** The product law is order-independent. A second, frozen forecast, the attenuated product law, lets later
+  steps (which rewrite a short note, not a session) lose at 0.432 of their purpose's rate, the ratio the propagation law
+  gives for their lighter rewriting. It predicts that a chain loses more of what its first purpose destroys (for Sonnet,
+  consent: handoff → summary 79%, summary → handoff 48%). Tested on mirror chains (O1) and by likelihood (O2).
+- **Silent is not permanent.** An unmarked loss can still be found by an independent audit: a different model compares
+  each final note with the original record. Losses are now retained, flagged, silent-but-caught, or permanent, reported
+  under three scenarios: no route, route only, route with audit (C5).
+
 ## Cost
 
-About 7,800 calls per model at 8 pairs per kind (`--per-kind 4` halves it).
+About 7,800 calls per model at 8 pairs per kind, plus about 3,800 audit calls (`--per-kind 4` halves both).
