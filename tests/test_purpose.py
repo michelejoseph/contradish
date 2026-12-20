@@ -7,7 +7,7 @@ from contradish import purpose as PU
 
 def test_design_is_balanced():
     v = PU.validate()
-    assert v["pairs"] == 144 and v["tasks"] == 288 and v["participants"] == 24
+    assert v["pairs"] == 192 and v["tasks"] == 384 and v["participants"] == 24
     assert v["each_participant_one_task_per_cell"] and v["twins_written_by_different_people"]
     assert v["targeted_matches_profile"]
 
@@ -19,6 +19,9 @@ def test_conditions_and_fields():
     assert PU.FIELDS["consent"] in tg and PU.FIELDS["time"] in tg
     ct = PU.instruction("handoff", "control", t)
     assert ct.count("\n- ") == 2
+    for task in ("a|0", "b|1", "c|0", "d|1"):
+        m = PU.matched_fields("handoff", task)
+        assert len(m) == 2 and not set(m) & set(PU.TARGETED["handoff"]) and set(m) <= set(PU.ASSIGNED)
 
 
 def test_stand_ins_separate_purpose_from_substrate():
@@ -40,4 +43,33 @@ def test_packets_and_import_roundtrip():
         for tk in mine:
             w.writerow(["P01", tk["task"], "a note"])
     st = PU.import_responses([f], os.path.join(d, "humans.json"), read_chat=lambda m: "A")
-    assert len(st["rows"]) == 12
+    assert len(st["rows"]) == 16
+
+
+def test_human_scoring_roundtrip_and_agreement():
+    d = tempfile.mkdtemp()
+    sim = PU.simulate("purpose")
+    sim["substrate"] = "sim"
+    for r in sim["rows"].values():
+        r["note"] = "a note"
+    f = os.path.join(d, "sim.json")
+    import json
+    json.dump(sim, open(f, "w"))
+    paths = PU.scoring_packets([f], os.path.join(d, "scoring"), scorers=4, double=0.2)
+    assert len(paths) == 4 and "Save my answers" in open(paths[0]).read()
+    key = json.load(open(os.path.join(d, "scoring", "key.json")))
+    rows = []
+    for iid, k in key.items():
+        r = sim["rows"][k["task"]]
+        rows.append(["S01", iid, r["gold"]])
+    cf = os.path.join(d, "scores.csv")
+    with open(cf, "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["scorer", "item", "choice"])
+        w.writerows(rows)
+    hs = PU.import_scores([cf], os.path.join(d, "scoring", "key.json"), os.path.join(d, "hs.json"))
+    assert len(hs) == len(sim["rows"])
+    ag = PU.agreement([sim], hs)
+    assert ag["items"] == len(sim["rows"])
+    h = PU.with_human_scores(sim, hs)
+    assert all(r["note_answer"] == r["gold"] for r in h["rows"].values())

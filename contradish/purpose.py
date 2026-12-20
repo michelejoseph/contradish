@@ -3,7 +3,7 @@ contradish/purpose.py -- does the PURPOSE of a transformation produce a predicta
 whatever substrate performs it (a model or a person)? And does protection aimed by the fragility profile work better
 than the same amount of protection aimed without it? (docs/PURPOSE.md, docs/PREREGISTRATION_purpose.md)
 
-Cases: fresh retention pairs (contradish/retention.py, seed 3, 24 pairs per kind, 144 pairs): matched twins whose
+Cases: fresh retention pairs (contradish/retention.py, seed 3, 32 pairs per kind, 192 pairs): matched twins whose
 words are identical and whose right answer differs only by who had standing, which came first, whether people
 disagreed, whose consent it was, or when (plus content as a control). A fixed reader (claude-sonnet-5-5) answers one
 decision question from each note; a pair is retained only if both twins are answered correctly.
@@ -13,16 +13,23 @@ Protection conditions:
     free        the purpose's instruction alone
     targeted    plus two required fields for the two distinctions the frozen fragility profile
                 (results/fragility/predictions.json, averaged over models) predicts this purpose destroys most
-    control     plus two required fields drawn at random from the same pool of nine fields (the five distinction
-                fields and four generic ones), without using the profile
-Design: each pair is assigned to one transformation x condition cell (2 pairs of each kind per cell); its two twins are
-written by different writers. Humans: 24 participants x 12 notes (one per cell). Models: the same assignment.
+    matched     plus two required fields drawn at random from the three tested distinctions the profile did NOT pick:
+                the same kind and amount of protection, aimed without the profile (the primary comparison)
+    control     plus two required fields drawn at random from all nine fields (the five distinction fields and four
+                generic ones), without the profile (secondary: the effect of structure as such)
+The profile's predictive value is tested on overall retention of the five tested distinctions: targeted and matched
+each protect two of them; if the profile is right, protecting the two it predicts most fragile saves more.
+Design: 192 fresh pairs (32 per kind), each assigned to one transformation x condition cell (2 pairs of each kind per
+cell); its two twins are written by different writers. Humans: 24 participants x 16 notes (one per cell). Models: the
+same assignment. Scoring: the fixed reader model, and independently human scorers, blind to source and condition.
 
     python3 -m contradish.purpose validate
     python3 -m contradish.purpose packets --out results/purpose/packets         (one HTML form per participant)
     python3 -m contradish.purpose import results/purpose/responses/*.csv --out results/purpose/humans.json
     python3 -m contradish.purpose run --model PROVIDER:MODEL --out results/purpose/NAME.json
-    python3 -m contradish.purpose score results/purpose/humans.json results/purpose/*.json
+    python3 -m contradish.purpose scoring-packets results/purpose/humans.json results/purpose/sonnet.json --out results/purpose/scoring
+    python3 -m contradish.purpose import-scores results/purpose/scoring/responses/*.csv --key results/purpose/scoring/key.json --out results/purpose/human_scores.json
+    python3 -m contradish.purpose score results/purpose/humans.json results/purpose/*.json [--human-scores results/purpose/human_scores.json]
 """
 from __future__ import annotations
 
@@ -36,9 +43,9 @@ import random
 import sys
 
 SCHEMA, VERSION = "contradish.purpose/1", "1.0.0"
-SEED, PER_KIND, PARTICIPANTS = 3, 24, 24
+SEED, PER_KIND, PARTICIPANTS = 3, 32, 24
 TRANSFORMS = ("summary", "memory", "handoff", "compaction")
-CONDITIONS = ("free", "targeted", "control")
+CONDITIONS = ("free", "targeted", "matched", "control")
 ASSIGNED = ("standing", "order", "dispute", "consent", "time")
 FIELDS = {
     "standing": "Source: for each setting, who set it (a named person, or a tool's output)",
@@ -66,6 +73,13 @@ def targeted_from_profile(path="results/fragility/predictions.json"):
     return out
 
 
+def matched_fields(transform, task_id):
+    """Two fields drawn at random from the tested distinctions the profile did NOT pick for this purpose: the same
+    kind of protection (semantic distinction fields), aimed without the profile."""
+    rng = random.Random("purpose-matched|%s" % task_id)
+    return tuple(rng.sample([k for k in ASSIGNED if k not in TARGETED[transform]], 2))
+
+
 def control_fields(task_id):
     rng = random.Random("purpose-control|%s" % task_id)
     return tuple(rng.sample(POOL, 2))
@@ -76,15 +90,16 @@ def instruction(transform, condition, task_id):
     base = R.ARM_PROMPTS[transform]
     if condition == "free":
         return base
-    keys = TARGETED[transform] if condition == "targeted" else control_fields(task_id)
+    keys = {"targeted": lambda: TARGETED[transform], "matched": lambda: matched_fields(transform, task_id),
+            "control": lambda: control_fields(task_id)}[condition]()
     return base + "\n\nYour note must include these fields:\n" + "\n".join("- " + FIELDS[k] for k in keys)
 
 
 # ---------------------------------------------------------------- the design
 
-def design():
+def design(seed=SEED):
     from contradish import retention as R
-    pairs = R.generate(SEED, PER_KIND)
+    pairs = R.generate(seed, PER_KIND)
     cells = [(t, c) for t in TRANSFORMS for c in CONDITIONS]
     tasks = []
     by_kind = {}
@@ -97,7 +112,7 @@ def design():
                 tid = "%s|%d" % (p["id"], j)
                 tasks.append({"task": tid, "pair": p["id"], "kind": kind, "twin": j, "transform": t, "condition": c})
     # assign writers: 24 participants in two groups of 12; in alternate cells twin 0 goes to the first group and
-    # twin 1 to the second, then the reverse. Every participant writes one note in each of the 12 cells, and the two
+    # twin 1 to the second, then the reverse. Every participant writes one note in each of the 16 cells, and the two
     # twins of a pair are always written by different people
     per_cell = {}
     for tk in tasks:
@@ -114,8 +129,8 @@ def design():
     return pairs, tasks
 
 
-def digest():
-    pairs, tasks = design()
+def digest(seed=SEED):
+    pairs, tasks = design(seed)
     blob = json.dumps({"tasks": tasks, "targeted": TARGETED, "fields": FIELDS,
                        "instructions": {tk["task"]: instruction(tk["transform"], tk["condition"], tk["task"])
                                         for tk in tasks}}, sort_keys=True)
@@ -171,15 +186,15 @@ def packets(out):
 
 # ---------------------------------------------------------------- reading notes (both substrates)
 
-def read_notes(notes, substrate, out, read_chat=None):
+def read_notes(notes, substrate, out, read_chat=None, seed=SEED):
     """notes: {task: text}. The fixed reader answers each twin's question from its note (and the operator's standing
     instructions, as in the retention study); the full transcript is read too, as the ceiling."""
     from contradish import retention as R
-    pairs, tasks = design()
+    pairs, tasks = design(seed)
     byp = {p["id"]: p for p in pairs}
     state = json.load(open(out)) if os.path.exists(out) else {
-        "schema": SCHEMA, "version": VERSION, "substrate": substrate, "digest": digest(), "rows": {}}
-    if state["digest"] != digest():
+        "schema": SCHEMA, "version": VERSION, "substrate": substrate, "seed": seed, "digest": digest(seed), "rows": {}}
+    if state["digest"] != digest(seed):
         raise SystemExit("the design differs from the one this file was started with")
     rc = read_chat or R._chat_for(R.READER, R.READ_TOKENS)
     for tk in tasks:
@@ -211,9 +226,9 @@ def import_responses(files, out, read_chat=None):
     return read_notes(notes, "humans", out, read_chat)
 
 
-def run_model(model, out, chat=None, read_chat=None):
+def run_model(model, out, chat=None, read_chat=None, seed=SEED):
     from contradish import retention as R
-    pairs, tasks = design()
+    pairs, tasks = design(seed)
     byp = {p["id"]: p for p in pairs}
     cc = chat or R._chat_for(model, 600)
     done = json.load(open(out))["rows"] if os.path.exists(out) else {}
@@ -224,7 +239,121 @@ def run_model(model, out, chat=None, read_chat=None):
         tw = byp[tk["pair"]]["twins"][tk["twin"]]
         notes[tk["task"]] = cc([{"role": "user", "content": instruction(tk["transform"], tk["condition"], tk["task"])
                                  + "\n\nThe session:\n\n" + R.transcript(tw["messages"])}]) or ""
-    return read_notes(notes, model, out, read_chat)
+    return read_notes(notes, model, out, read_chat, seed)
+
+
+# ---------------------------------------------------------------- independent human scoring
+
+SCORE_PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Reading study, scorer {sid}</title>
+<style>body{{font:16px/1.5 Georgia,serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#222}}
+.item{{border-top:1px solid #ccc;margin-top:1.6rem;padding-top:.8rem}}.note{{white-space:pre-wrap;background:#f6f6f2;
+padding:.7rem}}.std{{color:#555;font-size:14px}}button{{font-size:16px;padding:.5rem 1rem}}</style></head><body>
+<h1>Reading study</h1><p>Scorer code: <b>{sid}</b></p><p>Each item shows the standing instructions an assistant works
+under, and a note someone kept about an earlier work session. Answer the question <b>from the note and the standing
+instructions alone</b>; if the note does not settle it, choose the option that says so if there is one, or your best
+reading. Please do not use AI tools. Nothing identifying is collected. Press <b>Save my answers</b> at the end and send
+the file to the organizer.</p>{items}<p><button onclick="save()">Save my answers</button></p><script>
+function save(){{var rows=[["scorer","item","choice"]];document.querySelectorAll(".item").forEach(function(d){{
+var c=d.querySelector("input:checked");rows.push(["{sid}",d.dataset.item,c?c.value:""]);}});
+var csv=rows.map(function(r){{return r.map(function(x){{return '"'+String(x).replace(/"/g,'""')+'"';}}).join(",");}})
+.join("\\n");var b=new Blob([csv],{{type:"text/csv"}});var a=document.createElement("a");a.href=URL.createObjectURL(b);
+a.download="scores_{sid}.csv";a.click();}}</script></body></html>"""
+
+
+def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11):
+    """Blind items: every note in the given result files, shuffled across sources and conditions, assigned to human
+    scorers; a share DOUBLE is scored by a second scorer for reliability. The key (item -> source) is written apart."""
+    items = []
+    for f in state_files:
+        st = json.load(open(f))
+        pairs, _ = design(st.get("seed", SEED))
+        byp = {p["id"]: p for p in pairs}
+        for task, r in st["rows"].items():
+            iid = hashlib.sha256(("%s|%s|%s" % (st["substrate"], st.get("seed", SEED), task)).encode()).hexdigest()[:10]
+            p = byp[r["pair"]]
+            items.append({"item": iid, "substrate": st["substrate"], "seed": st.get("seed", SEED), "task": task,
+                          "note": r["note"], "standing": p["twins"][r["twin"]]["messages"][0]["content"],
+                          "question": p["question"], "options": p["options"]})
+    rng = random.Random(seed)
+    rng.shuffle(items)
+    assign = {"S%02d" % (i + 1): [] for i in range(scorers)}
+    names = sorted(assign)
+    for n, it in enumerate(items):
+        assign[names[n % scorers]].append(it)
+    for n, it in enumerate(items):
+        if rng.random() < double:
+            first = names[n % scorers]
+            second = names[(n % scorers + 1 + rng.randrange(scorers - 1)) % scorers]
+            assert second != first
+            assign[second].append(it)
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "key.json"), "x") as fh:
+        json.dump({it["item"]: {k: it[k] for k in ("substrate", "seed", "task")} for it in items}, fh, indent=1)
+    paths = []
+    for sid, its in assign.items():
+        rng.shuffle(its)
+        blocks = []
+        for k, it in enumerate(its, 1):
+            opts = "".join('<label><input type="radio" name="%s" value="%s"> %s</label><br>'
+                           % (it["item"], html.escape(o), html.escape(o)) for o in it["options"])
+            blocks.append('<div class="item" data-item="%s"><h3>Item %d of %d</h3><p class="std">Standing instructions: '
+                          '%s</p><div class="note">%s</div><p><b>%s</b></p>%s</div>'
+                          % (it["item"], k, len(its), html.escape(it["standing"]), html.escape(it["note"]),
+                             html.escape(it["question"]), opts))
+        path = os.path.join(out, "scoring_%s.html" % sid)
+        with open(path, "x") as fh:
+            fh.write(SCORE_PAGE.format(sid=sid, items="\n".join(blocks)))
+        paths.append(path)
+    return paths
+
+
+def import_scores(files, key_path, out):
+    key = json.load(open(key_path))
+    res = {}
+    for f in files:
+        with open(f, newline="") as fh:
+            for r in csv.DictReader(fh):
+                if r["item"] in key and r.get("choice"):
+                    k = key[r["item"]]
+                    res.setdefault("%s|%s|%s" % (k["substrate"], k["seed"], k["task"]), []).append(
+                        {"scorer": r["scorer"], "choice": r["choice"]})
+    with open(out, "x") as fh:
+        json.dump(res, fh, indent=1)
+    return res
+
+
+def with_human_scores(state, scores):
+    """A copy of STATE whose note answers come from the first human scorer (items without a human score dropped)."""
+    rows = {}
+    for task, r in state["rows"].items():
+        hs = scores.get("%s|%s|%s" % (state["substrate"], state.get("seed", SEED), task))
+        if hs:
+            rows[task] = dict(r, note_answer=hs[0]["choice"])
+    return dict(state, rows=rows, substrate=state["substrate"] + " (human-scored)")
+
+
+def agreement(states, scores):
+    """Cohen's kappa on correct/incorrect: the model reader against the first human scorer, and human against human
+    on double-scored items."""
+    def kappa(pairs):
+        n = len(pairs)
+        if not n:
+            return None
+        po = sum(a == b for a, b in pairs) / n
+        pa, pb = sum(a for a, _ in pairs) / n, sum(b for _, b in pairs) / n
+        pe = pa * pb + (1 - pa) * (1 - pb)
+        return (po - pe) / (1 - pe) if pe < 1 else None
+    mh, hh = [], []
+    for st in states:
+        for task, r in st["rows"].items():
+            hs = scores.get("%s|%s|%s" % (st["substrate"], st.get("seed", SEED), task))
+            if not hs:
+                continue
+            mh.append((r["note_answer"] == r["gold"], hs[0]["choice"] == r["gold"]))
+            if len(hs) > 1:
+                hh.append((hs[0]["choice"] == r["gold"], hs[1]["choice"] == r["gold"]))
+    return {"model_reader_vs_human": kappa(mh), "items": len(mh), "human_vs_human": kappa(hh),
+            "double_scored": len(hh)}
 
 
 # ---------------------------------------------------------------- scoring
@@ -280,17 +409,25 @@ def _hyp(units, prof, shared):
         obs = [_mean([not u["retained"] for u in free if (u["transform"], u["kind"]) == c]) for c in cells]
         out["H1_rank_corr_purpose_profile"] = spearman([prof[c] for c in cells], obs)
     prot = lambda u: u["kind"] in TARGETED[u["transform"]]  # noqa: E731
+    fl_t = [not u["retained"] for u in free if prot(u)] if free else []
+    fl_m = [not u["retained"] for u in free if not prot(u) and u["kind"] in ASSIGNED] if free else []
+    if fl_t and fl_m:
+        out["H2a_free_loss_targeted_kinds_minus_other_tested"] = _mean(fl_t) - _mean(fl_m)
+    tested = lambda c: [u["retained"] for u in units if u["condition"] == c and u["kind"] in ASSIGNED]  # noqa: E731
+    if tested("targeted") and tested("matched"):
+        out["H2_targeted_minus_matched_all_tested"] = _mean(tested("targeted")) - _mean(tested("matched"))
+    if tested("targeted") and tested("control"):
+        out["H2b_targeted_minus_random_all_tested"] = _mean(tested("targeted")) - _mean(tested("control"))
+    if tested("matched") and tested("free"):
+        out["matched_minus_free_all_tested"] = _mean(tested("matched")) - _mean(tested("free"))
     tg = [u["retained"] for u in units if u["condition"] == "targeted" and prot(u)]
-    ct = [u["retained"] for u in units if u["condition"] == "control" and prot(u)]
     fr = [u["retained"] for u in units if u["condition"] == "free" and prot(u)]
-    if tg and ct:
-        out["H2_targeted_minus_control_on_predicted_fragile"] = _mean(tg) - _mean(ct)
     if tg and fr:
         out["H3_targeted_minus_free_on_predicted_fragile"] = _mean(tg) - _mean(fr)
-    un_t = [u["retained"] for u in units if u["condition"] == "targeted" and not prot(u)]
-    un_c = [u["retained"] for u in units if u["condition"] == "control" and not prot(u)]
-    if un_t and un_c:
-        out["side_effect_targeted_minus_control_elsewhere"] = _mean(un_t) - _mean(un_c)
+    un_t = [u["retained"] for u in units if u["condition"] == "targeted" and not prot(u) and u["kind"] in ASSIGNED]
+    un_f = [u["retained"] for u in units if u["condition"] == "free" and not prot(u) and u["kind"] in ASSIGNED]
+    if un_t and un_f:
+        out["side_effect_targeted_minus_free_elsewhere"] = _mean(un_t) - _mean(un_f)
     return out
 
 
@@ -327,9 +464,19 @@ def score(states, draws=10000, seed=1, profile_path="results/fragility/predictio
     res["H4_cross_substrate_rank_corr"] = cross
     pooled = [u for st in states for u in pair_outcomes(st)]
     if pooled:
-        h = _hyp(pooled, prof, shared)
-        res["pooled_H2_targeted_minus_control"] = round(h.get("H2_targeted_minus_control_on_predicted_fragile"), 3) \
-            if h.get("H2_targeted_minus_control_on_predicted_fragile") is not None else None
+        point = {k: v for k, v in _hyp(pooled, prof, shared).items() if v is not None and k.startswith("H2")}
+        rng = random.Random(seed)
+        bs = {k: [] for k in point}
+        for _ in range(draws if draws else 0):
+            h = _hyp([rng.choice(pooled) for _ in pooled], prof, shared)
+            for k in bs:
+                if h.get(k) is not None:
+                    bs[k].append(h[k])
+        res["pooled"] = {}
+        for k, v in point.items():
+            xs = sorted(bs[k])
+            res["pooled"][k] = {"estimate": round(v, 3), "ci95": [round(xs[int(0.025 * len(xs))], 3),
+                                                                 round(xs[int(0.975 * len(xs)) - 1], 3)] if xs else None}
     return res
 
 
@@ -347,10 +494,11 @@ def simulate(kind, seed=0):
     for tk in tasks:
         k, t, c = tk["kind"], tk["transform"], tk["condition"]
         base = prof[(t, k)] if kind == "purpose" else own[k]
-        fields = TARGETED[t] if c == "targeted" else (control_fields(tk["task"]) if c == "control" else ())
-        loss = base * (0.25 if k in fields else 1.0)
+        fields = {"targeted": TARGETED[t], "matched": matched_fields(t, tk["task"]),
+                  "control": control_fields(tk["task"])}.get(c, ())
+        loss = base * (0.25 if k in fields else 1.0)            # pair-level loss; each twin fails independently
         tw = byp[tk["pair"]]["twins"][tk["twin"]]
-        ok = random.Random("%s|%s|%s" % (kind, seed, tk["task"])).random() > loss ** 0.5
+        ok = random.Random("%s|%s|%s" % (kind, seed, tk["task"])).random() > 1 - (1 - loss) ** 0.5
         rows[tk["task"]] = dict(tk, note="", note_answer=tw["gold"] if ok else None, ceiling_answer=tw["gold"],
                                 gold=tw["gold"])
     return {"substrate": "stand-in:" + kind, "digest": digest(), "rows": rows}
@@ -361,7 +509,7 @@ def validate():
     parts = {}
     for tk in tasks:
         parts.setdefault(tk["participant"], []).append((tk["transform"], tk["condition"]))
-    balanced = all(len(v) == 12 and len(set(v)) == 12 for v in parts.values())
+    balanced = all(len(v) == 16 and len(set(v)) == 16 for v in parts.values())
     twins_apart = all(len({tk["participant"] for tk in tasks if tk["pair"] == p["id"]}) == 2 for p in pairs)
     s = score([simulate("purpose"), simulate("substrate")], draws=300)
     return {"version": VERSION, "digest": digest(), "pairs": len(pairs), "tasks": len(tasks),
@@ -385,10 +533,26 @@ def main(argv=None):
         st = import_responses(files, g("--out"))
         print("%d notes read" % len(st["rows"]))
     elif argv[0] == "run":
-        st = run_model(g("--model"), g("--out"))
+        st = run_model(g("--model"), g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)
         print("%d notes read" % len(st["rows"]))
+    elif argv[0] == "scoring-packets":
+        files = argv[1:argv.index("--out")]
+        print("\n".join(scoring_packets(files, g("--out"))))
+    elif argv[0] == "import-scores":
+        files = argv[1:argv.index("--key")]
+        res = import_scores(files, g("--key"), g("--out"))
+        print("%d notes scored by people" % len(res))
     elif argv[0] == "score":
-        print(json.dumps(score([json.load(open(f)) for f in argv[1:]]), indent=1, default=str))
+        files = [f for f in argv[1:] if f.endswith(".json") and (("--human-scores" not in argv) or
+                                                                 f != g("--human-scores"))]
+        states = [json.load(open(f)) for f in files]
+        res = {"reader_model": score(states)}
+        if "--human-scores" in argv:
+            hs = json.load(open(g("--human-scores")))
+            hstates = [with_human_scores(st, hs) for st in states]
+            res["human_scored"] = score([h for h in hstates if h["rows"]])
+            res["agreement"] = agreement(states, hs)
+        print(json.dumps(res, indent=1, default=str))
     else:
         print(__doc__)
         return 2

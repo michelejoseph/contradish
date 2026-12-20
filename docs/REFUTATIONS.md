@@ -429,12 +429,12 @@ run.
 - *Against:* Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model. System profiles overfit on small data (permission: adding them alone worsened held-out fit). Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts.
 - *Next:* Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm.
 
-**purpose-not-substrate.** The purpose of a transformation produces a predictable pattern of information loss whatever substrate performs it, model or person; and protection aimed by the purpose's fragility profile protects better than the same amount of protection aimed without it.
+**purpose-not-substrate.** The purpose of a transformation produces a predictable pattern of information loss whatever substrate performs it, model or person; and the purpose's fragility profile identifies the most vulnerable distinctions beyond merely protecting relevant ones.
 
 - *Evidence:* `contradish/purpose.py`, `docs/PURPOSE.md`, `docs/PREREGISTRATION_purpose.md`, `results/fragility/predictions.json`
-- *Refuted if:* The frozen purpose profile not predicting human losses (H1 interval including or below 0), or targeted fields protecting no better than control fields pooled across substrates (H2 false).
-- *Against:* Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader. The human sample is small; H2 per substrate is underpowered. Purpose is operationalized as instruction wording for coding-assistant logs.
-- *Next:* Stamp the preregistration; generate packets; recruit 24 participants; run the three models; score.
+- *Refuted if:* The frozen purpose profile not predicting human losses under both model and human scoring (H1), or, pooled, the targeted distinctions not lost more than the other tested distinctions in free writing (H2a false).
+- *Against:* Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader. The protection-value contrast (targeted versus matched semantic fields) is small by construction: about 60% power even with all replicates. Purpose is operationalized as instruction wording for coding-assistant logs; the human sample is small.
+- *Next:* Stamp the preregistration; generate packets; recruit 24 writers and 12 scorers; run three models on seeds 3-6; score both ways.
 
 ### Open
 
