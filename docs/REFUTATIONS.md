@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-62 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 18 protocol, 3 open. 58 have results recorded against them.
+63 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 19 protocol, 3 open. 59 have results recorded against them.
 
 ### Proved
 
@@ -449,6 +449,13 @@ run.
 - *Refuted if:* Agents recovering nearly every error when an independent pathway exists (K1 upper bound below 0.10), and recovering silent errors as readily as visible gaps (K3 not supported).
 - *Against:* In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured. The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound. Claude notes and Claude agents only.
 - *Next:* Stamp the preregistration; run the three agents; score.
+
+**foreseeable-correctability-loss.** The loss of correctability can be forecast before a transformation runs: a lost distinction becomes silent (acted on as fact, closing the route to correction) when its absence has an operational meaning (time limits read as still in force; consent read as given), and the frozen fragility profile with that meaning forecasts silent loss better than the amount of loss alone.
+
+- *Evidence:* `contradish/foresight.py`, `docs/FORESIGHT.md`, `docs/PREREGISTRATION_foresight.md`, `results/foresight/forecast.json`
+- *Refuted if:* On fresh cases, default-bearing distinctions not failing silently more often than others (E1 upper bound below 0.05), or the forecast doing no better than loss alone (E2 upper bound below 0).
+- *Against:* The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses). Two default-bearing distinctions only; consent's silent share in recorded runs was modest. The audit used for the foresight-versus-hindsight comparison is a model.
+- *Next:* Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score.
 
 ### Open
 

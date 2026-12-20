@@ -1015,5 +1015,23 @@
    "Claude notes and Claude agents only."
   ],
   "next": "Stamp the preregistration; run the three agents; score."
+ },
+ {
+  "id": "foreseeable-correctability-loss",
+  "claim": "The loss of correctability can be forecast before a transformation runs: a lost distinction becomes silent (acted on as fact, closing the route to correction) when its absence has an operational meaning (time limits read as still in force; consent read as given), and the frozen fragility profile with that meaning forecasts silent loss better than the amount of loss alone.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/foresight.py",
+   "docs/FORESIGHT.md",
+   "docs/PREREGISTRATION_foresight.md",
+   "results/foresight/forecast.json"
+  ],
+  "refuted_if": "On fresh cases, default-bearing distinctions not failing silently more often than others (E1 upper bound below 0.05), or the forecast doing no better than loss alone (E2 upper bound below 0).",
+  "against": [
+   "The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses).",
+   "Two default-bearing distinctions only; consent's silent share in recorded runs was modest.",
+   "The audit used for the foresight-versus-hindsight comparison is a model."
+  ],
+  "next": "Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score."
  }
 ]

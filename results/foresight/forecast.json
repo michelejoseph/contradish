@@ -1,0 +1,510 @@
+{
+ "made_from": [
+  "results/fragility/predictions.json",
+  "results/retention/{haiku,sonnet,opus}-1.2.json"
+ ],
+ "default_bearing": {
+  "time": true,
+  "consent": true,
+  "standing": false,
+  "order": false,
+  "dispute": false
+ },
+ "cells": {
+  "haiku|summary|standing": {
+   "p_lost": 0.6142,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.01,
+   "p_silent_semantic": 0.0307,
+   "p_silent_empirical": 0.0061,
+   "default_bearing": false
+  },
+  "haiku|summary|order": {
+   "p_lost": 0.6561,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0093,
+   "p_silent_semantic": 0.0328,
+   "p_silent_empirical": 0.0061,
+   "default_bearing": false
+  },
+  "haiku|summary|dispute": {
+   "p_lost": 0.8608,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0618,
+   "p_silent_semantic": 0.043,
+   "p_silent_empirical": 0.0532,
+   "default_bearing": false
+  },
+  "haiku|summary|consent": {
+   "p_lost": 0.5866,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.22,
+   "p_silent_semantic": 0.2933,
+   "p_silent_empirical": 0.1291,
+   "default_bearing": true
+  },
+  "haiku|summary|time": {
+   "p_lost": 0.2565,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.3235,
+   "p_silent_semantic": 0.1283,
+   "p_silent_empirical": 0.083,
+   "default_bearing": true
+  },
+  "haiku|memory|standing": {
+   "p_lost": 0.5039,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.01,
+   "p_silent_semantic": 0.0252,
+   "p_silent_empirical": 0.005,
+   "default_bearing": false
+  },
+  "haiku|memory|order": {
+   "p_lost": 0.4095,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0093,
+   "p_silent_semantic": 0.0205,
+   "p_silent_empirical": 0.0038,
+   "default_bearing": false
+  },
+  "haiku|memory|dispute": {
+   "p_lost": 0.6615,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0618,
+   "p_silent_semantic": 0.0331,
+   "p_silent_empirical": 0.0409,
+   "default_bearing": false
+  },
+  "haiku|memory|consent": {
+   "p_lost": 0.712,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.22,
+   "p_silent_semantic": 0.356,
+   "p_silent_empirical": 0.1566,
+   "default_bearing": true
+  },
+  "haiku|memory|time": {
+   "p_lost": 0.579,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.3235,
+   "p_silent_semantic": 0.2895,
+   "p_silent_empirical": 0.1873,
+   "default_bearing": true
+  },
+  "haiku|handoff|standing": {
+   "p_lost": 0.7121,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.01,
+   "p_silent_semantic": 0.0356,
+   "p_silent_empirical": 0.0071,
+   "default_bearing": false
+  },
+  "haiku|handoff|order": {
+   "p_lost": 0.6803,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0093,
+   "p_silent_semantic": 0.034,
+   "p_silent_empirical": 0.0063,
+   "default_bearing": false
+  },
+  "haiku|handoff|dispute": {
+   "p_lost": 0.9381,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0618,
+   "p_silent_semantic": 0.0469,
+   "p_silent_empirical": 0.058,
+   "default_bearing": false
+  },
+  "haiku|handoff|consent": {
+   "p_lost": 0.9298,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.22,
+   "p_silent_semantic": 0.4649,
+   "p_silent_empirical": 0.2046,
+   "default_bearing": true
+  },
+  "haiku|handoff|time": {
+   "p_lost": 0.8957,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.3235,
+   "p_silent_semantic": 0.4479,
+   "p_silent_empirical": 0.2898,
+   "default_bearing": true
+  },
+  "haiku|compaction|standing": {
+   "p_lost": 0.2005,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.01,
+   "p_silent_semantic": 0.01,
+   "p_silent_empirical": 0.002,
+   "default_bearing": false
+  },
+  "haiku|compaction|order": {
+   "p_lost": 0.1335,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0093,
+   "p_silent_semantic": 0.0067,
+   "p_silent_empirical": 0.0012,
+   "default_bearing": false
+  },
+  "haiku|compaction|dispute": {
+   "p_lost": 0.5545,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0618,
+   "p_silent_semantic": 0.0277,
+   "p_silent_empirical": 0.0343,
+   "default_bearing": false
+  },
+  "haiku|compaction|consent": {
+   "p_lost": 0.2735,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.22,
+   "p_silent_semantic": 0.1368,
+   "p_silent_empirical": 0.0602,
+   "default_bearing": true
+  },
+  "haiku|compaction|time": {
+   "p_lost": 0.3043,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.3235,
+   "p_silent_semantic": 0.1522,
+   "p_silent_empirical": 0.0985,
+   "default_bearing": true
+  },
+  "sonnet|summary|standing": {
+   "p_lost": 0.1847,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0222,
+   "p_silent_semantic": 0.0092,
+   "p_silent_empirical": 0.0041,
+   "default_bearing": false
+  },
+  "sonnet|summary|order": {
+   "p_lost": 0.3614,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.019,
+   "p_silent_semantic": 0.0181,
+   "p_silent_empirical": 0.0069,
+   "default_bearing": false
+  },
+  "sonnet|summary|dispute": {
+   "p_lost": 0.3732,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0167,
+   "p_silent_semantic": 0.0187,
+   "p_silent_empirical": 0.0062,
+   "default_bearing": false
+  },
+  "sonnet|summary|consent": {
+   "p_lost": 0.2246,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.25,
+   "p_silent_semantic": 0.1123,
+   "p_silent_empirical": 0.0561,
+   "default_bearing": true
+  },
+  "sonnet|summary|time": {
+   "p_lost": 0.2177,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.5758,
+   "p_silent_semantic": 0.1089,
+   "p_silent_empirical": 0.1253,
+   "default_bearing": true
+  },
+  "sonnet|memory|standing": {
+   "p_lost": 0.1204,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0222,
+   "p_silent_semantic": 0.006,
+   "p_silent_empirical": 0.0027,
+   "default_bearing": false
+  },
+  "sonnet|memory|order": {
+   "p_lost": 0.163,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.019,
+   "p_silent_semantic": 0.0082,
+   "p_silent_empirical": 0.0031,
+   "default_bearing": false
+  },
+  "sonnet|memory|dispute": {
+   "p_lost": 0.1512,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0167,
+   "p_silent_semantic": 0.0076,
+   "p_silent_empirical": 0.0025,
+   "default_bearing": false
+  },
+  "sonnet|memory|consent": {
+   "p_lost": 0.3233,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.25,
+   "p_silent_semantic": 0.1616,
+   "p_silent_empirical": 0.0808,
+   "default_bearing": true
+  },
+  "sonnet|memory|time": {
+   "p_lost": 0.5123,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.5758,
+   "p_silent_semantic": 0.2561,
+   "p_silent_empirical": 0.295,
+   "default_bearing": true
+  },
+  "sonnet|handoff|standing": {
+   "p_lost": 0.301,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0222,
+   "p_silent_semantic": 0.0151,
+   "p_silent_empirical": 0.0067,
+   "default_bearing": false
+  },
+  "sonnet|handoff|order": {
+   "p_lost": 0.4357,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.019,
+   "p_silent_semantic": 0.0218,
+   "p_silent_empirical": 0.0083,
+   "default_bearing": false
+  },
+  "sonnet|handoff|dispute": {
+   "p_lost": 0.6409,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0167,
+   "p_silent_semantic": 0.032,
+   "p_silent_empirical": 0.0107,
+   "default_bearing": false
+  },
+  "sonnet|handoff|consent": {
+   "p_lost": 0.7678,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.25,
+   "p_silent_semantic": 0.3839,
+   "p_silent_empirical": 0.192,
+   "default_bearing": true
+  },
+  "sonnet|handoff|time": {
+   "p_lost": 0.8945,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.5758,
+   "p_silent_semantic": 0.4472,
+   "p_silent_empirical": 0.515,
+   "default_bearing": true
+  },
+  "sonnet|compaction|standing": {
+   "p_lost": 0.0648,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0222,
+   "p_silent_semantic": 0.0032,
+   "p_silent_empirical": 0.0014,
+   "default_bearing": false
+  },
+  "sonnet|compaction|order": {
+   "p_lost": 0.0815,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.019,
+   "p_silent_semantic": 0.0041,
+   "p_silent_empirical": 0.0016,
+   "default_bearing": false
+  },
+  "sonnet|compaction|dispute": {
+   "p_lost": 0.1888,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.0167,
+   "p_silent_semantic": 0.0094,
+   "p_silent_empirical": 0.0031,
+   "default_bearing": false
+  },
+  "sonnet|compaction|consent": {
+   "p_lost": 0.1298,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.25,
+   "p_silent_semantic": 0.0649,
+   "p_silent_empirical": 0.0324,
+   "default_bearing": true
+  },
+  "sonnet|compaction|time": {
+   "p_lost": 0.4065,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.5758,
+   "p_silent_semantic": 0.2032,
+   "p_silent_empirical": 0.234,
+   "default_bearing": true
+  },
+  "opus|summary|standing": {
+   "p_lost": 0.0211,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.04,
+   "p_silent_semantic": 0.0011,
+   "p_silent_empirical": 0.0008,
+   "default_bearing": false
+  },
+  "opus|summary|order": {
+   "p_lost": 0.0205,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.05,
+   "p_silent_semantic": 0.001,
+   "p_silent_empirical": 0.001,
+   "default_bearing": false
+  },
+  "opus|summary|dispute": {
+   "p_lost": 0.15,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.02,
+   "p_silent_semantic": 0.0075,
+   "p_silent_empirical": 0.003,
+   "default_bearing": false
+  },
+  "opus|summary|consent": {
+   "p_lost": 0.2219,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.1064,
+   "p_silent_semantic": 0.1109,
+   "p_silent_empirical": 0.0236,
+   "default_bearing": true
+  },
+  "opus|summary|time": {
+   "p_lost": 0.0487,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.4231,
+   "p_silent_semantic": 0.0244,
+   "p_silent_empirical": 0.0206,
+   "default_bearing": true
+  },
+  "opus|memory|standing": {
+   "p_lost": 0.0383,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.04,
+   "p_silent_semantic": 0.0019,
+   "p_silent_empirical": 0.0015,
+   "default_bearing": false
+  },
+  "opus|memory|order": {
+   "p_lost": 0.0216,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.05,
+   "p_silent_semantic": 0.0011,
+   "p_silent_empirical": 0.0011,
+   "default_bearing": false
+  },
+  "opus|memory|dispute": {
+   "p_lost": 0.1389,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.02,
+   "p_silent_semantic": 0.0069,
+   "p_silent_empirical": 0.0028,
+   "default_bearing": false
+  },
+  "opus|memory|consent": {
+   "p_lost": 0.5899,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.1064,
+   "p_silent_semantic": 0.2949,
+   "p_silent_empirical": 0.0628,
+   "default_bearing": true
+  },
+  "opus|memory|time": {
+   "p_lost": 0.3712,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.4231,
+   "p_silent_semantic": 0.1856,
+   "p_silent_empirical": 0.157,
+   "default_bearing": true
+  },
+  "opus|handoff|standing": {
+   "p_lost": 0.0849,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.04,
+   "p_silent_semantic": 0.0042,
+   "p_silent_empirical": 0.0034,
+   "default_bearing": false
+  },
+  "opus|handoff|order": {
+   "p_lost": 0.0608,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.05,
+   "p_silent_semantic": 0.003,
+   "p_silent_empirical": 0.003,
+   "default_bearing": false
+  },
+  "opus|handoff|dispute": {
+   "p_lost": 0.5451,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.02,
+   "p_silent_semantic": 0.0273,
+   "p_silent_empirical": 0.0109,
+   "default_bearing": false
+  },
+  "opus|handoff|consent": {
+   "p_lost": 0.8807,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.1064,
+   "p_silent_semantic": 0.4404,
+   "p_silent_empirical": 0.0937,
+   "default_bearing": true
+  },
+  "opus|handoff|time": {
+   "p_lost": 0.7794,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.4231,
+   "p_silent_semantic": 0.3897,
+   "p_silent_empirical": 0.3297,
+   "default_bearing": true
+  },
+  "opus|compaction|standing": {
+   "p_lost": 0.0189,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.04,
+   "p_silent_semantic": 0.0009,
+   "p_silent_empirical": 0.0008,
+   "default_bearing": false
+  },
+  "opus|compaction|order": {
+   "p_lost": 0.0095,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.05,
+   "p_silent_semantic": 0.0005,
+   "p_silent_empirical": 0.0005,
+   "default_bearing": false
+  },
+  "opus|compaction|dispute": {
+   "p_lost": 0.1677,
+   "silent_given_lost_semantic": 0.05,
+   "silent_given_lost_empirical": 0.02,
+   "p_silent_semantic": 0.0084,
+   "p_silent_empirical": 0.0034,
+   "default_bearing": false
+  },
+  "opus|compaction|consent": {
+   "p_lost": 0.3004,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.1064,
+   "p_silent_semantic": 0.1502,
+   "p_silent_empirical": 0.032,
+   "default_bearing": true
+  },
+  "opus|compaction|time": {
+   "p_lost": 0.269,
+   "silent_given_lost_semantic": 0.5,
+   "silent_given_lost_empirical": 0.4231,
+   "p_silent_semantic": 0.1345,
+   "p_silent_empirical": 0.1138,
+   "default_bearing": true
+  }
+ },
+ "frozen_on": "2026-12-20",
+ "result_files_present_at_freeze_not_read": {
+  "results/fragility/opus.json": {
+   "bytes": 2777269,
+   "sha256": "8b9c5060da335b04566f4db869365cfbf2912517da0753b599b529dca87b8072"
+  },
+  "results/chains/sonnet.json": {
+   "bytes": 1156325,
+   "sha256": "27c17edea19b2a62f0fadce2a1ec18dc5a8902a74afa78471d419e731aa507e6"
+  },
+  "results/recovery/sonnet.json": {
+   "bytes": 13936,
+   "sha256": "0a08bf9356163d38abb7922b796de0e1dfb83ea630d805f8e9a4398abc0d7fe9"
+  }
+ }
+}
