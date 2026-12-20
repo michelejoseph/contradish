@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-50 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 12 protocol, 2 open. 46 have results recorded against them.
+51 claims: 11 proved, 10 measured, 8 modeled, 7 argued, 13 protocol, 2 open. 47 have results recorded against them.
 
 ### Proved
 
@@ -372,6 +372,13 @@ run.
 - *Refuted if:* Stack Exchange communities losing activity without slowing down or path dependence (EW1 and EW3 both false), or early-warning trends not separating communities that collapse (EW2 AUC interval including 0.5) when testable.
 - *Against:* Known mathematics (fold bifurcations, critical slowing down, Scheffer et al.); the contribution is the application to knowledge generation and the stock-blindness result. Proved only in a model; whether communities have recovery thresholds is untested. Per-site early-warning trends are noisy even in simulation; Stack Exchange had other shocks in 2023 (moderator strike, policy changes).
 - *Next:* Freeze the preregistration; obtain the latest Stack Exchange dump; reduce every eligible site with from-dump; score.
+
+**resilience-decoupling.** Intellectual resilience (absorbing the genuinely new, recovering when the world changes, staying independent of other minds) can be measured apart from capability, and can decline across model generations while capability rises: intelligence can approach a critical transition in its capacity for future development while its present capabilities improve.
+
+- *Evidence:* `contradish/resilience.py`, `docs/RESILIENCE.md`, `docs/PREREGISTRATION_resilience.md`, `formal/early_warning.py`
+- *Refuted if:* Across a preregistered roster with capability rising (RS0), every resilience indicator holding or rising with release (RS1 false).
+- *Against:* Holds in the model (formal/early_warning.py W4); one snapshot of homogenization exists (three Claude models count as 1.9-2.6 of 3, docs/DIVERSITY.md); no trend across generations has been measured. In-context adaptation is not training-time plasticity. Small panels, and release date confounded with vendor.
+- *Next:* Write and stamp the roster with the preregistration; run every roster model; score.
 
 ### Open
 

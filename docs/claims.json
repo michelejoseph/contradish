@@ -787,5 +787,23 @@
    "Per-site early-warning trends are noisy even in simulation; Stack Exchange had other shocks in 2023 (moderator strike, policy changes)."
   ],
   "next": "Freeze the preregistration; obtain the latest Stack Exchange dump; reduce every eligible site with from-dump; score."
+ },
+ {
+  "id": "resilience-decoupling",
+  "claim": "Intellectual resilience (absorbing the genuinely new, recovering when the world changes, staying independent of other minds) can be measured apart from capability, and can decline across model generations while capability rises: intelligence can approach a critical transition in its capacity for future development while its present capabilities improve.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/resilience.py",
+   "docs/RESILIENCE.md",
+   "docs/PREREGISTRATION_resilience.md",
+   "formal/early_warning.py"
+  ],
+  "refuted_if": "Across a preregistered roster with capability rising (RS0), every resilience indicator holding or rising with release (RS1 false).",
+  "against": [
+   "Holds in the model (formal/early_warning.py W4); one snapshot of homogenization exists (three Claude models count as 1.9-2.6 of 3, docs/DIVERSITY.md); no trend across generations has been measured.",
+   "In-context adaptation is not training-time plasticity.",
+   "Small panels, and release date confounded with vendor."
+  ],
+  "next": "Write and stamp the roster with the preregistration; run every roster model; score."
  }
 ]
