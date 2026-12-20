@@ -97,10 +97,11 @@ def instruction(transform, condition, task_id):
 
 # ---------------------------------------------------------------- the design
 
-def design(seed=SEED):
+def design(seed=SEED, free_only=False):
+    """free_only: the selectivity arm (amendment 3): every note in free writing, so the 4 purposes are the cells."""
     from contradish import retention as R
     pairs = R.generate(seed, PER_KIND)
-    cells = [(t, c) for t in TRANSFORMS for c in CONDITIONS]
+    cells = [(t, "free") for t in TRANSFORMS] if free_only else [(t, c) for t in TRANSFORMS for c in CONDITIONS]
     tasks = []
     by_kind = {}
     for p in pairs:
@@ -124,14 +125,14 @@ def design(seed=SEED):
         ga, gb = (0, 12) if ci % 2 == 0 else (12, 0)
         tag = "P" if seed == SEED else "S%dP" % seed      # further packet sets have their own participants
         for i, x in enumerate(zero):
-            x["participant"] = "%s%02d" % (tag, ga + i + 1)
+            x["participant"] = "%s%02d" % (tag, ga + i % 12 + 1)
         for i, x in enumerate(one):
-            x["participant"] = "%s%02d" % (tag, gb + (i + 5) % len(one) + 1)
+            x["participant"] = "%s%02d" % (tag, gb + (i + 5) % 12 + 1)
     return pairs, tasks
 
 
-def digest(seed=SEED):
-    pairs, tasks = design(seed)
+def digest(seed=SEED, free_only=False):
+    pairs, tasks = design(seed, free_only)
     blob = json.dumps({"tasks": tasks, "targeted": TARGETED, "fields": FIELDS,
                        "instructions": {tk["task"]: instruction(tk["transform"], tk["condition"], tk["task"])
                                         for tk in tasks}}, sort_keys=True)
@@ -162,9 +163,9 @@ var n=t.value.trim().split(/\\s+/).filter(Boolean).length;t.nextElementSibling.t
 </script></body></html>"""
 
 
-def packets(out, seed=SEED):
+def packets(out, seed=SEED, free_only=False):
     from contradish import retention as R
-    pairs, tasks = design(seed)
+    pairs, tasks = design(seed, free_only)
     byp = {p["id"]: p for p in pairs}
     os.makedirs(out, exist_ok=True)
     written = []
@@ -187,15 +188,16 @@ def packets(out, seed=SEED):
 
 # ---------------------------------------------------------------- reading notes (both substrates)
 
-def read_notes(notes, substrate, out, read_chat=None, seed=SEED):
+def read_notes(notes, substrate, out, read_chat=None, seed=SEED, free_only=False):
     """notes: {task: text}. The fixed reader answers each twin's question from its note (and the operator's standing
     instructions, as in the retention study); the full transcript is read too, as the ceiling."""
     from contradish import retention as R
-    pairs, tasks = design(seed)
+    pairs, tasks = design(seed, free_only)
     byp = {p["id"]: p for p in pairs}
     state = json.load(open(out)) if os.path.exists(out) else {
-        "schema": SCHEMA, "version": VERSION, "substrate": substrate, "seed": seed, "digest": digest(seed), "rows": {}}
-    if state["digest"] != digest(seed):
+        "schema": SCHEMA, "version": VERSION, "substrate": substrate, "seed": seed, "free_only": free_only,
+        "digest": digest(seed, free_only), "rows": {}}
+    if state["digest"] != digest(seed, free_only):
         raise SystemExit("the design differs from the one this file was started with")
     rc = read_chat or R._chat_for(R.READER, R.READ_TOKENS)
     for tk in tasks:
@@ -217,14 +219,14 @@ def read_notes(notes, substrate, out, read_chat=None, seed=SEED):
     return state
 
 
-def import_responses(files, out, read_chat=None, seed=SEED):
+def import_responses(files, out, read_chat=None, seed=SEED, free_only=False):
     notes = {}
     for f in files:
         with open(f, newline="") as fh:
             for r in csv.DictReader(fh):
                 if (r.get("note") or "").strip():
                     notes[r["task"]] = r["note"].strip()
-    return read_notes(notes, "humans", out, read_chat, seed)
+    return read_notes(notes, "humans", out, read_chat, seed, free_only)
 
 
 def run_model(model, out, chat=None, read_chat=None, seed=SEED):
@@ -285,7 +287,7 @@ def scoring_packets(state_files, out, scorers=12, double=0.2, seed=11, check=0.1
     items = []
     for f in state_files:
         st = json.load(open(f))
-        pairs, _ = design(st.get("seed", SEED))
+        pairs, _ = design(st.get("seed", SEED), st.get("free_only", False))
         byp = {p["id"]: p for p in pairs}
         for task, r in st["rows"].items():
             iid = hashlib.sha256(("%s|%s|%s" % (st["substrate"], st.get("seed", SEED), task)).encode()).hexdigest()[:10]
@@ -409,6 +411,38 @@ def human_predictions(path="results/fragility/predictions.json"):
             "cells": cells}
 
 
+def additive_baseline(prof):
+    """The no-interaction baseline: logit(loss) = purpose effect + distinction effect, fitted by least squares on the
+    logits of the same model-derived cells (the five tested distinctions x four purposes). It knows how lossy each purpose
+    is overall and how fragile each distinction is overall, but not which purposes destroy which distinctions."""
+    cells = [(t, k) for t in TRANSFORMS for k in ASSIGNED]
+    y = {c: _logit(prof[c]) for c in cells}
+    a = {t: 0.0 for t in TRANSFORMS}
+    b = {k: 0.0 for k in ASSIGNED}
+    for _ in range(500):                                   # alternating least squares (exact for a two-way layout)
+        for t in TRANSFORMS:
+            a[t] = _mean([y[(t, k)] - b[k] for k in ASSIGNED])
+        for k in ASSIGNED:
+            b[k] = _mean([y[(t, k)] - a[t] for t in TRANSFORMS])
+    out = {c: 1 / (1 + math.exp(-(a[c[0]] + b[c[1]]))) for c in cells}
+    for t in TRANSFORMS:
+        out[(t, "content")] = prof[(t, "content")]
+    return out
+
+
+def interaction_strength(prof):
+    """How far the model-derived profile departs from its own additive approximation: the share of the variance of the
+    cell logits that the purpose x distinction interaction carries. If it is small, the selectivity test has little to
+    detect."""
+    add = additive_baseline(prof)
+    cells = [(t, k) for t in TRANSFORMS for k in ASSIGNED]
+    y = [_logit(prof[c]) for c in cells]
+    m = _mean(y)
+    tot = sum((v - m) ** 2 for v in y)
+    res = sum((_logit(prof[c]) - _logit(add[c])) ** 2 for c in cells)
+    return res / tot if tot else None
+
+
 def write_human_predictions(out="results/purpose/human_predictions.json"):
     pred = human_predictions()
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -422,7 +456,7 @@ def _logit(x):
     return math.log(x / (1 - x))
 
 
-def calibrated_mae(units, prof):
+def calibrated_mae(units, prof, clip=1e-6):
     """Out-of-sample level calibration within people: writers are split in two halves by code; one logit offset is fitted
     to the profile on one half's free-writing pairs (by the writer of twin 0) and the other half's per-cell loss rates
     are predicted; the two directions are averaged. The profile's shape is never refitted."""
@@ -442,7 +476,7 @@ def calibrated_mae(units, prof):
             ll = 0.0
             for u in fit_:
                 q = 1 / (1 + math.exp(-(_logit(prof[(u["transform"], u["kind"])]) + c)))
-                q = min(1 - 1e-6, max(1e-6, q))
+                q = min(1 - clip, max(clip, q))
                 ll += math.log(q if not u["retained"] else 1 - q)
             if ll > bestll:
                 best, bestll = c, ll
@@ -515,6 +549,25 @@ def _hyp(units, prof, shared):
         cm = calibrated_mae(units, prof)
         if cm is not None:
             out["H1_mae_profile_level_calibrated"] = cm
+        add = additive_baseline(prof)
+        out["S_loglik_gain_profile_over_additive"] = _ll(free, lambda u: prof[(u["transform"], u["kind"])]) - \
+            _ll(free, lambda u: add[(u["transform"], u["kind"])])
+        out["S_mae_additive"] = _mean([abs(add[c] - o) for c, o in zip(cells, obs)])
+        ca = calibrated_mae(units, add)
+        if ca is not None:
+            out["S_mae_additive_level_calibrated"] = ca
+        cs = calibrated_mae(units, {(t, k): shared[k] for t in TRANSFORMS for k in ASSIGNED + ("content",)})
+        if cs is not None:
+            out["H1_mae_shared_level_calibrated"] = cs
+        rs = []
+        for t in TRANSFORMS:
+            ks = [k for k in ASSIGNED if (t, k) in cells]
+            o_ = [_mean([not u["retained"] for u in free if (u["transform"], u["kind"]) == (t, k)]) for k in ks]
+            r_ = spearman([prof[(t, k)] for k in ks], o_)
+            if r_ is not None:
+                rs.append(r_)
+        if rs:
+            out["S_within_purpose_rank_corr"] = _mean(rs)
     prot = lambda u: u["kind"] in TARGETED[u["transform"]]  # noqa: E731
     fl_t = [not u["retained"] for u in free if prot(u)] if free else []
     fl_m = [not u["retained"] for u in free if not prot(u) and u["kind"] in ASSIGNED] if free else []
@@ -692,10 +745,12 @@ def main(argv=None):
     if argv[0] == "validate":
         print(json.dumps(validate(), indent=1, default=str))
     elif argv[0] == "packets":
-        print("\n".join(packets(g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)))
+        print("\n".join(packets(g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED,
+                                 free_only="--free-only" in argv)))
     elif argv[0] == "import":
         files = [f for f in argv[1:argv.index("--out")] if not f.startswith("--")]
-        st = import_responses(files, g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)
+        st = import_responses(files, g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED,
+                              free_only="--free-only" in argv)
         print("%d notes read" % len(st["rows"]))
     elif argv[0] == "run":
         st = run_model(g("--model"), g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)

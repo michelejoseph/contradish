@@ -84,6 +84,13 @@ for each purpose and distinction, derived only from models, with the range acros
 It is scored three ways: ranking (H1), absolute error, and error after a single level offset fitted on half the writers
 and tested on the other half (amendment 2, section 4).
 
+**Lossiness or selectivity?** The predictions carry a strong purpose effect: handoffs lose more of almost everything. A
+success could therefore show only that some purposes are lossier and some distinctions harder overall. Every test is
+also run against an additive baseline that knows both of those things, from the same models, but not their interaction
+(amendment 3). Selective destruction is claimed only if the profile ranks distinctions correctly *within* each purpose and
+beats the additive baseline. The interaction is 19.5% of the profile's variance, so this test needs data: a free-writing
+arm of up to 96 further writers is added for it.
+
 ## Practical stakes
 
 If purpose decides what is destroyed, protection belongs in the transformation, not the system: a handoff template with
