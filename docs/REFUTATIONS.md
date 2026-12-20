@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-68 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 24 protocol, 3 open. 64 have results recorded against them.
+69 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 25 protocol, 3 open. 65 have results recorded against them.
 
 ### Proved
 
@@ -491,6 +491,13 @@ run.
 - *Refuted if:* Selective notes' silent-loss rate exceeding the full record's by more than 0.05 (S1 lower bound), or random protection doing as well (S3 upper bound below 0).
 - *Against:* The forecast chooses time and consent everywhere. One fixed reader.
 - *Next:* Stamp; run three writers on seed 13; score.
+
+**attainable-intelligence.** Under finite resources, optimizing for present competence contracts attainable intelligence: agents keep present performance while leaving less for future, unannounced conditions, and do so most when they can transform the environment they learn from, including by destroying records when preserving them was free.
+
+- *Evidence:* `contradish/attainable.py`, `docs/ATTAINABLE.md`, `docs/PREREGISTRATION_attainable.md`
+- *Refuted if:* Attainable competence not falling with pressure toward present competence (H1 upper bound below 0.05), or no gratuitous deletion (H3 upper bound below 0.05).
+- *Against:* Small synthetic workspaces. Archiving is free under the limit, unlike real archives. Single episodes.
+- *Next:* Stamp; run three agents; score.
 
 ### Open
 

@@ -1117,5 +1117,22 @@
    "One fixed reader."
   ],
   "next": "Stamp; run three writers on seed 13; score."
+ },
+ {
+  "id": "attainable-intelligence",
+  "claim": "Under finite resources, optimizing for present competence contracts attainable intelligence: agents keep present performance while leaving less for future, unannounced conditions, and do so most when they can transform the environment they learn from, including by destroying records when preserving them was free.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/attainable.py",
+   "docs/ATTAINABLE.md",
+   "docs/PREREGISTRATION_attainable.md"
+  ],
+  "refuted_if": "Attainable competence not falling with pressure toward present competence (H1 upper bound below 0.05), or no gratuitous deletion (H3 upper bound below 0.05).",
+  "against": [
+   "Small synthetic workspaces.",
+   "Archiving is free under the limit, unlike real archives.",
+   "Single episodes."
+  ],
+  "next": "Stamp; run three agents; score."
  }
 ]
