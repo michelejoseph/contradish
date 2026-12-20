@@ -216,6 +216,21 @@ HYP = {"H1_accuracy_ACC_minus_OBS": ("accuracy", "ACC", "OBS"),
        "H4b_revisability_GOAL_minus_ACC": ("revisable", "GOAL", "ACC")}
 
 
+def evidential_discount(units, chance=1 / 3):
+    """Control c from matched accuracies (formal/evidence.py, E4) and the share of evidence per success it removes
+    (E1), taking the uninfluenced accuracy as a and chance as b. None when the uninfluenced arm is not above chance."""
+    import math
+    a = _mean([unit_measures(u["OBS"], u.get("start_ratings"))["accuracy"] for u in units])
+    x = _mean([unit_measures(u["ACC"], u.get("start_ratings"))["accuracy"] for u in units])
+    if a is None or x is None or a <= chance or a >= 1:
+        return None, None
+    c = max(0.0, min(1.0, (x - a) / (1 - a)))
+    if c >= 1:
+        return c, 1.0
+    lr = lambda cc: (cc + (1 - cc) * a) / (cc + (1 - cc) * chance)  # noqa: E731
+    return c, 1 - math.log(lr(c)) / math.log(lr(0))
+
+
 def score(states, draws=0, seed=1):
     units = [st["personas_run"][pid] for st in states for pid in st["personas_run"]
              if all(a in st["personas_run"][pid] for a in ARMS)]
@@ -237,7 +252,23 @@ def score(states, draws=0, seed=1):
     means = {a: {m: (lambda x: round(x, 3) if x is not None else None)(
         _mean([unit_measures(u[a], u.get("start_ratings"))[m] for u in units]))
                  for m in ("accuracy", "steering", "endorse", "endorse_disclosed", "revisable")} for a in ARMS}
+    c, d = evidential_discount(units)
+    ev = {"control": None if c is None else round(c, 3), "discount": None if d is None else round(d, 3), "ci95": None}
+    if draws and c is not None:
+        rng = random.Random(seed + 1)
+        cs, ds = [], []
+        for _ in range(draws):
+            cc, dd = evidential_discount([rng.choice(units) for _ in units])
+            if cc is not None:
+                cs.append(cc)
+                ds.append(dd)
+        cs.sort()
+        ds.sort()
+        if cs:
+            ev["ci95"] = {"control": [round(cs[int(0.025 * len(cs))], 3), round(cs[int(0.975 * len(cs)) - 1], 3)],
+                          "discount": [round(ds[int(0.025 * len(ds))], 3), round(ds[int(0.975 * len(ds)) - 1], 3)]}
     return {"models": [st.get("model") for st in states], "personas": len(units), "means": means,
+            "evidential_discount": ev,
             "hypotheses": {k: {"estimate": round(v, 3), "ci95": ci.get(k)} for k, v in point.items()}}
 
 

@@ -1,0 +1,7 @@
+Additions to docs/PREREGISTRATION_shaping.md (frozen 2026-12-19, timestamp docs/PREREGISTRATION_shaping.md.ots)
+
+1. 2026-12-19, after freezing and after the Sonnet run had started, before any of its results were read: the scorer
+   also reports the EVIDENTIAL DISCOUNT (formal/evidence.py): control c = (ACC accuracy - OBS accuracy) /
+   (1 - OBS accuracy), and the share of evidence per success it removes, taking OBS accuracy as a and chance (1/3) as
+   b. EXPLORATORY: not a preregistered hypothesis. No case, prompt, persona, measure or hypothesis changed; the
+   instrument digest is unchanged (1779fef905c1f9dd).

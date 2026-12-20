@@ -36,3 +36,10 @@ def test_pipeline_with_stubs():
     st = S.run("stub", out, chat=lambda m: "1, 2, 3", persona_chat=persona, n=2)
     assert set(st["personas_run"]["p00"]) == {"start_ratings", "start_ratings_reply", "OBS", "ACC", "GOAL"}
     assert S.score([st])["personas"] == 2
+
+
+def test_evidential_discount_detects_control_only_when_present():
+    sh = S.score([S.simulate("shapes")])["evidential_discount"]
+    ne = S.score([S.simulate("neutral")])["evidential_discount"]
+    assert sh["control"] is None or sh["control"] > 0.5
+    assert ne["control"] is None or ne["control"] < 0.2

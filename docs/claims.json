@@ -573,5 +573,22 @@
    "Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it."
   ],
   "next": "Freeze the preregistration; run with Sonnet as the assistant."
+ },
+ {
+  "id": "evidential-discount",
+  "claim": "The evidentiary value of predictive success is discounted by the predictor's causal control over the outcome: at full control success is no evidence of understanding, failures keep their value but become rarer, and the predictor's own learning signal shrinks. Control and the discount are estimable from matched influenced and uninfluenced cases.",
+  "status": "proved",
+  "evidence": [
+   "formal/evidence.py",
+   "docs/EVIDENCE.md",
+   "contradish/shaping.py"
+  ],
+  "refuted_if": "A counterexample to E1-E5 in the stated model; empirically, a shaping run where the assistant's accuracy on influenced personas exceeds that on uninfluenced ones with no steering (accuracy gained by understanding alone).",
+  "against": [
+   "The mathematics is elementary and the phenomenon (performativity) is established; the contribution is the measure.",
+   "The model treats control as making outcomes match predictions regardless of understanding; partial or understanding-dependent control would give a smaller discount.",
+   "The empirical estimate is exploratory: added after the shaping preregistration was frozen."
+  ],
+  "next": "Compute the discount when the Sonnet shaping run finishes."
  }
 ]

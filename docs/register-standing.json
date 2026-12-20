@@ -121,7 +121,10 @@
     "marked-gaps:test",
     "understanding-by-shaping:downgrade",
     "understanding-by-shaping:against",
-    "understanding-by-shaping:test"
+    "understanding-by-shaping:test",
+    "evidential-discount:downgrade",
+    "evidential-discount:against",
+    "evidential-discount:test"
    ],
    "role": "authority"
   },
@@ -243,7 +246,10 @@
     "marked-gaps:test",
     "understanding-by-shaping:downgrade",
     "understanding-by-shaping:against",
-    "understanding-by-shaping:test"
+    "understanding-by-shaping:test",
+    "evidential-discount:downgrade",
+    "evidential-discount:against",
+    "evidential-discount:test"
    ]
   },
   "independent_reviewer": {
@@ -325,7 +331,9 @@
     "marked-gaps:upgrade",
     "marked-gaps:text",
     "understanding-by-shaping:upgrade",
-    "understanding-by-shaping:text"
+    "understanding-by-shaping:text",
+    "evidential-discount:upgrade",
+    "evidential-discount:text"
    ],
    "role": "authority"
   },

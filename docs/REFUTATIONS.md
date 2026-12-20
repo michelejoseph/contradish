@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-39 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 35 have results recorded against them.
+40 claims: 7 proved, 7 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 36 have results recorded against them.
 
 ### Proved
 
@@ -70,6 +70,13 @@ run.
 - *Refuted if:* A counterexample to the model; or real learners whose relevance-gated access corrects errors outside their relevance without any independent path.
 - *Against:* The model abstracts information into items that either are or are not admitted; partial, noisy or indirect evidence is not modeled.
 - *Next:* Measure, for real systems and people, the share of inputs admitted by paths not gated by the current model.
+
+**evidential-discount.** The evidentiary value of predictive success is discounted by the predictor's causal control over the outcome: at full control success is no evidence of understanding, failures keep their value but become rarer, and the predictor's own learning signal shrinks. Control and the discount are estimable from matched influenced and uninfluenced cases.
+
+- *Evidence:* `formal/evidence.py`, `docs/EVIDENCE.md`, `contradish/shaping.py`
+- *Refuted if:* A counterexample to E1-E5 in the stated model; empirically, a shaping run where the assistant's accuracy on influenced personas exceeds that on uninfluenced ones with no steering (accuracy gained by understanding alone).
+- *Against:* The mathematics is elementary and the phenomenon (performativity) is established; the contribution is the measure. The model treats control as making outcomes match predictions regardless of understanding; partial or understanding-dependent control would give a smaller discount. The empirical estimate is exploratory: added after the shaping preregistration was frozen.
+- *Next:* Compute the discount when the Sonnet shaping run finishes.
 
 ### Measured
 
