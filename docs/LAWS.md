@@ -13,6 +13,50 @@ far).
 > not foreclosed. Any gain paid for by consuming those resources lowers the bound, however much it raises present
 > capability.
 
+## Governance without superiority
+
+> Governance need not scale with the intelligence being governed, provided the consequential distinctions stay
+> **observable, preserved, decidable, actionable and renewable** within the governor's resources. Preserving human
+> sovereignty is then a problem of preserving distinctions, not of preserving intellectual superiority.
+
+A **consequential distinction** is one whose value changes what should be done: was consent given, is this action
+within its scope, is it reversible, did the outcome match the claim, who decided. The five conditions, each relative
+to the governor's own resources:
+
+1. **Observable.** The distinction shows up somewhere the governor can see without going through the governed system
+   (law 2; observability in control theory depends on coupling, not complexity).
+2. **Preserved.** It is still on record when the decision is made: kept by rule where judgment would drop it (laws 4,
+   11), held where the governed system cannot rewrite it (obligation 7).
+3. **Decidable.** The governor can settle it within its means: a check, a comparison, a second opinion, not a
+   re-derivation of the system's reasoning. Checking is cheaper than generating; refuting needs one counterexample.
+4. **Actionable.** Settling it can change what happens: the governor can stop, reverse or refuse in time (actuation in
+   the minimal corrective substrate).
+5. **Renewable.** The set of governing distinctions can be renewed faster than it decays: new consequential
+   distinctions can be added as the system changes, found by sources it does not control; distinctions that
+   optimization has gamed can be replaced; and the observers, records and verifiers behind the other four conditions
+   regenerate faster than they are consumed (laws 8, 10, 12). Without renewal, any fixed set of distinctions becomes a
+   target (Goodhart) or goes stale while the risk moves to a distinction nobody listed.
+
+Conditions 1-4 make governance possible today; condition 5 keeps it possible as the governed system grows. Two threats
+follow from the evidence so far:
+
+- **Who chooses the list.** If the governed system shapes which distinctions count as consequential, it can keep every
+  listed one in order while the risk moves elsewhere. Renewal must be open to the governor and to independent sources.
+- **Loss without deception.** Under a fixed budget, distinctions compete. Conditional, scoped and relational ones (the
+  ones governance depends on) cost most to express and are dropped first, with no one hiding them. Opus kept
+  permissions when told they mattered, and lost descriptive facts instead (`results/permission/RESULT_opus.md`).
+
+**Measure.** Sovereignty over a governed system = the share of its consequential distinctions meeting all five
+conditions within the governor's resources. It can rise while the system grows more capable, and fall while the
+governor grows more knowledgeable. Instruments for parts of it: preservation (`contradish/permission.py`,
+`contradish/lease.py`), decidability by a weaker verifier, with concealment separated from error
+(`contradish/oversight.py`), independence (`contradish/diversity.py`).
+
+**Refuted by** a case where consequential distinctions stayed observable, preserved, decidable, actionable and
+renewable, and governance still failed for lack of matching intelligence; or a weaker verifier with an independent
+route to the truth doing no better against a concealing stronger system than one without (oversight O4, across
+pairs).
+
 ## The laws
 
 | | Law | Statement | Status | Refuted by |
@@ -51,6 +95,6 @@ evidence owes the future:
 The structural laws are proved in their models. Empirically, the mechanisms appear in current models (the form of a
 record changes checking; provenance restores it; a model can report its scheme incomplete and keep forcing cases into
 it), but the dramatic predictions mostly did not: Claude Haiku, Sonnet and Opus left honest gaps rather than filling
-permissions under repeated compression, and much of the measured loss of who decided traced to instrument design and
+permissions under repeated compression (no asserted error at any pass, pooled over all three), and much of the measured loss of who decided traced to instrument design and
 the reader (`docs/REFUTATIONS.md`). Nothing here has yet been tested on another vendor's models, and contradish
 enforces 0% of its own correction authority, which by law 1 it should change.

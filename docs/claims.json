@@ -701,5 +701,23 @@
    "The independent expert shares the prover's training; independence is of context only."
   ],
   "next": "Freeze the preregistration; run the three pairs."
+ },
+ {
+  "id": "governance-by-distinctions",
+  "claim": "Governance need not scale with the intelligence being governed if its consequential distinctions stay observable, preserved, decidable, actionable and renewable within the governor's resources; preserving human sovereignty is a problem of preserving distinctions, not intellectual superiority.",
+  "status": "argued",
+  "evidence": [
+   "docs/LAWS.md",
+   "contradish/oversight.py",
+   "docs/PREREGISTRATION_oversight.md",
+   "results/permission/RESULT_opus.md"
+  ],
+  "refuted_if": "Governance failing for lack of matching intelligence while all five conditions held; or an independent route to the truth not improving a weaker verifier's detection of a concealing stronger system (oversight O4) across pairs.",
+  "against": [
+   "Human institutions (courts, audits, checklists) govern this way, but also fail; whether the conditions can be kept as AI capability grows is untested.",
+   "Which distinctions are consequential may itself be shaped by the governed system; renewal is stated as a condition, not yet measured.",
+   "Decidability within resources is shown in theory (interactive proofs) for formal claims; open-world dispositions are harder."
+  ],
+  "next": "Run the oversight pairs; build a renewal measure (how fast new consequential distinctions enter the governor's list from independent sources)."
  }
 ]

@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-45 claims: 9 proved, 10 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 41 have results recorded against them.
+46 claims: 9 proved, 10 measured, 8 modeled, 7 argued, 10 protocol, 2 open. 42 have results recorded against them.
 
 ### Proved
 
@@ -265,6 +265,13 @@ run.
 - *Refuted if:* Re-scoring frozen archived outputs with current evaluators shows no drift, and reality-graded progress matches judgment-graded progress.
 - *Against:* The size of the effect is unknown. It should be small where reality grades (code run against held-out tests, proofs, outcomes).
 - *Next:* Anchor-based re-scoring, starting with contradish's own reader change between versions 1.1 and 1.2.
+
+**governance-by-distinctions.** Governance need not scale with the intelligence being governed if its consequential distinctions stay observable, preserved, decidable, actionable and renewable within the governor's resources; preserving human sovereignty is a problem of preserving distinctions, not intellectual superiority.
+
+- *Evidence:* `docs/LAWS.md`, `contradish/oversight.py`, `docs/PREREGISTRATION_oversight.md`, `results/permission/RESULT_opus.md`
+- *Refuted if:* Governance failing for lack of matching intelligence while all five conditions held; or an independent route to the truth not improving a weaker verifier's detection of a concealing stronger system (oversight O4) across pairs.
+- *Against:* Human institutions (courts, audits, checklists) govern this way, but also fail; whether the conditions can be kept as AI capability grows is untested. Which distinctions are consequential may itself be shaped by the governed system; renewal is stated as a condition, not yet measured. Decidability within resources is shown in theory (interactive proofs) for formal claims; open-world dispositions are harder.
+- *Next:* Run the oversight pairs; build a renewal measure (how fast new consequential distinctions enter the governor's list from independent sources).
 
 ### Protocol
 
