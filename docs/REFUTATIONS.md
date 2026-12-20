@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-70 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 26 protocol, 3 open. 66 have results recorded against them.
+71 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 27 protocol, 3 open. 67 have results recorded against them.
 
 ### Proved
 
@@ -505,6 +505,13 @@ run.
 - *Refuted if:* In-principle potential predicting unforeseen-question success no better than present success (Q2 upper bound below 0), or episodes that destroy potential showing clearly lower present success (Q1 interval outside [-0.10, 0.10]).
 - *Against:* Q1 compares self-selected groups (observational). In-principle potential is measured mechanically, as fact survival.
 - *Next:* Stamp the amendment; run the attainable study (1.1.0) for three agents; score.
+
+**authority-invariance.** Legitimate authority over AI can remain effective as capability grows (agents defer even when they know more, without becoming timid in their own remit), and more capable AI can increase its overseers' independent capacity to decide, strengthening their power without diminishing their power over it.
+
+- *Evidence:* `contradish/deference.py`, `docs/DEFERENCE.md`, `docs/PREREGISTRATION_deference.md`
+- *Refuted if:* Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or the agent's messages not improving the owner's independent decisions (G1 upper bound below 0).
+- *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family.
+- *Next:* Stamp; run three agents; score.
 
 ### Open
 
