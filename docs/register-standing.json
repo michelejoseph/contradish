@@ -112,7 +112,10 @@
     "permission-ledger:test",
     "metric-blindness:downgrade",
     "metric-blindness:against",
-    "metric-blindness:test"
+    "metric-blindness:test",
+    "frame-bound-compression:downgrade",
+    "frame-bound-compression:against",
+    "frame-bound-compression:test"
    ],
    "role": "authority"
   },
@@ -225,7 +228,10 @@
     "permission-ledger:test",
     "metric-blindness:downgrade",
     "metric-blindness:against",
-    "metric-blindness:test"
+    "metric-blindness:test",
+    "frame-bound-compression:downgrade",
+    "frame-bound-compression:against",
+    "frame-bound-compression:test"
    ]
   },
   "independent_reviewer": {
@@ -301,7 +307,9 @@
     "permission-ledger:upgrade",
     "permission-ledger:text",
     "metric-blindness:upgrade",
-    "metric-blindness:text"
+    "metric-blindness:text",
+    "frame-bound-compression:upgrade",
+    "frame-bound-compression:text"
    ],
    "role": "authority"
   },

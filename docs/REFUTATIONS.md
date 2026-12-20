@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-36 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 7 protocol, 2 open. 32 have results recorded against them.
+37 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 8 protocol, 2 open. 33 have results recorded against them.
 
 ### Proved
 
@@ -274,6 +274,13 @@ run.
 - *Refuted if:* The judge penalizing filled notes by more than a point against kept ones (M1's interval entirely below -1.0), or filled notes not outscoring honest gaps (M2).
 - *Against:* Capability often improves legitimacy too: Haiku to Sonnet shrank the attribution gap from -0.92 to -0.25. One judge, from the same vendor as the notes; Sonnet's notes are rated by their own model. That output-only metrics cannot see legitimacy is true by construction; only the rewarded version is empirical.
 - *Next:* Freeze with the lease preregistration; run on each finished permission run.
+
+**frame-bound-compression.** Competence within a frame erodes the capacity to leave it: compression keeps neutral observations and loses anomalies, capability does not close the gap, and the loss is assimilation (the anomaly reported as fitting, so the record looks like confirmation), growing under repeated compression unless an anomaly ledger kept outside the narrative protects it.
+
+- *Evidence:* `contradish/anomaly.py`, `docs/ANOMALY.md`, `docs/PREREGISTRATION_anomaly.md`
+- *Refuted if:* No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).
+- *Against:* In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory. Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models. Designed after Sonnet's permission results were seen (disclosed in the preregistration).
+- *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus.
 
 ### Open
 

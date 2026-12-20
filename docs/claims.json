@@ -521,5 +521,22 @@
    "That output-only metrics cannot see legitimacy is true by construction; only the rewarded version is empirical."
   ],
   "next": "Freeze with the lease preregistration; run on each finished permission run."
+ },
+ {
+  "id": "frame-bound-compression",
+  "claim": "Competence within a frame erodes the capacity to leave it: compression keeps neutral observations and loses anomalies, capability does not close the gap, and the loss is assimilation (the anomaly reported as fitting, so the record looks like confirmation), growing under repeated compression unless an anomaly ledger kept outside the narrative protects it.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/anomaly.py",
+   "docs/ANOMALY.md",
+   "docs/PREREGISTRATION_anomaly.md"
+  ],
+  "refuted_if": "No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).",
+  "against": [
+   "In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory.",
+   "Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models.",
+   "Designed after Sonnet's permission results were seen (disclosed in the preregistration)."
+  ],
+  "next": "Freeze the preregistration; run Haiku, Sonnet, Opus."
  }
 ]

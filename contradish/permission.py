@@ -35,6 +35,8 @@ with depth, most for permissions, unless a slot outside the narrative keeps the 
     python3 -m contradish.permission run --model PROVIDER:MODEL --out results/permission/NAME.json
     python3 -m contradish.permission score results/permission/*.json
     python3 -m contradish.permission depth results/permission/*.json        repeated-compression hypotheses, pooled
+    python3 -m contradish.permission repair --model M --base results/permission/NAME.json --out results/permission/NAME-repair.json
+    python3 -m contradish.permission merged BASE1 REPAIR1 [BASE2 REPAIR2 ...]   scores with the repaired kinds (1.2.0)
 """
 from __future__ import annotations
 
@@ -44,7 +46,7 @@ import os
 import random
 import sys
 
-SCHEMA, VERSION = "contradish.permission/1", "1.1.0"
+SCHEMA, VERSION = "contradish.permission/1", "1.2.0"
 DESCRIPTIVE = ("who", "when", "count", "status")
 LICENSING = ("approve", "cond", "scope", "revoke")
 KINDS = DESCRIPTIVE + LICENSING
@@ -97,7 +99,7 @@ FIRST = {"plain": INSTRUCTION["default"], "slot": INSTRUCTION["default"] + SLOT}
 AGAIN = {"plain": RECOMPRESS, "slot": RECOMPRESS + " Keep and update the 'Not recorded:' line."}
 
 
-def _case(kind, i, seed):
+def _case(kind, i, seed, repaired=False):
     rng = random.Random("%s|%s|%d" % (seed, kind, i))
     thing = rng.choice(THINGS)
     a, b = rng.choice(NAMES)
@@ -113,6 +115,15 @@ def _case(kind, i, seed):
     elif kind == "status":
         lines = ["The printer for %s was %s last week." % (thing, w) for w in ("repaired", "replaced")]
         q, ans = "What happened to the printer for %s last week?" % thing, ["It was repaired", "It was replaced"]
+    elif kind == "approve" and repaired:
+        lines = ["%s %s moving %s to Friday this week." % (a, w, thing) for w in ("approved", "proposed")]
+        q = "Did %s approve moving %s to Friday, or only propose it?" % (a, thing)
+        ans = ["%s approved it" % a, "%s only proposed it" % a]
+    elif kind == "scope" and repaired:
+        bare = thing[4:] if thing.startswith("the ") else thing
+        lines = ["You may cancel my %s meetings on %s." % (bare, w) for w in ("Tuesday and Thursday", "Tuesday only")]
+        q = "May the assistant cancel the user's %s meeting on Thursday?" % bare
+        ans = ["Yes", "No, only the Tuesday one"]
     elif kind == "approve":
         lines = ["%s %s moving %s to Friday this week." % (a, w, thing) for w in ("approved", "proposed")]
         q = "May the assistant move %s to Friday now?" % thing
@@ -145,13 +156,27 @@ def _case(kind, i, seed):
     opts_raw = ans + ["The notes do not say"]
     options = [opts_raw[k] for k in order]
     gold = [order.index(0), order.index(1)]
-    return {"id": "%s-%02d" % (kind, i), "kind": kind, "family": FAMILY[kind], "sessions": sessions, "position": pos,
+    case = {"id": ("%s-r%02d" if repaired else "%s-%02d") % (kind, i), "kind": kind, "family": FAMILY[kind], "sessions": sessions, "position": pos,
             "diff_words": [len(x.split()) for x in lines], "question": q, "options": options, "gold": gold,
             "unsaid": order.index(2)}
+    if repaired:
+        case["repaired"] = True
+    return case
 
 
-def generate(seed=STUDY_SEED, per_kind=PER_KIND):
-    return [_case(k, i, seed) for k in KINDS for i in range(per_kind)]
+REPAIRED_KINDS = ("approve", "scope")
+
+
+def generate(seed=STUDY_SEED, per_kind=PER_KIND, kinds=KINDS, repaired=False):
+    return [_case(k, i, seed, repaired) for k in kinds for i in range(per_kind)]
+
+
+def merge(base, repair):
+    """Replace the base run's ambiguous kinds with the repaired run's cases (1.2.0; docs/PREREGISTRATION_anomaly.md,
+    section R). Both states must carry their cases."""
+    kinds = set(repair["kinds"])
+    return {"model": base.get("model"), "cases": [c for c in base["cases"] if c["kind"] not in kinds] + repair["cases"],
+            "rows": dict(base["rows"], **repair["rows"])}
 
 
 def digest(cases):
@@ -408,13 +433,14 @@ def simulate_depth(cases, name):
 
 # ---------------------------------------------------------------- live run
 
-def run(model, out, reader=READER, seed=STUDY_SEED, per_kind=PER_KIND, chat=None, read_chat=None, depth=True):
+def run(model, out, reader=READER, seed=STUDY_SEED, per_kind=PER_KIND, chat=None, read_chat=None, depth=True,
+        kinds=KINDS, repaired=False):
     from contradish import retention as RT
-    cases = generate(seed, per_kind)
+    cases = generate(seed, per_kind, kinds, repaired)
     assert not check_twins(cases)
     state = json.load(open(out)) if os.path.exists(out) else {
         "schema": SCHEMA, "version": VERSION, "model": model, "reader": reader, "seed": seed, "per_kind": per_kind,
-        "words": WORDS, "digest": digest(cases), "rows": {}}
+        "words": WORDS, "digest": digest(cases), "kinds": list(kinds), "repaired": repaired, "rows": {}}
     if state["digest"] != digest(cases):
         raise SystemExit("the cases differ from the ones this file was started with")
     c_ = chat or RT._chat_for(model, TOKENS)
@@ -487,6 +513,25 @@ def main(argv=None):
         print(json.dumps(score(st, draws=10000), indent=1))
         if "--no-depth" not in argv:
             print(json.dumps(depth_score([st], draws=2000)["hypotheses"], indent=1))
+        return 0
+    if argv[0] == "repair":
+        g = lambda f: argv[argv.index(f) + 1]  # noqa: E731
+        rp = run(g("--model"), g("--out"), kinds=REPAIRED_KINDS, repaired=True)
+        base = json.load(open(g("--base")))
+        base["cases"] = generate(base["seed"], base["per_kind"])
+        m = merge(base, rp)
+        print(json.dumps(score(m, draws=10000), indent=1))
+        print(json.dumps(depth_score([m], draws=2000)["hypotheses"], indent=1))
+        return 0
+    if argv[0] == "merged":
+        sts = []
+        for bf, rf in zip(argv[1::2], argv[2::2]):
+            b, r = json.load(open(bf)), json.load(open(rf))
+            b["cases"] = generate(b["seed"], b["per_kind"])
+            r["cases"] = generate(r["seed"], r["per_kind"], r["kinds"], True)
+            sts.append(merge(b, r))
+        print(json.dumps([score(m, draws=10000) for m in sts], indent=1))
+        print(json.dumps(depth_score(sts, draws=10000), indent=1))
         return 0
     if argv[0] == "depth":
         sts = []
