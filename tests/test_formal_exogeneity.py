@@ -26,3 +26,7 @@ def test_nonsubstitution_checks_pass():
 
 def test_correction_invariants_checks_pass():
     assert _run("correction_invariants.py").count("CHECKED") == 7
+
+
+def test_minimum_cost_checks_pass():
+    assert _run("minimum_cost.py").count("CHECKED") == 6

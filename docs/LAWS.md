@@ -54,7 +54,9 @@ intelligence removes; marking the merge keeps the route to correction open, fill
 
 No choice of what to keep is sufficient for every unknown future objective, but marking what was dropped is optimal for
 all of them at once (N9). Preserving the boundaries of knowledge is a separate obligation from preserving knowledge,
-and usually the cheaper one.
+and usually the cheaper one. Its minimum price under compression is one reserved codeword, archiving only what was
+dropped, and recovery on the tail: rate R costs bits x R + tail(2^R - 1) x (archive + recovery), achieved by an escape
+code, while sufficiency for unknown objectives would require lossless coding (`formal/minimum_cost.py`, M1-M6).
 
 ## The resources behind it
 

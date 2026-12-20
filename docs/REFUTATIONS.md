@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-55 claims: 13 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 51 have results recorded against them.
+56 claims: 14 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 52 have results recorded against them.
 
 ### Proved
 
@@ -119,6 +119,13 @@ run.
 - *Refuted if:* A counterexample to I0-I3 or N9 in the stated model; or, empirically, real transformations that keep boundaries, routes and independent criteria yet leave consequential errors uncorrectable.
 - *Against:* Decision-relative sufficiency, data provenance and 'known unknowns' are established; the contribution is the universality over unknown objectives and the necessity of each invariant. Small model: three binary dimensions, a fixed query cost, a fully Bayesian decision-maker; captured criteria are formally equivalent to a missing route here. An earlier five-invariant statement was wrong in form: provenance and scope are dimensions, not separate invariants.
 - *Next:* Extend to non-binary dimensions and partial routes; measure the three invariants in real summaries and handoffs.
+
+**correctable-compression-cost.** The minimum cost of compression that stays correctable for every unknown future objective is bits x R + tail(2^R - 1) x (archive + recovery cost), achieved by a marked escape code that archives only what it drops; correctability adds one codeword, while sufficiency for unknown objectives would require lossless coding.
+
+- *Evidence:* `formal/minimum_cost.py`, `docs/MINIMUM_COST.md`, `docs/LAWS.md`
+- *Refuted if:* A code correctable for every objective with worst-case recovery probability below the tail (a counterexample to M1), in the stated model.
+- *Against:* Known mathematics: fixed-rate near-lossless coding and its error exponent, escape symbols, retransmission, the reject option (Chow 1970); the contribution is the interpretation. Worst case over objectives; realistic objective distributions lower the cost (M6). Assumes reliable routes and archives out of the compressor's reach, and a constant recovery cost.
+- *Next:* Estimate tails and recovery costs in real summarization and handoff pipelines; build an escape-marking compressor and measure its overhead.
 
 ### Measured
 

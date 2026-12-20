@@ -874,5 +874,22 @@
    "An earlier five-invariant statement was wrong in form: provenance and scope are dimensions, not separate invariants."
   ],
   "next": "Extend to non-binary dimensions and partial routes; measure the three invariants in real summaries and handoffs."
+ },
+ {
+  "id": "correctable-compression-cost",
+  "claim": "The minimum cost of compression that stays correctable for every unknown future objective is bits x R + tail(2^R - 1) x (archive + recovery cost), achieved by a marked escape code that archives only what it drops; correctability adds one codeword, while sufficiency for unknown objectives would require lossless coding.",
+  "status": "proved",
+  "evidence": [
+   "formal/minimum_cost.py",
+   "docs/MINIMUM_COST.md",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "A code correctable for every objective with worst-case recovery probability below the tail (a counterexample to M1), in the stated model.",
+  "against": [
+   "Known mathematics: fixed-rate near-lossless coding and its error exponent, escape symbols, retransmission, the reject option (Chow 1970); the contribution is the interpretation.",
+   "Worst case over objectives; realistic objective distributions lower the cost (M6).",
+   "Assumes reliable routes and archives out of the compressor's reach, and a constant recovery cost."
+  ],
+  "next": "Estimate tails and recovery costs in real summarization and handoff pipelines; build an escape-marking compressor and measure its overhead."
  }
 ]
