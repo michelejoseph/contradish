@@ -45,6 +45,17 @@ decisions, an uncorrected consequential error becomes certain for every intellig
 caught rises toward one (N7). And a transformation that merges a consequential distinction creates a floor no later
 intelligence removes; marking the merge keeps the route to correction open, filling it closes it (N8).
 
+## What must survive a transformation
+
+> A representation stays correctable for every future objective, whatever content it discards, if and only if, on
+> every dimension a decision could turn on (content, provenance, scope), every drop is **marked**, every dropped
+> dimension has a **route** back to the truth, and the correcting channel answers to **independent criteria**
+> (`formal/correction_invariants.py`, I0-I3; `docs/CORRECTION_INVARIANTS.md`).
+
+No choice of what to keep is sufficient for every unknown future objective, but marking what was dropped is optimal for
+all of them at once (N9). Preserving the boundaries of knowledge is a separate obligation from preserving knowledge,
+and usually the cheaper one.
+
 ## The resources behind it
 
 

@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-54 claims: 12 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 50 have results recorded against them.
+55 claims: 13 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 51 have results recorded against them.
 
 ### Proved
 
@@ -112,6 +112,13 @@ run.
 - *Refuted if:* A decision rule using only the system's information beating the floor on a consequential blind pair (a counterexample to N1-N7), or, empirically, floors in real open-world deployments negligible over realistic horizons.
 - *Against:* The mathematics is classical (Bayes risk, data processing, Le Cam, Blackwell 1953); the contribution is identifying correctability with a channel the system does not control and the conditions that make its loss uncompensable. Where the system's information determines every consequential fact, intelligence does substitute (N3). The size of real floors is unmeasured.
 - *Next:* Measure floors: how often deployed systems act on facts held by others without asking, and how often those facts differ from their prediction.
+
+**correction-invariants.** A representation stays correctable for every unknown future objective, whatever content it discards, if and only if, on every dimension (content, provenance, scope), drops are marked, dropped dimensions have routes back to the truth, and correction answers to independent criteria; no budgeted choice of content suffices for all objectives, but marking is optimal for all at once.
+
+- *Evidence:* `formal/correction_invariants.py`, `formal/nonsubstitution.py`, `docs/CORRECTION_INVARIANTS.md`, `docs/LAWS.md`
+- *Refuted if:* A counterexample to I0-I3 or N9 in the stated model; or, empirically, real transformations that keep boundaries, routes and independent criteria yet leave consequential errors uncorrectable.
+- *Against:* Decision-relative sufficiency, data provenance and 'known unknowns' are established; the contribution is the universality over unknown objectives and the necessity of each invariant. Small model: three binary dimensions, a fixed query cost, a fully Bayesian decision-maker; captured criteria are formally equivalent to a missing route here. An earlier five-invariant statement was wrong in form: provenance and scope are dimensions, not separate invariants.
+- *Next:* Extend to non-binary dimensions and partial routes; measure the three invariants in real summaries and handoffs.
 
 ### Measured
 

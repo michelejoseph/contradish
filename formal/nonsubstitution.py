@@ -45,6 +45,12 @@ different actions (no action is best in both). Normalize losses so the best acti
       case rendered as the common default), and does strictly better whenever asking costs less than the error and the
       default is shared with genuine cases: marking cannot compensate for the loss, but keeps the route to the
       correcting channel; filling closes it
+  N9  unknown future objectives: no choice of what to keep under a budget is sufficient for every future objective
+      (every way of keeping k < n cells fails some objective), but marking what was dropped is optimal for all of
+      them at once: for EVERY future objective, (a) a marked representation does at least as well as a filled one, even
+      against a decision-maker who knows how often filling happens, and (b) with a correcting channel at cost c, its
+      risk is at most c times the probability of the merged cells that matter to that objective, so correction is paid
+      only where that objective needs it; a filled representation breaks (b) for some objective in most problems
 
 Known mathematics, not claimed as new: Bayes risk and the data-processing inequality, Le Cam's two-point lower bound,
 Blackwell's comparison of experiments (1953): a better decision rule never substitutes for a more informative
@@ -232,6 +238,76 @@ check("N8 a transformation that merges a consequential pair creates a floor no l
       "sufficient one creates none; a marked merge never does worse than a filled one", n8a and n8b and n8c and strict,
       "300 random transformations, every later two-way processing enumerated; marked strictly better than filled in "
       "%d of %d cases with an asking channel" % (strict, cases))
+
+# N9 unknown future objectives
+def rstar_ask(pi, L, I, no, na, c):
+    """Least risk with an extra action 'ask' that costs c and then acts correctly (losses normalized: best costs 0)."""
+    tot = F(0)
+    for o in range(no):
+        ws = [w for w in range(len(pi)) if I[w] == o]
+        if ws:
+            tot += min([sum(pi[w] * L[w][a] for w in ws) for a in range(na)] + [c * sum(pi[w] for w in ws)])
+    return tot
+
+
+rng9 = random.Random(9)
+n9a = n9b = True
+n9_strict = n9_break = n9_cases = 0
+for _ in range(200):
+    nw = rng9.randint(4, 7)
+    pi = [F(rng9.randint(1, 9)) for _ in range(nw)]
+    t = sum(pi)
+    pi = [x / t for x in pi]
+    # a transformation merges a random group of situations into one cell; the rest stay distinct
+    grp = rng9.sample(range(nw), rng9.randint(2, nw - 2))
+    rest = [w for w in range(nw) if w not in grp]
+    marked = [0 if w in grp else 1 + rest.index(w) for w in range(nw)]              # the merged cell has its own label
+    default = rng9.choice(rest)
+    filled = [1 + rest.index(default) if w in grp else 1 + rest.index(w) for w in range(nw)]  # rendered as a default
+    c = F(rng9.randint(1, 5), 10)
+    broke = False
+    for _ in range(25):                                                               # 25 unknown future objectives
+        na = 2
+        L = []
+        for _ in range(nw):
+            row = [F(rng9.randint(0, 9), 9) for _ in range(na)]
+            m = min(row)
+            L.append([x - m for x in row])
+        rm = rstar_ask(pi, L, marked, nw, na, c)
+        rf = rstar_ask(pi, L, filled, nw, na, c)
+        n9a &= rm <= rf
+        n9_strict += rm < rf
+        n9_cases += 1
+        common = any(all(L[w][a] == 0 for w in grp) for a in range(na))
+        mu = F(0) if common else sum(pi[w] for w in grp)
+        n9b &= rm <= c * mu
+        broke |= rf > c * mu
+    n9_break += broke
+# no budgeted selection of content is sufficient for every objective
+n9c = True
+for n in (3, 4, 5):
+    def partitions(xs):
+        if not xs:
+            yield []
+            return
+        first, rest_ = xs[0], xs[1:]
+        for p_ in partitions(rest_):
+            for i in range(len(p_)):
+                yield p_[:i] + [[first] + p_[i]] + p_[i + 1:]
+            yield [[first]] + p_
+    for part in partitions(list(range(n))):
+        if len(part) < n:
+            big = next(b for b in part if len(b) > 1)
+            # the objective that needs exactly the distinction this partition merged
+            I = [next(i for i, b in enumerate(part) if w in b) for w in range(n)]
+            L = [[F(0), F(1)] if w == big[0] else [F(1), F(0)] for w in range(n)]
+            n9c &= rstar([F(1, n)] * n, L, I, len(part), 2) > 0
+check("N9 unknown objectives: no budgeted choice of content suffices for all; marking is at least as good as filling "
+      "for every objective and bounds correction cost by the merges that objective needs",
+      n9a and n9b and n9c and n9_strict and n9_break > 100,
+      "200 transformations x 25 objectives: marked never worse, strictly better in %d of %d; marked within c x needed "
+      "merges for every objective; filled broke that bound for some objective in %d of 200; every partition of 3-5 "
+      "situations into fewer cells fails some objective" % (n9_strict, n9_cases, n9_break))
 
 for nm, c, dt in OK:
     print("%-8s %s%s" % ("CHECKED" if c else "FAILED", nm, ("  [" + dt + "]") if dt else ""))

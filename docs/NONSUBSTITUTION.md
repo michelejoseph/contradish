@@ -31,7 +31,9 @@ actions. Then:
 
 | **N8** | **Information transformations.** A summary, compression, handoff or distillation that maps two situations calling for different actions to one representation creates a floor no later reader, however capable, can pass, and no later processing removes it. A transformation that merges only situations sharing a best action creates none. A **marked** merge ("not recorded") never does worse than a **filled** one (rendered as the common default), and does strictly better whenever asking costs less than the error: marking cannot compensate for the loss, but keeps the route to the correcting channel open; filling closes it. |
 
-All eight are checked: N1-N5 on 400 random problems against every possible decision rule, N6 and N7 exactly, N8 on 300 random transformations and 2,000 marked-versus-filled cases (marked strictly better in 1,909).
+| **N9** | **Unknown future objectives.** No choice of what to keep under a budget is sufficient for every future objective, but marking what was dropped is optimal for all of them at once, and bounds the cost of correction by the merges each objective actually needs. See `docs/CORRECTION_INVARIANTS.md`. |
+
+All nine are checked: N1-N5 on 400 random problems against every possible decision rule, N6 and N7 exactly, N8 on 300 random transformations and 2,000 marked-versus-filled cases (marked strictly better in 1,909).
 
 **Intelligence cannot compensate for every consequence of its own information transformations.** Once a
 transformation has merged a consequential distinction and the original is gone, the system that made it is in the same

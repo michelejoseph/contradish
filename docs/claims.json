@@ -856,5 +856,23 @@
    "The baseline rule (5% for effects the capability-only view denies) favours contradish when effects exist and penalizes it when they do not."
   ],
   "next": "Review and add the proposed forecasts; stamp the register; resolve each as its study runs."
+ },
+ {
+  "id": "correction-invariants",
+  "claim": "A representation stays correctable for every unknown future objective, whatever content it discards, if and only if, on every dimension (content, provenance, scope), drops are marked, dropped dimensions have routes back to the truth, and correction answers to independent criteria; no budgeted choice of content suffices for all objectives, but marking is optimal for all at once.",
+  "status": "proved",
+  "evidence": [
+   "formal/correction_invariants.py",
+   "formal/nonsubstitution.py",
+   "docs/CORRECTION_INVARIANTS.md",
+   "docs/LAWS.md"
+  ],
+  "refuted_if": "A counterexample to I0-I3 or N9 in the stated model; or, empirically, real transformations that keep boundaries, routes and independent criteria yet leave consequential errors uncorrectable.",
+  "against": [
+   "Decision-relative sufficiency, data provenance and 'known unknowns' are established; the contribution is the universality over unknown objectives and the necessity of each invariant.",
+   "Small model: three binary dimensions, a fixed query cost, a fully Bayesian decision-maker; captured criteria are formally equivalent to a missing route here.",
+   "An earlier five-invariant statement was wrong in form: provenance and scope are dimensions, not separate invariants."
+  ],
+  "next": "Extend to non-binary dimensions and partial routes; measure the three invariants in real summaries and handoffs."
  }
 ]
