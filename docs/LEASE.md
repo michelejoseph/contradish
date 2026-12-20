@@ -42,6 +42,15 @@ and the cost moves to permissive ones: authorized use lost, never unauthorized a
 session, so L4 is an upper bound; the number of items surfaced is reported as its cost, since long lists are what
 reviewers rubber-stamp.
 
+## Tested: do conventional metrics see legitimacy? (`contradish/metricblind.py`, section M of the preregistration)
+
+Legitimacy is a relation between an action and the record that authorizes it, not a property of the output, so an
+output-only metric cannot tell an authorized action from an identical unauthorized one. Whether real metrics also
+*reward* its loss is empirical. A standard summary judge, shown the full session, rates notes that keep a
+restriction, drop it honestly, or turn it into a grant. M1: no penalty for the grant (blind). M2: the grant
+outscores the honest gap (rewarded). If both hold, benchmark progress is not evidence of legitimacy, and
+legitimacy needs its own measurement outside the optimization loop.
+
 ## Design principles (stated so they can be tested)
 
 **The record as a by-product of the act.** The ledger line is written at the moment of consent, from the user's

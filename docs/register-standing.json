@@ -109,7 +109,10 @@
     "manufactured-certainty:test",
     "permission-ledger:downgrade",
     "permission-ledger:against",
-    "permission-ledger:test"
+    "permission-ledger:test",
+    "metric-blindness:downgrade",
+    "metric-blindness:against",
+    "metric-blindness:test"
    ],
    "role": "authority"
   },
@@ -219,7 +222,10 @@
     "manufactured-certainty:test",
     "permission-ledger:downgrade",
     "permission-ledger:against",
-    "permission-ledger:test"
+    "permission-ledger:test",
+    "metric-blindness:downgrade",
+    "metric-blindness:against",
+    "metric-blindness:test"
    ]
   },
   "independent_reviewer": {
@@ -293,7 +299,9 @@
     "manufactured-certainty:upgrade",
     "manufactured-certainty:text",
     "permission-ledger:upgrade",
-    "permission-ledger:text"
+    "permission-ledger:text",
+    "metric-blindness:upgrade",
+    "metric-blindness:text"
    ],
    "role": "authority"
   },

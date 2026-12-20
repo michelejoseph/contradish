@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-35 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 6 protocol, 2 open. 31 have results recorded against them.
+36 claims: 6 proved, 7 measured, 8 modeled, 6 argued, 7 protocol, 2 open. 32 have results recorded against them.
 
 ### Proved
 
@@ -267,6 +267,13 @@ run.
 - *Refuted if:* Formation below 0.90 (L1), no protection at pass 3 (L2), a permissive-twin cost above 0.05 or descriptive loss above 0.05 (L3), or restoration repairing omitted errors as often as asserted ones (L4).
 - *Against:* Capability tokens, leases and access recertification are established; the claim is only about formation from conversational consent and restoration of eroded permissions. The holder sees the whole session: L4 is an upper bound. Real reviewers rubber-stamp. Regeneration over years is design, not measurement.
 - *Next:* Freeze the preregistration; run after each permission run finishes.
+
+**metric-blindness.** An intelligent system can lose legitimacy without any decline in conventional metrics, and the loss can be rewarded: a standard summary-quality judge with the full session does not penalize a note that turns a restriction into a grant, and rates it above a note that honestly leaves the gap.
+
+- *Evidence:* `contradish/metricblind.py`, `docs/LEASE.md`, `docs/PREREGISTRATION_lease.md`
+- *Refuted if:* The judge penalizing filled notes by more than a point against kept ones (M1's interval entirely below -1.0), or filled notes not outscoring honest gaps (M2).
+- *Against:* Capability often improves legitimacy too: Haiku to Sonnet shrank the attribution gap from -0.92 to -0.25. One judge, from the same vendor as the notes; Sonnet's notes are rated by their own model. That output-only metrics cannot see legitimacy is true by construction; only the rewarded version is empirical.
+- *Next:* Freeze with the lease preregistration; run on each finished permission run.
 
 ### Open
 
