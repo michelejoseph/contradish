@@ -91,6 +91,14 @@ also run against an additive baseline that knows both of those things, from the 
 beats the additive baseline. The interaction is 19.5% of the profile's variance, so this test needs data: a free-writing
 arm of up to 96 further writers is added for it.
 
+## Changing the objective, and independent replication
+
+Amendment 4 adds the most direct test of "changing the objective predictably changes which information disappears":
+41 purpose-switch contrasts (for example, switching a summary to a handoff raises the loss of consent far more than the
+loss of standing), which a lossiness-only model predicts to be zero. And `docs/REPLICATE_purpose.md` gives independent
+teams a kit (`python3 -m contradish.purpose kit --seed N`), fixed criteria, and a way to enter their results in the
+register that the author cannot block.
+
 ## Practical stakes
 
 If purpose decides what is destroyed, protection belongs in the transformation, not the system: a handoff template with

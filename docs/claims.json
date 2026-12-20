@@ -959,7 +959,9 @@
    "docs/PREREGISTRATION_purpose_amendment1.md",
    "docs/PREREGISTRATION_purpose_amendment2.md",
    "results/purpose/human_predictions.json",
-   "docs/PREREGISTRATION_purpose_amendment3.md"
+   "docs/PREREGISTRATION_purpose_amendment3.md",
+   "docs/PREREGISTRATION_purpose_amendment4.md",
+   "docs/REPLICATE_purpose.md"
   ],
   "refuted_if": "Under amendment 1's decision rules: H1 not supported (Spearman below 0.30 or its interval including 0, under either scoring), or H2a not supported (pooled interval upper bound below 0.10).",
   "against": [
@@ -970,6 +972,6 @@
    "A limited test: one human sample and one model family, pooled by family; clustered (cases, writers, scorers) intervals leave H1 expected inconclusive at 24 writers even if the profile is right (target 96).",
    "Selective destruction must beat an additive baseline (purpose and distinction effects without interaction); the interaction is 19.5% of the profile variance, and the selectivity tests need the free-writing arm (simulated S1 power about 80% at 96 free-writing writers)."
   ],
-  "next": "Stamp amendment 2 and the human predictions; generate packet sets for seeds 4-6; recruit up to 96 writers and 12 scorers; run three models; score both ways."
+  "next": "Stamp amendment 4; collect the original study's data; invite independent replications with the kit, ideally with another vendor's models and a different population."
  }
 ]

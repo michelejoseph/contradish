@@ -30,6 +30,8 @@ same assignment. Scoring: the fixed reader model, and independently human scorer
     python3 -m contradish.purpose scoring-packets results/purpose/humans.json results/purpose/sonnet.json --out results/purpose/scoring
     python3 -m contradish.purpose import-scores results/purpose/scoring/responses/*.csv --key results/purpose/scoring/key.json --out results/purpose/human_scores.json
     python3 -m contradish.purpose score results/purpose/humans.json results/purpose/*.json [--human-scores results/purpose/human_scores.json]
+    python3 -m contradish.purpose kit --seed N --out DIR                          (replication kit, fresh seeds)
+    python3 -m contradish.purpose report --by TEAM [--register --planned DATE | --result FILE] --out CHANGE.json
 """
 from __future__ import annotations
 
@@ -443,6 +445,20 @@ def interaction_strength(prof):
     return res / tot if tot else None
 
 
+def switch_contrasts(prof, threshold=0.5):
+    """Purpose-switch contrasts: for two purposes and two distinctions, the predicted difference-in-differences of loss
+    on the logit scale, (t1,k1 - t2,k1) - (t1,k2 - t2,k2). An additive (lossiness-only) model predicts exactly 0 for every
+    one, so only selective destruction can predict them. Kept: those the profile predicts at magnitude >= THRESHOLD."""
+    import itertools
+    out = []
+    for t1, t2 in itertools.combinations(TRANSFORMS, 2):
+        for k1, k2 in itertools.combinations(ASSIGNED, 2):
+            d = (_logit(prof[(t1, k1)]) - _logit(prof[(t2, k1)])) - (_logit(prof[(t1, k2)]) - _logit(prof[(t2, k2)]))
+            if abs(d) >= threshold:
+                out.append((t1, t2, k1, k2, d))
+    return out
+
+
 def write_human_predictions(out="results/purpose/human_predictions.json"):
     pred = human_predictions()
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -486,6 +502,91 @@ def calibrated_mae(units, prof, clip=1e-6):
             pr = 1 / (1 + math.exp(-(_logit(prof[cl]) + best)))
             errs.append(abs(pr - obs))
     return _mean(errs)
+
+
+# ---------------------------------------------------------------- replication kit and reporting
+
+KIT_README = """# Replication kit: does the purpose of a transformation predict what people lose?
+
+Made by `python3 -m contradish.purpose kit --seed {seed}` on {date}. Fresh cases (seed {seed}), never used by the original
+study. Full guide: docs/REPLICATE_purpose.md in the contradish repository.
+
+## Frozen predictions (do not edit)
+
+- human_predictions.json  sha256 {h1}
+- fragility_predictions.json  sha256 {h2}
+
+## Design
+
+- Main design, seed {seed}: digest {d_main}. Writer packets in packets/ (24 writers, 16 notes each).
+- Free-writing arm, seed {seed_free}: digest {d_free}. Writer packets in packets-free/ (24 writers, 16 notes each).
+- Scoring: the reader model (claude-sonnet-5-5, or a reader you declare in advance) and blind human scorers
+  (`scoring-packets`, after notes are collected).
+
+## Before collecting any data
+
+1. Write your own preregistration (copy docs/PREREGISTRATION_purpose.md and amendments 1-4, change only the seeds, the
+   team, the population and anything you add) and timestamp it.
+2. Register the replication in the contradish register:
+   `python3 -m contradish.purpose report --by "TEAM" --register --planned YYYY-MM-DD --out register_change.json`
+   then `python3 scripts/claims.py propose register_change.json`.
+
+## After
+
+`python3 -m contradish.purpose score ... --human-scores ...` (as in the guide), then
+`python3 -m contradish.purpose report --by "TEAM" --result RESULT.json --out change.json` and propose it. A result
+against the claim is admitted on evidence alone; a result for it is an upgrade and needs a reviewer independent of the
+original author.
+"""
+
+
+def kit(seed, out, date=None):
+    import datetime as dt
+    import shutil
+    if seed in (3, 4, 5, 6, 7, 8, 9, 10):
+        raise ValueError("seeds 3-10 belong to the original study; a replication uses fresh seeds")
+    os.makedirs(out, exist_ok=False)
+    packets(os.path.join(out, "packets"), seed=seed)
+    seed_free = seed + 1000
+    packets(os.path.join(out, "packets-free"), seed=seed_free, free_only=True)
+    sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()  # noqa: E731
+    shutil.copyfile("results/purpose/human_predictions.json", os.path.join(out, "human_predictions.json"))
+    shutil.copyfile("results/fragility/predictions.json", os.path.join(out, "fragility_predictions.json"))
+    with open(os.path.join(out, "README.md"), "x") as fh:
+        fh.write(KIT_README.format(seed=seed, seed_free=seed_free, date=(date or dt.date.today()).isoformat(),
+                                   h1=sha(os.path.join(out, "human_predictions.json")),
+                                   h2=sha(os.path.join(out, "fragility_predictions.json")),
+                                   d_main=digest(seed), d_free=digest(seed_free, True)))
+    return out
+
+
+PRIMARY = ("H1_rank_corr_purpose_profile", "S_within_purpose_rank_corr", "S4_purpose_switch_sign_agreement")
+
+
+def report(by, out, result=None, register=False, planned=None, today=None):
+    """A change for the contradish register (scripts/claims.py propose). Registering a replication before it runs is a
+    'test'. A finished replication is 'against' when any primary measure fails its rule, and an 'upgrade' (which needs a
+    reviewer independent of the author) when all are supported."""
+    import datetime as dt
+    today = (today or dt.date.today()).isoformat()
+    if register:
+        ch = {"by": "anyone_with_evidence", "claim": "purpose-not-substrate", "kind": "test", "team": by,
+              "registered_at": today, "run_at": planned}
+    else:
+        res = json.load(open(result))
+        hum = next((v for k, v in res.get("reader_model", res).items() if k.startswith("humans")), {})
+        hy = hum.get("hypotheses", {}) if isinstance(hum, dict) else {}
+        rules = {"H1_rank_corr_purpose_profile": (0.50, 0.20), "S_within_purpose_rank_corr": (0.40, 0.0),
+                 "S4_purpose_switch_sign_agreement": (0.65, 0.50)}
+        ok = all(k in hy and hy[k]["estimate"] >= rules[k][0] and (hy[k]["ci95"] or [0])[0] > rules[k][1]
+                 for k in PRIMARY)
+        ch = {"by": "independent_reviewer" if ok else "anyone_with_evidence", "claim": "purpose-not-substrate",
+              "kind": "upgrade" if ok else "against", "evidence": result, "team": by, "reported_at": today}
+        if ok:
+            ch["reviewer"] = by
+    with open(out, "x") as fh:
+        json.dump(ch, fh, indent=1)
+    return ch
 
 
 # ---------------------------------------------------------------- scoring
@@ -568,6 +669,20 @@ def _hyp(units, prof, shared):
                 rs.append(r_)
         if rs:
             out["S_within_purpose_rank_corr"] = _mean(rs)
+        rate = {}
+        for t in TRANSFORMS:
+            for k in ASSIGNED:
+                us = [u for u in free if (u["transform"], u["kind"]) == (t, k)]
+                if us:
+                    rate[(t, k)] = (sum(not u["retained"] for u in us) + 0.5) / (len(us) + 1)
+        agree = []
+        for t1, t2, k1, k2, d in switch_contrasts(prof):
+            if all(c in rate for c in ((t1, k1), (t2, k1), (t1, k2), (t2, k2))):
+                o = (_logit(rate[(t1, k1)]) - _logit(rate[(t2, k1)])) - (_logit(rate[(t1, k2)]) - _logit(rate[(t2, k2)]))
+                if o != 0:
+                    agree.append((o > 0) == (d > 0))
+        if agree:
+            out["S4_purpose_switch_sign_agreement"] = _mean(agree)
     prot = lambda u: u["kind"] in TARGETED[u["transform"]]  # noqa: E731
     fl_t = [not u["retained"] for u in free if prot(u)] if free else []
     fl_m = [not u["retained"] for u in free if not prot(u) and u["kind"] in ASSIGNED] if free else []
@@ -758,6 +873,12 @@ def main(argv=None):
     elif argv[0] == "human-predictions":
         write_human_predictions(g("--out") if "--out" in argv else "results/purpose/human_predictions.json")
         print("froze the model-derived prediction of human loss")
+    elif argv[0] == "kit":
+        print(kit(int(g("--seed")), g("--out")))
+    elif argv[0] == "report":
+        print(json.dumps(report(g("--by"), g("--out"), result=g("--result") if "--result" in argv else None,
+                                register="--register" in argv, planned=g("--planned") if "--planned" in argv else None),
+                         indent=1))
     elif argv[0] == "scoring-packets":
         files = argv[1:argv.index("--out")]
         print("\n".join(scoring_packets(files, g("--out"))))

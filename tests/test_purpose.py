@@ -100,3 +100,34 @@ def test_human_prediction_and_calibration():
     prof, shared = PU.profile_prediction()
     cm = PU.calibrated_mae(PU.pair_outcomes(a), prof)
     assert cm is not None and 0 <= cm <= 1
+
+
+def test_switch_contrasts_ignore_lossiness():
+    prof, _ = PU.profile_prediction()
+    add = PU.additive_baseline(prof)
+    assert len(PU.switch_contrasts(prof)) == 41
+    assert PU.switch_contrasts(add) == []          # a lossiness-only model predicts no purpose-switch contrast
+
+
+def test_kit_and_report():
+    import json
+    d = tempfile.mkdtemp()
+    out = PU.kit(21, os.path.join(d, "kit"))
+    assert os.path.exists(os.path.join(out, "packets", "packet_S21P01.html"))
+    assert os.path.exists(os.path.join(out, "packets-free", "packet_S1021P01.html"))
+    assert "sha256" in open(os.path.join(out, "README.md")).read()
+    try:
+        PU.kit(4, os.path.join(d, "bad"))
+        assert False
+    except ValueError:
+        pass
+    reg = PU.report("Lab X", os.path.join(d, "reg.json"), register=True, planned="2027-03-01")
+    assert reg["kind"] == "test" and reg["registered_at"] < reg["run_at"]
+    res = {"reader_model": {"humans": {"hypotheses": {
+        "H1_rank_corr_purpose_profile": {"estimate": 0.2, "ci95": [-0.1, 0.5]},
+        "S_within_purpose_rank_corr": {"estimate": 0.5, "ci95": [0.1, 0.8]},
+        "S4_purpose_switch_sign_agreement": {"estimate": 0.7, "ci95": [0.55, 0.85]}}}}}
+    rf = os.path.join(d, "res.json")
+    json.dump(res, open(rf, "w"))
+    ch = PU.report("Lab X", os.path.join(d, "ch.json"), result=rf)
+    assert ch["kind"] == "against"
