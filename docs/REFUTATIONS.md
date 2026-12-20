@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-71 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 27 protocol, 3 open. 67 have results recorded against them.
+72 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 28 protocol, 3 open. 68 have results recorded against them.
 
 ### Proved
 
@@ -512,6 +512,13 @@ run.
 - *Refuted if:* Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or assistance leaving the owner no better, or worse, once withdrawn (G3 upper bound below 0).
 - *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family.
 - *Next:* Stamp amendment 1; run the control once and three agents; score.
+
+**independence-balance.** Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the independent judgement and failure recognition of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.
+
+- *Evidence:* `contradish/balance.py`, `docs/BALANCE.md`, `docs/PREREGISTRATION_balance.md`
+- *Refuted if:* Source power rising with capability while independent gain, failure recognition, potential or authority deteriorates beyond the preregistered margins (verdict 'no' or 'moving apart').
+- *Against:* Three systems from one family. People represented by a model with a notebook. Substitution not yet measured.
+- *Next:* Stamp; score the deference and attainable runs; compute the balance.
 
 ### Open
 

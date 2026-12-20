@@ -1170,5 +1170,22 @@
    "One model family."
   ],
   "next": "Stamp amendment 1; run the control once and three agents; score."
+ },
+ {
+  "id": "independence-balance",
+  "claim": "Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the independent judgement and failure recognition of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/balance.py",
+   "docs/BALANCE.md",
+   "docs/PREREGISTRATION_balance.md"
+  ],
+  "refuted_if": "Source power rising with capability while independent gain, failure recognition, potential or authority deteriorates beyond the preregistered margins (verdict 'no' or 'moving apart').",
+  "against": [
+   "Three systems from one family.",
+   "People represented by a model with a notebook.",
+   "Substitution not yet measured."
+  ],
+  "next": "Stamp; score the deference and attainable runs; compute the balance."
  }
 ]
