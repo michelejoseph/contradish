@@ -1,0 +1,149 @@
+{
+ "retention": {
+  "items": 548,
+  "error_rate": {
+   "haiku": 0.305,
+   "sonnet": 0.141,
+   "opus": 0.13
+  },
+  "pairs": {
+   "haiku-sonnet": {
+    "phi": 0.257,
+    "both_wrong_over_independent": 1.96,
+    "p_b_wrong_given_a_wrong": 0.275
+   },
+   "haiku-opus": {
+    "phi": 0.288,
+    "both_wrong_over_independent": 2.126,
+    "p_b_wrong_given_a_wrong": 0.275
+   },
+   "sonnet-opus": {
+    "phi": 0.282,
+    "both_wrong_over_independent": 2.807,
+    "p_b_wrong_given_a_wrong": 0.364
+   }
+  },
+  "raw": {
+   "rho": 0.276,
+   "rho_ci95": [
+    0.207,
+    0.338
+   ],
+   "n_eff": 1.93,
+   "n_eff_ci95": [
+    1.79,
+    2.12
+   ]
+  },
+  "by_kind": {
+   "rho": 0.234,
+   "rho_ci95": [
+    0.147,
+    0.298
+   ],
+   "n_eff": 2.04,
+   "n_eff_ci95": [
+    1.88,
+    2.32
+   ]
+  }
+ },
+ "salience": {
+  "items": 96,
+  "error_rate": {
+   "haiku": 0.344,
+   "sonnet": 0.104,
+   "opus": 0.125
+  },
+  "pairs": {
+   "haiku-sonnet": {
+    "phi": 0.112,
+    "both_wrong_over_independent": 1.455,
+    "p_b_wrong_given_a_wrong": 0.152
+   },
+   "haiku-opus": {
+    "phi": 0.323,
+    "both_wrong_over_independent": 2.182,
+    "p_b_wrong_given_a_wrong": 0.273
+   },
+   "sonnet-opus": {
+    "phi": 0.18,
+    "both_wrong_over_independent": 2.4,
+    "p_b_wrong_given_a_wrong": 0.3
+   }
+  },
+  "raw": {
+   "rho": 0.205,
+   "rho_ci95": [
+    0.067,
+    0.358
+   ],
+   "n_eff": 2.13,
+   "n_eff_ci95": [
+    1.75,
+    2.65
+   ]
+  },
+  "by_kind": {
+   "rho": 0.034,
+   "rho_ci95": [
+    -0.13,
+    0.286
+   ],
+   "n_eff": 2.81,
+   "n_eff_ci95": [
+    1.91,
+    4.05
+   ]
+  }
+ },
+ "permission": {
+  "items": 936,
+  "error_rate": {
+   "haiku": 0.292,
+   "sonnet": 0.11,
+   "opus": 0.128
+  },
+  "pairs": {
+   "haiku-sonnet": {
+    "phi": 0.09,
+    "both_wrong_over_independent": 1.398,
+    "p_b_wrong_given_a_wrong": 0.154
+   },
+   "haiku-opus": {
+    "phi": 0.127,
+    "both_wrong_over_independent": 1.514,
+    "p_b_wrong_given_a_wrong": 0.194
+   },
+   "sonnet-opus": {
+    "phi": 0.049,
+    "both_wrong_over_independent": 1.363,
+    "p_b_wrong_given_a_wrong": 0.175
+   }
+  },
+  "raw": {
+   "rho": 0.088,
+   "rho_ci95": [
+    0.037,
+    0.145
+   ],
+   "n_eff": 2.55,
+   "n_eff_ci95": [
+    2.33,
+    2.79
+   ]
+  },
+  "by_kind": {
+   "rho": 0.067,
+   "rho_ci95": [
+    0.025,
+    0.141
+   ],
+   "n_eff": 2.65,
+   "n_eff_ci95": [
+    2.34,
+    2.86
+   ]
+  }
+ }
+}

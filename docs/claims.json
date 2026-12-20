@@ -590,5 +590,22 @@
    "The empirical estimate is exploratory: added after the shaping preregistration was frozen."
   ],
   "next": "Compute the discount when the Sonnet shaping run finishes."
+ },
+ {
+  "id": "diversity-of-intelligence",
+  "claim": "The independence of other intelligences has epistemic value: the rate of new knowledge depends on the effective number of independent intelligences, which concentration lowers; diversity of origin is plausibly necessary for indefinite evolution.",
+  "status": "measured",
+  "evidence": [
+   "contradish/diversity.py",
+   "docs/DIVERSITY.md",
+   "results/diversity_2026-12-19.json"
+  ],
+  "refuted_if": "Correlated intelligences discovering as fast as independent ones at equal capability; or internal diversity (ensembles, sampling) matching independent origin.",
+  "against": [
+   "Measured: three Claude models count as about 1.9 (retention) to 2.6 (permission) independent compressors out of 3; the prediction 'well under three' held for retention only. Correlation is task-dependent.",
+   "One reader and shared item difficulty inflate the correlation; the permission runs were incomplete; one vendor only.",
+   "The necessity argument is an argument, not a theorem; diversity is not sufficient, and less connectivity is not robustly better (network-epistemology literature)."
+  ],
+  "next": "Add another vendor's models; test whether error correlation rises with capability across providers."
  }
 ]

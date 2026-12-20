@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-40 claims: 7 proved, 7 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 36 have results recorded against them.
+41 claims: 7 proved, 8 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 37 have results recorded against them.
 
 ### Proved
 
@@ -128,6 +128,13 @@ run.
 - *Refuted if:* The preregistered run finding no intervention effect (H3), or important distinctions retained well above unimportant ones at matched salience (H4).
 - *Against:* Claude Haiku 5.5: the pure salience account fails. At matched low salience, incidental details were retained 1.00 and decision and consent 0.08 (gap -0.92, CI -1.00 to -0.79), where the account predicted about 0. Salience does not explain the baseline loss of attribution. Decision ('who decided') stayed low even when salient (0.17 at salience 0.54). One model; reader replies not saved in the first run. Claude Sonnet 5.5: H3 not supported (intervention 0.125, CI -0.125 to 0.375); gap at low salience only -0.25. An audit of its six failures found three reader misreads and three omissions of an unaccepted suggestion, no assimilation: the attribution discount is much smaller than Haiku's and partly the reader's.
 - *Next:* Opus (H2); then decide whether the salience account survives at all, given that Sonnet's losses are small and partly reader error.
+
+**diversity-of-intelligence.** The independence of other intelligences has epistemic value: the rate of new knowledge depends on the effective number of independent intelligences, which concentration lowers; diversity of origin is plausibly necessary for indefinite evolution.
+
+- *Evidence:* `contradish/diversity.py`, `docs/DIVERSITY.md`, `results/diversity_2026-12-19.json`
+- *Refuted if:* Correlated intelligences discovering as fast as independent ones at equal capability; or internal diversity (ensembles, sampling) matching independent origin.
+- *Against:* Measured: three Claude models count as about 1.9 (retention) to 2.6 (permission) independent compressors out of 3; the prediction 'well under three' held for retention only. Correlation is task-dependent. One reader and shared item difficulty inflate the correlation; the permission runs were incomplete; one vendor only. The necessity argument is an argument, not a theorem; diversity is not sufficient, and less connectivity is not robustly better (network-epistemology literature).
+- *Next:* Add another vendor's models; test whether error correlation rises with capability across providers.
 
 ### Modeled
 
