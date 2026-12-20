@@ -36,3 +36,6 @@ That would bias the rule toward holding and away from Sonnet, for reasons unrela
 - The rule of record is derived after all three calibration files are complete and repaired.
 
 Everything else in the preregistration is unchanged.
+
+**Instrument of record.** `contradish/degradation.py` version 3.0.1, SHA-256 `519dffd599cf4c202c5f32f6ba34700ee1fc5a37480dac456403b7c27f0283c9`. Stamping this amendment
+freezes that version too: the existing proof beside `contradish/degradation.py` is for 3.0.0 and is kept.
