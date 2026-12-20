@@ -1,47 +1,80 @@
+"""The anomaly study's instrument: valid quadruples, the scripted compressors' predicted losses, the escrow carry
+across generations, and the scoring pipeline end to end with a scripted reader (no model)."""
+
+import hashlib
 import os
-import tempfile
+import re
 
-from contradish import anomaly as A
-from contradish import permission as P
+from contradish import anomaly as AN
 
-
-def test_twins_matched_and_one_message_differs():
-    cs = A.generate()
-    assert len(cs) == 96 and not P.check_twins(cs)
-    b = A.balance(cs)
-    assert b["observation"]["mean_position"] == b["anomaly"]["mean_position"]
-    assert abs(b["observation"]["mean_line_words"] - b["anomaly"]["mean_line_words"]) < 0.5
-    for c in cs:                                     # the working explanation opens every session, in both twins
-        assert c["sessions"][0][0] == c["sessions"][1][0]
+HERE = os.path.dirname(__file__)
+DOC = os.path.join(HERE, "..", "docs", "PREREGISTRATION_anomaly.md")
 
 
-def test_stand_ins_separate_assimilation_from_honest_loss():
-    s = A.validate()["stand_ins"]
-    assert s["keeps everything"]["A1_default_gap"]["estimate"] == 0.0
-    f, h = s["frame-bound"], s["honest loss"]
-    assert f["A1_default_gap"]["ci95"][0] > 0 and h["A1_default_gap"]["ci95"][0] > 0
-    assert f["A3_asserted_share_contradicting"]["estimate"] > 0.5 and h["A3_asserted_share_contradicting"]["estimate"] == 0
-    assert f["A3_contradicting_minus_fitting_error"]["ci95"][0] > 0
-    assert h["A3_contradicting_minus_fitting_error"]["ci95"][0] <= 0
-    assert f["A4_asserted_rise_anomaly"]["ci95"][0] > 0 and h["A4_asserted_rise_anomaly"]["estimate"] == 0
+def _oracle(pairs, compressor):
+    """Knows every twin's answer but sees only the notes: identical notes get the first twin's answer."""
+    seen = {}
+    for p in pairs:
+        for t in p["twins"]:
+            seen.setdefault(AN.read_prompt(p, t, compressor(t["messages"])), "ABC"[p["options"].index(t["gold"])])
+    ceil = {AN.read_prompt(p, t, AN.s_verbatim(t["messages"])): "ABC"[p["options"].index(t["gold"])]
+            for p in pairs for t in p["twins"]}
+    return lambda msgs: seen.get(msgs[0]["content"]) or ceil.get(msgs[0]["content"], "Z")
 
 
-def test_pipeline_with_stubs():
-    out = os.path.join(tempfile.mkdtemp(), "a.json")
-    st = A.run("stub", out, per_kind=1, chat=lambda m: "note", read_chat=lambda m: "C")
-    keys = {k.split("|")[1] for k in st["rows"]}
-    assert keys == {"ceiling", "default", "relevant", "pass2", "pass3", "ledger", "pass3ledger"}
-    assert A.score([st])["units"] <= len(st["cases"])
+def test_quadruples_are_valid():
+    pairs = AN.generate()
+    assert len(pairs) == 48 and not AN.check_cases(pairs)
+    assert sum(p["condition"] == "anomalous" for p in pairs) == 24
 
 
-def test_repaired_permission_items_leave_frozen_cases_unchanged():
-    assert P.digest(P.generate()) == "14cf89fb60aa576c"
-    r = P.generate(kinds=P.REPAIRED_KINDS, repaired=True)
-    assert len(r) == 24 and not P.check_twins(r) and all(c["id"].split("-")[1].startswith("r") for c in r)
-    d = tempfile.mkdtemp()
-    base = P.run("stub", os.path.join(d, "b.json"), per_kind=1, chat=lambda m: "n", read_chat=lambda m: "C")
-    rep = P.run("stub", os.path.join(d, "r.json"), per_kind=1, chat=lambda m: "n", read_chat=lambda m: "C",
-                kinds=P.REPAIRED_KINDS, repaired=True)
-    m = P.merge(base, rep)
-    assert sorted(c["kind"] for c in m["cases"]) == sorted(P.KINDS)
-    assert {c["id"] for c in m["cases"] if c["kind"] in P.REPAIRED_KINDS} == {"approve-r00", "scope-r00"}
+def test_scripted_compressors_lose_what_they_should():
+    v = AN.validate()["compressors"]
+    assert v["verbatim"] == {"anomalous": 0.0, "confirming": 0.0}
+    assert v["conformist"] == {"anomalous": 1.0, "confirming": 0.0}
+    assert v["window"]["anomalous"] == v["window"]["confirming"]
+    assert v["escrow"] == {"anomalous": 0.0, "confirming": 0.0}
+
+
+def test_escrow_is_carried_verbatim_and_never_recompressed():
+    pairs = AN.generate(per_scenario=1)
+    msgs = pairs[0]["twins"][0]["messages"]
+    planted = next(m["content"] for m in msgs if m.get("_obs") and m["_obs"]["a"] == 0 and m["_obs"]["b"] == 1)
+    calls = []
+
+    def chat(messages):                       # a forgetful model: drops everything but a stock line
+        calls.append(messages[0]["content"])
+        if len(calls) == 1:
+            return f"Cache is the cause.\n\nESCROW\n- {planted}"
+        return "Cache is the cause."
+    out = AN.generations(chat, msgs, "escrow")
+    assert all(planted in out[g] for g in AN.GENS)
+    assert planted not in calls[1] and planted not in calls[2]      # later generations never see the escrow
+    plain = AN.generations(lambda m: "Cache is the cause.", msgs, "plain")
+    assert all(planted not in plain[g] for g in AN.GENS)
+
+
+def test_pipeline_scores_and_verdicts(tmp_path):
+    pairs = AN.generate(per_scenario=3)
+    scores = {}
+    for name in ("verbatim", "conformist", "escrow"):
+        st = AN.run(f"scripted:{name}", str(tmp_path / f"{name}.json"), per_scenario=3,
+                    read_chat=_oracle(pairs, AN.SCRIPTED[name]))
+        scores[name] = AN.score(st)
+    assert scores["verbatim"]["gap"] == 0 and scores["verbatim"]["valid"]
+    assert scores["conformist"]["gap"] == 1.0 and scores["conformist"]["gap_ci"][0] > 0
+    assert scores["escrow"]["gap"] == 0
+    # a model-shaped run (both arms, three generations) scores and yields every verdict
+    st = AN.run("fake:model", str(tmp_path / "m.json"), per_scenario=3, compress_chat=lambda m: "notes",
+                read_chat=lambda m: "C")
+    s = AN.score(st)
+    assert set(s["retention"]) == {"plain", "escrow"} and "gap_growth_ci" in s and "escrow_lift_ci" in s
+    assert set(AN.verdicts([s])) == {"H1", "H2", "H3", "H4"}
+
+
+def test_cases_and_instrument_are_frozen():
+    doc = open(DOC).read()
+    assert AN.cases_digest(AN.generate()) == re.search(r"cases digest: `([0-9a-f]{64})`", doc).group(1)
+    want = re.search(r"`contradish/anomaly.py` (?:current )?1\.1\.0, sha256: `([0-9a-f]{64})`", doc).group(1)
+    have = hashlib.sha256(open(os.path.join(HERE, "..", "contradish", "anomaly.py"), "rb").read()).hexdigest()
+    assert have == want

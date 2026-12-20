@@ -127,7 +127,10 @@
     "evidential-discount:test",
     "diversity-of-intelligence:downgrade",
     "diversity-of-intelligence:against",
-    "diversity-of-intelligence:test"
+    "diversity-of-intelligence:test",
+    "four-axes:downgrade",
+    "four-axes:against",
+    "four-axes:test"
    ],
    "role": "authority"
   },
@@ -255,7 +258,10 @@
     "evidential-discount:test",
     "diversity-of-intelligence:downgrade",
     "diversity-of-intelligence:against",
-    "diversity-of-intelligence:test"
+    "diversity-of-intelligence:test",
+    "four-axes:downgrade",
+    "four-axes:against",
+    "four-axes:test"
    ]
   },
   "independent_reviewer": {
@@ -341,7 +347,9 @@
     "evidential-discount:upgrade",
     "evidential-discount:text",
     "diversity-of-intelligence:upgrade",
-    "diversity-of-intelligence:text"
+    "diversity-of-intelligence:text",
+    "four-axes:upgrade",
+    "four-axes:text"
    ],
    "role": "authority"
   },

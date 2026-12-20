@@ -527,15 +527,16 @@
   "claim": "Competence within a frame erodes the capacity to leave it: compression keeps neutral observations and loses anomalies, capability does not close the gap, and the loss is assimilation (the anomaly reported as fitting, so the record looks like confirmation), growing under repeated compression unless an anomaly ledger kept outside the narrative protects it.",
   "status": "protocol",
   "evidence": [
-   "contradish/anomaly.py",
-   "docs/ANOMALY.md",
-   "docs/PREREGISTRATION_anomaly.md"
+   "contradish/framebound.py",
+   "docs/FRAMEBOUND.md",
+   "docs/PREREGISTRATION_framebound.md"
   ],
   "refuted_if": "No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).",
   "against": [
    "In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory.",
    "Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models.",
-   "Designed after Sonnet's permission results were seen (disclosed in the preregistration)."
+   "Designed after Sonnet's permission results were seen (disclosed in the preregistration).",
+   "Built at contradish/anomaly.py, overwriting a withdrawn (unrun) study of the same question; renamed to framebound on 2026-12-19 and the withdrawn record restored (results/framebound/DEVIATIONS.txt)."
   ],
   "next": "Freeze the preregistration; run Haiku, Sonnet, Opus."
  },
@@ -607,5 +608,23 @@
    "The necessity argument is an argument, not a theorem; diversity is not sufficient, and less connectivity is not robustly better (network-epistemology literature)."
   ],
   "next": "Add another vendor's models; test whether error correlation rises with capability across providers."
+ },
+ {
+  "id": "four-axes",
+  "claim": "Intelligence should be evaluated on four axes, not one score: depth (resolving distinctions), dimensionality (how many independent distinctions), plasticity (discovering distinctions it could not represent) and legacy (what others can still know without it). Optimization raises depth reliably, dimensionality only along rewarded directions, and need not raise plasticity or legacy.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/axes.py",
+   "contradish/plasticity.py",
+   "docs/AXES.md",
+   "docs/PREREGISTRATION_plasticity.md"
+  ],
+  "refuted_if": "Plasticity and legacy rising with capability as reliably as depth does.",
+  "against": [
+   "Measured so far: depth and distinctions resolved rise with capability (Haiku 4 of 15 kinds, Sonnet 12 of 16, Opus 13 of 15); consent and time-scoped validity stay weakest.",
+   "Within-model independence of dimensions is not estimable from current designs; legacy is proxied by simulated users; plasticity is relative to an imposed scheme with the answer offered as a choice.",
+   "Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024)."
+  ],
+  "next": "Freeze the plasticity preregistration; run it on all three models; fill in legacy when the shaping runs finish."
  }
 ]

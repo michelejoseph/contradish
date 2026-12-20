@@ -1,0 +1,10 @@
+Deviations from docs/PREREGISTRATION_framebound.md (stamped 2026-12-19 as docs/PREREGISTRATION_anomaly.md;
+timestamp proof docs/PREREGISTRATION_framebound.md.ots, byte-identical text)
+
+1. 2026-12-19, before any data: RENAME ONLY. The study was built at contradish/anomaly.py, tests/test_anomaly.py and
+   docs/PREREGISTRATION_anomaly.md, overwriting a different study of the same question that had been withdrawn unrun
+   on 2026-12-18 and kept as a record (docs/ARCHIVE.md). The withdrawn record is restored byte for byte at its own
+   paths. This study now lives at contradish/framebound.py, tests/test_framebound.py, docs/FRAMEBOUND.md and
+   docs/PREREGISTRATION_framebound.md; its results go to results/framebound/ where the preregistration says
+   results/anomaly/. The preregistration's text is unchanged (so its timestamp still verifies), and so are the
+   cases (digest f0c40287589da906) and every prompt, measure and hypothesis.

@@ -32,7 +32,7 @@ import random
 import re
 import sys
 
-from contradish import anomaly as A
+from contradish import framebound as A
 from contradish import permission as P
 
 SCHEMA, VERSION = "contradish.revision/1", "1.0.0"

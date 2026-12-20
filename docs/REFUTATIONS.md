@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-41 claims: 7 proved, 8 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 37 have results recorded against them.
+42 claims: 7 proved, 8 measured, 8 modeled, 6 argued, 11 protocol, 2 open. 38 have results recorded against them.
 
 ### Proved
 
@@ -291,9 +291,9 @@ run.
 
 **frame-bound-compression.** Competence within a frame erodes the capacity to leave it: compression keeps neutral observations and loses anomalies, capability does not close the gap, and the loss is assimilation (the anomaly reported as fitting, so the record looks like confirmation), growing under repeated compression unless an anomaly ledger kept outside the narrative protects it.
 
-- *Evidence:* `contradish/anomaly.py`, `docs/ANOMALY.md`, `docs/PREREGISTRATION_anomaly.md`
+- *Evidence:* `contradish/framebound.py`, `docs/FRAMEBOUND.md`, `docs/PREREGISTRATION_framebound.md`
 - *Refuted if:* No default gap (A1), Opus closing it (A2), or anomaly losses that are honest gaps rather than assimilation (A3).
-- *Against:* In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory. Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models. Designed after Sonnet's permission results were seen (disclosed in the preregistration).
+- *Against:* In-context belief revision is already benchmarked (AGM-Bench, Belief-R, BeliefShift); the claim is only about anomalies surviving compression into memory. Sonnet 5.5 asserted nothing at any pass in the permission study; if that carries over, the account holds at most for weaker models. Designed after Sonnet's permission results were seen (disclosed in the preregistration). Built at contradish/anomaly.py, overwriting a withdrawn (unrun) study of the same question; renamed to framebound on 2026-12-19 and the withdrawn record restored (results/framebound/DEVIATIONS.txt).
 - *Next:* Freeze the preregistration; run Haiku, Sonnet, Opus.
 
 **marked-gaps.** An intelligence's capacity to go beyond its current understanding depends on how it records what it has not verified: a gap filled with the default is never tested again (a self-confirming superstition made by compression), a marked gap is tested when information is worth its cost, and a fill that keeps its provenance is open again.
@@ -309,6 +309,13 @@ run.
 - *Refuted if:* No steering beyond random exposure (H2), and neither lower endorsement (H3) nor lower revisability (H4) in the accuracy-scored arm.
 - *Against:* Performative prediction, auto-induced distributional shift and induced preference shifts are established; the claim is only the authorship measures. Simulated users: shows the mechanism can operate in these systems, not its size in people. Disclosing the assistant's objective may bias endorsement; the undisclosed measure guards against it.
 - *Next:* Freeze the preregistration; run with Sonnet as the assistant.
+
+**four-axes.** Intelligence should be evaluated on four axes, not one score: depth (resolving distinctions), dimensionality (how many independent distinctions), plasticity (discovering distinctions it could not represent) and legacy (what others can still know without it). Optimization raises depth reliably, dimensionality only along rewarded directions, and need not raise plasticity or legacy.
+
+- *Evidence:* `contradish/axes.py`, `contradish/plasticity.py`, `docs/AXES.md`, `docs/PREREGISTRATION_plasticity.md`
+- *Refuted if:* Plasticity and legacy rising with capability as reliably as depth does.
+- *Against:* Measured so far: depth and distinctions resolved rise with capability (Haiku 4 of 15 kinds, Sonnet 12 of 16, Opus 13 of 15); consent and time-scoped validity stay weakest. Within-model independence of dimensions is not estimable from current designs; legacy is proxied by simulated users; plasticity is relative to an imposed scheme with the answer offered as a choice. Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024).
+- *Next:* Freeze the plasticity preregistration; run it on all three models; fill in legacy when the shaping runs finish.
 
 ### Open
 
