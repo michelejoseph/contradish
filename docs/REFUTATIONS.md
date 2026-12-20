@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-60 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 16 protocol, 3 open. 56 have results recorded against them.
+61 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 17 protocol, 3 open. 57 have results recorded against them.
 
 ### Proved
 
@@ -435,6 +435,13 @@ run.
 - *Refuted if:* Under amendment 1's decision rules: H1 not supported (Spearman below 0.30 or its interval including 0, under either scoring), or H2a not supported (pooled interval upper bound below 0.10).
 - *Against:* Motivated by exploratory model data (transformation 47-57% of fragility variance) from one vendor and one reader. The protection-value contrast (targeted versus matched semantic fields) is small by construction: about 60% power even with all replicates. Purpose is operationalized as instruction wording for coding-assistant logs; the human sample is small. Generality rests on four substrates (people and three models from one vendor); model replicates add precision, not diversity. Scorer blinding is imperfect: formatting is concealed and a blinding check reported. A limited test: one human sample and one model family, pooled by family; clustered (cases, writers, scorers) intervals leave H1 expected inconclusive at 24 writers even if the profile is right (target 96). Selective destruction must beat an additive baseline (purpose and distinction effects without interaction); the interaction is 19.5% of the profile variance, and the selectivity tests need the free-writing arm (simulated S1 power about 80% at 96 free-writing writers).
 - *Next:* Stamp amendment 4; collect the original study's data; invite independent replications with the kit, ideally with another vendor's models and a different population.
+
+**chain-law.** Across chains of transformations with different purposes, present objectives decide what each step discards, the discards multiply along the chain (loss = 1 - prod over steps of (1 - the purpose's loss rate)), and independent recovery, made possible by marking, alone decides whether they become permanent.
+
+- *Evidence:* `contradish/chains.py`, `docs/CHAINS.md`, `docs/PREREGISTRATION_chains.md`, `results/chains/predictions.json`
+- *Refuted if:* For the primary model, the product law not predicting chain losses (C1), predicting no better than first-step-only (C1b) or than the law without interaction (C2), or marking not reducing silent losses (C4).
+- *Against:* Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested. Models only; the route back is the original session, so measured recovery is an upper bound. Hollowing is predicted small (0.06) and only reported.
+- *Next:* Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus.
 
 ### Open
 

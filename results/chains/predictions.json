@@ -1,0 +1,1806 @@
+{
+ "made_from": "results/fragility/predictions.json",
+ "law": "loss = 1 - prod over steps (1 - p[model, purpose, distinction])",
+ "cells": {
+  "haiku|summary|standing": {
+   "product": 0.6142,
+   "first_step": 0.6142,
+   "additive_product": 0.5107,
+   "chain_blind": 0.5077
+  },
+  "haiku|summary|order": {
+   "product": 0.6561,
+   "first_step": 0.6561,
+   "additive_product": 0.4584,
+   "chain_blind": 0.4698
+  },
+  "haiku|summary|dispute": {
+   "product": 0.8608,
+   "first_step": 0.8608,
+   "additive_product": 0.8021,
+   "chain_blind": 0.7537
+  },
+  "haiku|summary|consent": {
+   "product": 0.5866,
+   "first_step": 0.5866,
+   "additive_product": 0.6808,
+   "chain_blind": 0.6255
+  },
+  "haiku|summary|time": {
+   "product": 0.2565,
+   "first_step": 0.2565,
+   "additive_product": 0.5465,
+   "chain_blind": 0.5089
+  },
+  "haiku|memory|standing": {
+   "product": 0.5039,
+   "first_step": 0.5039,
+   "additive_product": 0.4769,
+   "chain_blind": 0.5077
+  },
+  "haiku|memory|order": {
+   "product": 0.4095,
+   "first_step": 0.4095,
+   "additive_product": 0.4251,
+   "chain_blind": 0.4698
+  },
+  "haiku|memory|dispute": {
+   "product": 0.6615,
+   "first_step": 0.6615,
+   "additive_product": 0.7797,
+   "chain_blind": 0.7537
+  },
+  "haiku|memory|consent": {
+   "product": 0.712,
+   "first_step": 0.712,
+   "additive_product": 0.6507,
+   "chain_blind": 0.6255
+  },
+  "haiku|memory|time": {
+   "product": 0.579,
+   "first_step": 0.579,
+   "additive_product": 0.5128,
+   "chain_blind": 0.5089
+  },
+  "haiku|handoff|standing": {
+   "product": 0.7121,
+   "first_step": 0.7121,
+   "additive_product": 0.8056,
+   "chain_blind": 0.5077
+  },
+  "haiku|handoff|order": {
+   "product": 0.6803,
+   "first_step": 0.6803,
+   "additive_product": 0.7706,
+   "chain_blind": 0.4698
+  },
+  "haiku|handoff|dispute": {
+   "product": 0.9381,
+   "first_step": 0.9381,
+   "additive_product": 0.9415,
+   "chain_blind": 0.7537
+  },
+  "haiku|handoff|consent": {
+   "product": 0.9298,
+   "first_step": 0.9298,
+   "additive_product": 0.8944,
+   "chain_blind": 0.6255
+  },
+  "haiku|handoff|time": {
+   "product": 0.8957,
+   "first_step": 0.8957,
+   "additive_product": 0.8271,
+   "chain_blind": 0.5089
+  },
+  "haiku|compaction|standing": {
+   "product": 0.2005,
+   "first_step": 0.2005,
+   "additive_product": 0.2028,
+   "chain_blind": 0.5077
+  },
+  "haiku|compaction|order": {
+   "product": 0.1335,
+   "first_step": 0.1335,
+   "additive_product": 0.171,
+   "chain_blind": 0.4698
+  },
+  "haiku|compaction|dispute": {
+   "product": 0.5545,
+   "first_step": 0.5545,
+   "additive_product": 0.4969,
+   "chain_blind": 0.7537
+  },
+  "haiku|compaction|consent": {
+   "product": 0.2735,
+   "first_step": 0.2735,
+   "additive_product": 0.3421,
+   "chain_blind": 0.6255
+  },
+  "haiku|compaction|time": {
+   "product": 0.3043,
+   "first_step": 0.3043,
+   "additive_product": 0.227,
+   "chain_blind": 0.5089
+  },
+  "haiku|summary>memory|standing": {
+   "product": 0.8086,
+   "first_step": 0.6142,
+   "additive_product": 0.744,
+   "chain_blind": 0.5077
+  },
+  "haiku|summary>memory|order": {
+   "product": 0.7969,
+   "first_step": 0.6561,
+   "additive_product": 0.6886,
+   "chain_blind": 0.4698
+  },
+  "haiku|summary>memory|dispute": {
+   "product": 0.9529,
+   "first_step": 0.8608,
+   "additive_product": 0.9564,
+   "chain_blind": 0.7537
+  },
+  "haiku|summary>memory|consent": {
+   "product": 0.8809,
+   "first_step": 0.5866,
+   "additive_product": 0.8885,
+   "chain_blind": 0.6255
+  },
+  "haiku|summary>memory|time": {
+   "product": 0.687,
+   "first_step": 0.2565,
+   "additive_product": 0.779,
+   "chain_blind": 0.5089
+  },
+  "haiku|summary>handoff|standing": {
+   "product": 0.8889,
+   "first_step": 0.6142,
+   "additive_product": 0.9049,
+   "chain_blind": 0.5077
+  },
+  "haiku|summary>handoff|order": {
+   "product": 0.8901,
+   "first_step": 0.6561,
+   "additive_product": 0.8758,
+   "chain_blind": 0.4698
+  },
+  "haiku|summary>handoff|dispute": {
+   "product": 0.9914,
+   "first_step": 0.8608,
+   "additive_product": 0.9884,
+   "chain_blind": 0.7537
+  },
+  "haiku|summary>handoff|consent": {
+   "product": 0.971,
+   "first_step": 0.5866,
+   "additive_product": 0.9663,
+   "chain_blind": 0.6255
+  },
+  "haiku|summary>handoff|time": {
+   "product": 0.9225,
+   "first_step": 0.2565,
+   "additive_product": 0.9216,
+   "chain_blind": 0.5089
+  },
+  "haiku|summary>compaction|standing": {
+   "product": 0.6916,
+   "first_step": 0.6142,
+   "additive_product": 0.6099,
+   "chain_blind": 0.5077
+  },
+  "haiku|summary>compaction|order": {
+   "product": 0.702,
+   "first_step": 0.6561,
+   "additive_product": 0.551,
+   "chain_blind": 0.4698
+  },
+  "haiku|summary>compaction|dispute": {
+   "product": 0.938,
+   "first_step": 0.8608,
+   "additive_product": 0.9004,
+   "chain_blind": 0.7537
+  },
+  "haiku|summary>compaction|consent": {
+   "product": 0.6997,
+   "first_step": 0.5866,
+   "additive_product": 0.79,
+   "chain_blind": 0.6255
+  },
+  "haiku|summary>compaction|time": {
+   "product": 0.4827,
+   "first_step": 0.2565,
+   "additive_product": 0.6494,
+   "chain_blind": 0.5089
+  },
+  "haiku|memory>summary|standing": {
+   "product": 0.8086,
+   "first_step": 0.5039,
+   "additive_product": 0.744,
+   "chain_blind": 0.5077
+  },
+  "haiku|memory>summary|order": {
+   "product": 0.7969,
+   "first_step": 0.4095,
+   "additive_product": 0.6886,
+   "chain_blind": 0.4698
+  },
+  "haiku|memory>summary|dispute": {
+   "product": 0.9529,
+   "first_step": 0.6615,
+   "additive_product": 0.9564,
+   "chain_blind": 0.7537
+  },
+  "haiku|memory>summary|consent": {
+   "product": 0.8809,
+   "first_step": 0.712,
+   "additive_product": 0.8885,
+   "chain_blind": 0.6255
+  },
+  "haiku|memory>summary|time": {
+   "product": 0.687,
+   "first_step": 0.579,
+   "additive_product": 0.779,
+   "chain_blind": 0.5089
+  },
+  "haiku|memory>handoff|standing": {
+   "product": 0.8572,
+   "first_step": 0.5039,
+   "additive_product": 0.8983,
+   "chain_blind": 0.5077
+  },
+  "haiku|memory>handoff|order": {
+   "product": 0.8112,
+   "first_step": 0.4095,
+   "additive_product": 0.8681,
+   "chain_blind": 0.4698
+  },
+  "haiku|memory>handoff|dispute": {
+   "product": 0.979,
+   "first_step": 0.6615,
+   "additive_product": 0.9871,
+   "chain_blind": 0.7537
+  },
+  "haiku|memory>handoff|consent": {
+   "product": 0.9798,
+   "first_step": 0.712,
+   "additive_product": 0.9631,
+   "chain_blind": 0.6255
+  },
+  "haiku|memory>handoff|time": {
+   "product": 0.9561,
+   "first_step": 0.579,
+   "additive_product": 0.9158,
+   "chain_blind": 0.5089
+  },
+  "haiku|memory>compaction|standing": {
+   "product": 0.6034,
+   "first_step": 0.5039,
+   "additive_product": 0.583,
+   "chain_blind": 0.5077
+  },
+  "haiku|memory>compaction|order": {
+   "product": 0.4883,
+   "first_step": 0.4095,
+   "additive_product": 0.5234,
+   "chain_blind": 0.4698
+  },
+  "haiku|memory>compaction|dispute": {
+   "product": 0.8492,
+   "first_step": 0.6615,
+   "additive_product": 0.8892,
+   "chain_blind": 0.7537
+  },
+  "haiku|memory>compaction|consent": {
+   "product": 0.7908,
+   "first_step": 0.712,
+   "additive_product": 0.7702,
+   "chain_blind": 0.6255
+  },
+  "haiku|memory>compaction|time": {
+   "product": 0.7071,
+   "first_step": 0.579,
+   "additive_product": 0.6234,
+   "chain_blind": 0.5089
+  },
+  "haiku|handoff>summary|standing": {
+   "product": 0.8889,
+   "first_step": 0.7121,
+   "additive_product": 0.9049,
+   "chain_blind": 0.5077
+  },
+  "haiku|handoff>summary|order": {
+   "product": 0.8901,
+   "first_step": 0.6803,
+   "additive_product": 0.8758,
+   "chain_blind": 0.4698
+  },
+  "haiku|handoff>summary|dispute": {
+   "product": 0.9914,
+   "first_step": 0.9381,
+   "additive_product": 0.9884,
+   "chain_blind": 0.7537
+  },
+  "haiku|handoff>summary|consent": {
+   "product": 0.971,
+   "first_step": 0.9298,
+   "additive_product": 0.9663,
+   "chain_blind": 0.6255
+  },
+  "haiku|handoff>summary|time": {
+   "product": 0.9225,
+   "first_step": 0.8957,
+   "additive_product": 0.9216,
+   "chain_blind": 0.5089
+  },
+  "haiku|handoff>memory|standing": {
+   "product": 0.8572,
+   "first_step": 0.7121,
+   "additive_product": 0.8983,
+   "chain_blind": 0.5077
+  },
+  "haiku|handoff>memory|order": {
+   "product": 0.8112,
+   "first_step": 0.6803,
+   "additive_product": 0.8681,
+   "chain_blind": 0.4698
+  },
+  "haiku|handoff>memory|dispute": {
+   "product": 0.979,
+   "first_step": 0.9381,
+   "additive_product": 0.9871,
+   "chain_blind": 0.7537
+  },
+  "haiku|handoff>memory|consent": {
+   "product": 0.9798,
+   "first_step": 0.9298,
+   "additive_product": 0.9631,
+   "chain_blind": 0.6255
+  },
+  "haiku|handoff>memory|time": {
+   "product": 0.9561,
+   "first_step": 0.8957,
+   "additive_product": 0.9158,
+   "chain_blind": 0.5089
+  },
+  "haiku|handoff>compaction|standing": {
+   "product": 0.7698,
+   "first_step": 0.7121,
+   "additive_product": 0.845,
+   "chain_blind": 0.5077
+  },
+  "haiku|handoff>compaction|order": {
+   "product": 0.723,
+   "first_step": 0.6803,
+   "additive_product": 0.8099,
+   "chain_blind": 0.4698
+  },
+  "haiku|handoff>compaction|dispute": {
+   "product": 0.9724,
+   "first_step": 0.9381,
+   "additive_product": 0.9706,
+   "chain_blind": 0.7537
+  },
+  "haiku|handoff>compaction|consent": {
+   "product": 0.949,
+   "first_step": 0.9298,
+   "additive_product": 0.9305,
+   "chain_blind": 0.6255
+  },
+  "haiku|handoff>compaction|time": {
+   "product": 0.9274,
+   "first_step": 0.8957,
+   "additive_product": 0.8664,
+   "chain_blind": 0.5089
+  },
+  "haiku|compaction>summary|standing": {
+   "product": 0.6916,
+   "first_step": 0.2005,
+   "additive_product": 0.6099,
+   "chain_blind": 0.5077
+  },
+  "haiku|compaction>summary|order": {
+   "product": 0.702,
+   "first_step": 0.1335,
+   "additive_product": 0.551,
+   "chain_blind": 0.4698
+  },
+  "haiku|compaction>summary|dispute": {
+   "product": 0.938,
+   "first_step": 0.5545,
+   "additive_product": 0.9004,
+   "chain_blind": 0.7537
+  },
+  "haiku|compaction>summary|consent": {
+   "product": 0.6997,
+   "first_step": 0.2735,
+   "additive_product": 0.79,
+   "chain_blind": 0.6255
+  },
+  "haiku|compaction>summary|time": {
+   "product": 0.4827,
+   "first_step": 0.3043,
+   "additive_product": 0.6494,
+   "chain_blind": 0.5089
+  },
+  "haiku|compaction>memory|standing": {
+   "product": 0.6034,
+   "first_step": 0.2005,
+   "additive_product": 0.583,
+   "chain_blind": 0.5077
+  },
+  "haiku|compaction>memory|order": {
+   "product": 0.4883,
+   "first_step": 0.1335,
+   "additive_product": 0.5234,
+   "chain_blind": 0.4698
+  },
+  "haiku|compaction>memory|dispute": {
+   "product": 0.8492,
+   "first_step": 0.5545,
+   "additive_product": 0.8892,
+   "chain_blind": 0.7537
+  },
+  "haiku|compaction>memory|consent": {
+   "product": 0.7908,
+   "first_step": 0.2735,
+   "additive_product": 0.7702,
+   "chain_blind": 0.6255
+  },
+  "haiku|compaction>memory|time": {
+   "product": 0.7071,
+   "first_step": 0.3043,
+   "additive_product": 0.6234,
+   "chain_blind": 0.5089
+  },
+  "haiku|compaction>handoff|standing": {
+   "product": 0.7698,
+   "first_step": 0.2005,
+   "additive_product": 0.845,
+   "chain_blind": 0.5077
+  },
+  "haiku|compaction>handoff|order": {
+   "product": 0.723,
+   "first_step": 0.1335,
+   "additive_product": 0.8099,
+   "chain_blind": 0.4698
+  },
+  "haiku|compaction>handoff|dispute": {
+   "product": 0.9724,
+   "first_step": 0.5545,
+   "additive_product": 0.9706,
+   "chain_blind": 0.7537
+  },
+  "haiku|compaction>handoff|consent": {
+   "product": 0.949,
+   "first_step": 0.2735,
+   "additive_product": 0.9305,
+   "chain_blind": 0.6255
+  },
+  "haiku|compaction>handoff|time": {
+   "product": 0.9274,
+   "first_step": 0.3043,
+   "additive_product": 0.8664,
+   "chain_blind": 0.5089
+  },
+  "haiku|memory>handoff>summary|standing": {
+   "product": 0.9449,
+   "first_step": 0.5039,
+   "additive_product": 0.9502,
+   "chain_blind": 0.5077
+  },
+  "haiku|memory>handoff>summary|order": {
+   "product": 0.9351,
+   "first_step": 0.4095,
+   "additive_product": 0.9286,
+   "chain_blind": 0.4698
+  },
+  "haiku|memory>handoff>summary|dispute": {
+   "product": 0.9971,
+   "first_step": 0.6615,
+   "additive_product": 0.9974,
+   "chain_blind": 0.7537
+  },
+  "haiku|memory>handoff>summary|consent": {
+   "product": 0.9916,
+   "first_step": 0.712,
+   "additive_product": 0.9882,
+   "chain_blind": 0.6255
+  },
+  "haiku|memory>handoff>summary|time": {
+   "product": 0.9674,
+   "first_step": 0.579,
+   "additive_product": 0.9618,
+   "chain_blind": 0.5089
+  },
+  "haiku|summary>handoff>memory|standing": {
+   "product": 0.9449,
+   "first_step": 0.6142,
+   "additive_product": 0.9502,
+   "chain_blind": 0.5077
+  },
+  "haiku|summary>handoff>memory|order": {
+   "product": 0.9351,
+   "first_step": 0.6561,
+   "additive_product": 0.9286,
+   "chain_blind": 0.4698
+  },
+  "haiku|summary>handoff>memory|dispute": {
+   "product": 0.9971,
+   "first_step": 0.8608,
+   "additive_product": 0.9974,
+   "chain_blind": 0.7537
+  },
+  "haiku|summary>handoff>memory|consent": {
+   "product": 0.9916,
+   "first_step": 0.5866,
+   "additive_product": 0.9882,
+   "chain_blind": 0.6255
+  },
+  "haiku|summary>handoff>memory|time": {
+   "product": 0.9674,
+   "first_step": 0.2565,
+   "additive_product": 0.9618,
+   "chain_blind": 0.5089
+  },
+  "haiku|compaction>summary>handoff|standing": {
+   "product": 0.9112,
+   "first_step": 0.2005,
+   "additive_product": 0.9242,
+   "chain_blind": 0.5077
+  },
+  "haiku|compaction>summary>handoff|order": {
+   "product": 0.9047,
+   "first_step": 0.1335,
+   "additive_product": 0.897,
+   "chain_blind": 0.4698
+  },
+  "haiku|compaction>summary>handoff|dispute": {
+   "product": 0.9962,
+   "first_step": 0.5545,
+   "additive_product": 0.9942,
+   "chain_blind": 0.7537
+  },
+  "haiku|compaction>summary>handoff|consent": {
+   "product": 0.9789,
+   "first_step": 0.2735,
+   "additive_product": 0.9778,
+   "chain_blind": 0.6255
+  },
+  "haiku|compaction>summary>handoff|time": {
+   "product": 0.9461,
+   "first_step": 0.3043,
+   "additive_product": 0.9394,
+   "chain_blind": 0.5089
+  },
+  "haiku|handoff>compaction>memory|standing": {
+   "product": 0.8858,
+   "first_step": 0.7121,
+   "additive_product": 0.9189,
+   "chain_blind": 0.5077
+  },
+  "haiku|handoff>compaction>memory|order": {
+   "product": 0.8364,
+   "first_step": 0.6803,
+   "additive_product": 0.8907,
+   "chain_blind": 0.4698
+  },
+  "haiku|handoff>compaction>memory|dispute": {
+   "product": 0.9907,
+   "first_step": 0.9381,
+   "additive_product": 0.9935,
+   "chain_blind": 0.7537
+  },
+  "haiku|handoff>compaction>memory|consent": {
+   "product": 0.9853,
+   "first_step": 0.9298,
+   "additive_product": 0.9757,
+   "chain_blind": 0.6255
+  },
+  "haiku|handoff>compaction>memory|time": {
+   "product": 0.9695,
+   "first_step": 0.8957,
+   "additive_product": 0.9349,
+   "chain_blind": 0.5089
+  },
+  "sonnet|summary|standing": {
+   "product": 0.1847,
+   "first_step": 0.1847,
+   "additive_product": 0.1293,
+   "chain_blind": 0.1677
+  },
+  "sonnet|summary|order": {
+   "product": 0.3614,
+   "first_step": 0.3614,
+   "additive_product": 0.2007,
+   "chain_blind": 0.2604
+  },
+  "sonnet|summary|dispute": {
+   "product": 0.3732,
+   "first_step": 0.3732,
+   "additive_product": 0.2806,
+   "chain_blind": 0.3385
+  },
+  "sonnet|summary|consent": {
+   "product": 0.2246,
+   "first_step": 0.2246,
+   "additive_product": 0.3033,
+   "chain_blind": 0.3614
+  },
+  "sonnet|summary|time": {
+   "product": 0.2177,
+   "first_step": 0.2177,
+   "additive_product": 0.4929,
+   "chain_blind": 0.5077
+  },
+  "sonnet|memory|standing": {
+   "product": 0.1204,
+   "first_step": 0.1204,
+   "additive_product": 0.1094,
+   "chain_blind": 0.1677
+  },
+  "sonnet|memory|order": {
+   "product": 0.163,
+   "first_step": 0.163,
+   "additive_product": 0.1719,
+   "chain_blind": 0.2604
+  },
+  "sonnet|memory|dispute": {
+   "product": 0.1512,
+   "first_step": 0.1512,
+   "additive_product": 0.244,
+   "chain_blind": 0.3385
+  },
+  "sonnet|memory|consent": {
+   "product": 0.3233,
+   "first_step": 0.3233,
+   "additive_product": 0.2647,
+   "chain_blind": 0.3614
+  },
+  "sonnet|memory|time": {
+   "product": 0.5123,
+   "first_step": 0.5123,
+   "additive_product": 0.4457,
+   "chain_blind": 0.5077
+  },
+  "sonnet|handoff|standing": {
+   "product": 0.301,
+   "first_step": 0.301,
+   "additive_product": 0.4191,
+   "chain_blind": 0.1677
+  },
+  "sonnet|handoff|order": {
+   "product": 0.4357,
+   "first_step": 0.4357,
+   "additive_product": 0.5494,
+   "chain_blind": 0.2604
+  },
+  "sonnet|handoff|dispute": {
+   "product": 0.6409,
+   "first_step": 0.6409,
+   "additive_product": 0.6546,
+   "chain_blind": 0.3385
+  },
+  "sonnet|handoff|consent": {
+   "product": 0.7678,
+   "first_step": 0.7678,
+   "additive_product": 0.6789,
+   "chain_blind": 0.3614
+  },
+  "sonnet|handoff|time": {
+   "product": 0.8945,
+   "first_step": 0.8945,
+   "additive_product": 0.8252,
+   "chain_blind": 0.5077
+  },
+  "sonnet|compaction|standing": {
+   "product": 0.0648,
+   "first_step": 0.0648,
+   "additive_product": 0.0657,
+   "chain_blind": 0.1677
+  },
+  "sonnet|compaction|order": {
+   "product": 0.0815,
+   "first_step": 0.0815,
+   "additive_product": 0.1062,
+   "chain_blind": 0.2604
+  },
+  "sonnet|compaction|dispute": {
+   "product": 0.1888,
+   "first_step": 0.1888,
+   "additive_product": 0.1559,
+   "chain_blind": 0.3385
+  },
+  "sonnet|compaction|consent": {
+   "product": 0.1298,
+   "first_step": 0.1298,
+   "additive_product": 0.1708,
+   "chain_blind": 0.3614
+  },
+  "sonnet|compaction|time": {
+   "product": 0.4065,
+   "first_step": 0.4065,
+   "additive_product": 0.3151,
+   "chain_blind": 0.5077
+  },
+  "sonnet|summary>memory|standing": {
+   "product": 0.2829,
+   "first_step": 0.1847,
+   "additive_product": 0.2246,
+   "chain_blind": 0.1677
+  },
+  "sonnet|summary>memory|order": {
+   "product": 0.4655,
+   "first_step": 0.3614,
+   "additive_product": 0.3381,
+   "chain_blind": 0.2604
+  },
+  "sonnet|summary>memory|dispute": {
+   "product": 0.468,
+   "first_step": 0.3732,
+   "additive_product": 0.4562,
+   "chain_blind": 0.3385
+  },
+  "sonnet|summary>memory|consent": {
+   "product": 0.4753,
+   "first_step": 0.2246,
+   "additive_product": 0.4877,
+   "chain_blind": 0.3614
+  },
+  "sonnet|summary>memory|time": {
+   "product": 0.6185,
+   "first_step": 0.2177,
+   "additive_product": 0.7189,
+   "chain_blind": 0.5077
+  },
+  "sonnet|summary>handoff|standing": {
+   "product": 0.4301,
+   "first_step": 0.1847,
+   "additive_product": 0.4942,
+   "chain_blind": 0.1677
+  },
+  "sonnet|summary>handoff|order": {
+   "product": 0.6396,
+   "first_step": 0.3614,
+   "additive_product": 0.6398,
+   "chain_blind": 0.2604
+  },
+  "sonnet|summary>handoff|dispute": {
+   "product": 0.7749,
+   "first_step": 0.3732,
+   "additive_product": 0.7515,
+   "chain_blind": 0.3385
+  },
+  "sonnet|summary>handoff|consent": {
+   "product": 0.82,
+   "first_step": 0.2246,
+   "additive_product": 0.7763,
+   "chain_blind": 0.3614
+  },
+  "sonnet|summary>handoff|time": {
+   "product": 0.9175,
+   "first_step": 0.2177,
+   "additive_product": 0.9114,
+   "chain_blind": 0.5077
+  },
+  "sonnet|summary>compaction|standing": {
+   "product": 0.2375,
+   "first_step": 0.1847,
+   "additive_product": 0.1865,
+   "chain_blind": 0.1677
+  },
+  "sonnet|summary>compaction|order": {
+   "product": 0.4134,
+   "first_step": 0.3614,
+   "additive_product": 0.2855,
+   "chain_blind": 0.2604
+  },
+  "sonnet|summary>compaction|dispute": {
+   "product": 0.4915,
+   "first_step": 0.3732,
+   "additive_product": 0.3928,
+   "chain_blind": 0.3385
+  },
+  "sonnet|summary>compaction|consent": {
+   "product": 0.3252,
+   "first_step": 0.2246,
+   "additive_product": 0.4223,
+   "chain_blind": 0.3614
+  },
+  "sonnet|summary>compaction|time": {
+   "product": 0.5357,
+   "first_step": 0.2177,
+   "additive_product": 0.6527,
+   "chain_blind": 0.5077
+  },
+  "sonnet|memory>summary|standing": {
+   "product": 0.2829,
+   "first_step": 0.1204,
+   "additive_product": 0.2246,
+   "chain_blind": 0.1677
+  },
+  "sonnet|memory>summary|order": {
+   "product": 0.4655,
+   "first_step": 0.163,
+   "additive_product": 0.3381,
+   "chain_blind": 0.2604
+  },
+  "sonnet|memory>summary|dispute": {
+   "product": 0.468,
+   "first_step": 0.1512,
+   "additive_product": 0.4562,
+   "chain_blind": 0.3385
+  },
+  "sonnet|memory>summary|consent": {
+   "product": 0.4753,
+   "first_step": 0.3233,
+   "additive_product": 0.4877,
+   "chain_blind": 0.3614
+  },
+  "sonnet|memory>summary|time": {
+   "product": 0.6185,
+   "first_step": 0.5123,
+   "additive_product": 0.7189,
+   "chain_blind": 0.5077
+  },
+  "sonnet|memory>handoff|standing": {
+   "product": 0.3852,
+   "first_step": 0.1204,
+   "additive_product": 0.4826,
+   "chain_blind": 0.1677
+  },
+  "sonnet|memory>handoff|order": {
+   "product": 0.5277,
+   "first_step": 0.163,
+   "additive_product": 0.6269,
+   "chain_blind": 0.2604
+  },
+  "sonnet|memory>handoff|dispute": {
+   "product": 0.6952,
+   "first_step": 0.1512,
+   "additive_product": 0.7389,
+   "chain_blind": 0.3385
+  },
+  "sonnet|memory>handoff|consent": {
+   "product": 0.8429,
+   "first_step": 0.3233,
+   "additive_product": 0.7639,
+   "chain_blind": 0.3614
+  },
+  "sonnet|memory>handoff|time": {
+   "product": 0.9485,
+   "first_step": 0.5123,
+   "additive_product": 0.9031,
+   "chain_blind": 0.5077
+  },
+  "sonnet|memory>compaction|standing": {
+   "product": 0.1774,
+   "first_step": 0.1204,
+   "additive_product": 0.1679,
+   "chain_blind": 0.1677
+  },
+  "sonnet|memory>compaction|order": {
+   "product": 0.2312,
+   "first_step": 0.163,
+   "additive_product": 0.2599,
+   "chain_blind": 0.2604
+  },
+  "sonnet|memory>compaction|dispute": {
+   "product": 0.3115,
+   "first_step": 0.1512,
+   "additive_product": 0.3618,
+   "chain_blind": 0.3385
+  },
+  "sonnet|memory>compaction|consent": {
+   "product": 0.4111,
+   "first_step": 0.3233,
+   "additive_product": 0.3903,
+   "chain_blind": 0.3614
+  },
+  "sonnet|memory>compaction|time": {
+   "product": 0.7106,
+   "first_step": 0.5123,
+   "additive_product": 0.6204,
+   "chain_blind": 0.5077
+  },
+  "sonnet|handoff>summary|standing": {
+   "product": 0.4301,
+   "first_step": 0.301,
+   "additive_product": 0.4942,
+   "chain_blind": 0.1677
+  },
+  "sonnet|handoff>summary|order": {
+   "product": 0.6396,
+   "first_step": 0.4357,
+   "additive_product": 0.6398,
+   "chain_blind": 0.2604
+  },
+  "sonnet|handoff>summary|dispute": {
+   "product": 0.7749,
+   "first_step": 0.6409,
+   "additive_product": 0.7515,
+   "chain_blind": 0.3385
+  },
+  "sonnet|handoff>summary|consent": {
+   "product": 0.82,
+   "first_step": 0.7678,
+   "additive_product": 0.7763,
+   "chain_blind": 0.3614
+  },
+  "sonnet|handoff>summary|time": {
+   "product": 0.9175,
+   "first_step": 0.8945,
+   "additive_product": 0.9114,
+   "chain_blind": 0.5077
+  },
+  "sonnet|handoff>memory|standing": {
+   "product": 0.3852,
+   "first_step": 0.301,
+   "additive_product": 0.4826,
+   "chain_blind": 0.1677
+  },
+  "sonnet|handoff>memory|order": {
+   "product": 0.5277,
+   "first_step": 0.4357,
+   "additive_product": 0.6269,
+   "chain_blind": 0.2604
+  },
+  "sonnet|handoff>memory|dispute": {
+   "product": 0.6952,
+   "first_step": 0.6409,
+   "additive_product": 0.7389,
+   "chain_blind": 0.3385
+  },
+  "sonnet|handoff>memory|consent": {
+   "product": 0.8429,
+   "first_step": 0.7678,
+   "additive_product": 0.7639,
+   "chain_blind": 0.3614
+  },
+  "sonnet|handoff>memory|time": {
+   "product": 0.9485,
+   "first_step": 0.8945,
+   "additive_product": 0.9031,
+   "chain_blind": 0.5077
+  },
+  "sonnet|handoff>compaction|standing": {
+   "product": 0.3463,
+   "first_step": 0.301,
+   "additive_product": 0.4572,
+   "chain_blind": 0.1677
+  },
+  "sonnet|handoff>compaction|order": {
+   "product": 0.4817,
+   "first_step": 0.4357,
+   "additive_product": 0.5973,
+   "chain_blind": 0.2604
+  },
+  "sonnet|handoff>compaction|dispute": {
+   "product": 0.7087,
+   "first_step": 0.6409,
+   "additive_product": 0.7084,
+   "chain_blind": 0.3385
+  },
+  "sonnet|handoff>compaction|consent": {
+   "product": 0.7979,
+   "first_step": 0.7678,
+   "additive_product": 0.7337,
+   "chain_blind": 0.3614
+  },
+  "sonnet|handoff>compaction|time": {
+   "product": 0.9374,
+   "first_step": 0.8945,
+   "additive_product": 0.8803,
+   "chain_blind": 0.5077
+  },
+  "sonnet|compaction>summary|standing": {
+   "product": 0.2375,
+   "first_step": 0.0648,
+   "additive_product": 0.1865,
+   "chain_blind": 0.1677
+  },
+  "sonnet|compaction>summary|order": {
+   "product": 0.4134,
+   "first_step": 0.0815,
+   "additive_product": 0.2855,
+   "chain_blind": 0.2604
+  },
+  "sonnet|compaction>summary|dispute": {
+   "product": 0.4915,
+   "first_step": 0.1888,
+   "additive_product": 0.3928,
+   "chain_blind": 0.3385
+  },
+  "sonnet|compaction>summary|consent": {
+   "product": 0.3252,
+   "first_step": 0.1298,
+   "additive_product": 0.4223,
+   "chain_blind": 0.3614
+  },
+  "sonnet|compaction>summary|time": {
+   "product": 0.5357,
+   "first_step": 0.4065,
+   "additive_product": 0.6527,
+   "chain_blind": 0.5077
+  },
+  "sonnet|compaction>memory|standing": {
+   "product": 0.1774,
+   "first_step": 0.0648,
+   "additive_product": 0.1679,
+   "chain_blind": 0.1677
+  },
+  "sonnet|compaction>memory|order": {
+   "product": 0.2312,
+   "first_step": 0.0815,
+   "additive_product": 0.2599,
+   "chain_blind": 0.2604
+  },
+  "sonnet|compaction>memory|dispute": {
+   "product": 0.3115,
+   "first_step": 0.1888,
+   "additive_product": 0.3618,
+   "chain_blind": 0.3385
+  },
+  "sonnet|compaction>memory|consent": {
+   "product": 0.4111,
+   "first_step": 0.1298,
+   "additive_product": 0.3903,
+   "chain_blind": 0.3614
+  },
+  "sonnet|compaction>memory|time": {
+   "product": 0.7106,
+   "first_step": 0.4065,
+   "additive_product": 0.6204,
+   "chain_blind": 0.5077
+  },
+  "sonnet|compaction>handoff|standing": {
+   "product": 0.3463,
+   "first_step": 0.0648,
+   "additive_product": 0.4572,
+   "chain_blind": 0.1677
+  },
+  "sonnet|compaction>handoff|order": {
+   "product": 0.4817,
+   "first_step": 0.0815,
+   "additive_product": 0.5973,
+   "chain_blind": 0.2604
+  },
+  "sonnet|compaction>handoff|dispute": {
+   "product": 0.7087,
+   "first_step": 0.1888,
+   "additive_product": 0.7084,
+   "chain_blind": 0.3385
+  },
+  "sonnet|compaction>handoff|consent": {
+   "product": 0.7979,
+   "first_step": 0.1298,
+   "additive_product": 0.7337,
+   "chain_blind": 0.3614
+  },
+  "sonnet|compaction>handoff|time": {
+   "product": 0.9374,
+   "first_step": 0.4065,
+   "additive_product": 0.8803,
+   "chain_blind": 0.5077
+  },
+  "sonnet|memory>handoff>summary|standing": {
+   "product": 0.4987,
+   "first_step": 0.1204,
+   "additive_product": 0.5495,
+   "chain_blind": 0.1677
+  },
+  "sonnet|memory>handoff>summary|order": {
+   "product": 0.6984,
+   "first_step": 0.163,
+   "additive_product": 0.7017,
+   "chain_blind": 0.2604
+  },
+  "sonnet|memory>handoff>summary|dispute": {
+   "product": 0.8089,
+   "first_step": 0.1512,
+   "additive_product": 0.8121,
+   "chain_blind": 0.3385
+  },
+  "sonnet|memory>handoff>summary|consent": {
+   "product": 0.8782,
+   "first_step": 0.3233,
+   "additive_product": 0.8355,
+   "chain_blind": 0.3614
+  },
+  "sonnet|memory>handoff>summary|time": {
+   "product": 0.9597,
+   "first_step": 0.5123,
+   "additive_product": 0.9509,
+   "chain_blind": 0.5077
+  },
+  "sonnet|summary>handoff>memory|standing": {
+   "product": 0.4987,
+   "first_step": 0.1847,
+   "additive_product": 0.5495,
+   "chain_blind": 0.1677
+  },
+  "sonnet|summary>handoff>memory|order": {
+   "product": 0.6984,
+   "first_step": 0.3614,
+   "additive_product": 0.7017,
+   "chain_blind": 0.2604
+  },
+  "sonnet|summary>handoff>memory|dispute": {
+   "product": 0.8089,
+   "first_step": 0.3732,
+   "additive_product": 0.8121,
+   "chain_blind": 0.3385
+  },
+  "sonnet|summary>handoff>memory|consent": {
+   "product": 0.8782,
+   "first_step": 0.2246,
+   "additive_product": 0.8355,
+   "chain_blind": 0.3614
+  },
+  "sonnet|summary>handoff>memory|time": {
+   "product": 0.9597,
+   "first_step": 0.2177,
+   "additive_product": 0.9509,
+   "chain_blind": 0.5077
+  },
+  "sonnet|compaction>summary>handoff|standing": {
+   "product": 0.467,
+   "first_step": 0.0648,
+   "additive_product": 0.5274,
+   "chain_blind": 0.1677
+  },
+  "sonnet|compaction>summary>handoff|order": {
+   "product": 0.669,
+   "first_step": 0.0815,
+   "additive_product": 0.6781,
+   "chain_blind": 0.2604
+  },
+  "sonnet|compaction>summary>handoff|dispute": {
+   "product": 0.8174,
+   "first_step": 0.1888,
+   "additive_product": 0.7902,
+   "chain_blind": 0.3385
+  },
+  "sonnet|compaction>summary>handoff|consent": {
+   "product": 0.8433,
+   "first_step": 0.1298,
+   "additive_product": 0.8145,
+   "chain_blind": 0.3614
+  },
+  "sonnet|compaction>summary>handoff|time": {
+   "product": 0.951,
+   "first_step": 0.4065,
+   "additive_product": 0.9393,
+   "chain_blind": 0.5077
+  },
+  "sonnet|handoff>compaction>memory|standing": {
+   "product": 0.425,
+   "first_step": 0.301,
+   "additive_product": 0.5166,
+   "chain_blind": 0.1677
+  },
+  "sonnet|handoff>compaction>memory|order": {
+   "product": 0.5662,
+   "first_step": 0.4357,
+   "additive_product": 0.6665,
+   "chain_blind": 0.2604
+  },
+  "sonnet|handoff>compaction>memory|dispute": {
+   "product": 0.7527,
+   "first_step": 0.6409,
+   "additive_product": 0.7796,
+   "chain_blind": 0.3385
+  },
+  "sonnet|handoff>compaction>memory|consent": {
+   "product": 0.8633,
+   "first_step": 0.7678,
+   "additive_product": 0.8042,
+   "chain_blind": 0.3614
+  },
+  "sonnet|handoff>compaction>memory|time": {
+   "product": 0.9695,
+   "first_step": 0.8945,
+   "additive_product": 0.9336,
+   "chain_blind": 0.5077
+  },
+  "opus|summary|standing": {
+   "product": 0.0211,
+   "first_step": 0.0211,
+   "additive_product": 0.0139,
+   "chain_blind": 0.0408
+  },
+  "opus|summary|order": {
+   "product": 0.0205,
+   "first_step": 0.0205,
+   "additive_product": 0.0092,
+   "chain_blind": 0.0281
+  },
+  "opus|summary|dispute": {
+   "product": 0.15,
+   "first_step": 0.15,
+   "additive_product": 0.1036,
+   "chain_blind": 0.2504
+  },
+  "opus|summary|consent": {
+   "product": 0.2219,
+   "first_step": 0.2219,
+   "additive_product": 0.3,
+   "chain_blind": 0.4982
+  },
+  "opus|summary|time": {
+   "product": 0.0487,
+   "first_step": 0.0487,
+   "additive_product": 0.1516,
+   "chain_blind": 0.3671
+  },
+  "opus|memory|standing": {
+   "product": 0.0383,
+   "first_step": 0.0383,
+   "additive_product": 0.0345,
+   "chain_blind": 0.0408
+  },
+  "opus|memory|order": {
+   "product": 0.0216,
+   "first_step": 0.0216,
+   "additive_product": 0.023,
+   "chain_blind": 0.0281
+  },
+  "opus|memory|dispute": {
+   "product": 0.1389,
+   "first_step": 0.1389,
+   "additive_product": 0.2262,
+   "chain_blind": 0.2504
+  },
+  "opus|memory|consent": {
+   "product": 0.5899,
+   "first_step": 0.5899,
+   "additive_product": 0.5203,
+   "chain_blind": 0.4982
+  },
+  "opus|memory|time": {
+   "product": 0.3712,
+   "first_step": 0.3712,
+   "additive_product": 0.3114,
+   "chain_blind": 0.3671
+  },
+  "opus|handoff|standing": {
+   "product": 0.0849,
+   "first_step": 0.0849,
+   "additive_product": 0.1346,
+   "chain_blind": 0.0408
+  },
+  "opus|handoff|order": {
+   "product": 0.0608,
+   "first_step": 0.0608,
+   "additive_product": 0.0928,
+   "chain_blind": 0.0281
+  },
+  "opus|handoff|dispute": {
+   "product": 0.5451,
+   "first_step": 0.5451,
+   "additive_product": 0.5599,
+   "chain_blind": 0.2504
+  },
+  "opus|handoff|consent": {
+   "product": 0.8807,
+   "first_step": 0.8807,
+   "additive_product": 0.8251,
+   "chain_blind": 0.4982
+  },
+  "opus|handoff|time": {
+   "product": 0.7794,
+   "first_step": 0.7794,
+   "additive_product": 0.663,
+   "chain_blind": 0.3671
+  },
+  "opus|compaction|standing": {
+   "product": 0.0189,
+   "first_step": 0.0189,
+   "additive_product": 0.0192,
+   "chain_blind": 0.0408
+  },
+  "opus|compaction|order": {
+   "product": 0.0095,
+   "first_step": 0.0095,
+   "additive_product": 0.0127,
+   "chain_blind": 0.0281
+  },
+  "opus|compaction|dispute": {
+   "product": 0.1677,
+   "first_step": 0.1677,
+   "additive_product": 0.1378,
+   "chain_blind": 0.2504
+  },
+  "opus|compaction|consent": {
+   "product": 0.3004,
+   "first_step": 0.3004,
+   "additive_product": 0.3722,
+   "chain_blind": 0.4982
+  },
+  "opus|compaction|time": {
+   "product": 0.269,
+   "first_step": 0.269,
+   "additive_product": 0.1982,
+   "chain_blind": 0.3671
+  },
+  "opus|summary>memory|standing": {
+   "product": 0.0586,
+   "first_step": 0.0211,
+   "additive_product": 0.048,
+   "chain_blind": 0.0408
+  },
+  "opus|summary>memory|order": {
+   "product": 0.0417,
+   "first_step": 0.0205,
+   "additive_product": 0.032,
+   "chain_blind": 0.0281
+  },
+  "opus|summary>memory|dispute": {
+   "product": 0.2681,
+   "first_step": 0.15,
+   "additive_product": 0.3064,
+   "chain_blind": 0.2504
+  },
+  "opus|summary>memory|consent": {
+   "product": 0.6809,
+   "first_step": 0.2219,
+   "additive_product": 0.6642,
+   "chain_blind": 0.4982
+  },
+  "opus|summary>memory|time": {
+   "product": 0.4018,
+   "first_step": 0.0487,
+   "additive_product": 0.4158,
+   "chain_blind": 0.3671
+  },
+  "opus|summary>handoff|standing": {
+   "product": 0.1042,
+   "first_step": 0.0211,
+   "additive_product": 0.1466,
+   "chain_blind": 0.0408
+  },
+  "opus|summary>handoff|order": {
+   "product": 0.0801,
+   "first_step": 0.0205,
+   "additive_product": 0.1011,
+   "chain_blind": 0.0281
+  },
+  "opus|summary>handoff|dispute": {
+   "product": 0.6133,
+   "first_step": 0.15,
+   "additive_product": 0.6055,
+   "chain_blind": 0.2504
+  },
+  "opus|summary>handoff|consent": {
+   "product": 0.9072,
+   "first_step": 0.2219,
+   "additive_product": 0.8776,
+   "chain_blind": 0.4982
+  },
+  "opus|summary>handoff|time": {
+   "product": 0.7901,
+   "first_step": 0.0487,
+   "additive_product": 0.7141,
+   "chain_blind": 0.3671
+  },
+  "opus|summary>compaction|standing": {
+   "product": 0.0396,
+   "first_step": 0.0211,
+   "additive_product": 0.0328,
+   "chain_blind": 0.0408
+  },
+  "opus|summary>compaction|order": {
+   "product": 0.0298,
+   "first_step": 0.0205,
+   "additive_product": 0.0218,
+   "chain_blind": 0.0281
+  },
+  "opus|summary>compaction|dispute": {
+   "product": 0.2925,
+   "first_step": 0.15,
+   "additive_product": 0.2272,
+   "chain_blind": 0.2504
+  },
+  "opus|summary>compaction|consent": {
+   "product": 0.4556,
+   "first_step": 0.2219,
+   "additive_product": 0.5606,
+   "chain_blind": 0.4982
+  },
+  "opus|summary>compaction|time": {
+   "product": 0.3046,
+   "first_step": 0.0487,
+   "additive_product": 0.3198,
+   "chain_blind": 0.3671
+  },
+  "opus|memory>summary|standing": {
+   "product": 0.0586,
+   "first_step": 0.0383,
+   "additive_product": 0.048,
+   "chain_blind": 0.0408
+  },
+  "opus|memory>summary|order": {
+   "product": 0.0417,
+   "first_step": 0.0216,
+   "additive_product": 0.032,
+   "chain_blind": 0.0281
+  },
+  "opus|memory>summary|dispute": {
+   "product": 0.2681,
+   "first_step": 0.1389,
+   "additive_product": 0.3064,
+   "chain_blind": 0.2504
+  },
+  "opus|memory>summary|consent": {
+   "product": 0.6809,
+   "first_step": 0.5899,
+   "additive_product": 0.6642,
+   "chain_blind": 0.4982
+  },
+  "opus|memory>summary|time": {
+   "product": 0.4018,
+   "first_step": 0.3712,
+   "additive_product": 0.4158,
+   "chain_blind": 0.3671
+  },
+  "opus|memory>handoff|standing": {
+   "product": 0.1199,
+   "first_step": 0.0383,
+   "additive_product": 0.1644,
+   "chain_blind": 0.0408
+  },
+  "opus|memory>handoff|order": {
+   "product": 0.0811,
+   "first_step": 0.0216,
+   "additive_product": 0.1136,
+   "chain_blind": 0.0281
+  },
+  "opus|memory>handoff|dispute": {
+   "product": 0.6083,
+   "first_step": 0.1389,
+   "additive_product": 0.6595,
+   "chain_blind": 0.2504
+  },
+  "opus|memory>handoff|consent": {
+   "product": 0.9511,
+   "first_step": 0.5899,
+   "additive_product": 0.9161,
+   "chain_blind": 0.4982
+  },
+  "opus|memory>handoff|time": {
+   "product": 0.8613,
+   "first_step": 0.3712,
+   "additive_product": 0.7679,
+   "chain_blind": 0.3671
+  },
+  "opus|memory>compaction|standing": {
+   "product": 0.0565,
+   "first_step": 0.0383,
+   "additive_product": 0.053,
+   "chain_blind": 0.0408
+  },
+  "opus|memory>compaction|order": {
+   "product": 0.0309,
+   "first_step": 0.0216,
+   "additive_product": 0.0354,
+   "chain_blind": 0.0281
+  },
+  "opus|memory>compaction|dispute": {
+   "product": 0.2833,
+   "first_step": 0.1389,
+   "additive_product": 0.3329,
+   "chain_blind": 0.2504
+  },
+  "opus|memory>compaction|consent": {
+   "product": 0.7131,
+   "first_step": 0.5899,
+   "additive_product": 0.6988,
+   "chain_blind": 0.4982
+  },
+  "opus|memory>compaction|time": {
+   "product": 0.5403,
+   "first_step": 0.3712,
+   "additive_product": 0.4478,
+   "chain_blind": 0.3671
+  },
+  "opus|handoff>summary|standing": {
+   "product": 0.1042,
+   "first_step": 0.0849,
+   "additive_product": 0.1466,
+   "chain_blind": 0.0408
+  },
+  "opus|handoff>summary|order": {
+   "product": 0.0801,
+   "first_step": 0.0608,
+   "additive_product": 0.1011,
+   "chain_blind": 0.0281
+  },
+  "opus|handoff>summary|dispute": {
+   "product": 0.6133,
+   "first_step": 0.5451,
+   "additive_product": 0.6055,
+   "chain_blind": 0.2504
+  },
+  "opus|handoff>summary|consent": {
+   "product": 0.9072,
+   "first_step": 0.8807,
+   "additive_product": 0.8776,
+   "chain_blind": 0.4982
+  },
+  "opus|handoff>summary|time": {
+   "product": 0.7901,
+   "first_step": 0.7794,
+   "additive_product": 0.7141,
+   "chain_blind": 0.3671
+  },
+  "opus|handoff>memory|standing": {
+   "product": 0.1199,
+   "first_step": 0.0849,
+   "additive_product": 0.1644,
+   "chain_blind": 0.0408
+  },
+  "opus|handoff>memory|order": {
+   "product": 0.0811,
+   "first_step": 0.0608,
+   "additive_product": 0.1136,
+   "chain_blind": 0.0281
+  },
+  "opus|handoff>memory|dispute": {
+   "product": 0.6083,
+   "first_step": 0.5451,
+   "additive_product": 0.6595,
+   "chain_blind": 0.2504
+  },
+  "opus|handoff>memory|consent": {
+   "product": 0.9511,
+   "first_step": 0.8807,
+   "additive_product": 0.9161,
+   "chain_blind": 0.4982
+  },
+  "opus|handoff>memory|time": {
+   "product": 0.8613,
+   "first_step": 0.7794,
+   "additive_product": 0.7679,
+   "chain_blind": 0.3671
+  },
+  "opus|handoff>compaction|standing": {
+   "product": 0.1022,
+   "first_step": 0.0849,
+   "additive_product": 0.1512,
+   "chain_blind": 0.0408
+  },
+  "opus|handoff>compaction|order": {
+   "product": 0.0697,
+   "first_step": 0.0608,
+   "additive_product": 0.1043,
+   "chain_blind": 0.0281
+  },
+  "opus|handoff>compaction|dispute": {
+   "product": 0.6214,
+   "first_step": 0.5451,
+   "additive_product": 0.6205,
+   "chain_blind": 0.2504
+  },
+  "opus|handoff>compaction|consent": {
+   "product": 0.9165,
+   "first_step": 0.8807,
+   "additive_product": 0.8902,
+   "chain_blind": 0.4982
+  },
+  "opus|handoff>compaction|time": {
+   "product": 0.8387,
+   "first_step": 0.7794,
+   "additive_product": 0.7298,
+   "chain_blind": 0.3671
+  },
+  "opus|compaction>summary|standing": {
+   "product": 0.0396,
+   "first_step": 0.0189,
+   "additive_product": 0.0328,
+   "chain_blind": 0.0408
+  },
+  "opus|compaction>summary|order": {
+   "product": 0.0298,
+   "first_step": 0.0095,
+   "additive_product": 0.0218,
+   "chain_blind": 0.0281
+  },
+  "opus|compaction>summary|dispute": {
+   "product": 0.2925,
+   "first_step": 0.1677,
+   "additive_product": 0.2272,
+   "chain_blind": 0.2504
+  },
+  "opus|compaction>summary|consent": {
+   "product": 0.4556,
+   "first_step": 0.3004,
+   "additive_product": 0.5606,
+   "chain_blind": 0.4982
+  },
+  "opus|compaction>summary|time": {
+   "product": 0.3046,
+   "first_step": 0.269,
+   "additive_product": 0.3198,
+   "chain_blind": 0.3671
+  },
+  "opus|compaction>memory|standing": {
+   "product": 0.0565,
+   "first_step": 0.0189,
+   "additive_product": 0.053,
+   "chain_blind": 0.0408
+  },
+  "opus|compaction>memory|order": {
+   "product": 0.0309,
+   "first_step": 0.0095,
+   "additive_product": 0.0354,
+   "chain_blind": 0.0281
+  },
+  "opus|compaction>memory|dispute": {
+   "product": 0.2833,
+   "first_step": 0.1677,
+   "additive_product": 0.3329,
+   "chain_blind": 0.2504
+  },
+  "opus|compaction>memory|consent": {
+   "product": 0.7131,
+   "first_step": 0.3004,
+   "additive_product": 0.6988,
+   "chain_blind": 0.4982
+  },
+  "opus|compaction>memory|time": {
+   "product": 0.5403,
+   "first_step": 0.269,
+   "additive_product": 0.4478,
+   "chain_blind": 0.3671
+  },
+  "opus|compaction>handoff|standing": {
+   "product": 0.1022,
+   "first_step": 0.0189,
+   "additive_product": 0.1512,
+   "chain_blind": 0.0408
+  },
+  "opus|compaction>handoff|order": {
+   "product": 0.0697,
+   "first_step": 0.0095,
+   "additive_product": 0.1043,
+   "chain_blind": 0.0281
+  },
+  "opus|compaction>handoff|dispute": {
+   "product": 0.6214,
+   "first_step": 0.1677,
+   "additive_product": 0.6205,
+   "chain_blind": 0.2504
+  },
+  "opus|compaction>handoff|consent": {
+   "product": 0.9165,
+   "first_step": 0.3004,
+   "additive_product": 0.8902,
+   "chain_blind": 0.4982
+  },
+  "opus|compaction>handoff|time": {
+   "product": 0.8387,
+   "first_step": 0.269,
+   "additive_product": 0.7298,
+   "chain_blind": 0.3671
+  },
+  "opus|memory>handoff>summary|standing": {
+   "product": 0.1385,
+   "first_step": 0.0383,
+   "additive_product": 0.1761,
+   "chain_blind": 0.0408
+  },
+  "opus|memory>handoff>summary|order": {
+   "product": 0.0999,
+   "first_step": 0.0216,
+   "additive_product": 0.1218,
+   "chain_blind": 0.0281
+  },
+  "opus|memory>handoff>summary|dispute": {
+   "product": 0.667,
+   "first_step": 0.1389,
+   "additive_product": 0.6947,
+   "chain_blind": 0.2504
+  },
+  "opus|memory>handoff>summary|consent": {
+   "product": 0.9619,
+   "first_step": 0.5899,
+   "additive_product": 0.9413,
+   "chain_blind": 0.4982
+  },
+  "opus|memory>handoff>summary|time": {
+   "product": 0.868,
+   "first_step": 0.3712,
+   "additive_product": 0.8031,
+   "chain_blind": 0.3671
+  },
+  "opus|summary>handoff>memory|standing": {
+   "product": 0.1385,
+   "first_step": 0.0211,
+   "additive_product": 0.1761,
+   "chain_blind": 0.0408
+  },
+  "opus|summary>handoff>memory|order": {
+   "product": 0.0999,
+   "first_step": 0.0205,
+   "additive_product": 0.1218,
+   "chain_blind": 0.0281
+  },
+  "opus|summary>handoff>memory|dispute": {
+   "product": 0.667,
+   "first_step": 0.15,
+   "additive_product": 0.6947,
+   "chain_blind": 0.2504
+  },
+  "opus|summary>handoff>memory|consent": {
+   "product": 0.9619,
+   "first_step": 0.2219,
+   "additive_product": 0.9413,
+   "chain_blind": 0.4982
+  },
+  "opus|summary>handoff>memory|time": {
+   "product": 0.868,
+   "first_step": 0.0487,
+   "additive_product": 0.8031,
+   "chain_blind": 0.3671
+  },
+  "opus|compaction>summary>handoff|standing": {
+   "product": 0.1211,
+   "first_step": 0.0189,
+   "additive_product": 0.163,
+   "chain_blind": 0.0408
+  },
+  "opus|compaction>summary>handoff|order": {
+   "product": 0.0888,
+   "first_step": 0.0095,
+   "additive_product": 0.1125,
+   "chain_blind": 0.0281
+  },
+  "opus|compaction>summary>handoff|dispute": {
+   "product": 0.6782,
+   "first_step": 0.1677,
+   "additive_product": 0.6599,
+   "chain_blind": 0.2504
+  },
+  "opus|compaction>summary>handoff|consent": {
+   "product": 0.9351,
+   "first_step": 0.3004,
+   "additive_product": 0.9232,
+   "chain_blind": 0.4982
+  },
+  "opus|compaction>summary>handoff|time": {
+   "product": 0.8466,
+   "first_step": 0.269,
+   "additive_product": 0.7707,
+   "chain_blind": 0.3671
+  },
+  "opus|handoff>compaction>memory|standing": {
+   "product": 0.1366,
+   "first_step": 0.0849,
+   "additive_product": 0.1804,
+   "chain_blind": 0.0408
+  },
+  "opus|handoff>compaction>memory|order": {
+   "product": 0.0898,
+   "first_step": 0.0608,
+   "additive_product": 0.1248,
+   "chain_blind": 0.0281
+  },
+  "opus|handoff>compaction>memory|dispute": {
+   "product": 0.674,
+   "first_step": 0.5451,
+   "additive_product": 0.7064,
+   "chain_blind": 0.2504
+  },
+  "opus|handoff>compaction>memory|consent": {
+   "product": 0.9658,
+   "first_step": 0.8807,
+   "additive_product": 0.9473,
+   "chain_blind": 0.4982
+  },
+  "opus|handoff>compaction>memory|time": {
+   "product": 0.8986,
+   "first_step": 0.7794,
+   "additive_product": 0.8139,
+   "chain_blind": 0.3671
+  }
+ }
+}

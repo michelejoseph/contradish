@@ -973,5 +973,23 @@
    "Selective destruction must beat an additive baseline (purpose and distinction effects without interaction); the interaction is 19.5% of the profile variance, and the selectivity tests need the free-writing arm (simulated S1 power about 80% at 96 free-writing writers)."
   ],
   "next": "Stamp amendment 4; collect the original study's data; invite independent replications with the kit, ideally with another vendor's models and a different population."
+ },
+ {
+  "id": "chain-law",
+  "claim": "Across chains of transformations with different purposes, present objectives decide what each step discards, the discards multiply along the chain (loss = 1 - prod over steps of (1 - the purpose's loss rate)), and independent recovery, made possible by marking, alone decides whether they become permanent.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/chains.py",
+   "docs/CHAINS.md",
+   "docs/PREREGISTRATION_chains.md",
+   "results/chains/predictions.json"
+  ],
+  "refuted_if": "For the primary model, the product law not predicting chain losses (C1), predicting no better than first-step-only (C1b) or than the law without interaction (C2), or marking not reducing silent losses (C4).",
+  "against": [
+   "Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested.",
+   "Models only; the route back is the original session, so measured recovery is an upper bound.",
+   "Hollowing is predicted small (0.06) and only reported."
+  ],
+  "next": "Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus."
  }
 ]
