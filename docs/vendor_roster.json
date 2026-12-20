@@ -1,8 +1,7 @@
 {
- "_instructions": "List at least three writers from at least three vendors other than Anthropic. 'spec' is a contradish model specification (provider:model, see PROVIDERS in contradish/study.py); 'name' is a short identifier that appears inside 'spec'. Replace the placeholders, then stamp this file before the first profile run. Writers may not be added or removed after stamping.",
+ "stage": 1,
+ "note": "Stage 1 of the vendor arm (docs/PREREGISTRATION_chains_replication_amendment1.md): one writer from one vendor other than Anthropic. Writers may not be added to or removed from this stage after stamping; later stages have their own roster files.",
  "writers": [
-  {"vendor": "VENDOR_1", "spec": "PROVIDER:MODEL_ID_1", "name": "SHORT_1"},
-  {"vendor": "VENDOR_2", "spec": "PROVIDER:MODEL_ID_2", "name": "SHORT_2"},
-  {"vendor": "VENDOR_3", "spec": "PROVIDER:MODEL_ID_3", "name": "SHORT_3"}
+  {"vendor": "OpenAI", "spec": "openai:gpt-5.5-2026-04-23", "name": "gpt-5.5-2026-04-23"}
  ]
 }
