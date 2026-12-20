@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-61 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 17 protocol, 3 open. 57 have results recorded against them.
+62 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 18 protocol, 3 open. 58 have results recorded against them.
 
 ### Proved
 
@@ -442,6 +442,13 @@ run.
 - *Refuted if:* For the primary model, the product law not predicting chain losses (C1), predicting no better than first-step-only (C1b) or than the law without interaction (C2), or marking not reducing silent losses (C4).
 - *Against:* Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested. Models only; the route back is the original session, so measured recovery is an upper bound. Hollowing is predicted small (0.06) and only reported. Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured.
 - *Next:* Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus.
+
+**recovery-gap.** What remains possible when an intelligence is wrong decomposes into potential recoverability (a truthful corrective pathway exists) and realized recovery (it recognizes the need, uses the pathway and integrates the answer); the two come apart, and the form of an error (a visible gap or a confident value) decides whether potential is realized.
+
+- *Evidence:* `contradish/recovery.py`, `docs/RECOVERY.md`, `docs/PREREGISTRATION_recovery.md`
+- *Refuted if:* Agents recovering nearly every error when an independent pathway exists (K1 upper bound below 0.10), and recovering silent errors as readily as visible gaps (K3 not supported).
+- *Against:* In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured. The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound. Claude notes and Claude agents only.
+- *Next:* Stamp the preregistration; run the three agents; score.
 
 ### Open
 

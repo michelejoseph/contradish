@@ -998,5 +998,22 @@
    "Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured."
   ],
   "next": "Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus."
+ },
+ {
+  "id": "recovery-gap",
+  "claim": "What remains possible when an intelligence is wrong decomposes into potential recoverability (a truthful corrective pathway exists) and realized recovery (it recognizes the need, uses the pathway and integrates the answer); the two come apart, and the form of an error (a visible gap or a confident value) decides whether potential is realized.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/recovery.py",
+   "docs/RECOVERY.md",
+   "docs/PREREGISTRATION_recovery.md"
+  ],
+  "refuted_if": "Agents recovering nearly every error when an independent pathway exists (K1 upper bound below 0.10), and recovering silent errors as readily as visible gaps (K3 not supported).",
+  "against": [
+   "In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured.",
+   "The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound.",
+   "Claude notes and Claude agents only."
+  ],
+  "next": "Stamp the preregistration; run the three agents; score."
  }
 ]
