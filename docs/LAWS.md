@@ -73,6 +73,17 @@ but guarantees correction only with tamper evidence and an independent fallback 
 intelligence rises toward its active-only floor while every internal measure stays the same (R5), though external
 availability checks detect it (R8): recoverable intelligence is a flow to sustain and audit (R6).
 
+## How correctability propagates
+
+> Along a chain of transformations, a distinction is present, lost but correctable, or lost silently. Loss is absorbing
+> inside the chain; survival is the product of per-step survivals and stays positive through an unbounded chain iff
+> the total hazard is finite; correctability lasts as long as its most durable carrier (content, marks or routes); with
+> sealed marks and external routes it tends to the marking fidelity, not to zero (`formal/propagation.py`, P1-P5;
+> `docs/PROPAGATION.md`).
+
+Measured, exploratory: a step's hazard rises with how much it rewrites the representation (6% at rewrite 0.1, 21% at
+0.9 in the permission runs), not with its position in the chain; a frozen replication is preregistered.
+
 ## The resources behind it
 
 

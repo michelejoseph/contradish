@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-57 claims: 15 proved, 10 measured, 8 modeled, 7 argued, 14 protocol, 3 open. 53 have results recorded against them.
+58 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 14 protocol, 3 open. 54 have results recorded against them.
 
 ### Proved
 
@@ -263,6 +263,13 @@ run.
 - *Refuted if:* Richer models where independent selectors with converging criteria keep full reach, or where gated learners self-correct.
 - *Against:* A toy with 20 regions and chosen parameters; independent selectors helped less than expected (34% and 28% persistent errors against 8% for chance).
 - *Next:* Selectors with deliberately different objectives, to test whether diversity of criteria restores reach.
+
+**correctability-propagation.** Across chains of transformations, correctability decomposes into content, marks and routes with separate rates; loss is absorbing inside the chain; survival is positive through an unbounded chain iff the total hazard is finite; correctability lasts as long as its most durable carrier and, with sealed marks and external routes, tends to the marking fidelity; and a step's hazard is set by how much it rewrites the representation rather than its position.
+
+- *Evidence:* `formal/propagation.py`, `contradish/propagation.py`, `docs/PROPAGATION.md`, `docs/PREREGISTRATION_propagation.md`
+- *Refuted if:* In the preregistered replication, the frozen rewrite law predicting later-step retention no better than a constant hazard (G1 false), or low-rewrite and high-rewrite steps losing at similar rates (G2 false).
+- *Against:* P1-P5 are exact but elementary (absorbing chains, infinite products, data processing). Exploratory and modest: rewrite magnitude predicts which steps lose (held-out log-likelihood -1,037 vs -1,050) but not retention levels across models (MAE 0.119 vs 0.104 step-count, 0.047 own-geometric); calibrated on a model's own first step it edges a constant hazard (0.067 vs 0.071) and misses Opus's continued decline. Answers missing after one step were correct after the next 24% of the time: reader noise the model absorbs as a constant.
+- *Next:* Stamp the replication; run the permission repair arms; score with the frozen coefficients.
 
 ### Argued
 
