@@ -87,3 +87,16 @@ def test_replicates_merge_into_one_substrate():
     a["substrate"] = b["substrate"] = "model-x"
     s = PU.score([a, b], draws=50)
     assert s["substrates"] == ["model-x"] and s["model-x"]["pairs"] == 2 * 192
+
+
+def test_human_prediction_and_calibration():
+    hp = PU.human_predictions()
+    assert set(hp["cells"]) == set(PU.TRANSFORMS)
+    for t, v in hp["cells"].items():
+        assert sorted(x["rank_within_purpose"] for k, x in v.items() if k != "content") == [1, 2, 3, 4, 5]
+        assert v["consent"]["model_range"][0] <= v["consent"]["predicted_loss"] <= v["consent"]["model_range"][1]
+    a = PU.simulate("purpose", seed=3)
+    a["substrate"] = "humans"
+    prof, shared = PU.profile_prediction()
+    cm = PU.calibrated_mae(PU.pair_outcomes(a), prof)
+    assert cm is not None and 0 <= cm <= 1

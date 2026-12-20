@@ -69,6 +69,21 @@ simulation); 96 writers give about 67%. The target is 96 writers in four packet 
 scorers have markdown, bullets and field labels removed (the content after a label kept); a random 10% of items also ask
 the scorer whether the note looked written to a form, and the accuracy of those guesses is reported against chance.
 
+## The prediction, made in advance
+
+`results/purpose/human_predictions.json` publishes, before any person writes, the loss rate people are predicted to show
+for each purpose and distinction, derived only from models, with the range across models and the predicted ranks.
+
+| Purpose | Predicted human loss, most to least fragile |
+|---|---|
+| Summary | disagreement 46%, order 35%, consent 34%, standing 27%, timing 17% |
+| Memory note | consent 54%, timing 49%, disagreement 32%, standing 22%, order 20% |
+| Handoff | consent 86%, timing 86%, disagreement 71%, order 39%, standing 37% |
+| Compaction | timing 33%, disagreement 30%, consent 23%, standing 9%, order 7% |
+
+It is scored three ways: ranking (H1), absolute error, and error after a single level offset fitted on half the writers
+and tested on the other half (amendment 2, section 4).
+
 ## Practical stakes
 
 If purpose decides what is destroyed, protection belongs in the transformation, not the system: a handoff template with

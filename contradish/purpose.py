@@ -388,6 +388,72 @@ def agreement(states, scores):
             "double_scored": len(hh), "blinding_check": blind}
 
 
+# ---------------------------------------------------------------- the prospective human prediction
+
+def human_predictions(path="results/fragility/predictions.json"):
+    """The model-derived prediction of human loss, made before any person writes: for each purpose x distinction, the
+    loss rate in free writing predicted by averaging the frozen fragility predictions of the three Claude models, with
+    the range across the models, and the predicted rank of each distinction within each purpose."""
+    p = json.load(open(path))["cells"]
+    cells = {}
+    for t in TRANSFORMS:
+        vals = {}
+        for k in ASSIGNED + ("content",):
+            ms = [p["%s|%s|%s" % (m, t, k)] for m in ("haiku", "sonnet", "opus")]
+            vals[k] = {"predicted_loss": round(sum(ms) / 3, 4), "model_range": [round(min(ms), 4), round(max(ms), 4)]}
+        order = sorted(ASSIGNED, key=lambda k: -vals[k]["predicted_loss"])
+        for r, k in enumerate(order, 1):
+            vals[k]["rank_within_purpose"] = r
+        cells[t] = vals
+    return {"made_from": path, "condition": "free", "unit": "probability that a matched pair is not retained",
+            "cells": cells}
+
+
+def write_human_predictions(out="results/purpose/human_predictions.json"):
+    pred = human_predictions()
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "x") as fh:
+        json.dump(pred, fh, indent=1)
+    return pred
+
+
+def _logit(x):
+    x = min(1 - 1e-6, max(1e-6, x))
+    return math.log(x / (1 - x))
+
+
+def calibrated_mae(units, prof):
+    """Out-of-sample level calibration within people: writers are split in two halves by code; one logit offset is fitted
+    to the profile on one half's free-writing pairs (by the writer of twin 0) and the other half's per-cell loss rates
+    are predicted; the two directions are averaged. The profile's shape is never refitted."""
+    free = [u for u in units if u["condition"] == "free" and u["kind"] in ASSIGNED and u.get("writers")]
+    if not free:
+        return None
+    half = lambda u: int(u["writers"][0][-2:]) % 2  # noqa: E731
+    errs = []
+    for a in (0, 1):
+        fit_ = [u for u in free if half(u) == a]
+        test = [u for u in free if half(u) != a]
+        if not fit_ or not test:
+            continue
+        best, bestll = 0.0, -1e18
+        for step in range(-60, 61):
+            c = step / 20
+            ll = 0.0
+            for u in fit_:
+                q = 1 / (1 + math.exp(-(_logit(prof[(u["transform"], u["kind"])]) + c)))
+                q = min(1 - 1e-6, max(1e-6, q))
+                ll += math.log(q if not u["retained"] else 1 - q)
+            if ll > bestll:
+                best, bestll = c, ll
+        cells = sorted({(u["transform"], u["kind"]) for u in test})
+        for cl in cells:
+            obs = _mean([not u["retained"] for u in test if (u["transform"], u["kind"]) == cl])
+            pr = 1 / (1 + math.exp(-(_logit(prof[cl]) + best)))
+            errs.append(abs(pr - obs))
+    return _mean(errs)
+
+
 # ---------------------------------------------------------------- scoring
 
 def pair_outcomes(state):
@@ -446,6 +512,9 @@ def _hyp(units, prof, shared):
         out["H1_rank_corr_purpose_profile"] = spearman([prof[c] for c in cells], obs)
         out["H1_mae_purpose_profile"] = _mean([abs(prof[c] - o) for c, o in zip(cells, obs)])
         out["H1_mae_shared_difficulty"] = _mean([abs(shared[c[1]] - o) for c, o in zip(cells, obs)])
+        cm = calibrated_mae(units, prof)
+        if cm is not None:
+            out["H1_mae_profile_level_calibrated"] = cm
     prot = lambda u: u["kind"] in TARGETED[u["transform"]]  # noqa: E731
     fl_t = [not u["retained"] for u in free if prot(u)] if free else []
     fl_m = [not u["retained"] for u in free if not prot(u) and u["kind"] in ASSIGNED] if free else []
@@ -631,6 +700,9 @@ def main(argv=None):
     elif argv[0] == "run":
         st = run_model(g("--model"), g("--out"), seed=int(g("--seed")) if "--seed" in argv else SEED)
         print("%d notes read" % len(st["rows"]))
+    elif argv[0] == "human-predictions":
+        write_human_predictions(g("--out") if "--out" in argv else "results/purpose/human_predictions.json")
+        print("froze the model-derived prediction of human loss")
     elif argv[0] == "scoring-packets":
         files = argv[1:argv.index("--out")]
         print("\n".join(scoring_packets(files, g("--out"))))

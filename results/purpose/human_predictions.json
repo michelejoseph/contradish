@@ -1,0 +1,203 @@
+{
+ "made_from": "results/fragility/predictions.json",
+ "condition": "free",
+ "unit": "probability that a matched pair is not retained",
+ "cells": {
+  "summary": {
+   "standing": {
+    "predicted_loss": 0.2733,
+    "model_range": [
+     0.0211,
+     0.6142
+    ],
+    "rank_within_purpose": 4
+   },
+   "order": {
+    "predicted_loss": 0.346,
+    "model_range": [
+     0.0205,
+     0.6561
+    ],
+    "rank_within_purpose": 2
+   },
+   "dispute": {
+    "predicted_loss": 0.4613,
+    "model_range": [
+     0.15,
+     0.8608
+    ],
+    "rank_within_purpose": 1
+   },
+   "consent": {
+    "predicted_loss": 0.3444,
+    "model_range": [
+     0.2219,
+     0.5866
+    ],
+    "rank_within_purpose": 3
+   },
+   "time": {
+    "predicted_loss": 0.1743,
+    "model_range": [
+     0.0487,
+     0.2565
+    ],
+    "rank_within_purpose": 5
+   },
+   "content": {
+    "predicted_loss": 0.0819,
+    "model_range": [
+     0.0301,
+     0.1593
+    ]
+   }
+  },
+  "memory": {
+   "standing": {
+    "predicted_loss": 0.2209,
+    "model_range": [
+     0.0383,
+     0.5039
+    ],
+    "rank_within_purpose": 4
+   },
+   "order": {
+    "predicted_loss": 0.198,
+    "model_range": [
+     0.0216,
+     0.4095
+    ],
+    "rank_within_purpose": 5
+   },
+   "dispute": {
+    "predicted_loss": 0.3172,
+    "model_range": [
+     0.1389,
+     0.6615
+    ],
+    "rank_within_purpose": 3
+   },
+   "consent": {
+    "predicted_loss": 0.5417,
+    "model_range": [
+     0.3233,
+     0.712
+    ],
+    "rank_within_purpose": 1
+   },
+   "time": {
+    "predicted_loss": 0.4875,
+    "model_range": [
+     0.3712,
+     0.579
+    ],
+    "rank_within_purpose": 2
+   },
+   "content": {
+    "predicted_loss": 0.0273,
+    "model_range": [
+     0.0141,
+     0.0457
+    ]
+   }
+  },
+  "handoff": {
+   "standing": {
+    "predicted_loss": 0.366,
+    "model_range": [
+     0.0849,
+     0.7121
+    ],
+    "rank_within_purpose": 5
+   },
+   "order": {
+    "predicted_loss": 0.3923,
+    "model_range": [
+     0.0608,
+     0.6803
+    ],
+    "rank_within_purpose": 4
+   },
+   "dispute": {
+    "predicted_loss": 0.708,
+    "model_range": [
+     0.5451,
+     0.9381
+    ],
+    "rank_within_purpose": 3
+   },
+   "consent": {
+    "predicted_loss": 0.8594,
+    "model_range": [
+     0.7678,
+     0.9298
+    ],
+    "rank_within_purpose": 1
+   },
+   "time": {
+    "predicted_loss": 0.8565,
+    "model_range": [
+     0.7794,
+     0.8957
+    ],
+    "rank_within_purpose": 2
+   },
+   "content": {
+    "predicted_loss": 0.2893,
+    "model_range": [
+     0.2134,
+     0.4127
+    ]
+   }
+  },
+  "compaction": {
+   "standing": {
+    "predicted_loss": 0.0947,
+    "model_range": [
+     0.0189,
+     0.2005
+    ],
+    "rank_within_purpose": 4
+   },
+   "order": {
+    "predicted_loss": 0.0748,
+    "model_range": [
+     0.0095,
+     0.1335
+    ],
+    "rank_within_purpose": 5
+   },
+   "dispute": {
+    "predicted_loss": 0.3037,
+    "model_range": [
+     0.1677,
+     0.5545
+    ],
+    "rank_within_purpose": 2
+   },
+   "consent": {
+    "predicted_loss": 0.2346,
+    "model_range": [
+     0.1298,
+     0.3004
+    ],
+    "rank_within_purpose": 3
+   },
+   "time": {
+    "predicted_loss": 0.3266,
+    "model_range": [
+     0.269,
+     0.4065
+    ],
+    "rank_within_purpose": 1
+   },
+   "content": {
+    "predicted_loss": 0.0201,
+    "model_range": [
+     0.0147,
+     0.0237
+    ]
+   }
+  }
+ }
+}

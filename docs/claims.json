@@ -957,7 +957,8 @@
    "docs/PREREGISTRATION_purpose.md",
    "results/fragility/predictions.json",
    "docs/PREREGISTRATION_purpose_amendment1.md",
-   "docs/PREREGISTRATION_purpose_amendment2.md"
+   "docs/PREREGISTRATION_purpose_amendment2.md",
+   "results/purpose/human_predictions.json"
   ],
   "refuted_if": "Under amendment 1's decision rules: H1 not supported (Spearman below 0.30 or its interval including 0, under either scoring), or H2a not supported (pooled interval upper bound below 0.10).",
   "against": [
@@ -967,6 +968,6 @@
    "Generality rests on four substrates (people and three models from one vendor); model replicates add precision, not diversity. Scorer blinding is imperfect: formatting is concealed and a blinding check reported.",
    "A limited test: one human sample and one model family, pooled by family; clustered (cases, writers, scorers) intervals leave H1 expected inconclusive at 24 writers even if the profile is right (target 96)."
   ],
-  "next": "Stamp the preregistration; generate packets; recruit 24 writers and 12 scorers; run three models on seeds 3-6; score both ways."
+  "next": "Stamp amendment 2 and the human predictions; generate packet sets for seeds 4-6; recruit up to 96 writers and 12 scorers; run three models; score both ways."
  }
 ]
