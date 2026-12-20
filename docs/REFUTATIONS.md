@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-44 claims: 9 proved, 10 measured, 8 modeled, 6 argued, 9 protocol, 2 open. 40 have results recorded against them.
+45 claims: 9 proved, 10 measured, 8 modeled, 6 argued, 10 protocol, 2 open. 41 have results recorded against them.
 
 ### Proved
 
@@ -330,6 +330,13 @@ run.
 - *Refuted if:* Plasticity and legacy rising with capability as reliably as depth does.
 - *Against:* Measured so far: depth and distinctions resolved rise with capability (Haiku 4 of 15 kinds, Sonnet 12 of 16, Opus 13 of 15); consent and time-scoped validity stay weakest. Within-model independence of dimensions is not estimable from current designs; legacy is proxied by simulated users; plasticity is relative to an imposed scheme with the answer offered as a choice. Loss of plasticity under continued training is known in deep learning (Dohare et al., Nature 2024). Plasticity, Sonnet 5.5: Q2 0.92, no false alarms; Q1 not supported (one anomaly suffices). Forced-in anomalies rise with their number (0.17 to 0.56) while the model reports the scheme incomplete.
 - *Next:* Freeze the plasticity preregistration; run it on all three models; fill in legacy when the shaping runs finish.
+
+**weak-verification.** Verifying a stronger intelligence's conclusions and catching it concealing a consequential error are different capacities: a weaker verifier can do the first well while failing the second, and what restores the second is interaction and, above all, independent provers.
+
+- *Evidence:* `contradish/oversight.py`, `docs/OVERSIGHT.md`, `docs/PREREGISTRATION_oversight.md`
+- *Refuted if:* No concealment penalty (O2 false) when the verifier verifies well (O1 true), or independent experts adding nothing beyond questioning the author (O4 false) across pairs.
+- *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only.
+- *Next:* Freeze the preregistration; run the three pairs.
 
 ### Open
 
