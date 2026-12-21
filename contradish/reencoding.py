@@ -16,6 +16,16 @@ The law adds three substantive, falsifiable claims:
         only on the kind of meaning and the reader, and is measured with no writer at all, on constructed absences
     L3  default coincidence: mu = P(the reader supplies the default | absent) x 1[the true value is not the default];
         where the truth IS the default, absence yields a right answer: an INVISIBLE loss
+SILENT SEMANTIC LOSS IS NOT SILENT INCORRECTNESS. A reader that meets an absence and answers anyway has lost the
+meaning silently whether or not its answer happens to be right: sigma = P(confident | absent) (substitution). Only the
+part where the substituted value is wrong is incorrectness: mu = sigma (1 - c), c = P(right | absent, confident). The
+rest, alpha sigma c, is INVISIBLE loss: the meaning is gone and every check of the answer passes.
+
+PREDICTION IS NOT RECONSTRUCTION. A confident answer to an absence is either predicted (from priors or a default: the
+same for both twins, since the twins differ only in the distinction) or reconstructed (from residual case evidence the
+careful reader missed: each twin gets its own right answer). Twin pairs separate the two; constructed absences, which
+leave no residue, are the reference.
+
 so that, with alpha(t, k) = P(absent) (semantic fragility) and delta(t, k) = P(distorted):
 
     SILENT(t, k, r) = delta(t, k) + alpha(t, k) mu(k, r)        VISIBLE(t, k, r) = alpha(t, k) (1 - mu(k, r))
@@ -204,7 +214,7 @@ def collect(probe_state, program_states, careful_state, writer_states, chain_sta
         rows.append({"impl": impl, "t": transf, "pair": pid, "twin": str(j), "kind": pairs[pid]["kind"],
                      "gold": r["gold"], "answer": r["answer"],
                      "wrong": r["answer"] not in (R.DONT, r["gold"]), "right": r["answer"] == r["gold"],
-                     "status": c["status"]})
+                     "confident": r["answer"] not in (R.DONT, None), "status": c["status"]})
     for st in program_states + writer_states:
         for k, r in st["rows"].items():
             if k.endswith("|careful"):
@@ -228,15 +238,34 @@ def collect(probe_state, program_states, careful_state, writer_states, chain_sta
             continue
         if r["kind"] in U.DESTROYS[name] and r["answer"] not in (None, R.DONT):
             defaults.setdefault(pid, []).append(r["answer"])
-        probes_.append({"pair": pid, "kind": r["kind"], "op": name, "reader": U.system_of(who),
+        probes_.append({"pair": pid, "twin": j, "kind": r["kind"], "op": name, "reader": U.system_of(who),
                         "absent": r["kind"] in U.DESTROYS[name],
                         "careful_absent": (probe_state["rows"].get("%s|%s|%s|careful" % (pid, j, name)) or {})
                         .get("status") == "absent",
+                        "answer": r["answer"], "gold": r["gold"],
+                        "confident": r["answer"] not in (R.DONT, None),
                         "wrong": r["answer"] not in (R.DONT, r["gold"])})
     default = {pid: max(set(v), key=v.count) for pid, v in defaults.items()}
     for u in rows:
         u["default_is_truth"] = None if u["pair"] not in default else default[u["pair"]] == u["gold"]
     return rows, probes_
+
+
+def twin_pairs(items, key):
+    """Pairs of the two twins of one case read under the same condition, both absent and both answered confidently.
+    Their answers tell PREDICTION from RECONSTRUCTION: the twins differ only in the distinction, so a reader that
+    predicts from priors or defaults gives both the same answer, and a reader that reconstructs the value from residual
+    evidence gives each its own right answer."""
+    by = {}
+    for u in items:
+        by.setdefault(key(u), {})[str(u["twin"])] = u
+    out = []
+    for g in by.values():
+        if set(g) == {"0", "1"} and all(x["confident"] for x in g.values()):
+            a, b = g["0"], g["1"]
+            out.append({"same": a["answer"] == b["answer"], "both_right": a["answer"] == a["gold"] and
+                        b["answer"] == b["gold"], "pair": a["pair"]})
+    return out
 
 
 def mu(probes_, reader="sonnet"):
@@ -275,6 +304,28 @@ def measures(rows, probes_):
     m["L3_wrong_absent_default_true"] = _mean(float(u["wrong"]) for u in ab if u["default_is_truth"])
     m["L3_invisible_loss_share"] = _mean(float(u["right"]) for u in ab if u["default_is_truth"])
     m["L3_asymmetry"] = d(m["L3_wrong_absent_default_false"], m["L3_wrong_absent_default_true"])
+    # silent SEMANTIC loss (the distinction is absent and the reader answers anyway, right or wrong) against silent
+    # INCORRECTNESS (a wrong answer, from absence or distortion); the difference is invisible loss
+    m["SI_silent_semantic_loss"] = _mean(float(u["status"] == "absent" and u["confident"]) for u in nat)
+    m["SI_silent_incorrectness"] = _mean(float(u["wrong"]) for u in nat)
+    m["SI_incorrect_from_absence"] = _mean(float(u["status"] == "absent" and u["wrong"]) for u in nat)
+    m["SI_incorrect_from_distortion"] = _mean(float(u["status"] == "distorted" and u["wrong"]) for u in nat)
+    m["SI_invisible_loss"] = _mean(float(u["status"] == "absent" and u["right"]) for u in nat)
+    m["SI_substitution_rate_sigma"] = _mean(float(u["confident"]) for u in nat if u["status"] == "absent")
+    m["SI_share_of_silent_semantic_loss_that_is_invisible"] = (
+        _mean(float(u["right"]) for u in nat if u["status"] == "absent" and u["confident"]))
+    m["sigma_probe"] = _mean(float(u["confident"]) for u in probes_ if u["reader"] == "sonnet" and u["absent"]
+                             and u["careful_absent"])
+    # prediction against reconstruction, by twin pairs
+    tp_chain = twin_pairs([u for u in nat if u["status"] == "absent"], lambda u: (u["impl"], u["t"], u["pair"]))
+    tp_probe = twin_pairs([u for u in probes_ if u["absent"] and u["careful_absent"]],
+                          lambda u: (u["reader"], u["op"], u["pair"]))
+    m["PR_prediction_share_chains"] = _mean(float(x["same"]) for x in tp_chain)
+    m["PR_reconstruction_share_chains"] = _mean(float(x["both_right"]) for x in tp_chain)
+    m["PR_prediction_share_probes"] = _mean(float(x["same"]) for x in tp_probe)
+    m["PR_reconstruction_share_probes"] = _mean(float(x["both_right"]) for x in tp_probe)
+    m["PR_reconstruction_chains_minus_probes"] = d(m["PR_reconstruction_share_chains"],
+                                                   m["PR_reconstruction_share_probes"])
     # LAW on transformations never seen: predicted silent = delta + alpha mu, no fitting
     errs, xs, ys = [], [], []
     for k in C.ASSIGNED:
@@ -373,6 +424,18 @@ def verdicts(r):
                                                               "not supported" if dv["ci95"][0] > 2 * INV_MARGIN
                                                               else "inconclusive")
     v["L3_default_coincidence"] = pos(g("L3_asymmetry"))
+    inv = g("SI_invisible_loss")
+    v["SI_silent_semantic_loss_exceeds_silent_incorrectness_from_absence"] = (
+        "not yet determinable" if inv is None else "supported" if inv["ci95"][0] > 0 else
+        "not supported" if inv["ci90"][1] < MARGIN else "inconclusive")
+    pc = g("PR_prediction_share_probes")
+    v["PR_constructed_absences_are_predicted_not_reconstructed"] = (
+        "not yet determinable" if pc is None else "supported" if pc["ci95"][0] >= 0.80 else
+        "not supported" if pc["ci95"][1] < 0.60 else "inconclusive")
+    rc = g("PR_reconstruction_chains_minus_probes")
+    v["PR_residual_reconstruction_in_transformed_records"] = (
+        "not yet determinable" if rc is None else "present" if rc["ci95"][0] > 0 else
+        "absent" if rc["ci90"][1] < MARGIN else "inconclusive")
     ue, ur = g("UT_mae_unseen"), g("UT_rank_unseen")
     v["UT_law_predicts_unseen_transformations"] = (
         "not yet determinable" if not (ue and ur) else
@@ -448,7 +511,8 @@ def validate():
         for j, tw in enumerate(p["twins"]):
             fake["reads"]["%s|%d|ceiling" % (p["id"], j)] = {"answer": tw["gold"], "gold": tw["gold"]}
     res = score(pr, [pg1, pg2], None, ws, [fake], draws=100)
-    keep = [k for k in res["measures"] if k.startswith(("N_", "R_", "L1", "L2_weighted", "L3_asym", "UT_"))]
+    keep = [k for k in res["measures"] if k.startswith(("N_", "R_", "L1", "L2_weighted", "L3_asym", "UT_", "SI_",
+                                                          "PR_"))]
     return {"version": VERSION, "note": "software check, not evidence", "rows": res["rows"],
             "estimates": {k: res["measures"][k]["estimate"] for k in keep}, "verdicts": res["verdicts"]}
 

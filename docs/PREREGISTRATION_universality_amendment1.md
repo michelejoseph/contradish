@@ -3,7 +3,7 @@
 Dated 2026-12-20, 20:30 local. Written before any universality data exists: the first attempt to run probes, programs
 and careful reads failed at its first call (HTTP 401), and `results/universality/` is empty. `contradish/universality.py`
 and its preregistration are unchanged. This adds `contradish/reencoding.py` 1.0.0 (SHA-256
-`4472ac1acba7dbf077013e54eaf43bede2a9289fcee8e95ca7054b5b6659d794`) and the runs it defines.
+`8fc611031be4eeee21f1f00ce91050107aab518c3b6005486f504aa32c836b71`) and the runs it defines.
 
 ## The law, made exact
 
@@ -29,6 +29,44 @@ The identity is empty until three substantive claims are added. Each is tested:
   answer to its constructed absences, across readers and twins. Test: P(W | absent, default ≠ truth) −
   P(W | absent, default = truth). *Supported* if ≥ 0.10 with lower bound > 0. The share of invisible losses is
   reported.
+
+## Silent semantic loss is not silent incorrectness
+
+A reader that meets an absence and answers anyway has lost the meaning silently, **whether or not its answer happens to
+be right**.
+
+- **σ = P(confident | absent):** substitution.
+- **Silent semantic loss** = P(absent and confident) = α σ.
+- **Silent incorrectness** = P(wrong), from absence (α μ) or from distortion (δ).
+- **Invisible loss** = P(absent and right) = α σ c, where c = P(right | absent, confident). The meaning is gone, and every
+  check of the answer passes.
+- **μ = σ (1 − c).**
+
+**SI:** *supported* (silent semantic loss exceeds silent incorrectness from absence) if the invisible-loss share has
+lower bound > 0. *Not supported* if its 90% upper bound < 0.05.
+
+Reported:
+- σ in the chains and on the probes;
+- the share of silent semantic loss that is invisible;
+- the split of incorrectness into absence and distortion.
+
+## Prediction is not reconstruction
+
+A confident answer to an absence comes from one of two sources:
+- **predicted:** from priors or a default. It is the same for both twins, because the twins differ only in the
+  distinction.
+- **reconstructed:** from residual case evidence that the careful reader missed. Each twin gets its own right answer.
+
+Twin pairs separate the two: both twins absent and both answered confidently, under the same condition.
+
+| Test | Supported | Not supported | Otherwise |
+|---|---|---|---|
+| **PR1: constructed absences are predicted** (the reference: probes leave no residue) | share of probe twin pairs with the same answer, lower bound ≥ 0.80 | upper bound < 0.60 | inconclusive |
+| **PR2: residual reconstruction in transformed records** | share of pairs with both twins right, chains − probes | *present* if lower bound > 0 | *absent* if 90% upper bound < 0.05 |
+
+If reconstruction is present, the careful reader's "absent" includes meaning that is still implicitly there. In that
+case α overstates loss, and the law's μ term absorbs reconstruction. This is reported with the law's tests and taken
+into account when interpreting them.
 
 Hence, with α(t, k) = P(absent) (semantic fragility) and δ(t, k) = P(distorted):
 

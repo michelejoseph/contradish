@@ -28,3 +28,14 @@ def test_software_check_dissociation_pieces():
     assert v["R_explicitness_makes_meaning_durable"] == "supported"
     assert v["R_default_raises_undetectability"] == "supported"
     assert v["N_disguise_beyond_neutral"] == "supported"
+
+
+def test_twin_pairs_separate_prediction_from_reconstruction():
+    pred = [{"pair": "a", "twin": "0", "answer": "X", "gold": "X", "confident": True},
+            {"pair": "a", "twin": "1", "answer": "X", "gold": "Y", "confident": True}]
+    recon = [{"pair": "b", "twin": "0", "answer": "X", "gold": "X", "confident": True},
+             {"pair": "b", "twin": "1", "answer": "Y", "gold": "Y", "confident": True}]
+    out = X.twin_pairs(pred + recon, lambda u: u["pair"])
+    by = {o["pair"]: o for o in out}
+    assert by["a"]["same"] and not by["a"]["both_right"]
+    assert not by["b"]["same"] and by["b"]["both_right"]
