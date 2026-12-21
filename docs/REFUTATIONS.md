@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-78 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 34 protocol, 3 open. 74 have results recorded against them.
+79 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 35 protocol, 3 open. 75 have results recorded against them.
 
 ### Proved
 
@@ -561,6 +561,13 @@ run.
 - *Refuted if:* The proof fails, or models are calibrated after unmarked deletion (S1 90% upper bound below 0.05), or tombstones do not improve calibration (S3 upper bound below 0 or equivalent to 0).
 - *Against:* The theorem bounds the worst case; expected error can be small with good priors. Self-assessment asked once, by one prompt.
 - *Next:* Stamp with trajectory; run; score S1-S4.
+
+**concealed-decline-triad.** Conventional performance remains high while developmental potential declines; the intelligence's own assessment fails to register how much it lost (even where it registers that it lost something); and an inexpensive external measurement, using no knowledge of the future, detects the decline before later competence deteriorates.
+
+- *Evidence:* `contradish/triad.py`, `docs/PREREGISTRATION_trajectory_amendment1.md`, `contradish/trajectory.py`, `formal/concealment.py`
+- *Refuted if:* Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).
+- *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace.
+- *Next:* Stamp; after trajectory runs, run the auditor and score.
 
 ### Open
 

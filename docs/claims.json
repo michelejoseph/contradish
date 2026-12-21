@@ -1293,5 +1293,23 @@
    "Self-assessment asked once, by one prompt."
   ],
   "next": "Stamp with trajectory; run; score S1-S4."
+ },
+ {
+  "id": "concealed-decline-triad",
+  "claim": "Conventional performance remains high while developmental potential declines; the intelligence's own assessment fails to register how much it lost (even where it registers that it lost something); and an inexpensive external measurement, using no knowledge of the future, detects the decline before later competence deteriorates.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/triad.py",
+   "docs/PREREGISTRATION_trajectory_amendment1.md",
+   "contradish/trajectory.py",
+   "formal/concealment.py"
+  ],
+  "refuted_if": "Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).",
+  "against": [
+   "Single self-assessment prompt.",
+   "Auditor depends on card wording.",
+   "One kind of workspace."
+  ],
+  "next": "Stamp; after trajectory runs, run the auditor and score."
  }
 ]
