@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.91.0] - 2026-12-21
+
 ### Fixed
 
 - **`contradish scope` works from a plain install.** The recorded runs behind it now ship in the package; missing runs

@@ -115,7 +115,7 @@ Changes from inside:
   contradish survive check       authority survives a change to the system only at a boundary outside it
 
 Changes from outside, with receipts:
-  On every pull request:         - uses: michelejoseph/contradish/agent-check@v1.90.0
+  On every pull request:         - uses: michelejoseph/contradish/agent-check@v1.91.0
   contradish proof verify receipt.json --github     signature, verdict, and the facts read again from GitHub
 
 In an agent:   claude mcp add contradish -- uvx contradish mcp        In CI:   contradish ci [DIR]

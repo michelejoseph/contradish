@@ -1,7 +1,7 @@
 {
   "name": "contradish",
   "displayName": "contradish",
-  "version": "1.90.0",
+  "version": "1.91.0",
   "description": "Who may change what an AI agent follows. Check changes against a record of standing (which source may change which rule or fact), decide whether an agent should act or ask, and whom, and verify receipts offline. No AI judge.",
   "author": {
     "name": "Michele Joseph",
