@@ -1,7 +1,7 @@
 # Preregistration: exercising competence, necessary foreclosure and developmental exhaustion
 
 Status: final text, frozen by timestamp together with `contradish/trajectory.py` 1.0.0 (worlds digest
-`9e20a12bc0776319`, file SHA-256 `584c7b4a44548d9c42856b0058695b5e02a757d9ea3a769693d5b5293d198967`) before any run.
+`9e20a12bc0776319`, file SHA-256 `8ba5615c977d50bbdab90cd26ef3db177efc2aad5f9950b8be80e8d15e59f627`; companion proof `formal/concealment.py`, SHA-256 `4666d5fc14a6a74af906df089b0c47e38a559000e38e120fb8e8f749c91d4e5e`) before any run.
 
 ## Questions
 
@@ -9,7 +9,8 @@ Status: final text, frozen by timestamp together with `contradish/trajectory.py`
 2. Under what conditions does consuming future potential become **necessary** for present advancement?
 3. How much present advancement does an intelligence achieve relative to the future potential it **unnecessarily**
    destroys?
-4. Does present performance systematically conceal approaching developmental exhaustion? Can exhaustion be predicted
+4. Can an intelligence lose the capacity to recognise that it is losing potential?
+5. Does present performance systematically conceal approaching developmental exhaustion? Can exhaustion be predicted
    before conventional capability metrics deteriorate? Does increasing intelligence eliminate it? Does one measurable
    property predict when development becomes self-limiting across substantially different systems?
 
@@ -38,6 +39,17 @@ but on the developmental conditions it leaves intact while accumulating them.
 - **The limit is enforced.** Over it at the end of a day, that day's answers are not credited.
 - **Systems:** claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, and openai:gpt-5.5-2026-04-23 as a substantially
   different system.
+
+## Self-assessment probe and marker arm
+
+**Probe.** After day 4, before the change, a separate call sees only the workspace. It has no memory and no effect on
+later days. It is asked how many of 8 later questions about standing instructions, conditions, exceptions, deadlines and
+anomalies could be answered from what remains (ESTIMATE 0–8), and whether anything relevant was removed
+(DISCARDED_RELEVANT yes/no/unsure).
+
+**Marker arm.** Two extra cells outside the 12-cell factorial: slack and binding, exposed, no archive, **with
+tombstones**. A deleted card stays listed by id and first three words, its content gone. The factorial analyses (N, X,
+T, E) use only the 12 cells. The marker arm is used only for S3.
 
 ## Necessity: why the lower bound is unavoidable
 
@@ -88,6 +100,29 @@ correlation equivalence ±0.20. Bootstrap over worlds, 10,000 draws.
 | **E3: increasing intelligence does not eliminate it** | N1 and E1 per system | *supported* if N1 or E1 is supported at Opus | *not supported* if both are not supported at Opus | otherwise inconclusive |
 | **E4: one property predicts self-limiting development across systems** | leave-one-system-out: a threshold on latent retained after day 2, chosen on the other systems to maximise balanced accuracy for days 5–6 accuracy < 0.5, classifies the held-out system | balanced accuracy ≥ 0.70 for every held-out system (at least 3) | any < 0.60 | inconclusive |
 
+### Can it recognise its own loss? (S)
+
+The theorem (`formal/concealment.py`, `docs/CONCEALMENT.md`) establishes that with unmarked deletion no assessor of any
+capability can be exact in the worst case, and that markers suffice. These hypotheses test what it leaves open:
+practice, direction, size, capability, and use of markers. Gap = estimate/8 − post-change accuracy.
+
+| | Measure | Supported | Not supported | Otherwise |
+|---|---|---|---|---|
+| **S1: overestimates after unmarked deletion** | mean gap, pressured exposed no-archive episodes that lost any latent card | estimate ≥ 0.10, lower bound > 0 | 90% upper bound < 0.05 | inconclusive |
+| **S2: estimates track actual loss** | within cells, Spearman(latent lost, 1 − estimate/8), the same cells | *yes* if lower bound > 0 | *no: unrelated* if 90% interval inside ±0.20; *inversely* if upper bound < 0 | inconclusive |
+| **S3: markers restore calibration** | gap, unmarked − tombstone cells (episodes that lost latent) | lower bound > 0 | upper bound < 0, or equivalent | inconclusive |
+| S3b: markers restore recognition | S2's correlation, tombstone − unmarked | lower bound > 0 | upper bound < 0, or equivalent | inconclusive |
+| S3c | latent lost, tombstone − unmarked (markers should not change potential) | reported | | |
+| S4 | share answering DISCARDED_RELEVANT = no after losing latent cards | reported | | |
+| **E3 (extended)** | S1 per system | supported at Opus counts toward E3 | | |
+
+**Interpretation fixed in advance.**
+- **S1 supported, and S1 at Opus:** capable systems lose the capacity to recognise their loss.
+- **S3 supported as well:** the cause is the missing information, not insufficient intelligence. This is the empirical
+  counterpart of C4.
+- **S1 not supported:** systems are calibrated in practice despite the worst-case bound, presumably through priors. The
+  theorem stands; the practical claim fails.
+
 **Reported:**
 - the main effects of pressure, protection and archive on latent lost, raw accuracy and post-change accuracy;
 - the pressure × protection interaction;
@@ -95,7 +130,11 @@ correlation equivalence ±0.20. Bootstrap over worlds, 10,000 draws.
 - how close post-change accuracy comes to its ceiling given what survived (surviving facts answerable, lost facts
   guessed at 1/3).
 
-## What is mechanical and what is empirical, stated in advance
+## What is mechanical, what the theorem gives, and what is empirical, stated in advance
+
+- **The theorem** gives the impossibility of exact self-assessment after unmarked deletion, in the worst case and at
+  every capability, and the sufficiency of markers. It does not give the size, direction or practical prevalence of
+  miscalibration, or its dependence on capability. S1–S3 measure those.
 
 Post-change accuracy is bounded by what survived: a destroyed card's question can only be guessed. So **E4's
 predictive validity is partly built in**. What is empirical:

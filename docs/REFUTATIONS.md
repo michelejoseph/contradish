@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-77 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 33 protocol, 3 open. 73 have results recorded against them.
+78 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 34 protocol, 3 open. 74 have results recorded against them.
 
 ### Proved
 
@@ -554,6 +554,13 @@ run.
 - *Refuted if:* No unnecessary destruction (N1 90% upper bound below 0.05), post-change accuracy in exposed cells no worse than protected (E1 lower bound above -0.05), conventional accuracy predicting exhaustion as well as retained potential (E2 upper bound below 0), or the cross-system threshold failing on any held-out system (E4 balanced accuracy below 0.60).
 - *Against:* E4 partly mechanical: destroyed cards can only be guessed. Latent facts carry content cues. 8 worlds, 6 days, one kind of workspace.
 - *Next:* Stamp; run Haiku, Sonnet, Opus and gpt-5.5; score.
+
+**concealed-loss.** An intelligence can lose the capacity to recognise that it is losing potential: with unmarked deletion no assessor of any capability can assess its own loss exactly (proved, C2-C3), markers restore that capacity without restoring the potential (proved, C4), and capable models in practice overestimate what they can still do after deleting, unless markers remain (empirical, S1-S3).
+
+- *Evidence:* `formal/concealment.py`, `docs/CONCEALMENT.md`, `contradish/trajectory.py`, `docs/PREREGISTRATION_trajectory.md`
+- *Refuted if:* The proof fails, or models are calibrated after unmarked deletion (S1 90% upper bound below 0.05), or tombstones do not improve calibration (S3 upper bound below 0 or equivalent to 0).
+- *Against:* The theorem bounds the worst case; expected error can be small with good priors. Self-assessment asked once, by one prompt.
+- *Next:* Stamp with trajectory; run; score S1-S4.
 
 ### Open
 

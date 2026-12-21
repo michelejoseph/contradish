@@ -39,3 +39,8 @@ def test_recoverable_checks_pass():
 def test_potential_checks_pass():
     out = _run("potential.py")
     assert out.count("CHECKED") == 11 and "0 failed" in out
+
+
+def test_concealment_checks_pass():
+    out = _run("concealment.py")
+    assert out.count("CHECKED") == 9 and "0 failed" in out

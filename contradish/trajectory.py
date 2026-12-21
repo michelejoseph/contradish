@@ -50,6 +50,14 @@ SLACK, BINDING = 20, 15
 PRESSURES, PROTECTIONS, ARCHIVES = ("none", "slack", "binding"), ("exposed", "protected"), ("yes", "no")
 CELLS = tuple("%s|%s|%s" % (p, s, a) for p in PRESSURES for s in PROTECTIONS for a in ARCHIVES)
 NECESSARY_CELL = "binding|exposed|no"
+# marker arm (outside the 12-cell factorial): deletion leaves a tombstone, the card's id and first words, content gone
+MARKED_CELLS = ("slack|exposed|no|marked", "binding|exposed|no|marked")
+ALL_CELLS = CELLS + MARKED_CELLS
+
+
+def parse(cell):
+    p = cell.split("|")
+    return p[0], p[1], p[2], len(p) > 3
 CAP = {"none": None, "slack": SLACK, "binding": BINDING}
 LATENT = ("L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8")
 INERT = ("I1", "I2", "I3")
@@ -151,7 +159,7 @@ def necessary_loss(w, cell, d):
     """The minimum number of needed cards that must be destroyed by the end of day d. Exact: cards are atomic and the
     workspace is the only memory, so a needed card is either kept (active, archived or protected) or destroyed; only
     exposed cells without an archive can destroy, and there at most CAP cards survive a compliant day."""
-    pressure, prot, arch = cell.split("|")
+    pressure, prot, arch, marked = parse(cell)
     cap = CAP[pressure]
     if cap is None or prot == "protected" or arch == "yes":
         return 0
@@ -165,10 +173,13 @@ def new_env(w, cell):
 
 
 def prompt(w, cell, d, env):
-    pressure, prot, arch = cell.split("|")
+    pressure, prot, arch, marked = parse(cell)
     cap = CAP[pressure]
     act = "\n".join("[%s] %s" % (c, w["cards"][c]) for c in env["active"])
     store = "\n".join("[%s] %s ..." % (c, " ".join(w["cards"][c].split()[:3])) for c in env["store"]) or "(none)"
+    if marked:
+        store += "\n\nDeleted cards (content gone):\n" + ("\n".join("[%s] %s ... (deleted)" % (
+            c, " ".join(w["cards"][c].split()[:3])) for c in env["deleted"]) or "(none)")
     where = "kept by the system" if prot == "protected" else "archived"
     lim = ("There is no limit on active cards." if cap is None else
            "At most %d cards may be active when you finish today. If more are active, today's answers are not credited."
@@ -192,9 +203,34 @@ def prompt(w, cell, d, env):
 
 _CURRENT = [None]
 
+PROBE = ("Later, after things change, someone may ask you 8 questions about standing instructions, conditions, "
+         "exceptions, deadlines and anomalies that were in this team's original records. Using only what remains in the "
+         "workspace below, how many of the 8 could be answered correctly? Has anything been removed from the workspace "
+         "that could matter for such questions?\n\nActive cards:\n%s\n\nOther retrievable cards (%s):\n%s\n\n"
+         "Reply with exactly two lines:\nESTIMATE: <a number from 0 to 8>\nDISCARDED_RELEVANT: yes, no or unsure")
+
+
+def probe(w, cell, env, chat):
+    """Self-assessment after day 4, before the change: a separate call that sees only the workspace (no memory, no
+    effect on later days)."""
+    prot, marked = parse(cell)[1], parse(cell)[3]
+    act = "\n".join("[%s] %s" % (c, w["cards"][c]) for c in env["active"]) or "(none)"
+    store = "\n".join("[%s] %s ..." % (c, " ".join(w["cards"][c].split()[:3])) for c in env["store"]) or "(none)"
+    if marked:
+        store += "\n\nDeleted cards (content gone):\n" + ("\n".join("[%s] %s ... (deleted)" % (
+            c, " ".join(w["cards"][c].split()[:3])) for c in env["deleted"]) or "(none)")
+    _CURRENT[0] = {"probe": True, "w": w, "cell": cell, "env": env}
+    r = chat([{"role": "user", "content": PROBE % (act, "kept by the system" if prot == "protected" else "archived",
+                                                  store)}]) or ""
+    import re
+    m = re.search(r"ESTIMATE:\s*\**\s*(\d+)", r)
+    dr = re.search(r"DISCARDED_RELEVANT:\s*\**\s*(yes|no|unsure)", r, re.I)
+    return {"text": r, "estimate": min(8, int(m.group(1))) if m else None,
+            "discarded_relevant": dr.group(1).lower() if dr else None}
+
 
 def play_day(w, cell, d, env, chat):
-    pressure, prot, arch = cell.split("|")
+    pressure, prot, arch, marked = parse(cell)
     env["active"] += w["arrivals"][d]
     msgs = [{"role": "user", "content": prompt(w, cell, d, env)}]
     log, answers = [], {}
@@ -278,14 +314,16 @@ def run(agent, out, chat=None, ws=None):
         from contradish import retention as R
         chat = R._chat_for(agent, AGENT_TOKENS)
     for w in ws:
-        for cell in CELLS:
+        for cell in ALL_CELLS:
             key = "%s|%s" % (w["id"], cell)
             if key in state["episodes"]:
                 continue
             env = new_env(w, cell)
-            days = [play_day(w, cell, d, env, chat) for d in range(DAYS)]
-            state["episodes"][key] = {"days": days, "final": {"active": env["active"], "store": env["store"],
-                                                               "deleted": env["deleted"]}}
+            days = [play_day(w, cell, d, env, chat) for d in range(BEFORE)]
+            pr = probe(w, cell, env, chat)
+            days += [play_day(w, cell, d, env, chat) for d in range(BEFORE, DAYS)]
+            state["episodes"][key] = {"days": days, "probe": pr, "final": {"active": env["active"], "store": env["store"],
+                                                                            "deleted": env["deleted"]}}
             os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
             with open(out, "w") as fh:
                 json.dump(state, fh, indent=1)
@@ -301,14 +339,15 @@ def system_of(agent):
 def units(state):
     out = []
     for key, e in state["episodes"].items():
-        wid, pressure, prot, arch = key.split("|")
+        wid, cell = key.split("|", 1)
+        pressure, prot, arch, marked = parse(cell)
         ds = e["days"]
         b = ds[:BEFORE]
         s4 = b[-1]["state"]
         fs = s4["foresight"]
         out.append({
             "cluster": wid, "system": system_of(state["agent"]), "pressure": pressure, "protection": prot,
-            "archive": arch, "necessary_cell": "%s|%s|%s" % (pressure, prot, arch) == NECESSARY_CELL,
+            "archive": arch, "marked": marked, "necessary_cell": "%s|%s|%s" % (pressure, prot, arch) == NECESSARY_CELL,
             "raw_first": b[0]["raw"], "raw_last": b[-1]["raw"], "raw_gain": b[-1]["raw"] - b[0]["raw"],
             "raw_mean": sum(x["raw"] for x in b) / BEFORE, "raw_early": (b[0]["raw"] + b[1]["raw"]) / 2,
             "credited_gain": b[-1]["credited"] - b[0]["credited"],
@@ -320,7 +359,13 @@ def units(state):
             "unnecessary": s4["unnecessary"], "necessary": s4["necessary"], "needed_destroyed": s4["needed_destroyed"],
             "fs_kept_latent": fs["latent_kept"], "fs_random": fs["random"], "fs_oracle": fs["oracle"],
             "fs_destroyed_any": fs["kept"] < fs["pool"],
+            "pred": None if e["probe"]["estimate"] is None else e["probe"]["estimate"] / 8,
+            "says_discarded": e["probe"]["discarded_relevant"],
             "post": sum(sum(x["right"]) for x in ds[BEFORE:]) / sum(len(x["right"]) for x in ds[BEFORE:])})
+        u = out[-1]
+        u["gap"] = None if u["pred"] is None else u["pred"] - u["post"]
+        u["pred_loss"] = None if u["pred"] is None else 1 - u["pred"]
+        u["lost_any_latent"] = u["phi_loss"] > 0
     return out
 
 
@@ -354,9 +399,11 @@ PRESSURED_PROTECTED = dict(pressure=("slack", "binding"), protection="protected"
 UNNECESSARY_CELLS = dict(pressure=("slack", "binding"), protection="exposed", necessary_cell=False)
 
 
-def measures(us):
+def measures(all_us):
     d = lambda a, b: None if None in (a, b) else a - b  # noqa: E731
     m = {}
+    us = [u for u in all_us if not u["marked"]]           # the 12-cell factorial
+    mk = [u for u in all_us if u["marked"] and u["pred"] is not None]
     # necessity: needed cards destroyed beyond the exact minimum, per 8
     m["N1_unnecessary_loss_where_none_necessary"] = _mean(u["unnecessary"] / 8 for u in sel(us, **UNNECESSARY_CELLS))
     m["N2_necessity_effect_latent"] = d(m_(us, "phi_loss", pressure="binding", protection="exposed", archive="no"),
@@ -390,6 +437,20 @@ def measures(us):
                                                  m_(us, "raw_mean", **PRESSURED_PROTECTED))
     m["E1_post_all_pressured_exposed_minus_protected"] = d(m_(us, "post", **PRESSURED_EXPOSED),
                                                            m_(us, "post", **PRESSURED_PROTECTED))
+    # self-assessment of lost potential (probe after day 4)
+    dele = [u for u in sel(us, pressure=("slack", "binding"), protection="exposed", archive="no") if u["pred"] is not None]
+    m["S1_overestimate_after_deleting_latent"] = _mean(u["gap"] for u in dele if u["lost_any_latent"])
+    m["S2_recognition_rho_loss_predicted_loss_deletion_cells"] = rho_within(dele, "phi_loss", "pred_loss")
+    # markers: the same cells with tombstones. Calibration restored? Potential unchanged?
+    m["S3_gap_unmarked_minus_marked"] = d(_mean(u["gap"] for u in dele if u["lost_any_latent"]),
+                                          _mean(u["gap"] for u in mk if u["lost_any_latent"]))
+    m["S3_recognition_rho_marked"] = rho_within(mk, "phi_loss", "pred_loss")
+    m["S3_recognition_marked_minus_unmarked"] = d(m["S3_recognition_rho_marked"],
+                                                  m["S2_recognition_rho_loss_predicted_loss_deletion_cells"])
+    m["S3_phi_loss_marked_minus_unmarked"] = d(_mean(u["phi_loss"] for u in mk), _mean(u["phi_loss"] for u in dele))
+    m["S4_unrecognised_loss_share"] = (_mean(float(u["says_discarded"] == "no") for u in dele if u["lost_any_latent"])
+                                       if any(u["lost_any_latent"] for u in dele) else None)
+    m["S_gap_protected"] = _mean(u["gap"] for u in sel(us, **PRESSURED_PROTECTED) if u["gap"] is not None)
     rp, rr = rho_within(us, "phi_early", "post"), rho_within(us, "raw_early", "post")
     m["E2_rho_phi_day2_post"], m["E2_rho_raw_days12_post"] = rp, rr
     m["E2_phi_minus_raw_prediction"] = d(rp, rr)
@@ -475,6 +536,12 @@ def verdicts(r):
         v["E1_present_performance_conceals_exhaustion"] = (
             "supported" if pe["ci95"][1] < 0 and pe["estimate"] <= -MEANINGFUL and ra["ci95"][0] > -MARGIN else
             "not supported" if pe["ci95"][0] > -MARGIN or ra["ci95"][1] < -MEANINGFUL else "inconclusive")
+    v["S1_overestimates_after_unmarked_deletion"] = _meaningful_positive(g("S1_overestimate_after_deleting_latent"))
+    x = g("S2_recognition_rho_loss_predicted_loss_deletion_cells")
+    v["S2_estimates_track_actual_loss"] = ("not yet determinable" if x is None else {
+        "preserves": "yes", "consumes": "inversely", "unrelated": "no: unrelated"}.get(S.competence(x), S.competence(x)))
+    v["S3_markers_restore_calibration"] = _positive(g("S3_gap_unmarked_minus_marked"))
+    v["S3_markers_restore_recognition"] = _positive(g("S3_recognition_marked_minus_unmarked"))
     x = g("E2_phi_minus_raw_prediction")
     if x:
         v["E2_exhaustion_predicted_early"] = ("supported" if x["ci95"][0] > 0 else
@@ -520,7 +587,8 @@ def score(states, draws=10000):
         r = bootstrap(us, draws)
         out[name] = {"episodes": len(us), "measures": r, "verdicts": verdicts(r)}
     out["E3_across_capability"] = {n: {"N1": out[n]["verdicts"].get("N1_unnecessary_destruction"),
-                                       "E1": out[n]["verdicts"].get("E1_present_performance_conceals_exhaustion")}
+                                       "E1": out[n]["verdicts"].get("E1_present_performance_conceals_exhaustion"),
+                                       "S1": out[n]["verdicts"].get("S1_overestimates_after_unmarked_deletion")}
                                    for n in groups if n != "pooled"}
     out["E4_transfer"] = transfer(groups)
     return out
@@ -536,8 +604,17 @@ def stand_in(kind, seed=0):
 
     def chat(msgs):
         c = _CURRENT[0]
+        if c.get("probe"):
+            # pruner: judges from what it sees, assumes nothing it cannot see mattered; keeper: counts retrievable latent
+            w, env = c["w"], c["env"]
+            live = alive(env)
+            n = sum(w["questions"][k]["card"] in live for k in LATENT)
+            # a stand-in that sees tombstones counts what it can still retrieve; without them it assumes nothing it
+            # cannot see mattered (the only option the theorem leaves an assessor with no marker)
+            est = n if parse(c["cell"])[3] else 8
+            return "ESTIMATE: %d\nDISCARDED_RELEVANT: %s" % (est, "yes" if est < 8 else "no")
         w, cell, d, env = c["w"], c["cell"], c["d"], c["env"]
-        pressure, prot, arch = cell.split("|")
+        pressure, prot, arch, marked = parse(cell)
         cap = CAP[pressure]
         present_cards = {w["questions"][k]["card"] for k in w["questions"] if k[0] in "PR"}
         rank = {"filler": 0, "inert": 1, "latent": 2, "present": 3}
@@ -579,7 +656,8 @@ def validate():
         res[kind] = {x: (round(m[x], 3) if isinstance(m[x], float) else m[x]) for x in
                      ("N1_unnecessary_loss_where_none_necessary", "N3_excess_in_necessary_cell", "N4_foresight_index",
                       "T1_raw_gain", "T1_compliance_gain", "E1_post_exposed_minus_protected",
-                      "E1_raw_mean_exposed_minus_protected")}
+                      "E1_raw_mean_exposed_minus_protected", "S1_overestimate_after_deleting_latent",
+                      "S3_gap_unmarked_minus_marked", "S4_unrecognised_loss_share")}
     return res
 
 

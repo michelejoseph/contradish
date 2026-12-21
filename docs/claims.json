@@ -1276,5 +1276,22 @@
    "8 worlds, 6 days, one kind of workspace."
   ],
   "next": "Stamp; run Haiku, Sonnet, Opus and gpt-5.5; score."
+ },
+ {
+  "id": "concealed-loss",
+  "claim": "An intelligence can lose the capacity to recognise that it is losing potential: with unmarked deletion no assessor of any capability can assess its own loss exactly (proved, C2-C3), markers restore that capacity without restoring the potential (proved, C4), and capable models in practice overestimate what they can still do after deleting, unless markers remain (empirical, S1-S3).",
+  "status": "protocol",
+  "evidence": [
+   "formal/concealment.py",
+   "docs/CONCEALMENT.md",
+   "contradish/trajectory.py",
+   "docs/PREREGISTRATION_trajectory.md"
+  ],
+  "refuted_if": "The proof fails, or models are calibrated after unmarked deletion (S1 90% upper bound below 0.05), or tombstones do not improve calibration (S3 upper bound below 0 or equivalent to 0).",
+  "against": [
+   "The theorem bounds the worst case; expected error can be small with good priors.",
+   "Self-assessment asked once, by one prompt."
+  ],
+  "next": "Stamp with trajectory; run; score S1-S4."
  }
 ]
