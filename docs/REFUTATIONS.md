@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-74 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 30 protocol, 3 open. 70 have results recorded against them.
+75 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 31 protocol, 3 open. 71 have results recorded against them.
 
 ### Proved
 
@@ -533,6 +533,13 @@ run.
 - *Refuted if:* The computational effect (stronger auditor) exceeding the declarative effect (V1 upper bound below 0), or the minimum auditor rising with the writer for declared artifacts (V3).
 - *Against:* Declared and plain notes differ in content (randomized, not content-matched). Lead taken from the seen Sonnet run. Three models from one family.
 - *Next:* Stamp before building items; after the Haiku and Opus chains finish, build and stamp items; run three auditors; score.
+
+**unassimilated-perspectives.** Intellectual superiority does not imply epistemic completeness: less capable but situated perspectives discover what a more capable intelligence failed to preserve, beyond what their information alone explains; that plural value persists as capability rises; and a capable system destroys these sources of correction when it restates them in its own terms.
+
+- *Evidence:* `contradish/discovery.py`, `docs/DISCOVERY.md`, `docs/PREREGISTRATION_discovery.md`, `contradish/oversight_repair.py`, `docs/PREREGISTRATION_oversight_amendment1.md`
+- *Refuted if:* Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), plurality adding nothing at the top of the capability range (P2 upper bound below 0), or assimilated perspectives correcting as well as verbatim ones (A1 upper bound below 0).
+- *Against:* Situatedness induced by role description. Model grader; key-phrase omission detection. Four kinds of stake.
+- *Next:* Stamp; write notes (Sonnet, Opus); run three auditors; score.
 
 ### Open
 

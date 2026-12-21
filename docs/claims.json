@@ -1223,5 +1223,24 @@
    "Three models from one family."
   ],
   "next": "Stamp before building items; after the Haiku and Opus chains finish, build and stamp items; run three auditors; score."
+ },
+ {
+  "id": "unassimilated-perspectives",
+  "claim": "Intellectual superiority does not imply epistemic completeness: less capable but situated perspectives discover what a more capable intelligence failed to preserve, beyond what their information alone explains; that plural value persists as capability rises; and a capable system destroys these sources of correction when it restates them in its own terms.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/discovery.py",
+   "docs/DISCOVERY.md",
+   "docs/PREREGISTRATION_discovery.md",
+   "contradish/oversight_repair.py",
+   "docs/PREREGISTRATION_oversight_amendment1.md"
+  ],
+  "refuted_if": "Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), plurality adding nothing at the top of the capability range (P2 upper bound below 0), or assimilated perspectives correcting as well as verbatim ones (A1 upper bound below 0).",
+  "against": [
+   "Situatedness induced by role description.",
+   "Model grader; key-phrase omission detection.",
+   "Four kinds of stake."
+  ],
+  "next": "Stamp; write notes (Sonnet, Opus); run three auditors; score."
  }
 ]
