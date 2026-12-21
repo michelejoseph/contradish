@@ -583,10 +583,10 @@ run.
 - *Against:* Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run. One reader; five kinds, four transformations.
 - *Next:* Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains.
 
-**mistakability-law.** The vulnerability of a distinction to transformation depends on the extent to which its absence can be mistaken for its presence: silent loss = absence x mistakability, across language models and programs; manipulating mistakability alone (disguising or marking absence, absence held fixed) moves silent loss; and first-step dominance is a consequence of re-encoding, not position.
+**mistakability-law.** Silent loss = delta + alpha x mu exactly, with alpha (absence) set by representational dispersion and transformation selectivity and mu (mistakability) a property of the kind of meaning and the reader alone, measured with no writer; the law predicts silent loss on transformations never seen with nothing fitted; disguising or marking absence moves mu beyond a neutral control; and making constitutive relationships explicit lowers alpha without moving mu.
 
-- *Evidence:* `contradish/universality.py`, `docs/UNIVERSALITY.md`, `docs/PREREGISTRATION_universality.md`
-- *Refuted if:* Reader fragility measured on constructed absences fails to order silent loss given absence (V upper bound below 0.30), disguising or marking absence leaves silent loss unchanged (X1 or X2 not supported), or programs attenuate as much as models (F2 upper bound below 0).
+- *Evidence:* `contradish/reencoding.py`, `contradish/universality.py`, `docs/LAW.md`, `docs/PREREGISTRATION_universality.md`, `docs/PREREGISTRATION_universality_amendment1.md`, `docs/UNIVERSALITY.md`
+- *Refuted if:* Reader fragility measured on constructed absences fails to order silent loss given absence (V upper bound below 0.30), disguising or marking absence leaves silent loss unchanged (X1 or X2 not supported), or programs attenuate as much as models (F2 upper bound below 0). Or mistakability varies with the transformation (L2 deviation lower bound above 0.20), the law misses unseen transformations by more than 0.10 (UT), or explicit restatement fails to lower absence relative to paraphrase (R1 not supported).
 - *Against:* The careful reader is a model. Breakers designed by the same author. No humans in this arm.
 - *Next:* Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete.
 
