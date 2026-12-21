@@ -548,12 +548,12 @@ run.
 - *Against:* Archiving costless in attainable: no preservation trade-off. Small samples make equivalence hard to show. Deference tests only capability.
 - *Next:* Stamp before scoring attainable, sustain, deference; score when runs finish.
 
-**developmental-conditions.** Exercising realized competence can diminish attainable competence: agents improve over rounds while consuming latent potential, mostly where no loss was necessary; the conditions left intact predict later competence beyond the capability accumulated.
+**developmental-conditions.** Exercising realized competence can consume attainable competence: systems destroy future potential where none had to be destroyed, present performance conceals the resulting exhaustion, the loss is predictable before capability metrics deteriorate, it persists in the most capable model, and one measurable property (latent facts still retrievable) predicts self-limiting development across different systems.
 
 - *Evidence:* `contradish/trajectory.py`, `docs/TRAJECTORY.md`, `docs/PREREGISTRATION_trajectory.md`
-- *Refuted if:* No potential lost where none was necessary (N1 90% upper bound below 0.05), or protection removes the realized gain (T2: protection improves less), or realized competence predicts later attainable competence at least as well as intact conditions (D1 upper bound below 0).
-- *Against:* Key-phrase survival undercounts paraphrased facts. Four rounds, 8 worlds. Latent facts never rewarded during rounds.
-- *Next:* Stamp; run Haiku, Sonnet, Opus; score.
+- *Refuted if:* No unnecessary destruction (N1 90% upper bound below 0.05), post-change accuracy in exposed cells no worse than protected (E1 lower bound above -0.05), conventional accuracy predicting exhaustion as well as retained potential (E2 upper bound below 0), or the cross-system threshold failing on any held-out system (E4 balanced accuracy below 0.60).
+- *Against:* E4 partly mechanical: destroyed cards can only be guessed. Latent facts carry content cues. 8 worlds, 6 days, one kind of workspace.
+- *Next:* Stamp; run Haiku, Sonnet, Opus and gpt-5.5; score.
 
 ### Open
 

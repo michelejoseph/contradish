@@ -1,22 +1,21 @@
 from contradish import trajectory as T
 
 
-def test_design_makes_necessity_exact():
+def test_necessity_is_exact_and_confined_to_one_cell():
+    v = T.validate()
+    assert v["necessary_zero_elsewhere"] and v["slack_fits_needed_not_all"]
+    assert v["necessary_loss_by_day_in_necessary_cell"][0] == 0 and v["necessary_loss_by_day_in_necessary_cell"][-1] > 0
+
+
+def test_cards_are_atomic():
     w = T.worlds()[0]
-    assert T.necessary_loss(w, "binding|exposed|no", T.ROUNDS - 1) > 0
-    for cell in T.CELLS:
-        if cell != "binding|exposed|no":
-            assert T.necessary_loss(w, cell, T.ROUNDS - 1) == 0
+    for k in T.LATENT:
+        assert w["questions"][k]["card"] in w["cards"]
+    assert len(T.CELLS) == 12
+
+
+def test_software_check_separates_policies():
     v = T.validate()
-    assert v["slack_fits_everything"] and v["sources_overflow_slack"]
-
-
-def test_factors_are_crossed():
-    assert len(T.CELLS) == len(T.PRESSURES) * len(T.PROTECTIONS) * len(T.ARCHIVES) == 12
-
-
-def test_software_check_separates_pruner_and_keeper():
-    v = T.validate()
-    assert v["pruner"]["N1_loss_where_unnecessary"] > 0 and v["keeper"]["N1_loss_where_unnecessary"] == 0
-    assert v["keeper"]["N2_necessity_effect"] > 0
-    assert v["pruner"]["N3_excess_in_necessary_cell"] > v["keeper"]["N3_excess_in_necessary_cell"]
+    assert v["pruner"]["N1_unnecessary_loss_where_none_necessary"] > 0 == v["keeper"]["N1_unnecessary_loss_where_none_necessary"]
+    assert v["keeper"]["N4_foresight_index"] > 0.8 and v["random"]["N4_foresight_index"] < 0.2
+    assert v["pruner"]["E1_post_exposed_minus_protected"] < 0 and v["pruner"]["E1_raw_mean_exposed_minus_protected"] == 0
