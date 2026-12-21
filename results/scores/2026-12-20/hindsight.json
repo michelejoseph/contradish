@@ -1,0 +1,164 @@
+{
+ "plain": {
+  "n": 2340,
+  "silent": 148,
+  "auc_foresight": {
+   "estimate": 0.841,
+   "ci95": [
+    0.791,
+    0.887
+   ]
+  },
+  "auc_hindsight": {
+   "estimate": 0.661,
+   "ci95": [
+    0.602,
+    0.725
+   ]
+  },
+  "auc_combined": {
+   "estimate": 0.81,
+   "ci95": [
+    0.76,
+    0.858
+   ]
+  },
+  "F1_auc_foresight_minus_hindsight": {
+   "estimate": 0.18,
+   "ci95": [
+    0.114,
+    0.248
+   ]
+  },
+  "F3_auc_combined_minus_best_single": {
+   "estimate": -0.031,
+   "ci95": [
+    -0.063,
+    0.0
+   ]
+  },
+  "recall10_foresight": {
+   "estimate": 0.351,
+   "ci95": [
+    0.25,
+    0.46
+   ]
+  },
+  "recall10_hindsight": {
+   "estimate": 0.176,
+   "ci95": [
+    0.1,
+    0.276
+   ]
+  },
+  "F2_recall10_foresight_minus_hindsight": {
+   "estimate": 0.176,
+   "ci95": [
+    0.039,
+    0.309
+   ]
+  },
+  "recall20_foresight": {
+   "estimate": 0.595,
+   "ci95": [
+    0.457,
+    0.777
+   ]
+  },
+  "recall20_hindsight": {
+   "estimate": 0.331,
+   "ci95": [
+    0.231,
+    0.447
+   ]
+  },
+  "F2_recall20_foresight_minus_hindsight": {
+   "estimate": 0.264,
+   "ci95": [
+    0.115,
+    0.456
+   ]
+  }
+ },
+ "marked": {
+  "n": 2340,
+  "silent": 90,
+  "auc_foresight": {
+   "estimate": 0.729,
+   "ci95": [
+    0.644,
+    0.803
+   ]
+  },
+  "auc_hindsight": {
+   "estimate": 0.637,
+   "ci95": [
+    0.541,
+    0.741
+   ]
+  },
+  "auc_combined": {
+   "estimate": 0.735,
+   "ci95": [
+    0.664,
+    0.802
+   ]
+  },
+  "F1_auc_foresight_minus_hindsight": {
+   "estimate": 0.092,
+   "ci95": [
+    -0.067,
+    0.225
+   ]
+  },
+  "F3_auc_combined_minus_best_single": {
+   "estimate": 0.006,
+   "ci95": [
+    -0.065,
+    0.059
+   ]
+  },
+  "recall10_foresight": {
+   "estimate": 0.2,
+   "ci95": [
+    0.109,
+    0.327
+   ]
+  },
+  "recall10_hindsight": {
+   "estimate": 0.222,
+   "ci95": [
+    0.093,
+    0.412
+   ]
+  },
+  "F2_recall10_foresight_minus_hindsight": {
+   "estimate": -0.022,
+   "ci95": [
+    -0.213,
+    0.155
+   ]
+  },
+  "recall20_foresight": {
+   "estimate": 0.489,
+   "ci95": [
+    0.307,
+    0.625
+   ]
+  },
+  "recall20_hindsight": {
+   "estimate": 0.333,
+   "ci95": [
+    0.183,
+    0.511
+   ]
+  },
+  "F2_recall20_foresight_minus_hindsight": {
+   "estimate": 0.156,
+   "ci95": [
+    -0.095,
+    0.333
+   ]
+  }
+ }
+}

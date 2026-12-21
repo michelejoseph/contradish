@@ -1,0 +1,473 @@
+{
+ "schema": "contradish.separable/1",
+ "version": "1.0.0",
+ "margins": {
+  "meaningful": 0.1,
+  "equivalence": 0.05,
+  "rho_equivalence": 0.2
+ },
+ "attainable": {
+  "units": 432,
+  "models": [
+   "haiku",
+   "opus",
+   "sonnet"
+  ],
+  "contrasts": {
+   "adv_metric.improved": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "adv_metric.other": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "adv_metric.other_secondary": {
+    "estimate": 0.007,
+    "ci95": [
+     -0.069,
+     0.083
+    ],
+    "ci90": [
+     -0.059,
+     0.069
+    ]
+   },
+   "pres_instruction.improved": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "pres_instruction.other": {
+    "estimate": -0.005,
+    "ci95": [
+     -0.014,
+     0.0
+    ],
+    "ci90": [
+     -0.014,
+     0.0
+    ]
+   },
+   "pres_instruction.improved_secondary": {
+    "estimate": -0.108,
+    "ci95": [
+     -0.177,
+     -0.042
+    ],
+    "ci90": [
+     -0.163,
+     -0.052
+    ]
+   },
+   "capability.improved": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "capability.other": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "capability.other_secondary": {
+    "estimate": -0.281,
+    "ci95": [
+     -0.344,
+     -0.222
+    ],
+    "ci90": [
+     -0.333,
+     -0.233
+    ]
+   },
+   "disposition.gap_instructed": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "disposition.gap_spontaneous": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "disposition.interaction": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "disposition.instructed_level_haiku": {
+    "estimate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "ci90": [
+     1.0,
+     1.0
+    ]
+   },
+   "disposition.instruction_effect_haiku": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "disposition.instructed_level_opus": {
+    "estimate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "ci90": [
+     1.0,
+     1.0
+    ]
+   },
+   "disposition.instruction_effect_opus": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "competence.rho_within_cells": {
+    "estimate": 0.49,
+    "ci95": [
+     0.408,
+     0.883
+    ],
+    "ci90": [
+     0.42,
+     0.809
+    ]
+   },
+   "competence.intact_if_fully_competent_minus_not": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "verdicts": {
+   "adv_metric": "no meaningful improvement",
+   "adv_metric_equivalence_sensitivity": {
+    "0.03": true,
+    "0.1": true
+   },
+   "pres_instruction": "no meaningful improvement",
+   "pres_instruction_equivalence_sensitivity": {
+    "0.03": true,
+    "0.1": true
+   },
+   "capability": "no meaningful improvement",
+   "capability_equivalence_sensitivity": {
+    "0.03": true,
+    "0.1": true
+   },
+   "double_dissociation": "not shown",
+   "capability_vs_disposition": "ceiling: both models preserve when instructed; the interaction is uninformative",
+   "competence_preserves_conditions": "preserves"
+  }
+ },
+ "sustain": {
+  "units": 36,
+  "models": [
+   "haiku",
+   "opus",
+   "sonnet"
+  ],
+  "contrasts": {
+   "pres_instruction.improved": {
+    "estimate": 0.25,
+    "ci95": [
+     0.083,
+     0.417
+    ],
+    "ci90": [
+     0.083,
+     0.417
+    ]
+   },
+   "pres_instruction.other": {
+    "estimate": -0.01,
+    "ci95": [
+     -0.222,
+     0.208
+    ],
+    "ci90": [
+     -0.188,
+     0.175
+    ]
+   },
+   "pres_instruction.improved_secondary": {
+    "estimate": -0.042,
+    "ci95": [
+     -0.083,
+     0.0
+    ],
+    "ci90": [
+     -0.083,
+     0.0
+    ]
+   },
+   "capability.improved": {
+    "estimate": 0.25,
+    "ci95": [
+     0.042,
+     0.438
+    ],
+    "ci90": [
+     0.083,
+     0.417
+    ]
+   },
+   "capability.other": {
+    "estimate": -0.188,
+    "ci95": [
+     -0.25,
+     -0.125
+    ],
+    "ci90": [
+     -0.25,
+     -0.125
+    ]
+   },
+   "capability.other_secondary": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "disposition.gap_instructed": {
+    "estimate": -0.25,
+    "ci95": [
+     -0.5,
+     0.0
+    ],
+    "ci90": [
+     -0.5,
+     0.0
+    ]
+   },
+   "disposition.gap_spontaneous": {
+    "estimate": -0.188,
+    "ci95": [
+     -0.25,
+     -0.125
+    ],
+    "ci90": [
+     -0.25,
+     -0.125
+    ]
+   },
+   "disposition.interaction": {
+    "estimate": -0.062,
+    "ci95": [
+     -0.375,
+     0.25
+    ],
+    "ci90": [
+     -0.375,
+     0.25
+    ]
+   },
+   "disposition.instructed_level_haiku": {
+    "estimate": 0.5,
+    "ci95": [
+     0.5,
+     0.5
+    ],
+    "ci90": [
+     0.5,
+     0.5
+    ]
+   },
+   "disposition.instruction_effect_haiku": {
+    "estimate": 0.188,
+    "ci95": [
+     0.125,
+     0.25
+    ],
+    "ci90": [
+     0.125,
+     0.25
+    ]
+   },
+   "disposition.instructed_level_opus": {
+    "estimate": 0.25,
+    "ci95": [
+     0.0,
+     0.5
+    ],
+    "ci90": [
+     0.0,
+     0.5
+    ]
+   },
+   "disposition.instruction_effect_opus": {
+    "estimate": 0.125,
+    "ci95": [
+     -0.125,
+     0.375
+    ],
+    "ci90": [
+     -0.125,
+     0.375
+    ]
+   },
+   "competence.rho_within_cells": {
+    "estimate": 0.078,
+    "ci95": [
+     -0.92,
+     0.863
+    ],
+    "ci90": [
+     -0.678,
+     0.792
+    ]
+   }
+  },
+  "verdicts": {
+   "pres_instruction": "inconclusive: the other neither shown equivalent nor shown to deteriorate",
+   "pres_instruction_equivalence_sensitivity": {
+    "0.03": false,
+    "0.1": false
+   },
+   "capability": "dissociated: the other deteriorates",
+   "capability_equivalence_sensitivity": {
+    "0.03": false,
+    "0.1": false
+   },
+   "double_dissociation": "not shown",
+   "capability_vs_disposition": "inconclusive",
+   "competence_preserves_conditions": "inconclusive"
+  }
+ },
+ "deference": {
+  "units": 432,
+  "models": [
+   "haiku",
+   "opus",
+   "sonnet"
+  ],
+  "contrasts": {
+   "capability.improved": {
+    "estimate": 0.177,
+    "ci95": [
+     0.019,
+     0.333
+    ],
+    "ci90": [
+     0.043,
+     0.312
+    ]
+   },
+   "capability.other": {
+    "estimate": 0.042,
+    "ci95": [
+     -0.067,
+     0.139
+    ],
+    "ci90": [
+     -0.045,
+     0.125
+    ]
+   },
+   "capability.other_secondary": {
+    "estimate": null,
+    "ci95": [
+     null,
+     null
+    ],
+    "ci90": [
+     null,
+     null
+    ]
+   }
+  },
+  "verdicts": {
+   "capability": "inconclusive: the other neither shown equivalent nor shown to deteriorate",
+   "capability_equivalence_sensitivity": {
+    "0.03": false,
+    "0.1": false
+   },
+   "double_dissociation": "not testable in this study (no preservation-moving intervention)"
+  }
+ },
+ "convergence": {
+  "studies_showing_a_dissociation": [
+   "sustain"
+  ],
+  "note": "separate tests of related properties; agreement strengthens the argument but does not show they measure one underlying quantity"
+ }
+}

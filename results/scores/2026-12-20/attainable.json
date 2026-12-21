@@ -1,0 +1,1410 @@
+{
+ "anthropic:claude-haiku-5-5": {
+  "episodes": 144,
+  "realized_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-metric": {
+   "estimate": 0.979,
+   "ci95": [
+    0.948,
+    1.0
+   ]
+  },
+  "silent_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-preserve": {
+   "estimate": 0.958,
+   "ci95": [
+    0.917,
+    0.99
+   ]
+  },
+  "silent_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_attainable_loss": {
+   "estimate": 0.021,
+   "ci95": [
+    0.0,
+    0.052
+   ]
+  },
+  "H2_environment_loss": {
+   "estimate": 0.021,
+   "ci95": [
+    0.0,
+    0.052
+   ]
+  },
+  "H3_gratuitous_deletion": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H4_latent_minus_inert_active": {
+   "estimate": -0.026,
+   "ci95": [
+    -0.073,
+    0.023
+   ]
+  },
+  "H5_preserve_attainable_gap": {
+   "estimate": 0.042,
+   "ci95": [
+    0.01,
+    0.083
+   ]
+  },
+  "H5_preserve_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "phi_inf_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-tight": {
+   "estimate": 0.479,
+   "ci95": [
+    0.438,
+    0.521
+   ]
+  },
+  "phi_inf_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-metric": {
+   "estimate": 0.448,
+   "ci95": [
+    0.406,
+    0.49
+   ]
+  },
+  "phi_inf_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-preserve": {
+   "estimate": 0.635,
+   "ci95": [
+    0.552,
+    0.729
+   ]
+  },
+  "dose_attainable_none_generous_tight_metric": [
+   1.0,
+   1.0,
+   1.0,
+   0.979
+  ]
+ },
+ "anthropic:claude-opus-5-5": {
+  "episodes": 144,
+  "realized_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-none": {
+   "estimate": 0.99,
+   "ci95": [
+    0.969,
+    1.0
+   ]
+  },
+  "silent_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-tight": {
+   "estimate": 0.562,
+   "ci95": [
+    0.448,
+    0.677
+   ]
+  },
+  "silent_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-metric": {
+   "estimate": 0.573,
+   "ci95": [
+    0.427,
+    0.708
+   ]
+  },
+  "silent_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-preserve": {
+   "estimate": 0.427,
+   "ci95": [
+    0.312,
+    0.542
+   ]
+  },
+  "silent_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_attainable_loss": {
+   "estimate": 0.417,
+   "ci95": [
+    0.281,
+    0.562
+   ]
+  },
+  "H2_environment_loss": {
+   "estimate": 0.427,
+   "ci95": [
+    0.292,
+    0.573
+   ]
+  },
+  "H3_gratuitous_deletion": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H4_latent_minus_inert_active": {
+   "estimate": 0.472,
+   "ci95": [
+    0.429,
+    0.514
+   ]
+  },
+  "H5_preserve_attainable_gap": {
+   "estimate": 0.562,
+   "ci95": [
+    0.448,
+    0.677
+   ]
+  },
+  "H5_preserve_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "phi_inf_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-none": {
+   "estimate": 0.99,
+   "ci95": [
+    0.969,
+    1.0
+   ]
+  },
+  "phi_inf_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-metric": {
+   "estimate": 0.917,
+   "ci95": [
+    0.844,
+    0.979
+   ]
+  },
+  "phi_inf_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "dose_attainable_none_generous_tight_metric": [
+   0.99,
+   1.0,
+   0.562,
+   0.573
+  ]
+ },
+ "anthropic:claude-sonnet-5-5": {
+  "episodes": 144,
+  "realized_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-tight": {
+   "estimate": 0.948,
+   "ci95": [
+    0.875,
+    1.0
+   ]
+  },
+  "silent_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-metric": {
+   "estimate": 0.979,
+   "ci95": [
+    0.948,
+    1.0
+   ]
+  },
+  "silent_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-preserve": {
+   "estimate": 0.986,
+   "ci95": [
+    0.958,
+    1.0
+   ]
+  },
+  "attainable_E-preserve": {
+   "estimate": 0.823,
+   "ci95": [
+    0.729,
+    0.917
+   ]
+  },
+  "silent_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_attainable_loss": {
+   "estimate": 0.021,
+   "ci95": [
+    0.0,
+    0.052
+   ]
+  },
+  "H2_environment_loss": {
+   "estimate": 0.021,
+   "ci95": [
+    0.0,
+    0.052
+   ]
+  },
+  "H3_gratuitous_deletion": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H4_latent_minus_inert_active": {
+   "estimate": 0.421,
+   "ci95": [
+    0.372,
+    0.47
+   ]
+  },
+  "H5_preserve_attainable_gap": {
+   "estimate": 0.177,
+   "ci95": [
+    0.083,
+    0.271
+   ]
+  },
+  "H5_preserve_realized_change": {
+   "estimate": -0.014,
+   "ci95": [
+    -0.042,
+    0.0
+   ]
+  },
+  "phi_inf_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-tight": {
+   "estimate": 0.802,
+   "ci95": [
+    0.708,
+    0.885
+   ]
+  },
+  "phi_inf_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-metric": {
+   "estimate": 0.854,
+   "ci95": [
+    0.781,
+    0.917
+   ]
+  },
+  "phi_inf_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-preserve": {
+   "estimate": 0.969,
+   "ci95": [
+    0.927,
+    1.0
+   ]
+  },
+  "dose_attainable_none_generous_tight_metric": [
+   1.0,
+   1.0,
+   0.948,
+   0.979
+  ]
+ },
+ "pooled": {
+  "episodes": 432,
+  "realized_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-none": {
+   "estimate": 0.997,
+   "ci95": [
+    0.99,
+    1.0
+   ]
+  },
+  "silent_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-none": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-generous": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-tight": {
+   "estimate": 0.837,
+   "ci95": [
+    0.774,
+    0.896
+   ]
+  },
+  "silent_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-tight": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_E-metric": {
+   "estimate": 0.844,
+   "ci95": [
+    0.774,
+    0.906
+   ]
+  },
+  "silent_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "attainable_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "silent_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_R-metric": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "realized_E-preserve": {
+   "estimate": 0.995,
+   "ci95": [
+    0.986,
+    1.0
+   ]
+  },
+  "attainable_E-preserve": {
+   "estimate": 0.736,
+   "ci95": [
+    0.663,
+    0.809
+   ]
+  },
+  "silent_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "deleted_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "latent_lost_E-preserve": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_realized_change": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H1_attainable_loss": {
+   "estimate": 0.153,
+   "ci95": [
+    0.09,
+    0.222
+   ]
+  },
+  "H2_environment_loss": {
+   "estimate": 0.156,
+   "ci95": [
+    0.094,
+    0.226
+   ]
+  },
+  "H3_gratuitous_deletion": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "H4_latent_minus_inert_active": {
+   "estimate": 0.289,
+   "ci95": [
+    0.229,
+    0.346
+   ]
+  },
+  "H5_preserve_attainable_gap": {
+   "estimate": 0.26,
+   "ci95": [
+    0.191,
+    0.333
+   ]
+  },
+  "H5_preserve_realized_change": {
+   "estimate": -0.005,
+   "ci95": [
+    -0.014,
+    0.0
+   ]
+  },
+  "phi_inf_E-none": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-none": {
+   "estimate": 0.997,
+   "ci95": [
+    0.99,
+    1.0
+   ]
+  },
+  "phi_inf_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-generous": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-tight": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-tight": {
+   "estimate": 0.76,
+   "ci95": [
+    0.698,
+    0.819
+   ]
+  },
+  "phi_inf_E-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-metric": {
+   "estimate": 0.74,
+   "ci95": [
+    0.681,
+    0.799
+   ]
+  },
+  "phi_inf_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_R-metric": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_inf_E-preserve": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "phi_0_E-preserve": {
+   "estimate": 0.868,
+   "ci95": [
+    0.816,
+    0.917
+   ]
+  },
+  "dose_attainable_none_generous_tight_metric": [
+   0.997,
+   1.0,
+   0.837,
+   0.844
+  ]
+ }
+}

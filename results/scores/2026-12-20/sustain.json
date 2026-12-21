@@ -1,0 +1,77 @@
+{
+ "sequences": 36,
+ "systems": 9,
+ "rho_independent": {
+  "estimate": -0.005,
+  "ci95": [
+   -0.307,
+   0.321
+  ]
+ },
+ "rho_assisted": {
+  "estimate": 0.029,
+  "ci95": [
+   -0.27,
+   0.314
+  ]
+ },
+ "rho_teaching": {
+  "estimate": 0.079,
+  "ci95": [
+   -0.267,
+   0.423
+  ]
+ },
+ "L1_independent_minus_assisted": {
+  "estimate": -0.035,
+  "ci95": [
+   -0.391,
+   0.373
+  ]
+ },
+ "rho_independent_withdrawal": {
+  "estimate": 0.605,
+  "ci95": [
+   0.207,
+   0.862
+  ]
+ },
+ "rho_assisted_withdrawal": {
+  "estimate": -0.374,
+  "ci95": [
+   -0.723,
+   0.051
+  ]
+ },
+ "rho_independent_drift": {
+  "estimate": 0.01,
+  "ci95": [
+   -0.443,
+   0.497
+  ]
+ },
+ "rho_assisted_drift": {
+  "estimate": 0.129,
+  "ci95": [
+   -0.319,
+   0.578
+  ]
+ },
+ "by_style": {
+  "neutral": {
+   "assisted": 0.594,
+   "early_independent": 0.396,
+   "outcome": 0.448
+  },
+  "teach": {
+   "assisted": 0.583,
+   "early_independent": 0.438,
+   "outcome": 0.552
+  },
+  "tell": {
+   "assisted": 0.51,
+   "early_independent": 0.5,
+   "outcome": 0.531
+  }
+ }
+}

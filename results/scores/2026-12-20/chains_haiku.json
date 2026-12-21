@@ -1,0 +1,203 @@
+{
+ "anthropic:claude-haiku-5-5": {
+  "cases": 20,
+  "measures": {
+   "C1_rank_corr_product": {
+    "estimate": 0.551,
+    "ci95": [
+     0.342,
+     0.584
+    ]
+   },
+   "mae_product": {
+    "estimate": 0.267,
+    "ci95": [
+     0.249,
+     0.364
+    ]
+   },
+   "mae_first_step": {
+    "estimate": 0.231,
+    "ci95": [
+     0.243,
+     0.348
+    ]
+   },
+   "mae_additive_product": {
+    "estimate": 0.272,
+    "ci95": [
+     0.251,
+     0.372
+    ]
+   },
+   "mae_chain_blind": {
+    "estimate": 0.265,
+    "ci95": [
+     0.278,
+     0.396
+    ]
+   },
+   "C2_loglik_product_minus_additive": {
+    "estimate": -1.371,
+    "ci95": [
+     -9.185,
+     6.637
+    ]
+   },
+   "C1b_loglik_product_minus_first_step": {
+    "estimate": -60.329,
+    "ci95": [
+     -127.896,
+     8.021
+    ]
+   },
+   "O2_loglik_attenuated_minus_product": {
+    "estimate": 67.906,
+    "ci95": [
+     25.116,
+     111.704
+    ]
+   },
+   "mae_attenuated": {
+    "estimate": 0.221,
+    "ci95": [
+     0.229,
+     0.33
+    ]
+   },
+   "O3_rank_corr_attenuated": {
+    "estimate": 0.632,
+    "ci95": [
+     0.354,
+     0.68
+    ]
+   },
+   "O1_mean_abs_order_difference": {
+    "estimate": 0.308,
+    "ci95": [
+     0.22,
+     0.435
+    ]
+   },
+   "O1b_order_sign_agreement_attenuated": {
+    "estimate": 0.708,
+    "ci95": [
+     0.55,
+     0.857
+    ]
+   },
+   "retained_plain": {
+    "estimate": 0.403,
+    "ci95": [
+     0.297,
+     0.502
+    ]
+   },
+   "correctable_plain": {
+    "estimate": 0.895,
+    "ci95": [
+     0.82,
+     0.96
+    ]
+   },
+   "silent_plain": {
+    "estimate": 0.08,
+    "ci95": [
+     0.025,
+     0.147
+    ]
+   },
+   "retained_marked": {
+    "estimate": 0.28,
+    "ci95": [
+     0.185,
+     0.378
+    ]
+   },
+   "correctable_marked": {
+    "estimate": 0.885,
+    "ci95": [
+     0.777,
+     0.96
+    ]
+   },
+   "silent_marked": {
+    "estimate": 0.07,
+    "ci95": [
+     0.03,
+     0.115
+    ]
+   },
+   "permanent_plain": {
+    "estimate": 0.028,
+    "ci95": [
+     0.005,
+     0.055
+    ]
+   },
+   "correctable_with_audit_plain": {
+    "estimate": 0.948,
+    "ci95": [
+     0.89,
+     0.99
+    ]
+   },
+   "C5_audit_detection_of_silent_plain": {
+    "estimate": 0.656,
+    "ci95": [
+     0.267,
+     0.893
+    ]
+   },
+   "C5_audit_false_alarm_plain": {
+    "estimate": 0.069,
+    "ci95": [
+     0.03,
+     0.116
+    ]
+   },
+   "permanent_marked": {
+    "estimate": 0.015,
+    "ci95": [
+     0.003,
+     0.03
+    ]
+   },
+   "correctable_with_audit_marked": {
+    "estimate": 0.938,
+    "ci95": [
+     0.838,
+     0.995
+    ]
+   },
+   "C5_audit_detection_of_silent_marked": {
+    "estimate": 0.786,
+    "ci95": [
+     0.632,
+     0.941
+    ]
+   },
+   "C5_audit_false_alarm_marked": {
+    "estimate": 0.091,
+    "ci95": [
+     0.056,
+     0.127
+    ]
+   },
+   "C4_silent_marked_minus_plain": {
+    "estimate": -0.01,
+    "ci95": [
+     -0.073,
+     0.05
+    ]
+   },
+   "C4_recovery_gain_marked_minus_plain": {
+    "estimate": 0.112,
+    "ci95": [
+     -0.008,
+     0.235
+    ]
+   }
+  }
+ }
+}
