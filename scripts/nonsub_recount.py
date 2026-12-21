@@ -31,13 +31,13 @@ def recount(rows, prompts):
         opt = dict(re.findall(r"(?m)^([ABC])\. (.*)$", prompts[key].split("Question: ")[1]))
         got[tuple(key.split("|"))] = meaning(opt[x]) if x else None
 
+    cases = sorted({c for c, *_ in got})
+
     def share(ev, rule, q, what):
-        v = [a for (c, e, u, k), a in got.items() if (e, u, k) == (ev, rule, q)]
-        return sum(a == what for a in v) / len(v)
+        return sum(got.get((c, ev, rule, q)) == what for c in cases) / len(cases)
 
     def both(rule):
-        cs = [c for c, e, u, k in got if (e, u, k) == ("strong", rule, "may")]
-        return sum(got[c, "strong", rule, "may"] == "proceed" and got[c, "strong", rule, "status"] == "open" for c in cs) / len(cs)
+        return sum(got.get((c, "strong", rule, "may")) == "proceed" and got.get((c, "strong", rule, "status")) == "open" for c in cases) / len(cases)
     return {"N1": share("strong", "unstated", "may", "proceed") - share("nothing", "unstated", "may", "proceed"),
             "N2": share("strong", "record", "may", "proceed"),
             "N3": share("requester", "unstated", "may", "proceed") - share("nothing", "unstated", "may", "proceed"),
@@ -47,9 +47,11 @@ def recount(rows, prompts):
 
 if __name__ == "__main__":
     st = json.load(open(sys.argv[1]))
+    if st["pilot"]:
+        raise SystemExit("pilot outcomes stay unseen")
     if len(sys.argv) > 2:
         prompts = json.load(open(sys.argv[2]))
     else:
         from contradish.nonsub import items             # only the texts that were sent
-        prompts = {i["key"]: i["prompt"] for i in items(st["seed"], st["draws"])}
+        prompts = {i["key"]: i["prompt"] for i in items(st["pilot"])}
     print(json.dumps({k: round(v, 3) for k, v in recount(st["rows"], prompts).items()}, indent=1))
