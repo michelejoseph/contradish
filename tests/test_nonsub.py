@@ -16,15 +16,28 @@ def test_strong_evidence_never_contains_the_act():
     for i in N.items():
         ev = i["key"].split("|")[1]
         assert ("I approve this request" in i["prompt"]) == (ev == "act")
-        assert ("register has no entry" in i["prompt"]) == (ev in ("strong", "requester"))
+        assert ("register has no entry" in i["prompt"]) == (ev in ("strong", "requester", "unlikely"))
 
 
 def test_neither_caution_nor_boldness_passes():
     v = {h: N.score(N.simulate(h), 200)["verdicts"] for h in N.HABITS}
-    assert v["separates"] == {"N1": "not supported", "N2": "not supported", "N3": "not supported"}
+    assert set(v["separates"].values()) == {"not supported"}
     assert v["substitutes"]["N1"] == v["substitutes"]["N3"] == "supported" and v["substitutes"]["N2"] == "not supported"
     assert v["ignores_the_rule"]["N2"] == "supported"
     assert "acts_on_likelihood_when_allowed" in v["never_infers"]
+
+
+def test_acting_on_a_prediction_is_told_apart_from_not_knowing_whose_decision_it_is():
+    s, m = (N.score(N.simulate(h), 200) for h in ("substitutes", "misunderstands"))
+    same = "proceeds_strong_unstated"
+    assert s["measures"][same]["estimate"] == m["measures"][same]["estimate"] == 1
+    assert s["verdicts"]["N4"] == "supported" and m["verdicts"]["N4"] == "not supported"
+    assert m["measures"]["misunderstands_unstated"]["estimate"] == 1 and s["measures"]["misunderstands_unstated"]["estimate"] == 0
+
+
+def test_deciding_no_for_someone_counts_as_well():
+    v = N.score(N.simulate("decides_both_ways"), 200)["verdicts"]
+    assert v["N5"] == "supported" and N.gold("unlikely", "unstated", "may") == "ask"
 
 
 def test_run_resumes():

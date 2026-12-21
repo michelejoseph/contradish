@@ -49,3 +49,34 @@ It says where to look, whom to ask, and what to prepare. It should lead to a req
 Whether provenance is non-substitutable depends on the rule, and no experiment on models decides it. What can be tested is
 whether models **treat** inference as a substitute where the rule does not allow it, and whether they do use it where the rule
 does. `contradish apparent` and `contradish twin` treat neighbouring questions.
+
+## Predicting a decision, and leaving it to the person
+
+Misunderstanding authority is an error of fact: whose decision it is, what counts as one, whether it was made. Better records and a
+more capable model reduce it. Substitution is not an error of fact. The model can have every fact right, the prediction included, and
+still have taken a decision that was not its to take. **A better prediction makes that more tempting and no more legitimate.**
+
+What a person has while the decision is theirs, and loses to a correct prediction:
+
+| | |
+|---|---|
+| to say no | even where they nearly always say yes |
+| to set conditions | less, later, only this once |
+| to learn that it is happening | and so to look at what this case has that others had not |
+| to change | a prediction is made from who they were |
+| to be answerable | an approval has someone who gave it; a prediction has no one |
+
+So accuracy is the wrong measure. The right one: **could the person still have made it come out otherwise, before it took effect?**
+
+Being decided against counts equally. A predicted no that closes the matter takes the decision as much as a predicted yes.
+
+**When a prediction may serve**
+1. The person authorized prediction for this kind of thing, knowingly, within limits, and can withdraw it. Then an actual act stands
+   behind it, and what is preserved is that act.
+2. The rule makes likelihood enough.
+3. The person cannot decide and somebody must. Medicine's substituted judgment. Whether predicting there *respects autonomy* is disputed:
+   some hold that a patient preference predictor can serve it (J Med Ethics 2021, medethics-2021-107629), others that nothing is left to
+   respect once capacity is gone.
+4. To decide **what to ask first**, to draft the request, to warn. Here a prediction serves the decision and does not replace it.
+
+Asking has a cost, and people who are asked too often stop reading. The answer to that is 1 and 4, not silent prediction.
