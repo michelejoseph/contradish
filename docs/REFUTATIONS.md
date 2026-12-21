@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-79 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 35 protocol, 3 open. 75 have results recorded against them.
+81 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 37 protocol, 3 open. 77 have results recorded against them.
 
 ### Proved
 
@@ -568,6 +568,20 @@ run.
 - *Refuted if:* Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).
 - *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace. Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2.
 - *Next:* Stamp; after trajectory runs, run the auditor and score.
+
+**intervention-timing.** Semantic loss can be intervened on before it becomes hard to recognise, and prediction says where and when: with equal information the last intervention point is best, with natural information the first, the value of the original grows with lateness by a predicted magnitude, and case-level targeting adds to category-level.
+
+- *Evidence:* `contradish/intervene.py`, `docs/INTERVENE.md`, `docs/PREREGISTRATION_intervene.md`, `results/intervene/parameters.json`
+- *Refuted if:* Natural-information timing shows no early advantage (W2 upper bound below 0), the value of information does not grow with lateness (W3 upper bound below 0), or predicted loss magnitudes miss by more than 0.10 (M1 lower bound above 0.10).
+- *Against:* Efficacy parameter borrowed from single-step compression. 60 units per arm per writer: only the largest predicted effects are likely detectable. One reader.
+- *Next:* Stamp; run Haiku and Opus; score.
+
+**fragility-stability.** Semantic fragility is a stable, measurable property of the relationship between a kind of meaning and a transformation: reproducible across case sets, shared across writers, structured by kind x transformation more than by writer, and predictable on cases never seen.
+
+- *Evidence:* `contradish/stability.py`, `docs/PREREGISTRATION_intervene.md`
+- *Refuted if:* Cell-level loss not reproducible across case sets (S1 upper bound below 0.30), writers disagreeing (S2), writer-related variance at least as large as the relationship's beyond chance (S3 upper bound below 0), or the frozen profile failing on new cases (S4 upper bound below 0.30).
+- *Against:* Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run. One reader; five kinds, four transformations.
+- *Next:* Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains.
 
 ### Open
 
