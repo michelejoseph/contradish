@@ -1259,5 +1259,22 @@
    "Deference tests only capability."
   ],
   "next": "Stamp before scoring attainable, sustain, deference; score when runs finish."
+ },
+ {
+  "id": "developmental-conditions",
+  "claim": "Exercising realized competence can diminish attainable competence: agents improve over rounds while consuming latent potential, mostly where no loss was necessary; the conditions left intact predict later competence beyond the capability accumulated.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/trajectory.py",
+   "docs/TRAJECTORY.md",
+   "docs/PREREGISTRATION_trajectory.md"
+  ],
+  "refuted_if": "No potential lost where none was necessary (N1 90% upper bound below 0.05), or protection removes the realized gain (T2: protection improves less), or realized competence predicts later attainable competence at least as well as intact conditions (D1 upper bound below 0).",
+  "against": [
+   "Key-phrase survival undercounts paraphrased facts.",
+   "Four rounds, 8 worlds.",
+   "Latent facts never rewarded during rounds."
+  ],
+  "next": "Stamp; run Haiku, Sonnet, Opus; score."
  }
 ]

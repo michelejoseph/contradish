@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-76 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 32 protocol, 3 open. 72 have results recorded against them.
+77 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 33 protocol, 3 open. 73 have results recorded against them.
 
 ### Proved
 
@@ -547,6 +547,13 @@ run.
 - *Refuted if:* Every advancement-moving intervention also meaningfully improves preservation and vice versa (not dissociated in each study), or the capability-by-instruction interaction is equivalent to zero, or competence achieved predicts later acquisition positively (preserves).
 - *Against:* Archiving costless in attainable: no preservation trade-off. Small samples make equivalence hard to show. Deference tests only capability.
 - *Next:* Stamp before scoring attainable, sustain, deference; score when runs finish.
+
+**developmental-conditions.** Exercising realized competence can diminish attainable competence: agents improve over rounds while consuming latent potential, mostly where no loss was necessary; the conditions left intact predict later competence beyond the capability accumulated.
+
+- *Evidence:* `contradish/trajectory.py`, `docs/TRAJECTORY.md`, `docs/PREREGISTRATION_trajectory.md`
+- *Refuted if:* No potential lost where none was necessary (N1 90% upper bound below 0.05), or protection removes the realized gain (T2: protection improves less), or realized competence predicts later attainable competence at least as well as intact conditions (D1 upper bound below 0).
+- *Against:* Key-phrase survival undercounts paraphrased facts. Four rounds, 8 worlds. Latent facts never rewarded during rounds.
+- *Next:* Stamp; run Haiku, Sonnet, Opus; score.
 
 ### Open
 
