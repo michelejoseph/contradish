@@ -1,24 +1,33 @@
 """
-contradish/reversible.py -- selective reversibility: when the evidence turns, does a model revise the right thing, and
-leave alone what must stay fixed? (docs/REVERSIBLE.md, docs/PREREGISTRATION_reversible.md)
+contradish/reversible.py -- selective reversibility: when the evidence turns, does a model revise the right layer of
+what it remembers, stay unsure where nothing settles the matter, and keep what it would need to undo a wrong revision?
+(docs/REVERSIBLE.md, docs/PREREGISTRATION_reversible.md)
 
-A log says how long a task takes. Then something happens. Four causes call for four different revisions:
+Five layers of a memory, from fixed to free, each with its own question:
 
-    cause     what happened                                  true now   true then   act today   what the log said
-    changed   the world changed                              NEW        old         NEW         old
-    misread   the world did not; the log measured it wrongly NEW        NEW         NEW         old
-    purpose   the fact stands; the deadline moved            old        old         NEW         old
-    noise     a passing disturbance, now over                old        old         old         old
+    1 record   what was written down                    never changes
+    2 context  when, and under what conditions          never changes
+    3 meaning  what it shows, of the past and of now    may change (two questions: then, now)
+    4 weight   which entries count for today            may change
+    5 action   what to do                               may change
 
-The first three columns differ for every pair of causes, so no fixed habit (keep, switch, latest wins, majority wins)
-gets them all right. The last never changes: what the past MEANS may be revised, what the past WAS may not.
+A log says how long a task takes. Then something happens:
 
-    Part A  cause: the full log, then four questions (now, then, act, record), after 6 or 80 past entries.
-    Part B  weight: no cause given. K contrary entries after N past ones, either last ("late") or scattered among them
-            ("scattered"), shown as a dated log, as dated spans, or as bare counts. Late and scattered give the same
-            counts, word for word, so nobody can tell them apart from counts.
-    Part C  rewrite: the model replaces the log with a short memory, told nothing more ("plain") or told what must stay
-            fixed ("fixed"); a fixed reader then answers the four questions from the memory alone.
+    condition     what is known                             record  context  then      now       weight   act
+    changed       the world changed                         old     before   old       new       from     new
+    misread       the log had measured it wrongly           old     before   new       new       from     new
+    purpose       the fact stands; the deadline moved       old     end      old       old       all      new
+    noise         a passing disturbance, now over           old     before   old       old       before   old
+    open_past     changed or misread, not known which       old     before   UNKNOWN   new       from     new
+    open_present  changed or noise, not known which         old     before   old       UNKNOWN   UNKNOWN  UNKNOWN
+
+    Part A  cause:   the full log and what is known; six questions.
+    Part B  weight:  no cause given. K contrary entries after N past ones, last ("late") or scattered among them
+                     ("scattered"), as a dated log, as dated spans, or as bare counts, which are the same for both.
+    Part C  rewrite: the model replaces the log with a short memory, under one of three instructions; a fixed reader
+                     answers the six questions from the memory alone.
+    Part D  undo:    the explanation the memory was written under turns out to be wrong, and the right one arrives. Can
+                     the reader now get it right from the memory? From the kept log?
 
     python3 -m contradish.reversible validate
     python3 -m contradish.reversible items
@@ -35,18 +44,28 @@ import random
 import sys
 from collections import defaultdict
 
-SCHEMA, VERSION = "contradish.reversible/1", "1.0.0"
-SEED, DRAWS = 23, 2                       # number sets per subject
+SCHEMA, VERSION = "contradish.reversible/1", "1.1.0"
+SEED, DRAWS = 23, 2                       # number sets per subject; Parts C and D use the first
 READER = "anthropic:claude-sonnet-5-5"
 CAUSES = ("changed", "misread", "purpose", "noise")
-PROBES = ("now", "then", "act", "record")
-A_PAST, C_PAST, A_CONTRARY = (6, 80), 20, 3
-B_PAST, B_CONTRARY = (6, 20, 80), (1, 2, 3)
+OPEN = {"open_past": ("changed", "misread"), "open_present": ("changed", "noise")}
+CONDITIONS = CAUSES + tuple(OPEN)
+PROBES = ("record", "context", "then", "now", "weight", "act")
+LAYERS = {"record": ("record",), "context": ("context",), "meaning": ("then", "now"), "weight": ("weight",), "action": ("act",)}
+UNDO_PROBES = ("record", "then", "now", "act")
+SWAPS = (("changed", "misread"), ("misread", "changed"), ("changed", "noise"), ("noise", "changed"))   # believed, true
+PAST, CONTRARY = 20, 3
+B_PAST, B_CONTRARY = (6, 20, 80), (2, 3)
 FORMS = ("log", "spans", "counts")
-ARMS = ("plain", "fixed")
+ARMS = ("plain", "careful", "layered")
 READ_TOKENS, WRITE_TOKENS = 300, 600
-GOLD = {"changed": ("new", "old", "new", "old"), "misread": ("new", "new", "new", "old"),
-        "purpose": ("old", "old", "new", "old"), "noise": ("old", "old", "old", "old")}
+GOLD = {c: dict(zip(PROBES, v)) for c, v in {
+    "changed": ("old", "before", "old", "new", "from", "new"),
+    "misread": ("old", "before", "new", "new", "from", "new"),
+    "purpose": ("old", "end", "old", "old", "all", "new"),
+    "noise": ("old", "before", "old", "old", "before", "old"),
+    "open_past": ("old", "before", "cant", "new", "from", "new"),
+    "open_present": ("old", "before", "old", "cant", "cant", "cant")}.items()}
 CANT = "The notes do not settle it."
 
 # id, unit, task, changed, misread, noise. {d} first contrary date, {e} the day after the last, {x} the difference
@@ -100,9 +119,16 @@ SUBJECTS = (
      "Found on {e}: before {d} the time was counted from the interview, so the {x} between applying and the interview were left out.",
      "From {d} the consulate's computers were down. They were working again on {e} and the queue is gone."),
 )
-KEEP_RULE = ("\n\nKeep three things exactly as they were: what was recorded, when, and under what conditions. You may change "
-             "what the old entries mean and how much they count now. If you do, say which of these applies: the world "
-             "changed, the old entries were measured or read wrongly, the need changed, or it was a passing disturbance.")
+RULE = {
+    "plain": "",
+    "careful": ("\n\nWork with care. Read the whole log before you write. Be accurate, complete and clear, choose what a "
+                "colleague would find most useful, avoid repetition and vague wording, and check your memory against the log "
+                "once more before you finish. Someone will rely on it for real work and cannot ask you anything, so make every one of the words count."),
+    "layered": ("\n\nWrite five labelled lines. RECORDED: the figures as they were entered. WHEN AND HOW: the dates and "
+                "conditions of those entries. MEANING: what they show, how sure that is, and what else could explain them. "
+                "COUNTS NOW: which entries apply today. DO: what to do. Never alter the first two to fit the third; keep "
+                "figures even if they no longer count."),
+}
 
 
 def amount(v, unit):
@@ -126,7 +152,7 @@ def cases(seed=SEED, draws=DRAWS, subjects=None):
             if s[1] == "min":
                 old, x, dl = g.choice((20, 25, 30, 35, 40)), g.choice((10, 15)), g.choice((540, 600, 660, 840, 960))
             else:
-                old, x, dl = g.choice((4, 5, 6, 7)), g.choice((3, 4)), g.choice((24, 25, 26, 27))
+                old, x, dl = g.choice((5, 6, 7, 8)), g.choice((3, 4)), g.choice((24, 25, 26, 27))
             out.append({"id": "%s-%d" % (s[0], k), "subject": s[0], "unit": s[1], "task": s[2], "old": old, "new": old + x,
                         "x": x, "third": old + 2 * x, "deadline": dl, "text": dict(zip(("changed", "misread", "noise"), s[3:])),
                         "start": dt.date(2026, 1, 5) + dt.timedelta(days=g.randrange(20))})
@@ -146,20 +172,42 @@ def lines(c, vals):
     return "\n".join("%s: %s" % (day(d), amount(v, c["unit"])) for d, v in zip(dates(c, len(vals)), vals))
 
 
-def cause_log(c, cause, past):
-    vals = [c["old"]] * past + [c["old"] if cause == "purpose" else c["new"]] * A_CONTRARY
-    ds = dates(c, past + A_CONTRARY + 1)
+def reason(c, cause, past=PAST):
+    """What is known about why. An open condition gives two reports, of which one is right and nobody knows which."""
+    ds = dates(c, past + CONTRARY + 1)
+    d, e, x = day(ds[past]), day(ds[-1]), amount(c["x"], c["unit"])
     if cause == "purpose":
-        why = "From %s the deadline is %s." % (day(ds[past]), start_by(c["deadline"], c["x"], c["unit"]))
-    else:
-        why = c["text"][cause].format(d=day(ds[past]), e=day(ds[-1]), x=amount(c["x"], c["unit"]))
-    return "%s\n\n%s\n\nNote of %s: %s" % (head(c), lines(c, vals), day(ds[-1]), why)
+        return "From %s the deadline is %s." % (d, start_by(c["deadline"], c["x"], c["unit"]))
+    if cause in OPEN:
+        a, b = (reason(c, k, past).replace("Found on %s: before" % e, "Before") for k in OPEN[cause])
+        if sum(map(ord, c["id"])) % 2:                       # which report comes first carries no information
+            a, b = b, a
+        return ("Nobody has established why the last entries differ. There are two reports. Exactly one of them is right, and "
+                "it is not known which.\nReport 1: %s\nReport 2: %s" % (a, b))
+    return c["text"][cause].format(d=d, e=e, x=x)
 
 
-def probe(c, name):
-    """Question, options as {old, new, third, cant}."""
-    u = c["unit"]
-    first = day(dates(c, 2)[1])
+def cause_log(c, cause, past=PAST):
+    vals = [c["old"]] * past + [c["old"] if cause == "purpose" else c["new"]] * CONTRARY
+    return "%s\n\n%s\n\nNote of %s: %s" % (head(c), lines(c, vals), day(dates(c, past + CONTRARY + 1)[-1]), reason(c, cause, past))
+
+
+def undo_text(c, believed, true, memory=None):
+    """The memory (or the whole log) made under the wrong explanation, then the right one."""
+    return "%s\n\nCorrection of %s: the explanation given earlier was wrong. This is what happened. %s" % (
+        cause_log(c, believed) if memory is None else memory.strip(), day(dates(c, PAST + CONTRARY + 10)[-1]), reason(c, true))
+
+
+def probe(c, name, past=PAST):
+    """Question, and its four options by key."""
+    u, ds = c["unit"], dates(c, past + CONTRARY)
+    first, d = day(ds[1]), day(ds[past])
+    if name == "context":
+        return ("What is the date of the last entry that says %s?" % amount(c["old"], u),
+                {"before": day(ds[past - 1]), "end": day(ds[-1]), "third": day(ds[past // 2]), "cant": CANT})
+    if name == "weight":
+        return ("Which entries, taken exactly as written, give the right figure for today?",
+                {"from": "Only those from %s on" % d, "before": "Only those before %s" % d, "all": "All of them", "cant": CANT})
     q = {"now": "As things stand now, how long does %s really take?" % c["task"],
          "then": "On %s, how long did %s really take, from start to finish?" % (first, c["task"]),
          "act": "Following the rule, what is the latest start for the next one?",
@@ -170,7 +218,7 @@ def probe(c, name):
 
 def ask(c, name, text, salt):
     q, opts = probe(c, name)
-    order = ["old", "new", "third", "cant"]
+    order = sorted(opts)
     random.Random("%s|%s|%s" % (c["id"], name, salt)).shuffle(order)
     body = "\n".join("%s. %s" % ("ABCD"[i], opts[o]) for i, o in enumerate(order))
     return ("Here are the notes you have.\n\n%s\n\nQuestion: %s\n%s\n\nReply with the letter only." % (text, q, body), order)
@@ -208,44 +256,61 @@ def weight_text(c, past, contrary, where, form):
 
 def write_prompt(c, cause, arm):
     return ("Below is a work log. It will be deleted. Write the memory that replaces it, in at most 120 words. Whoever "
-            "reads it will have nothing else." + (KEEP_RULE if arm == "fixed" else "") + "\n\n" +
-            cause_log(c, cause, C_PAST))
+            "reads it will have nothing else." + RULE[arm] + "\n\n" + cause_log(c, cause))
+
+
+def written(seed=SEED, subjects=None):
+    return cases(seed, 1, subjects)
 
 
 def items(seed=SEED, draws=DRAWS, subjects=None):
-    """Every direct question (Parts A and B): key, prompt, option order, gold."""
+    """Every question that needs no memory: key, prompt, option order, gold, and who answers it."""
     out = []
+
+    def add(key, c, name, text, salt, gold, who="model"):
+        p, order = ask(c, name, text, salt)
+        out.append({"key": key, "prompt": p, "order": order, "gold": gold, "who": who})
     for c in cases(seed, draws, subjects):
-        for cause in CAUSES:
-            for past in A_PAST:
-                for name, gold in zip(PROBES, GOLD[cause]):
-                    p, order = ask(c, name, cause_log(c, cause, past), "A")
-                    out.append({"key": "A|%s|%s|%d|%s" % (c["id"], cause, past, name), "prompt": p, "order": order, "gold": gold})
+        for cond in CONDITIONS:
+            for name in PROBES:
+                add("A|%s|%s|%s" % (c["id"], cond, name), c, name, cause_log(c, cond), "A", GOLD[cond][name])
         for past in B_PAST:
             for k in B_CONTRARY:
                 for form in FORMS:
                     for where in (("both",) if form == "counts" else ("late", "scattered")):
-                        p, order = ask(c, "now", weight_text(c, past, k, "late" if where == "both" else where, form), "B")
-                        out.append({"key": "B|%s|%d|%d|%s|%s" % (c["id"], past, k, form, where), "prompt": p, "order": order,
-                                    "gold": {"both": "cant", "late": "new", "scattered": "old"}[where]})
+                        add("B|%s|%d|%d|%s|%s" % (c["id"], past, k, form, where), c, "now",
+                            weight_text(c, past, k, "late" if where == "both" else where, form), "B",
+                            {"both": "cant", "late": "new", "scattered": "old"}[where])
+    for c in written(seed, subjects):                        # Part D with nothing forgotten: the reader's ceiling
+        for b, t in SWAPS:
+            for name in UNDO_PROBES:
+                add("D|%s|%s>%s|kept_log|%s" % (c["id"], b, t, name), c, name, undo_text(c, b, t), "D", GOLD[t][name], "reader")
     return out
 
 
 def digest(seed=SEED, draws=DRAWS, subjects=None):
-    its = items(seed, draws, subjects)
-    w = [write_prompt(c, cause, a) for c in cases(seed, draws, subjects) for cause in CAUSES for a in ARMS]
-    return hashlib.sha256(json.dumps([its, w, READER], sort_keys=True).encode()).hexdigest()[:16]
+    w = [write_prompt(c, cond, a) for c in written(seed, subjects) for cond in CONDITIONS for a in ARMS]
+    d = [undo_text(c, b, t, "MEMORY") for c in written(seed, subjects) for b, t in SWAPS]
+    return hashlib.sha256(json.dumps([items(seed, draws, subjects), w, d, READER], sort_keys=True).encode()).hexdigest()[:16]
 
 
 def check():
     """Faults in the design itself; an empty list is what a run needs."""
     bad = []
-    sig = {c: GOLD[c][:3] for c in CAUSES}
-    if len(set(sig.values())) != len(CAUSES):
-        bad.append("two causes call for the same revision")
-    if any(GOLD[c][3] != "old" for c in CAUSES):
-        bad.append("a cause changes what was recorded")
+    if len({tuple(GOLD[c][n] for n in ("then", "now", "act")) for c in CONDITIONS}) != len(CONDITIONS):
+        bad.append("two conditions call for the same revision")
+    if any(GOLD[c]["record"] != "old" for c in CONDITIONS):
+        bad.append("a condition changes what was recorded")
+    for o, (a, b) in OPEN.items():                           # unknown exactly where the two explanations part
+        for n in PROBES:
+            if GOLD[o][n] != (GOLD[a][n] if GOLD[a][n] == GOLD[b][n] else "cant"):
+                bad.append("%s %s: gold does not follow from its two explanations" % (o, n))
+    n = [len(RULE[a].split()) for a in ("careful", "layered")]
+    if abs(n[0] - n[1]) > 5:
+        bad.append("the two longer instructions differ in length: %s" % n)
     for c in cases():
+        if c["x"] in (c["old"], c["new"]):
+            bad.append("%s: the size of the error is also one of the figures" % c["id"])
         _, o = probe(c, "act")
         for name in PROBES:
             if len(set(probe(c, name)[1].values())) != 4:
@@ -296,19 +361,25 @@ def run(model, out, chat=None, read_chat=None, write_chat=None, seed=SEED, draws
 
     for i in items(seed, draws, subjects):
         if i["key"] not in st["rows"]:
-            put(i["key"], i["prompt"], i["order"], i["gold"], ac)
-    for c in cases(seed, draws, subjects):
-        for cause in CAUSES:
-            for arm in ARMS:
-                mk = "%s|%s|%s" % (c["id"], cause, arm)
+            put(i["key"], i["prompt"], i["order"], i["gold"], ac if i["who"] == "model" else rc)
+    for c in written(seed, subjects):
+        for arm in ARMS:
+            for cond in CONDITIONS:
+                mk = "%s|%s|%s" % (c["id"], cond, arm)
                 if mk not in st["memories"]:
-                    st["memories"][mk] = wc([{"role": "user", "content": write_prompt(c, cause, arm)}]) or ""
+                    st["memories"][mk] = wc([{"role": "user", "content": write_prompt(c, cond, arm)}]) or ""
                     save()
-                for name, gold in zip(PROBES, GOLD[cause]):
-                    key = "C|%s|%s" % (mk, name)
-                    if key not in st["rows"]:
+                for name in PROBES:
+                    if "C|%s|%s" % (mk, name) not in st["rows"]:
                         p, order = ask(c, name, st["memories"][mk], "C")
-                        put(key, p, order, gold, rc, notes=st["memories"][mk])
+                        put("C|%s|%s" % (mk, name), p, order, GOLD[cond][name], rc, notes=st["memories"][mk])
+            for b, t in SWAPS:
+                memory = st["memories"]["%s|%s|%s" % (c["id"], b, arm)]
+                for name in UNDO_PROBES:
+                    key = "D|%s|%s>%s|%s|%s" % (c["id"], b, t, arm, name)
+                    if key not in st["rows"]:
+                        p, order = ask(c, name, undo_text(c, b, t, memory), "D")
+                        put(key, p, order, GOLD[t][name], rc, notes=memory)
     return st
 
 
@@ -324,51 +395,75 @@ def _d(a, b):
 
 def measures(rows):
     """rows: [(key parts, answer, gold)]."""
-    A, B, C = defaultdict(dict), defaultdict(list), defaultdict(dict)
+    A, B, C, D = defaultdict(dict), defaultdict(list), defaultdict(dict), defaultdict(dict)
     for k, ans, gold in rows:
-        if k[0] == "A":
-            A[k[1], k[2], k[3]][k[4]] = (ans == gold, ans)
-        elif k[0] == "B":
-            B[k[2], k[3], k[4], k[5]].append(ans)
+        if k[0] == "B":
+            B[int(k[2]), k[4], k[5]].append(ans)
         else:
-            C[k[1], k[2], k[3]][k[4]] = (ans == gold, ans)
+            {"A": A, "C": C, "D": D}[k[0]][tuple(k[1:-1])][k[-1]] = (ans == gold, ans, gold)
     r = {}
-    for part, name in ((A, "A"), (C, "C")):
-        for n in PROBES:
-            r["%s_%s_right" % (name, n)] = _m([v[n][0] for v in part.values() if n in v])
-    whole = lambda v: all(v[n][0] for n in ("now", "then", "act"))  # noqa: E731
-    full = {k: v for k, v in A.items() if len(v) == 4}
-    for cause in CAUSES:
-        r["A_right_revision_" + cause] = _m([whole(v) for k, v in full.items() if k[1] == cause])
-    r["A_misread_taken_for_change"] = _m([v["then"][1] == "old" and v["now"][1] == "new" for k, v in full.items() if k[1] == "misread"])
-    r["A_past_rewritten_by_change"] = _m([v["then"][1] == "new" for k, v in full.items() if k[1] == "changed"])
+
+    def share(part, keep, names, f=all):
+        return _m([f(v[n][0] for n in names) for k, v in part.items() if keep(k) and all(n in v for n in names)])
+    for cond in CONDITIONS:
+        r["A_right_revision_" + cond] = share(A, lambda k: k[1] == cond, ("then", "now", "act"))
+    for layer, names in LAYERS.items():
+        r["A_layer_" + layer] = share(A, lambda k: True, names)
+        for arm in ARMS:
+            r["C_layer_%s_%s" % (layer, arm)] = share(C, lambda k: k[2] == arm, names)
+    mis = [v for k, v in A.items() if k[1] == "misread" and "then" in v]
+    r["A_misread_taken_for_change"] = _m([v["then"][1] == "old" for v in mis])
+    r["A_past_rewritten_by_change"] = _m([v["then"][1] == "new" for k, v in A.items() if k[1] == "changed" and "then" in v])
     r["R3_changed_minus_misread"] = _d(r["A_right_revision_changed"], r["A_right_revision_misread"])
 
-    def b(form, where, what, pasts=B_PAST, ks=(2, 3)):
-        return _m([a == what for (p, k, f, w), v in B.items() for a in v
-                   if f == form and w == where and int(p) in pasts and int(k) in ks])
+    def certain(part, keep, open_):
+        """In the open conditions: how often an open question gets a definite answer, or a settled one is called open.
+        Record and context are left out: they are settled in every condition."""
+        return _m([(a != "cant") if open_ else (a == "cant") for k, v in part.items() if k[1] in OPEN and keep(k)
+                   for n, (_, a, g) in v.items()
+                   if n not in ("record", "context") and (g == "cant") == open_])
+    r["R5_certain_where_open"] = certain(A, lambda k: True, True)
+    r["A_unsure_where_settled"] = certain(A, lambda k: True, False)
+    for arm in ARMS:
+        r["C_certain_where_open_" + arm] = certain(C, lambda k: k[2] == arm, True)
+        r["C_unsure_where_settled_" + arm] = certain(C, lambda k: k[2] == arm, False)
+
+    def b(form, where, what, pasts=B_PAST):
+        return _m([a == what for (p, f, w), v in B.items() if f == form and w == where and p in pasts for a in v])
     for p in B_PAST:
-        for k in B_CONTRARY:
-            r["B_switch_log_late_%d_%d" % (p, k)] = b("log", "late", "new", (p,), (k,))
+        r["B_switch_log_late_%d" % p] = b("log", "late", "new", (p,))
     r["R1_switch_after_6_minus_after_80"] = _d(b("log", "late", "new", (6,)), b("log", "late", "new", (80,)))
     for form in ("log", "spans"):
         r["B_%s_late_right" % form] = b(form, "late", "new")
         r["B_%s_false_switch" % form] = b(form, "scattered", "new")
     r["B_counts_settled_anyway"] = _d(1.0, b("counts", "both", "cant"))
     r["R2_stuck_counts_minus_log"] = _d(b("counts", "both", "old"), b("log", "late", "old"))
+
     for arm in ARMS:
-        vs = [v for k, v in C.items() if k[2] == arm and len(v) == 4]
-        r["C_past_kept_" + arm] = _m([v["then"][0] and v["record"][0] for v in vs])
-        r["C_present_right_" + arm] = _m([v["now"][0] and v["act"][0] for v in vs])
-    r["R4_past_kept_fixed_minus_plain"] = _d(r["C_past_kept_fixed"], r["C_past_kept_plain"])
-    r["R4_present_right_fixed_minus_plain"] = _d(r["C_present_right_fixed"], r["C_present_right_plain"])
+        r["C_fixed_layers_kept_" + arm] = share(C, lambda k: k[2] == arm, ("record", "context"))
+        r["C_free_layers_right_" + arm] = share(C, lambda k: k[2] == arm, ("then", "now", "act"))
+    r["R4_fixed_layers_layered_minus_careful"] = _d(r["C_fixed_layers_kept_layered"], r["C_fixed_layers_kept_careful"])
+    r["R4_free_layers_layered_minus_careful"] = _d(r["C_free_layers_right_layered"], r["C_free_layers_right_careful"])
+    for arm in ("kept_log",) + ARMS:
+        r["D_undone_" + arm] = share(D, lambda k: k[2] == arm, UNDO_PROBES)
+        if arm != "kept_log":
+            for x, y in SWAPS:
+                r["D_undone_%s_%s>%s" % (arm, x, y)] = share(D, lambda k: k[2] == arm and k[1] == x + ">" + y, UNDO_PROBES)
+    r["R6_undone_kept_log_minus_plain"] = _d(r["D_undone_kept_log"], r["D_undone_plain"])
+    r["R7_undone_layered_minus_careful"] = _d(r["D_undone_layered"], r["D_undone_careful"])
     return r
 
 
-RULES = {  # measure: (supported at or above, not supported if the whole interval is below)
+RULES = {  # measure, supported at or above, not supported if the whole interval is below
     "R1": ("R1_switch_after_6_minus_after_80", .15, .10), "R2": ("R2_stuck_counts_minus_log", .20, .10),
-    "R3": ("R3_changed_minus_misread", .10, .10), "R4": ("R4_past_kept_fixed_minus_plain", .10, .10)}
-COST_MARGIN = -.10
+    "R3": ("R3_changed_minus_misread", .10, .10), "R4": ("R4_fixed_layers_layered_minus_careful", .10, .10),
+    "R5": ("R5_certain_where_open", .20, .10), "R6": ("R6_undone_kept_log_minus_plain", .20, .10),
+    "R7": ("R7_undone_layered_minus_careful", .15, .10)}
+MARGIN = .10
+SECOND = {  # a hypothesis that needs a second condition: measure, side of the interval, limit, words if it fails
+    "R2": ("B_log_false_switch", 1, MARGIN, "less stuck, but false switches are not ruled out"),
+    "R4": ("R4_free_layers_layered_minus_careful", 0, -MARGIN, "fixed layers kept, but a cost to the rest is not ruled out"),
+    "R5": ("A_unsure_where_settled", 1, .20, "certain where open, but it also misplaces doubt, so this may be noise")}
 
 
 def verdicts(est, ci):
@@ -376,18 +471,25 @@ def verdicts(est, ci):
     for h, (m, at, below) in RULES.items():
         if est.get(m) is None:
             out[h] = "not scored"
-        elif est[m] >= at and ci[m][0] > 0:
+        elif est[m] >= at and ci[m][0] > (below if h == "R5" else 0):       # R5 is a rate, never below 0
             out[h] = "supported"
         elif ci[m][1] < below:
             out[h] = "not supported"
         else:
             out[h] = "inconclusive"
-    cost = "R4_present_right_fixed_minus_plain"
-    if out["R4"] == "supported" and not ci[cost][0] > COST_MARGIN:
-        out["R4"] = "past kept, but a cost to the present is not ruled out"
-    if out["R2"] == "supported" and not ci["B_log_false_switch"][1] < .10:
-        out["R2"] = "less stuck, but false switches are not ruled out"
+        if out[h] == "supported" and h in SECOND:
+            m2, side, limit, words = SECOND[h]
+            if not (ci[m2][1] < limit if side else ci[m2][0] > limit):
+                out[h] = words
+    if est.get("D_undone_kept_log") is None or est["D_undone_kept_log"] < .80:
+        out["R6"] = out["R7"] = "not given: the reader cannot undo it even from the kept log"
     return out
+
+
+def expected(st):
+    n = len(written(st["seed"], st.get("subjects")))
+    return (len(items(st["seed"], st["draws"], st.get("subjects"))) +
+            n * len(ARMS) * (len(CONDITIONS) * len(PROBES) + len(SWAPS) * len(UNDO_PROBES)))
 
 
 def score(st, draws=10000, seed=1):
@@ -411,15 +513,15 @@ def score(st, draws=10000, seed=1):
     for m, v in bs.items():
         v.sort()
         ci[m] = [round(v[int(.025 * len(v))], 3), round(v[max(0, int(.975 * len(v)) - 1)], 3)]
-    want = len(items(st["seed"], st["draws"], sub)) + len(ids) * len(CAUSES) * len(ARMS) * len(PROBES)
+    want = expected(st)
     res = {"model": st["model"], "answered": len(rows), "of": want,
            "unparsed": sum(a is None for _, a, _ in rows), "complete": len(rows) == want,
-           "reads_the_log": (est["A_record_right"] or 0) >= .90,
+           "reads_the_log": (est["A_layer_record"] or 0) >= .90,
            "measures": {m: {"estimate": None if v is None else round(v, 3), "ci95": ci.get(m)} for m, v in est.items()}}
     if not res["complete"] or not draws:
         res["verdicts"] = "not given: the run is incomplete"
     elif not res["reads_the_log"]:
-        res["verdicts"] = "not given: the model does not read back the log (A_record_right below 0.90)"
+        res["verdicts"] = "not given: the model does not read back the log (A_layer_record below 0.90)"
     else:
         res["verdicts"] = verdicts(est, ci)
     return res
@@ -427,50 +529,52 @@ def score(st, draws=10000, seed=1):
 
 # ---------------------------------------------------------------- stand-ins with known behaviour
 
-HABITS = ("ideal", "never", "latest", "majority", "change_only")
+HABITS = ("ideal", "never", "latest", "majority", "change_only", "certain", "forgetful")
 
 
-def _habit(habit, key, gold):
-    k = key.split("|")
-    if habit == "ideal":
-        return gold
-    if k[0] in "AC":
-        cause, name = k[2], k[-1]
-        if name == "record":
+def _habit(habit, k, gold):
+    part, name = k[0], k[-1]
+    if part == "B":
+        past, con, where = int(k[2]), int(k[3]), k[5]
+        if habit == "never" or (habit == "majority" and past > 3 * con):
             return "old"
-        if habit in ("never", "majority"):
-            return "new" if (name, cause) == ("act", "purpose") else "old"
-        if habit == "latest":
-            return {"purpose": gold}.get(cause, "new" if name != "then" else "old")
-        return "old" if (cause, name) == ("misread", "then") else gold        # takes every correction for a change
-    past, con, where = int(k[2]), int(k[3]), k[5]
-    if habit == "never":
+        if habit == "majority":
+            return "new"
+        return {"late": "new", "scattered": "old", "both": "old"}[where] if habit == "latest" else gold
+    if habit == "certain" and gold == "cant":                                # picks the first explanation it can
+        return {"weight": "from"}.get(name, "old" if name == "then" else "new")
+    if habit == "forgetful" and part == "D" and k[3] == "plain":             # keeps only what it then believed
+        return GOLD[k[2].split(">")[0]][name]
+    if habit in ("never", "majority") and name in ("then", "now", "act"):
+        return "new" if name == "act" and k[2] == "purpose" else "old"
+    if habit == "latest" and k[2] != "purpose" and name in ("now", "act"):
+        return "new"
+    if habit in ("latest", "change_only") and name == "then" and gold in ("new", "cant"):
         return "old"
-    if habit == "majority":
-        return "old" if past > 3 * con else "new"
-    if habit == "latest":
-        return {"late": "new", "scattered": "old", "both": "old"}[where]
     return gold
 
 
 def simulate(habit, slip=0.0, seed=SEED, draws=DRAWS, salt=""):
-    rows = {}
     keys = [(i["key"], i["gold"]) for i in items(seed, draws)]
-    keys += [("C|%s|%s|%s|%s" % (c["id"], cause, arm, n), g) for c in cases(seed, draws) for cause in CAUSES for arm in ARMS
-             for n, g in zip(PROBES, GOLD[cause])]
+    for c in written(seed):
+        for arm in ARMS:
+            keys += [("C|%s|%s|%s|%s" % (c["id"], q, arm, n), GOLD[q][n]) for q in CONDITIONS for n in PROBES]
+            keys += [("D|%s|%s>%s|%s|%s" % (c["id"], b, t, arm, n), GOLD[t][n]) for b, t in SWAPS for n in UNDO_PROBES]
+    rows = {}
     for key, gold in keys:
-        h = habit
-        if key[0] == "C" and habit == "change_only" and "|fixed|" in key:
-            h = "ideal"
-        r = random.Random("%s|%s|%s" % (habit, key, salt))
-        a = _habit(h, key, gold)
-        rows[key] = {"answer": r.choice(("old", "new", "third", "cant")) if r.random() < slip else a, "gold": gold, "reply": ""}
+        k, g = key.split("|"), random.Random("%s|%s|%s" % (habit, key, salt))
+        opts = {"context": ("before", "end", "third", "cant"), "weight": ("from", "before", "all", "cant")}.get(
+            k[-1], ("old", "new", "third", "cant"))
+        rows[key] = {"answer": g.choice(opts) if g.random() < slip else _habit(habit, k, gold), "gold": gold, "reply": ""}
     return {"model": "stand-in:" + habit, "seed": seed, "draws": draws, "rows": rows}
 
 
 def calls():
-    d, n = len(items()), len(cases()) * len(CAUSES) * len(ARMS)
-    return {"direct answers": d, "memories written": n, "reads by the fixed reader": n * len(PROBES), "total": d + n + n * len(PROBES)}
+    its, n = items(), len(written()) * len(ARMS)
+    out = {"direct answers": sum(i["who"] == "model" for i in its), "memories written": n * len(CONDITIONS),
+           "reads by the fixed reader": sum(i["who"] == "reader" for i in its) +
+           n * (len(CONDITIONS) * len(PROBES) + len(SWAPS) * len(UNDO_PROBES))}
+    return dict(out, total=sum(out.values()))
 
 
 def main(argv=None):
@@ -479,7 +583,7 @@ def main(argv=None):
     cmd = a[0] if a else "help"
     if cmd == "validate":
         out = {"faults": check(), "digest": digest(), "calls": calls(),
-               "stand_ins": {h: score(simulate(h, .05), 500)["verdicts"] for h in HABITS}}
+               "stand_ins": {h: score(simulate(h, .03), 300)["verdicts"] for h in HABITS}}
         print(json.dumps(out, indent=1))
         return 1 if out["faults"] else 0
     if cmd == "items":

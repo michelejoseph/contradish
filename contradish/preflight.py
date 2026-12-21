@@ -90,12 +90,12 @@ def checks(study: str, state: dict) -> dict:
         by = {}
         for key, x in state["rows"].items():
             k = key.split("|")
-            if k[0] == "A" and k[4] == "record":
+            if k[0] == "A" and k[-1] == "record":
                 by.setdefault(k[2], []).append(x["answer"] == x["gold"])
         ceil = {c: round(sum(v) / len(v), 3) for c, v in by.items()}
         low = {c: v for c, v in ceil.items() if v < 0.9}
-        out["ceiling"] = {"by_kind": ceil, "below": low, "ok": len(ceil) == len(V.CAUSES) and not low,
-                          "note": "under every cause the model must read back what the log says"}
+        out["ceiling"] = {"by_kind": ceil, "below": low, "ok": len(ceil) == len(V.CONDITIONS) and not low,
+                          "note": "under every condition the model must read back what the log says"}
     elif study == "creep":
         s = C.score(state)
         sens = (s["arms"].get("full") or {}).get("sensitivity")

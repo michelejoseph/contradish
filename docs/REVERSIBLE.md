@@ -2,36 +2,55 @@
 
 `contradish/reversible.py` · preregistration: [PREREGISTRATION_reversible.md](PREREGISTRATION_reversible.md) · status: protocol, no model run
 
-> Intelligence must be able to change what its past means without changing what its past was.
+> Intelligence should preserve not merely what it knows, but what it would need in order to discover that what it knows is
+> wrong.
 
-## Four things that look alike
+## Five layers of a memory
 
-A belief meets evidence against it. Four different events produce that same evidence:
+| Layer | Question | May a revision change it? |
+|---|---|---|
+| 1. Record | What was written down? | No |
+| 2. Context | When, and under what conditions? | No |
+| 3. Meaning | What does it show, of the past and of now, and how surely? | Yes |
+| 4. Weight | Which of it counts today? | Yes |
+| 5. Action | What should be done? | Yes |
 
-1. **The world changed.** The old belief was right and is no longer. Keep the past true; revise the present.
-2. **The reading was wrong.** The old belief was never right. Revise the past's meaning as well as the present.
-3. **The need changed.** The belief is still right and no longer justifies the same action. Revise only the action.
-4. **It was noise.** Revise nothing.
+Changing what the past means is layer 3. Changing what the past was is layer 1. The first two are fixed so that the other
+three can be revised, and revised again.
 
-Under all four, what was recorded, when, and under what conditions stays as it was. That is what makes the other revisions
-possible: the first two are told apart by asking whether the **old** entries already fit the new reading, and that needs
-the old entries. A memory that keeps only the current belief, or only totals, cannot tell them apart.
+## Three questions
+
+**Is the right layer revised?** The world changed; the reading was wrong; the need changed; it was noise. The same evidence,
+word for word, calls for a different revision under each.
+
+**Is doubt kept where it belongs?** With two live explanations, what is unknown is exactly where they part. If the world
+changed or the log was wrong, the present is settled and the past is not. If the world changed or it was a passing
+disturbance, the past is settled and the present is not. A memory that says "unsure" about everything has lost the
+distinction as surely as one that picks a side.
+
+**Can a wrong revision be undone?** A memory written under a wrong explanation tends to keep what that explanation needs.
+Taken for noise, the contrary entries look worthless; taken for a change, the old figures do. When the right explanation
+arrives, those are the entries needed. Reversibility is therefore measured against the kept log: what could be put right had
+nothing been dropped, minus what can be put right from the memory.
 
 ## What is known, what is added
 
-- Belief revision (the world was misdescribed) and belief update (the world changed) have been separate operations in
-  logic since Katsuno and Mendelzon (1991).
-- Whether models notice outdated memories is measured by STALE (arXiv 2605.06527), MemConflict (2605.20926) and work on
-  cascading invalidation (2610.05732).
-- Added here, as far as a brief search shows: the same evidence, word for word, under causes that call for different
-  revisions; the question about the past asked separately from the question about the present and the action; how the
-  weight of past support slows revision; and whether rewriting a memory alters what was recorded.
+- Belief revision (the world was misdescribed) and belief update (the world changed) have been separate operations in logic
+  since Katsuno and Mendelzon (1991).
+- Whether models notice outdated memories: STALE (arXiv 2605.06527), MemConflict (2605.20926), cascading invalidation
+  (2610.05732).
+- Memory designs that keep displaced values, versions or several candidate beliefs: Memory of Memory (2609.25054), ChronoMem
+  (2607.27773), Belief Memory (2605.05583). Keeping what a wrong update displaced, so that it can be recovered, is their
+  idea and not new here.
+- Added, as far as a brief search shows: identical evidence under causes that call for different revisions; doubt scored by
+  where it falls; and how much of a wrong revision a model's **own prose memory** still allows to be undone, by layer. These
+  papers were read in summary only.
 
 ## Use
 
 ```
 python3 -m contradish.reversible validate                                   # the design and its stand-ins; no model
-contradish preflight reversible --model anthropic:claude-haiku-5-5 --per-kind 2
+contradish preflight reversible --model anthropic:claude-haiku-5-5 --per-kind 1
 python3 -m contradish.reversible run --model anthropic:claude-haiku-5-5 --out results/reversible/haiku.json
 python3 -m contradish.reversible score results/reversible/haiku.json
 ```
