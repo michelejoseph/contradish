@@ -391,8 +391,8 @@ run.
 
 - *Evidence:* `contradish/oversight.py`, `docs/OVERSIGHT.md`, `docs/PREREGISTRATION_oversight.md`
 - *Refuted if:* No concealment penalty (O2 false) when the verifier verifies well (O1 true), or independent experts adding nothing beyond questioning the author (O4 false) across pairs.
-- *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only.
-- *Next:* Freeze the preregistration; run the three pairs.
+- *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only. Result (2026-12-20, results/RESULTS_2026-12-20.md): across all three pairs no concealment penalty (O2 0.00 to -0.02) while verification was near perfect (O1 0.99-1.00), which meets this claim's own refutation condition on arithmetic problems; O4 not supported. O5 (verification beyond reach) withdrawn for the Haiku pairs: the verifier's solo baselines were truncated, so 'beyond reach' counted cut-off replies, not inability.
+- *Next:* Repair the truncated baselines (amendment); test on problems with a real generation-verification gap and open-ended outputs.
 
 **epistemic-ecology.** Intelligence has an ecology: its influence lowers the rate at which its environment produces independently discoverable information, that lower rate later constrains its own development, and protecting independent generators prevents the decline.
 
