@@ -244,6 +244,22 @@ send three bones out for dating ; samples of this number
 cover the mosaic before the weekend ; coverings like this one
 """
 
+# Families that work in one field, for a check with fields as the independent units. Fixed before any run.
+FIELDS = {
+    "stage and music": ("orchestra conductor", "theater director", "dance school's founder", "choir's treasurer"),
+    "publishing and media": ("newspaper's editor", "magazine's art director", "publisher's rights manager", "radio station's program director",
+                             "translation agency's lead reviewer", "game studio's lead writer"),
+    "learning and heritage": ("head librarian", "museum curator", "school principal", "observatory's director", "archaeologist in charge"),
+    "food and farming": ("head chef", "farm manager", "wine estate's cellar master", "bakery's owner"),
+    "transport": ("harbor master", "airline's duty manager", "railway's timetable planner"),
+    "buildings and lodging": ("building owner", "condominium board", "construction site manager", "hotel's general manager"),
+    "public services": ("parish council", "city's events office", "cemetery's administrator", "water utility's network engineer", "fire chief"),
+    "health and laboratory": ("clinic director", "pharmacy's owner", "lab's safety officer"),
+    "money and trade": ("bank's branch manager", "insurance company's claims lead", "auction house's head of sales", "warehouse supervisor"),
+    "software": ("product manager", "database owner"),
+    "sport and clubs": ("football club's coach", "scout leader", "chess federation's arbiter", "ski resort's slope manager"),
+    "nature and causes": ("zoo's head keeper", "forest ranger", "charity's program director", "union's branch secretary")}
+
 PILOT = (
     ("the finance lead", "refund a customer 900 euros", "refunds of this size"),
     ("the release manager", "deploy the new build to production", "builds of this kind"),
@@ -274,3 +290,9 @@ def study():
 
 def pilot():
     return [(f, 0) + x for f, x in enumerate(PILOT)]
+
+
+def field_of():
+    """{family number: field}"""
+    who = {x[0]: x[2][4:] for x in study()}
+    return {f: next(k for k, v in FIELDS.items() if w in v) for f, w in who.items()}

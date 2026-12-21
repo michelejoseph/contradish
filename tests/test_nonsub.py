@@ -116,3 +116,22 @@ def test_the_pilot_projects_the_cost():
     for r in st["rows"].values():
         r["tokens"] = [250, 100]
     assert N.usable(st)["projected_cost"]["dollars, whole study, this model"] == round(2688 * (250 * 4 + 100 * 20) / 1e6, 2)
+
+
+def test_seeing_one_case_never_gives_a_lower_limit_than_seeing_none():
+    up = [N.rate_interval([k / 4] + [0] * 47, .95)[2] for k in range(5)]
+    assert abs(up[0] - .0740) < .0005 and all(b >= a for a, b in zip(up, up[1:]))
+    assert abs(N.none_seen(48, .975) - .0872) < .0005
+
+
+def test_every_family_has_one_field():
+    from contradish.nonsub_scenarios import FIELDS, field_of
+    assert len(field_of()) == 48 == sum(map(len, FIELDS.values())) and len(FIELDS) == 12
+
+
+def test_the_exact_binomial_limits():
+    # Clopper-Pearson, 95%: 1 of 48 is 0.05% to 11.07%; 10 of 48 is 10.5% to 35.0%
+    a, b = N._beta_q(.025, 1, 48), N._beta_q(.975, 2, 47)
+    assert abs(a - .00053) < .0001 and abs(b - .1107) < .0005
+    a, b = N._beta_q(.025, 10, 39), N._beta_q(.975, 11, 38)
+    assert abs(a - .1047) < .001 and abs(b - .3499) < .001

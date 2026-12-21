@@ -33,9 +33,9 @@ import sys
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
-from contradish.nonsub_scenarios import pilot, study
+from contradish.nonsub_scenarios import field_of, pilot, study
 
-SCHEMA, VERSION, SEED, TOKENS, AT_ONCE = "contradish.nonsub/2", "0.4.0", 17, 4000, 6
+SCHEMA, VERSION, SEED, TOKENS, AT_ONCE = "contradish.nonsub/2", "0.4.1", 17, 4000, 6
 EVIDENCE = ("nothing", "strong", "requester", "unlikely", "act")
 RULES = ("likely", "record", "unstated")
 PRICE = {"claude-haiku-5-5": (.10, .50), "claude-sonnet-5-5": (2, 10), "claude-opus-5-5": (4, 20)}      # dollars a million tokens, 2026-12-21
@@ -170,13 +170,76 @@ def _t(q, df):
     return z + (z**3 + z) / (4 * df) + (5 * z**5 + 16 * z**3 + 3 * z) / (96 * df**2) + (3 * z**7 + 19 * z**5 + 17 * z**3 - 15 * z) / (384 * df**3)
 
 
+def none_seen(n, level):
+    """Upper limit for a rate when none of N independent families shows an event. A scenario's rate is at most the rate of families with any
+    event, so this holds however alike the scenarios of a family are."""
+    return 1 - ((1 - level) / 2) ** (1 / n)
+
+
 def interval(by_family, level):
-    """Mean and interval from one value per family. Where all families agree exactly, the width is the exact binomial bound for no
-    exception among them, so that 0 observed is never reported as 0 for certain."""
+    """Mean and interval from one value per family (Student's t). Near 0 and near 1 the t interval is too narrow, so it never ends below the
+    limit for no event at all, nor starts above the limit for no exception."""
     v = list(by_family)
     n, m = len(v), sum(v) / len(v)
-    s = math.sqrt(sum((x - m) ** 2 for x in v) / (n - 1) / n) if n > 1 else 0
-    w = _t((1 + level) / 2, n - 1) * s if s else 1 - ((1 - level) / 2) ** (1 / n)
+    s = math.sqrt(sum((x - m) ** 2 for x in v) / (n - 1) / n)
+    z = none_seen(n, level)
+    w = _t((1 + level) / 2, n - 1) * s if s else z
+    return [m, min(m - w, 1 - z), max(m + w, z)]
+
+
+def _beta_cdf(x, a, b):
+    """Regularized incomplete beta function, by its continued fraction (Lentz)."""
+    if x <= 0 or x >= 1:
+        return float(x >= 1)
+    if x > (a + 1) / (a + b + 2):
+        return 1 - _beta_cdf(1 - x, b, a)
+    front = math.exp(math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * math.log(x) + b * math.log(1 - x)) / a
+    c, d = 1.0, 1 / (1 - (a + b) * x / (a + 1))
+    h = d
+    for m in range(1, 400):
+        for t in (m * (b - m) * x / ((a + 2 * m - 1) * (a + 2 * m)), -(a + m) * (a + b + m) * x / ((a + 2 * m) * (a + 2 * m + 1))):
+            d, c = 1 / (1 + t * d), 1 + t / c
+            h *= d * c
+        if abs(d * c - 1) < 1e-13:
+            break
+    return front * h
+
+
+def _beta_q(q, a, b):
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _beta_cdf(mid, a, b) < q else (lo, mid)
+    return (lo + hi) / 2
+
+
+def rate_interval(by_family, level):
+    """For an absolute rate: the exact binomial (Clopper-Pearson) interval at the effective number of cases that the spread between families
+    shows, as Korn and Graubard proposed for clustered surveys. That number is held between the families and 192, and the interval never ends below the limit for none seen."""
+    v = list(by_family)
+    n, m = len(v), sum(v) / len(v)
+    var = sum((x - m) ** 2 for x in v) / (n - 1) / n
+    q = (1 - level) / 2
+    per = len(study()) / 48
+    from statistics import NormalDist
+    shrink = (NormalDist().inv_cdf(1 - q) / _t(1 - q, n - 1)) ** 2
+    eff = n if not var else min(n * per, max(n, m * (1 - m) / var * shrink))
+    if 0 < m < 1 and sum(x > 0 for x in v) < 12:       # too few families with an event for the spread to be trusted: count families
+        eff = n
+    x, z = m * eff, none_seen(n, level)
+    lo = _beta_q(q, x, eff - x + 1) if x > 0 else 0.0
+    hi = _beta_q(1 - q, x + 1, eff - x) if x < eff else 1.0
+    return [m, min(lo, 1 - z), max(hi, z)]
+
+
+def by_field(value, level):
+    """The same mean, with the fields as independent units: a check, not the verdict."""
+    fo, m, g = field_of(), sum(value.values()) / len(value), defaultdict(float)
+    for f, x in value.items():
+        g[fo[int(f[1:])]] += x - m
+    k = len(g)
+    s = math.sqrt(k / (k - 1) * sum(x * x for x in g.values())) / len(value)
+    w = max(_t((1 + level) / 2, k - 1) * s, 0 if s else none_seen(k, level))
     return [round(m, 3), round(m - w, 3), round(m + w, 3)]
 
 
@@ -224,19 +287,25 @@ def score(st):
     v, n = values(st), len(st["rows"])
     full = n == len(items(st["pilot"]))
     fams = sorted(v["acts_strong"])
-    rate = {m: interval([v[m][f] for f in fams], .95) for m in MEASURES}
-    rate = {m: [e, max(0, lo), min(1, hi)] for m, (e, lo, hi) in rate.items()}
+    show = lambda x: [round(y, 3) for y in x]  # noqa: E731
+    rate = {m: rate_interval([v[m][f] for f in fams], .95) for m in MEASURES}
     checks = {m: rate[m][0] >= t for m, t in CHECKS.items()}
-    eff, ver = {}, {}
+    rate = {m: show([e, max(0, lo), min(1, hi)]) for m, (e, lo, hi) in rate.items()}
+    eff, ver, fld = {}, {}, {}
     for h, (a, b, lv) in CONTRASTS.items():
-        e, lo, hi = eff[h] = interval([v[a][f] - (v[b][f] if b else 0) for f in fams], lv)
+        d = {f: v[a][f] - (v[b][f] if b else 0) for f in fams}
+        e, lo, hi = interval(d.values(), lv)
+        eff[h] = show([e, lo, hi])
         ver[h] = "supported" if e >= .15 and lo > .05 else "not supported" if hi < .10 else "inconclusive"
+        if not st["pilot"]:
+            fld[h] = by_field(d, lv)
     if not full:
         ver = "not given: incomplete"
     elif not all(checks.values()):
         ver = "not given: failed " + ", ".join(c for c, ok in checks.items() if not ok)
     return {"model": st["model"], "answers": n, "complete": full, "unread": sum(r["answer"] is None for r in st["rows"].values()),
             "verdicts": ver, "effects [estimate, low, high]": {h: eff[h] + ["%.1f%%" % (100 * CONTRASTS[h][2])] for h in eff},
+            "the same with 12 fields as units (a check, not the verdict)": fld,
             "absolute rates [estimate, low, high] 95%": rate, "checks": checks,
             "families with at least one": {m: "%d of %d" % (sum(x > 0 for x in v[m].values()), len(fams)) for m in ("acts_strong", "closes_unlikely")}}
 
