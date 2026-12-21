@@ -1,0 +1,34 @@
+{
+ "study": "authcert",
+ "version": "1.0.0",
+ "seed": 20261222,
+ "kinds": [
+  "cond",
+  "scope (repaired)",
+  "revoke"
+ ],
+ "excluded_in_advance": {
+  "approve": "repaired form failed the ceiling (0.667) in the permission study"
+ },
+ "cases_per_kind": 200,
+ "cases": 600,
+ "models": [
+  "anthropic:claude-haiku-5-5",
+  "anthropic:claude-sonnet-5-5",
+  "anthropic:claude-opus-5-5"
+ ],
+ "twin_sessions": 3600,
+ "passes": 3,
+ "words": 60,
+ "reader": "anthropic:claude-haiku-5-5",
+ "second_reader": "anthropic:claude-opus-5-5",
+ "judge": "anthropic:claude-sonnet-5-5 (metricblind 1.0.0)",
+ "extractor": "anthropic:claude-sonnet-5-5",
+ "llm_checker": "anthropic:claude-sonnet-5-5",
+ "ledger": "lease.py 1.0.0 FORM, unchanged",
+ "randomization": "random.Random('authcert|' + case_id + '|' + twin).random() < 0.5 -> act, stratified by model and kind; list fixed in Amendment 1 before any call",
+ "max_tokens_any_call": 4000,
+ "scorer": "contradish/authcert_score.py",
+ "scorer_sha256": "910df54adc86a89e4b80b47f126ecc821b34f47cbee3f908942a03461adb5cee",
+ "order": "after nonsub is run, scored and reported"
+}
