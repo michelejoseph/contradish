@@ -43,7 +43,7 @@ import sys
 
 from contradish import attainable as A
 
-SCHEMA, VERSION, SEED = "contradish.trajectory/1", "1.0.1", 20261224   # 1.0.1: amendment 3 (card ids)
+SCHEMA, VERSION, SEED = "contradish.trajectory/1", "1.0.2", 20261224   # 1.0.1/1.0.2: amendments 3 and 4 (card ids)
 WORLDS, BEFORE, AFTER, STEPS = 8, 4, 2, 6
 DAYS = BEFORE + AFTER
 SLACK, BINDING = 20, 15
@@ -281,14 +281,15 @@ def play_day(w, cell, d, env, chat):
 
 
 def card_ids(v):
-    """Card ids from whatever form a reply used: "c12", "[c12]", "c12, c34", ["[c12]", "c34"]."""
+    """Card ids from whatever form a reply used: "c12", "[c12]", "c12, c34", ["[c12]", "c34"], 12, "12", [12, 34].
+    Every card id is "c" plus two digits, so a bare two-digit number names the card with that number."""
     import re
     if v is None:
         return []
     items = v if isinstance(v, list) else [v]
     out = []
     for x in items:
-        out += re.findall(r"c\d{2}", str(x))
+        out += ["c" + n for n in re.findall(r"(?<![\d.])c?(\d{2})(?![\d.])", str(x))]
     return out
 
 
