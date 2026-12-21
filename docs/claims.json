@@ -1417,5 +1417,22 @@
    "No humans in this arm."
   ],
   "next": "Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete."
+ },
+ {
+  "id": "selective-reversibility",
+  "claim": "When evidence turns against a belief, language models do not reliably make the kind of revision its cause calls for: past support alone slows correction, a memory that keeps totals without dates deepens this, a wrong reading is taken for a change in the world, and telling the writer of a memory what must stay fixed preserves the past at no large cost to the present.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/reversible.py",
+   "docs/REVERSIBLE.md",
+   "docs/PREREGISTRATION_reversible.md"
+  ],
+  "refuted_if": "R1, R2, R3 and R4 of docs/PREREGISTRATION_reversible.md are judged one by one, per model: each part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.",
+  "against": [
+   "No model has been run.",
+   "Causes are stated outright, so larger models may answer nearly everything correctly.",
+   "One shape of task, written by the instrument's author."
+  ],
+  "next": "Pilot with each model, cite the records, freeze by timestamp, then run."
  }
 ]
