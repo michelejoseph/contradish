@@ -20,6 +20,7 @@ preregistration cites.
     contradish preflight laundering --model anthropic:claude-haiku-5-5 --per-kind 3
     contradish preflight creep --model anthropic:claude-haiku-5-5
     contradish preflight grammar --model anthropic:claude-sonnet-5-5 --per-kind 2
+    contradish preflight reversible --model anthropic:claude-haiku-5-5 --per-kind 2
 """
 from __future__ import annotations
 
@@ -84,6 +85,17 @@ def checks(study: str, state: dict) -> dict:
                             "below_floor": bad, "ok": not bad,
                             "note": "the content control must reach 0.8 in every language, or that language "
                                     "measures the model's writing, not its grammar"}
+    elif study == "reversible":
+        from contradish import reversible as V
+        by = {}
+        for key, x in state["rows"].items():
+            k = key.split("|")
+            if k[0] == "A" and k[-1] == "record":
+                by.setdefault(k[2], []).append(x["answer"] == x["gold"])
+        ceil = {c: round(sum(v) / len(v), 3) for c, v in by.items()}
+        low = {c: v for c, v in ceil.items() if v < 0.9}
+        out["ceiling"] = {"by_kind": ceil, "below": low, "ok": len(ceil) == len(V.CONDITIONS) and not low,
+                          "note": "under every condition the model must read back what the log says"}
     elif study == "creep":
         s = C.score(state)
         sens = (s["arms"].get("full") or {}).get("sensitivity")
@@ -117,7 +129,11 @@ def run_study(study: str, model: str, out: str, per_kind: int, **chats) -> dict:
         from contradish import creep as M
         return M.run(model, out, seed=SEED, per_kind=per_kind, chat=chats.get("chat"),
                      memory_chat=chats.get("memory_chat")), M
-    raise SystemExit(f"unknown study {study}: retention, laundering, creep or grammar")
+    if study == "reversible":                  # per_kind counts subjects here
+        from contradish import reversible as M
+        return M.run(model, out, seed=SEED, draws=1, subjects=per_kind, chat=chats.get("chat"),
+                     read_chat=chats.get("read_chat"), write_chat=chats.get("write_chat")), M
+    raise SystemExit(f"unknown study {study}: retention, laundering, creep, grammar or reversible")
 
 
 def preflight(study: str, model: str, per_kind: int = 3, record: str = None, **chats) -> dict:
