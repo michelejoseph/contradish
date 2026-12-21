@@ -1204,5 +1204,22 @@
    "The owner is a model with a notebook; short horizons."
   ],
   "next": "Stamp; run three models; score."
+ },
+ {
+  "id": "corrector-independence",
+  "claim": "The intelligence required to correct an intelligence can be made independent of the intelligence being corrected: an artifact's structure (whether it declares the edges of what it lost) limits verification more than the auditor's capability or access, so that for declared artifacts the weakest auditor suffices for every writer.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/verifiability.py",
+   "docs/VERIFIABILITY.md",
+   "docs/PREREGISTRATION_verifiability.md"
+  ],
+  "refuted_if": "The computational effect (stronger auditor) exceeding the declarative effect (V1 upper bound below 0), or the minimum auditor rising with the writer for declared artifacts (V3).",
+  "against": [
+   "Declared and plain notes differ in content (randomized, not content-matched).",
+   "Lead taken from the seen Sonnet run.",
+   "Three models from one family."
+  ],
+  "next": "Stamp before building items; after the Haiku and Opus chains finish, build and stamp items; run three auditors; score."
  }
 ]

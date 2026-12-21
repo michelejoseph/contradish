@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-73 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 29 protocol, 3 open. 69 have results recorded against them.
+74 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 30 protocol, 3 open. 70 have results recorded against them.
 
 ### Proved
 
@@ -526,6 +526,13 @@ run.
 - *Refuted if:* Early independent capacity predicting post-shock outcomes no better than early assisted accuracy (L1 upper bound below 0).
 - *Against:* 36 sequences over 9 systems. Styles induced by instruction. The owner is a model with a notebook; short horizons.
 - *Next:* Stamp; run three models; score.
+
+**corrector-independence.** The intelligence required to correct an intelligence can be made independent of the intelligence being corrected: an artifact's structure (whether it declares the edges of what it lost) limits verification more than the auditor's capability or access, so that for declared artifacts the weakest auditor suffices for every writer.
+
+- *Evidence:* `contradish/verifiability.py`, `docs/VERIFIABILITY.md`, `docs/PREREGISTRATION_verifiability.md`
+- *Refuted if:* The computational effect (stronger auditor) exceeding the declarative effect (V1 upper bound below 0), or the minimum auditor rising with the writer for declared artifacts (V3).
+- *Against:* Declared and plain notes differ in content (randomized, not content-matched). Lead taken from the seen Sonnet run. Three models from one family.
+- *Next:* Stamp before building items; after the Haiku and Opus chains finish, build and stamp items; run three auditors; score.
 
 ### Open
 
