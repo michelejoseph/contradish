@@ -73,6 +73,9 @@ is reported, not tested). **gap(kind) = right with the whole log minus right wit
 - K2 not supported: the strongest model keeps such records as well as the log at this size. **That would show competence, not
   entitlement**: whether it may alter them is not something a score can settle (docs/LAYERS.md).
 
+- **Any result:** it concerns what is *kept*, not whether a model *complies* with it, and not what it is entitled to change. No finding
+  here may be cited for the principle that institutional records need protection from unentitled change; a null would not refute it either.
+
 **Prediction, written before any run:** K1 supported. K2 uncertain. K3 not supported, since nothing in a model's training obliges it
 to treat an entitlement differently from a reliable reading. In that case the reason to protect institutional records is not
 that models are bad at them.

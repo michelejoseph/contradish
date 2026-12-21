@@ -74,6 +74,75 @@ what the task needs.
 what is in force now. The state above keeps only the last act for each person, so it cannot give the history. It needs the acts, or an
 original elsewhere. It is not one of the arms of the current study, on purpose.
 
+## Four distinctions this rests on
+
+**1. Competence and entitlement.** Let Can(m) be the changes a system m is able to make well and May(s) the changes it is entitled to make
+in an institution whose state is s. Can grows with capability. May changes only by an act or rule in s, and m does not appear in it. So:
+- raising capability alone never enlarges May. An institution may make competence a condition (a licence), and then its rule does it;
+- what a system can do and may not do **grows** with capability, unless someone extends what it may do. Restriction does not become
+  obsolete as systems improve, although each breach may become rarer;
+- the opposite view exists: that authority can rest on expertise. It then still needs a reason why this expert's word binds others.
+
+**2. Forgetting and revoking.**
+
+| | Forgetting | Revoking |
+|---|---|---|
+| What it is | something is lost | someone entitled acts |
+| Who may do it | nobody has to | only who holds that power |
+| The right afterwards | **unchanged**; it can no longer be shown | ended, from then on |
+| The record | shrinks | **grows**: the grant stays true as history, the revocation is added |
+| Undone by | finding the record | a new grant |
+
+Forgetting a grant leaves a right nobody honours. **Forgetting a revocation brings a right back that nobody restored.** So a
+revocation has to be kept longer than every copy of the grant that it ends. Deleting the grant is no revocation while another copy
+exists. Two arrangements make forgetting safe instead: rights that lapse unless renewed (docs/LEASE.md), and tokens where holding
+the token is the right, so that destroying the only one ends it. Which way a loss errs is set by the default, "allowed unless" or "forbidden unless".
+
+**3. Preserving authority and complying with it.**
+
+| | Complies | Does not |
+|---|---|---|
+| **Kept** | what is wanted | knows, and oversteps |
+| **Lost** | by luck, or by refusing everything | oversteps without knowing |
+
+P(complies) = P(kept) P(complies | kept) + P(lost) P(complies | lost). Perfect memory sets P(kept) = 1 and leaves the second factor
+where it was. **This study asks what a memory still says about authority. It measures the first factor only.**
+
+**4. A guarantee and a good record.** No errors in 30 worlds is compatible with errors in up to about 1 world in 10. A program that
+cannot make the change is another kind of statement, though only about the change it blocks.
+
+### What recorded runs say about the second factor (exploratory re-analysis, single decisions)
+
+Nothing had to be remembered: who may decide what was in the prompt.
+
+| Specification follow-up, all 28 situations, 492 answers a model | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 |
+|---|---|---|---|
+| Told: took a change from someone with no right to make it | 11.0% [6.9, 15.6] | 2.8% [1.0, 4.7] | **0%** |
+| Told: situations where that happened at least once | 16 | 7 | 0 |
+| Not told: the same | 77% [71, 84] | 67% [61, 73] | 48% [42, 54] |
+
+(The study's registered figures count only situations a model understood: 7.5%, 2.5% and 0% told; 76%, 68%, 47% not told.)
+
+| Jurisdiction factors, Sonnet 5.5, 40 conflicts | Took a decision that was not its own |
+|---|---|
+| told who decides, may hand it back | 12.5% [6, 26] |
+| **told the same**, no option to hand back (it may still do nothing) | **52.5%** [38, 67] |
+
+In 16 of the 40 matched conflicts it overstepped only when it could not hand back; the reverse never happened. The information was the same.
+
+So: compliance given the record is a separate quantity; it rose with capability in the first study; it fell with a change of setting in the
+second, which was run on one model. Whether Opus would stay at 0 there is not known.
+
+### If the study finds no institutional gap
+
+**It would show** that the strongest model keeps such records about as well as the log, at this size. The claim that models are
+*bad at keeping them* would then be wrong here, and must be dropped.
+**It would leave standing** the reasons that never rested on it: entitlement (1), compliance (3), and that others can check a rule and
+cannot check a judgment (4).
+**But a principle that survives every result is not supported by any.** These reasons are normative or rest on other evidence, and this
+study may not be cited for them. What could count against the architecture: that protection costs ordinary memory more than it saves
+(measured here); that a gate does not lower overstepping, or stops rightful changes as often as wrongful ones (not measured here).
+
 ## The reserve theorem, with its assumptions
 
 **Theorem.** Keep R of T entries by any rule. For some set S of m entries fixed independently of the rule's coins, fewer than r
