@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-81 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 37 protocol, 3 open. 77 have results recorded against them.
+82 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 38 protocol, 3 open. 78 have results recorded against them.
 
 ### Proved
 
@@ -582,6 +582,13 @@ run.
 - *Refuted if:* Cell-level loss not reproducible across case sets (S1 upper bound below 0.30), writers disagreeing (S2), writer-related variance at least as large as the relationship's beyond chance (S3 upper bound below 0), or the frozen profile failing on new cases (S4 upper bound below 0.30).
 - *Against:* Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run. One reader; five kinds, four transformations.
 - *Next:* Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains.
+
+**mistakability-law.** The vulnerability of a distinction to transformation depends on the extent to which its absence can be mistaken for its presence: silent loss = absence x mistakability, across language models and programs; manipulating mistakability alone (disguising or marking absence, absence held fixed) moves silent loss; and first-step dominance is a consequence of re-encoding, not position.
+
+- *Evidence:* `contradish/universality.py`, `docs/UNIVERSALITY.md`, `docs/PREREGISTRATION_universality.md`
+- *Refuted if:* Reader fragility measured on constructed absences fails to order silent loss given absence (V upper bound below 0.30), disguising or marking absence leaves silent loss unchanged (X1 or X2 not supported), or programs attenuate as much as models (F2 upper bound below 0).
+- *Against:* The careful reader is a model. Breakers designed by the same author. No humans in this arm.
+- *Next:* Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete.
 
 ### Open
 

@@ -1347,5 +1347,22 @@
    "One reader; five kinds, four transformations."
   ],
   "next": "Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains."
+ },
+ {
+  "id": "mistakability-law",
+  "claim": "The vulnerability of a distinction to transformation depends on the extent to which its absence can be mistaken for its presence: silent loss = absence x mistakability, across language models and programs; manipulating mistakability alone (disguising or marking absence, absence held fixed) moves silent loss; and first-step dominance is a consequence of re-encoding, not position.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/universality.py",
+   "docs/UNIVERSALITY.md",
+   "docs/PREREGISTRATION_universality.md"
+  ],
+  "refuted_if": "Reader fragility measured on constructed absences fails to order silent loss given absence (V upper bound below 0.30), disguising or marking absence leaves silent loss unchanged (X1 or X2 not supported), or programs attenuate as much as models (F2 upper bound below 0).",
+  "against": [
+   "The careful reader is a model.",
+   "Breakers designed by the same author.",
+   "No humans in this arm."
+  ],
+  "next": "Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete."
  }
 ]
