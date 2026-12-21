@@ -534,10 +534,10 @@ run.
 - *Against:* Declared and plain notes differ in content (randomized, not content-matched). Lead taken from the seen Sonnet run. Three models from one family.
 - *Next:* Stamp before building items; after the Haiku and Opus chains finish, build and stamp items; run three auditors; score.
 
-**unassimilated-perspectives.** Intellectual superiority does not imply epistemic completeness: less capable but situated perspectives discover what a more capable intelligence failed to preserve, beyond what their information alone explains; that plural value persists as capability rises; and a capable system destroys these sources of correction when it restates them in its own terms.
+**unassimilated-perspectives.** Intellectual superiority does not imply epistemic completeness: situated perspectives discover what a more capable intelligence failed to preserve, beyond their information; diversity of perspective has value beyond diversity of knowledge and persists as capability rises; and a capable system can destroy these sources of correction by assimilating them, even when every fact is kept.
 
 - *Evidence:* `contradish/discovery.py`, `docs/DISCOVERY.md`, `docs/PREREGISTRATION_discovery.md`, `contradish/oversight_repair.py`, `docs/PREREGISTRATION_oversight_amendment1.md`
-- *Refuted if:* Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), plurality adding nothing at the top of the capability range (P2 upper bound below 0), or assimilated perspectives correcting as well as verbatim ones (A1 upper bound below 0).
+- *Refuted if:* Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), four situated perspectives finding no more than four samples of one generalist (G1 upper bound below 0), plurality adding nothing at Opus (P2 upper bound below 0), and faithful restatements correcting as well as verbatim ones (A2 upper bound below 0).
 - *Against:* Situatedness induced by role description. Model grader; key-phrase omission detection. Four kinds of stake.
 - *Next:* Stamp; write notes (Sonnet, Opus); run three auditors; score.
 

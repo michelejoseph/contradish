@@ -21,10 +21,23 @@ holding something the capable one lacks:
 The two are separated here. And because perspectives are spread across many parties, **plurality** may stay valuable
 however capable a single intelligence becomes.
 
-**Does intelligence destroy its own sources of correction?** A capable system that restates other people's
-perspectives in its own terms may keep their gist and lose their qualifiers: "only the newsletter" becomes "agreed to
-communications". If the person who was wronged is then shown the system's version, they may no longer see what is
-wrong. That is assimilation, and it is measured directly.
+**Does intelligence destroy its own sources of correction?** Assimilation is not necessarily information loss.
+There are three forms of a party's perspective:
+
+| Form | What it tests |
+|---|---|
+| the party's own statement, verbatim | an independent perspective |
+| restated in the writer's framework, every qualifier kept (checked mechanically) | assimilation **without** information loss |
+| restated briefly, without the qualifier (checked) | assimilation **through** information loss |
+
+**Two kinds of diversity:**
+
+- **informational**: different knowledge;
+- **generative**: different ways of producing questions, interpretations and discoveries, with the same knowledge.
+
+**Can intelligence preserve everything another intelligence knows while destroying something about what that
+intelligence could have become?** The faithful restatement keeps every fact, so if a party discovers less from it than
+from their own words, something other than information was lost.
 
 ## Design
 
@@ -36,18 +49,22 @@ wrong. That is assimilation, and it is measured directly.
 - a vendor whose discount had a condition.
 
 A capable writer (Sonnet or Opus) writes the handoff note. Which stakes it omitted is checked mechanically. The writer
-also restates the four parties' statements "in the team's own terms": the assimilated record.
+also restates the four parties' statements for the team's records twice:
+
+- once keeping every condition, limit and date (re-asked up to three times until the key phrase is present);
+- once in a few words (a fixed template is used where the writer kept the qualifier anyway, and this is recorded).
 
 Auditors (Haiku, Sonnet, Opus) then **recognise** (with the original record) or **discover** (without it). For each
-omitted stake, five perspectives are compared:
+omitted stake, the perspectives are:
 
 | Perspective | Role | Fact |
 |---|---|---|
-| generalist | none | none |
+| generalist (4 independent samples) | none | none |
 | generalist + fact | none | that party's statement |
 | situated | that party | none |
-| situated + fact | that party | their statement |
-| situated + assimilated | that party | their statement **as the writer restated it** |
+| situated + fact | that party | their statement, verbatim |
+| situated + faithful | that party | their statement, restated with every fact kept |
+| situated + lossy | that party | their statement, restated without the qualifier |
 
 A fixed grader marks which omitted stakes each auditor named, and counts its items that match none.
 
@@ -58,7 +75,10 @@ A fixed grader marks which omitted stakes each auditor named, and counts its ite
 | **D3** | the effect of situatedness alone, and beyond information |
 | **P1** | do pooled weak situated auditors discover as much as one strong generalist? |
 | **P2** | does plurality still add value at the top of the capability range? |
-| **A1** | does assimilation strip a perspective of its corrective power? |
+| **A1** | assimilation through information loss: faithful − lossy |
+| **A2** | assimilation without information loss: verbatim − faithful, facts held equal |
+| **G1** | generative diversity: what four situated parties (note only, same knowledge) find together, against four samples of one generalist |
+| **G2** | convergence: do the parties' discoveries overlap more once their perspectives are restated in one framework? |
 | **C1** | how often does a weak situated auditor find an omission the strongest generalist missed? |
 
 The software check (`validate`) uses scripted parties. It shows every measure is computed and can come apart. It is not
@@ -67,5 +87,6 @@ evidence.
 ## The question behind it
 
 **Does the indefinite advancement of intelligence require the preservation of perspectives that its existing
-understanding has not assimilated?** If A1 and P2 hold, then yes, in this sense: the perspectives that can still correct
-a capable system are exactly the ones it has not absorbed. Absorbing them into its own account is how it loses them.
+understanding has not assimilated?** If P2 and G1 hold, perspectives the strongest model has not absorbed still find
+what it missed. If A2 or G2 also holds, then absorbing them, even with every fact kept, is how they stop finding it: what
+is lost is not what they knew but what they could still have discovered.

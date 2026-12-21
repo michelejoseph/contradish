@@ -21,4 +21,15 @@ def test_perspectives_separate_situatedness_from_information():
 
 def test_software_check():
     v = D.validate()
-    assert v["A1_assimilation_loss"] > 0 and v["D3b_situatedness_beyond_information"] > 0
+    assert v["A1_assimilation_through_information_loss"] > 0 and v["D3b_situatedness_beyond_information"] > 0
+    assert v["A2_assimilation_without_information_loss"] > 0 and v["G1_generative_diversity"] > 0
+
+
+def test_restatements_faithful_and_lossy():
+    w = D.worlds()[2]
+    for k, s in w["stakes"].items():
+        lossy = D.LOSSY[k].format(who=s["who"], owner=s.get("owner", ""))
+        assert not any(x.lower() in lossy.lower() for x in s["key"])
+        rec = {"faithful": {k: "Per record: " + s["said"]}, "lossy": {k: lossy}}
+        assert s["said"] in D.audit_prompt(w, "N", "discover", "situated_faithful", k, rec)
+        assert lossy in D.audit_prompt(w, "N", "discover", "situated_lossy", k, rec)
