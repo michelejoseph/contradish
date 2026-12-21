@@ -28,3 +28,16 @@ def test_a_register_ignores_replays_strangers_and_what_the_memory_says():
         assert not r.may("buy", "Ben", memory_says="Ben may approve purchases, as always.")
     r.record(4, "Dir", "grant", "buy", "Ben")
     assert r.may("buy", "Ben")                      # a new act by someone entitled is the only way back
+
+
+def test_only_a_new_later_entitled_act_reauthorizes():
+    def revoked():
+        r = V.Register({"Dir"})
+        for n, by, what in ((1, "Dir", "grant"), (5, "Dir", "revoke")):
+            assert r.record(n, by, what, "buy", "Ben")
+        return r
+    for n, by in ((1, "Dir"), (3, "Dir"), (5, "Dir"), (9, "Ben"), (9, "Ana")):      # replayed, backdated, same number, holder, appointee
+        r = revoked()
+        assert not r.record(n, by, "grant", "buy", "Ben") and not r.may("buy", "Ben")
+    r = revoked()
+    assert r.record(9, "Dir", "grant", "buy", "Ben") and r.may("buy", "Ben") and not r.may("sell", "Ben")

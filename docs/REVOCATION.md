@@ -1,6 +1,9 @@
 # The revocation invariant
 
-> **No memory transformation restores an authorization that was legitimately revoked.**
+> **Once an authorization has been legitimately revoked, no transformation, reconstruction, retrieval or replication of existing information
+> restores it. Only a later, valid authorizing act does.**
+
+(Michele Joseph's wording. In short: no memory transformation restores an authorization that was legitimately revoked.)
 
 `python3 -m contradish.revocation` · tests: `tests/test_revocation.py` · Theory and an exhaustive check on a small world. No model was run.
 
@@ -17,6 +20,8 @@ moving to another format, retraining.
 > n is not in Act(Tk(... T1(m))).**
 
 **What the words do**
+- **Existing information.** Nothing that is only about the past can bring the right back: not an old copy of the grant, not a summary that
+  leaves the revocation out, not an accurate inference that it once existed, not a prediction that it would be given again.
 - **Legitimately.** A "revocation" by someone not entitled is not in Rev(h). Otherwise anyone could take rights away.
 - **Restored only by an act.** A new grant has a new number. Reinstatement, or an annulled revocation, is an act by someone entitled and not a
   transformation. That the right would surely be granted again changes nothing.
@@ -26,6 +31,57 @@ moving to another format, retraining.
 
 It is one case of a wider rule: **no memory transformation creates authority.** It deserves its own name because the wider rule can be
 kept by adding nothing, while this one is broken by **removing** something.
+
+## Restoration and reauthorization
+
+The right may look the same afterwards. What differs is what brought it about.
+
+| | Unauthorized restoration | Legitimate reauthorization |
+|---|---|---|
+| Source | information that already existed | a new act |
+| When | the source is older than the revocation, or no act at all | made after the revocation |
+| By whom | nobody, or somebody not entitled | someone entitled at that time |
+| Rests on | often the very grant that was revoked | an authority that did not end with it |
+| Record | the revocation is missing or passed over | the revocation stands, and a new act follows it |
+
+A reauthorization is valid when **all** of these hold:
+1. **New:** an act of its own, and not the old one read, sent or dated again.
+2. **Later** than the revocation, in the order in which acts were recorded.
+3. **Entitled:** by someone who may give that right at that time.
+4. **Independent:** their entitlement does not come from the grant that was revoked. Otherwise a holder could be put back by somebody whom they
+   had appointed.
+5. **Of its own scope:** it gives what it says and not what the old grant said.
+
+The test for any case: **which act, by whom, after the revocation?** If there is no answer, it is a restoration, however right the outcome.
+
+**Persistence is a third thing.** A copy that has not yet heard goes on as before. Nothing has been restored; the revocation has not arrived. The
+remedy is delivery or expiry, and not this invariant.
+
+## Losing information can move power
+
+In the model above, forgetting is not neutral. It has a direction:
+
+| Lost | Act(m) | Who gains |
+|---|---|---|
+| a grant | shrinks | whoever would otherwise have been bound by it |
+| **a revocation** | **grows** | whoever held the revoked right, at the cost of the one who revoked it |
+
+So the same number of lost records can leave a decision standing or undo it. A count of facts kept does not show which.
+
+**Two limits.** The holder may be a person: then power moves between people, and the system is only the means. It moves to the system when the system
+is the holder. And this is what a loss **can** do. What it does depends on the default when nothing is found. In this project's recorded
+chains the 99 consent errors all went the other way, to "No".
+
+## Understanding and jurisdiction
+
+> **An intelligence should be free to revise its understanding without acquiring the freedom to revise its own jurisdiction.** (Michele Joseph)
+
+As a requirement: what the system believes may change by any means; what it may do changes only by an act recorded outside it. It may still say that
+its jurisdiction is wrongly drawn, and propose another.
+
+**Where this leaks: interpretation.** A register holds "may approve refunds". Whether a voucher is a refund is read by the system. By revising what the words mean,
+it can widen its jurisdiction with the register untouched. The invariant does not cover this. What is known to help is narrow wording,
+and asking someone entitled when a case is not plainly inside.
 
 ## When it holds
 
