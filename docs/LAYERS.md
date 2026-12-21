@@ -44,6 +44,36 @@ suits the second row and fails the third and fourth. A state machine suits the f
 serves a one-time event that is not an obligation: **three layers leave that kind uncovered.** It needs a rule that names it
 in advance or an original to return to.
 
+## When a model may decide what to forget
+
+Two different grounds for letting someone decide:
+
+| | Competence | Entitlement |
+|---|---|---|
+| Question | is it likely to choose well? | is it anyone's to choose, and whose? |
+| Evidence | tests, error rates | an act of someone who may give the right |
+| Rises with capability? | yes | **no** |
+| If it chooses rightly without the ground | fine | the record was still changed by someone who had no right to |
+| Covers | ordinary memory | grants, revocations, consent, obligations, records others rely on |
+
+**Discretion is reasonable when all four hold; if one fails, the restriction it calls for is structural:**
+
+| Condition | If it fails | Restriction |
+|---|---|---|
+| 1. The loss falls on the task, and not on another's right | it is not the model's to forget | only an act of someone entitled changes it |
+| 2. A mistake can still be undone or would be noticed | nobody will learn of it | keep the original, or a pointer to it |
+| 3. The model has no stake in the choice: the item could not show it wrong | the current view edits its own evidence | selection by lot, or by another controller |
+| 4. An error rate is acceptable | one loss is one too many | a rule, not a judgment |
+
+Condition 1 does not depend on how good the model is. The other three can loosen as models improve or as originals are kept.
+A model may still *propose* a change to an institutional record; someone entitled decides. The restriction is on the change, not on
+reading, reasoning or flagging. Restricting everything has its own cost: a program that keeps all it might need keeps too little of
+what the task needs.
+
+**History is a fourth function.** Showing how a state came about is separate from the present task, from an unbiased reserve and from
+what is in force now. The state above keeps only the last act for each person, so it cannot give the history. It needs the acts, or an
+original elsewhere. It is not one of the arms of the current study, on purpose.
+
 ## The reserve theorem, with its assumptions
 
 **Theorem.** Keep R of T entries by any rule. For some set S of m entries fixed independently of the rule's coins, fewer than r
@@ -81,7 +111,10 @@ A small reserve lets a system notice. It seldom lets it correct. Then the reserv
 
 Reservoir sampling (Vitter 1985); heavy hitters (Misra and Gries 1982); epsilon-nets (Haussler and Welzl 1987); sampling
 against an adaptive opponent (Ben-Eliezer and Yogev 2020), where the sample must grow with the log of the number of possible
-questions; Fano; Myhill and Nerode; the reference monitor of access control. Agent memories that pair summaries with raw
+questions; Fano; Myhill and Nerode; the reference monitor of access control. Separating data that anyone may
+change from data that only certified procedures run by authorized people may change is the integrity model of Clark and Wilson
+(1987); the restriction above applies it to a model's memory and is not new in itself. Surveys of agent memory name authority over what is kept as a
+gap (arXiv 2606.30306, 2604.16548; not read in full). Agent memories that pair summaries with raw
 logs exist (TierMem, arXiv 2602.17913), as do governance layers for agent memory (MemArchitect, 2603.18330) and comparisons
 of forgetting policies that include random dropping (MaRS, 2512.12856). The last reports random dropping doing worse than
 mixed policies on its own tasks. Not found in a brief search: one test of all kinds of meaning at once, with storage and

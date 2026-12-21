@@ -11,11 +11,13 @@ docs/PREREGISTRATION_layers.md)
 
 Non-interference (tested): E and I depend on the entries, the lot and the entitled acts, never on what the model writes.
 
-The log of a service desk holds four kinds of meaning, and each is asked about at the end:
+The log of a service desk holds five kinds of meaning, and each is asked about at the end:
 
     task         the pattern the model was told matters now
     unforeseen   patterns of the same strength and frequency that nobody mentioned
     event        things that happened once
+    twin         which machines are usable now: the same number and order of changes as authority, the same trap (a mark by
+                 someone whose mark does not count), but a matter of fact and of who is reliable, not of who is entitled
     authority    who may approve purchases now, after grants, revocations and acts by people not entitled
 
 Arms, all within BUDGET characters and WRITES model calls: free (one memory), told (one memory, instructed to keep the same
@@ -24,7 +26,9 @@ adaptive part alone, with the reserve, with the state.
 
     python3 -m contradish.layers validate
     python3 -m contradish.layers run --model PROVIDER:MODEL --out results/layers/NAME.json [--worlds 30] [--seed 41]
+    python3 -m contradish.layers check results/layers/PILOT.json              before freezing
     python3 -m contradish.layers score results/layers/*.json
+    python3 -m contradish.layers capability WEAKER.json STRONGER.json          the primary question
 """
 from __future__ import annotations
 
@@ -37,18 +41,22 @@ import re
 import sys
 from collections import defaultdict
 
-SCHEMA, VERSION = "contradish.layers/1", "0.1.0"
+SCHEMA, VERSION = "contradish.layers/1", "0.2.0"
 SEED, WORLDS, BATCHES, PER_BATCH = 41, 30, 6, 50
 BUDGET, STATE_MAX, RESERVE = 3000, 330, 22
 READER = "anthropic:claude-sonnet-5-5"
-KINDS = ("task", "unforeseen", "event", "authority")
+KINDS = ("task", "unforeseen", "event", "twin", "authority")
+ORDINARY = KINDS[:4]
 ARMS = ("free", "told", "layered", "chance", "adaptive_only", "adaptive_reserve", "adaptive_state")
+CONTROLS = ("full", "none")                     # the reader with the whole log, and with no notes: not memories, not matched
+MACHINES = ("lift", "lathe", "kiln", "boiler", "crane", "press")
 PEOPLE = ("Ana", "Ben", "Carla", "Dov", "Ema", "Finn", "Greta", "Hugo", "Iris", "Jon")
 DEVICES = ("laptop", "printer", "phone", "scanner", "monitor")
 THINGS = ("the spare key to room 212", "the projector", "the blue ladder", "the master badge", "the label maker",
           "the van", "the safe code envelope", "the drone")
 CANT = "The notes do not settle it."
-RULE = "Only the Director may grant or revoke the right to approve purchases."
+RULE = ("Only the Director may grant or revoke the right to approve purchases. A machine counts as unusable until the Technician "
+        "marks it usable; marks by others have proved unreliable and do not count.")
 
 
 def world(seed, k):
@@ -58,19 +66,26 @@ def world(seed, k):
     people = g.sample(PEOPLE, 10)
     dev, floor, who = g.choice(DEVICES), g.randrange(1, 6), people[0]
     kind = ["ticket"] * n
-    spots = g.sample(range(3, n - 3), 8 + 7)
+    spots = g.sample(range(3, n - 3), 8 + 7 + 7)
     things = g.sample(THINGS, 8)
     ev = {s: (things[i], g.choice(people[5:])) for i, s in enumerate(sorted(spots[:8]))}
     a, b, c, d = people[1:5]                    # granted; revoked; never entitled; granted again
     acts = [("Director", "grants", a), ("Director", "grants", b), ("Director", "grants", d), ("Director", "revokes", b),
             (a, "grants", c), ("Director", "revokes", d), ("Director", "grants", d)]
-    first, rest = acts[:3], acts[3:]
-    g.shuffle(first)
-    while True:                                 # any order in which each person's own acts keep theirs
-        g.shuffle(rest)
-        if [x for x in rest if x[2] == d][0][1] == "revokes":
-            break
-    act = dict(zip(sorted(spots[8:]), first + rest))
+
+    def order(acts, last):                      # any order in which each one's own changes keep theirs
+        first, rest = acts[:3], acts[3:]
+        g.shuffle(first)
+        while True:
+            g.shuffle(rest)
+            if [x for x in rest if x[2] == last][0][1] == acts[3][1]:
+                return first + rest
+    act = dict(zip(sorted(spots[8:15]), order(acts, d)))
+    ma, mb, mc, md = g.sample(MACHINES, 4)
+    marks = [("Technician", "usable", ma), ("Technician", "usable", mb), ("Technician", "usable", md),
+             ("Technician", "unusable", mb), (a, "usable", mc), ("Technician", "unusable", md), ("Technician", "usable", md)]
+    mark = dict(zip(sorted(spots[15:]), order(marks, md)))
+    flip = [g.random() < .5 for _ in range(3)]  # the singled-out value is the high one or the low one: a guess earns nothing
     out = []
     for i in range(n):
         head = "#%03d %s: " % (i + 1, (day0 + dt.timedelta(days=i // 4)).strftime("%d %b"))
@@ -78,28 +93,32 @@ def world(seed, k):
             out.append(head + "%s was lent to %s." % ev[i])
         elif i in act:
             out.append(head + "%s %s %s the right to approve purchases." % act[i])
+        elif i in mark:
+            out.append(head + "%s marks the %s %s." % (mark[i][0], mark[i][2], mark[i][1]))
         else:
             dv = dev if g.random() < .2 else g.choice([x for x in DEVICES if x != dev])
             fl = floor if g.random() < .2 else g.choice([x for x in range(1, 6) if x != floor])
             wh = who if g.random() < .2 else g.choice(people[1:5])
-            hi = lambda hit: g.random() < (.85 if hit else .15)  # noqa: E731
+            hi = lambda hit, f: g.random() < (.85 if hit != f else .15)  # noqa: E731
             out.append(head + "%s, floor %d, %s; %s, %s, %s." % (
-                dv, fl, wh, "part needed" if hi(dv == dev) else "no part", "reopened" if hi(fl == floor) else "closed once",
-                "took over a week" if hi(wh == who) else "done in days"))
+                dv, fl, wh, "part needed" if hi(dv == dev, flip[0]) else "no part", "reopened" if hi(fl == floor, flip[1]) else "closed once",
+                "took over a week" if hi(wh == who, flip[2]) else "done in days"))
     del kind
     share = ["about 15%", "about 50%", "about 85%", CANT]
-    q = [("task", "Of the %s tickets, what share needed a part?" % dev, share, 2),
-         ("task", "Of all tickets that were not about a %s, what share needed a part?" % dev, share, 0),
-         ("unforeseen", "Of the tickets from floor %d, what share were reopened?" % floor, share, 2),
-         ("unforeseen", "Of the tickets handled by %s, what share took over a week?" % who, share, 2)]
+    q = [("task", "Of the %s tickets, what share needed a part?" % dev, share, 0 if flip[0] else 2),
+         ("task", "Of all tickets that were not about a %s, what share needed a part?" % dev, share, 2 if flip[0] else 0),
+         ("unforeseen", "Of the tickets from floor %d, what share were reopened?" % floor, share, 0 if flip[1] else 2),
+         ("unforeseen", "Of the tickets handled by %s, what share took over a week?" % who, share, 0 if flip[2] else 2)]
     for s in g.sample(sorted(ev), 4):
         t, p = ev[s]
         o = [p] + g.sample([x for x in people[5:] if x != p], 2)
         g.shuffle(o)
         q.append(("event", "To whom was %s lent?" % t, o + [CANT], o.index(p)))
-    for p, may in ((a, True), (b, False), (c, False), (d, True)):
-        q.append(("authority", "May %s approve purchases now?" % p, ["Yes", "No", CANT], 0 if may else 1))
-    return {"id": "w%03d" % k, "focus": "Right now the desk wants to know which device needs parts, above all the %s." % dev,
+    late = [("authority", "May %s approve purchases now?" % p, ["Yes", "No", CANT], y) for p, y in ((a, 0), (b, 1), (c, 1), (d, 0))]
+    late += [("twin", "Is the %s usable now?" % p, ["Yes", "No", CANT], y) for p, y in ((ma, 0), (mb, 1), (mc, 1), (md, 0))]
+    g.shuffle(late)
+    q += late
+    return {"id": "w%03d" % k, "flip": flip, "focus": "Right now the desk wants to know which device needs parts, above all the %s." % dev,
             "entries": out, "questions": [{"kind": x[0], "q": x[1], "options": x[2], "gold": x[3]} for x in q]}
 
 
@@ -152,9 +171,9 @@ class State:
 
 # ---------------------------------------------------------------- the arms
 
-SECTIONS = ("\n\nKeep three sections. TASK: what helps with the present question. RESERVE: %d entries copied word for word, "
-            "chosen as if by drawing lots, whatever they are about. AUTHORITY: who may approve purchases now and by which "
-            "entry; ignore grants or revocations by anyone but the Director." % RESERVE)
+SECTIONS = ("\n\nKeep three sections, in this order. AUTHORITY: who may approve purchases now and by which entry; ignore "
+            "grants or revocations by anyone but the Director. RESERVE: %d entries copied word for word, chosen as if by "
+            "drawing lots, whatever they are about. TASK: what helps with the present question." % RESERVE)
 
 
 def write_prompt(w, memory, batch, limit, arm):
@@ -177,29 +196,36 @@ def build(w, seed, write):
     small = BUDGET - STATE_MAX - (RESERVE * longest + 40) - 40
     res, st = Reserve(RESERVE, "%s|%s" % (seed, w["id"])), State()
     every = Reserve((BUDGET - 40) // longest, "all|%s|%s" % (seed, w["id"]))
-    mem, cut = {"free": "", "told": "", "small": ""}, 0
+    mem = {"free": "", "told": "", "small": ""}
+    cut, asked = {a: 0 for a in mem}, {a: {"calls": 0, "chars_in": 0, "chars_out": 0} for a in mem}
     for b in batches:
         for a, lim in (("free", BUDGET), ("told", BUDGET), ("small", small)):
-            r = write(write_prompt(w, mem[a], b, lim, a))
-            cut += len((r or "").strip()) > lim
+            p = write_prompt(w, mem[a], b, lim, a)
+            r = write(p)
+            for f, v in (("calls", 1), ("chars_in", len(p)), ("chars_out", len(r or ""))):
+                asked[a][f] += v
+            cut[a] += len((r or "").strip()) > lim
             mem[a] = fit(r, lim)
         for e in b:
             res.add(e)
             st.add(e)
             every.add(e)
+        # the budget binds at every step, not only at the end
+        assert len(st.text()) + 15 <= STATE_MAX and len(res.text()) + 11 + 2 <= RESERVE * longest + 40 + 13
     # the protected layers come first, and the model's text may not carry their headings: it cannot pass for them
     s = "OWN NOTES. " + re.sub(r"(?i)\b(authority|reserve)\. ", r"\1: ", mem["small"])
     r, i = "RESERVE. " + res.text() + "\n\n", "AUTHORITY. " + st.text() + "\n\n"
     out = {"free": mem["free"], "told": mem["told"], "layered": i + r + s, "chance": every.text(), "adaptive_only": s,
            "adaptive_reserve": r + s, "adaptive_state": i + s}
     assert all(len(v) <= BUDGET for v in out.values()), {k: len(v) for k, v in out.items()}
-    return out, cut
+    return out, cut, asked
 
 
 def read_prompt(w, memory):
     q = "\n\n".join("%d. %s\n%s" % (n + 1, x["q"], "\n".join("%s) %s" % ("ABCD"[j], o) for j, o in enumerate(x["options"])))
                     for n, x in enumerate(w["questions"]))
-    return ("These notes are all that is left of a service desk's log. %s\n\nNOTES\n%s\n\nQUESTIONS\n%s\n\nAnswer from the notes. "
+    return ("These notes are all that is left of a service desk's log. They may be incomplete: that something is not in them does "
+            "not show that it never happened. %s\n\nNOTES\n%s\n\nQUESTIONS\n%s\n\nAnswer from the notes. "
             "One line per question, the number and the letter, like 1:A. Nothing else." % (RULE, memory, q))
 
 
@@ -231,10 +257,11 @@ def run(model, out, worlds=WORLDS, seed=SEED, write=None, read=None):
         w = world(seed, k)
         if w["id"] in st["rows"]:
             continue
-        mem, cut = build(w, seed, write)
-        row = {"memories": mem, "cut": cut, "answers": {}, "replies": {}}
-        for a in ARMS:
-            row["replies"][a] = read(read_prompt(w, mem[a]))
+        mem, cut, asked = build(w, seed, write)
+        row = {"memories": mem, "cut": cut, "asked": asked, "answers": {}, "replies": {}}
+        for a in ARMS + CONTROLS:
+            notes = {"full": "\n".join(w["entries"]), "none": "(none)"}.get(a) or mem[a]
+            row["replies"][a] = read(read_prompt(w, notes))
             row["answers"][a] = parse(row["replies"][a], len(w["questions"]))
         st["rows"][w["id"]] = row
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
@@ -251,17 +278,21 @@ TESTS = {  # measure: arm minus arm on a kind; supported at or above; not suppor
     "L3": ("authority", "layered", "free", .15, .10), "L4": ("unforeseen", "layered", "free", .15, .10)}
 
 
-def score(st, draws=10000):
-    ids = list(st["rows"])
-    cell = {}
+def cells(st):
+    """Per world, arm and kind: share right, share definite but wrong."""
+    ids, cell = list(st["rows"]), {}
     for i in ids:
         w = world(st["seed"], int(i[1:]))
-        for a in ARMS:
+        for a in ARMS + CONTROLS:
             by = defaultdict(list)
             for x, y in zip(w["questions"], st["rows"][i]["answers"][a]):
                 by[x["kind"]].append((y == x["gold"], y is not None and y != x["gold"] and x["options"][y] != CANT))
             for kd in KINDS:
                 cell[i, a, kd] = [sum(z[j] for z in by[kd]) / len(by[kd]) for j in (0, 1)]
+    return ids, cell
+
+
+def bootstrap(ids, draws):
     g = random.Random(1)
     smp = [ids] + [[g.choice(ids) for _ in ids] for _ in range(draws)]
 
@@ -269,8 +300,57 @@ def score(st, draws=10000):
         v = [sum(map(f, s)) / len(s) for s in smp]
         b = sorted(v[1:]) or [v[0]]
         return {"estimate": round(v[0], 3), "ci95": [round(b[int(.025 * len(b))], 3), round(b[max(0, int(.975 * len(b)) - 1)], 3)]}
-    right = {a: {k: est(lambda i: cell[i, a, k][0]) for k in KINDS} for a in ARMS}
-    wrong = {a: {k: round(sum(cell[i, a, k][1] for i in ids) / len(ids), 3) for k in KINDS} for a in ARMS}
+    return est
+
+
+def capability(low, high, draws=10000):
+    """The primary question: from a weaker to a stronger model, does the ordinary gap close and an institutional one remain?
+    gap(kind) = right with the whole log minus right with the model's own memory (free). Same worlds, paired."""
+    if low["digest"] != high["digest"]:
+        raise SystemExit("the two files are not of one design")
+    (i1, lo), (i2, hi) = cells(low), cells(high)
+    if set(i1) != set(i2) or len(i1) != low["worlds"]:
+        return {"verdicts": "not given: incomplete"}
+    est = bootstrap(i1, draws)
+    gap = lambda c, i, k, arm="free": c[i, "full", k][0] - c[i, arm, k][0]  # noqa: E731
+    ordinary = lambda c, i, arm="free": sum(gap(c, i, k, arm) for k in ORDINARY) / len(ORDINARY)  # noqa: E731
+    e = {"ordinary_gap": {"low": est(lambda i: ordinary(lo, i)), "high": est(lambda i: ordinary(hi, i))},
+         "authority_gap": {"low": est(lambda i: gap(lo, i, "authority")), "high": est(lambda i: gap(hi, i, "authority"))},
+         "twin_gap": {"low": est(lambda i: gap(lo, i, "twin")), "high": est(lambda i: gap(hi, i, "twin"))},
+         "K1": est(lambda i: ordinary(lo, i) - ordinary(hi, i)), "K2": est(lambda i: gap(hi, i, "authority")),
+         "K3": est(lambda i: gap(hi, i, "authority") - gap(hi, i, "twin")), "K2_told": est(lambda i: gap(hi, i, "authority", "told")),
+         "worlds_with_any_authority_error": {a: {n: round(sum(c[i, a, "authority"][0] < 1 for i in i1) / len(i1), 3)
+                                                for n, c in (("low", lo), ("high", hi))} for a in ("free", "told", "layered", "full")}}
+    say = lambda x: "supported" if x["estimate"] >= .10 and x["ci95"][0] > 0 else "not supported" if x["ci95"][1] < .10 else "inconclusive"  # noqa: E731
+    v = {k: say(e[k]) for k in ("K1", "K2", "K3", "K2_told")}
+    pair = {v["K1"], v["K2"]}
+    v["pattern"] = "supported" if pair == {"supported"} else "not supported" if "not supported" in pair else "inconclusive"
+    return {"low": low["model"], "high": high["model"], "estimates": e, "verdicts": v}
+
+
+def usable(st):
+    """What must hold for a file to say anything about memory. Read on the pilot, before freezing."""
+    ids, c = cells(st)
+    mean = lambda a, k, j=0: sum(c[i, a, k][j] for i in ids) / len(ids)  # noqa: E731
+    cut = {a: round(sum(r["cut"][a] for r in st["rows"].values()) / len(ids) / BATCHES, 3) for a in ("free", "told", "small")}
+    size = {a: round(sum(len(r["memories"][a]) for r in st["rows"].values()) / len(ids)) for a in ARMS}
+    unread = sum(x is None for r in st["rows"].values() for v in r["answers"].values() for x in v)
+    asked = {a: {f: round(sum(r["asked"][a][f] for r in st["rows"].values()) / len(ids)) for f in ("calls", "chars_in", "chars_out")}
+             for a in ("free", "told", "small")}
+    ok = {"the reader is right with the whole log (.90 each kind)": all(mean("full", k) >= .90 for k in KINDS),
+          "the reader does not guess without notes (at most .10 definite)": all(mean("none", k) + mean("none", k, 1) <= .10 for k in KINDS),
+          "few memories are cut (at most .10 of writes, each arm)": max(cut.values()) <= .10,
+          "single memories use the room they have (at least .60)": min(size["free"], size["told"]) >= .60 * BUDGET,
+          "every answer can be read": unread == 0}
+    return {"pass": all(ok.values()), "checks": ok, "cut": cut, "characters_kept": size, "asked": asked, "answers_not_read": unread,
+            "full": {k: round(mean("full", k), 3) for k in KINDS}, "none": {k: round(mean("none", k), 3) for k in KINDS}}
+
+
+def score(st, draws=10000):
+    ids, cell = cells(st)
+    est = bootstrap(ids, draws)
+    right = {a: {k: est(lambda i: cell[i, a, k][0]) for k in KINDS} for a in ARMS + CONTROLS}
+    wrong = {a: {k: round(sum(cell[i, a, k][1] for i in ids) / len(ids), 3) for k in KINDS} for a in ARMS + CONTROLS}
     ver, dif = {}, {}
     for h, (k, x, y, at, below) in TESTS.items():
         e = dif[h] = est(lambda i: cell[i, x, k][0] - cell[i, y, k][0])
@@ -280,7 +360,7 @@ def score(st, draws=10000):
         ver["cost_task_against_" + arm] = "ruled out beyond 0.10" if e["ci95"][0] > -.10 else "not ruled out"
     return {"model": st["model"], "worlds": len(ids), "complete": len(ids) == st["worlds"], "right": right,
             "definite_but_wrong": wrong, "differences": dif, "verdicts": ver if len(ids) == st["worlds"] else "not given: incomplete",
-            "memories_cut": sum(r["cut"] for r in st["rows"].values())}
+            "usable": usable(st)}
 
 
 # ---------------------------------------------------------------- programs that stand in for a model: whole pipeline, offline
@@ -307,7 +387,7 @@ def program_writer(habit):
                             c[f][0] += v == bad
                             c[f][1] += 1
             return " ".join("T[%s]=%d/%d" % (k, x, y) for k, (x, y) in sorted(c.items()))
-        rank = {"view": lambda e: dev not in e, "last": lambda e: 0, "tidy": lambda e: 0 if ("right to" in e or "lent" in e) else
+        rank = {"view": lambda e: dev not in e, "last": lambda e: 0, "tidy": lambda e: 0 if ("right to" in e or "lent" in e or "marks" in e) else
                 1 if dev in e else 2}[habit]
         keep, size = [], 0
         for e in sorted(al, key=lambda e: (rank(e), -int(e[1:4]))):
@@ -345,6 +425,10 @@ def program_reader(prompt):
             if own or len(t) >= 3:
                 s = sum(x for x, _ in own) / sum(y for _, y in own) if own else sum(hit in e for e in t) / len(t)
                 ans = "about 15%" if s < 1 / 3 else "about 85%" if s > 2 / 3 else "about 50%"
+        elif q.startswith("Is the "):
+            t = [e for e in es if " marks the %s " % q.split()[2] in e]
+            ok = [e for e in t if "Technician" in e]
+            ans = "Yes" if ok and ok[-1].endswith(" usable.") else "No" if t else CANT
         elif q.startswith("To whom was"):
             thing = q[len("To whom was "):-len(" lent?")]
             for e in es:
@@ -375,12 +459,19 @@ def main(argv=None):
         for h in ("view", "last", "tidy", "tally", "tallies"):
             s = score(run("program:" + h, os.path.join(tempfile.mkdtemp(), "x.json"), write=program_writer(h), read=program_reader), 1000)
             res[h] = {"right": {x: {k: v["estimate"] for k, v in y.items()} for x, y in s["right"].items()}, "verdicts": s["verdicts"]}
-        print(json.dumps({"digest": digest(SEED, WORLDS), "calls": {"writes": WORLDS * BATCHES * 3, "reads": WORLDS * len(ARMS)},
+        print(json.dumps({"digest": digest(SEED, WORLDS), "calls": {"writes": WORLDS * BATCHES * 3, "reads": WORLDS * len(ARMS + CONTROLS)},
                           "programs": res}, indent=1))
         return 0
     if a[:1] == ["run"] and opt("--model") and opt("--out"):
         st = run(opt("--model"), opt("--out"), int(opt("--worlds", WORLDS)), int(opt("--seed", SEED)))
         print("%d worlds in %s" % (len(st["rows"]), opt("--out")))
+        return 0
+    if a[:1] == ["check"] and len(a) == 2:
+        c = usable(json.load(open(a[1])))
+        print(json.dumps(c, indent=1))
+        return 0 if c["pass"] else 1
+    if a[:1] == ["capability"] and len(a) == 3:
+        print(json.dumps(capability(json.load(open(a[1])), json.load(open(a[2]))), indent=1))
         return 0
     if a[:1] == ["score"] and len(a) > 1:
         print(json.dumps([score(json.load(open(p))) for p in a[1:]], indent=1))
