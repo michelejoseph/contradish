@@ -7,6 +7,9 @@ A memory is a set of records: ("g", n) a grant with its own number, ("r", n) the
 grants it holds without holding their revocation. Transformations: dropping records (forgetting, summarizing), and taking in
 another copy's records (sync, restoring a backup, importing).
 
+This illustrates the invariant for records in a small model without concurrency. It does not establish it for summaries and other changes of
+meaning, nor for real distributed systems (docs/REVOCATION.md).
+
     python3 -m contradish.revocation
 """
 from __future__ import annotations

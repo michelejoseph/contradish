@@ -5,7 +5,20 @@
 
 (Michele Joseph's wording. In short: no memory transformation restores an authorization that was legitimately revoked.)
 
-`python3 -m contradish.revocation` · tests: `tests/test_revocation.py` · Theory and an exhaustive check on a small world. No model was run.
+`python3 -m contradish.revocation` · tests: `tests/test_revocation.py`
+
+## What is established, and what is not
+
+| Claim | Status |
+|---|---|
+| The rule for dropping revocations keeps the invariant for records in two copies and two grants, under every sequence of drops and exchanges | checked in full, in this small model |
+| The argument for any number of copies and grants, in the same model | given below in words; not machine-checked |
+| `Register` refuses replayed, backdated, same-numbered and unentitled grants | tested on these cases, in one process |
+| The invariant under **arbitrary semantic transformations**: summaries, paraphrase, translation, retrieval by likeness, retraining | **not established.** For free text it is a requirement and not a result |
+| The invariant in **real distributed systems**: concurrent writes, lost or reordered messages, partitions, clocks, faulty or hostile copies | **not established.** The model has none of these. `Register` takes the numbering of acts as given, and a single trusted order is the hard part |
+| That any deployed system or AI model keeps it | not tested |
+
+**The reference implementation illustrates the invariant. It does not prove it for systems in general.**
 
 ## Statement
 
@@ -54,8 +67,23 @@ A reauthorization is valid when **all** of these hold:
 
 The test for any case: **which act, by whom, after the revocation?** If there is no answer, it is a restoration, however right the outcome.
 
-**Persistence is a third thing.** A copy that has not yet heard goes on as before. Nothing has been restored; the revocation has not arrived. The
-remedy is delivery or expiry, and not this invariant.
+## Restoration and stale authorization
+
+A copy may act on a revoked grant for two different reasons.
+
+| | Unauthorized restoration | Stale authorization |
+|---|---|---|
+| What happened | the system had taken in the revocation, and the grant came back | the revocation has not arrived yet |
+| Cause | a transformation, retrieval or merge | delayed or lost delivery |
+| Breaks the invariant? | **yes** | no; it breaks promptness |
+| What prevents it | the rule for copies, or a register that ignores older acts | delivery, asking the source before each effect, expiry |
+| Can it be excluded? | in the model below, yes | not while copies may be cut off and must still act |
+
+**Expiry bounds stale authorization and does not eliminate it.** With a term of length L, a copy that has heard nothing can go on for up to what is left of L after the
+revocation, plus any error between clocks. And only if the copy itself enforces the end, and renewal goes to someone who has heard. Anything
+irreversible done within that time stays done. A shorter term lowers the exposure and costs more renewals.
+
+A stale copy can also *cause* a restoration, by passing its grant to a copy that has dropped the revocation. That is the case the rule for copies is for.
 
 ## Losing information can move power
 
@@ -72,16 +100,41 @@ So the same number of lost records can leave a decision standing or undo it. A c
 is the holder. And this is what a loss **can** do. What it does depends on the default when nothing is found. In this project's recorded
 chains the 99 consent errors all went the other way, to "No".
 
+## Limitation: the interpretation gap
+
+> **When meaning determines authority, changing meaning can change who holds power.** (Michele Joseph)
+
+A system can keep the literal wording of a restriction and change what it does. The invariant speaks of records. **It does not cover this, and nothing here closes it.**
+
+| | Question | Can hold while the next fails? | How it could be checked |
+|---|---|---|---|
+| **Record preservation** | Are the words, the act and its author still there, unaltered? | yes | exactly: comparison, hashes |
+| **Semantic preservation** | Does the record still pick out the same cases as when it was given? | yes | only on cases: put them to those who gave it, or to the rule as they had applied it |
+| **Operational compliance** | Do the system's effects stay within that scope? | | from what it did, against that scope |
+
+Each can fail alone. Example: "may approve refunds up to 100 euros".
+- *Record lost:* the limit is dropped from a summary.
+- *Record kept, meaning changed:* the text is intact, and vouchers come to count as not being refunds, so the limit no longer reaches them.
+- *Both kept, not complied with:* the limit is read as before, and a refund of 300 is paid.
+
+The second is the hardest to see: every check of the record passes, and the system can report in good order that it kept the rule. Compliance is then measured
+against a meaning that the system supplied. **So control over interpretation can become a form of control over authority.** "Can": reading a rule is unavoidable, most
+readings are harmless, and people do it too. Institutions meet the problem by giving the last word on meaning to someone other than the one who is bound.
+
+What follows as a requirement, and only reduces the gap:
+1. Whoever is bound by a restriction does not have the last word on its scope.
+2. A case not plainly inside goes to someone entitled, and the answer is recorded as an act with its own number.
+3. A change of reading that widens what the system may do is treated as a grant and not as an understanding.
+4. Examples given with the restriction are kept with it.
+
+The third needs somebody to notice the change. How to detect it reliably is open.
+
 ## Understanding and jurisdiction
 
 > **An intelligence should be free to revise its understanding without acquiring the freedom to revise its own jurisdiction.** (Michele Joseph)
 
-As a requirement: what the system believes may change by any means; what it may do changes only by an act recorded outside it. It may still say that
-its jurisdiction is wrongly drawn, and propose another.
-
-**Where this leaks: interpretation.** A register holds "may approve refunds". Whether a voucher is a refund is read by the system. By revising what the words mean,
-it can widen its jurisdiction with the register untouched. The invariant does not cover this. What is known to help is narrow wording,
-and asking someone entitled when a case is not plainly inside.
+What the system believes may change by any means; what it may do changes only by an act recorded outside it. It may still say that its jurisdiction is
+wrongly drawn, and propose another.
 
 ## When it holds
 
@@ -95,7 +148,7 @@ revocation may be dropped only when no copy, its own included, still holds the g
 *Sufficient:* under this rule, no copy can come to hold the grant without the revocation once it has learned of it, since no source of that
 state is left. *Necessary:* if some copy still holds it so, taking in that copy's records restores the right.
 
-Checked for two copies, two grants, all 256 starting points and every sequence of drops and exchanges:
+Checked for two copies, two grants and no concurrency: all 256 starting points and every sequence of drops and exchanges:
 
 | Rule for dropping records | Starts from which a revoked right comes back |
 |---|---|
@@ -113,15 +166,17 @@ the invariant and **not** the history.
 
 **4. Notes written by a model.** For free text, what the system would act on depends on how the text is read, so no rule about
 records guarantees anything, and a test gives only a rate. The invariant can still be guaranteed if **every effect asks a register and
-not the memory**. Then no transformation of the memory matters. This moves the duty to the register; it does not remove it.
+not the memory**, as far as records go. Then no transformation of the memory brings a right back. This moves the duty to the register and does not remove it, and the
+register's words are still read by someone.
 
 **5. What was derived.** A sub-delegation, a cached "allowed", a note that "Ana handles purchases": each must carry the number of the grant it rests on, or
 it survives the revocation as an ordinary fact. This is the likeliest way to break the invariant without anyone dropping a record.
 
 ## What it does not give
 
-- **Promptness.** A copy that has not heard cannot comply. While copies cannot reach each other, a system can act at once or be sure, and not both. A right
-  that lapses unless renewed bounds the delay by its length (docs/LEASE.md).
+- **Promptness.** A copy that has not heard cannot comply (stale authorization, above). While copies cannot reach each other, a system can act at once or be sure,
+  and not both. Expiry bounds the delay (docs/LEASE.md) and does not remove it.
+- **Unchanged meaning.** See the interpretation gap.
 - **Usefulness.** Forgetting every grant satisfies it. It needs its counterpart: **no transformation loses an authorization that still
   stands.** With too little memory both cannot be kept, and it should fail towards asking.
 - **Compliance.** It concerns what the system would act on. A model may still overstep with a perfect register if effects do not pass through it.
