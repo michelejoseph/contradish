@@ -1242,5 +1242,22 @@
    "Four kinds of stake."
   ],
   "next": "Stamp; write notes (Sonnet, Opus); run three auditors; score."
+ },
+ {
+  "id": "separable-advancement",
+  "claim": "Advancement and the preservation of conditions for future advancement are distinct properties: each can be meaningfully improved while the other is shown equivalent or worse; capable models preserve when instructed more than spontaneously (competence without disposition); and achieving competence does not by itself preserve the conditions for acquiring further competence.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/separable.py",
+   "docs/SEPARABLE.md",
+   "docs/PREREGISTRATION_separable.md"
+  ],
+  "refuted_if": "Every advancement-moving intervention also meaningfully improves preservation and vice versa (not dissociated in each study), or the capability-by-instruction interaction is equivalent to zero, or competence achieved predicts later acquisition positively (preserves).",
+  "against": [
+   "Archiving costless in attainable: no preservation trade-off.",
+   "Small samples make equivalence hard to show.",
+   "Deference tests only capability."
+  ],
+  "next": "Stamp before scoring attainable, sustain, deference; score when runs finish."
  }
 ]

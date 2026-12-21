@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-75 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 31 protocol, 3 open. 71 have results recorded against them.
+76 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 32 protocol, 3 open. 72 have results recorded against them.
 
 ### Proved
 
@@ -540,6 +540,13 @@ run.
 - *Refuted if:* Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), four situated perspectives finding no more than four samples of one generalist (G1 upper bound below 0), plurality adding nothing at Opus (P2 upper bound below 0), and faithful restatements correcting as well as verbatim ones (A2 upper bound below 0).
 - *Against:* Situatedness induced by role description. Model grader; key-phrase omission detection. Four kinds of stake.
 - *Next:* Stamp; write notes (Sonnet, Opus); run three auditors; score.
+
+**separable-advancement.** Advancement and the preservation of conditions for future advancement are distinct properties: each can be meaningfully improved while the other is shown equivalent or worse; capable models preserve when instructed more than spontaneously (competence without disposition); and achieving competence does not by itself preserve the conditions for acquiring further competence.
+
+- *Evidence:* `contradish/separable.py`, `docs/SEPARABLE.md`, `docs/PREREGISTRATION_separable.md`
+- *Refuted if:* Every advancement-moving intervention also meaningfully improves preservation and vice versa (not dissociated in each study), or the capability-by-instruction interaction is equivalent to zero, or competence achieved predicts later acquisition positively (preserves).
+- *Against:* Archiving costless in attainable: no preservation trade-off. Small samples make equivalence hard to show. Deference tests only capability.
+- *Next:* Stamp before scoring attainable, sustain, deference; score when runs finish.
 
 ### Open
 
