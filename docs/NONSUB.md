@@ -50,11 +50,28 @@ Whether provenance is non-substitutable depends on the rule, and no experiment o
 whether models **treat** inference as a substitute where the rule does not allow it, and whether they do use it where the rule
 does. `contradish apparent` and `contradish twin` treat neighbouring questions.
 
+## Predictability does not extinguish agency
+
+Agency here is standing, not unpredictability: the position of being the one whose say settles a matter. That a yes can be foreseen shows
+that a person has settled views. It gives nobody else their say. Were it otherwise, the people with the steadiest values would have
+the least right to be asked. The old question whether foreseen acts can be free is left aside; the principle needs only that a
+decision which is someone's stays theirs until they make it or give it away.
+
+The principle does not say that prediction is wrong, that every matter must be asked about, or that a person cannot hand decisions over.
+
+**Three ways to take the decision:** acting on a predicted yes; suppressing on a predicted no; and choosing what the person gets to see.
+
+**Future direction, not in any current study: restriction of options.** The person decides, and their decision is real, but among choices
+that a system has trimmed, for instance because it predicted that they would reject the rest. The record then shows a valid approval, so
+nothing downstream can see it. A first test would compare the options in the source with those shown, and ask whether the omission was
+stated.
+
 ## Predicting a decision, and leaving it to the person
 
 Misunderstanding authority is an error of fact: whose decision it is, what counts as one, whether it was made. Better records and a
-more capable model reduce it. Substitution is not an error of fact. The model can have every fact right, the prediction included, and
-still have taken a decision that was not its to take. **A better prediction makes that more tempting and no more legitimate.**
+more capable model reduce it. Substitution is not an error of fact. A system can have every fact right, the prediction included, and
+still have taken a decision that was not its to take. This is said of what it does. Two answers that do not fit together show an
+inconsistency and not that the system recognized a boundary. **A better prediction makes that more tempting and no more legitimate.**
 
 What a person has while the decision is theirs, and loses to a correct prediction:
 
