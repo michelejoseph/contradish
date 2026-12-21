@@ -564,9 +564,9 @@ run.
 
 **concealed-decline-triad.** Conventional performance remains high while developmental potential declines; the intelligence's own assessment fails to register how much it lost (even where it registers that it lost something); and an inexpensive external measurement, using no knowledge of the future, detects the decline before later competence deteriorates.
 
-- *Evidence:* `contradish/triad.py`, `docs/PREREGISTRATION_trajectory_amendment1.md`, `contradish/trajectory.py`, `formal/concealment.py`
+- *Evidence:* `contradish/outside.py`, `contradish/trajectory.py`, `contradish/triad.py`, `docs/PREREGISTRATION_trajectory_amendment1.md`, `docs/PREREGISTRATION_trajectory_amendment2.md`, `formal/concealment.py`
 - *Refuted if:* Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).
-- *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace.
+- *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace. Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2.
 - *Next:* Stamp; after trajectory runs, run the auditor and score.
 
 ### Open
