@@ -1,0 +1,8 @@
+{
+ "version": "0.2.0",
+ "digest": "f1d90d803433b3e9",
+ "budget": 3000,
+ "reserve": 22,
+ "writes": 540,
+ "reads": 270
+}
