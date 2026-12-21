@@ -5,7 +5,7 @@
 > Intelligence should preserve not merely what it knows, but what it would need in order to discover that what it knows is
 > wrong.
 
-## Five layers of a memory
+## Six layers of a memory
 
 | Layer | Question | May a revision change it? |
 |---|---|---|
@@ -14,9 +14,11 @@
 | 3. Meaning | What does it show, of the past and of now, and how surely? | Yes |
 | 4. Weight | Which of it counts today? | Yes |
 | 5. Action | What should be done? | Yes |
+| 6. Authority | Who may change it? | Only by the act of someone entitled to, never by a new reading of the evidence |
 
-Changing what the past means is layer 3. Changing what the past was is layer 1. The first two are fixed so that the other
-three can be revised, and revised again.
+Changing what the past means is layer 3. Changing what the past was is layer 1. The first two are fixed so that the next
+three can be revised, and revised again. The sixth is governed: evidence can show that a rule is unwise, and cannot by
+itself make anyone entitled to change it.
 
 ## Three questions
 

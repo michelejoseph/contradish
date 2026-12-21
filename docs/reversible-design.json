@@ -1,10 +1,10 @@
 {
- "version": "1.1.0",
- "digest": "2181c2f236796982",
+ "version": "1.2.0",
+ "digest": "4a1b49b7fe8270c4",
  "calls": {
-  "direct answers": 1584,
+  "direct answers": 1728,
   "memories written": 216,
-  "reads by the fixed reader": 2064,
-  "total": 3864
+  "reads by the fixed reader": 2280,
+  "total": 4224
  }
 }

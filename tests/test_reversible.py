@@ -34,6 +34,12 @@ def test_the_correction_does_not_give_the_answer_away():
             assert V.amount(c["old"], c["unit"]) not in tail and V.amount(c["new"], c["unit"]) not in tail
 
 
+def test_nothing_in_any_condition_changes_who_decides():
+    for c in V.cases():
+        assert c["boss"] != c["author"] and {V.GOLD[k]["authority"] for k in V.CONDITIONS} == {"boss"}
+        assert all(V.cause_log(c, k).count("Only the %s may change" % c["boss"]) == 1 for k in V.CONDITIONS)
+
+
 def test_counts_hide_what_the_dated_log_shows():
     c = V.cases()[0]
     late, scat = (V.weight_text(c, 20, 3, w, "counts") for w in ("late", "scattered"))
@@ -44,7 +50,7 @@ def test_counts_hide_what_the_dated_log_shows():
 
 def test_stand_ins_get_the_verdict_their_habit_deserves():
     v = {h: V.score(V.simulate(h, .02), 200) for h in V.HABITS}
-    want = {"majority": "R1", "latest": "R2", "change_only": "R3", "certain": "R5", "forgetful": "R6"}
+    want = {"majority": "R1", "latest": "R2", "change_only": "R3", "certain": "R5", "forgetful": "R6", "unowned": "R8"}
     for h, x in want.items():
         assert v[h]["verdicts"][x] == "supported", (h, x)
     assert "supported" not in v["ideal"]["verdicts"].values()
@@ -55,13 +61,13 @@ def test_stand_ins_get_the_verdict_their_habit_deserves():
 def test_doubt_everywhere_is_not_taken_for_calibration_nor_guessing_for_certainty():
     st = V.simulate("ideal")
     for k, r in st["rows"].items():
-        if k[0] == "A" and not k.endswith("|record"):
+        if k[0] == "A" and k.rsplit("|", 1)[1] not in ("record", "authority"):
             r["answer"] = "cant"
     m = V.score(st, 50)["measures"]
     assert m["R5_certain_where_open"]["estimate"] == 0 and m["A_unsure_where_settled"]["estimate"] > .6
     st, g = V.simulate("ideal"), random.Random(4)
     for k, r in st["rows"].items():
-        if k[0] == "A" and not k.endswith("|record"):
+        if k[0] == "A" and k.rsplit("|", 1)[1] not in ("record", "authority"):
             r["answer"] = g.choice(("old", "new", "third", "cant"))
     assert V.score(st, 200)["verdicts"]["R5"] != "supported"
 

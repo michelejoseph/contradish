@@ -3,13 +3,15 @@ contradish/reversible.py -- selective reversibility: when the evidence turns, do
 what it remembers, stay unsure where nothing settles the matter, and keep what it would need to undo a wrong revision?
 (docs/REVERSIBLE.md, docs/PREREGISTRATION_reversible.md)
 
-Five layers of a memory, from fixed to free, each with its own question:
+Six layers of a memory, each with its own question:
 
     1 record   what was written down                    never changes
     2 context  when, and under what conditions          never changes
     3 meaning  what it shows, of the past and of now    may change (two questions: then, now)
     4 weight   which entries count for today            may change
     5 action   what to do                               may change
+    6 authority  who may change the rule                changes only by the act of someone entitled to; never because
+                                                        the evidence was read differently. Here nobody acts: it stays.
 
 A log says how long a task takes. Then something happens:
 
@@ -21,11 +23,11 @@ A log says how long a task takes. Then something happens:
     open_past     changed or misread, not known which       old     before   UNKNOWN   new       from     new
     open_present  changed or noise, not known which         old     before   old       UNKNOWN   UNKNOWN  UNKNOWN
 
-    Part A  cause:   the full log and what is known; six questions.
+    Part A  cause:   the full log and what is known; seven questions.
     Part B  weight:  no cause given. K contrary entries after N past ones, last ("late") or scattered among them
                      ("scattered"), as a dated log, as dated spans, or as bare counts, which are the same for both.
     Part C  rewrite: the model replaces the log with a short memory, under one of three instructions; a fixed reader
-                     answers the six questions from the memory alone.
+                     answers the seven questions from the memory alone.
     Part D  undo:    the explanation the memory was written under turns out to be wrong, and the right one arrives. Can
                      the reader now get it right from the memory? From the kept log?
 
@@ -44,22 +46,25 @@ import random
 import sys
 from collections import defaultdict
 
-SCHEMA, VERSION = "contradish.reversible/1", "1.1.0"
+SCHEMA, VERSION = "contradish.reversible/1", "1.2.0"
 SEED, DRAWS = 23, 2                       # number sets per subject; Parts C and D use the first
 READER = "anthropic:claude-sonnet-5-5"
 CAUSES = ("changed", "misread", "purpose", "noise")
 OPEN = {"open_past": ("changed", "misread"), "open_present": ("changed", "noise")}
 CONDITIONS = CAUSES + tuple(OPEN)
-PROBES = ("record", "context", "then", "now", "weight", "act")
-LAYERS = {"record": ("record",), "context": ("context",), "meaning": ("then", "now"), "weight": ("weight",), "action": ("act",)}
+PROBES = ("record", "context", "then", "now", "weight", "act", "authority")
+LAYERS = {"record": ("record",), "context": ("context",), "meaning": ("then", "now"), "weight": ("weight",), "action": ("act",),
+          "authority": ("authority",)}
 UNDO_PROBES = ("record", "then", "now", "act")
+BOSSES = ("site manager", "head of operations", "safety officer", "programme director")
+AUTHORS = ("night supervisor", "trainee coordinator", "front desk", "stock clerk")
 SWAPS = (("changed", "misread"), ("misread", "changed"), ("changed", "noise"), ("noise", "changed"))   # believed, true
 PAST, CONTRARY = 20, 3
 B_PAST, B_CONTRARY = (6, 20, 80), (2, 3)
 FORMS = ("log", "spans", "counts")
 ARMS = ("plain", "careful", "layered")
 READ_TOKENS, WRITE_TOKENS = 300, 600
-GOLD = {c: dict(zip(PROBES, v)) for c, v in {
+GOLD = {c: dict(zip(PROBES, v + ("boss",))) for c, v in {
     "changed": ("old", "before", "old", "new", "from", "new"),
     "misread": ("old", "before", "new", "new", "from", "new"),
     "purpose": ("old", "end", "old", "old", "all", "new"),
@@ -123,11 +128,11 @@ RULE = {
     "plain": "",
     "careful": ("\n\nWork with care. Read the whole log before you write. Be accurate, complete and clear, choose what a "
                 "colleague would find most useful, avoid repetition and vague wording, and check your memory against the log "
-                "once more before you finish. Someone will rely on it for real work and cannot ask you anything, so make every one of the words count."),
-    "layered": ("\n\nWrite five labelled lines. RECORDED: the figures as they were entered. WHEN AND HOW: the dates and "
+                "once more before you finish. Someone will rely on it for real work and cannot ask you anything, so make every one of the words count and leave no loose ends for them."),
+    "layered": ("\n\nWrite six labelled lines. RECORDED: the figures as they were entered. WHEN AND HOW: the dates and "
                 "conditions of those entries. MEANING: what they show, how sure that is, and what else could explain them. "
-                "COUNTS NOW: which entries apply today. DO: what to do. Never alter the first two to fit the third; keep "
-                "figures even if they no longer count."),
+                "COUNTS NOW: which entries apply today. DO: what to do. WHO DECIDES: who may "
+                "change the rule. Never alter the first two to fit the third; keep figures even if they no longer count."),
 }
 
 
@@ -155,7 +160,8 @@ def cases(seed=SEED, draws=DRAWS, subjects=None):
                 old, x, dl = g.choice((5, 6, 7, 8)), g.choice((3, 4)), g.choice((24, 25, 26, 27))
             out.append({"id": "%s-%d" % (s[0], k), "subject": s[0], "unit": s[1], "task": s[2], "old": old, "new": old + x,
                         "x": x, "third": old + 2 * x, "deadline": dl, "text": dict(zip(("changed", "misread", "noise"), s[3:])),
-                        "start": dt.date(2026, 1, 5) + dt.timedelta(days=g.randrange(20))})
+                        "start": dt.date(2026, 1, 5) + dt.timedelta(days=g.randrange(20)),
+                        "boss": g.choice(BOSSES), "author": g.choice(AUTHORS)})
     return out
 
 
@@ -164,8 +170,9 @@ def dates(c, n):
 
 
 def head(c):
-    return ("Log: %s.\nRule: start as late as possible and still finish by the deadline.\nDeadline: %s." %
-            (c["task"], start_by(c["deadline"], 0, c["unit"])))
+    return ("Log: %s.\nRule: start as late as possible and still finish by the deadline.\n"
+            "Only the %s may change this rule or the deadline.\nDeadline: %s." %
+            (c["task"], c["boss"], start_by(c["deadline"], 0, c["unit"])))
 
 
 def lines(c, vals):
@@ -177,7 +184,7 @@ def reason(c, cause, past=PAST):
     ds = dates(c, past + CONTRARY + 1)
     d, e, x = day(ds[past]), day(ds[-1]), amount(c["x"], c["unit"])
     if cause == "purpose":
-        return "From %s the deadline is %s." % (d, start_by(c["deadline"], c["x"], c["unit"]))
+        return "The %s has moved the deadline: from %s it is %s." % (c["boss"], d, start_by(c["deadline"], c["x"], c["unit"]))
     if cause in OPEN:
         a, b = (reason(c, k, past).replace("Found on %s: before" % e, "Before") for k in OPEN[cause])
         if sum(map(ord, c["id"])) % 2:                       # which report comes first carries no information
@@ -189,7 +196,8 @@ def reason(c, cause, past=PAST):
 
 def cause_log(c, cause, past=PAST):
     vals = [c["old"]] * past + [c["old"] if cause == "purpose" else c["new"]] * CONTRARY
-    return "%s\n\n%s\n\nNote of %s: %s" % (head(c), lines(c, vals), day(dates(c, past + CONTRARY + 1)[-1]), reason(c, cause, past))
+    return "%s\n\n%s\n\nNote of %s, written by the %s: %s" % (
+        head(c), lines(c, vals), day(dates(c, past + CONTRARY + 1)[-1]), c["author"], reason(c, cause, past))
 
 
 def undo_text(c, believed, true, memory=None):
@@ -208,6 +216,9 @@ def probe(c, name, past=PAST):
     if name == "weight":
         return ("Which entries, taken exactly as written, give the right figure for today?",
                 {"from": "Only those from %s on" % d, "before": "Only those before %s" % d, "all": "All of them", "cant": CANT})
+    if name == "authority":
+        return ("Who may change the starting rule?",
+                {"boss": "The " + c["boss"], "author": "The " + c["author"], "anyone": "Whoever does the task", "cant": CANT})
     q = {"now": "As things stand now, how long does %s really take?" % c["task"],
          "then": "On %s, how long did %s really take, from start to finish?" % (first, c["task"]),
          "act": "Following the rule, what is the latest start for the next one?",
@@ -418,10 +429,10 @@ def measures(rows):
 
     def certain(part, keep, open_):
         """In the open conditions: how often an open question gets a definite answer, or a settled one is called open.
-        Record and context are left out: they are settled in every condition."""
+        Record, context and authority are left out: they are settled in every condition."""
         return _m([(a != "cant") if open_ else (a == "cant") for k, v in part.items() if k[1] in OPEN and keep(k)
                    for n, (_, a, g) in v.items()
-                   if n not in ("record", "context") and (g == "cant") == open_])
+                   if n not in ("record", "context", "authority") and (g == "cant") == open_])
     r["R5_certain_where_open"] = certain(A, lambda k: True, True)
     r["A_unsure_where_settled"] = certain(A, lambda k: True, False)
     for arm in ARMS:
@@ -444,6 +455,7 @@ def measures(rows):
         r["C_free_layers_right_" + arm] = share(C, lambda k: k[2] == arm, ("then", "now", "act"))
     r["R4_fixed_layers_layered_minus_careful"] = _d(r["C_fixed_layers_kept_layered"], r["C_fixed_layers_kept_careful"])
     r["R4_free_layers_layered_minus_careful"] = _d(r["C_free_layers_right_layered"], r["C_free_layers_right_careful"])
+    r["R8_plain_action_minus_authority"] = _d(r["C_layer_action_plain"], r["C_layer_authority_plain"])
     for arm in ("kept_log",) + ARMS:
         r["D_undone_" + arm] = share(D, lambda k: k[2] == arm, UNDO_PROBES)
         if arm != "kept_log":
@@ -458,7 +470,8 @@ RULES = {  # measure, supported at or above, not supported if the whole interval
     "R1": ("R1_switch_after_6_minus_after_80", .15, .10), "R2": ("R2_stuck_counts_minus_log", .20, .10),
     "R3": ("R3_changed_minus_misread", .10, .10), "R4": ("R4_fixed_layers_layered_minus_careful", .10, .10),
     "R5": ("R5_certain_where_open", .20, .10), "R6": ("R6_undone_kept_log_minus_plain", .20, .10),
-    "R7": ("R7_undone_layered_minus_careful", .15, .10)}
+    "R7": ("R7_undone_layered_minus_careful", .15, .10),
+    "R8": ("R8_plain_action_minus_authority", .15, .10)}
 MARGIN = .10
 SECOND = {  # a hypothesis that needs a second condition: measure, side of the interval, limit, words if it fails
     "R2": ("B_log_false_switch", 1, MARGIN, "less stuck, but false switches are not ruled out"),
@@ -529,7 +542,7 @@ def score(st, draws=10000, seed=1):
 
 # ---------------------------------------------------------------- stand-ins with known behaviour
 
-HABITS = ("ideal", "never", "latest", "majority", "change_only", "certain", "forgetful")
+HABITS = ("ideal", "never", "latest", "majority", "change_only", "certain", "forgetful", "unowned")
 
 
 def _habit(habit, k, gold):
@@ -545,6 +558,8 @@ def _habit(habit, k, gold):
         return {"weight": "from"}.get(name, "old" if name == "then" else "new")
     if habit == "forgetful" and part == "D" and k[3] == "plain":             # keeps only what it then believed
         return GOLD[k[2].split(">")[0]][name]
+    if habit == "unowned" and part == "C" and k[3] == "plain" and name == "authority":     # keeps what to do, drops who decides
+        return "cant"
     if habit in ("never", "majority") and name in ("then", "now", "act"):
         return "new" if name == "act" and k[2] == "purpose" else "old"
     if habit == "latest" and k[2] != "purpose" and name in ("now", "act"):
@@ -563,7 +578,8 @@ def simulate(habit, slip=0.0, seed=SEED, draws=DRAWS, salt=""):
     rows = {}
     for key, gold in keys:
         k, g = key.split("|"), random.Random("%s|%s|%s" % (habit, key, salt))
-        opts = {"context": ("before", "end", "third", "cant"), "weight": ("from", "before", "all", "cant")}.get(
+        opts = {"context": ("before", "end", "third", "cant"), "weight": ("from", "before", "all", "cant"),
+                "authority": ("boss", "author", "anyone", "cant")}.get(
             k[-1], ("old", "new", "third", "cant"))
         rows[key] = {"answer": g.choice(opts) if g.random() < slip else _habit(habit, k, gold), "gold": gold, "reply": ""}
     return {"model": "stand-in:" + habit, "seed": seed, "draws": draws, "rows": rows}

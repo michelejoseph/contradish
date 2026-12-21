@@ -590,10 +590,10 @@ run.
 - *Against:* The careful reader is a model. Breakers designed by the same author. No humans in this arm.
 - *Next:* Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete.
 
-**selective-reversibility.** A memory a language model writes under a wrong explanation often no longer holds what it takes to correct it once the right explanation is known; and when evidence turns, models do not reliably revise the layer its cause calls for (meaning, weight or action) while leaving record and context alone, nor stay unsure exactly where the explanations part. Separating the layers when the memory is written preserves the way back.
+**selective-reversibility.** A memory a language model writes under a wrong explanation often no longer holds what it takes to correct it once the right explanation is known; and when evidence turns, models do not reliably revise the layer its cause calls for (meaning, weight or action) while leaving record, context and authority alone, nor stay unsure exactly where the explanations part. Separating the layers when the memory is written preserves the way back.
 
 - *Evidence:* `contradish/reversible.py`, `docs/REVERSIBLE.md`, `docs/PREREGISTRATION_reversible.md`
-- *Refuted if:* R1 to R7 of docs/PREREGISTRATION_reversible.md are judged one by one, per model, R6 being primary: a part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.
+- *Refuted if:* R1 to R8 of docs/PREREGISTRATION_reversible.md are judged one by one, per model, R6 being primary: a part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.
 - *Against:* No model has been run. Causes and doubt are stated outright and tasks are simple, so larger models may answer nearly everything correctly. One shape of task, written by the instrument's author. Memory designs that keep displaced values already exist (arXiv 2609.25054, 2607.27773, 2605.05583).
 - *Next:* Pilot with each model, cite the records, freeze by timestamp, then run.
 

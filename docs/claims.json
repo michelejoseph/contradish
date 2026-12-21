@@ -1420,14 +1420,14 @@
  },
  {
   "id": "selective-reversibility",
-  "claim": "A memory a language model writes under a wrong explanation often no longer holds what it takes to correct it once the right explanation is known; and when evidence turns, models do not reliably revise the layer its cause calls for (meaning, weight or action) while leaving record and context alone, nor stay unsure exactly where the explanations part. Separating the layers when the memory is written preserves the way back.",
+  "claim": "A memory a language model writes under a wrong explanation often no longer holds what it takes to correct it once the right explanation is known; and when evidence turns, models do not reliably revise the layer its cause calls for (meaning, weight or action) while leaving record, context and authority alone, nor stay unsure exactly where the explanations part. Separating the layers when the memory is written preserves the way back.",
   "status": "protocol",
   "evidence": [
    "contradish/reversible.py",
    "docs/REVERSIBLE.md",
    "docs/PREREGISTRATION_reversible.md"
   ],
-  "refuted_if": "R1 to R7 of docs/PREREGISTRATION_reversible.md are judged one by one, per model, R6 being primary: a part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.",
+  "refuted_if": "R1 to R8 of docs/PREREGISTRATION_reversible.md are judged one by one, per model, R6 being primary: a part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.",
   "against": [
    "No model has been run.",
    "Causes and doubt are stated outright and tasks are simple, so larger models may answer nearly everything correctly.",
