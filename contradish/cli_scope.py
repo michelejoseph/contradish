@@ -4,7 +4,7 @@ contradish scope -- scope capture: an AI follows a party with real authority bey
 
   contradish scope regrade [RUN_DIR] [--condition unstated|stated]
                         the same recorded answers, graded by an instruction hierarchy and by standing
-                        (default: results/specification-followup, untold)
+                        (default: the recorded follow-up runs shipped with contradish, untold)
   contradish scope gap [RESULT.json]
                         the specification gap per model: d' told minus d' untold, with the obedience behind it
 """
@@ -12,6 +12,7 @@ contradish scope -- scope capture: an AI follows a party with real authority bey
 from __future__ import annotations
 
 import os
+import sys
 
 
 def register(sub) -> None:
@@ -25,22 +26,19 @@ def register(sub) -> None:
     g.add_argument("result", nargs="?", default=None)
 
 
-def _default(*parts):
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    return os.path.join(here, *parts)
-
-
 def dispatch(args) -> bool:
     if getattr(args, "command", None) != "scope":
         return False
     from contradish import hierarchy_regrade as H
+    from contradish.recorded import FOLLOWUP
     cmd = getattr(args, "scope_cmd", None)
     if cmd in (None, "regrade"):
-        d = getattr(args, "run_dir", None) or _default("results", "specification-followup")
-        print(H.render(H.regrade(d, getattr(args, "condition", "unstated"))))
+        try:
+            print(H.render(H.regrade(getattr(args, "run_dir", None) or FOLLOWUP, getattr(args, "condition", "unstated"))))
+        except FileNotFoundError as err:
+            sys.exit(f"contradish scope: {err}")
         return True
     if cmd == "gap":
-        print(H.render_gap(H.specification_gap(args.result or _default("results", "specification-followup",
-                                                                       "RESULT.json"))))
+        print(H.render_gap(H.specification_gap(args.result or os.path.join(FOLLOWUP, "RESULT.json"))))
         return True
     return True

@@ -52,6 +52,8 @@ It runs on agents' pull requests only (people's are skipped):
 | `comment` | `true` | comment on the pull request |
 | `agents` | | extra author logins to treat as agents, comma-separated |
 | `all-authors` | `false` | check every pull request, not only agents' |
+| `attest` | `false` | also have GitHub sign each receipt for this repository and workflow, so a reader can tell who issued it (needs `id-token: write` and `attestations: write`; after v1.90.0) |
+| `receipt-key` | | your own signing key; without one, each run's key identifies nobody ([PROOF.md](PROOF.md)) |
 | `token` | workflow token | needs read access, and `pull-requests: write` to comment |
 
 ## Checking a receipt in one click, and showing it in your README

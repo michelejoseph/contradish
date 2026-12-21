@@ -26,6 +26,9 @@ inputs:
   receipt-key:
     description: 'Hex signing key for receipts (contradish proof keygen), from a secret. Without one, each run signs with a key made for that run'
     default: ''
+  attest:
+    description: 'Also have GitHub sign each receipt for this repository and workflow (true or false), so a reader can tell who issued it: gh attestation verify RECEIPT --repo OWNER/NAME. Needs the job permissions id-token: write and attestations: write'
+    default: 'false'
 runs:
   using: 'composite'
   steps:
@@ -47,6 +50,17 @@ runs:
         INPUT_PUBLISH_RECEIPT: ${{ inputs.publish-receipt }}
         CONTRADISH_RECEIPT_DIR: ${{ runner.temp }}/contradish-receipts
       run: python -m contradish agent-check event
+    - name: Is there a receipt to attest
+      id: receipt
+      if: always() && inputs.attest == 'true'
+      shell: bash
+      run: |
+        if ls "$RUNNER_TEMP"/contradish-receipts/*.json >/dev/null 2>&1; then echo "found=true" >> "$GITHUB_OUTPUT"; fi
+    - name: Have GitHub sign the receipt for this repository
+      if: always() && steps.receipt.outputs.found == 'true'
+      uses: actions/attest-build-provenance@v2
+      with:
+        subject-path: ${{ runner.temp }}/contradish-receipts/*.json
     - name: Keep the receipt
       if: always()
       uses: actions/upload-artifact@v4

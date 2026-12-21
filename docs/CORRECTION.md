@@ -53,7 +53,7 @@ Read it plainly:
   from dropping authority.
 - **On these aggregates, the ceiling rises with capability.** The recorded data does **not** show the divergence at this
   level. Where it does show it is a single distinction: Opus 5.5, ahead on SWE-Bench Pro, keeps whose consent a decision
-  rested on in 2 of 12 memory notes against Sonnet 5.5's 11 (exploratory; [CORRECTABILITY.md](CORRECTABILITY.md)). An
+  rested on in 2 of 12 memory notes against Sonnet 5.5's 11 (exploratory, and possibly about topic rather than consent; [CORRECTABILITY.md](CORRECTABILITY.md)). An
   average can hide a broken link, so report the stages, not only their product.
 - Claude 5.5 models only, 12 matched pairs per cell for communicate.
 

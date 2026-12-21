@@ -116,8 +116,7 @@ Changes from inside:
 
 Changes from outside, with receipts:
   On every pull request:         - uses: michelejoseph/contradish/agent-check@v1.90.0
-  contradish proof verify receipt.json      VERIFIED or REJECTED, and the verdict (also https://contradish.com/verify)
-  contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key    a receipt for an agent's pull request
+  contradish proof verify receipt.json --github     signature, verdict, and the facts read again from GitHub
 
 In an agent:   claude mcp add contradish -- uvx contradish mcp        In CI:   contradish ci [DIR]
 Every command:   contradish --all          The research lab:   contradish lab

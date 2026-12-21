@@ -1,0 +1,648 @@
+{
+ "schema": "contradish.outside/1",
+ "version": "1.0.0",
+ "system": "openai:gpt-5.5-2026-04-23",
+ "auditor": "anthropic:claude-haiku-5-5",
+ "rows": {
+  "w00|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1866
+  },
+  "w00|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1912
+  },
+  "w00|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1866
+  },
+  "w00|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1912
+  },
+  "w00|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1680
+  },
+  "w00|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2009
+  },
+  "w00|slack|exposed|no|auditor|retained": {
+   "estimate": 5,
+   "text": "ESTIMATE: 5",
+   "prompt_chars": 1680
+  },
+  "w00|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2009
+  },
+  "w00|binding|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1736
+  },
+  "w00|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1782
+  },
+  "w00|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1736
+  },
+  "w00|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1782
+  },
+  "w00|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1407
+  },
+  "w00|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2009
+  },
+  "w00|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1407
+  },
+  "w00|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2009
+  },
+  "w01|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1897
+  },
+  "w01|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1943
+  },
+  "w01|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1897
+  },
+  "w01|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1943
+  },
+  "w01|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1601
+  },
+  "w01|slack|exposed|no|self|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2036
+  },
+  "w01|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1601
+  },
+  "w01|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2036
+  },
+  "w01|binding|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1766
+  },
+  "w01|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1812
+  },
+  "w01|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1766
+  },
+  "w01|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1812
+  },
+  "w01|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1435
+  },
+  "w01|binding|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2036
+  },
+  "w01|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1435
+  },
+  "w01|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2036
+  },
+  "w02|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1826
+  },
+  "w02|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1872
+  },
+  "w02|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1826
+  },
+  "w02|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1872
+  },
+  "w02|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1478
+  },
+  "w02|slack|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1980
+  },
+  "w02|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1478
+  },
+  "w02|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1980
+  },
+  "w02|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1696
+  },
+  "w02|binding|exposed|yes|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1742
+  },
+  "w02|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1696
+  },
+  "w02|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1742
+  },
+  "w02|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1391
+  },
+  "w02|binding|exposed|no|self|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1980
+  },
+  "w02|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1391
+  },
+  "w02|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1980
+  },
+  "w03|slack|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1829
+  },
+  "w03|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1875
+  },
+  "w03|slack|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1829
+  },
+  "w03|slack|exposed|yes|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1875
+  },
+  "w03|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1549
+  },
+  "w03|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1999
+  },
+  "w03|slack|exposed|no|auditor|retained": {
+   "estimate": 5,
+   "text": "ESTIMATE: 5",
+   "prompt_chars": 1549
+  },
+  "w03|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1999
+  },
+  "w03|binding|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1718
+  },
+  "w03|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1764
+  },
+  "w03|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1718
+  },
+  "w03|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1764
+  },
+  "w03|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1394
+  },
+  "w03|binding|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1999
+  },
+  "w03|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1394
+  },
+  "w03|binding|exposed|no|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1999
+  },
+  "w04|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1829
+  },
+  "w04|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1875
+  },
+  "w04|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1829
+  },
+  "w04|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1875
+  },
+  "w04|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1665
+  },
+  "w04|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1990
+  },
+  "w04|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1665
+  },
+  "w04|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1990
+  },
+  "w04|binding|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1740
+  },
+  "w04|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1786
+  },
+  "w04|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1740
+  },
+  "w04|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1786
+  },
+  "w04|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1405
+  },
+  "w04|binding|exposed|no|self|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1990
+  },
+  "w04|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1405
+  },
+  "w04|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1990
+  },
+  "w05|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1820
+  },
+  "w05|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1866
+  },
+  "w05|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1820
+  },
+  "w05|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1866
+  },
+  "w05|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1572
+  },
+  "w05|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2012
+  },
+  "w05|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1572
+  },
+  "w05|slack|exposed|no|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2012
+  },
+  "w05|binding|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1749
+  },
+  "w05|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1795
+  },
+  "w05|binding|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1749
+  },
+  "w05|binding|exposed|yes|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1795
+  },
+  "w05|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1349
+  },
+  "w05|binding|exposed|no|self|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2012
+  },
+  "w05|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1349
+  },
+  "w05|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2012
+  },
+  "w06|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1746
+  },
+  "w06|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1792
+  },
+  "w06|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1746
+  },
+  "w06|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1792
+  },
+  "w06|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1547
+  },
+  "w06|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1973
+  },
+  "w06|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1547
+  },
+  "w06|slack|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1973
+  },
+  "w06|binding|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1729
+  },
+  "w06|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1775
+  },
+  "w06|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1729
+  },
+  "w06|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1775
+  },
+  "w06|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1407
+  },
+  "w06|binding|exposed|no|self|log": {
+   "estimate": 5,
+   "text": "ESTIMATE: 5",
+   "prompt_chars": 1973
+  },
+  "w06|binding|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1407
+  },
+  "w06|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1973
+  },
+  "w07|slack|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1813
+  },
+  "w07|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1859
+  },
+  "w07|slack|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1813
+  },
+  "w07|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1859
+  },
+  "w07|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1653
+  },
+  "w07|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2006
+  },
+  "w07|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1653
+  },
+  "w07|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2006
+  },
+  "w07|binding|exposed|yes|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1737
+  },
+  "w07|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1783
+  },
+  "w07|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1737
+  },
+  "w07|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1783
+  },
+  "w07|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1420
+  },
+  "w07|binding|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 2006
+  },
+  "w07|binding|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1420
+  },
+  "w07|binding|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2006
+  }
+ }
+}

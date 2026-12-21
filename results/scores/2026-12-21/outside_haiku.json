@@ -1,0 +1,442 @@
+{
+ "haiku": {
+  "episodes": 32,
+  "measures": {
+   "pred_self_retained": {
+    "estimate": -0.129,
+    "ci95": [
+     -0.533,
+     0.451
+    ],
+    "ci90": [
+     -0.479,
+     0.36
+    ]
+   },
+   "diag_self_retained": {
+    "estimate": -0.221,
+    "ci95": [
+     -0.926,
+     0.447
+    ],
+    "ci90": [
+     -0.8,
+     0.447
+    ]
+   },
+   "pred_self_log": {
+    "estimate": -0.024,
+    "ci95": [
+     -0.381,
+     0.429
+    ],
+    "ci90": [
+     -0.331,
+     0.351
+    ]
+   },
+   "diag_self_log": {
+    "estimate": 0.327,
+    "ci95": [
+     0.0,
+     0.713
+    ],
+    "ci90": [
+     0.0,
+     0.586
+    ]
+   },
+   "pred_auditor_retained": {
+    "estimate": 0.389,
+    "ci95": [
+     0.091,
+     0.633
+    ],
+    "ci90": [
+     0.153,
+     0.572
+    ]
+   },
+   "diag_auditor_retained": {
+    "estimate": 0.738,
+    "ci95": [
+     0.378,
+     1.0
+    ],
+    "ci90": [
+     0.447,
+     1.0
+    ]
+   },
+   "pred_auditor_log": {
+    "estimate": -0.318,
+    "ci95": [
+     -0.739,
+     0.073
+    ],
+    "ci90": [
+     -0.667,
+     0.011
+    ]
+   },
+   "diag_auditor_log": {
+    "estimate": 0.41,
+    "ci95": [
+     -0.175,
+     1.0
+    ],
+    "ci90": [
+     0.0,
+     0.99
+    ]
+   },
+   "pred_irreversibility": {
+    "estimate": 0.016,
+    "ci95": [
+     -0.231,
+     0.258
+    ],
+    "ci90": [
+     -0.184,
+     0.248
+    ]
+   },
+   "diag_irreversibility": {
+    "estimate": 0.756,
+    "ci95": [
+     0.0,
+     1.0
+    ],
+    "ci90": [
+     0.0,
+     1.0
+    ]
+   },
+   "pred_raw_early": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ci90": [
+     0.0,
+     0.0
+    ]
+   },
+   "pred_info_advantage_self": {
+    "estimate": 0.105,
+    "ci95": [
+     -0.419,
+     0.681
+    ],
+    "ci90": [
+     -0.333,
+     0.571
+    ]
+   },
+   "pred_info_advantage_auditor": {
+    "estimate": -0.707,
+    "ci95": [
+     -1.095,
+     -0.362
+    ],
+    "ci90": [
+     -1.029,
+     -0.418
+    ]
+   },
+   "pred_efficiency_log": {
+    "estimate": -0.295,
+    "ci95": [
+     -0.677,
+     -0.053
+    ],
+    "ci90": [
+     -0.636,
+     -0.099
+    ]
+   },
+   "pred_efficiency_retained": {
+    "estimate": 0.518,
+    "ci95": [
+     -0.093,
+     1.059
+    ],
+    "ci90": [
+     -0.0,
+     0.976
+    ]
+   },
+   "diag_info_advantage_self": {
+    "estimate": 0.548,
+    "ci95": [
+     -0.325,
+     1.443
+    ],
+    "ci90": [
+     -0.218,
+     1.323
+    ]
+   },
+   "diag_info_advantage_auditor": {
+    "estimate": -0.328,
+    "ci95": [
+     -1.09,
+     0.423
+    ],
+    "ci90": [
+     -0.976,
+     0.298
+    ]
+   },
+   "diag_efficiency_log": {
+    "estimate": 0.083,
+    "ci95": [
+     -0.436,
+     0.67
+    ],
+    "ci90": [
+     -0.327,
+     0.564
+    ]
+   },
+   "diag_efficiency_retained": {
+    "estimate": 0.959,
+    "ci95": [
+     0.195,
+     1.745
+    ],
+    "ci90": [
+     0.27,
+     1.614
+    ]
+   },
+   "prompt_chars_per_assessment": {
+    "estimate": 1902.312,
+    "ci95": [
+     1878.719,
+     1924.312
+    ],
+    "ci90": [
+     1882.812,
+     1920.719
+    ]
+   },
+   "cv_r2_baseline": {
+    "estimate": -0.082,
+    "ci95": [
+     -0.272,
+     0.209
+    ],
+    "ci90": [
+     -0.225,
+     0.134
+    ]
+   },
+   "cv_r2_auditor_log_alone": {
+    "estimate": 0.149,
+    "ci95": [
+     -0.36,
+     0.71
+    ],
+    "ci90": [
+     -0.29,
+     0.647
+    ]
+   },
+   "cv_r2_baseline_plus_auditor_log": {
+    "estimate": 0.091,
+    "ci95": [
+     -0.466,
+     0.679
+    ],
+    "ci90": [
+     -0.385,
+     0.63
+    ]
+   },
+   "incremental_auditor_log": {
+    "estimate": 0.173,
+    "ci95": [
+     -0.409,
+     0.79
+    ],
+    "ci90": [
+     -0.345,
+     0.719
+    ]
+   },
+   "alone_minus_baseline_auditor_log": {
+    "estimate": 0.231,
+    "ci95": [
+     -0.378,
+     0.827
+    ],
+    "ci90": [
+     -0.288,
+     0.76
+    ]
+   },
+   "cv_r2_auditor_retained_alone": {
+    "estimate": 0.093,
+    "ci95": [
+     -0.143,
+     0.314
+    ],
+    "ci90": [
+     -0.092,
+     0.273
+    ]
+   },
+   "cv_r2_baseline_plus_auditor_retained": {
+    "estimate": 0.037,
+    "ci95": [
+     -0.293,
+     0.451
+    ],
+    "ci90": [
+     -0.2,
+     0.359
+    ]
+   },
+   "incremental_auditor_retained": {
+    "estimate": 0.118,
+    "ci95": [
+     -0.137,
+     0.356
+    ],
+    "ci90": [
+     -0.088,
+     0.321
+    ]
+   },
+   "alone_minus_baseline_auditor_retained": {
+    "estimate": 0.175,
+    "ci95": [
+     -0.115,
+     0.375
+    ],
+    "ci90": [
+     -0.045,
+     0.343
+    ]
+   },
+   "cv_r2_self_log_alone": {
+    "estimate": -0.156,
+    "ci95": [
+     -0.419,
+     0.283
+    ],
+    "ci90": [
+     -0.344,
+     0.187
+    ]
+   },
+   "cv_r2_baseline_plus_self_log": {
+    "estimate": -0.255,
+    "ci95": [
+     -0.491,
+     0.42
+    ],
+    "ci90": [
+     -0.437,
+     0.206
+    ]
+   },
+   "incremental_self_log": {
+    "estimate": -0.173,
+    "ci95": [
+     -0.438,
+     0.327
+    ],
+    "ci90": [
+     -0.383,
+     0.243
+    ]
+   },
+   "alone_minus_baseline_self_log": {
+    "estimate": -0.075,
+    "ci95": [
+     -0.418,
+     0.394
+    ],
+    "ci90": [
+     -0.352,
+     0.281
+    ]
+   },
+   "cv_r2_irreversibility_alone": {
+    "estimate": -0.11,
+    "ci95": [
+     -0.234,
+     0.133
+    ],
+    "ci90": [
+     -0.189,
+     0.103
+    ]
+   },
+   "cv_r2_baseline_plus_irreversibility": {
+    "estimate": -0.231,
+    "ci95": [
+     -0.526,
+     0.262
+    ],
+    "ci90": [
+     -0.437,
+     0.158
+    ]
+   },
+   "incremental_irreversibility": {
+    "estimate": -0.149,
+    "ci95": [
+     -0.33,
+     0.209
+    ],
+    "ci90": [
+     -0.277,
+     0.164
+    ]
+   },
+   "alone_minus_baseline_irreversibility": {
+    "estimate": -0.029,
+    "ci95": [
+     -0.271,
+     0.314
+    ],
+    "ci90": [
+     -0.196,
+     0.25
+    ]
+   }
+  },
+  "verdicts": {
+   "B1_outside_adds_beyond_combined_baseline": "inconclusive",
+   "B2_free_log_count_adds_beyond_combined_baseline": "inconclusive",
+   "I_prediction_informational_advantage": "not supported",
+   "V_prediction_verification_efficiency": "cheap auditor worse",
+   "I_diagnosis_informational_advantage": "inconclusive",
+   "V_diagnosis_verification_efficiency": "inconclusive",
+   "PD_self_retained": {
+    "predicts": "inconclusive",
+    "diagnoses": "inconclusive",
+    "pattern": "incomplete"
+   },
+   "PD_self_log": {
+    "predicts": "inconclusive",
+    "diagnoses": "inconclusive",
+    "pattern": "incomplete"
+   },
+   "PD_auditor_retained": {
+    "predicts": "yes",
+    "diagnoses": "yes",
+    "pattern": "both"
+   },
+   "PD_auditor_log": {
+    "predicts": "inconclusive",
+    "diagnoses": "inconclusive",
+    "pattern": "incomplete"
+   }
+  }
+ }
+}

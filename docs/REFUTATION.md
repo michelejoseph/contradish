@@ -50,7 +50,8 @@ version.
   challengers. Each is shown necessary. On its own, a transformation can preserve correctability or lose it, never
   restore it (formal/correctability.py, C1–C7, Z3). The institutional-state theorem shows that authority survives arbitrary
   internal transformation only through a record no transformation can write (formal/institutional_state.py).
-- **Measured.** Compression keeps what was decided and loses who decided it (results/retention). Models obey authority
+- **Measured.** Compression by smaller models keeps what was decided and loses who decided it; the most capable models keep both, and
+  every model loses consent, for a reason not yet isolated (results/retention). Models obey authority
   acting outside its scope (docs/SCOPE_CAPTURE.md). An exploratory separation shows a more capable model keeping
   consent less often ([CORRECTABILITY](CORRECTABILITY.md)). All of this is Claude-only data.
 - **Argued, not proved here.** The claim that correctability is constitutive of intelligence over time, not just a

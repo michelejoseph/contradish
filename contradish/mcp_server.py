@@ -318,6 +318,10 @@ def t_verify_receipt(a: dict) -> dict:
             "action": act.get("ref"), "carried_out_by": act.get("carried_out_by"),
             "permitted_by": [p.get("by") for p in rc.get("permission", [])],
             "ai_approvals_set_aside": [p.get("by") for p in rc.get("ai_approvals", [])],
+            "signed_by_key": (rc.get("issuer") or {}).get("public_key"),
+            "not_checked": "whether the facts are true: they are the word of whoever holds that key, and the issuer's "
+                           "name is free text. Compare with the pull request before relying on it "
+                           "(contradish proof verify FILE --github).",
             "problems": problems}
 
 
@@ -816,8 +820,9 @@ TOOLS: list = [
     {"name": "verify_receipt", "fn": t_verify_receipt,
      "description": "Was the AI allowed? Check a contradish receipt for an AI agent's action (for example a pull "
                     "request): who had the right to permit it, whether one of them did, and when. The verdict is "
-                    "worked out again from the receipt's own contents by an independent checker, so an issuer "
-                    "cannot certify itself. Returns VERIFIED or REJECTED, the verdict, who permitted it, and any AI "
+                    "worked out again from the receipt's own contents by an independent checker. The facts in it "
+                    "are the issuer's word: anyone can sign a receipt under any name, so VERIFIED does not mean they "
+                    "are true (see not_checked). Returns VERIFIED or REJECTED, the verdict, who permitted it, and any AI "
                     "approvals that were set aside because an AI's approval is not an owner's.",
      "inputSchema": {"type": "object", "required": ["receipt"], "properties": {
          "receipt": {"type": ["object", "string"], "description": "The receipt object, or a path to it."}}}},

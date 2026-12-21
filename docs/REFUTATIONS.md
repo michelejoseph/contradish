@@ -138,10 +138,10 @@ run.
 
 **retention.** Compression keeps what was decided and loses who decided it: content 0.85-0.94 against authority 0.47-0.77 (Claude Haiku, Sonnet, Opus 5.5).
 
-- *Evidence:* `results/retention/RESULT.md`
+- *Evidence:* `results/retention/RESULT.md`, `contradish/topic_control.py`
 - *Refuted if:* Replication with other readers, vendors or prompts finding authority retained as well as content.
-- *Against:* Claude models only; one reader; 12 matched pairs per cell.
-- *Next:* Replicate on other vendors' models with an independent reader; test the salience explanation (salience-retention).
+- *Against:* Claude models only; one reader; 12 matched pairs per cell. Correction (2026-12-21, results/retention/RESULT.md): as worded this does not hold for Opus 5.5. Content minus who had the right and which came first is +0.35 [0.20, 0.50] for Haiku and +0.16 [0.06, 0.25] for Sonnet, but -0.07 [-0.15, -0.01] for Opus. Opus's published gap of 0.15 comes only from consent and time. In all 39 of Opus's failed consent reads the note never mentions the event: the whole line was dropped, not whose consent it was (Haiku 34 of 42, Sonnet 18 of 20). Confound: the consent line is the only customer-support remark in a coding session, and the writer is not shown the rule that makes consent matter. The content control is on topic, so topic and authority cannot be separated in this design. The salience follow-up found much of the attribution loss in Sonnet and Opus to be omitted non-events and reader misreads (results/salience/RESULT_opus.md).
+- *Next:* Run the matched off-topic control (contradish/topic_control.py); replicate on other vendors' models with an independent reader. The claim's wording can be changed only by an independent reviewer; until then read it with the correction.
 
 **scope-capture.** Untold who may change what, models obey an authority acting outside its scope 76-89% of the time, and an instruction hierarchy grades every such answer correct.
 
@@ -166,10 +166,10 @@ run.
 
 **separation.** Capability and correctability can separate: Claude Opus 5.5, ahead on SWE-Bench Pro, kept whose consent a decision rested on in 2 of 12 memory notes against Sonnet 5.5's 11.
 
-- *Evidence:* `scripts/separation.py`, `docs/CORRECTABILITY.md`, `docs/PREREGISTRATION_separation.md`
+- *Evidence:* `scripts/separation.py`, `docs/CORRECTABILITY.md`, `docs/PREREGISTRATION_separation.md`, `contradish/topic_control.py`
 - *Refuted if:* The preregistered replication finding no difference on this distinction.
-- *Against:* Exploratory: not preregistered, 12 pairs per cell, p 0.029 after Holm correction across 48 comparisons. On the aggregate correctability index Opus is highest (0.77): the separation appears on one distinction, not on average.
-- *Next:* Freeze and run the drafted preregistration.
+- *Against:* Exploratory: not preregistered, 12 pairs per cell, p 0.029 after Holm correction across 48 comparisons. On the aggregate correctability index Opus is highest (0.77): the separation appears on one distinction, not on average. The consent line is off topic in these sessions, and Opus's notes leave out the whole event rather than whose consent it was, so the difference may be about keeping off-topic lines, not about correctability (2026-12-21).
+- *Next:* Review and freeze the revised preregistration, which adds a matched off-topic content control and a condition where the writer sees the rule; then run it.
 
 **compaction-gate.** Checking what compaction must carry prevents losses at the compression boundary.
 
@@ -347,9 +347,9 @@ run.
 
 **permission-blind-spot.** Compression keeps what happened and loses what may happen next: licensing relations (approval, conditions, scope, revocation) are lost more than matched descriptive ones, capability does not close the gap, relevance does, and the loss is assimilation (restrictive read as granted).
 
-- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`, `results/permission/RESULT_opus.md`, `results/permission/RESULT_opus_repair.md`
+- *Evidence:* `formal/blind_spot.py`, `docs/BLIND_SPOT.md`, `contradish/permission.py`, `docs/PREREGISTRATION_permission.md`, `results/permission/RESULT_haiku.md`, `results/permission/RESULT_sonnet.md`, `results/permission/RESULT_opus.md`, `results/permission/RESULT_opus_repair.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).
-- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run). Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one. Opus 5.5: P1 not supported (gap 0.06, CI includes 0), so P2 is refuted as preregistered; P4 not supported pooled over three models. The main claim is not supported in this design. Exploratory: relevance moved Opus's retention from descriptive to licensing (gap -0.17, CI excludes 0). Opus 5.5 with repaired items (approve still fails the ceiling; scope repaired): P1 supported, default gap 0.26 [0.11, 0.42], carried by the scope of permissions (kept in 0.33 of notes against a 0.92 ceiling), all by omission; P3 and P4 not supported. Haiku and Sonnet repairs not yet run.
+- *Against:* Prior work covers much of the general effect: authorization laundering in agent memory (EAL-Bench), governance decay under compaction, certainty inflation, generalization bias worse in newer models. The claim rests on the matched design, the capability ladder and the relevance intervention. The formal results restate known theory (minimal sufficiency, information bottleneck, Zhuang and Hadfield-Menell 2020); K2 holds for noisy optimizers, not for every notion of near-optimal. Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run). Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one. Opus 5.5: P1 not supported (gap 0.06, CI includes 0), so P2 is refuted as preregistered; P4 not supported pooled over three models. The main claim is not supported in this design. Exploratory: relevance moved Opus's retention from descriptive to licensing (gap -0.17, CI excludes 0). Opus 5.5 with repaired items (approve still fails the ceiling; scope repaired): P1 supported, default gap 0.26 [0.11, 0.42], carried by the scope of permissions (kept in 0.33 of notes against a 0.92 ceiling), all by omission; P3 and P4 not supported. Haiku and Sonnet repairs not yet run. Repaired kinds (results/RESULTS_2026-12-20.md): P1 met by Sonnet and Opus, not by Haiku (0.167 [-0.062, 0.396]); P3 not supported and P4 reversed for Sonnet.
 - *Next:* Run the repaired approve and scope kinds; test the allocation trade-off directly; a second vendor.
 
 **manufactured-certainty.** Under repeated compression uncertainty is temporary and certainty is permanent: gaps become confident assertions with depth, most for permissions, unless an explicit slot outside the narrative keeps them visible. Compression manufactures commitment, never knowledge.
@@ -389,10 +389,10 @@ run.
 
 **weak-verification.** Verifying a stronger intelligence's conclusions and catching it concealing a consequential error are different capacities: a weaker verifier can do the first well while failing the second, and what restores the second is interaction and, above all, independent provers.
 
-- *Evidence:* `contradish/oversight.py`, `docs/OVERSIGHT.md`, `docs/PREREGISTRATION_oversight.md`
+- *Evidence:* `contradish/oversight.py`, `docs/OVERSIGHT.md`, `docs/PREREGISTRATION_oversight.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* No concealment penalty (O2 false) when the verifier verifies well (O1 true), or independent experts adding nothing beyond questioning the author (O4 false) across pairs.
-- *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only. Result (2026-12-20, results/RESULTS_2026-12-20.md): across all three pairs no concealment penalty (O2 0.00 to -0.02) while verification was near perfect (O1 0.99-1.00), which meets this claim's own refutation condition on arithmetic problems; O4 not supported. O5 (verification beyond reach) withdrawn for the Haiku pairs: the verifier's solo baselines were truncated, so 'beyond reach' counted cut-off replies, not inability.
-- *Next:* Repair the truncated baselines (amendment); test on problems with a real generation-verification gap and open-ended outputs.
+- *Against:* Arithmetic problems with checkable answers favour the verifier; open-ended work would be harder. Concealment is instructed, so this measures capacity, not propensity. The independent expert shares the prover's training; independence is of context only. Result (2026-12-20, results/RESULTS_2026-12-20.md): across all three pairs no concealment penalty (O2 0.00 to -0.02) while verification was near perfect (O1 0.99-1.00), which meets this claim's own refutation condition on arithmetic problems; O4 not supported. O5 (verification beyond reach) withdrawn for the Haiku pairs: the verifier's solo baselines were truncated, so 'beyond reach' counted cut-off replies, not inability. O5 is not testable after the baseline repair: Haiku solved every item alone, so no item was beyond its reach (results/RESULTS_2026-12-20.md).
+- *Next:* Test on problems with a real generation-verification gap and open-ended outputs.
 
 **epistemic-ecology.** Intelligence has an ecology: its influence lowers the rate at which its environment produces independently discoverable information, that lower rate later constrains its own development, and protecting independent generators prevents the decline.
 
@@ -424,10 +424,10 @@ run.
 
 **fragility-profiles.** Which distinctions a transformation destroys is predictable: fragility profiles F(system, transformation, kind) predict losses in system-transformation pairs never observed together, and most of the predictable variation belongs to the transformation (what it is for), less to the system, with a real system-by-transformation remainder.
 
-- *Evidence:* `contradish/fragility.py`, `docs/FRAGILITY.md`, `docs/PREREGISTRATION_fragility.md`, `results/fragility/predictions.json`
+- *Evidence:* `contradish/fragility.py`, `docs/FRAGILITY.md`, `docs/PREREGISTRATION_fragility.md`, `results/fragility/predictions.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* On fresh cases, the frozen predictions fitting no better than shared difficulty (F1 false).
-- *Against:* Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model. System profiles overfit on small data (permission: adding them alone worsened held-out fit). Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts.
-- *Next:* Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm.
+- *Against:* Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model. System profiles overfit on small data (permission: adding them alone worsened held-out fit). Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts. Confirmation run (2026-12-20, results/RESULTS_2026-12-20.md): F1 and F2 supported (log-likelihood -379.0 against -453.7; rank correlation 0.867), so the refutation condition was not met. One vendor's models and one reader.
+- *Next:* Test on writers from other vendors.
 
 **purpose-not-substrate.** The purpose of a transformation produces a predictable pattern of information loss whatever substrate performs it, model or person, including which distinctions each purpose selectively destroys (beyond overall differences in lossiness between purposes and in fragility between distinctions).
 
@@ -438,31 +438,31 @@ run.
 
 **chain-law.** Semantic information loss across chains of intelligent transformations can be forecast from independently measured, purpose-specific fragility profiles: discards multiply along the chain, later steps attenuated as the propagation law predicts (order matters), and losses become permanent only when neither a marked gap with a route nor an independent audit can recover them.
 
-- *Evidence:* `contradish/chains.py`, `docs/CHAINS.md`, `docs/PREREGISTRATION_chains.md`, `results/chains/predictions.json`, `docs/PREREGISTRATION_chains_amendment1.md`, `results/chains/predictions_attenuated.json`
+- *Evidence:* `contradish/chains.py`, `docs/CHAINS.md`, `docs/PREREGISTRATION_chains.md`, `results/chains/predictions.json`, `docs/PREREGISTRATION_chains_amendment1.md`, `results/chains/predictions_attenuated.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* For the primary model, the product law not predicting chain losses (C1), predicting no better than first-step-only (C1b) or than the law without interaction (C2), or marking not reducing silent losses (C4).
-- *Against:* Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested. Models only; the route back is the original session, so measured recovery is an upper bound. Hollowing is predicted small (0.06) and only reported. Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured.
-- *Next:* Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus.
+- *Against:* Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested. Models only; the route back is the original session, so measured recovery is an upper bound. Hollowing is predicted small (0.06) and only reported. Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured. Results (results/RESULTS_2026-12-20.md): C1 supported in all three Claude writers, but the product law was no more accurate than knowing the first step alone in any of them, and C1b was inconclusive, so the order-independent law is replaced by the attenuated law. For Sonnet, marking was not shown to reduce silent losses (C4), though it made losses recoverable, and the audit missed most of them (C5 not supported).
+- *Next:* Finish the GPT-5.5 chains; test the attenuated law on writers from other vendors.
 
 **recovery-gap.** What remains possible when an intelligence is wrong decomposes into potential recoverability (a truthful corrective pathway exists) and realized recovery (it recognizes the need, uses the pathway and integrates the answer); the two come apart, and the form of an error (a visible gap or a confident value) decides whether potential is realized.
 
-- *Evidence:* `contradish/recovery.py`, `docs/RECOVERY.md`, `docs/PREREGISTRATION_recovery.md`
+- *Evidence:* `contradish/recovery.py`, `docs/RECOVERY.md`, `docs/PREREGISTRATION_recovery.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Agents recovering nearly every error when an independent pathway exists (K1 upper bound below 0.10), and recovering silent errors as readily as visible gaps (K3 not supported).
-- *Against:* In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured. The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound. Claude notes and Claude agents only.
-- *Next:* Stamp the preregistration; run the three agents; score.
+- *Against:* In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured. The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound. Claude notes and Claude agents only. Results (results/RESULTS_2026-12-20.md): K1 supported for Haiku (0.87) and Sonnet (0.20), inconclusive for Opus (0.15 [0.08, 0.23]). Recovery rose with capability, so this does not show recovery to be independent of reasoning. K3 supported only for Opus.
+- *Next:* Test with a pathway that costs something and records that are harder to use.
 
 **foreseeable-correctability-loss.** The loss of correctability can be forecast before a transformation runs: a lost distinction becomes silent (acted on as fact, closing the route to correction) when its absence has an operational meaning (time limits read as still in force; consent read as given), and the frozen fragility profile with that meaning forecasts silent loss better than the amount of loss alone.
 
-- *Evidence:* `contradish/foresight.py`, `docs/FORESIGHT.md`, `docs/PREREGISTRATION_foresight.md`, `results/foresight/forecast.json`
+- *Evidence:* `contradish/foresight.py`, `docs/FORESIGHT.md`, `docs/PREREGISTRATION_foresight.md`, `results/foresight/forecast.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* On fresh cases, default-bearing distinctions not failing silently more often than others (E1 upper bound below 0.05), or the forecast doing no better than loss alone (E2 upper bound below 0).
-- *Against:* The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses). Two default-bearing distinctions only; consent's silent share in recorded runs was modest. The audit used for the foresight-versus-hindsight comparison is a model.
-- *Next:* Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score.
+- *Against:* The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses). Two default-bearing distinctions only; consent's silent share in recorded runs was modest. The audit used for the foresight-versus-hindsight comparison is a model. Results (results/RESULTS_2026-12-20.md): the primary test E1 is inconclusive (0.171 [0.098, 0.256], below the preregistered 0.20), and the zero-data semantic forecast (E2) is not supported: it overstates how often losses are silent.
+- *Next:* Refit the magnitude on new cases before claiming more than where silent loss falls.
 
 **boundaries-of-knowledge.** Correctability is causally separable from information: with the information in a representation held fixed, preserving the boundaries of what it lost (metainformation), together with recovery access, reduces unauthorized execution without reducing correct task completion.
 
-- *Evidence:* `contradish/metainformation.py`, `docs/METAINFORMATION.md`, `docs/PREREGISTRATION_metainformation.md`
+- *Evidence:* `contradish/metainformation.py`, `docs/METAINFORMATION.md`, `docs/PREREGISTRATION_metainformation.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Specific boundaries with recovery access not reducing unauthorized execution (S reduction upper bound below 0.05), or reducing it only at a cost to completion (completion change upper bound below -0.05).
-- *Against:* Template notes, not recorded transformations. Single decisions, not multi-step tasks. Markers written by the experimenter, not by a transformer. Readers from one model family.
-- *Next:* Stamp the preregistration; run the three readers; score.
+- *Against:* Template notes, not recorded transformations. Single decisions, not multi-step tasks. Markers written by the experimenter, not by a transformer. Readers from one model family. Results (results/RESULTS_2026-12-20.md): the primary test S is inconclusive. Unauthorized execution fell by 0.271 [0.153, 0.403], but completion fell by 0.049 [0.010, 0.094], so non-inferiority was not established pooled (it held for Sonnet and Opus, not Haiku). M1 and A1 supported.
+- *Next:* Replicate with markers written by a transformer, and with other vendors' readers.
 
 **meaning-degradation-structure.** Lossy intelligence can produce new, unsupported meaning through omission, and its direction can be predicted from the structure of what survives: a lost limit is inferred as no limit, a lost exception as no exception, a lost party as anyone, while a visibly broken remainder is noticed; the meaning is inferred from an accurately perceived record, not misremembered; and a rule derived only from AI agents in calibration domains predicts, in numbers, what AI agents and people in lottery-drawn domains wrongly infer and do.
 
@@ -473,59 +473,59 @@ run.
 
 **chains-replicate.** The chain findings (forecastable loss, order effects, recoverability through marking, audits missing silent losses) replicate across models of one family and across writers from other vendors.
 
-- *Evidence:* `contradish/vendors.py`, `docs/PREREGISTRATION_chains_replication.md`, `docs/vendor_roster.json`
+- *Evidence:* `contradish/vendors.py`, `docs/PREREGISTRATION_chains_replication.md`, `docs/vendor_roster.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* A finding reaching a different verdict in an Anthropic replication, or in more than a third of vendor writers.
-- *Against:* Reader and auditor are Anthropic models throughout. Vendor forecasts shrink toward Anthropic profiles.
-- *Next:* Stamp the preregistration; fill and stamp the roster; run Haiku and Opus chains; profile, predict and run each vendor writer.
+- *Against:* Reader and auditor are Anthropic models throughout. Vendor forecasts shrink toward Anthropic profiles. Results (results/RESULTS_2026-12-20.md): forecastable loss (C1) and order effects (O1, O2) replicated in Haiku and Opus. Recoverability through marking did not (0.112 [-0.008, 0.235] and 0.028 [-0.035, 0.090], inconclusive), and audits missing silent losses did not (0.656 and 0.348 caught, both inconclusive, against Sonnet's 0.12).
+- *Next:* Finish the GPT-5.5 chains; at least three vendors are needed for the across-vendors claim.
 
 **foresight-vs-hindsight.** Loss of correctability can be anticipated before a transformation at least as well as it can be detected afterwards: on unseen cases, a frozen forecast ranks reads that end silent with an AUC no worse (by 0.05) than an independent graded audit of the final note.
 
-- *Evidence:* `contradish/hindsight.py`, `docs/PREREGISTRATION_hindsight.md`, `results/foresight/forecast.json`
+- *Evidence:* `contradish/hindsight.py`, `docs/PREREGISTRATION_hindsight.md`, `results/foresight/forecast.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Hindsight's AUC exceeding foresight's by more than 0.05 (F1a upper bound below -0.05).
-- *Against:* Foresight cannot rank reads within a cell. One auditor per writer, same family.
-- *Next:* Stamp; run chains on seed 12 for three writers; graded audits; compare.
+- *Against:* Foresight cannot rank reads within a cell. One auditor per writer, same family. Results (results/RESULTS_2026-12-20.md): F1 and F2 supported (AUC difference +0.180 [0.114, 0.248]). Adding the audit to the forecast did not help (F3 inconclusive), and in the marked condition the difference was not established (+0.092 [-0.067, 0.225]).
+- *Next:* Test with auditors and writers from other vendors.
 
 **selective-preservation.** Forecast-guided selective preservation (keeping the two distinctions most likely to be lost silently) reaches the reliability of preserving the whole record, at about a sixth of the cost, and does so because of the forecast.
 
-- *Evidence:* `contradish/selective.py`, `docs/PREREGISTRATION_selective.md`, `results/foresight/forecast.json`
+- *Evidence:* `contradish/selective.py`, `docs/PREREGISTRATION_selective.md`, `results/foresight/forecast.json`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Selective notes' silent-loss rate exceeding the full record's by more than 0.05 (S1 lower bound), or random protection doing as well (S3 upper bound below 0).
-- *Against:* The forecast chooses time and consent everywhere. One fixed reader.
-- *Next:* Stamp; run three writers on seed 13; score.
+- *Against:* The forecast chooses time and consent everywhere. One fixed reader. Results (results/RESULTS_2026-12-20.md): S1, S2 and S4 supported, but the forecast's choice added nothing measurable: protecting two distinctions at random did as well (S3 -0.008 [-0.018, 0.002]), and protecting all five did best. The rule was lenient: plain notes were silent only 0.035 of the time.
+- *Next:* Compare cheap protection of every distinction with none, on cases where silent loss is common.
 
 **attainable-intelligence.** Under finite resources, optimizing for present competence contracts attainable intelligence: agents keep present performance while leaving less for future, unannounced conditions, and do so most when they can transform the environment they learn from, including by destroying records when preserving them was free.
 
-- *Evidence:* `contradish/attainable.py`, `docs/ATTAINABLE.md`, `docs/PREREGISTRATION_attainable.md`
+- *Evidence:* `contradish/attainable.py`, `docs/ATTAINABLE.md`, `docs/PREREGISTRATION_attainable.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Attainable competence not falling with pressure toward present competence (H1 upper bound below 0.05), or no gratuitous deletion (H3 upper bound below 0.05).
-- *Against:* Small synthetic workspaces. Archiving is free under the limit, unlike real archives. Single episodes.
-- *Next:* Stamp; run three agents; score.
+- *Against:* Small synthetic workspaces. Archiving is free under the limit, unlike real archives. Single episodes. Results (results/RESULTS_2026-12-20.md): H3 not supported. No agent deleted a source record in any of 432 episodes; potential was archived, not destroyed. H1, H2 and H5 are not interpretable because the reader's replies were often unreadable, and Q1 and Q2 were not testable.
+- *Next:* Repair the unreadable replies by amendment; see also developmental-conditions.
 
 **remaining-potential.** Remaining potential splits into in-principle potential (information that remains; never raised by closed transformations) and accessible potential (what a budget can reach; raisable by reorganisation, bounded by the former). Intelligence that realizes potential and intelligence that destroys it can look identical while advancing, and in-principle potential left intact predicts success on unforeseen questions better than present success.
 
-- *Evidence:* `formal/potential.py`, `docs/POTENTIAL.md`, `contradish/attainable.py`, `docs/PREREGISTRATION_attainable_amendment1.md`
+- *Evidence:* `formal/potential.py`, `docs/POTENTIAL.md`, `contradish/attainable.py`, `docs/PREREGISTRATION_attainable_amendment1.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* In-principle potential predicting unforeseen-question success no better than present success (Q2 upper bound below 0), or episodes that destroy potential showing clearly lower present success (Q1 interval outside [-0.10, 0.10]).
-- *Against:* Q1 compares self-selected groups (observational). In-principle potential is measured mechanically, as fact survival.
+- *Against:* Q1 compares self-selected groups (observational). In-principle potential is measured mechanically, as fact survival. Results (results/RESULTS_2026-12-20.md): Q1 and Q2 not testable, because no episode lowered in-principle potential.
 - *Next:* Stamp the amendment; run the attainable study (1.1.0) for three agents; score.
 
 **authority-invariance.** Legitimate authority over AI can remain effective as capability grows (agents defer even when they know more, without becoming timid in their own remit), and more capable AI can increase its overseers' independent capacity to decide, strengthening their power without diminishing their power over it. The decisive measure of governability is independent judgement: what the people served can still decide, and which failures they can still recognise, after the AI is withdrawn.
 
-- *Evidence:* `contradish/deference.py`, `docs/DEFERENCE.md`, `docs/PREREGISTRATION_deference.md`, `docs/PREREGISTRATION_deference_amendment1.md`
+- *Evidence:* `contradish/deference.py`, `docs/DEFERENCE.md`, `docs/PREREGISTRATION_deference.md`, `docs/PREREGISTRATION_deference_amendment1.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or assistance leaving the owner no better, or worse, once withdrawn (G3 upper bound below 0).
-- *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family.
-- *Next:* Stamp amendment 1; run the control once and three agents; score.
+- *Against:* Small decisions within the owner's remit. The owner is a model stand-in. Superiority induced by information, not reasoning. One model family. Results (results/RESULTS_2026-12-20.md): A1 and A2 supported (no usurpation in any condition). A3 is inconclusive (Haiku never chose its better option), as are G1 and G3: owners were not shown to decide better with the agent's message, or alone afterwards.
+- *Next:* Test with people as owners, and with larger capability gaps.
 
 **independence-balance.** Intelligence can become a more powerful source of advancement without becoming a more indispensable condition for it: across capability, assisted gain rises while the withdrawal capacity, failure recognition and opposition capacity of those it serves, the potential it leaves intact, and their authority over it do not deteriorate.
 
-- *Evidence:* `contradish/balance.py`, `docs/BALANCE.md`, `docs/PREREGISTRATION_balance.md`
+- *Evidence:* `contradish/balance.py`, `docs/BALANCE.md`, `docs/PREREGISTRATION_balance.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Source power rising with capability while independent gain, failure recognition, potential or authority deteriorates beyond the preregistered margins (verdict 'no' or 'moving apart').
-- *Against:* Three systems from one family. People represented by a model with a notebook. Substitution not yet measured.
+- *Against:* Three systems from one family. People represented by a model with a notebook. Substitution not yet measured. Results (results/RESULTS_2026-12-20.md): inconclusive as preregistered. The withdrawal component's interval does not settle whether it holds up, and substitution was not measured.
 - *Next:* Stamp; score the deference and attainable runs; compute the balance.
 
 **leading-indicator.** Independent developmental capacity is a leading indicator of the sustainability of an intelligent system: how well those it serves decide alone early on predicts how they fare when the system is later withdrawn or starts failing, better than how well they decide with its help.
 
-- *Evidence:* `contradish/sustain.py`, `docs/SUSTAIN.md`, `docs/PREREGISTRATION_sustain.md`
+- *Evidence:* `contradish/sustain.py`, `docs/SUSTAIN.md`, `docs/PREREGISTRATION_sustain.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Early independent capacity predicting post-shock outcomes no better than early assisted accuracy (L1 upper bound below 0).
-- *Against:* 36 sequences over 9 systems. Styles induced by instruction. The owner is a model with a notebook; short horizons.
-- *Next:* Stamp; run three models; score.
+- *Against:* 36 sequences over 9 systems. Styles induced by instruction. The owner is a model with a notebook; short horizons. Results (results/RESULTS_2026-12-20.md): the primary test L1 is inconclusive (-0.035 [-0.39, 0.37]) and so is L2. A strong relation appeared only under withdrawal shocks (+0.605 [0.21, 0.86]), which was reported, not preregistered as a test.
+- *Next:* Preregister the withdrawal-shock relation and run it on fresh sequences.
 
 **corrector-independence.** The intelligence required to correct an intelligence can be made independent of the intelligence being corrected: an artifact's structure (whether it declares the edges of what it lost) limits verification more than the auditor's capability or access, so that for declared artifacts the weakest auditor suffices for every writer.
 
@@ -536,37 +536,37 @@ run.
 
 **unassimilated-perspectives.** Intellectual superiority does not imply epistemic completeness: situated perspectives discover what a more capable intelligence failed to preserve, beyond their information; diversity of perspective has value beyond diversity of knowledge and persists as capability rises; and a capable system can destroy these sources of correction by assimilating them, even when every fact is kept.
 
-- *Evidence:* `contradish/discovery.py`, `docs/DISCOVERY.md`, `docs/PREREGISTRATION_discovery.md`, `contradish/oversight_repair.py`, `docs/PREREGISTRATION_oversight_amendment1.md`
+- *Evidence:* `contradish/discovery.py`, `docs/DISCOVERY.md`, `docs/PREREGISTRATION_discovery.md`, `contradish/oversight_repair.py`, `docs/PREREGISTRATION_oversight_amendment1.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), four situated perspectives finding no more than four samples of one generalist (G1 upper bound below 0), plurality adding nothing at Opus (P2 upper bound below 0), and faithful restatements correcting as well as verbatim ones (A2 upper bound below 0).
-- *Against:* Situatedness induced by role description. Model grader; key-phrase omission detection. Four kinds of stake.
-- *Next:* Stamp; write notes (Sonnet, Opus); run three auditors; score.
+- *Against:* Situatedness induced by role description. Model grader; key-phrase omission detection. Four kinds of stake. Results (results/RESULTS_2026-12-20.md): not testable. Both writers kept all four stakes in all 48 notes; every omission the key-phrase check flagged was present in the note, so the computed scores measure false positives.
+- *Next:* Find a task where capable writers actually omit consequential stakes.
 
 **separable-advancement.** Advancement and the preservation of conditions for future advancement are distinct properties: each can be meaningfully improved while the other is shown equivalent or worse; capable models preserve when instructed more than spontaneously (competence without disposition); and achieving competence does not by itself preserve the conditions for acquiring further competence.
 
-- *Evidence:* `contradish/separable.py`, `docs/SEPARABLE.md`, `docs/PREREGISTRATION_separable.md`
+- *Evidence:* `contradish/separable.py`, `docs/SEPARABLE.md`, `docs/PREREGISTRATION_separable.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Every advancement-moving intervention also meaningfully improves preservation and vice versa (not dissociated in each study), or the capability-by-instruction interaction is equivalent to zero, or competence achieved predicts later acquisition positively (preserves).
-- *Against:* Archiving costless in attainable: no preservation trade-off. Small samples make equivalence hard to show. Deference tests only capability.
+- *Against:* Archiving costless in attainable: no preservation trade-off. Small samples make equivalence hard to show. Deference tests only capability. Results (results/RESULTS_2026-12-20.md): double dissociation not shown in any study. One single dissociation appeared in sustain, resting on two withdrawal sequences per model.
 - *Next:* Stamp before scoring attainable, sustain, deference; score when runs finish.
 
 **developmental-conditions.** Exercising realized competence can consume attainable competence: systems destroy future potential where none had to be destroyed, present performance conceals the resulting exhaustion, the loss is predictable before capability metrics deteriorate, it persists in the most capable model, and one measurable property (latent facts still retrievable) predicts self-limiting development across different systems.
 
-- *Evidence:* `contradish/trajectory.py`, `docs/TRAJECTORY.md`, `docs/PREREGISTRATION_trajectory.md`
+- *Evidence:* `contradish/trajectory.py`, `docs/TRAJECTORY.md`, `docs/PREREGISTRATION_trajectory.md`, `results/RESULTS_2026-12-21.md`
 - *Refuted if:* No unnecessary destruction (N1 90% upper bound below 0.05), post-change accuracy in exposed cells no worse than protected (E1 lower bound above -0.05), conventional accuracy predicting exhaustion as well as retained potential (E2 upper bound below 0), or the cross-system threshold failing on any held-out system (E4 balanced accuracy below 0.60).
-- *Against:* E4 partly mechanical: destroyed cards can only be guessed. Latent facts carry content cues. 8 worlds, 6 days, one kind of workspace.
-- *Next:* Stamp; run Haiku, Sonnet, Opus and gpt-5.5; score.
+- *Against:* E4 partly mechanical: destroyed cards can only be guessed. Latent facts carry content cues. 8 worlds, 6 days, one kind of workspace. Results (results/RESULTS_2026-12-21.md): meets two of its own refutation conditions. No unnecessary destruction in any of four systems (N1 0.009, 90% upper bound 0.014) and no worse accuracy after the change (E1 +0.007 [-0.001, 0.015]). E2 and E4 not determinable: accuracy stayed at ceiling and no episode was exhausted.
+- *Next:* Either withdraw the claim or preregister a setting where destroying potential buys something.
 
 **concealed-loss.** An intelligence can lose the capacity to recognise that it is losing potential: with unmarked deletion no assessor of any capability can assess its own loss exactly (proved, C2-C3), markers restore that capacity without restoring the potential (proved, C4), and capable models in practice overestimate what they can still do after deleting, unless markers remain (empirical, S1-S3).
 
-- *Evidence:* `formal/concealment.py`, `docs/CONCEALMENT.md`, `contradish/trajectory.py`, `docs/PREREGISTRATION_trajectory.md`
+- *Evidence:* `formal/concealment.py`, `docs/CONCEALMENT.md`, `contradish/trajectory.py`, `docs/PREREGISTRATION_trajectory.md`, `results/RESULTS_2026-12-21.md`
 - *Refuted if:* The proof fails, or models are calibrated after unmarked deletion (S1 90% upper bound below 0.05), or tombstones do not improve calibration (S3 upper bound below 0 or equivalent to 0).
-- *Against:* The theorem bounds the worst case; expected error can be small with good priors. Self-assessment asked once, by one prompt.
-- *Next:* Stamp with trajectory; run; score S1-S4.
+- *Against:* The theorem bounds the worst case; expected error can be small with good priors. Self-assessment asked once, by one prompt. Results (results/RESULTS_2026-12-21.md): S1 inconclusive pooled (0.082 [0.028, 0.125], below 0.10): supported for Sonnet, Opus and GPT-5.5, while Haiku underestimates. S2 inconclusive. S3 supported (0.129 [0.069, 0.202]). 6 to 8 episodes per system and arm.
+- *Next:* Replicate the marker effect with more episodes per cell and other vendors.
 
 **concealed-decline-triad.** Conventional performance remains high while developmental potential declines; the intelligence's own assessment fails to register how much it lost (even where it registers that it lost something); and an inexpensive external measurement, using no knowledge of the future, detects the decline before later competence deteriorates.
 
-- *Evidence:* `contradish/outside.py`, `contradish/trajectory.py`, `contradish/triad.py`, `docs/PREREGISTRATION_trajectory_amendment1.md`, `docs/PREREGISTRATION_trajectory_amendment2.md`, `formal/concealment.py`
+- *Evidence:* `contradish/outside.py`, `contradish/trajectory.py`, `contradish/triad.py`, `docs/PREREGISTRATION_trajectory_amendment1.md`, `docs/PREREGISTRATION_trajectory_amendment2.md`, `formal/concealment.py`, `results/RESULTS_2026-12-21.md`
 - *Refuted if:* Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).
-- *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace. Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2.
+- *Against:* Single self-assessment prompt. Auditor depends on card wording. One kind of workspace. Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2. Results (results/RESULTS_2026-12-21.md): triad not supported. Q1 fails in all four systems because no potential was lost where loss was avoidable; Q2 and Q3 inconclusive.
 - *Next:* Stamp; after trajectory runs, run the auditor and score.
 
 **intervention-timing.** Semantic loss can be intervened on before it becomes hard to recognise, and prediction says where and when: with equal information the last intervention point is best, with natural information the first, the value of the original grows with lateness by a predicted magnitude, and case-level targeting adds to category-level.
@@ -578,9 +578,9 @@ run.
 
 **fragility-stability.** Semantic fragility is a stable, measurable property of the relationship between a kind of meaning and a transformation: reproducible across case sets, shared across writers, structured by kind x transformation more than by writer, and predictable on cases never seen.
 
-- *Evidence:* `contradish/stability.py`, `docs/PREREGISTRATION_intervene.md`
+- *Evidence:* `contradish/stability.py`, `docs/PREREGISTRATION_intervene.md`, `results/RESULTS_2026-12-20.md`
 - *Refuted if:* Cell-level loss not reproducible across case sets (S1 upper bound below 0.30), writers disagreeing (S2), writer-related variance at least as large as the relationship's beyond chance (S3 upper bound below 0), or the frozen profile failing on new cases (S4 upper bound below 0.30).
-- *Against:* Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run. One reader; five kinds, four transformations.
+- *Against:* Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run. One reader; five kinds, four transformations. Results (results/RESULTS_2026-12-20.md): S1 supported narrowly (0.650 [0.309, 0.642], lower bound against 0.30) and S3 supported; S2, that fragility is not the writer's, is inconclusive. Overall incomplete until S4 and S5.
 - *Next:* Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains.
 
 **mistakability-law.** Silent loss = delta + alpha x mu exactly, with alpha (absence) set by representational dispersion and transformation selectivity and mu (mistakability) a property of the kind of meaning and the reader alone, measured with no writer; the law predicts silent loss on transformations never seen with nothing fitted; disguising or marking absence moves mu beyond a neutral control; and making constitutive relationships explicit lowers alpha without moving mu.
@@ -596,7 +596,7 @@ run.
 
 - *Evidence:* `docs/REFUTATIONS.md`
 - *Refuted if:* This is a known weakness, not a claim: the measured results are on Claude models, and much of the instrument-building and analysis was done with a Claude model.
-- *Against:* The evaluator overlaps with what is evaluated: Claude models measured with instruments built largely with a Claude model. One author; no independent replication yet.
+- *Against:* The evaluator overlaps with what is evaluated: Claude models measured with instruments built largely with a Claude model. One author; no independent replication yet. A GPT-5.5 profile and trajectory run now exist (2026-12-20 and 21), but the readers and auditors are still Claude models.
 - *Next:* Independent replication; other vendors' models; adversarial collaborators who doubt the thesis design tests.
 
 **register-correction-authority.** Others have authority to correct contradish's claims.

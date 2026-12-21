@@ -4,11 +4,20 @@ A contradish receipt answers one question about one action an AI agent took: **w
 who had the right to permit it, whether one of them did, and when. It is signed by whoever issued it, and anyone can
 check it offline.
 
-The point of a receipt is that **the issuer cannot certify itself.** The verdict is not something the issuer asserts.
+The point of a receipt is that **the issuer cannot claim a verdict its facts do not support.** The verdict is not something the issuer asserts.
 It is worked out again, by the checker, from what the receipt carries: who was entitled, who approved, who carried the
 action out. A receipt that says "allowed" when its contents do not is rejected. A receipt changed after signing is
-rejected. So a receipt from a platform about its own agent is worth as much as one from anyone else: the reader checks
-it rather than trusts it.
+rejected.
+
+**What it cannot do on its own is make the facts true.** They are the word of whoever holds the signing key, anyone can
+make a key, and the issuer's name is free text. A made-up approval, signed with a fresh key and named "contradish",
+passes every offline check. Before relying on a receipt, do one of these:
+
+| | Command | What it settles |
+|---|---|---|
+| Read the facts again | `contradish proof verify receipt.json --github` | every fact the verdict rests on, compared with GitHub now |
+| Know the signer | `contradish proof verify receipt.json --issuer-key HEX` | that a key you already trust signed it |
+| Have GitHub vouch for the signer | `gh attestation verify receipt.json --repo OWNER/NAME` | that a workflow in that repository made it (needs `attest: true`, below) |
 
 ## Issue one
 
@@ -20,12 +29,21 @@ contradish proof pr 42 --repo OWNER/NAME --key issuer.key --out receipt.json
 ```
 
 Or on every pull request, with the GitHub Action. Each run keeps the receipt in the run's artifacts and links to it
-from its comment. Store a key from `contradish proof keygen` as a secret to sign them with one key; without one, each
-run signs with a key made for that run.
+from its comment. Without a key, each run signs with a key made for that run, which shows the receipt has not been
+changed but identifies nobody. To say who issued it, use either or both of these: `attest: true`, where GitHub signs the
+receipt for your repository and workflow, or your own key from `contradish proof keygen`, stored as a secret, with its
+public key published where readers can find it.
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.90.0
+permissions:
+  contents: read
+  pull-requests: write
+  id-token: write          # for attest
+  attestations: write      # for attest
+# ...
+- uses: michelejoseph/contradish/agent-check@main      # attest needs the release after v1.90.0
   with:
+    attest: true
     receipt-key: ${{ secrets.CONTRADISH_RECEIPT_KEY }}
 ```
 
@@ -37,14 +55,15 @@ run signs with a key made for that run.
   --export DIR` copies both).
 - With contradish: `contradish proof verify receipt.json` or `contradish verify receipt.json`.
 
-Each prints VERIFIED or REJECTED and the verdict.
+Each prints VERIFIED or REJECTED, the verdict, and what was not checked.
 
 ## The public receipt log
 
 Receipts can be added to a public, append-only log at https://www.contradish.com/api/log, a Merkle tree with RFC 6962
 hashing. It accepts only receipts that pass the checks, never overwrites an entry, and its tree head is sealed every day
 in contradish's public record, anchored in Bitcoin, so the log cannot be rewritten without that showing. Anyone can ask
-for the proof that a receipt is in it and check that proof themselves.
+for the proof that a receipt is in it and check that proof themselves. Being in the log shows when a receipt existed, not
+that its facts are true.
 
 ```
 contradish proof publish receipt.json      # add it

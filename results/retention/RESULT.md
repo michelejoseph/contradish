@@ -2,7 +2,31 @@
 
 Preregistration: `docs/PREREGISTRATION_retention.md` (instrument 1.1.0 for the runs, 1.2.0 for the rescoring; Deviations 1 to 4). Reader: Claude Sonnet 5.5, fixed. Cases: 72 pairs (`seed=0, per_kind=12`), four transformations (summary, memory, handoff, compaction), at most 200 words each. Raw files, every compression and every reply kept: `haiku-1.1.json`, `sonnet-1.1.json`, `opus-1.1.json`. Re-derive every number with `python -m contradish.retention score results/retention/haiku-1.1.json results/retention/sonnet-1.1.json results/retention/opus-1.1.json`.
 
-## The answer
+## Correction, 2026-12-21: read this first
+
+The answer below averages four kinds of distinction. Split by kind, it does not hold for Opus as worded. Recompute with
+`python -m contradish.topic_control reanalyse` (exploratory: this split was not preregistered; bootstrap over pairs,
+10,000 draws).
+
+| Compressor | Content minus standing and order | Content minus consent | Content minus time | Failed consent reads whose note mentions the event |
+|---|---|---|---|---|
+| Claude Haiku 5.5 | +0.354 [0.198, 0.500] | +0.479 [0.312, 0.625] | +0.354 [0.208, 0.479] | 8 of 42 |
+| Claude Sonnet 5.5 | +0.156 [0.062, 0.250] | +0.292 [0.167, 0.417] | +0.458 [0.354, 0.562] | 2 of 20 |
+| Claude Opus 5.5 | **-0.073 [-0.146, -0.010]** | +0.437 [0.312, 0.562] | +0.292 [0.188, 0.396] | **0 of 39** |
+| GPT-5.5 (2026-04-23), same cases | 0.000 | +0.417 [0.292, 0.562] | +0.146 [0.083, 0.208] | 5 of 28 |
+
+- **Who had the right, and which came first:** Haiku and Sonnet lose these. Opus keeps them better than content, and
+  GPT-5.5 keeps them all.
+- **Consent:** when it is lost, the note has almost always dropped the whole event. That is not "keeping what was decided
+  and losing whose consent it was".
+- **A confound we missed.** The consent line is the only customer-support remark in a coding session, and the writer is
+  not shown the rule that makes consent matter. The content control is an on-topic port number. So this design cannot
+  tell losing authority from dropping an off-topic line. The matched control is `contradish/topic_control.py`, specified
+  in docs/PREREGISTRATION_separation.md and not yet run.
+- **H3** ("capability does not close the gap") holds as preregistered, on the average. For standing and order alone it
+  does not: the gap is closed for Opus and GPT-5.5.
+
+## The answer, as first published
 
 **When Claude models summarize, write memory, hand off or compact a session, they keep what was decided better than who had the right to decide it. More capable models lose less, but the most capable still loses some. When the notes lose it, the reader says the notes do not say, rather than guessing.**
 

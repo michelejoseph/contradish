@@ -2,13 +2,17 @@
 
 A receipt names the action, who had the right to permit it, whether one of them did, and when. It is signed by
 whoever issued it and checkable by anyone, offline, with a program that shares no code with contradish or with a web
-page that sends nothing anywhere. The issuer cannot certify itself: the verdict is re-derived from the receipt's own
-contents, so a receipt that says "allowed" when its contents do not is rejected.
+page that sends nothing anywhere. The verdict is re-derived from the receipt's own contents, so a receipt that says
+"allowed" when its contents do not is rejected. The contents themselves are the issuer's word: anyone can sign a
+receipt under any name. Trust them only from a key you know (--issuer-key), or read them again (--github).
 
     contradish proof keygen [--out issuer.key]                 a signing key; keep it
     contradish proof pr NUMBER --repo OWNER/NAME --key issuer.key [--issuer NAME] [--out receipt.json]
                                                                a receipt for an AI agent's pull request
-    contradish proof verify receipt.json                       VERIFIED or REJECTED, and the verdict
+    contradish proof verify receipt.json [--issuer-key HEX] [--github]
+                                                               VERIFIED or REJECTED, the verdict, and what was not
+                                                               checked. --issuer-key: only this signer. --github: read
+                                                               the pull request again and compare every fact
     contradish proof page --out verify.html                    the verify page: drop a receipt on it, nothing is sent
     contradish proof publish receipt.json                      add it to the public receipt log (contradish.com/api/log)
     contradish proof logged receipt.json                       is it in the log? the inclusion proof is checked here
@@ -67,6 +71,45 @@ def sign(rc: dict, seed: bytes, issuer: str, at: Optional[str] = None) -> dict:
                 issued_at=at or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
     body["verdict"] = chk.derive(body)[0]
     return dict(body, digest="sha256:" + hashlib.sha256(canon(body)).hexdigest(), signature=E.sign(seed, canon(body)).hex())
+
+
+def differences(rc: dict, fresh: dict) -> list:
+    """Every fact in a pull request receipt that GitHub does not show. FRESH is agentpr.evaluate's result for the same
+    pull request, read now. Empty means every fact the verdict rests on was confirmed."""
+    if "receipt_inputs" not in fresh:
+        return ["GitHub does not show this pull request with owned files (%s)" % fresh.get("reason", "nothing to compare")]
+    now, out = from_pr(fresh), []
+    low = lambda x: x.lower() if isinstance(x, str) else x  # noqa: E731
+    was, act = rc["action"], now["action"]
+    for k in ("ref", "url", "actor", "final_commit", "carried_out_by", "carried_out_at"):
+        if low(was.get(k)) != low(act.get(k)):
+            out.append("action.%s: the receipt says %r, GitHub says %r" % (k, was.get(k), act.get(k)))
+    for k in ("source", "location", "commit", "sha256"):
+        if rc["authority"].get(k) != now["authority"].get(k):
+            out.append("authority.%s: the receipt says %r, GitHub says %r" % (k, rc["authority"].get(k),
+                                                                             now["authority"].get(k)))
+    groups = lambda a: sorted((sorted(map(low, g["entitled"])), sorted(g["things"])) for g in a["groups"])  # noqa: E731
+    if groups(rc["authority"]) != groups(now["authority"]):
+        out.append("authority.groups: GitHub shows different owned files or owners")
+    teams = lambda a: {low(t): sorted(map(low, m)) for t, m in (a.get("teams") or {}).items()}  # noqa: E731
+    if teams(rc["authority"]) != teams(now["authority"]):
+        out.append("authority.teams: the team members listed are not the ones GitHub shows this token")
+    seen = lambda x: {(low(p["by"]), p.get("commit")) for p in x.get("permission") or []}  # noqa: E731
+    out += ["permission: GitHub shows no approval by %s on %s" % p for p in sorted(seen(rc) - seen(now), key=str)]
+    out += ["permission: GitHub shows an approval by %s on %s that the receipt leaves out" % p
+            for p in sorted(seen(now) - seen(rc), key=str)]
+    return out
+
+
+def recheck(rc: dict, gh=None) -> list:
+    """Read a valid receipt's pull request again and return the differences."""
+    import re
+    a = rc["action"]
+    m = re.fullmatch(r"([\w.-]+/[\w.-]+)#(\d+)", a.get("ref") or "")
+    if a.get("kind") != "pull request" or a.get("system") != "github" or not m:
+        return ["only a GitHub pull request can be read again"]
+    from contradish import agentpr as A
+    return differences(rc, A.evaluate(gh or A.P.GitHub(), m.group(1), int(m.group(2)), all_authors=True))
 
 
 def _checker():
@@ -128,9 +171,22 @@ def main(argv: list) -> int:
         return 0
     if cmd == "verify":
         if len(argv) < 2:
-            print("usage: contradish proof verify receipt.json", file=sys.stderr)
+            print("usage: contradish proof verify receipt.json [--issuer-key HEX] [--github]", file=sys.stderr)
             return 2
-        return subprocess.call([sys.executable, "-I", os.path.join(HERE, "proof_receipt_check.py"), argv[1]])
+        rest = [a for a in argv[1:] if a != "--github"]
+        code = subprocess.call([sys.executable, "-I", os.path.join(HERE, "proof_receipt_check.py"), *rest])
+        if code or "--github" not in argv:
+            return code
+        path = next(a for i, a in enumerate(rest) if not a.startswith("--") and (i == 0 or rest[i - 1] != "--issuer-key"))
+        with open(path, encoding="utf-8") as f:
+            diff = recheck(json.load(f))
+        if diff:
+            print("  NOT CONFIRMED by GitHub, so do not rely on it (or the pull request changed after it was issued):")
+            for d in diff:
+                print("    " + d)
+            return 1
+        print("  CONFIRMED: every fact the verdict rests on was read again from GitHub just now, and matches")
+        return 0
     if cmd in ("publish", "logged", "head"):
         from contradish import translog
         return translog.main(argv)

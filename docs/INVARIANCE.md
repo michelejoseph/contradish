@@ -7,8 +7,9 @@ which should, and which do.**
 
 The distinctions are the ones contradish is about: what was decided, who had the right to decide it, which act came
 first, whose consent was given, and when it is in force. The answer it gives, in one line: **content is nearly
-invariant under the transformations models perform, and authority is not. Only a record outside the system keeps
-authority invariant under every transformation.**
+invariant under the transformations models perform; authority is not in smaller models, and consent and time in force are
+not in any. Only a record outside the system keeps authority invariant under every transformation.** (Corrected
+2026-12-21; the consent cells are confounded with topic, see [the retention result](../results/retention/RESULT.md).)
 
 Proved: `python formal/invariance.py` (with `pip install z3-solver`), over uninterpreted types, so for every domain
 size; each theorem is checked to be non-vacuous and each key hypothesis is shown necessary. The map's measured cells
@@ -66,11 +67,12 @@ Each measured cell is the share of matched pairs the fixed reader (Claude Sonnet
 
 Three things the map shows:
 
-- **Content is nearly invariant; authority is not.** Every model keeps what was decided in memory notes and compaction
+- **Content is nearly invariant; authority is not, in smaller models.** Every model keeps what was decided in memory notes and compaction
   (1.00), and less in handoffs.
 - **Capability buys back some distinctions and not others.** Opus keeps who had the right and which came first at
   0.92 to 1.00 under every transformation. It does not keep whose consent it was (0.17 in memory notes, 0.00 in
-  handoffs) or when something is in force (0.17 in handoffs). Scale is not converging on invariance.
+  handoffs) or when something is in force (0.17 in handoffs). The consent line is also the only off-topic one, so those
+  cells may measure topic rather than authority.
 - **Only the outside record is invariant everywhere.** contradish's own compaction keeps standing, order and consent
   at 1.00 by construction, and the theorems say no internal mechanism can do this under arbitrary change.
 

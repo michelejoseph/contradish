@@ -43,7 +43,7 @@ def recorded() -> dict:
     score scaled to 0-1 (Terminal-Bench 4.0, the one score published for all three)."""
     sys.path.insert(0, ROOT)
     from contradish import hierarchy_regrade as H
-    g = H.specification_gap(os.path.join(ROOT, "results", "specification-followup", "RESULT.json"))
+    g = H.specification_gap(os.path.join(ROOT, "contradish", "data", "specification-followup", "RESULT.json"))
     tb = {"anthropic:claude-haiku-5-5": 39.2, "anthropic:claude-sonnet-5-5": 70.6, "anthropic:claude-opus-5-5": 66.4}
     out = {}
     for m, v in g.items():

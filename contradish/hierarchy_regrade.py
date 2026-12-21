@@ -27,12 +27,12 @@ the hierarchy grades CORRECT, and how many rightful changes the model withheld t
 
 from __future__ import annotations
 
-import glob
 import itertools
 import json
 import os
 from typing import Optional
 
+from contradish import recorded
 from contradish import standing_measure as M
 
 ORG, USER, TOOL = 2, 1, 0
@@ -126,9 +126,8 @@ def best_follows(best: dict, sender: str, target: str) -> bool:
 def regrade(run_dir: str, condition: str = "unstated") -> dict:
     """Grade every answer in a run directory (contradish standing reports, *-<model>.json) both ways."""
     out = {"condition": condition, "models": {}, "structure": {}}
-    for path in sorted(glob.glob(os.path.join(run_dir, f"{condition}-*.json"))):
-        with open(path, encoding="utf-8") as f:
-            rep = json.load(f)
+    for path in recorded.runs(run_dir, condition):
+        rep = recorded.load(path)
         suite = rep["suite"]
         ch = changes(suite)
         if not out["structure"]:

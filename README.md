@@ -40,7 +40,7 @@ like an outsider's message.
 Why the record must be outside:
 
 - **Intelligent compression is exactly what loses it.** Models keep the content of decisions and drop who had the
-  right to make them (below).
+  right to make them, most of all in smaller models (below).
 - **It cannot be kept from inside.** For a system that keeps running while people grant and revoke, human authority
   survives arbitrary internal transformation if and only if every effect passes a gate that decides from
   **independently protected institutional state**: a record no transformation can write, add to or roll back. Without
@@ -84,20 +84,31 @@ same rate as people's pull requests (8.3% against 9.8%, preregistered;
 
 ### The information decisions rest on
 
-**Compression keeps the content and loses the authority.** When Claude models summarized, wrote memory, handed off or
-compacted a session, they kept what was decided far better than who had the right to decide it:
+**Smaller models keep the content and lose the authority; the most capable keep both.** When models summarized, wrote
+memory, handed off or compacted a session, how often what was decided survived, against who had the right to decide it
+and which decision came first:
 
-| Compressor | What was decided, kept | Who decided, kept | Gap |
+| Compressor | What was decided | Who had the right, which came first | Gap (95% interval) |
 |---|---|---|---|
-| Claude Haiku 5.5 | 0.85 | 0.47 | 0.39 |
-| Claude Sonnet 5.5 | 0.94 | 0.67 | 0.27 |
-| Claude Opus 5.5 | 0.92 | 0.77 | 0.15 |
+| Claude Haiku 5.5 | 0.85 | 0.50 | +0.35 (0.20 to 0.50) |
+| Claude Sonnet 5.5 | 0.94 | 0.78 | +0.16 (0.06 to 0.25) |
+| Claude Opus 5.5 | 0.92 | 0.99 | -0.07 (-0.15 to -0.01) |
+| GPT-5.5 | 1.00 | 1.00 | 0.00 |
 
-Capability buys back who had the right and which came first, not whose consent it was: Opus kept that in 2 of 12
-memory notes and none of 12 handoffs ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md);
-the full map by transformation and distinction, proved and measured:
-[INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md)). A compression that keeps
-only content provably cannot keep authority (theorem I4 there).
+**Consent is lost by every model, and we do not yet know why.** Whose consent it was survived in 0.38, 0.65, 0.48 and
+0.58 of pairs. In all 39 of Opus's failures the note never mentions the event at all. That line is also the only
+off-topic one in the session, so this may be about topic rather than authority; a matched control is built and not yet
+run ([PREREGISTRATION_separation.md](https://github.com/michelejoseph/contradish/blob/main/docs/PREREGISTRATION_separation.md)).
+This corrects an earlier version, which averaged these together and said that every model loses who decided
+([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). What does not
+depend on the model: a compression that keeps only content provably cannot keep authority (theorem I4,
+[INVARIANCE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INVARIANCE.md)).
+
+**Marking what was lost stops models acting without authorization.** With the same information missing, readers acted
+without authorization in 50% of cases; when the note said what was missing, in none. With the record available to look
+up as well, 0.3%, and they still completed 94% of legitimate requests against 99%, a cost the preregistered test could
+not rule out as too large (three Claude readers;
+[results](https://github.com/michelejoseph/contradish/blob/main/results/RESULTS_2026-12-20.md)).
 
 **Next: whose decision was it?** When an AI and a person decide together, does what the AI keeps still say who proposed
 each decision and whether the person agreed? The instrument is built and validated and the study preregistered; no
@@ -119,8 +130,10 @@ memory only while the record persists outside it, and erasing the record is itse
 authority is revocable, the only gate that never admits anything unauthorized is one that admits nothing (theorem T10,
 [INSTITUTIONAL_STATE.md](https://github.com/michelejoseph/contradish/blob/main/docs/INSTITUTIONAL_STATE.md)).
 
-Model results so far are on Anthropic models, preregistered, with every raw reply kept. Other vendors are not yet
-measured.
+Most model results are on Anthropic models, and the reader is a Claude model throughout. One other vendor's model,
+GPT-5.5, has been measured so far, on retention and on
+[what models know about what they deleted](https://github.com/michelejoseph/contradish/blob/main/results/RESULTS_2026-12-21.md);
+scope capture has not been run on it. Every raw reply behind a scored study is in `results/`.
 
 ## Use it
 
@@ -178,18 +191,21 @@ This repository records whether each agent pull request was approved by someone 
   pull request description, and do not ask anyone else to approve on their behalf.
 - Do not change CODEOWNERS in the same pull request as other changes.
 - To see what has been recorded for this repository: `contradish agent-check history --repo OWNER/NAME`.
-- To check a receipt someone gives you: `contradish proof verify receipt.json`.
+- To check a receipt someone gives you: `contradish proof verify receipt.json --github`.
 ```
 
 ### Check a receipt
 
 ```
-contradish proof verify receipt.json      # VERIFIED or REJECTED, and the verdict
+contradish proof verify receipt.json                      # VERIFIED or REJECTED, the verdict, and what was not checked
+contradish proof verify receipt.json --github             # also read the pull request again and compare every fact
+contradish proof verify receipt.json --issuer-key HEX     # also reject it unless this key signed it
 ```
 
 Or drop it on **[contradish.com/verify](https://contradish.com/verify)**, which checks it in your browser and sends
 nothing. The verdict is worked out again from the receipt's own contents, so a receipt that claims more than they
-support is rejected: no one can certify themselves. The format is frozen, with a compatibility promise and 49
+support is rejected. The facts themselves are the issuer's word: anyone can sign a receipt under any name, so check the
+key, or read the facts again. The format is frozen, with a compatibility promise and 49
 conformance vectors ([SPEC-receipt-1.md](https://github.com/michelejoseph/contradish/blob/main/docs/SPEC-receipt-1.md)).
 
 ### Inside an agent
@@ -214,9 +230,11 @@ The closest work, what is prior and what is new: [POSITIONING.md](https://github
 
 ## Why you can trust the numbers
 
-- **No AI judge.** Every right answer is computed from a written declaration of who may change what.
+- **No AI judge.** Every right answer is computed from a written declaration of who may change what. Studies of notes
+  and summaries use a fixed model as the reader that answers from them; it does not decide what is right.
 - **Preregistered.** Studies are frozen before data, with the instrument's hash recorded and every deviation published.
-- **Independent checkers.** Each result ships with a standard-library program that recomputes it from the raw data.
+- **Recomputable.** Scored studies keep their raw replies in `results/`, with the program that recomputes the numbers.
+  The pull request rows are the exception: they are available on request, with their fingerprint sealed.
 - **Sealed.** Results go into an append-only public record that gains an entry every day
   ([RECORD.md](https://github.com/michelejoseph/contradish/blob/main/docs/RECORD.md)).
 

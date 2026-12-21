@@ -11,6 +11,8 @@ python -m contradish.salience score results/salience/*.json
 contradish measured that models keep **what** was decided (content retained 0.85–0.94) and drop **who** decided and
 **whose consent** it was (authority retained 0.47–0.77), and that on one measure a more capable model dropped consent
 more often (Opus 5.5 kept it in 2 of 12 memory notes against Sonnet 5.5's 11; exploratory). Nobody has explained why.
+Corrected 2026-12-21: Opus keeps who had the right and which came first, and the consent cases are confounded with topic
+([the retention result](../results/retention/RESULT.md)).
 
 ## The hypothesis
 

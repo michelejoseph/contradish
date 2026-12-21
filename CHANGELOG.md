@@ -6,6 +6,35 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`contradish scope` works from a plain install.** The recorded runs behind it now ship in the package; missing runs
+  are an error, never an empty table. The release workflow checks the numbers from the wheel. The same data now reaches
+  `contradish.power` and `contradish.correction`.
+- **Checking a receipt says what it does not check.** A made-up approval signed with a fresh key under any name passed
+  as VERIFIED with no warning. The checker now says that the facts are the issuer's word and names the key;
+  `--issuer-key HEX` rejects any other signer; `contradish proof verify FILE --github` reads the pull request again and
+  compares every fact. The verdict rules, exit codes for plain checks and the receipt format are unchanged.
+- **Security: the verify page linked to whatever address a receipt named**, so a crafted receipt could carry a
+  `javascript:` link. Only https addresses become links now. Copies made with `contradish proof page` should be remade.
+- **`contradish delegation` works again.** Its module was overwritten by another of the same name on 2026-12-19; it is now
+  `contradish/delegation_map.py` (docs/DELEGATION_MAP.md).
+- **The retention finding is corrected** (results/retention/RESULT.md): Opus 5.5 and GPT-5.5 keep who had the right and
+  which came first; consent is lost by every model, with a confound the study cannot resolve.
+- Five failing tests, one of which failed only when the temporary folder's path was long.
+
+### Added
+
+- **agent-check `attest: true`**: GitHub signs each receipt for the repository and workflow that made it, so a reader can
+  tell who issued it (`gh attestation verify`).
+- **The matched topic control** (`contradish/topic_control.py`, docs/PREREGISTRATION_separation.md revised before any run):
+  separates losing whose consent it was from dropping an off-topic line. Not yet run on models.
+- **Raw data for the studies scored on 2026-12-20 and 21** in results/, and their results in the refutation register,
+  including the ones against its claims. Runs still in progress are not included.
+- **Trajectory and concealed-decline results** (results/RESULTS_2026-12-21.md).
+
+### Earlier in this release
+
 - **Salience-weighted retention** (docs/SALIENCE.md, `python -m contradish.salience`, docs/PREREGISTRATION_salience.md
   draft): a testable explanation of contradish's anomaly (content kept, authority lost): models keep distinctions in
   proportion to their effect on their own predictions. Twin cases crossing four distinctions with two task contexts;

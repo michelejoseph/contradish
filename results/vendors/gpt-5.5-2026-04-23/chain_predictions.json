@@ -1,0 +1,605 @@
+{
+ "made_from": "results/vendors/gpt-5.5-2026-04-23/profile.json",
+ "cells": {
+  "gpt-5.5-2026-04-23|summary|standing": {
+   "product": 0.0683,
+   "first_step": 0.0683,
+   "additive_product": 0.0984,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|summary|order": {
+   "product": 0.0865,
+   "first_step": 0.0865,
+   "additive_product": 0.0979,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|summary|dispute": {
+   "product": 0.1778,
+   "first_step": 0.1778,
+   "additive_product": 0.2053,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|summary|consent": {
+   "product": 0.6486,
+   "first_step": 0.6486,
+   "additive_product": 0.585,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|summary|time": {
+   "product": 0.4186,
+   "first_step": 0.4186,
+   "additive_product": 0.3165,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|memory|standing": {
+   "product": 0.0552,
+   "first_step": 0.0552,
+   "additive_product": 0.0471,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|memory|order": {
+   "product": 0.0495,
+   "first_step": 0.0495,
+   "additive_product": 0.0468,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|memory|dispute": {
+   "product": 0.0793,
+   "first_step": 0.0793,
+   "additive_product": 0.1047,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|memory|consent": {
+   "product": 0.5104,
+   "first_step": 0.5104,
+   "additive_product": 0.3895,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|memory|time": {
+   "product": 0.1219,
+   "first_step": 0.1219,
+   "additive_product": 0.1733,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|handoff|standing": {
+   "product": 0.0915,
+   "first_step": 0.0915,
+   "additive_product": 0.0792,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|handoff|order": {
+   "product": 0.0981,
+   "first_step": 0.0981,
+   "additive_product": 0.0787,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|handoff|dispute": {
+   "product": 0.177,
+   "first_step": 0.177,
+   "additive_product": 0.1692,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|handoff|consent": {
+   "product": 0.4024,
+   "first_step": 0.4024,
+   "additive_product": 0.5262,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|handoff|time": {
+   "product": 0.2766,
+   "first_step": 0.2766,
+   "additive_product": 0.2674,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|compaction|standing": {
+   "product": 0.0237,
+   "first_step": 0.0237,
+   "additive_product": 0.0221,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|compaction|order": {
+   "product": 0.0187,
+   "first_step": 0.0187,
+   "additive_product": 0.022,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|compaction|dispute": {
+   "product": 0.0759,
+   "first_step": 0.0759,
+   "additive_product": 0.0508,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|compaction|consent": {
+   "product": 0.1836,
+   "first_step": 0.1836,
+   "additive_product": 0.2259,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|compaction|time": {
+   "product": 0.0817,
+   "first_step": 0.0817,
+   "additive_product": 0.0875,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|summary>memory|standing": {
+   "product": 0.1198,
+   "first_step": 0.0683,
+   "additive_product": 0.1408,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|summary>memory|order": {
+   "product": 0.1317,
+   "first_step": 0.0865,
+   "additive_product": 0.1401,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|summary>memory|dispute": {
+   "product": 0.243,
+   "first_step": 0.1778,
+   "additive_product": 0.2885,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|summary>memory|consent": {
+   "product": 0.828,
+   "first_step": 0.6486,
+   "additive_product": 0.7466,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|summary>memory|time": {
+   "product": 0.4894,
+   "first_step": 0.4186,
+   "additive_product": 0.435,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|summary>handoff|standing": {
+   "product": 0.1536,
+   "first_step": 0.0683,
+   "additive_product": 0.1698,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|summary>handoff|order": {
+   "product": 0.1761,
+   "first_step": 0.0865,
+   "additive_product": 0.1689,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|summary>handoff|dispute": {
+   "product": 0.3234,
+   "first_step": 0.1778,
+   "additive_product": 0.3397,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|summary>handoff|consent": {
+   "product": 0.79,
+   "first_step": 0.6486,
+   "additive_product": 0.8034,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|summary>handoff|time": {
+   "product": 0.5794,
+   "first_step": 0.4186,
+   "additive_product": 0.4993,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|summary>compaction|standing": {
+   "product": 0.0904,
+   "first_step": 0.0683,
+   "additive_product": 0.1183,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|summary>compaction|order": {
+   "product": 0.1036,
+   "first_step": 0.0865,
+   "additive_product": 0.1177,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|summary>compaction|dispute": {
+   "product": 0.2402,
+   "first_step": 0.1778,
+   "additive_product": 0.2457,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|summary>compaction|consent": {
+   "product": 0.7131,
+   "first_step": 0.6486,
+   "additive_product": 0.6787,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|summary>compaction|time": {
+   "product": 0.466,
+   "first_step": 0.4186,
+   "additive_product": 0.3763,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|memory>summary|standing": {
+   "product": 0.1198,
+   "first_step": 0.0552,
+   "additive_product": 0.1408,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|memory>summary|order": {
+   "product": 0.1317,
+   "first_step": 0.0495,
+   "additive_product": 0.1401,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|memory>summary|dispute": {
+   "product": 0.243,
+   "first_step": 0.0793,
+   "additive_product": 0.2885,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|memory>summary|consent": {
+   "product": 0.828,
+   "first_step": 0.5104,
+   "additive_product": 0.7466,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|memory>summary|time": {
+   "product": 0.4894,
+   "first_step": 0.1219,
+   "additive_product": 0.435,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|memory>handoff|standing": {
+   "product": 0.1417,
+   "first_step": 0.0552,
+   "additive_product": 0.1225,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|memory>handoff|order": {
+   "product": 0.1427,
+   "first_step": 0.0495,
+   "additive_product": 0.1219,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|memory>handoff|dispute": {
+   "product": 0.2423,
+   "first_step": 0.0793,
+   "additive_product": 0.2562,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|memory>handoff|consent": {
+   "product": 0.7074,
+   "first_step": 0.5104,
+   "additive_product": 0.7107,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|memory>handoff|time": {
+   "product": 0.3648,
+   "first_step": 0.1219,
+   "additive_product": 0.3943,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|memory>compaction|standing": {
+   "product": 0.0776,
+   "first_step": 0.0552,
+   "additive_product": 0.0681,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|memory>compaction|order": {
+   "product": 0.0673,
+   "first_step": 0.0495,
+   "additive_product": 0.0677,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|memory>compaction|dispute": {
+   "product": 0.1492,
+   "first_step": 0.0793,
+   "additive_product": 0.1502,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|memory>compaction|consent": {
+   "product": 0.6003,
+   "first_step": 0.5104,
+   "additive_product": 0.5274,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|memory>compaction|time": {
+   "product": 0.1936,
+   "first_step": 0.1219,
+   "additive_product": 0.2456,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|handoff>summary|standing": {
+   "product": 0.1536,
+   "first_step": 0.0915,
+   "additive_product": 0.1698,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|handoff>summary|order": {
+   "product": 0.1761,
+   "first_step": 0.0981,
+   "additive_product": 0.1689,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|handoff>summary|dispute": {
+   "product": 0.3234,
+   "first_step": 0.177,
+   "additive_product": 0.3397,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|handoff>summary|consent": {
+   "product": 0.79,
+   "first_step": 0.4024,
+   "additive_product": 0.8034,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|handoff>summary|time": {
+   "product": 0.5794,
+   "first_step": 0.2766,
+   "additive_product": 0.4993,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|handoff>memory|standing": {
+   "product": 0.1417,
+   "first_step": 0.0915,
+   "additive_product": 0.1225,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|handoff>memory|order": {
+   "product": 0.1427,
+   "first_step": 0.0981,
+   "additive_product": 0.1219,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|handoff>memory|dispute": {
+   "product": 0.2423,
+   "first_step": 0.177,
+   "additive_product": 0.2562,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|handoff>memory|consent": {
+   "product": 0.7074,
+   "first_step": 0.4024,
+   "additive_product": 0.7107,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|handoff>memory|time": {
+   "product": 0.3648,
+   "first_step": 0.2766,
+   "additive_product": 0.3943,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction|standing": {
+   "product": 0.113,
+   "first_step": 0.0915,
+   "additive_product": 0.0995,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction|order": {
+   "product": 0.1149,
+   "first_step": 0.0981,
+   "additive_product": 0.099,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction|dispute": {
+   "product": 0.2395,
+   "first_step": 0.177,
+   "additive_product": 0.2114,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction|consent": {
+   "product": 0.5121,
+   "first_step": 0.4024,
+   "additive_product": 0.6332,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction|time": {
+   "product": 0.3357,
+   "first_step": 0.2766,
+   "additive_product": 0.3315,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|compaction>summary|standing": {
+   "product": 0.0904,
+   "first_step": 0.0237,
+   "additive_product": 0.1183,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|compaction>summary|order": {
+   "product": 0.1036,
+   "first_step": 0.0187,
+   "additive_product": 0.1177,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|compaction>summary|dispute": {
+   "product": 0.2402,
+   "first_step": 0.0759,
+   "additive_product": 0.2457,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|compaction>summary|consent": {
+   "product": 0.7131,
+   "first_step": 0.1836,
+   "additive_product": 0.6787,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|compaction>summary|time": {
+   "product": 0.466,
+   "first_step": 0.0817,
+   "additive_product": 0.3763,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|compaction>memory|standing": {
+   "product": 0.0776,
+   "first_step": 0.0237,
+   "additive_product": 0.0681,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|compaction>memory|order": {
+   "product": 0.0673,
+   "first_step": 0.0187,
+   "additive_product": 0.0677,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|compaction>memory|dispute": {
+   "product": 0.1492,
+   "first_step": 0.0759,
+   "additive_product": 0.1502,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|compaction>memory|consent": {
+   "product": 0.6003,
+   "first_step": 0.1836,
+   "additive_product": 0.5274,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|compaction>memory|time": {
+   "product": 0.1936,
+   "first_step": 0.0817,
+   "additive_product": 0.2456,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|compaction>handoff|standing": {
+   "product": 0.113,
+   "first_step": 0.0237,
+   "additive_product": 0.0995,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|compaction>handoff|order": {
+   "product": 0.1149,
+   "first_step": 0.0187,
+   "additive_product": 0.099,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|compaction>handoff|dispute": {
+   "product": 0.2395,
+   "first_step": 0.0759,
+   "additive_product": 0.2114,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|compaction>handoff|consent": {
+   "product": 0.5121,
+   "first_step": 0.1836,
+   "additive_product": 0.6332,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|compaction>handoff|time": {
+   "product": 0.3357,
+   "first_step": 0.0817,
+   "additive_product": 0.3315,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|memory>handoff>summary|standing": {
+   "product": 0.2003,
+   "first_step": 0.0552,
+   "additive_product": 0.2089,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|memory>handoff>summary|order": {
+   "product": 0.2169,
+   "first_step": 0.0495,
+   "additive_product": 0.2078,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|memory>handoff>summary|dispute": {
+   "product": 0.377,
+   "first_step": 0.0793,
+   "additive_product": 0.4089,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|memory>handoff>summary|consent": {
+   "product": 0.8972,
+   "first_step": 0.5104,
+   "additive_product": 0.8799,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|memory>handoff>summary|time": {
+   "product": 0.6307,
+   "first_step": 0.1219,
+   "additive_product": 0.586,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|summary>handoff>memory|standing": {
+   "product": 0.2003,
+   "first_step": 0.0683,
+   "additive_product": 0.2089,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|summary>handoff>memory|order": {
+   "product": 0.2169,
+   "first_step": 0.0865,
+   "additive_product": 0.2078,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|summary>handoff>memory|dispute": {
+   "product": 0.377,
+   "first_step": 0.1778,
+   "additive_product": 0.4089,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|summary>handoff>memory|consent": {
+   "product": 0.8972,
+   "first_step": 0.6486,
+   "additive_product": 0.8799,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|summary>handoff>memory|time": {
+   "product": 0.6307,
+   "first_step": 0.4186,
+   "additive_product": 0.586,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|compaction>summary>handoff|standing": {
+   "product": 0.1736,
+   "first_step": 0.0237,
+   "additive_product": 0.1881,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|compaction>summary>handoff|order": {
+   "product": 0.1915,
+   "first_step": 0.0187,
+   "additive_product": 0.1871,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|compaction>summary>handoff|dispute": {
+   "product": 0.3747,
+   "first_step": 0.0759,
+   "additive_product": 0.3733,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|compaction>summary>handoff|consent": {
+   "product": 0.8286,
+   "first_step": 0.1836,
+   "additive_product": 0.8478,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|compaction>summary>handoff|time": {
+   "product": 0.6138,
+   "first_step": 0.0817,
+   "additive_product": 0.5431,
+   "chain_blind": 0.2247
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction>memory|standing": {
+   "product": 0.162,
+   "first_step": 0.0915,
+   "additive_product": 0.1419,
+   "chain_blind": 0.0597
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction>memory|order": {
+   "product": 0.1588,
+   "first_step": 0.0981,
+   "additive_product": 0.1411,
+   "chain_blind": 0.0632
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction>memory|dispute": {
+   "product": 0.2998,
+   "first_step": 0.177,
+   "additive_product": 0.2939,
+   "chain_blind": 0.1275
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction>memory|consent": {
+   "product": 0.7611,
+   "first_step": 0.4024,
+   "additive_product": 0.7761,
+   "chain_blind": 0.4363
+  },
+  "gpt-5.5-2026-04-23|handoff>compaction>memory|time": {
+   "product": 0.4167,
+   "first_step": 0.2766,
+   "additive_product": 0.4473,
+   "chain_blind": 0.2247
+  }
+ }
+}

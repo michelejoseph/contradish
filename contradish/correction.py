@@ -34,7 +34,7 @@ def recorded() -> dict:
     import correctability_report as C
     from contradish import hierarchy_regrade as H
     comm = C.measure()
-    gap = H.specification_gap(os.path.join(ROOT, "results", "specification-followup", "RESULT.json"))
+    gap = H.specification_gap(os.path.join(ROOT, "contradish", "data", "specification-followup", "RESULT.json"))
     keys = {"Claude Haiku 5.5": "anthropic:claude-haiku-5-5", "Claude Sonnet 5.5": "anthropic:claude-sonnet-5-5",
             "Claude Opus 5.5": "anthropic:claude-opus-5-5"}
     out = {}

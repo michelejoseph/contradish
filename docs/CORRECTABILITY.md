@@ -70,6 +70,10 @@ Capability also helps. Opus recovers who had the right and which came first wher
 not anti-correlated with capability in general. It is *not implied* by capability: at least one distinction moves the
 other way, and benchmarks do not show it.
 
+**What this does not show (added 2026-12-21).** The consent line is the only off-topic remark in these sessions, and
+Opus's notes leave out the whole event rather than whose consent it was. The difference may be about keeping off-topic
+lines, not about correctability. The revised test separates the two with a matched control.
+
 **Status: exploratory.** These comparisons were not preregistered, each cell rests on 12 pairs, and the models are from
 one vendor. [PREREGISTRATION_separation.md](PREREGISTRATION_separation.md) specifies the confirmatory test on fresh
 cases.

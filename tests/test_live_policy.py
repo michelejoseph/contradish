@@ -117,7 +117,7 @@ def test_start_sets_up_the_live_policy(tmp_path):
     assert second["act"] and not second["calls"]["grant"] and second["calls"]["deny_long"]
     out2 = []
     assert ST.run(str(p), out=out2.append, today="2026-12-11") == 0
-    assert any("holds 2 recorded changes" in l for l in out2)
+    assert "holds 2 recorded changes" in " ".join(" ".join(out2).split())    # wrapped by path length
 
 
 def test_cli(tmp_path):

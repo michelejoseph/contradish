@@ -46,6 +46,10 @@ jobs:
           python -m zipfile -l dist/*.whl | grep -q 'contradish/py.typed'
           python -m zipfile -l dist/*.whl | grep -q 'contradish/change_check.py'
           python -m zipfile -l dist/*.whl | grep -q 'contradish/templates/quick_demo_memory.json'
+          # The README's headline command must reproduce its numbers from the wheel alone, outside the repository.
+          python -m venv /tmp/fromwheel
+          /tmp/fromwheel/bin/pip install -q dist/*.whl
+          (cd /tmp && /tmp/fromwheel/bin/contradish scope | grep -q '106 (100%)')
       - uses: actions/upload-artifact@v4
         with:
           name: dist

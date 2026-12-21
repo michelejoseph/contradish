@@ -100,8 +100,10 @@ The theorems quantify over arbitrary transformations, the worst case. Ordinary t
 and they still do not preserve authority. In contradish's preregistered retention study, Claude Haiku, Sonnet and Opus
 5.5 summarizing, writing memory, handing off and compacting kept what was decided at 0.85 to 0.94 and who had the
 right to decide it at 0.47 to 0.77; Opus kept whose consent it was in 2 of 12 memory notes and none of 12 handoffs
-([results/retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). Authority held
-inside the system is lost even by the transformations it undergoes every day.
+([results/retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). Corrected 2026-12-21:
+Opus kept who had the right and which came first (0.98 and 1.00); its losses are in consent and time, and the consent
+cases are confounded with topic. Authority held inside a system can be lost by the transformations it undergoes every
+day, and how much depends on the model.
 
 ## Prior work
 

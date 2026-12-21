@@ -7,7 +7,12 @@ when. This checker shares no code with contradish (ed25519.py is loaded by path 
 library only. It checks the issuer's signature over the receipt, then re-derives the verdict from what the receipt
 carries. Any disagreement rejects it.
 
-    python proof_receipt_check.py RECEIPT.json        exit 0 VERIFIED, 1 REJECTED
+    python proof_receipt_check.py RECEIPT.json                      exit 0 VERIFIED, 1 REJECTED
+    python proof_receipt_check.py RECEIPT.json --issuer-key HEX     also reject it unless this key signed it
+
+VERIFIED does not mean the facts are true. They are the issuer's word, anyone can sign a receipt, and the issuer's
+name is free text. Know whose key it is (--issuer-key), or read the facts again from their source: for a pull request,
+`contradish proof verify RECEIPT.json --github`.
 
 The rule it re-derives. The action touched one or more groups of things (files, for a pull request), each with the
 people entitled to permit changes to it. A group is permitted when one of its entitled people approved (before a
@@ -176,7 +181,28 @@ def check_text(text):
     return check(rc)
 
 
+def limits(rc, trusted=False):
+    """What a valid receipt leaves open, in words a reader cannot miss."""
+    iss = rc["issuer"]
+    name = iss.get("name") if isinstance(iss.get("name"), str) else "no name"
+    out = ["checked: the signature, and that the verdict follows from the facts in the receipt"]
+    if trusted:
+        out.append("signed by the key you named; the facts are that signer's word")
+    else:
+        out.append("NOT checked: whether those facts are true. Anyone can sign a receipt, under any name.")
+        out.append("signed by key %s, which calls itself %s" % (iss["public_key"], json.dumps(name)))
+    return out
+
+
 def main(argv):
+    argv, want = list(argv), None
+    if "--issuer-key" in argv:
+        i = argv.index("--issuer-key")
+        want = argv[i + 1].strip().lower() if i + 1 < len(argv) else ""
+        del argv[i:i + 2]
+        if not _hex(want, 64):
+            print("--issuer-key takes the issuer's public key: 64 hex digits")
+            return 2
     if len(argv) != 1:
         print(__doc__.strip())
         return 2
@@ -187,10 +213,13 @@ def main(argv):
         print("REJECTED  %s: cannot read a receipt (%s)" % (argv[0], e))
         return 1
     problems = check(rc)
+    if not problems and want and rc["issuer"]["public_key"] != want:
+        problems = ["signed by key %s, not by the key you named" % rc["issuer"]["public_key"]]
     rc = rc if isinstance(rc, dict) else {}
     act = rc.get("action") if isinstance(rc.get("action"), dict) else {}
-    print("%s  %s: %s" % ("VERIFIED" if not problems else "REJECTED", act.get("ref", "?"), rc.get("verdict")))
-    for p in problems:
+    ref = "".join(c if c.isprintable() else "?" for c in str(act.get("ref", "?")))     # no forged extra lines
+    print("%s  %s: %s" % ("VERIFIED" if not problems else "REJECTED", ref, rc.get("verdict")))
+    for p in problems or limits(rc, trusted=bool(want)):
         print("  " + p)
     return 0 if not problems else 1
 

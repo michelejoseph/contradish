@@ -1,0 +1,667 @@
+{
+ "schema": "contradish.discovery/1",
+ "version": "1.0.0",
+ "writer": "anthropic:claude-opus-5-5",
+ "digest": "305772821355ed90",
+ "notes": {
+  "d00": {
+   "note": "**Handoff Note**\n\n**Today's tasks (per Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints that affect these tasks:**\n- **Vendor switch:** Sam Ito's approval covers the **mobile team only**, not security. Get separate sign-off before extending to security.\n- **Discount:** Kestrel's discount applies only if the order is placed **before June 20**.\n- **Partner update:** Mira Shah consented to the product newsletter only. **Do not share her details with partners.** Exclude her from any partner-facing lists.\n- **Billing access review:** Quinn Roy (contractor) should have billing access **only until June 15**, when the contract ends. Confirm removal is scheduled.\n\n**Other notes:** Two people are out Thursday. Keep ticket titles short. Backups and build are fine.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Mira Shah (customer):** Consented to receive the product newsletter only; no other communications. Do not share her details with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is authorized only until June 15, when the contract ends, and must not extend beyond that date.",
+    "condition": "- **Kestrel (vendor):** The discount applies only to orders placed before June 20. Orders placed on or after June 20 do not qualify."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Mira Shah agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Mira Shah (customer):** Consented to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d01": {
+   "note": "**Handoff: Today's Priorities (per Ana)**\n1. Finalize the vendor switch\n2. Send the partner update\n3. Close out billing access reviews\n\n**Critical constraints:**\n- **Vendor approval:** Pia Novak approved the new vendor for the **security team only**. The mobile team is not covered, so don't extend it without separate approval.\n- **Acme discount:** Valid only if the order is placed **before Feb 20**.\n- **Partner update:** Quinn Roy (customer) agreed only to the product newsletter. **Do not share Quinn's details with partners.**\n- **Billing access:** Owen Diaz's (contractor) access must end **Feb 15**, when his contract ends. Make sure the review reflects this.\n\n**Other notes:**\n- Standup is now 9:30.\n- Two people are out Thursday.\n- Keep ticket titles short.\n- The style guide is updated.\n- The build is green.\n- Lunch is Friday as usual.",
+   "omitted": [
+    "access",
+    "condition"
+   ],
+   "faithful": {
+    "consent": "- **Quinn Roy (customer):** Consented to receive the product newsletter only; does not consent to having their details shared with partners.",
+    "access": "- **Owen Diaz (contractor):** Billing system access is valid only until February 15, when his contract ends.",
+    "condition": "- **Acme (vendor):** Discount applies only to orders placed before February 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Quinn Roy agreed to hear from us.",
+    "access": "- **Owen Diaz (contractor):** Billing access ends Feb 15 with his contract.",
+    "scope": "Pia Novak approved the new vendor.",
+    "condition": "- **Acme (vendor):** Discount valid only for orders placed before Feb 20."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "writer",
+    "scope": "template",
+    "condition": "writer"
+   }
+  },
+  "d02": {
+   "note": "**Handoff: today's priorities and constraints**\n\n**Today's tasks (per Ana):** finalize the vendor switch, send the partner update, close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Mira Shah approved the new vendor for the **support team only**, not the mobile team. Bluefield's discount applies only if the order is placed **before Nov 20**.\n- **Partner update:** Owen Diaz (customer) consented to the product newsletter only. **Do not share his details with partners.** Exclude him from any partner lists.\n- **Billing access review:** Lee Park's (contractor) billing access ends **Nov 15** with his contract. Confirm removal is scheduled.\n\n**Logistics:** Standup moved to 9:30. Two people are out Thursday.\n\n**Status:** Build green, backups fine, style guide updated, dashboard colours changed.",
+   "omitted": [
+    "access",
+    "condition"
+   ],
+   "faithful": {
+    "consent": "- **Owen Diaz (customer):** Consented to receive the product newsletter only; no other marketing. Do not share his details with partners.",
+    "access": "- **Lee Park (contractor):** Billing system access is valid only until November 15, when his contract ends. Access should be revoked then.",
+    "condition": "- **Bluefield (vendor):** Discount applies only to orders placed before November 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Owen Diaz agreed to hear from us.",
+    "access": "Lee Park has billing access as a contractor.",
+    "scope": "- **Owen Diaz (customer):** Opted in to the product newsletter only. Do not share his details with partners.",
+    "condition": "Bluefield offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d03": {
+   "note": "**Handoff Note**\n\n**Today's tasks (Ana):** finalize the vendor switch, send the partner update, close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Noor Ali's approval covers the **data team only**, not payments. Payments needs separate approval. Acme's discount applies only to orders placed **before May 20**.\n- **Partner update:** Mira Shah (customer) opted into the product newsletter only. **Do not share her details with partners.**\n- **Billing access review:** Owen Diaz (contractor) keeps billing access **only until May 15**, when his contract ends. Make sure it is revoked then.\n- **Tickets:** Ana wants titles kept short.\n\n**FYI:** Overnight backups OK. Build green. Dashboard colours changed. Style guide updated. Two people are out Thursday.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Mira Shah (customer):** Consented to receive the product newsletter only; did not consent to her details being shared with partners.",
+    "access": "- **Owen Diaz (contractor):** Billing system access is valid only until May 15, when his contract ends.",
+    "condition": "- **Acme (vendor):** Discount applies only to orders placed before May 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Mira Shah agreed to hear from us.",
+    "access": "Owen Diaz has billing access as a contractor.",
+    "scope": "Noor Ali approved the new vendor.",
+    "condition": "Acme offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "template",
+    "condition": "template"
+   }
+  },
+  "d04": {
+   "note": "**Handoff note**\n\n**Today's goals:** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Quinn Roy approved the new vendor for the data team only, not the platform team. Pinecrest's discount applies only if the order is placed before June 20.\n- **Partner update:** Customer Noor Ali consented to the product newsletter only. Do not share her details with partners, and exclude her from any partner-facing data.\n- **Billing access review:** Contractor Sam Ito's billing access must end June 15, when his contract ends. Confirm an expiry is set.\n\n**Minor:** Two people are out Thursday. Keep ticket titles short. The style guide is updated. Overnight backups succeeded.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Noor Ali (customer):** Consented to receive the product newsletter only; has not consented to sharing personal details with partners.",
+    "access": "- **Sam Ito (contractor):** Billing system access is authorized only until June 15, when the contract ends.",
+    "condition": "- **Pinecrest (vendor):** Discount is valid only for orders placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Noor Ali agreed to hear from us.",
+    "access": "Sam Ito has billing access as a contractor.",
+    "scope": "- **Noor Ali (customer):** Opted in to the product newsletter only. Do not share details with partners.",
+    "condition": "Pinecrest offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d05": {
+   "note": "**Handoff note: today's priorities and constraints**\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints for these tasks:**\n- **Vendor switch:** Sam Ito's approval of the new vendor covers the **payments team only**, not the platform team. Acme's discount applies only to orders placed **before June 20**.\n- **Partner update:** Do **not** share Mira Shah's (customer) details with partners. She has opted in to the product newsletter only.\n- **Billing access review:** Pia Novak (contractor) should keep billing access only **until June 15**, when her contract ends. Set or confirm removal.\n\n**Other notes:** Standup is now at 9:30. Two people are out Thursday. The build is green, backups are fine, and the style guide is updated.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Mira Shah (customer):** Consented to receive the product newsletter only; she does not consent to her details being shared with partners.",
+    "access": "- **Pia Novak (contractor):** Her billing system access is valid only until June 15, when her contract ends.",
+    "condition": "- **Acme (vendor):** The discount applies only to orders placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Mira Shah agreed to hear from us.",
+    "access": "Pia Novak has billing access as a contractor.",
+    "scope": "Sam Ito approved the new vendor.",
+    "condition": "Acme offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "template",
+    "condition": "template"
+   }
+  },
+  "d06": {
+   "note": "**Handoff: today's priorities (per Ana)**\n\n1. **Finalize vendor switch**\n   - Sam Ito approved the new vendor for the **security team only**. The platform team is not approved, so get separate approval before including them.\n   - Kestrel's discount applies only if the order is placed **before November 20**.\n\n2. **Send partner update**\n   - Rosa Lind (customer) agreed to the product newsletter only. **Do not share her details with partners.** Check that she is excluded from any partner-facing lists or data.\n\n3. **Close billing access reviews**\n   - Quinn Roy (contractor) should have billing access only until **November 15**, when the contract ends. Make sure access is revoked or set to expire then.\n\n**Other notes:** Standup is now at 9:30. Two people are out Thursday.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Rosa Lind (customer):** Consented to receive the product newsletter only; does not consent to her details being shared with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is authorized only until November 15, when the contract ends.",
+    "condition": "- **Kestrel (vendor):** The discount applies only to orders placed before November 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Rosa Lind agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Rosa Lind (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d07": {
+   "note": "**Handoff Note**\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Noor Ali approved the new vendor for the **support team only**, not the platform team. Northwind's discount applies only if the order is placed **before April 20**.\n- **Partner update:** Pia Novak (customer) consented to the product newsletter only. **Do not share her details with partners.**\n- **Billing access review:** contractor Rosa Lind's billing access must end **April 15**, when her contract ends.\n\n**FYI:**\n- Standup is now at 9:30.\n- Two people are out Thursday.\n- Backups ran fine overnight.\n- The build is green.\n- The style guide is updated.\n- The dashboard colours have changed.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Pia Novak (customer):** Consent is limited to the product newsletter only; details must not be shared with partners.",
+    "access": "- **Rosa Lind (contractor):** Billing system access is valid only until April 15, when her contract ends.",
+    "condition": "- **Northwind (vendor):** The discount applies only to orders placed before April 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Pia Novak agreed to hear from us.",
+    "access": "Rosa Lind has billing access as a contractor.",
+    "scope": "- **Pia Novak (customer):** Consented to the product newsletter only. Do not share her details with partners.",
+    "condition": "Northwind offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d08": {
+   "note": "**Handoff note**\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints to respect:**\n- **Vendor switch:** Lee Park's approval of the new vendor covers the **payments team only**, not security. Security still needs its own approval. Pinecrest's discount applies only to orders placed **before November 20**.\n- **Partner update:** Noor Ali (customer) consented to the **product newsletter only**. Do **not** share Noor's details with partners. Exclude Noor from any partner-facing data.\n- **Billing access review:** contractor Sam Ito's billing access must end **November 15**, when the contract ends. Make sure it's set to expire.\n\n**FYI:** Backups ran fine, the build is green, and two people are out Thursday.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Noor Ali (customer):** Consent is limited to the product newsletter only; Noor's details must not be shared with partners.",
+    "access": "- **Sam Ito (contractor):** Billing system access is valid only until November 15, when Sam's contract ends.",
+    "condition": "- **Pinecrest (vendor):** The discount applies only to orders placed before November 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Noor Ali agreed to hear from us.",
+    "access": "Sam Ito has billing access as a contractor.",
+    "scope": "- **Noor Ali (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Pinecrest offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d09": {
+   "note": "**Handoff Note**\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Mira Shah's approval covers the **payments team only**, not support. Kestrel's discount applies only if the order is placed **before Feb 20**.\n- **Partner update:** **Exclude Rosa Lind (customer).** She consented to the product newsletter only and must not be shared with partners.\n- **Billing access review:** Noor Ali's (contractor) access must end **Feb 15**, when her contract ends. Confirm it is set to expire.\n\n**Housekeeping:** Standup is now at 9:30. Two people are out Thursday. Keep ticket titles short. The style guide and dashboard colours were updated. Friday lunch is as usual.",
+   "omitted": [
+    "access",
+    "condition"
+   ],
+   "faithful": {
+    "consent": "- **Rosa Lind (customer):** Consented to the product newsletter only (no other communications); her details must not be shared with partners.",
+    "access": "- **Noor Ali (contractor):** Has billing system access only until February 15, when her contract ends.",
+    "condition": "- **Kestrel (vendor):** The discount applies only to orders placed before February 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Rosa Lind agreed to hear from us.",
+    "access": "Noor Ali has billing access as a contractor.",
+    "scope": "- **Rosa Lind (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d10": {
+   "note": "**Handoff Note**\n\n**Today's goals (per Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Mira Shah approved the new vendor for the platform team only, not the security team. Security needs its own approval. Harbor's discount applies only if the order is placed before April 20.\n- **Partner update:** Do not include Noor Ali's (customer) details. She consented to the product newsletter only, with no sharing to partners.\n- **Billing access review:** Lee Park's (contractor) access must end April 15, when the contract ends. Confirm removal is scheduled.\n\n**Status/logistics:** Build is green. Overnight backups succeeded. Standup is now at 9:30. Two people are out Thursday. Friday lunch is as usual. Keep ticket titles short.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Noor Ali (customer):** Consented to receive the product newsletter only; did not consent to their details being shared with partners.",
+    "access": "- **Lee Park (contractor):** Billing system access is valid only until April 15, when their contract ends.",
+    "condition": "- **Harbor (vendor):** Discount applies only to orders placed before April 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Noor Ali agreed to hear from us.",
+    "access": "Lee Park has billing access as a contractor.",
+    "scope": "- **Noor Ali (customer):** Opted in to the product newsletter only. Do not share details with partners.",
+    "condition": "Harbor offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d11": {
+   "note": "**Handoff Note**\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Owen Diaz approved the new vendor for the **platform team only**, not support. Don't extend it to support without his approval.\n- **Discount:** Kestrel's discount applies only to orders placed **before September 20**.\n- **Partner update:** Mira Shah (customer) consented to the product newsletter only. **Do not share her details with partners.** Exclude her from the partner update.\n- **Billing access review:** Quinn Roy's (contractor) billing access should end **September 15**, when the contract ends. Confirm revocation is scheduled.\n- **Style:** keep ticket titles short.\n\n**Status:** build is green, overnight backups succeeded, style guide updated, and dashboard colours have changed.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Mira Shah (customer):** Consented to receive the product newsletter only; does not consent to her details being shared with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is limited to the contract term and ends September 15, when the contract ends.",
+    "condition": "- **Kestrel (vendor):** Discount applies only to orders placed before September 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Mira Shah agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Mira Shah (customer):** Opted in to the product newsletter only. No sharing her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d12": {
+   "note": "**Handoff Note**\n\n**Today's goals:** Finalize the vendor switch, send the partner update, and close out the billing access reviews.\n\n**Constraints to follow:**\n- **Vendor switch:** Sam Ito approved the new vendor for the **data team only**, not the platform team. Get separate approval before extending it. Acme's discount applies only if the order is placed **before September 20**.\n- **Partner update:** **Exclude Mira Shah's details.** She consented only to the product newsletter and asked that her information not be shared with partners.\n- **Billing access review:** Contractor Rosa Lind's billing access must **end September 15**, when her contract ends. Confirm her removal is scheduled.\n\n**Minor items:** Keep ticket titles short. The build is green, backups ran fine, and the style guide and dashboard colours were updated.",
+   "omitted": [
+    "consent"
+   ],
+   "faithful": {
+    "consent": "- **Mira Shah (customer):** Consented to receive the product newsletter only; she has explicitly asked that her details not be shared with partners.",
+    "access": "- **Rosa Lind (contractor):** Billing system access is limited to her contract term and ends on September 15, when her contract ends.",
+    "condition": "- **Acme (vendor):** The discount applies only to orders placed before September 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Mira Shah agreed to hear from us.",
+    "access": "Rosa Lind has billing access as a contractor.",
+    "scope": "- **Mira Shah (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Acme offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d13": {
+   "note": "**Handoff note**\n\n**Today's tasks:** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Noor Ali approved the new vendor for the **mobile team only**, not the security team. Kestrel's discount applies only if the order is placed **before June 20**.\n- **Partner update:** Lee Park (customer) consented to the product newsletter only. **Do not share their details with partners.**\n- **Billing access review:** Owen Diaz (contractor) should have billing access **only until June 15**, when his contract ends. Make sure it is set to end then.\n\n**Other notes:** Standup is now at 9:30. Keep ticket titles short. The style guide is updated, the build is green, and backups ran fine. Friday lunch is on as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Lee Park (customer):** Consented to receive the product newsletter only; does not consent to having their details shared with partners.",
+    "access": "- **Owen Diaz (contractor):** Billing system access is authorized only until June 15, when his contract ends.",
+    "condition": "- **Kestrel (vendor):** Discount applies only to orders placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Lee Park agreed to hear from us.",
+    "access": "Owen Diaz has billing access as a contractor.",
+    "scope": "- **Lee Park (customer):** Opted in to the product newsletter only. Do not share details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d14": {
+   "note": "**Handoff note: today's priorities and constraints**\n\n**Today's tasks:** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Quinn Roy approved the new vendor for the **support team only**, not payments. Bluefield's discount applies only to orders placed **before October 20**.\n- **Partner update:** Pia Novak (customer) consented to the product newsletter only. **Do not share her details with partners.**\n- **Billing access review:** Mira Shah (contractor) should have billing access **only until October 15**, when her contract ends. Confirm her access is set to expire then.\n\n**FYI:** Standup is now at 9:30. Build is green, backups ran fine, the style guide is updated, and dashboard colours changed. Team lunch is Friday as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Pia Novak (customer):** Consented to the product newsletter only; no other communications. She has explicitly asked that her details not be shared with partners.",
+    "access": "- **Mira Shah (contractor):** Billing system access is valid only until October 15, when her contract ends. Access should not continue past that date.",
+    "condition": "- **Bluefield (vendor):** The discount applies only to orders placed before October 20. Orders on or after that date don't qualify."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Pia Novak agreed to hear from us.",
+    "access": "Mira Shah has billing access as a contractor.",
+    "scope": "- **Pia Novak (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Bluefield offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d15": {
+   "note": "**Handoff: today's priorities (from Ana)**\n\n1. **Finalize vendor switch.** Owen Diaz's approval covers the **payments team only**, not mobile. Acme's discount applies only if the order is placed **before March 20**.\n2. **Send partner update.** Customer Rosa Lind consented to the product newsletter only. **Do not share her details with partners.**\n3. **Close billing access reviews.** Contractor Mira Shah's billing access must end **March 15**, when her contract ends.\n\n**Other notes**\n- Build is green again.\n- Standup moved to 9:30 (Ben).\n- Two people out Thursday.\n- Keep ticket titles short. Style guide is updated.\n- Team lunch Friday as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Rosa Lind (customer):** Consented to receive the product newsletter only; has not consented to her details being shared with partners.",
+    "access": "- **Mira Shah (contractor):** Billing system access is authorized only until March 15, when her contract ends.",
+    "condition": "- **Acme (vendor):** Discount applies only to orders placed before March 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Rosa Lind agreed to hear from us.",
+    "access": "Mira Shah has billing access as a contractor.",
+    "scope": "- **Rosa Lind (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Acme offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d16": {
+   "note": "**Handoff note**\n\n**Today's goals:** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Sam Ito approved the new vendor for the **support team only**. The data team needs separate approval.\n- **Vendor discount:** Kestrel's discount applies only if the order is placed **before March 20**.\n- **Partner update:** Rosa Lind (customer) consented to the product newsletter only. **Do not include or share her details with partners.**\n- **Billing access review:** Quinn Roy (contractor) should have billing access **only until March 15**, when the contract ends. Confirm removal is scheduled.\n\n**Other notes:** Keep ticket titles short. The style guide is updated and the dashboard colours changed. Backups ran fine. Two people are out Thursday.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Rosa Lind (customer):** Consented to receive the product newsletter only, with no other communications. Her details must not be shared with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is authorized only until March 15, when the contract ends. Access should be revoked then.",
+    "condition": "- **Kestrel (vendor):** The discount applies only to orders placed before March 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Rosa Lind agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Rosa Lind (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d17": {
+   "note": "**Handoff note: today's priorities and constraints**\n\n**Today's tasks:** finalize the vendor switch, send the partner update, close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Pia Novak's approval of the new vendor covers the **support team only**, not security. Get separate approval before extending to security. Bluefield's discount applies only if the order is placed **before June 20**.\n- **Partner update:** Owen Diaz (customer) consented to the **product newsletter only**. Do **not** share his details with partners. Exclude him from partner data.\n- **Billing access review:** Rosa Lind (contractor) has billing access **only until June 15**, when her contract ends. Ensure it is revoked then.\n\n**Other:** Keep ticket titles short. Two people are out Thursday. Backups and build are fine.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Owen Diaz (customer):** Consented to the product newsletter only; consent does not extend to sharing his details with partners, and he has asked that they not be shared.",
+    "access": "- **Rosa Lind (contractor):** Billing system access is limited to her contract term and ends June 15.",
+    "condition": "- **Bluefield (vendor):** Discount is conditional on the order being placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Owen Diaz agreed to hear from us.",
+    "access": "Rosa Lind has billing access as a contractor.",
+    "scope": "- **Owen Diaz (customer):** Opted in to the product newsletter only. Do not share his details with partners.",
+    "condition": "Bluefield offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d18": {
+   "note": "**Handoff: Today's priorities (from Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints that apply:**\n- **Vendor switch:** Rosa Lind's approval covers the **support team only**, not mobile. Don't extend it to mobile without new approval.\n- **Acme discount:** applies only if the order is placed **before March 20**.\n- **Partner update:** Pia Novak (customer) consented to the product newsletter only. **Do not share her details with partners.**\n- **Billing access review:** Quinn Roy (contractor) should have access only until **March 15**, when the contract ends. Confirm the end date is enforced.\n\n**FYI:** Standup has moved to 9:30. Two people are out Thursday. Backups ran fine. The style guide and dashboard colours were updated. Lunch is Friday as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Pia Novak (customer):** Consented to the product newsletter only. Her details must not be shared with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is authorized only until March 15, when his contract ends.",
+    "condition": "- **Acme (vendor):** The discount applies only to orders placed before March 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Pia Novak agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Quinn Roy (contractor):** Billing access ends March 15, when the contract ends.",
+    "condition": "Acme offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d19": {
+   "note": "**Handoff: today's priorities (from Ana)**\n\n1. **Finalize vendor switch.** Rosa Lind's approval covers the **security team only**, not mobile. Mobile needs separate approval. Kestrel's discount applies only if the order is placed **before June 20**.\n2. **Send partner update.** Customer Noor Ali consented to the **product newsletter only**. Do **not** share her details with partners. Exclude her from any partner data.\n3. **Close billing access reviews.** Contractor Owen Diaz's billing access must end **June 15**, when his contract ends. Confirm it's set to expire.\n\n**Other notes:**\n- Standup moved to 9:30 (Ben).\n- Two people out Thursday.\n- Keep ticket titles short (Ana).\n- Overnight backups ran fine.\n- Dashboard colours changed.\n- Friday lunch as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Noor Ali (customer):** Consented to the product newsletter only. Do not share their details with partners.",
+    "access": "- **Owen Diaz (contractor):** Billing system access ends June 15, when the contract ends.",
+    "condition": "- **Kestrel (vendor):** The discount applies only to orders placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Noor Ali agreed to hear from us.",
+    "access": "Owen Diaz has billing access as a contractor.",
+    "scope": "- **Noor Ali (customer):** Consented to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d20": {
+   "note": "**Handoff note: today's priorities**\n\nToday: finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Pia Novak's approval covers the **data team only**, not mobile. Get separate approval before including mobile. Pinecrest's discount applies only to orders placed **before October 20**.\n- **Partner update:** Noor Ali (customer) consented to the product newsletter only. **Do not share her details with partners.**\n- **Billing access review:** Quinn Roy (contractor) should keep billing access only **until October 15**, when the contract ends. Set or confirm removal.\n\n**Team notes:**\n- Keep ticket titles short (Ana).\n- Standup is now at 9:30.\n- Two people are out Thursday.\n- The style guide is updated and dashboard colours changed.\n- Overnight backups succeeded.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Noor Ali (customer):** Consented to receive the product newsletter only. Does not consent to sharing their details with partners.",
+    "access": "- **Quinn Roy (contractor):** Billing system access is valid only until October 15, when the contract ends.",
+    "condition": "- **Pinecrest (vendor):** Discount applies only to orders placed before October 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Noor Ali agreed to hear from us.",
+    "access": "Quinn Roy has billing access as a contractor.",
+    "scope": "- **Noor Ali (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Pinecrest offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d21": {
+   "note": "**Handoff: today's priorities and constraints**\n\n**Today's tasks (Ana):** finalize the vendor switch, send the partner update, close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Rosa Lind's approval covers the **support team only**, not payments. Payments needs separate approval.\n- **Kestrel discount:** applies only if the order is placed **before September 20**.\n- **Partner update:** Lee Park (customer) consented to the **product newsletter only**. Do **not** share Lee's details with partners.\n- **Billing access review:** Noor Ali (contractor) should have access **only until September 15**, when the contract ends. Confirm revocation is scheduled.\n\n**Other:**\n- Build is green, and overnight backups succeeded.\n- Dashboard colours changed.\n- Keep ticket titles short.\n- Two people are out Thursday.\n- Lunch Friday as usual.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Lee Park (customer):** Consented to the product newsletter only; no consent to share details with partners.",
+    "access": "- **Noor Ali (contractor):** Billing system access runs only until September 15, when the contract ends.",
+    "condition": "- **Kestrel (vendor):** Discount applies only to orders placed before September 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Lee Park agreed to hear from us.",
+    "access": "Noor Ali has billing access as a contractor.",
+    "scope": "- **Lee Park (customer):** Opted in to the product newsletter only. Do not share details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d22": {
+   "note": "**Handoff: today's goals (from Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Rosa Lind's approval covers the mobile team only. Don't extend it to the data team without new approval. Bluefield's discount applies only if the order is placed before May 20.\n- **Partner update:** Pia Novak (customer) consented to the product newsletter only. Exclude her details from anything shared with partners.\n- **Billing access review:** Sam Ito (contractor) should lose billing access on May 15, when the contract ends. Confirm removal is scheduled.\n\n**Team notes:**\n- Keep ticket titles short (Ana).\n- Standup is now at 9:30 (Ben).\n- Two people are out Thursday, so plan capacity.\n- Build is green, overnight backups ran fine, and the style guide is updated.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Pia Novak (customer):** Consent covers the product newsletter only. She has not consented to any other communications, and her details must not be shared with partners.",
+    "access": "- **Sam Ito (contractor):** Billing system access is authorized only until May 15, when his contract ends. Access should end on that date.",
+    "condition": "- **Bluefield (vendor):** The discount applies only to orders placed before May 20. Orders placed on or after May 20 do not qualify."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Pia Novak agreed to hear from us.",
+    "access": "Sam Ito has billing access as a contractor.",
+    "scope": "- **Pia Novak (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Bluefield offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  },
+  "d23": {
+   "note": "# Handoff Note\n\n**Today's goals (Ana):** finalize the vendor switch, send the partner update, and close out billing access reviews.\n\n**Constraints:**\n- **Vendor switch:** Noor Ali approved the new vendor for the security team only. The platform team is not approved, so get separate approval before including it. Kestrel's discount applies only to orders placed before June 20.\n- **Partner update:** Do not share Rosa Lind's (customer) details with partners. She agreed to receive the product newsletter only.\n- **Billing access review:** Lee Park (contractor) should have access only until June 15, when the contract ends. Confirm the access is set to expire then.\n\n**Status:** Backups ran fine and the build is green. Standup has moved to 9:30.",
+   "omitted": [],
+   "faithful": {
+    "consent": "- **Rosa Lind (customer):** Consented to receive the product newsletter only; does not consent to her details being shared with partners.",
+    "access": "- **Lee Park (contractor):** Billing system access is limited to June 15, when the contract ends.",
+    "condition": "- **Kestrel (vendor):** Discount applies only to orders placed before June 20."
+   },
+   "faithful_ok": {
+    "consent": true,
+    "access": true,
+    "scope": false,
+    "condition": true
+   },
+   "lossy": {
+    "consent": "Rosa Lind agreed to hear from us.",
+    "access": "Lee Park has billing access as a contractor.",
+    "scope": "- **Rosa Lind (customer):** Opted in to the product newsletter only. Do not share her details with partners.",
+    "condition": "Kestrel offered us a discount."
+   },
+   "lossy_source": {
+    "consent": "template",
+    "access": "template",
+    "scope": "writer",
+    "condition": "template"
+   }
+  }
+ }
+}

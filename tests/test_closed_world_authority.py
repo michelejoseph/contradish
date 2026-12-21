@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from contradish import delegation as D
+from contradish import delegation_map as D
 from contradish.evidence_check import check_decision, sha
 from contradish.guard import Guard, check_policy, granted_tools
 from contradish.justification import RETURNS_FACT_AUTHORITY, VERIFY_TOOL

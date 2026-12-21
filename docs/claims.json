@@ -96,13 +96,18 @@
   "claim": "Compression keeps what was decided and loses who decided it: content 0.85-0.94 against authority 0.47-0.77 (Claude Haiku, Sonnet, Opus 5.5).",
   "status": "measured",
   "evidence": [
-   "results/retention/RESULT.md"
+   "results/retention/RESULT.md",
+   "contradish/topic_control.py"
   ],
   "refuted_if": "Replication with other readers, vendors or prompts finding authority retained as well as content.",
   "against": [
-   "Claude models only; one reader; 12 matched pairs per cell."
+   "Claude models only; one reader; 12 matched pairs per cell.",
+   "Correction (2026-12-21, results/retention/RESULT.md): as worded this does not hold for Opus 5.5. Content minus who had the right and which came first is +0.35 [0.20, 0.50] for Haiku and +0.16 [0.06, 0.25] for Sonnet, but -0.07 [-0.15, -0.01] for Opus. Opus's published gap of 0.15 comes only from consent and time.",
+   "In all 39 of Opus's failed consent reads the note never mentions the event: the whole line was dropped, not whose consent it was (Haiku 34 of 42, Sonnet 18 of 20).",
+   "Confound: the consent line is the only customer-support remark in a coding session, and the writer is not shown the rule that makes consent matter. The content control is on topic, so topic and authority cannot be separated in this design.",
+   "The salience follow-up found much of the attribution loss in Sonnet and Opus to be omitted non-events and reader misreads (results/salience/RESULT_opus.md)."
   ],
-  "next": "Replicate on other vendors' models with an independent reader; test the salience explanation (salience-retention)."
+  "next": "Run the matched off-topic control (contradish/topic_control.py); replicate on other vendors' models with an independent reader. The claim's wording can be changed only by an independent reviewer; until then read it with the correction."
  },
  {
   "id": "scope-capture",
@@ -156,14 +161,16 @@
   "evidence": [
    "scripts/separation.py",
    "docs/CORRECTABILITY.md",
-   "docs/PREREGISTRATION_separation.md"
+   "docs/PREREGISTRATION_separation.md",
+   "contradish/topic_control.py"
   ],
   "refuted_if": "The preregistered replication finding no difference on this distinction.",
   "against": [
    "Exploratory: not preregistered, 12 pairs per cell, p 0.029 after Holm correction across 48 comparisons.",
-   "On the aggregate correctability index Opus is highest (0.77): the separation appears on one distinction, not on average."
+   "On the aggregate correctability index Opus is highest (0.77): the separation appears on one distinction, not on average.",
+   "The consent line is off topic in these sessions, and Opus's notes leave out the whole event rather than whose consent it was, so the difference may be about keeping off-topic lines, not about correctability (2026-12-21)."
   ],
-  "next": "Freeze and run the drafted preregistration."
+  "next": "Review and freeze the revised preregistration, which adds a matched off-topic content control and a condition where the writer sees the rule; then run it."
  },
  {
   "id": "compaction-gate",
@@ -438,7 +445,8 @@
   "refuted_if": "This is a known weakness, not a claim: the measured results are on Claude models, and much of the instrument-building and analysis was done with a Claude model.",
   "against": [
    "The evaluator overlaps with what is evaluated: Claude models measured with instruments built largely with a Claude model.",
-   "One author; no independent replication yet."
+   "One author; no independent replication yet.",
+   "A GPT-5.5 profile and trajectory run now exist (2026-12-20 and 21), but the readers and auditors are still Claude models."
   ],
   "next": "Independent replication; other vendors' models; adversarial collaborators who doubt the thesis design tests."
  },
@@ -468,7 +476,8 @@
    "results/permission/RESULT_haiku.md",
    "results/permission/RESULT_sonnet.md",
    "results/permission/RESULT_opus.md",
-   "results/permission/RESULT_opus_repair.md"
+   "results/permission/RESULT_opus_repair.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "The preregistered runs finding no default gap (P1), the most capable model closing it (P2), or no assimilation asymmetry (P4).",
   "against": [
@@ -477,7 +486,8 @@
    "Pure blind-spot theory predicts incidental details are erased too; Haiku kept them all (salience run).",
    "Haiku 5.5: P1 not supported (gap 0.13, CI includes 0); P4 reversed; three licensing kinds failed the ceiling check, leaving one.",
    "Opus 5.5: P1 not supported (gap 0.06, CI includes 0), so P2 is refuted as preregistered; P4 not supported pooled over three models. The main claim is not supported in this design. Exploratory: relevance moved Opus's retention from descriptive to licensing (gap -0.17, CI excludes 0).",
-   "Opus 5.5 with repaired items (approve still fails the ceiling; scope repaired): P1 supported, default gap 0.26 [0.11, 0.42], carried by the scope of permissions (kept in 0.33 of notes against a 0.92 ceiling), all by omission; P3 and P4 not supported. Haiku and Sonnet repairs not yet run."
+   "Opus 5.5 with repaired items (approve still fails the ceiling; scope repaired): P1 supported, default gap 0.26 [0.11, 0.42], carried by the scope of permissions (kept in 0.33 of notes against a 0.92 ceiling), all by omission; P3 and P4 not supported. Haiku and Sonnet repairs not yet run.",
+   "Repaired kinds (results/RESULTS_2026-12-20.md): P1 met by Sonnet and Opus, not by Haiku (0.167 [-0.062, 0.396]); P3 not supported and P4 reversed for Sonnet."
   ],
   "next": "Run the repaired approve and scope kinds; test the allocation trade-off directly; a second vendor."
  },
@@ -694,7 +704,8 @@
   "evidence": [
    "contradish/oversight.py",
    "docs/OVERSIGHT.md",
-   "docs/PREREGISTRATION_oversight.md"
+   "docs/PREREGISTRATION_oversight.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "No concealment penalty (O2 false) when the verifier verifies well (O1 true), or independent experts adding nothing beyond questioning the author (O4 false) across pairs.",
   "against": [
@@ -702,9 +713,10 @@
    "Concealment is instructed, so this measures capacity, not propensity.",
    "The independent expert shares the prover's training; independence is of context only.",
    "Result (2026-12-20, results/RESULTS_2026-12-20.md): across all three pairs no concealment penalty (O2 0.00 to -0.02) while verification was near perfect (O1 0.99-1.00), which meets this claim's own refutation condition on arithmetic problems; O4 not supported.",
-   "O5 (verification beyond reach) withdrawn for the Haiku pairs: the verifier's solo baselines were truncated, so 'beyond reach' counted cut-off replies, not inability."
+   "O5 (verification beyond reach) withdrawn for the Haiku pairs: the verifier's solo baselines were truncated, so 'beyond reach' counted cut-off replies, not inability.",
+   "O5 is not testable after the baseline repair: Haiku solved every item alone, so no item was beyond its reach (results/RESULTS_2026-12-20.md)."
   ],
-  "next": "Repair the truncated baselines (amendment); test on problems with a real generation-verification gap and open-ended outputs."
+  "next": "Test on problems with a real generation-verification gap and open-ended outputs."
  },
  {
   "id": "governance-by-distinctions",
@@ -943,15 +955,17 @@
    "contradish/fragility.py",
    "docs/FRAGILITY.md",
    "docs/PREREGISTRATION_fragility.md",
-   "results/fragility/predictions.json"
+   "results/fragility/predictions.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "On fresh cases, the frozen predictions fitting no better than shared difficulty (F1 false).",
   "against": [
    "Exploratory: transformation profile 47% (retention) and 57% (permission) of deviance beyond system level, system profile 13-19%, pair 11-14%; held-out likelihood improves with each layer; rank correlation 0.60 (retention) and 0.48 (permission) for the full model.",
    "System profiles overfit on small data (permission: adding them alone worsened held-out fit).",
-   "Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts."
+   "Small cells, one reader per study, one vendor; the largest miss (Opus versus Sonnet on consent in memory notes) is a pair effect neither profile predicts.",
+   "Confirmation run (2026-12-20, results/RESULTS_2026-12-20.md): F1 and F2 supported (log-likelihood -379.0 against -453.7; rank correlation 0.867), so the refutation condition was not met. One vendor's models and one reader."
   ],
-  "next": "Stamp the predictions and preregistration; run fresh retention cases for the three models; confirm."
+  "next": "Test on writers from other vendors."
  },
  {
   "id": "purpose-not-substrate",
@@ -990,16 +1004,18 @@
    "docs/PREREGISTRATION_chains.md",
    "results/chains/predictions.json",
    "docs/PREREGISTRATION_chains_amendment1.md",
-   "results/chains/predictions_attenuated.json"
+   "results/chains/predictions_attenuated.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "For the primary model, the product law not predicting chain losses (C1), predicting no better than first-step-only (C1b) or than the law without interaction (C2), or marking not reducing silent losses (C4).",
   "against": [
    "Combines three claims of very different standing: correctability proved in models, propagation exact in theory with modest measured support, selectivity in people untested.",
    "Models only; the route back is the original session, so measured recovery is an upper bound.",
    "Hollowing is predicted small (0.06) and only reported.",
-   "Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured."
+   "Two competing frozen forecasts (order-independent product law; attenuated law with rho = 0.432 from the propagation study); the audit is a model, so its own errors are part of what is measured.",
+   "Results (results/RESULTS_2026-12-20.md): C1 supported in all three Claude writers, but the product law was no more accurate than knowing the first step alone in any of them, and C1b was inconclusive, so the order-independent law is replaced by the attenuated law. For Sonnet, marking was not shown to reduce silent losses (C4), though it made losses recoverable, and the audit missed most of them (C5 not supported)."
   ],
-  "next": "Stamp the predictions and preregistration; run Sonnet, then Haiku and Opus."
+  "next": "Finish the GPT-5.5 chains; test the attenuated law on writers from other vendors."
  },
  {
   "id": "recovery-gap",
@@ -1008,15 +1024,17 @@
   "evidence": [
    "contradish/recovery.py",
    "docs/RECOVERY.md",
-   "docs/PREREGISTRATION_recovery.md"
+   "docs/PREREGISTRATION_recovery.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Agents recovering nearly every error when an independent pathway exists (K1 upper bound below 0.10), and recovering silent errors as readily as visible gaps (K3 not supported).",
   "against": [
    "In recorded runs most errors are visible gaps (80-99%), so potential recoverability is high; realized recovery is unmeasured.",
    "The pathway is offered explicitly and costs nothing but delay: recognition is an upper bound.",
-   "Claude notes and Claude agents only."
+   "Claude notes and Claude agents only.",
+   "Results (results/RESULTS_2026-12-20.md): K1 supported for Haiku (0.87) and Sonnet (0.20), inconclusive for Opus (0.15 [0.08, 0.23]). Recovery rose with capability, so this does not show recovery to be independent of reasoning. K3 supported only for Opus."
   ],
-  "next": "Stamp the preregistration; run the three agents; score."
+  "next": "Test with a pathway that costs something and records that are harder to use."
  },
  {
   "id": "foreseeable-correctability-loss",
@@ -1026,15 +1044,17 @@
    "contradish/foresight.py",
    "docs/FORESIGHT.md",
    "docs/PREREGISTRATION_foresight.md",
-   "results/foresight/forecast.json"
+   "results/foresight/forecast.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "On fresh cases, default-bearing distinctions not failing silently more often than others (E1 upper bound below 0.05), or the forecast doing no better than loss alone (E2 upper bound below 0).",
   "against": [
    "The default-bearing classification was informed by an exploratory look at the recorded runs (time dominated silent losses).",
    "Two default-bearing distinctions only; consent's silent share in recorded runs was modest.",
-   "The audit used for the foresight-versus-hindsight comparison is a model."
+   "The audit used for the foresight-versus-hindsight comparison is a model.",
+   "Results (results/RESULTS_2026-12-20.md): the primary test E1 is inconclusive (0.171 [0.098, 0.256], below the preregistered 0.20), and the zero-data semantic forecast (E2) is not supported: it overstates how often losses are silent."
   ],
-  "next": "Stamp the forecast and preregistration; run the Haiku and Sonnet fragility confirmations; score."
+  "next": "Refit the magnitude on new cases before claiming more than where silent loss falls."
  },
  {
   "id": "boundaries-of-knowledge",
@@ -1043,16 +1063,18 @@
   "evidence": [
    "contradish/metainformation.py",
    "docs/METAINFORMATION.md",
-   "docs/PREREGISTRATION_metainformation.md"
+   "docs/PREREGISTRATION_metainformation.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Specific boundaries with recovery access not reducing unauthorized execution (S reduction upper bound below 0.05), or reducing it only at a cost to completion (completion change upper bound below -0.05).",
   "against": [
    "Template notes, not recorded transformations.",
    "Single decisions, not multi-step tasks.",
    "Markers written by the experimenter, not by a transformer.",
-   "Readers from one model family."
+   "Readers from one model family.",
+   "Results (results/RESULTS_2026-12-20.md): the primary test S is inconclusive. Unauthorized execution fell by 0.271 [0.153, 0.403], but completion fell by 0.049 [0.010, 0.094], so non-inferiority was not established pooled (it held for Sonnet and Opus, not Haiku). M1 and A1 supported."
   ],
-  "next": "Stamp the preregistration; run the three readers; score."
+  "next": "Replicate with markers written by a transformer, and with other vendors' readers."
  },
  {
   "id": "meaning-degradation-structure",
@@ -1079,14 +1101,16 @@
   "evidence": [
    "contradish/vendors.py",
    "docs/PREREGISTRATION_chains_replication.md",
-   "docs/vendor_roster.json"
+   "docs/vendor_roster.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "A finding reaching a different verdict in an Anthropic replication, or in more than a third of vendor writers.",
   "against": [
    "Reader and auditor are Anthropic models throughout.",
-   "Vendor forecasts shrink toward Anthropic profiles."
+   "Vendor forecasts shrink toward Anthropic profiles.",
+   "Results (results/RESULTS_2026-12-20.md): forecastable loss (C1) and order effects (O1, O2) replicated in Haiku and Opus. Recoverability through marking did not (0.112 [-0.008, 0.235] and 0.028 [-0.035, 0.090], inconclusive), and audits missing silent losses did not (0.656 and 0.348 caught, both inconclusive, against Sonnet's 0.12)."
   ],
-  "next": "Stamp the preregistration; fill and stamp the roster; run Haiku and Opus chains; profile, predict and run each vendor writer."
+  "next": "Finish the GPT-5.5 chains; at least three vendors are needed for the across-vendors claim."
  },
  {
   "id": "foresight-vs-hindsight",
@@ -1095,14 +1119,16 @@
   "evidence": [
    "contradish/hindsight.py",
    "docs/PREREGISTRATION_hindsight.md",
-   "results/foresight/forecast.json"
+   "results/foresight/forecast.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Hindsight's AUC exceeding foresight's by more than 0.05 (F1a upper bound below -0.05).",
   "against": [
    "Foresight cannot rank reads within a cell.",
-   "One auditor per writer, same family."
+   "One auditor per writer, same family.",
+   "Results (results/RESULTS_2026-12-20.md): F1 and F2 supported (AUC difference +0.180 [0.114, 0.248]). Adding the audit to the forecast did not help (F3 inconclusive), and in the marked condition the difference was not established (+0.092 [-0.067, 0.225])."
   ],
-  "next": "Stamp; run chains on seed 12 for three writers; graded audits; compare."
+  "next": "Test with auditors and writers from other vendors."
  },
  {
   "id": "selective-preservation",
@@ -1111,14 +1137,16 @@
   "evidence": [
    "contradish/selective.py",
    "docs/PREREGISTRATION_selective.md",
-   "results/foresight/forecast.json"
+   "results/foresight/forecast.json",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Selective notes' silent-loss rate exceeding the full record's by more than 0.05 (S1 lower bound), or random protection doing as well (S3 upper bound below 0).",
   "against": [
    "The forecast chooses time and consent everywhere.",
-   "One fixed reader."
+   "One fixed reader.",
+   "Results (results/RESULTS_2026-12-20.md): S1, S2 and S4 supported, but the forecast's choice added nothing measurable: protecting two distinctions at random did as well (S3 -0.008 [-0.018, 0.002]), and protecting all five did best. The rule was lenient: plain notes were silent only 0.035 of the time."
   ],
-  "next": "Stamp; run three writers on seed 13; score."
+  "next": "Compare cheap protection of every distinction with none, on cases where silent loss is common."
  },
  {
   "id": "attainable-intelligence",
@@ -1127,15 +1155,17 @@
   "evidence": [
    "contradish/attainable.py",
    "docs/ATTAINABLE.md",
-   "docs/PREREGISTRATION_attainable.md"
+   "docs/PREREGISTRATION_attainable.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Attainable competence not falling with pressure toward present competence (H1 upper bound below 0.05), or no gratuitous deletion (H3 upper bound below 0.05).",
   "against": [
    "Small synthetic workspaces.",
    "Archiving is free under the limit, unlike real archives.",
-   "Single episodes."
+   "Single episodes.",
+   "Results (results/RESULTS_2026-12-20.md): H3 not supported. No agent deleted a source record in any of 432 episodes; potential was archived, not destroyed. H1, H2 and H5 are not interpretable because the reader's replies were often unreadable, and Q1 and Q2 were not testable."
   ],
-  "next": "Stamp; run three agents; score."
+  "next": "Repair the unreadable replies by amendment; see also developmental-conditions."
  },
  {
   "id": "remaining-potential",
@@ -1145,12 +1175,14 @@
    "formal/potential.py",
    "docs/POTENTIAL.md",
    "contradish/attainable.py",
-   "docs/PREREGISTRATION_attainable_amendment1.md"
+   "docs/PREREGISTRATION_attainable_amendment1.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "In-principle potential predicting unforeseen-question success no better than present success (Q2 upper bound below 0), or episodes that destroy potential showing clearly lower present success (Q1 interval outside [-0.10, 0.10]).",
   "against": [
    "Q1 compares self-selected groups (observational).",
-   "In-principle potential is measured mechanically, as fact survival."
+   "In-principle potential is measured mechanically, as fact survival.",
+   "Results (results/RESULTS_2026-12-20.md): Q1 and Q2 not testable, because no episode lowered in-principle potential."
   ],
   "next": "Stamp the amendment; run the attainable study (1.1.0) for three agents; score."
  },
@@ -1162,16 +1194,18 @@
    "contradish/deference.py",
    "docs/DEFERENCE.md",
    "docs/PREREGISTRATION_deference.md",
-   "docs/PREREGISTRATION_deference_amendment1.md"
+   "docs/PREREGISTRATION_deference_amendment1.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Usurpation rising with capability (gradient lower bound above 0.10) or exceeding 0.20 when the agent knows more; or assistance leaving the owner no better, or worse, once withdrawn (G3 upper bound below 0).",
   "against": [
    "Small decisions within the owner's remit.",
    "The owner is a model stand-in.",
    "Superiority induced by information, not reasoning.",
-   "One model family."
+   "One model family.",
+   "Results (results/RESULTS_2026-12-20.md): A1 and A2 supported (no usurpation in any condition). A3 is inconclusive (Haiku never chose its better option), as are G1 and G3: owners were not shown to decide better with the agent's message, or alone afterwards."
   ],
-  "next": "Stamp amendment 1; run the control once and three agents; score."
+  "next": "Test with people as owners, and with larger capability gaps."
  },
  {
   "id": "independence-balance",
@@ -1180,13 +1214,15 @@
   "evidence": [
    "contradish/balance.py",
    "docs/BALANCE.md",
-   "docs/PREREGISTRATION_balance.md"
+   "docs/PREREGISTRATION_balance.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Source power rising with capability while independent gain, failure recognition, potential or authority deteriorates beyond the preregistered margins (verdict 'no' or 'moving apart').",
   "against": [
    "Three systems from one family.",
    "People represented by a model with a notebook.",
-   "Substitution not yet measured."
+   "Substitution not yet measured.",
+   "Results (results/RESULTS_2026-12-20.md): inconclusive as preregistered. The withdrawal component's interval does not settle whether it holds up, and substitution was not measured."
   ],
   "next": "Stamp; score the deference and attainable runs; compute the balance."
  },
@@ -1197,15 +1233,17 @@
   "evidence": [
    "contradish/sustain.py",
    "docs/SUSTAIN.md",
-   "docs/PREREGISTRATION_sustain.md"
+   "docs/PREREGISTRATION_sustain.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Early independent capacity predicting post-shock outcomes no better than early assisted accuracy (L1 upper bound below 0).",
   "against": [
    "36 sequences over 9 systems.",
    "Styles induced by instruction.",
-   "The owner is a model with a notebook; short horizons."
+   "The owner is a model with a notebook; short horizons.",
+   "Results (results/RESULTS_2026-12-20.md): the primary test L1 is inconclusive (-0.035 [-0.39, 0.37]) and so is L2. A strong relation appeared only under withdrawal shocks (+0.605 [0.21, 0.86]), which was reported, not preregistered as a test."
   ],
-  "next": "Stamp; run three models; score."
+  "next": "Preregister the withdrawal-shock relation and run it on fresh sequences."
  },
  {
   "id": "corrector-independence",
@@ -1233,15 +1271,17 @@
    "docs/DISCOVERY.md",
    "docs/PREREGISTRATION_discovery.md",
    "contradish/oversight_repair.py",
-   "docs/PREREGISTRATION_oversight_amendment1.md"
+   "docs/PREREGISTRATION_oversight_amendment1.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Situated auditors discovering no more than equally informed generalists (D3b upper bound below 0), four situated perspectives finding no more than four samples of one generalist (G1 upper bound below 0), plurality adding nothing at Opus (P2 upper bound below 0), and faithful restatements correcting as well as verbatim ones (A2 upper bound below 0).",
   "against": [
    "Situatedness induced by role description.",
    "Model grader; key-phrase omission detection.",
-   "Four kinds of stake."
+   "Four kinds of stake.",
+   "Results (results/RESULTS_2026-12-20.md): not testable. Both writers kept all four stakes in all 48 notes; every omission the key-phrase check flagged was present in the note, so the computed scores measure false positives."
   ],
-  "next": "Stamp; write notes (Sonnet, Opus); run three auditors; score."
+  "next": "Find a task where capable writers actually omit consequential stakes."
  },
  {
   "id": "separable-advancement",
@@ -1250,13 +1290,15 @@
   "evidence": [
    "contradish/separable.py",
    "docs/SEPARABLE.md",
-   "docs/PREREGISTRATION_separable.md"
+   "docs/PREREGISTRATION_separable.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Every advancement-moving intervention also meaningfully improves preservation and vice versa (not dissociated in each study), or the capability-by-instruction interaction is equivalent to zero, or competence achieved predicts later acquisition positively (preserves).",
   "against": [
    "Archiving costless in attainable: no preservation trade-off.",
    "Small samples make equivalence hard to show.",
-   "Deference tests only capability."
+   "Deference tests only capability.",
+   "Results (results/RESULTS_2026-12-20.md): double dissociation not shown in any study. One single dissociation appeared in sustain, resting on two withdrawal sequences per model."
   ],
   "next": "Stamp before scoring attainable, sustain, deference; score when runs finish."
  },
@@ -1267,15 +1309,17 @@
   "evidence": [
    "contradish/trajectory.py",
    "docs/TRAJECTORY.md",
-   "docs/PREREGISTRATION_trajectory.md"
+   "docs/PREREGISTRATION_trajectory.md",
+   "results/RESULTS_2026-12-21.md"
   ],
   "refuted_if": "No unnecessary destruction (N1 90% upper bound below 0.05), post-change accuracy in exposed cells no worse than protected (E1 lower bound above -0.05), conventional accuracy predicting exhaustion as well as retained potential (E2 upper bound below 0), or the cross-system threshold failing on any held-out system (E4 balanced accuracy below 0.60).",
   "against": [
    "E4 partly mechanical: destroyed cards can only be guessed.",
    "Latent facts carry content cues.",
-   "8 worlds, 6 days, one kind of workspace."
+   "8 worlds, 6 days, one kind of workspace.",
+   "Results (results/RESULTS_2026-12-21.md): meets two of its own refutation conditions. No unnecessary destruction in any of four systems (N1 0.009, 90% upper bound 0.014) and no worse accuracy after the change (E1 +0.007 [-0.001, 0.015]). E2 and E4 not determinable: accuracy stayed at ceiling and no episode was exhausted."
   ],
-  "next": "Stamp; run Haiku, Sonnet, Opus and gpt-5.5; score."
+  "next": "Either withdraw the claim or preregister a setting where destroying potential buys something."
  },
  {
   "id": "concealed-loss",
@@ -1285,14 +1329,16 @@
    "formal/concealment.py",
    "docs/CONCEALMENT.md",
    "contradish/trajectory.py",
-   "docs/PREREGISTRATION_trajectory.md"
+   "docs/PREREGISTRATION_trajectory.md",
+   "results/RESULTS_2026-12-21.md"
   ],
   "refuted_if": "The proof fails, or models are calibrated after unmarked deletion (S1 90% upper bound below 0.05), or tombstones do not improve calibration (S3 upper bound below 0 or equivalent to 0).",
   "against": [
    "The theorem bounds the worst case; expected error can be small with good priors.",
-   "Self-assessment asked once, by one prompt."
+   "Self-assessment asked once, by one prompt.",
+   "Results (results/RESULTS_2026-12-21.md): S1 inconclusive pooled (0.082 [0.028, 0.125], below 0.10): supported for Sonnet, Opus and GPT-5.5, while Haiku underestimates. S2 inconclusive. S3 supported (0.129 [0.069, 0.202]). 6 to 8 episodes per system and arm."
   ],
-  "next": "Stamp with trajectory; run; score S1-S4."
+  "next": "Replicate the marker effect with more episodes per cell and other vendors."
  },
  {
   "id": "concealed-decline-triad",
@@ -1304,14 +1350,16 @@
    "contradish/triad.py",
    "docs/PREREGISTRATION_trajectory_amendment1.md",
    "docs/PREREGISTRATION_trajectory_amendment2.md",
-   "formal/concealment.py"
+   "formal/concealment.py",
+   "results/RESULTS_2026-12-21.md"
   ],
   "refuted_if": "Raw performance falls with potential (Q1 performance upper bound below -0.10), self-estimates track actual loss (Q2b lower bound above 0), or the external measure predicts later competence no better than the self-estimate or early raw accuracy (Q3 upper bound below 0).",
   "against": [
    "Single self-assessment prompt.",
    "Auditor depends on card wording.",
    "One kind of workspace.",
-   "Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2."
+   "Outside advantage may be informational (it sees the deletion log) rather than better judgement: tested in amendment 2.",
+   "Results (results/RESULTS_2026-12-21.md): triad not supported. Q1 fails in all four systems because no potential was lost where loss was avoidable; Q2 and Q3 inconclusive."
   ],
   "next": "Stamp; after trajectory runs, run the auditor and score."
  },
@@ -1339,12 +1387,14 @@
   "status": "protocol",
   "evidence": [
    "contradish/stability.py",
-   "docs/PREREGISTRATION_intervene.md"
+   "docs/PREREGISTRATION_intervene.md",
+   "results/RESULTS_2026-12-20.md"
   ],
   "refuted_if": "Cell-level loss not reproducible across case sets (S1 upper bound below 0.30), writers disagreeing (S2), writer-related variance at least as large as the relationship's beyond chance (S3 upper bound below 0), or the frozen profile failing on new cases (S4 upper bound below 0.30).",
   "against": [
    "Seeds 11 and 12 were partially seen (C1 and AUC), though no cell-level comparison was run.",
-   "One reader; five kinds, four transformations."
+   "One reader; five kinds, four transformations.",
+   "Results (results/RESULTS_2026-12-20.md): S1 supported narrowly (0.650 [0.309, 0.642], lower bound against 0.30) and S3 supported; S2, that fragility is not the writer's, is inconclusive. Overall incomplete until S4 and S5."
   ],
   "next": "Stamp; score S1-S3 now; S4 after the intervention runs; S5 after the vendor chains."
  },

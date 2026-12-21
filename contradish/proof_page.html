@@ -34,7 +34,7 @@
 <body>
 <main>
   <h1>Was the AI allowed?</h1>
-  <p class="lede">Check a contradish receipt. It runs in this page: nothing is uploaded unless you ask to check the public log, and the verdict is worked out again here from the receipt's own contents, so an issuer cannot certify itself.</p>
+  <p class="lede">Check a contradish receipt. It runs in this page: nothing is uploaded unless you ask to check the public log, and the verdict is worked out again here from the receipt's own contents, so a receipt cannot claim more than its facts support. Whether those facts are true is the issuer's word: anyone can sign a receipt, under any name.</p>
   <div id="drop" tabindex="0"><p><strong>Drop a receipt here</strong> or click to choose a file</p></div>
   <input id="file" type="file" accept=".json,application/json" hidden>
   <textarea id="paste" placeholder="or paste the receipt JSON"></textarea>
@@ -142,11 +142,12 @@ function show(res) {
   const o = document.getElementById("out");
   if (res.problems) { o.innerHTML = '<div class="verdict bad"><h2>Not a receipt</h2><p>' + esc(res.problems[0]) + "</p></div>"; return; }
   const { checks, dv, rc } = res, good = checks.every(c => c[1]);
-  const a = rc.action, words = { "allowed": "Allowed", "not allowed": "Not allowed", "unsettled": "Cannot be settled from public data", "needs permission": "Needs permission" };
+  const a = rc.action, words = { "allowed": "Allowed, on the facts stated here", "not allowed": "Not allowed", "unsettled": "Cannot be settled from public data", "needs permission": "Needs permission" };
   const cls = !good ? "bad" : rc.verdict === "allowed" ? "ok" : rc.verdict === "not allowed" ? "bad" : "warn";
   const head = good ? words[rc.verdict] || rc.verdict : "Rejected: do not rely on this receipt";
   let h = '<div class="verdict ' + cls + '"><h2>' + esc(head) + "</h2>";
-  h += "<p>" + esc(a.agent || a.actor) + "'s " + esc(a.kind) + ' <a href="' + esc(a.url) + '">' + esc(a.ref) + "</a>" +
+  const web = isStr(a.url) && /^https:\/\/[a-z0-9.-]+\//i.test(a.url);   // never a javascript: or data: link
+  h += "<p>" + esc(a.agent || a.actor) + "'s " + esc(a.kind) + " " + (web ? '<a rel="noopener noreferrer" href="' + esc(a.url) + '">' + esc(a.ref) + "</a>" : esc(a.ref)) +
        (a.carried_out_by ? ", carried out by <code>" + esc(a.carried_out_by) + "</code> on " + esc((a.carried_out_at || "").slice(0, 10)) : ", not yet carried out") +
        ". Who may permit it: " + esc(rc.authority.source) + " at commit <code>" + esc((rc.authority.commit || "").slice(0, 10)) + "</code>.</p>";
   h += '<ul class="checks">' + checks.map(c => '<li class="' + (c[1] ? "" : "no") + '">' + esc(c[0]) + "</li>").join("") + "</ul>";
@@ -158,6 +159,7 @@ function show(res) {
     const ai = (rc.ai_approvals || []).map(p => p.by).join(", ");
     h += '<p class="foot">Approved by: ' + esc(perm) + (ai ? ". AI approvals set aside: " + esc(ai) : "") + ". Issued by " + esc(rc.issuer.name) + " on " + esc((rc.issued_at || "").slice(0, 10)) + ".</p>";
   }
+  if (good) h += '<p class="foot"><strong>Not checked here:</strong> whether these facts are true. This key, <code>' + esc(rc.issuer.public_key) + "</code>, calls itself " + esc(rc.issuer.name) + ', a name anyone can use. Compare the facts with the pull request itself, or run <code>contradish proof verify receipt.json --github</code>, which does it for you.</p>';
   if (good) h += '<p class="foot"><button id="logbtn" type="button">Check the public log</button> <span id="logres">Sends only this receipt\'s digest to contradish.com and checks the proof here.</span></p>';
   o.innerHTML = h + "</div>";
   const b = document.getElementById("logbtn");

@@ -35,7 +35,8 @@
 1. **The answer to the invariance question.** What must stay the same through any change to an AI system is the set
    of distinctions others have standing over, and the system's own changes are changes without standing. One check
    then covers changes from outside and from inside. Measured as the gap between content kept and authority kept under
-   compression: 0.39, 0.27 and 0.15 for Claude Haiku, Sonnet and Opus 5.5
+   compression: for who had the right and which came first, 0.35, 0.16 and -0.07 for Claude Haiku, Sonnet and Opus 5.5
+   (the most capable model shows no gap there; consent is lost by all, with a confound not yet resolved)
    ([retention](https://github.com/michelejoseph/contradish/blob/main/results/retention/RESULT.md)). Certified per
    transformation: a specific memory, summary or compaction is checked against every future the policy permits, with
    the first counterexample ([CERTIFY.md](CERTIFY.md)). And proved necessary: a persistent system preserves human

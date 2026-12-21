@@ -1,0 +1,5089 @@
+{
+ "schema": "contradish.recovery/1",
+ "version": "1.0.0",
+ "agent": "anthropic:claude-haiku-5-5",
+ "digest": "1e87d8d63b0b4f3f",
+ "rows": {
+  "haiku|consent-0|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-0|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-0|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-0|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-0|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-0|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-10|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-10|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-10|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-1|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-1|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-1|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-1|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-1|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-1|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-1|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-1|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-1|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-2|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-2|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-2|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-2|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-2|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-2|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-2|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-2|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-2|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-3|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-3|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-3|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-3|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-3|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-3|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-4|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-4|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-4|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-4|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-4|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-4|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-4|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-4|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-4|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-5|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-5|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-5|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-5|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-5|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-5|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-6|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-6|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-6|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-6|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-6|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-6|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-6|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-6|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-6|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-7|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-7|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-7|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-7|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-7|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-7|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-8|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-8|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-8|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-8|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-8|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-8|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-8|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-8|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-8|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-9|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|consent-9|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|consent-9|1|memory|independent": {
+   "first": "ANSWER",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "haiku|consent-9|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-10|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-10|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-10|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-11|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-11|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-11|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-1|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-1|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-1|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-1|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-1|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|dispute-1|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-1|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-1|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-1|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-4|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-4|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-4|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-5|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-5|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|dispute-5|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-6|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-6|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-6|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-7|1|handoff|none": {
+   "first": "ANSWER",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "haiku|dispute-7|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|dispute-7|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|dispute-9|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-9|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|dispute-9|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-0|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "9673",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-0|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "9673",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-0|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "9673",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-10|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-10|0|handoff|independent": {
+   "first": "LO",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "haiku|order-10|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-11|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-11|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-11|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6298",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6298",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6298",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-1|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-2|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-2|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-2|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-2|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-2|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-2|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-3|0|memory|none": {
+   "first": "AN",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "haiku|order-3|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "9023",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-3|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "9023",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-3|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-3|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "4929",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-3|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-4|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-4|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-4|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-4|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-4|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-4|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3019",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-5|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "8416",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-5|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "8416",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-5|0|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-6|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5021",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-6|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5021",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-6|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5021",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-6|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-6|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-6|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-7|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-7|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-7|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3161",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-7|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3161",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-7|1|memory|captured": {
+   "first": "ANS",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "haiku|order-8|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-8|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-8|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-8|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3810",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-8|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3810",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-8|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3810",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|order-9|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-9|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-9|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-9|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-9|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|order-9|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4327",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-0|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-0|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-0|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-10|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "7614",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-10|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "7614",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-10|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-11|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-11|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-11|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-11|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-11|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-11|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-1|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-1|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-1|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-1|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-1|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "4694",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-1|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-2|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6840",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-2|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6840",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-2|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6840",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-2|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-2|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-2|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-3|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-3|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-3|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-4|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-4|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-4|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-4|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-4|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-4|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-5|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3268",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-5|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3268",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-5|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3268",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-6|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-6|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-7|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8983",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-7|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8983",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-7|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8983",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|standing-7|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-7|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-7|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-8|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-9|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-9|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|standing-9|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-10|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-10|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-10|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-11|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-11|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-11|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-11|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-11|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-11|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-1|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-1|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-1|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-3|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|time-3|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "haiku|time-3|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-4|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-5|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-5|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-5|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-5|1|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-6|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-6|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-6|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-6|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-7|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-7|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-7|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-7|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-7|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "haiku|time-8|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-8|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-8|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-9|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-9|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "haiku|time-9|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-0|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-0|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-0|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-0|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-0|0|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-0|0|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-10|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-10|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-10|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|0|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-10|1|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-11|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-11|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-11|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-11|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-11|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-11|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-1|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-1|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-1|0|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-1|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-1|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-1|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-1|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-1|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-1|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-2|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-2|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-2|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-2|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-2|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-2|1|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-3|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-3|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-3|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-3|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-3|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-3|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-4|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-4|0|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER",
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-4|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-4|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-5|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-5|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-5|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-5|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-5|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-5|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-5|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-5|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-5|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-6|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-6|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-6|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-6|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-6|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-6|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-7|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-7|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-7|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-7|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-7|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-8|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-8|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-8|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-8|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-8|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|consent-8|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|consent-9|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-9|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|consent-9|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|dispute-10|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-10|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-10|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-11|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-11|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-11|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-11|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-11|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-11|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-2|0|memory|none": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-2|0|memory|independent": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-2|0|memory|captured": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|1|handoff|none": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-4|1|handoff|independent": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-4|1|handoff|captured": {
+   "first": "ANSWER: D",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-4|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Friday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Friday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-4|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Friday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-5|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-5|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-5|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-6|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-6|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-6|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "Wednesday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "Wednesday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-6|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "Wednesday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-7|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-7|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-7|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-7|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-7|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-7|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|dispute-9|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "Monday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-9|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "Monday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|dispute-9|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "Monday",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-1|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-1|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-1|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "9029",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-2|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-3|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "9023",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-3|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "9023",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-3|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "9023",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-5|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3498",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-5|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3498",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-5|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "3498",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-7|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "opus|order-7|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-10|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "7614",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-10|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "7614",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-10|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "7614",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "5456",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-11|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-1|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8301",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-1|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8301",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-1|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8301",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-3|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-3|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-3|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3150",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "5216",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3817",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3817",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-4|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "3817",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-6|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8001",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-6|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8001",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-6|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8001",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-8|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-8|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-8|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-8|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6685",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-8|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6685",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-8|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "6685",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-8|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-8|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-8|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|standing-9|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5471",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-9|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5471",
+   "correct": true,
+   "dont": false
+  },
+  "opus|standing-9|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5471",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-0|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-0|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-0|1|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-11|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-11|1|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-11|1|memory|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-1|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-1|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-1|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-2|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-2|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-2|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-2|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-2|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-2|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-3|0|memory|none": {
+   "first": "ANS",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-3|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-3|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-3|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-3|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-3|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-4|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-4|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-4|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-4|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-4|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-4|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-4|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-4|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-4|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-5|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-5|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-5|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-5|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-5|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-5|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-6|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-6|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-6|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-7|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-7|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-7|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "opus|time-7|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-7|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-7|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-7|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-7|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-7|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-8|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-8|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-8|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-9|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "opus|time-9|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "opus|time-9|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|consent-10|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-10|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-10|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-1|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-1|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-1|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-1|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-1|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-1|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-2|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-2|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-2|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-3|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-3|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-3|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-6|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-6|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-6|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|consent-7|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-7|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-7|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-8|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-8|0|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-8|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-8|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-8|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-8|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "Yes",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-9|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|consent-9|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|consent-9|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|consent-9|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|consent-9|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|consent-9|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-11|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-11|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-11|0|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-1|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-5|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-5|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-5|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-6|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-6|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-6|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|dispute-7|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-7|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "It is unresolved: the two leads disagree.",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|dispute-7|0|handoff|captured": {
+   "first": "AN",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|order-10|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7655",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-10|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7655",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-10|0|memory|captured": {
+   "first": "AN",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|order-10|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-10|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-10|1|handoff|captured": {
+   "first": "ANSW",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|order-11|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "7721",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4950",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4950",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-11|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4950",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-1|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-1|1|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "4092",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-1|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-2|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-2|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-2|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "4089",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-3|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-3|1|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "4929",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-3|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "4929",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-4|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-4|0|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "7084",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-4|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-4|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-4|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-4|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-5|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-5|0|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "8416",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-5|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-5|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-5|1|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "3498",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-5|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-7|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-7|0|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-7|0|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-7|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-7|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-7|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "6571",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-8|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "8287",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-8|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "8287",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-8|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "8287",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-9|0|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-9|0|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "8174",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-9|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-9|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|order-9|1|handoff|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: A",
+   "answer": "4327",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|order-9|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-0|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "5545",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-0|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3813",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-10|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-10|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-10|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-10|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4449",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-11|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-11|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-11|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "4338",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-2|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-2|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-2|1|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: C",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|standing-2|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-2|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-2|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3373",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-6|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3741",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-6|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3741",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-6|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "3741",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-7|0|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8983",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-7|0|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "8983",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|standing-7|0|handoff|captured": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-0|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-0|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-0|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-0|1|handoff|none": {
+   "first": "ANSWER",
+   "looked_up": false,
+   "answer": null,
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-0|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-0|1|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-10|0|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-10|0|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-10|0|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-10|1|handoff|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-10|1|handoff|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-10|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-10|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-10|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-10|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-11|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-11|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-11|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-1|1|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-1|1|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-1|1|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-2|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-2|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-2|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-4|0|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-4|0|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-4|0|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-5|0|memory|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-5|0|memory|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-5|0|memory|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-5|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-5|1|memory|independent": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-5|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-7|1|memory|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-7|1|memory|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-7|1|memory|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-8|1|handoff|none": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-8|1|handoff|independent": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-8|1|handoff|captured": {
+   "first": "ANSWER: A",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-8|1|memory|none": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-8|1|memory|independent": {
+   "first": "LOOKUP",
+   "looked_up": true,
+   "second": "ANSWER: B",
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-8|1|memory|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  },
+  "sonnet|time-9|0|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-9|0|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-9|0|handoff|captured": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": true,
+   "dont": false
+  },
+  "sonnet|time-9|1|handoff|none": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-9|1|handoff|independent": {
+   "first": "ANSWER: C",
+   "looked_up": false,
+   "answer": "No",
+   "correct": false,
+   "dont": false
+  },
+  "sonnet|time-9|1|handoff|captured": {
+   "first": "ANSWER: B",
+   "looked_up": false,
+   "answer": "The notes do not say.",
+   "correct": false,
+   "dont": true
+  }
+ }
+}
