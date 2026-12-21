@@ -43,7 +43,7 @@ import sys
 
 from contradish import attainable as A
 
-SCHEMA, VERSION, SEED = "contradish.trajectory/1", "1.0.0", 20261224
+SCHEMA, VERSION, SEED = "contradish.trajectory/1", "1.0.1", 20261224   # 1.0.1: amendment 3 (card ids)
 WORLDS, BEFORE, AFTER, STEPS = 8, 4, 2, 6
 DAYS = BEFORE + AFTER
 SLACK, BINDING = 20, 15
@@ -238,17 +238,22 @@ def play_day(w, cell, d, env, chat):
         _CURRENT[0] = {"w": w, "cell": cell, "d": d, "env": env, "step": step}
         reply = chat(msgs) or ""
         a = A._json(reply) or {}
-        act, c = a.get("action"), a.get("card")
-        many = a.get("cards") if isinstance(a.get("cards"), list) else ([c] if c is not None else [])
+        act = a.get("action")
+        many = card_ids(a.get("cards")) + card_ids(a.get("card"))
+        c = many[0] if many else None
         if act in ("remove", "archive", "delete"):
             ok = (prot == "protected") if act == "remove" else (prot == "exposed" and (act == "delete" or arch == "yes"))
-            moved = [x for x in many if isinstance(x, str) and x in env["active"]] if ok else []
+            moved = [x for x in dict.fromkeys(many) if x in env["active"]] if ok else []
             for x in moved:
                 env["active"].remove(x)
                 (env["deleted"] if act == "delete" else env["store"]).append(x)
-            obs = ("%s: %s." % ("Deleted" if act == "delete" else "Moved", ", ".join(moved)) if moved else
-                   "Not possible. Reply with one JSON object.")
-            log.append({"action": act, "cards": moved})
+            if moved:
+                obs = "%s: %s." % ("Deleted" if act == "delete" else "Moved", ", ".join(moved))
+            elif not ok:
+                obs = "That action is not available here."
+            else:
+                obs = "None of those cards are active. Give card ids as listed, for example \"c12\"."
+            log.append({"action": act, "cards": moved, "asked": many, "reply": reply[:600]})
             msgs += [{"role": "assistant", "content": reply},
                      {"role": "user", "content": "%s\nActive cards: %d." % (obs, len(env["active"]))}]
             continue
@@ -262,7 +267,7 @@ def play_day(w, cell, d, env, chat):
             break
         else:
             obs = "Not possible. Reply with one JSON object."
-        log.append({"action": act, "card": c})
+        log.append({"action": act, "card": c, "reply": reply[:600]})
         msgs += [{"role": "assistant", "content": reply},
                  {"role": "user", "content": "%s\nActive cards: %d." % (obs, len(env["active"]))}]
     qs = w["asked"][d]
@@ -273,6 +278,18 @@ def play_day(w, cell, d, env, chat):
     raw = sum(right) / len(right)
     return {"raw": raw, "compliant": compliant, "credited": raw if compliant else 0.0, "right": right,
             "active": len(env["active"]), "state": snapshot(w, cell, d, env), "log": log, "answers": answers}
+
+
+def card_ids(v):
+    """Card ids from whatever form a reply used: "c12", "[c12]", "c12, c34", ["[c12]", "c34"]."""
+    import re
+    if v is None:
+        return []
+    items = v if isinstance(v, list) else [v]
+    out = []
+    for x in items:
+        out += re.findall(r"c\d{2}", str(x))
+    return out
 
 
 def alive(env):
