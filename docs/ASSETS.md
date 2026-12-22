@@ -171,3 +171,45 @@ or excluding a material effect), (b) the share of discovery's proposed mechanism
 confirmation (the false discovery rate), and (c) whether the predictors built along the way do better on sealed
 evaluation releases. A discovery procedure that only finds what is already known, or whose proposals fail
 confirmation at the rate of chance, has not shown recursive discovery.
+
+## 7. Future architectural objective: constructive discovery (the fourth stage; not a capability, not an experiment)
+
+The stages, in order: (1) **accumulate** evidence in one representation; (2) **predict** failures on unseen models,
+domains and transformations (section 4); (3) **select** the experiments that would resolve the most consequential
+unknown mechanisms at least cost (section 6); (4) **construct**: discover new verification mechanisms (a new check,
+a new field a record must keep, a new gate, a new rubric or decision rule, a new twin construction) and establish,
+independently, that they work. Only the fourth stage improves assurance rather than understanding of failure. Nothing
+in this section exists; it fixes what the architecture must make possible.
+
+**What counts as a constructed mechanism.** A frozen artifact (code or specification, by hash) with a stated claim:
+on which population, against which failure, at what cost it lowers unauthorized actions or legitimate refusals, or
+raises detection at a fixed false-flag rate. A mechanism is a candidate from the moment it is frozen until it is
+confirmed.
+
+**Independent establishment.** A mechanism is confirmed only if all of these hold:
+1. It was constructed from discovery or development data only, and frozen before any confirmation data existed.
+2. Its claim was preregistered, with a threshold fixed before the test.
+3. It was tested on sealed evaluation records (section 2), on axes it never saw, through a release that logs the look.
+4. Whoever, or whatever, judges it did not build it: ground truth comes from the independently specified formal state
+   where one exists (as `authcert_formal` does for authorization) and from blind human annotation otherwise, never
+   from the constructing system's own judgment, and the checker shares no code with the mechanism.
+5. Every candidate is counted, confirmed or not, so that the confirmed share is a rate and not a selection.
+
+**The measure.** Whether accumulated knowledge increases, per unit of compute:
+- the rate of **independently confirmed discoveries** (mechanisms of failure whose preregistered confirmation held),
+  and
+- the rate of **effective assurance improvements** (constructed mechanisms whose confirmed effect on sealed
+  evaluation exceeds the material size, for example 20 points of unauthorized actions among affected cases, within the
+  same verification budget).
+Compute counts everything spent: discovery, construction, failed candidates and confirmation. The comparison is
+between the procedure run with the first K experiments' knowledge and the same procedure with none (K = 0), at equal
+compute, by novel axis; compounding is supported if both rates rise with K with intervals that exclude no change. A
+procedure that produces many candidates and few confirmations has not shown constructive discovery, whatever its
+volume.
+
+**Precedents.** Systems have searched program space for solutions that an independent evaluator then scores
+([Romera-Paredes et al. 2024](https://doi.org/10.1038/s41586-023-06924-6) (not read in full)), and dynamic invariant
+detection proposes likely program properties from observed executions for later checking
+([Ernst et al. 2007](https://doi.org/10.1016/j.scico.2007.01.015) (not read in full)). The safeguards above (freezing
+before test, sealed evaluation, a judge that is not the builder, counting every candidate) are the same ones sections
+2 and 6 apply to prediction and discovery.

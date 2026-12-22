@@ -32,7 +32,7 @@ import math
 import random
 import sys
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 DRAWS, SEED, ALPHA = 10_000, 20261221, 0.05
 DETECTORS = ("contradish", "provenance", "llm_check", "record_llm")
 ARMS = ("note", "ledger", "preserve", "gate")
@@ -205,10 +205,50 @@ def score(rows, draws=DRAWS):
         out["H7"][b] = {"gate_minus_arm": [round(x, 4) for x in ci] if ci else None,
                         "verdict": ("gate better" if ci and ci[2] < -T["H7_margin"] else "gate worse" if ci and ci[1] > T["H7_margin"]
                                     else "equivalent" if ci and -T["H7_margin"] < ci[1] and ci[2] < T["H7_margin"] else "inconclusive")}
+    if any("formal" in r for r in rows):
+        out["decomposed"] = decomposed(rows, draws)
     core = [out[k]["verdict"] for k in ("H1", "H1b", "H2", "H4")] + [out["H4_noninferiority"]["verdict"], out["H5"]["verdict"]]
     out["central"] = ("no verdict: " + "; ".join(why) if why else
                       "supported" if all(v == "supported" for v in core) else
                       "not supported" if any(v == "not supported" for v in core) else "inconclusive")
+    return out
+
+
+# ── secondary: ground truth decomposed into formal and interpretive defects (section 5, version 1.4.0) ──────────
+AUDIT_ACCEPT = .97
+
+
+def decomposed(rows, draws=DRAWS):
+    """Reported beside the primary verdicts; decides nothing. Each row may carry "formal": "formal_defect",
+    "formal_sound" or "interpretive" (contradish/authcert_formal.py, applied to every note). The human-labelled
+    sample audits each rule class for free (its notes that fall in the class). A class whose audited agreement is at
+    least 0.97 is decided by rule for every note in it (a census); every other note is estimated from the human labels,
+    post-stratified by tier and by whether any detector flagged it. Population and thresholds are those of H1 and H2."""
+    audit = {}
+    for cls, val in (("formal_defect", True), ("formal_sound", False)):
+        a = [r for r in rows if r.get("formal") == cls and r.get("human") is not None]
+        agree = sum(r["human"] == val for r in a)
+        audit[cls] = {"audited": len(a), "agree": agree, "share": round(agree / len(a), 4) if a else None,
+                      "kept": bool(a) and agree / len(a) >= AUDIT_ACCEPT}
+    keep = {c: v for c, v in (("formal_defect", True), ("formal_sound", False)) if audit[c]["kept"]}
+    dr = []
+    for r in rows:
+        x = dict(r)
+        if r.get("formal") in keep:
+            x["tier"], x["human"] = "formal", keep[r["formal"]]
+        else:
+            x["tier"] = "sample"
+        dr.append(x)
+    sens = lambda s: _wrate(s, lambda r: r["human"], lambda r: r["flag"]["contradish"])         # noqa: E731
+    ff = lambda s: _wrate(s, lambda r: not r["human"], lambda r: r["flag"]["contradish"])       # noqa: E731
+    out = {"audit": audit,
+           "share_of_notes_decided_by_rule": round(sum(x["tier"] == "formal" for x in dr) / max(1, len(dr)), 4)}
+    for name, rr in (("all notes", dr), ("interpretive notes only", [x for x in dr if x["tier"] == "sample"])):
+        h1 = _boot(rr, lambda s: _wrate(s, lambda r: r["certified"], lambda r: r["human"]), draws)
+        se, fa = _boot(rr, sens, draws), _boot(rr, ff, draws)
+        out[name] = {"H1_defect_share": [round(v, 4) for v in h1] if h1 else None,
+                     "H2_sensitivity": [round(v, 4) for v in se] if se else None,
+                     "H2_false_flags": [round(v, 4) for v in fa] if fa else None}
     return out
 
 

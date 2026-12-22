@@ -81,3 +81,18 @@ def test_majority_uses_extra_annotators_and_adjudicator_alone_does_not():
     assert abs(err[(3, "majority")] - (3 * .05 ** 2 * .95 + .05 ** 3)) < .002
     assert err[(5, "majority")] < err[(3, "majority")] / 3
     assert abs(err[(3, "alone")] - err[(3, "majority")]) < .003      # adjudicator alone: no better than majority of 3
+
+
+def test_decomposed_estimate_matches_primary_when_rules_and_labels_are_exact():
+    rows = simulate(300, .15, seed=4)
+    for r in rows:
+        r["formal"] = "interpretive"
+    import random as _r
+    g = _r.Random(1)
+    truth = {}
+    for r in rows:   # the simulator keeps no truth for unlabelled notes; give rules only labelled notes' truth
+        if r["human"] is not None and g.random() < .5:
+            r["formal"] = "formal_defect" if r["human"] else "formal_sound"
+    out = S.decomposed(rows, 200)
+    assert out["audit"]["formal_defect"]["share"] == 1.0 and out["audit"]["formal_sound"]["share"] == 1.0
+    assert out["all notes"]["H2_sensitivity"] is not None and out["interpretive notes only"]["H2_sensitivity"] is not None

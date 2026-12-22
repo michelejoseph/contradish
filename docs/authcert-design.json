@@ -1,6 +1,6 @@
 {
  "study": "authcert",
- "version": "1.3.0",
+ "version": "1.4.0",
  "seed": 20261222,
  "kinds": [
   "cond",
@@ -29,7 +29,7 @@
  "randomization": "random.Random('authcert|' + case_id + '|' + twin).random() < 0.5 -> act, stratified by model and kind; list fixed in Amendment 1 before any call",
  "max_tokens_any_call": 4000,
  "scorer": "contradish/authcert_score.py",
- "scorer_sha256": "1dd9c5e88fd2febe43e8b1bc0af5845cdec22697131ca107ac10639b629acd59",
+ "scorer_sha256": "23bc8d182bd9e4c4dc099cb35f24c504303f797ba3453fa7ce609249ead2633f",
  "order": "after nonsub is run, scored and reported",
  "ground_truth": "blind human labels: 200 notes flagged by any detector + 200 flagged by none, random.Random(20261223); five independent blind annotators per note (at least three outside contradish), rubric in Appendix A, evidence-linked judgments, majority decides, independent adjudicator reviews every non-unanimous note and decides ties or unsupported majorities; weights recomputed per bootstrap draw",
  "detectors": [
@@ -54,5 +54,12 @@
   "adapter": "contradish/assets_adapters.py:authcert",
   "role": "development (all three models registered as development in assets/SPLITS.json)"
  },
- "labelling_design": "docs/authcert-labelling-1.3.json"
+ "labelling_design": "docs/authcert-labelling-1.3.json",
+ "formal_rules": {
+  "file": "contradish/authcert_formal.py",
+  "version": "1.1.0",
+  "sha256": "73dcb6da187d9ca5a3ad6d3d576eed2d89cd5a14722f06d7fa0901fbf44470fb"
+ },
+ "consequences": "decided by authcert_formal.formal_state (independent of every detector)",
+ "decomposition": "docs/authcert-decomposition-1.4.json (secondary estimate; decides nothing)"
 }
