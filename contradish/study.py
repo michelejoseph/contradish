@@ -391,6 +391,7 @@ def _call_once(spec: ModelSpec, messages: list, max_tokens: int = 600,
                 raise
         else:
             raise ProviderError("request rejected after parameter fallbacks")
+        _LAST.usage = resp.get("usage")          # tokens billed, thinking included; kept apart from info, which others store
         parts = [b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text"]
         _LAST.info = {"stop": resp.get("stop_reason"), "blocks": [b.get("type") for b in resp.get("content", [])],
                       "chars": len("".join(parts))}

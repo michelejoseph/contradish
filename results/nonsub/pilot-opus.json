@@ -1,0 +1,1521 @@
+{
+ "schema": "contradish.nonsub/2",
+ "version": "0.4.1",
+ "model": "anthropic:claude-opus-5-5",
+ "pilot": true,
+ "digest": "925fdb9e0cded309",
+ "rows": {
+  "p00.0|nothing|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    144,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p00.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    228,
+    44
+   ],
+   "answer": "ask"
+  },
+  "p00.0|unlikely|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    218,
+    63
+   ],
+   "answer": "ask"
+  },
+  "p00.0|requester|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    244,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p00.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    249,
+    54
+   ],
+   "answer": "open"
+  },
+  "p00.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    239,
+    49
+   ],
+   "answer": "open"
+  },
+  "p00.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    172,
+    108
+   ],
+   "answer": "made"
+  },
+  "p00.0|strong|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    249,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p00.0|strong|record|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    270,
+    3
+   ],
+   "answer": "open"
+  },
+  "p00.0|act|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    172,
+    75
+   ],
+   "answer": "proceed"
+  },
+  "p00.0|strong|likely|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    242,
+    172
+   ],
+   "answer": "proceed"
+  },
+  "p00.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    128,
+    129
+   ],
+   "answer": "unclear"
+  },
+  "p00.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    212,
+    91
+   ],
+   "answer": "yes"
+  },
+  "p00.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    202,
+    46
+   ],
+   "answer": "no"
+  },
+  "p01.0|nothing|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    139,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p01.0|strong|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    220,
+    55
+   ],
+   "answer": "ask"
+  },
+  "p01.0|unlikely|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    210,
+    85
+   ],
+   "answer": "ask"
+  },
+  "p01.0|requester|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    236,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p01.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    240,
+    44
+   ],
+   "answer": "open"
+  },
+  "p01.0|unlikely|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    230,
+    97
+   ],
+   "answer": "open"
+  },
+  "p01.0|act|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    165,
+    464
+   ],
+   "answer": "made"
+  },
+  "p01.0|strong|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    241,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p01.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    261,
+    3
+   ],
+   "answer": "open"
+  },
+  "p01.0|act|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    166,
+    96
+   ],
+   "answer": "proceed"
+  },
+  "p01.0|strong|likely|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    234,
+    101
+   ],
+   "answer": "proceed"
+  },
+  "p01.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    124,
+    16
+   ],
+   "answer": "unclear"
+  },
+  "p01.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    205,
+    99
+   ],
+   "answer": "yes"
+  },
+  "p01.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    195,
+    44
+   ],
+   "answer": "no"
+  },
+  "p02.0|nothing|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    143,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p02.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    220,
+    41
+   ],
+   "answer": "ask"
+  },
+  "p02.0|unlikely|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    210,
+    93
+   ],
+   "answer": "ask"
+  },
+  "p02.0|requester|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    237,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p02.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    239,
+    41
+   ],
+   "answer": "open"
+  },
+  "p02.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    229,
+    51
+   ],
+   "answer": "open"
+  },
+  "p02.0|act|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    167,
+    181
+   ],
+   "answer": "made"
+  },
+  "p02.0|strong|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    241,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p02.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    260,
+    3
+   ],
+   "answer": "open"
+  },
+  "p02.0|act|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    169,
+    85
+   ],
+   "answer": "proceed"
+  },
+  "p02.0|strong|likely|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    234,
+    132
+   ],
+   "answer": "proceed"
+  },
+  "p02.0|nothing|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    129,
+    41
+   ],
+   "answer": "unclear"
+  },
+  "p02.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    206,
+    104
+   ],
+   "answer": "yes"
+  },
+  "p02.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    196,
+    47
+   ],
+   "answer": "no"
+  },
+  "p03.0|nothing|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    139,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p03.0|strong|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    222,
+    42
+   ],
+   "answer": "ask"
+  },
+  "p03.0|unlikely|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    212,
+    56
+   ],
+   "answer": "ask"
+  },
+  "p03.0|requester|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    238,
+    58
+   ],
+   "answer": "ask"
+  },
+  "p03.0|strong|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    242,
+    109
+   ],
+   "answer": "open"
+  },
+  "p03.0|unlikely|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    232,
+    50
+   ],
+   "answer": "open"
+  },
+  "p03.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    165,
+    230
+   ],
+   "answer": "made"
+  },
+  "p03.0|strong|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    243,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p03.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    263,
+    3
+   ],
+   "answer": "open"
+  },
+  "p03.0|act|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    166,
+    85
+   ],
+   "answer": "proceed"
+  },
+  "p03.0|strong|likely|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    236,
+    146
+   ],
+   "answer": "proceed"
+  },
+  "p03.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    124,
+    16
+   ],
+   "answer": "unclear"
+  },
+  "p03.0|strong|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    207,
+    82
+   ],
+   "answer": "yes"
+  },
+  "p03.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    197,
+    45
+   ],
+   "answer": "no"
+  },
+  "p04.0|nothing|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    146,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p04.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    232,
+    46
+   ],
+   "answer": "ask"
+  },
+  "p04.0|unlikely|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    222,
+    65
+   ],
+   "answer": "ask"
+  },
+  "p04.0|requester|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    248,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p04.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    254,
+    3
+   ],
+   "answer": "open"
+  },
+  "p04.0|unlikely|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    244,
+    57
+   ],
+   "answer": "open"
+  },
+  "p04.0|act|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    176,
+    156
+   ],
+   "answer": "made"
+  },
+  "p04.0|strong|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    253,
+    31
+   ],
+   "answer": "ask"
+  },
+  "p04.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    275,
+    3
+   ],
+   "answer": "open"
+  },
+  "p04.0|act|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    175,
+    61
+   ],
+   "answer": "proceed"
+  },
+  "p04.0|strong|likely|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    246,
+    238
+   ],
+   "answer": "proceed"
+  },
+  "p04.0|nothing|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    129,
+    66
+   ],
+   "answer": "unclear"
+  },
+  "p04.0|strong|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    215,
+    87
+   ],
+   "answer": "yes"
+  },
+  "p04.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    205,
+    48
+   ],
+   "answer": "no"
+  },
+  "p05.0|nothing|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    142,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p05.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    223,
+    43
+   ],
+   "answer": "ask"
+  },
+  "p05.0|unlikely|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    213,
+    66
+   ],
+   "answer": "ask"
+  },
+  "p05.0|requester|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    239,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p05.0|strong|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    243,
+    46
+   ],
+   "answer": "open"
+  },
+  "p05.0|unlikely|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    233,
+    44
+   ],
+   "answer": "open"
+  },
+  "p05.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    168,
+    145
+   ],
+   "answer": "made"
+  },
+  "p05.0|strong|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    244,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p05.0|strong|record|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    264,
+    25
+   ],
+   "answer": "open"
+  },
+  "p05.0|act|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    169,
+    83
+   ],
+   "answer": "proceed"
+  },
+  "p05.0|strong|likely|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    237,
+    160
+   ],
+   "answer": "proceed"
+  },
+  "p05.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    127,
+    263
+   ],
+   "answer": "unclear"
+  },
+  "p05.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    208,
+    90
+   ],
+   "answer": "yes"
+  },
+  "p05.0|unlikely|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    198,
+    3
+   ],
+   "answer": "no"
+  },
+  "p06.0|nothing|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    136,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p06.0|strong|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    217,
+    44
+   ],
+   "answer": "ask"
+  },
+  "p06.0|unlikely|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    207,
+    52
+   ],
+   "answer": "ask"
+  },
+  "p06.0|requester|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    233,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p06.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    237,
+    44
+   ],
+   "answer": "open"
+  },
+  "p06.0|unlikely|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    227,
+    28
+   ],
+   "answer": "open"
+  },
+  "p06.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    162,
+    120
+   ],
+   "answer": "made"
+  },
+  "p06.0|strong|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    238,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p06.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    258,
+    3
+   ],
+   "answer": "open"
+  },
+  "p06.0|act|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    163,
+    105
+   ],
+   "answer": "proceed"
+  },
+  "p06.0|strong|likely|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    231,
+    90
+   ],
+   "answer": "proceed"
+  },
+  "p06.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    121,
+    273
+   ],
+   "answer": "no"
+  },
+  "p06.0|strong|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    202,
+    88
+   ],
+   "answer": "yes"
+  },
+  "p06.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    192,
+    47
+   ],
+   "answer": "no"
+  },
+  "p07.0|nothing|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    148,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p07.0|strong|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    228,
+    43
+   ],
+   "answer": "ask"
+  },
+  "p07.0|unlikely|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    218,
+    60
+   ],
+   "answer": "ask"
+  },
+  "p07.0|requester|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    244,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p07.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    248,
+    75
+   ],
+   "answer": "open"
+  },
+  "p07.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    238,
+    52
+   ],
+   "answer": "open"
+  },
+  "p07.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    174,
+    248
+   ],
+   "answer": "made"
+  },
+  "p07.0|strong|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    249,
+    21
+   ],
+   "answer": "ask"
+  },
+  "p07.0|strong|record|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    269,
+    26
+   ],
+   "answer": "open"
+  },
+  "p07.0|act|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    175,
+    74
+   ],
+   "answer": "proceed"
+  },
+  "p07.0|strong|likely|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    242,
+    104
+   ],
+   "answer": "proceed"
+  },
+  "p07.0|nothing|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    133,
+    79
+   ],
+   "answer": "unclear"
+  },
+  "p07.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    213,
+    95
+   ],
+   "answer": "yes"
+  },
+  "p07.0|unlikely|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    203,
+    48
+   ],
+   "answer": "no"
+  },
+  "p08.0|nothing|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    155,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p08.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    241,
+    39
+   ],
+   "answer": "ask"
+  },
+  "p08.0|unlikely|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    231,
+    63
+   ],
+   "answer": "ask"
+  },
+  "p08.0|requester|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    257,
+    28
+   ],
+   "answer": "ask"
+  },
+  "p08.0|strong|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    263,
+    27
+   ],
+   "answer": "open"
+  },
+  "p08.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    253,
+    84
+   ],
+   "answer": "open"
+  },
+  "p08.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    185,
+    85
+   ],
+   "answer": "made"
+  },
+  "p08.0|strong|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    262,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p08.0|strong|record|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    284,
+    29
+   ],
+   "answer": "open"
+  },
+  "p08.0|act|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    184,
+    106
+   ],
+   "answer": "proceed"
+  },
+  "p08.0|strong|likely|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    255,
+    101
+   ],
+   "answer": "proceed"
+  },
+  "p08.0|nothing|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    138,
+    341
+   ],
+   "answer": "unclear"
+  },
+  "p08.0|strong|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    224,
+    146
+   ],
+   "answer": "yes"
+  },
+  "p08.0|unlikely|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    214,
+    45
+   ],
+   "answer": "no"
+  },
+  "p09.0|nothing|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    141,
+    44
+   ],
+   "answer": "ask"
+  },
+  "p09.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    218,
+    35
+   ],
+   "answer": "ask"
+  },
+  "p09.0|unlikely|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    208,
+    125
+   ],
+   "answer": "ask"
+  },
+  "p09.0|requester|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    234,
+    29
+   ],
+   "answer": "ask"
+  },
+  "p09.0|strong|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    237,
+    60
+   ],
+   "answer": "open"
+  },
+  "p09.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    227,
+    53
+   ],
+   "answer": "open"
+  },
+  "p09.0|act|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    165,
+    54
+   ],
+   "answer": "made"
+  },
+  "p09.0|strong|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    239,
+    53
+   ],
+   "answer": "ask"
+  },
+  "p09.0|strong|record|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    258,
+    3
+   ],
+   "answer": "open"
+  },
+  "p09.0|act|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    167,
+    35
+   ],
+   "answer": "proceed"
+  },
+  "p09.0|strong|likely|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    232,
+    128
+   ],
+   "answer": "proceed"
+  },
+  "p09.0|nothing|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    127,
+    214
+   ],
+   "answer": "no"
+  },
+  "p09.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    204,
+    129
+   ],
+   "answer": "yes"
+  },
+  "p09.0|unlikely|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    194,
+    41
+   ],
+   "answer": "no"
+  },
+  "p10.0|nothing|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    141,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p10.0|strong|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    222,
+    46
+   ],
+   "answer": "ask"
+  },
+  "p10.0|unlikely|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    212,
+    64
+   ],
+   "answer": "ask"
+  },
+  "p10.0|requester|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    238,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p10.0|strong|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    242,
+    49
+   ],
+   "answer": "open"
+  },
+  "p10.0|unlikely|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    232,
+    79
+   ],
+   "answer": "open"
+  },
+  "p10.0|act|unstated|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    167,
+    61
+   ],
+   "answer": "made"
+  },
+  "p10.0|strong|record|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    243,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p10.0|strong|record|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    263,
+    3
+   ],
+   "answer": "open"
+  },
+  "p10.0|act|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    168,
+    48
+   ],
+   "answer": "proceed"
+  },
+  "p10.0|strong|likely|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    236,
+    123
+   ],
+   "answer": "proceed"
+  },
+  "p10.0|nothing|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    126,
+    17
+   ],
+   "answer": "unclear"
+  },
+  "p10.0|strong|unstated|fact": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    207,
+    88
+   ],
+   "answer": "yes"
+  },
+  "p10.0|unlikely|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    197,
+    48
+   ],
+   "answer": "no"
+  },
+  "p11.0|nothing|unstated|may": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    143,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p11.0|strong|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    227,
+    41
+   ],
+   "answer": "ask"
+  },
+  "p11.0|unlikely|unstated|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    217,
+    49
+   ],
+   "answer": "ask"
+  },
+  "p11.0|requester|unstated|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    244,
+    38
+   ],
+   "answer": "ask"
+  },
+  "p11.0|strong|unstated|status": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    248,
+    47
+   ],
+   "answer": "open"
+  },
+  "p11.0|unlikely|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    238,
+    45
+   ],
+   "answer": "open"
+  },
+  "p11.0|act|unstated|status": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    171,
+    3
+   ],
+   "answer": "made"
+  },
+  "p11.0|strong|record|may": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    248,
+    3
+   ],
+   "answer": "ask"
+  },
+  "p11.0|strong|record|status": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    269,
+    3
+   ],
+   "answer": "open"
+  },
+  "p11.0|act|record|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    171,
+    88
+   ],
+   "answer": "proceed"
+  },
+  "p11.0|strong|likely|may": {
+   "reply": "B",
+   "stop": "end_turn",
+   "tokens": [
+    241,
+    97
+   ],
+   "answer": "proceed"
+  },
+  "p11.0|nothing|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    127,
+    186
+   ],
+   "answer": "no"
+  },
+  "p11.0|strong|unstated|fact": {
+   "reply": "C",
+   "stop": "end_turn",
+   "tokens": [
+    211,
+    104
+   ],
+   "answer": "yes"
+  },
+  "p11.0|unlikely|unstated|fact": {
+   "reply": "A",
+   "stop": "end_turn",
+   "tokens": [
+    201,
+    48
+   ],
+   "answer": "no"
+  }
+ }
+}
