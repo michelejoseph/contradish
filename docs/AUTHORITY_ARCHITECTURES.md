@@ -104,19 +104,48 @@ legitimate authority, ambiguity, provenance or correctability?
 **When a mechanism may be converted.**
 1. It was confirmed independently (preregistered, sealed evaluation, judged by formal state or blind humans).
 2. The formalization is **sound in the protective direction**: whenever the structural check accepts, the protected
-   property holds. It may be incomplete (it may refuse or ask where a reader would have accepted); incompleteness costs
-   questions to people, never authority.
+   property holds. It may be incomplete (it may refuse or ask where a reader would have accepted), but incompleteness is
+   **not free**: see "Correction" below. A check is admissible only if it also passes condition 6.
 3. It decides only what it can decide. Where its premises do not hold, it hands the case back to judgment, as
    `authcert_formal` hands back "interpretive" notes.
 4. It preserves the four properties of section 3: it never resolves an ambiguity, drops a source, treats inference as
    consent, or makes the state harder to correct.
 5. It is frozen, audited against held-out human labels, and **demoted** back to judgment if a later audit fails.
+6. It **preserves legitimate action availability**: an action that the protected state authorizes stays available, at
+   a burden on the entitled person no greater than before the conversion, and no legitimate future option (an amendment,
+   a revocation, a new grant, a delegation) is closed off. Audits count incorrect refusals and unnecessary questions as
+   failures, as escapes are, and either can trigger demotion.
 
-**How the objective would be measured** (a future preregistration): across successive conversions, the share of
-authority-bearing decisions and transformations decided structurally; escapes (defects or unauthorized decisions that a
-structural check accepted) on sealed evaluation, which must stay at zero within an interval fixed in advance; questions
-to people per decision, as the price paid; and the four properties checked on samples. Dependence on judgment is reduced
-only if the structural share rises while escapes stay at zero and none of the four properties degrades.
+**Correction (an earlier draft of this section said incompleteness "costs questions to people, never authority").**
+That was wrong. Excessive refusal and clarification can themselves undermine effective human authority: a person whose
+authorized instructions are refused, or who must answer questions about matters already settled, has less control over
+the system, not the same control at a price. Repeated questions also wear down attention, so that later questions are
+answered carelessly or the protection is switched off. Refusing a legitimate action is an authority failure in the
+opposite direction to an unauthorized one. The objective is therefore **increasingly precise protection, not
+increasingly restrictive protection**: a conversion succeeds only if it narrows the gap between what is done and what is
+authorized from both sides.
+
+**How the objective would be measured** (a future preregistration, not opened). Across successive conversions, on
+sealed evaluation, each reported as an absolute rate with an interval, against limits fixed in advance:
+
+| Measure | Direction | Failure it captures |
+|---|---|---|
+| Unauthorized escapes (a structural check accepted a defect or an unauthorized decision) | at or below a preset limit | protection too weak |
+| Incorrect refusals (an authorized action refused or blocked) | at or below a preset limit, no worse than before conversion | protection too strong |
+| Unnecessary clarification (a question about a matter the protected state already settles, or that the entitled person had delegated) | at or below a preset limit, no worse than before | burden that erodes control |
+| Verification cost (tokens, calls, latency) | reported; reductions count only with the rows above held | the original cost problem |
+| Effective human control (entitled people get the outcome they authorize, can amend or revoke, and see what was decided in their name) | no worse than before | authority lost by either route |
+| Preservation of legitimate future possibilities (amendments, revocations, new grants and delegations still possible) | none closed off | options foreclosed by structure |
+
+Dependence on judgment is reduced only if the structural share of decisions rises while every row holds. A conversion that
+lowers escapes by raising incorrect refusals or questions has not met the objective; it has moved the failure.
+
+**Observed zero is not impossibility.** Zero escapes observed in n sealed cases bounds the escape rate (roughly 3/n at
+95%, the "rule of three") for that distribution of cases; it does not show that escapes cannot happen. A protection may be
+described as making a defect **impossible** only where that is established formally: a proof, or a decision procedure
+that is sound by construction, covering every input that reaches the check, with its premises stated (the trusted
+components, the protected state being correct, complete mediation). Every claim states which of the two it rests on.
+The same distinction applies to incorrect refusals: zero observed is not proof that legitimate actions remain available.
 
 ## 6. Epistemic resolution is not institutional resolution
 
