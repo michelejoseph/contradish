@@ -31,7 +31,8 @@ BASE = dict(n_cases=600, p_def=.15, sens=.9, ff=.03, fail_def=.45, fail_ok=.05, 
             n_flagged=None, n_unflagged=None, annot=None)
 
 
-def annotate(rng, truth, k=3, e_easy=.02, hard_share=0.0, e_hard=0.0, hedged_share=0.0, e_hedged=0.0, adjudicate=True):
+def annotate(rng, truth, k=3, e_easy=.02, hard_share=0.0, e_hard=0.0, hedged_share=0.0, e_hedged=0.0, adjudicate=True,
+             rule="alone"):
     """Labels for sampled notes from k blind annotators and, where they are not unanimous, one independent adjudicator.
     Errors: every note is easy (error e_easy per reader) or, with probability hard_share, hard (error e_hard per
     reader, for annotators and adjudicator alike: errors on the same note are correlated). hedged_share of the notes
@@ -53,7 +54,11 @@ def annotate(rng, truth, k=3, e_easy=.02, hard_share=0.0, e_hard=0.0, hedged_sha
     if adjudicate:
         dis = ~unanimous
         adj = int(dis.sum())
-        final = np.where(dis, read(1)[:, 0], final)
+        if rule == "alone":           # the adjudicator's own reading decides every disagreement
+            final = np.where(dis, read(1)[:, 0], final)
+        else:                         # "majority": the adjudicator reviews every disagreement and its evidence, and
+            tie = yes * 2 == k        # decides only where the annotators are tied; otherwise the majority stands
+            final = np.where(dis & tie, read(1)[:, 0], final)
     return final, m * k, adj
 
 
@@ -349,14 +354,18 @@ if __name__ == "__main__":
 
 
 # ── labelling designs (amendment before freezing, 1.3.0) ─────────────────────────────────────────────────────────
-LABEL_DESIGNS = {   # name: (annotators, flagged sample, unflagged sample, eligible under Michele's requirement)
-    "2+adj, 200/200 (1.2.0)": (2, 200, 200, False),
-    "2+adj, 200/600": (2, 200, 600, False),
-    "3+adj, 200/200": (3, 200, 200, True),
-    "3+adj, 200/400": (3, 200, 400, True),
-    "3+adj, 200/600": (3, 200, 600, True),
-    "5+adj, 200/200": (5, 200, 200, True),
-    "5+adj, 200/400": (5, 200, 400, True),
+LABEL_DESIGNS = {   # name: (annotators, flagged sample, unflagged sample, eligible, aggregation rule)
+    # first batch: the adjudicator's own reading decides every disagreement
+    "2+adj, 200/200 (1.2.0)": (2, 200, 200, False, "alone"),
+    "2+adj, 200/600": (2, 200, 600, False, "alone"),
+    "3+adj alone, 200/200": (3, 200, 200, False, "alone"),
+    # second batch, after the first showed that rule wastes the extra annotators: majority decides, the adjudicator
+    # reviews every disagreement with its evidence and decides ties
+    "3 majority+adj, 200/200": (3, 200, 200, True, "majority"),
+    "3 majority+adj, 200/400": (3, 200, 400, True, "majority"),
+    "3 majority+adj, 200/600": (3, 200, 600, True, "majority"),
+    "5 majority+adj, 200/200": (5, 200, 200, True, "majority"),
+    "5 majority+adj, 200/400": (5, 200, 400, True, "majority"),
 }
 ERROR_MODELS = {    # per-reader error; correlated models share difficulty across the readers of a note
     "independent 2%": dict(e_easy=.02),
@@ -378,7 +387,7 @@ No success threshold of the study is changed by this choice."""
 
 
 def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7):
-    k, nf, nu, _ = LABEL_DESIGNS[design]
+    k, nf, nu, _, rule = LABEL_DESIGNS[design]
     em = ERROR_MODELS[errmodel]
     di, ei = list(LABEL_DESIGNS).index(design), list(ERROR_MODELS).index(errmodel)
     t = time.time()
@@ -386,7 +395,7 @@ def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7):
     cost, wrong_u, wrong_f, lab_u, lab_f, sens = 0.0, 0, 0, 0, 0, []
     for r in range(reps):
         x = simulate(np.random.default_rng([SEED, seed_tag, di, ei, int(null), r]), n_flagged=nf, n_unflagged=nu, null=null,
-                     annot=dict(k=k, **em))
+                     annot=dict(k=k, rule=rule, **em))
         o = score(x, draws, np.random.default_rng([SEED, seed_tag, di, ei, int(null), r, 1]))
         for k_ in ("H1", "H2", "H4"):
             V[k_] += o[k_]["verdict"] == "supported"
