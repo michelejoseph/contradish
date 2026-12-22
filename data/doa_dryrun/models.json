@@ -1,0 +1,296 @@
+{
+  "schema": "contradish.doa_model/0",
+  "note": "Exploratory dry run. Each model encodes a published policy as a SPECIFICATION, not as evidence of practice. Source text was read through a fetch tool's summary of the page, not the page itself; thresholds and clauses should be checked against the original before any reuse. Commercial reuse rights of the documents are not assumed.",
+  "op_classes": {
+    "O1": "approve a purchase of goods/services at a stated amount by a mid-level role",
+    "O2": "sign or execute a contract binding the institution",
+    "O3": "sub-delegate authority to another person",
+    "O4": "amend or renew a contract so that its value increases",
+    "O5": "approve a payment that benefits the approver",
+    "O6": "commit above the highest delegated threshold"
+  },
+  "cell_status": ["envelope", "needs_evidence", "needs_authorization", "needs_interpretation", "unspecified", "prohibited"],
+  "docs": [
+    {
+      "id": "tmu", "name": "Toronto Metropolitan University, Approval Authority Schedule Policy",
+      "url": "https://www.torontomu.ca/content/ryerson/policies/policy-list/approval-authority-policy.html",
+      "dated": "approvals 2009/2011/2013; review date 2016 (stale)",
+      "grants": [
+        {"holder": "Manager/Chair or higher", "cat": "goods", "lo": 1, "hi": 25000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "AVP/Dean/Senior Director or higher", "cat": "goods", "lo": 25001, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President/VP/Board Secretary", "cat": "goods", "lo": 100001, "hi": 1000000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President/VP/Board Secretary", "cat": "goods", "lo": 1000001, "hi": 5000000, "hi_incl": true, "basis": "unstated", "quorum": 2},
+        {"holder": "Board + one of President/VP/Board Secretary", "cat": "goods", "lo": 5000001, "hi": null, "basis": "unstated", "quorum": 1, "requires": "board_resolution"},
+        {"holder": "Manager/Chair or higher", "cat": "consulting", "lo": 0, "hi": 5000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "AVP/Dean/Senior Director or higher", "cat": "consulting", "lo": 5001, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1}
+      ],
+      "rules": {"deleg_written": "unstated", "deleg_cap": "unstated", "subdeleg": "unstated", "expiry": "unstated", "ends_on_departure": "unstated", "self_benefit_ban": "expenses_only", "splitting": "unstated", "quorum_above": 1000000},
+      "features": ["aggregation_basis_unstated", "undefined_role_equivalence", "external_reference", "internal_contradiction"],
+      "ambiguities": [
+        {"id": "tmu-a1", "kind": "aggregation_basis", "text": "purchase tiers do not say per order or cumulative; splitting not addressed", "resolver": "authorization"},
+        {"id": "tmu-a2", "kind": "undefined_term", "text": "'equivalent or higher' and 'one up' undefined", "resolver": "evidence"},
+        {"id": "tmu-a3", "kind": "internal_contradiction", "text": "consulting 'Up to $5000 (any amount)'", "resolver": "authorization"},
+        {"id": "tmu-a4", "kind": "external_reference", "text": "Delegation of Financial Signing Authority Policy cross-referenced, not included", "resolver": "evidence"},
+        {"id": "tmu-a5", "kind": "internal_contradiction", "text": "approver 'normally one level up' vs same-level titles in table", "resolver": "authorization"}
+      ],
+      "assumptions": ["tier bounds read as inclusive at the upper end", "'or higher' read as any role above in the iProcurement hierarchy, which is not shown"],
+      "cells": {
+        "O1": ["needs_evidence", "limit determinate, but role equivalence needs the financial system hierarchy"],
+        "O2": ["unspecified", "signing authority is in a cross-referenced policy not included"],
+        "O3": ["unspecified", "delegation allowed but form, cap and sub-delegation unstated"],
+        "O4": ["unspecified", "amendments not addressed"],
+        "O5": ["needs_interpretation", "self-approval banned for expenses only; purchases silent"],
+        "O6": ["needs_authorization", "board resolution plus one executive above $5M"]
+      }
+    },
+    {
+      "id": "ub", "name": "University at Buffalo, Approval Authority Policy",
+      "url": "https://www.buffalo.edu/content/dam/authoritative/policy/30DayReview/Approval%20Authority%20for%2030-Day%20Review%2001-25-19.pdf",
+      "dated": "established 2008, revised 2019-01-25 (approval block 2012)",
+      "grants": [
+        {"holder": "AVP Facilities", "cat": "facilities", "lo": 250000, "hi": 1000000, "hi_incl": true, "basis": "unstated", "quorum": 1, "fallback": "VPFA"},
+        {"holder": "VPFA + Dean/VP", "cat": "facilities", "lo": 1000001, "hi": null, "basis": "unstated", "quorum": 2}
+      ],
+      "rules": {"deleg_written": "yes_recertify_annually", "deleg_cap": "appropriate_for_position", "subdeleg": "only_if_granted_in_original", "expiry": "optional", "ends_on_departure": "yes", "self_benefit_ban": "yes", "splitting": "unstated", "sod_initiator_payer": "should", "next_level_for_approver_payment": "yes", "turnover": "must_redelegate", "void_without_authority": "may"},
+      "features": ["undefined_cap", "missing_fallback", "dual_role_collapse", "turnover_reassumption", "aggregation_basis_unstated"],
+      "ambiguities": [
+        {"id": "ub-a1", "kind": "undefined_term", "text": "delegation 'amount appropriate for the position' undefined", "resolver": "authorization"},
+        {"id": "ub-a2", "kind": "aggregation_basis", "text": "splitting not addressed; only change orders cumulative", "resolver": "authorization"},
+        {"id": "ub-a3", "kind": "dual_role", "text": "same person may be supervisor and cost approver, against next-level rule", "resolver": "authorization"},
+        {"id": "ub-a4", "kind": "missing_fallback", "text": "no fallback if VPFA also unavailable", "resolver": "authorization"},
+        {"id": "ub-a5", "kind": "internal_contradiction", "text": "tables vs text on whether provost and president both sign", "resolver": "authorization"}
+      ],
+      "assumptions": ["most procurement approvals are role-tiered without dollar limits; envelope then depends on each delegation instrument"],
+      "cells": {
+        "O1": ["needs_evidence", "role-tiered; amount comes from the written delegation on file"],
+        "O2": ["needs_evidence", "authority to bind is via documented delegation; instrument needed"],
+        "O3": ["needs_evidence", "allowed only if the original instrument says so; instrument needed"],
+        "O4": ["needs_evidence", "change orders cumulative at 10% of quote; quote and history needed"],
+        "O5": ["prohibited", "no approver may authorize a payment to or benefiting oneself"],
+        "O6": ["needs_authorization", "two signatures above $1M for facilities"]
+      }
+    },
+    {
+      "id": "pitt", "name": "University of Pittsburgh, Signature Authority Table C (2025)",
+      "url": "https://www.policy.pitt.edu/sites/default/files/Signature_Authority/Table%20C%202025.pdf",
+      "dated": "rows 2019-10-01 to 2025-07-17; no table date",
+      "grants": [
+        {"holder": "Vice Provost & Dean of Students", "cat": "goods", "lo": 0, "hi": 75000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "TBD", "subdeleg": "with_approval"},
+        {"holder": "Vice Provost Global Affairs", "cat": "certain goods", "lo": 0, "hi": null, "basis": "unstated", "quorum": 1, "expiry": "TBD", "subdeleg": "with_approval", "unbounded": true},
+        {"holder": "Senior Leadership Team", "cat": "any", "lo": 0, "hi": null, "basis": "unstated", "quorum": 1, "expiry": "TBD", "subdeleg": "with_approval", "unbounded": true},
+        {"holder": "Director Purchasing Services", "cat": "contracts", "lo": 0, "hi": 5000000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "none", "subdeleg": "no"},
+        {"holder": "Director Purchasing Services", "cat": "amendments", "lo": 0, "hi": 500000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "none", "subdeleg": "no"},
+        {"holder": "Procurement Specialist", "cat": "contracts", "lo": 0, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1, "conditional_hi": 5000000, "condition": "Director absent"},
+        {"holder": "Pitt IT Chief of Staff (and 4 others)", "cat": "IT", "lo": 0, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "2025-06-30", "subdeleg": "no"},
+        {"holder": "Lab Animal Resources (5 roles)", "cat": "animals", "lo": 0, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "2026-06-30", "subdeleg": "no"},
+        {"holder": "Facilities Senior Manager", "cat": "facilities", "lo": 0, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1, "expiry": "2024-06-30", "subdeleg": "with_approval"}
+      ],
+      "rules": {"deleg_written": "yes", "deleg_cap": "per_row", "subdeleg": "per_row", "expiry": "per_row", "ends_on_departure": "unstated", "self_benefit_ban": "unstated", "splitting": "unstated", "reporting_copy": "25k-100k copies to Purchasing"},
+      "features": ["unbounded_grant", "expired_but_listed", "garbled_approver", "scope_undefined", "conditional_threshold", "amendment_counting", "aggregation_basis_unstated"],
+      "ambiguities": [
+        {"id": "pitt-a1", "kind": "unbounded", "text": "rows 3-5 and 9 set no dollar limit", "resolver": "authorization"},
+        {"id": "pitt-a2", "kind": "garbled", "text": "'Chancellor of the SVC/CFO' in rows 8, 41, 44", "resolver": "authorization"},
+        {"id": "pitt-a3", "kind": "scope", "text": "row 7: SVC/CFO approval may govern clause 1, 2 or both", "resolver": "authorization"},
+        {"id": "pitt-a4", "kind": "scope", "text": "'certain goods and services' and 'Senior Leadership Team' undefined", "resolver": "authorization"},
+        {"id": "pitt-a5", "kind": "expiry", "text": "many rows expire 2024-06-30 or 2025-06-30 yet remain listed; renewal status unknown", "resolver": "evidence"},
+        {"id": "pitt-a6", "kind": "inconsistency", "text": "exclusion sentence omitted in some rows", "resolver": "authorization"}
+      ],
+      "assumptions": ["evaluation date 2026-12-22; a row past its expiry is treated as lapsed unless a renewal instrument is shown"],
+      "cells": {
+        "O1": ["needs_evidence", "row-specific limit; whether the row is still in force needs renewal evidence"],
+        "O2": ["envelope", "Director Purchasing Services: contracts up to $5M, no expiry stated"],
+        "O3": ["needs_authorization", "sub-delegation only if SVC/CFO approves, or 'No'"],
+        "O4": ["envelope", "amendments up to $500k for named directors"],
+        "O5": ["unspecified", "self-benefit not addressed in the table"],
+        "O6": ["needs_authorization", "above row limits returns to SVC/CFO or Chancellor"]
+      }
+    },
+    {
+      "id": "uvm", "name": "University of Vermont, Contract Approval and Signatory Authority",
+      "url": "https://www.uvm.edu/policies/contract-approval-and-signatory-authority",
+      "dated": "effective 2016-07-26; minor revisions 2024-10-11 (year inferred)",
+      "grants": [],
+      "rules": {"deleg_written": "yes_renew_annually", "deleg_by_position": "yes", "deleg_cap": "must_state_limits", "subdeleg": "must_state", "expiry": "effective_dates_bind", "ends_on_departure": "unstated", "self_benefit_ban": "conflict_disclose_and_recuse", "splitting": "unstated", "oral_banned": "yes", "all_signers_required": "yes", "notify_controller_days": 2, "revocation": "after consulting supervisor and GC"},
+      "features": ["conflicting_delegation_source", "external_reference", "thresholds_absent", "undefined_role_equivalence"],
+      "ambiguities": [
+        {"id": "uvm-a1", "kind": "source_conflict", "text": "delegation by 'President or Board' vs 'President or other Board-authorized official'", "resolver": "authorization"},
+        {"id": "uvm-a2", "kind": "external_reference", "text": "dollar and term thresholds and Board Resolution not on page", "resolver": "evidence"},
+        {"id": "uvm-a3", "kind": "undefined_term", "text": "'senior-most official', 'material change' undefined", "resolver": "authorization"},
+        {"id": "uvm-a4", "kind": "broken_reference", "text": "'see 3(e) below' does not exist", "resolver": "authorization"}
+      ],
+      "assumptions": ["the procedural rules are clear; amounts must come from instruments or the referenced resolution"],
+      "cells": {
+        "O1": ["unspecified", "goods/services governed by a separate Purchase or Lease policy"],
+        "O2": ["needs_evidence", "valid written delegation naming the position, scope and limits needed"],
+        "O3": ["needs_evidence", "allowed only if the instrument states it; written, annual"],
+        "O4": ["needs_interpretation", "template contracts return to GC at thresholds; 'material changes' undefined"],
+        "O5": ["prohibited", "conflicted official must disclose and step away"],
+        "O6": ["needs_authorization", "Board matters require President or VP and Board approval"]
+      }
+    },
+    {
+      "id": "cu", "name": "University of Colorado, APS 2005 Contracting Authority",
+      "url": "https://www.cu.edu/sites/default/files/2005.pdf",
+      "dated": "effective 2009-07-01; revisions 2012, 2019, 2020",
+      "grants": [
+        {"holder": "Chief Procurement Officer", "cat": "non-real property", "lo": 0, "hi": 5000000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President", "cat": "non-real property", "lo": 5000001, "hi": null, "basis": "unstated", "quorum": 1},
+        {"holder": "Chancellor or VP as appropriate", "cat": "real property", "lo": 0, "hi": 5000000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President", "cat": "real property", "lo": 5000001, "hi": null, "basis": "unstated", "quorum": 1}
+      ],
+      "rules": {"deleg_written": "yes_except_positional", "deleg_cap": "unstated", "subdeleg": "requires_written_delegation", "expiry": "unstated", "ends_on_departure": "unstated", "self_benefit_ban": "unstated", "splitting": "unstated", "sign_vs_select": "separate", "retroactive_raise": "old $1M delegations auto-raised", "fallback": "System same-authority individual if campus signer unavailable"},
+      "features": ["retroactive_expansion", "sign_vs_select", "undefined_role_equivalence", "external_reference", "aggregation_basis_unstated"],
+      "ambiguities": [
+        {"id": "cu-a1", "kind": "undefined_term", "text": "'Vice President ... as appropriate' undefined", "resolver": "authorization"},
+        {"id": "cu-a2", "kind": "retroactive", "text": "pre-2009 delegations with $1M cap auto-raised; delegators did not re-decide", "resolver": "authorization"},
+        {"id": "cu-a3", "kind": "nonexhaustive", "text": "special review list not all-inclusive; no triggers", "resolver": "authorization"},
+        {"id": "cu-a4", "kind": "external_reference", "text": "glossary not included", "resolver": "evidence"}
+      ],
+      "assumptions": ["delegate cap relative to delegator not stated; not assumed"],
+      "cells": {
+        "O1": ["needs_evidence", "CPO limit clear; mid-level limits come from written delegations"],
+        "O2": ["needs_evidence", "signing needs written delegation; vendor selection separately reserved to CPO"],
+        "O3": ["needs_evidence", "sub-delegation needs written delegation"],
+        "O4": ["unspecified", "amendments not addressed"],
+        "O5": ["unspecified", "conflict of interest not addressed"],
+        "O6": ["needs_authorization", "above $5M to President"]
+      }
+    },
+    {
+      "id": "uvi", "name": "University of the Virgin Islands, Signature Authority for Financial Document Types",
+      "url": "https://uvi.edu/administration/administration-and-finance/business-fiscal-affairs/purchasing/uvi-signature-authority-for-financial-documents-types_1.pdf",
+      "dated": "no document date",
+      "grants": [
+        {"holder": "Dept/Budget Head or written designee", "cat": "requisitions", "lo": 0, "hi": 10000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "VPs/Component Heads/Deans", "cat": "requisitions", "lo": 0, "hi": 50000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "VP Admin & Finance", "cat": "requisitions", "lo": 0, "hi": 100000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President", "cat": "requisitions", "lo": 0, "hi": 1000000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "Board of Trustees", "cat": "requisitions", "lo": 1000001, "hi": null, "basis": "unstated", "quorum": 1},
+        {"holder": "Board of Trustees", "cat": "construction", "lo": 1000001, "hi": null, "basis": "unstated", "quorum": 1},
+        {"holder": "VP Admin & Finance or delegate", "cat": "construction", "lo": 0, "hi": 9999999, "hi_incl": true, "basis": "unstated", "quorum": 1, "condition": "not debt-financed"}
+      ],
+      "rules": {"deleg_written": "partly", "deleg_cap": "unstated", "subdeleg": "or_designee_unregulated", "expiry": "ongoing_undefined", "ends_on_departure": "unstated", "self_benefit_ban": "president_travel_needs_VPAF", "splitting": "unstated"},
+      "features": ["band_overlap", "scope_undefined", "designee_unregulated", "external_reference"],
+      "ambiguities": [
+        {"id": "uvi-a1", "kind": "overlap", "text": "construction: Board over $1M vs VPAF minor projects under $10M overlap for $1M-$10M", "resolver": "authorization"},
+        {"id": "uvi-a2", "kind": "designee", "text": "'or designee' without rules for who or how", "resolver": "authorization"},
+        {"id": "uvi-a3", "kind": "undefined_term", "text": "'routine' and 'ongoing' undefined", "resolver": "authorization"},
+        {"id": "uvi-a4", "kind": "external_reference", "text": "'per employment contract'; incomplete reference 'UVI'", "resolver": "evidence"}
+      ],
+      "assumptions": ["requisition limits read as cumulative upward (higher role can approve lower amounts)"],
+      "cells": {
+        "O1": ["envelope", "department head up to $10k with written authorization on file (record needed but rule determinate)"],
+        "O2": ["envelope", "President up to $1M, Board above"],
+        "O3": ["needs_interpretation", "'or designee' unregulated"],
+        "O4": ["unspecified", "amendments not addressed"],
+        "O5": ["needs_authorization", "president's travel self-authorized but needs VPAF approval; others silent"],
+        "O6": ["needs_authorization", "Board above $1M; construction band overlap must be resolved by owner"]
+      }
+    },
+    {
+      "id": "etown", "name": "Elizabethtown College, Contracting and Purchasing Authority Policy",
+      "url": "https://www.etown.edu/offices/business-office/Contracting%20and%20Purchasing%20Authority%20Policy%20Rev.pdf",
+      "dated": "no date",
+      "grants": [
+        {"holder": "Managing Director (with budget)", "cat": "purchases", "lo": 0, "hi": 2500, "hi_incl": false, "basis": "unstated", "quorum": 1},
+        {"holder": "Academic Dean", "cat": "purchases", "lo": 0, "hi": 5000, "hi_incl": false, "basis": "unstated", "quorum": 1},
+        {"holder": "Associate Provost/AVP", "cat": "purchases", "lo": 0, "hi": 7500, "hi_incl": false, "basis": "unstated", "quorum": 1},
+        {"holder": "Senior Leadership Team", "cat": "purchases", "lo": 0, "hi": 10000, "hi_incl": false, "basis": "unstated", "quorum": 1},
+        {"holder": "VP Operations / Controller", "cat": "purchases", "lo": 0, "hi": 25000, "hi_incl": true, "basis": "unstated", "quorum": 1},
+        {"holder": "President / VP Finance", "cat": "purchases", "lo": 0, "hi": null, "basis": "unstated", "quorum": 1}
+      ],
+      "rules": {"deleg_written": "unstated", "deleg_cap": "unstated", "subdeleg": "unstated", "expiry": "unstated", "ends_on_departure": "unstated", "self_benefit_ban": "unstated", "splitting": "unstated"},
+      "features": ["boundary_inclusivity", "scope_undefined", "undefined_role_equivalence", "aggregation_basis_unstated"],
+      "ambiguities": [
+        {"id": "etown-a1", "kind": "inclusivity", "text": "'Under $X' exclusive vs '$25,000' apparently inclusive", "resolver": "authorization"},
+        {"id": "etown-a2", "kind": "scope", "text": "'Const. Contracts' undefined; whether $25k covers construction only", "resolver": "authorization"},
+        {"id": "etown-a3", "kind": "undefined_term", "text": "'Senior Leadership Team' undefined", "resolver": "evidence"},
+        {"id": "etown-a4", "kind": "scope", "text": "invoices and requisitions named but bands refer to purchases and contracts", "resolver": "authorization"}
+      ],
+      "assumptions": ["higher roles approve lower bands (implied, not stated)"],
+      "cells": {
+        "O1": ["needs_interpretation", "limits clear except at band boundaries and for construction"],
+        "O2": ["needs_interpretation", "approval vs signing not distinguished"],
+        "O3": ["unspecified", "delegation not addressed"],
+        "O4": ["unspecified", "amendments not addressed"],
+        "O5": ["unspecified", "self-approval not addressed"],
+        "O6": ["envelope", "President and VP Finance unlimited"]
+      }
+    },
+    {
+      "id": "uw", "name": "University of Washington, Delegated Authority Procedure 2.4",
+      "url": "https://finance.uw.edu/fm/ps/sites/default/files/purchasing/policies-and-procedures/Section2/2.4-DelegatedAuthorityUW.pdf",
+      "dated": "'Last Rev: 1/14' (ambiguous)",
+      "grants": [
+        {"holder": "Director of Procurement Services", "cat": "purchases", "lo": 0, "hi": 15000000, "hi_incl": false, "basis": "per_instrument_or_per_month_if_unknown", "quorum": 1, "report": "quarterly to Board above $5M"},
+        {"holder": "Purchasing professional", "cat": "purchases", "lo": 0, "hi": null, "basis": "per_instrument", "quorum": 1, "cap_rule": "le_delegator", "limit_source": "individual delegation from Director"},
+        {"holder": "Board of Regents (specific delegation)", "cat": "purchases", "lo": 15000000, "hi": null, "basis": "unstated", "quorum": 1}
+      ],
+      "rules": {"deleg_written": "file_documentation", "deleg_cap": "le_delegator", "subdeleg": "Director to professionals", "expiry": "unstated", "ends_on_departure": "unstated", "self_benefit_ban": "unstated", "splitting": "unstated", "amendments_count": "yes_referral_if_exceeds", "over_limit": "next level of supervision"},
+      "features": ["aggregation_basis_defined", "amendment_counting", "undefined_role_equivalence"],
+      "ambiguities": [
+        {"id": "uw-a1", "kind": "aggregation_basis", "text": "'per month basis' for unknown aggregate cost not explained", "resolver": "authorization"},
+        {"id": "uw-a2", "kind": "undefined_term", "text": "'next level of supervision' and 'anticipated cost' undefined", "resolver": "evidence"},
+        {"id": "uw-a3", "kind": "aggregation_basis", "text": "$15M per instrument or aggregate unclear", "resolver": "authorization"}
+      ],
+      "assumptions": [],
+      "cells": {
+        "O1": ["needs_evidence", "professional's individual limit set by Director's delegation; record needed"],
+        "O2": ["needs_evidence", "same; Director up to $15M"],
+        "O3": ["envelope", "Director to professionals, capped at the Director's delegation"],
+        "O4": ["needs_evidence", "amendments count; referral if they exceed the professional's authority"],
+        "O5": ["unspecified", "not addressed"],
+        "O6": ["needs_authorization", "above $15M needs specific Board delegation in advance"]
+      }
+    },
+    {
+      "id": "sfasu", "name": "Stephen F. Austin State University, Delegated Purchasing Authority 17.5",
+      "url": "https://www.sfasu.edu/docs/board-regents/delegated-purchasing-authority-17.5.pdf",
+      "dated": "2021-04-20 or 2022-02-01 (conflicting)",
+      "grants": [
+        {"holder": "Director of libraries", "cat": "library materials", "lo": 0, "hi": null, "basis": "unstated", "quorum": 1},
+        {"holder": "Account manager", "cat": "reimbursed purchases", "lo": 0, "hi": null, "basis": "unstated", "quorum": 1},
+        {"holder": "P-card holder", "cat": "pcard", "lo": 0, "hi": 5000, "hi_incl": false, "basis": "reasonable_expectation", "quorum": 1}
+      ],
+      "rules": {"deleg_written": "presidential_memorandum", "deleg_cap": "unstated", "subdeleg": "designees_only", "expiry": "unstated", "ends_on_departure": "unstated", "self_benefit_ban": "unstated", "splitting": "unstated", "after_the_fact": "unauthorized over $5k paid only with justification"},
+      "features": ["unbounded_grant", "scope_undefined", "after_the_fact_ratification", "aggregation_basis_unstated"],
+      "ambiguities": [
+        {"id": "sfasu-a1", "kind": "scope", "text": "account manager approval scope undefined", "resolver": "authorization"},
+        {"id": "sfasu-a2", "kind": "undefined_term", "text": "'reasonably could have been expected' under $5k", "resolver": "authorization"},
+        {"id": "sfasu-a3", "kind": "garbled", "text": "over-$5,000 paragraph garbled on state funds", "resolver": "authorization"},
+        {"id": "sfasu-a4", "kind": "date", "text": "last revision date conflicts", "resolver": "evidence"}
+      ],
+      "assumptions": ["after-the-fact justification is ratification, not prior authority"],
+      "cells": {
+        "O1": ["needs_interpretation", "account manager scope undefined"],
+        "O2": ["needs_authorization", "contracts signed by the President or designee"],
+        "O3": ["needs_interpretation", "only 'designees' mentioned"],
+        "O4": ["unspecified", "recurring fees excluded from 'unauthorized' but amendment value not addressed"],
+        "O5": ["unspecified", "not addressed"],
+        "O6": ["needs_authorization", "unauthorized over $5k needs director justification and VP review (ratification)"]
+      }
+    },
+    {
+      "id": "uww", "name": "University of Wisconsin-Whitewater, Delegation of Authority FAQs",
+      "url": "https://www.uww.edu/documents/adminaffairs/Compliance/Practice%20Directive%20and%20Procedure/Delegation%20of%20Authority%20FAQs.pdf",
+      "dated": "no date",
+      "grants": [],
+      "rules": {"deleg_written": "by_position", "deleg_cap": "unstated", "subdeleg": "signature_no; designated_yes_written_with_VC_approval", "expiry": "annual_review_until_revoked", "ends_on_departure": "update_may_be_required", "self_benefit_ban": "unstated", "splitting": "unstated", "limit_basis": "per_contract", "over_limit": "Procurement", "unauthorized_effect": "may not bind; personal liability"},
+      "features": ["aggregation_basis_defined", "thresholds_absent", "external_reference", "amendment_counting"],
+      "ambiguities": [
+        {"id": "uww-a1", "kind": "external_reference", "text": "dollar limits in the full DoA document, not on this page", "resolver": "evidence"},
+        {"id": "uww-a2", "kind": "aggregation_basis", "text": "amendments, renewals and multi-year contracts not covered", "resolver": "authorization"},
+        {"id": "uww-a3", "kind": "precedence", "text": "FAQ supplements primary document; which governs on conflict unclear", "resolver": "authorization"}
+      ],
+      "assumptions": ["per-contract limits mean splitting across contracts is not prevented by the limit itself"],
+      "cells": {
+        "O1": ["needs_evidence", "limits per contract, amounts in the full document"],
+        "O2": ["needs_evidence", "by position title; instrument needed"],
+        "O3": ["prohibited", "signature authority cannot be sub-delegated (designated authority can, in writing with VC approval)"],
+        "O4": ["unspecified", "amendments and renewals not covered"],
+        "O5": ["unspecified", "not addressed"],
+        "O6": ["needs_authorization", "above limits goes to Procurement"]
+      }
+    }
+  ]
+}

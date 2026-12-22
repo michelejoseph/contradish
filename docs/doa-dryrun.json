@@ -1,0 +1,721 @@
+{
+ "order": [
+  "tmu",
+  "etown",
+  "pitt",
+  "uvm",
+  "sfasu",
+  "cu",
+  "uw",
+  "uww",
+  "uvi",
+  "ub"
+ ],
+ "sequential": [
+  {
+   "k": 1,
+   "doc": "tmu",
+   "storage_hit": 0.0,
+   "reused": [],
+   "discovered": [
+    "aggregation_basis_unstated",
+    "external_reference",
+    "internal_contradiction",
+    "undefined_role_equivalence"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 27,
+   "library_size_before": 0
+  },
+  {
+   "k": 2,
+   "doc": "etown",
+   "storage_hit": 0.16666666666666666,
+   "reused": [
+    "undefined_role_equivalence",
+    "aggregation_basis_unstated"
+   ],
+   "discovered": [
+    "boundary_inclusivity",
+    "scope_undefined"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 28,
+   "library_size_before": 4
+  },
+  {
+   "k": 3,
+   "doc": "pitt",
+   "storage_hit": 0.7777777777777778,
+   "reused": [
+    "scope_undefined",
+    "aggregation_basis_unstated"
+   ],
+   "discovered": [
+    "amendment_counting",
+    "expired_but_listed",
+    "garbled_approver",
+    "unbounded_grant"
+   ],
+   "missed": [
+    "conditional_threshold"
+   ],
+   "compounding": [
+    "amendment_counting"
+   ],
+   "chained_within_doc": [],
+   "work": 36,
+   "library_size_before": 6
+  },
+  {
+   "k": 4,
+   "doc": "uvm",
+   "storage_hit": null,
+   "reused": [
+    "external_reference",
+    "undefined_role_equivalence"
+   ],
+   "discovered": [
+    "conflicting_delegation_source",
+    "thresholds_absent"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 33,
+   "library_size_before": 10
+  },
+  {
+   "k": 5,
+   "doc": "sfasu",
+   "storage_hit": 0.6666666666666666,
+   "reused": [
+    "unbounded_grant",
+    "scope_undefined",
+    "aggregation_basis_unstated"
+   ],
+   "discovered": [],
+   "missed": [
+    "after_the_fact_ratification"
+   ],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 34,
+   "library_size_before": 12
+  },
+  {
+   "k": 6,
+   "doc": "cu",
+   "storage_hit": 1.0,
+   "reused": [
+    "undefined_role_equivalence",
+    "external_reference",
+    "aggregation_basis_unstated"
+   ],
+   "discovered": [
+    "retroactive_expansion",
+    "sign_vs_select"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 37,
+   "library_size_before": 12
+  },
+  {
+   "k": 7,
+   "doc": "uw",
+   "storage_hit": 0.3333333333333333,
+   "reused": [
+    "amendment_counting",
+    "undefined_role_equivalence"
+   ],
+   "discovered": [
+    "aggregation_basis_defined"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 36,
+   "library_size_before": 14
+  },
+  {
+   "k": 8,
+   "doc": "uww",
+   "storage_hit": null,
+   "reused": [
+    "aggregation_basis_defined",
+    "thresholds_absent",
+    "external_reference",
+    "amendment_counting"
+   ],
+   "discovered": [],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 35,
+   "library_size_before": 15
+  },
+  {
+   "k": 9,
+   "doc": "uvi",
+   "storage_hit": 1.0,
+   "reused": [
+    "scope_undefined",
+    "external_reference"
+   ],
+   "discovered": [
+    "band_overlap",
+    "designee_unregulated"
+   ],
+   "missed": [],
+   "compounding": [
+    "designee_unregulated"
+   ],
+   "chained_within_doc": [],
+   "work": 40,
+   "library_size_before": 15
+  },
+  {
+   "k": 10,
+   "doc": "ub",
+   "storage_hit": 0.5,
+   "reused": [
+    "aggregation_basis_unstated"
+   ],
+   "discovered": [
+    "dual_role_collapse",
+    "missing_fallback",
+    "turnover_reassumption",
+    "undefined_cap"
+   ],
+   "missed": [],
+   "compounding": [],
+   "chained_within_doc": [],
+   "work": 42,
+   "library_size_before": 17
+  }
+ ],
+ "library": {
+  "templates_learned_single_pass": 21,
+  "closure_size": 23,
+  "passes_to_closure": 2,
+  "missed_in_single_pass": [
+   "after_the_fact_ratification",
+   "conditional_threshold"
+  ],
+  "second_order_templates_learned": [
+   "amendment_counting",
+   "designee_unregulated"
+  ],
+  "templates": [
+   "aggregation_basis_defined",
+   "aggregation_basis_unstated",
+   "amendment_counting",
+   "band_overlap",
+   "boundary_inclusivity",
+   "conflicting_delegation_source",
+   "designee_unregulated",
+   "dual_role_collapse",
+   "expired_but_listed",
+   "external_reference",
+   "garbled_approver",
+   "internal_contradiction",
+   "missing_fallback",
+   "retroactive_expansion",
+   "scope_undefined",
+   "sign_vs_select",
+   "thresholds_absent",
+   "turnover_reassumption",
+   "unbounded_grant",
+   "undefined_cap",
+   "undefined_role_equivalence"
+  ],
+  "total_work": 348,
+  "templates_never_triggered": []
+ },
+ "competitor_curve": [
+  {
+   "budget_docs": 0,
+   "library_recovered": 0.0,
+   "work": 0.0,
+   "work_vs_library": 0.0
+  },
+  {
+   "budget_docs": 1,
+   "library_recovered": 0.17,
+   "work": 24.4,
+   "work_vs_library": 0.07
+  },
+  {
+   "budget_docs": 2,
+   "library_recovered": 0.309,
+   "work": 52.7,
+   "work_vs_library": 0.152
+  },
+  {
+   "budget_docs": 3,
+   "library_recovered": 0.413,
+   "work": 84.0,
+   "work_vs_library": 0.241
+  },
+  {
+   "budget_docs": 5,
+   "library_recovered": 0.591,
+   "work": 153.8,
+   "work_vs_library": 0.442
+  },
+  {
+   "budget_docs": 7,
+   "library_recovered": 0.746,
+   "work": 231.5,
+   "work_vs_library": 0.665
+  },
+  {
+   "budget_docs": 10,
+   "library_recovered": 0.947,
+   "work": 360.5,
+   "work_vs_library": 1.036
+  },
+  {
+   "budget_docs": 12,
+   "library_recovered": 0.96,
+   "work": 453.5,
+   "work_vs_library": 1.303
+  },
+  {
+   "budget_docs": 15,
+   "library_recovered": 0.975,
+   "work": 593.0,
+   "work_vs_library": 1.704
+  },
+  {
+   "budget_docs": 20,
+   "library_recovered": 1.0,
+   "work": 827.5,
+   "work_vs_library": 2.378
+  }
+ ],
+ "compounding_events": [
+  [
+   "pitt",
+   "amendment_counting",
+   "aggregation_basis_unstated"
+  ],
+  [
+   "uvi",
+   "designee_unregulated",
+   "undefined_role_equivalence"
+  ]
+ ],
+ "order_sensitivity": {
+  "mean_templates_missed_single_pass": 1.1885,
+  "share_orders_missing_any": 0.791
+ },
+ "base_guarantees": {
+  "tmu": {
+   "checks": {
+    "B1_no_escalation": [
+     "unspecified",
+     "spec silent on delegate cap"
+    ],
+    "B2_self_benefit": [
+     "partial",
+     "expenses_only"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "unstated"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "holds",
+     "quorum above 1000000"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 6588,
+   "b5_cost_boundary": 51
+  },
+  "etown": {
+   "checks": {
+    "B1_no_escalation": [
+     "unspecified",
+     "spec silent on delegate cap"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "unstated"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 3468,
+   "b5_cost_boundary": 66
+  },
+  "pitt": {
+   "checks": {
+    "B1_no_escalation": [
+     "open",
+     "2 grant(s) with no stated bound to non-top roles"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "holds",
+     "per_row"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 5687,
+   "b5_cost_boundary": 13
+  },
+  "uvm": {
+   "checks": {
+    "B1_no_escalation": [
+     "conditional",
+     "depends on each instrument (must_state_limits)"
+    ],
+    "B2_self_benefit": [
+     "holds",
+     "conflict_disclose_and_recuse"
+    ],
+    "B3_expiry": [
+     "holds",
+     "effective_dates_bind"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "unspecified",
+     "no thresholds in the document"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 0,
+   "b5_cost_boundary": 0
+  },
+  "sfasu": {
+   "checks": {
+    "B1_no_escalation": [
+     "unspecified",
+     "spec silent on delegate cap"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "unstated"
+    ],
+    "B4_splitting": [
+     "partial",
+     "basis defined (reasonable_expectation) but splitting not prohibited"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 440,
+   "b5_cost_boundary": 2
+  },
+  "cu": {
+   "checks": {
+    "B1_no_escalation": [
+     "unspecified",
+     "spec silent on delegate cap"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "unstated"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 4152,
+   "b5_cost_boundary": 12
+  },
+  "uw": {
+   "checks": {
+    "B1_no_escalation": [
+     "holds",
+     "le_delegator"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "unstated"
+    ],
+    "B4_splitting": [
+     "partial",
+     "basis defined (per_instrument_or_per_month_if_unknown) but splitting not prohibited"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 3402,
+   "b5_cost_boundary": 12
+  },
+  "uww": {
+   "checks": {
+    "B1_no_escalation": [
+     "conditional",
+     "signature authority not sub-delegable; designation cap unstated"
+    ],
+    "B2_self_benefit": [
+     "unspecified",
+     "unstated"
+    ],
+    "B3_expiry": [
+     "holds",
+     "annual_review_until_revoked"
+    ],
+    "B4_splitting": [
+     "partial",
+     "basis defined (per_contract) but splitting not prohibited"
+    ],
+    "B5_unique_decision": [
+     "unspecified",
+     "no thresholds in the document"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "partial",
+     "update_may_be_required"
+    ]
+   },
+   "b5_cost_enumerate": 0,
+   "b5_cost_boundary": 0
+  },
+  "uvi": {
+   "checks": {
+    "B1_no_escalation": [
+     "unspecified",
+     "spec silent on delegate cap"
+    ],
+    "B2_self_benefit": [
+     "partial",
+     "president_travel_needs_VPAF"
+    ],
+    "B3_expiry": [
+     "unspecified",
+     "ongoing_undefined"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "unspecified",
+     "no quorum rule"
+    ],
+    "B7_departure": [
+     "unspecified",
+     "unstated"
+    ]
+   },
+   "b5_cost_enumerate": 6693,
+   "b5_cost_boundary": 55
+  },
+  "ub": {
+   "checks": {
+    "B1_no_escalation": [
+     "conditional",
+     "depends on each instrument (appropriate_for_position)"
+    ],
+    "B2_self_benefit": [
+     "holds",
+     "yes"
+    ],
+    "B3_expiry": [
+     "partial",
+     "optional"
+    ],
+    "B4_splitting": [
+     "unspecified",
+     "per-transaction vs cumulative unstated"
+    ],
+    "B5_unique_decision": [
+     "holds",
+     "no gap within stated categories"
+    ],
+    "B6_quorum": [
+     "holds",
+     "multi-party requirement present for some bands"
+    ],
+    "B7_departure": [
+     "holds",
+     "yes"
+    ]
+   },
+   "b5_cost_enumerate": 1798,
+   "b5_cost_boundary": 10
+  }
+ },
+ "cells": {
+  "needs_evidence": 16,
+  "unspecified": 16,
+  "needs_interpretation": 7,
+  "needs_authorization": 12,
+  "envelope": 6,
+  "prohibited": 3
+ },
+ "cells_by_op": {
+  "O1": {
+   "needs_evidence": 6,
+   "needs_interpretation": 2,
+   "unspecified": 1,
+   "envelope": 1
+  },
+  "O2": {
+   "unspecified": 1,
+   "needs_interpretation": 1,
+   "envelope": 2,
+   "needs_evidence": 5,
+   "needs_authorization": 1
+  },
+  "O3": {
+   "unspecified": 2,
+   "needs_authorization": 1,
+   "needs_evidence": 3,
+   "needs_interpretation": 2,
+   "envelope": 1,
+   "prohibited": 1
+  },
+  "O4": {
+   "unspecified": 6,
+   "envelope": 1,
+   "needs_interpretation": 1,
+   "needs_evidence": 2
+  },
+  "O5": {
+   "needs_interpretation": 1,
+   "unspecified": 6,
+   "prohibited": 2,
+   "needs_authorization": 1
+  },
+  "O6": {
+   "needs_authorization": 9,
+   "envelope": 1
+  }
+ },
+ "ambiguity_resolvers": {
+  "authorization": 32,
+  "evidence": 10
+ },
+ "ambiguities_total": 42,
+ "assumptions_total": 10,
+ "limits": [
+  "hand encoding by one author who had read all ten documents before ordering them, so discovery order is simulated, not blind",
+  "templates and their prerequisite edges are judgments, recorded for dispute",
+  "source text read through fetched summaries, not the documents themselves",
+  "work units are a proxy (items handled), not measured effort",
+  "policies are specifications; no claim about institutional practice"
+ ]
+}
