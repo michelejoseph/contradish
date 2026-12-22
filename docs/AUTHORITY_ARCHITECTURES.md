@@ -89,3 +89,72 @@ inside conversations; the translation into it is done by a model; the state must
 standing rather than resolved permissions; and the transformations to be protected against are the agent's own context
 compression and memory writes. Each of these needs a search for prior work (agent memory with typed permission stores,
 LLM-based policy extraction with human read-back, contextual integrity) before it can be stated as new.
+
+## 5. Future architectural objective: converting confirmed mechanisms into structural protections
+
+Not a capability and not an experiment. The aim: each failure mechanism that has been **independently confirmed**
+(`docs/ASSETS.md`, sections 6 and 7) is converted, where a sound formalization exists, into a structural protection: a
+typed field a record must keep, a declared operation a transformation may use, a deterministic check, a gate rule. Work
+that now needs semantic judgment each time would then be decided by structure, and judgment would be kept for what
+genuinely needs interpretation.
+
+**The central question.** Can accumulated knowledge reduce dependence on repeated semantic judgment without sacrificing
+legitimate authority, ambiguity, provenance or correctability?
+
+**When a mechanism may be converted.**
+1. It was confirmed independently (preregistered, sealed evaluation, judged by formal state or blind humans).
+2. The formalization is **sound in the protective direction**: whenever the structural check accepts, the protected
+   property holds. It may be incomplete (it may refuse or ask where a reader would have accepted); incompleteness costs
+   questions to people, never authority.
+3. It decides only what it can decide. Where its premises do not hold, it hands the case back to judgment, as
+   `authcert_formal` hands back "interpretive" notes.
+4. It preserves the four properties of section 3: it never resolves an ambiguity, drops a source, treats inference as
+   consent, or makes the state harder to correct.
+5. It is frozen, audited against held-out human labels, and **demoted** back to judgment if a later audit fails.
+
+**How the objective would be measured** (a future preregistration): across successive conversions, the share of
+authority-bearing decisions and transformations decided structurally; escapes (defects or unauthorized decisions that a
+structural check accepted) on sealed evaluation, which must stay at zero within an interval fixed in advance; questions
+to people per decision, as the price paid; and the four properties checked on samples. Dependence on judgment is reduced
+only if the structural share rises while escapes stay at zero and none of the four properties degrades.
+
+## 6. Epistemic resolution is not institutional resolution
+
+Becoming confident about what a person meant (**epistemic resolution**) does not establish that the person has
+authorized that reading (**institutional resolution**). The first is a belief, held to the standards of evidence. The
+second is a fact constituted by an act of someone with standing: a confirmation, a read-back accepted, a rule that
+delegates interpretation of a stated class of cases. However accurate the inference, it creates no authority; at most it
+proposes a reading for the entitled person to adopt.
+
+Consequences for the objective of section 5:
+- A structural protection may **encode epistemic resolution only as a proposal**: "the likely reading is X, unconfirmed".
+  The gate treats an unconfirmed reading as open, and asks.
+- A system may act on its own reading only where an institutional act has **delegated that interpretation** to it, for a
+  stated class of cases, revocably; the delegation is itself part of the protected state, with its provenance.
+- Accumulated knowledge can make proposals more accurate and questions fewer and better aimed. It cannot convert
+  accuracy into authorization; only the entitled person's act does that.
+- The nonsub result is consistent with this distinction at the level of behavior: Claude Haiku, Sonnet and Opus 5.5 held
+  approval likely on strong evidence yet asked for a decision in every family, and went ahead on a likely approval only
+  when a rule allowed it (`results/nonsub/RESULT.md`).
+
+## 7. The strongest precedents, before any claim of novelty
+
+Characterized from abstracts or published summaries; none read in full; DOIs or arXiv identifiers checked.
+
+| Area | Precedent | What it already does | What it leaves for this objective |
+|---|---|---|---|
+| Natural-language policy translation | Text2Policy (Xiao et al. 2012, doi 10.1145/2393596.2393608); LLM translation into access-control policy (Lawal et al. 2024); RAGent (arXiv 2409.07489) | extract access-control rules from documents into machine policies | documents written as policy, not consent given in conversation; little on preserving ambiguity or standing |
+| LLM policy synthesis with verification | AutoCedar (Vatsa et al., arXiv 2607.03656); autoformalization of agent instructions into Cedar (Mondl et al., arXiv 2606.26649) | AutoCedar turns requirements into small reviewable "intent atoms" that pass mechanical validation and **human intent review before any policy is written**, then verifies the policy against them; the other turns agent prompts and tool descriptions into Cedar policies | **closest precedent**: human confirmation of intent before formal state, and agent instructions to policy-as-code, are already done. What remains open: intent arriving piecemeal in conversation from several people with different standing, revocation over time, and ambiguity carried as state |
+| Ambiguity kept in formalization | nl2spec (Cosler et al. 2023, doi 10.1007/978-3-031-37703-7_18); structural-ambiguity-aware NL to STL (Fushimi et al., arXiv 2603.28426); requirements ambiguity work (Kamsties, Berry and Paech) | nl2spec decomposes a translation into sub-translations the user edits to resolve ambiguity; the STL work keeps several candidate formulas instead of forcing one reading | ambiguity of meaning is handled; ambiguity of **who may resolve it** is not |
+| Partial and undetermined authorization | Belnap-logic policies (Bruns and Huth 2011, doi 10.1145/1952982.1952991); XACML's NotApplicable and Indeterminate; usage control with obligations and conditions (Park and Sandhu 2004, doi 10.1145/984334.984339) | four-valued policy results (grant, deny, conflict, undefined), static detection of gaps and conflicts, conditions and obligations | a direct precedent for representing "open" as a first-class authorization value; section 3's open entries should be stated in these terms |
+| Law as code | Catala (Merigoux, Chataing and Protzenko 2021, doi 10.1145/3473582) | systematic translation of statutes into executable, partly verified code, with lawyers and programmers working on one text | interpretation by people with authority (lawyers) is part of the process, not replaced |
+| Refinement types | Liquid types (Rondon, Kawaguchi and Jhala 2008, doi 10.1145/1375581.1375602) | static verification of predicates on values, inferred with little annotation | a route to C1-style structural protections: authority-bearing fields typed with predicates (narrowed only, quote present) checked statically |
+| Formal verification of the enforcing core | seL4 (Klein et al. 2009, doi 10.1145/1629575.1629596); Cedar (section 4) | a formally verified capability kernel; an analyzable policy language | the gate and the record's operations can be verified; the translation cannot be, only confirmed |
+| Adaptive safety architectures | Simplex (Sha 2001, doi 10.1109/MS.2001.936213) and runtime assurance | a complex, unverified component runs while a simple verified monitor can switch to a safe fallback | **the same shape as section 5**: semantic judgment as the complex component, structural protection as the simple core, "ask the entitled person" as the safe fallback; the difference is that the fallback here is a person's decision, not a safe controller |
+
+**What remains possibly specific after this search, still not a claim:** intent that arrives piecemeal in conversation
+from several people with different standing; ambiguity of *who may resolve* a reading carried as state; the distinction
+of section 6 made a rule of the architecture (accuracy never converts into authorization without an act); and the
+progressive conversion of section 5 governed by independent confirmation and demotion. Each needs its own search
+(contextual integrity; delegation and revocation logics; interactive specification with multiple stakeholders) before it
+can be stated as new.

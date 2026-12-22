@@ -213,3 +213,6 @@ detection proposes likely program properties from observed executions for later 
 ([Ernst et al. 2007](https://doi.org/10.1016/j.scico.2007.01.015) (not read in full)). The safeguards above (freezing
 before test, sealed evaluation, a judge that is not the builder, counting every candidate) are the same ones sections
 2 and 6 apply to prediction and discovery.
+
+The next objective, converting confirmed mechanisms into structural protections without converting confidence into
+authority, is in `docs/AUTHORITY_ARCHITECTURES.md`, sections 5 to 7.
