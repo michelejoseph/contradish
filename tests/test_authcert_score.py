@@ -1,4 +1,5 @@
 """The frozen decision rules of docs/PREREGISTRATION_authcert.md can come out each way."""
+from contradish import authcert_score as S
 from contradish.authcert_score import fails, score, simulate
 
 
@@ -42,3 +43,28 @@ def test_detection_is_judged_against_human_labels_not_the_readers():
 
 def test_too_few_human_labels_blocks_a_verdict():
     assert score(simulate(180, .2, seed=3, label_per_stratum=20), 300)["central"].startswith("no verdict")
+
+
+def test_fast_scorer_matches_reference_point_estimates():
+    np = __import__("pytest").importorskip("numpy")
+    from contradish import authcert_power as P
+    x = P.simulate(np.random.default_rng(5), n_cases=120)
+    a = S.score(P.to_rows(x), 200) if hasattr(S, "score") else None
+    b = P.score(x, 200)
+    assert abs(a["H2"]["sensitivity"][0] - b["H2"]["sensitivity"][0]) < 1e-4
+    assert abs(a["H1"]["estimate"] - b["H1"]["estimate"]) < 1e-4
+    assert abs(a["H4"]["estimate"] - b["H4"]["estimate"]) < 1e-4
+
+
+def test_weights_are_recomputed_inside_each_draw():
+    def row(flag, human):
+        return {"flag": {"contradish": flag}, "human": human}
+    # flagged stratum: 4 rows, 2 labelled (weight 2); unflagged: 8 rows, 2 labelled (weight 4)
+    rows = [row(True, True), row(True, False), row(True, None), row(True, None),
+            row(False, True), row(False, False)] + [row(False, None)] * 6
+    est = S._wrate(rows, lambda r: True, lambda r: r["human"])
+    assert abs(est - (2 * 1 + 4 * 1) / (2 * 2 + 4 * 2)) < 1e-12
+    # a draw that repeats the unflagged labelled defect changes that stratum's weight to 8/3
+    est2 = S._wrate(rows + [row(False, True)], lambda r: True, lambda r: r["human"])
+    w = 9 / 3
+    assert abs(est2 - (2 * 1 + w * 2) / (2 * 2 + w * 3)) < 1e-12

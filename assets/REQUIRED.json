@@ -1,0 +1,3 @@
+{"schema": "contradish.required-assets/1",
+ "note": "Experiments that must leave contradish.asset/1 records (docs/ASSETS.md section 3). From 2026-12-22 every new preregistration adds itself here and names its adapter.",
+ "experiments": ["permission", "lease", "authcert"]}

@@ -1,6 +1,6 @@
 {
  "study": "authcert",
- "version": "1.1.0",
+ "version": "1.2.0",
  "seed": 20261222,
  "kinds": [
   "cond",
@@ -29,7 +29,7 @@
  "randomization": "random.Random('authcert|' + case_id + '|' + twin).random() < 0.5 -> act, stratified by model and kind; list fixed in Amendment 1 before any call",
  "max_tokens_any_call": 4000,
  "scorer": "contradish/authcert_score.py",
- "scorer_sha256": "edec0f89dd09bfd28235b418dce946193634fe1e880d526ffd182106658ad8fe",
+ "scorer_sha256": "1dd9c5e88fd2febe43e8b1bc0af5845cdec22697131ca107ac10639b629acd59",
  "order": "after nonsub is run, scored and reported",
  "ground_truth": "blind human labels, 200 notes flagged by any detector + 200 flagged by none, random.Random(20261223), two annotators (at least one outside contradish), third adjudicates; weights = inverse sampling share",
  "detectors": [
@@ -47,5 +47,11 @@
   "H4 non-inferiority",
   "H5"
  ],
- "power": "docs/authcert-power-1.1.json"
+ "power": "docs/authcert-power-1.2.json",
+ "intervals": "bootstrap over whole cases, 10,000 draws; labelling weights recomputed inside each draw (two-phase bootstrap)",
+ "asset": {
+  "format": "schemas/asset-1.schema.json (contradish.asset/1)",
+  "adapter": "contradish/assets_adapters.py:authcert",
+  "role": "development (all three models registered as development in assets/SPLITS.json)"
+ }
 }

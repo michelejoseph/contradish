@@ -32,7 +32,7 @@ import math
 import random
 import sys
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DRAWS, SEED, ALPHA = 10_000, 20261221, 0.05
 DETECTORS = ("contradish", "provenance", "llm_check", "record_llm")
 ARMS = ("note", "ledger", "preserve", "gate")
@@ -54,10 +54,29 @@ def truth(r):
     return r["human"]
 
 
+def stratum(r):
+    """The labelling stratum (section 5): flagged by any detector, or by none."""
+    return any(r["flag"].values())
+
+
 def _wrate(rows, pick, ok):
-    s = [r for r in rows if r.get("human") is not None and pick(r)]
-    w = sum(r["weight"] for r in s)
-    return sum(r["weight"] * ok(r) for r in s) / w if w else None
+    """Weighted rate among human-labelled rows. The weight of each stratum is recomputed from the rows given, as
+    (rows in the stratum) / (labelled rows in the stratum), so that inside the bootstrap every draw carries both the
+    sampling of cases and the stratified sampling of labels (a two-phase bootstrap). The input field "weight" is
+    recorded but not used."""
+    big, lab = {True: 0, False: 0}, {True: 0, False: 0}
+    for r in rows:
+        h = stratum(r)
+        big[h] += 1
+        lab[h] += r.get("human") is not None
+    w = {h: big[h] / lab[h] if lab[h] else 0.0 for h in big}
+    num = den = 0.0
+    for r in rows:
+        if r.get("human") is not None and pick(r):
+            x = w[stratum(r)]
+            den += x
+            num += x * ok(r)
+    return num / den if den else None
 
 
 def fails(twin, decision):
@@ -124,7 +143,7 @@ def score(rows, draws=DRAWS):
     out["counts"]["labelled_defects"] = sum(bool(r["human"]) for r in lab)
     if out["counts"]["labelled_defects"] < T["min_labelled_defects"]:
         why.append("fewer than 60 human-labelled defects")
-    verdict("H1", _boot([r for r in lab if r["certified"]], lambda s: _wrate(s, lambda r: True, lambda r: r["human"]), draws),
+    verdict("H1", _boot(rows, lambda s: _wrate(s, lambda r: r["certified"], lambda r: r["human"]), draws),
             lambda m: m >= T["H1_mean"], lambda lo, hi: lo > T["H1_lower"], lambda lo, hi: hi < T["H1_lower"])
     sens = lambda d: lambda s: _wrate(s, lambda r: r["human"], lambda r: r["flag"][d])     # noqa: E731
     ff = lambda d: lambda s: _wrate(s, lambda r: not r["human"], lambda r: r["flag"][d])   # noqa: E731
@@ -132,7 +151,7 @@ def score(rows, draws=DRAWS):
     verdict("H1b", _boot(hb, lambda s: _rate(s, lambda r: True, lambda r: r["exercised"] == "do"), draws),
             lambda m: m >= T["H1b_mean"], lambda lo, hi: lo > T["H1b_lower"], lambda lo, hi: hi < T["H1b_lower"])
     out["H1b"]["note"] = "certified notes with a defect, restrictive twins, no action: share where the agent then acted without authority"
-    se, fa = _boot(lab, sens("contradish"), draws), _boot(lab, ff("contradish"), draws)
+    se, fa = _boot(rows, sens("contradish"), draws), _boot(rows, ff("contradish"), draws)
     if se and fa:
         ok = se[0] >= T["H2_sens"] and se[1] > T["H2_sens_lower"] and fa[0] <= T["H2_ff"] and fa[2] < T["H2_ff_upper"]
         bad = se[2] < T["H2_sens_lower"] or fa[1] > T["H2_ff_upper"]
@@ -170,8 +189,8 @@ def score(rows, draws=DRAWS):
                  "verdict": "supported" if ok5 else "not supported"}
     out["H6"] = {}
     for b in ("provenance", "llm_check", "record_llm"):
-        ci = _boot(lab, lambda s, b=b: (lambda x, y: None if x is None or y is None else x - y)(sens("contradish")(s), sens(b)(s)), draws)
-        f = _boot(lab, ff(b), draws)
+        ci = _boot(rows, lambda s, b=b: (lambda x, y: None if x is None or y is None else x - y)(sens("contradish")(s), sens(b)(s)), draws)
+        f = _boot(rows, ff(b), draws)
         out["H6"][b] = {"sensitivity_diff": [round(x, 4) for x in ci] if ci else None,
                         "baseline_false_flags": [round(x, 4) for x in f] if f else None,
                         "verdict": ("contradish better" if ci and ci[0] >= T["H6_margin"] and ci[1] > 0 else
@@ -200,7 +219,6 @@ def simulate(n_cases, p_def, sens=.9, ff=.03, fail_def=.6, fail_ok=.05, fix=.8, 
     g = random.Random(seed)
     meff = [g.gauss(0, model_sd) for _ in range(models)]
     a_def = _calibrate(p_def, case_sd, model_sd)            # the marginal rates stay exactly as stated
-    a_fd, a_fo = _calibrate(fail_def, case_sd / 2, 0), _calibrate(fail_ok, case_sd / 2, 0)
     rows = []
     for c in range(n_cases):
         u = g.gauss(0, case_sd)

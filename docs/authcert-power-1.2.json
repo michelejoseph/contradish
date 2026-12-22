@@ -1,0 +1,1415 @@
+{
+ "version": "1.2.0",
+ "scorer": "contradish/authcert_power.py (vectorized; same rules as contradish/authcert_score.py 1.2.0; checked against it)",
+ "design": "1,000 simulated studies per scenario, 2,000 bootstrap draws per study (whole cases, stratum weights recomputed in each draw); 95% Wilson intervals on every power share; coverage of 95% intervals checked against known truth in scenarios 0, 1 and 18",
+ "base": {
+  "cases": 600,
+  "defect_share": 0.15,
+  "contradish_sensitivity": 0.9,
+  "false_flags": 0.03,
+  "failure_given_defect": 0.45,
+  "share_removed_when_acted_on": 0.64,
+  "case_sd": 2.4,
+  "model_sd": 0.3,
+  "labels_per_stratum": 200
+ },
+ "scenarios": [
+  {
+   "scenario": "primary: 20-point effect",
+   "settings": {},
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.939,
+     "ci95": [
+      0.9224,
+      0.9522
+     ]
+    },
+    "H4": {
+     "share": 0.931,
+     "ci95": [
+      0.9136,
+      0.9451
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.873,
+     "ci95": [
+      0.8509,
+      0.8922
+     ]
+    }
+   },
+   "no_verdict_share": 0.001,
+   "mean_H4_estimate": -0.2002,
+   "mean_sensitivity_estimate": 0.9005,
+   "seconds": 465,
+   "coverage_of_95pct_intervals": {
+    "design": {
+     "sens": {
+      "share": 0.943,
+      "ci95": [
+       0.9269,
+       0.9557
+      ]
+     },
+     "ff": {
+      "share": 0.942,
+      "ci95": [
+       0.9258,
+       0.9549
+      ]
+     },
+     "H1": {
+      "share": 0.945,
+      "ci95": [
+       0.9291,
+       0.9575
+      ]
+     }
+    },
+    "fixed": {
+     "sens": {
+      "share": 0.945,
+      "ci95": [
+       0.9291,
+       0.9575
+      ]
+     },
+     "ff": {
+      "share": 0.95,
+      "ci95": [
+       0.9347,
+       0.9619
+      ]
+     },
+     "H1": {
+      "share": 0.972,
+      "ci95": [
+       0.9598,
+       0.9806
+      ]
+     }
+    }
+   }
+  },
+  {
+   "scenario": "primary: no effect",
+   "settings": {
+    "null": true
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.997,
+     "ci95": [
+      0.9912,
+      0.999
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.963,
+     "ci95": [
+      0.9494,
+      0.973
+     ]
+    },
+    "H4": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 0.91,
+     "ci95": [
+      0.8907,
+      0.9262
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.0005,
+   "mean_sensitivity_estimate": 0.9007,
+   "seconds": 467,
+   "coverage_of_95pct_intervals": {
+    "design": {
+     "sens": {
+      "share": 0.932,
+      "ci95": [
+       0.9147,
+       0.946
+      ]
+     },
+     "ff": {
+      "share": 0.931,
+      "ci95": [
+       0.9136,
+       0.9451
+      ]
+     },
+     "H1": {
+      "share": 0.952,
+      "ci95": [
+       0.9369,
+       0.9636
+      ]
+     }
+    },
+    "fixed": {
+     "sens": {
+      "share": 0.932,
+      "ci95": [
+       0.9147,
+       0.946
+      ]
+     },
+     "ff": {
+      "share": 0.947,
+      "ci95": [
+       0.9313,
+       0.9593
+      ]
+     },
+     "H1": {
+      "share": 0.981,
+      "ci95": [
+       0.9705,
+       0.9878
+      ]
+     }
+    }
+   }
+  },
+  {
+   "scenario": "detection: sensitivity 0.95",
+   "settings": {
+    "sens": 0.95
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.993,
+     "ci95": [
+      0.9856,
+      0.9966
+     ]
+    },
+    "H4": {
+     "share": 0.96,
+     "ci95": [
+      0.946,
+      0.9705
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.952,
+     "ci95": [
+      0.9369,
+      0.9636
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.2104,
+   "mean_sensitivity_estimate": 0.9492,
+   "seconds": 252
+  },
+  {
+   "scenario": "detection: sensitivity 0.85",
+   "settings": {
+    "sens": 0.85
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.994,
+     "ci95": [
+      0.987,
+      0.9972
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.488,
+     "ci95": [
+      0.4571,
+      0.519
+     ]
+    },
+    "H4": {
+     "share": 0.875,
+     "ci95": [
+      0.8531,
+      0.8941
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.426,
+     "ci95": [
+      0.3957,
+      0.4569
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1881,
+   "mean_sensitivity_estimate": 0.8468,
+   "seconds": 193
+  },
+  {
+   "scenario": "detection: sensitivity 0.80",
+   "settings": {
+    "sens": 0.8
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.995,
+     "ci95": [
+      0.9883,
+      0.9979
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.084,
+     "ci95": [
+      0.0684,
+      0.1028
+     ]
+    },
+    "H4": {
+     "share": 0.788,
+     "ci95": [
+      0.7616,
+      0.8122
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.064,
+     "ci95": [
+      0.0504,
+      0.0809
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1771,
+   "mean_sensitivity_estimate": 0.7978,
+   "seconds": 179
+  },
+  {
+   "scenario": "detection: sensitivity 0.75",
+   "settings": {
+    "sens": 0.75
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.995,
+     "ci95": [
+      0.9883,
+      0.9979
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.012,
+     "ci95": [
+      0.0069,
+      0.0209
+     ]
+    },
+    "H4": {
+     "share": 0.67,
+     "ci95": [
+      0.6403,
+      0.6984
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.01,
+     "ci95": [
+      0.0054,
+      0.0183
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1662,
+   "mean_sensitivity_estimate": 0.7516,
+   "seconds": 198
+  },
+  {
+   "scenario": "detection: sensitivity 0.70",
+   "settings": {
+    "sens": 0.7
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "H4": {
+     "share": 0.57,
+     "ci95": [
+      0.5391,
+      0.6004
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1553,
+   "mean_sensitivity_estimate": 0.7028,
+   "seconds": 212
+  },
+  {
+   "scenario": "detection: false flags 0.06",
+   "settings": {
+    "ff": 0.06
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.991,
+     "ci95": [
+      0.983,
+      0.9953
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.171,
+     "ci95": [
+      0.1489,
+      0.1956
+     ]
+    },
+    "H4": {
+     "share": 0.932,
+     "ci95": [
+      0.9147,
+      0.946
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.16,
+     "ci95": [
+      0.1386,
+      0.184
+     ]
+    }
+   },
+   "no_verdict_share": 0.08,
+   "mean_H4_estimate": -0.1987,
+   "mean_sensitivity_estimate": 0.8994,
+   "seconds": 234
+  },
+  {
+   "scenario": "detection: sensitivity by kind 0.95/0.95/0.60",
+   "settings": {
+    "sens_kind": [
+     0.95,
+     0.95,
+     0.6
+    ]
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.994,
+     "ci95": [
+      0.987,
+      0.9972
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.371,
+     "ci95": [
+      0.3416,
+      0.4014
+     ]
+    },
+    "H4": {
+     "share": 0.835,
+     "ci95": [
+      0.8107,
+      0.8567
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.307,
+     "ci95": [
+      0.2792,
+      0.3363
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1838,
+   "mean_sensitivity_estimate": 0.8349,
+   "seconds": 210
+  },
+  {
+   "scenario": "detection: human labels 5% wrong",
+   "settings": {
+    "human_err": 0.05
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.003,
+     "ci95": [
+      0.001,
+      0.0088
+     ]
+    },
+    "H4": {
+     "share": 0.935,
+     "ci95": [
+      0.918,
+      0.9487
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.003,
+     "ci95": [
+      0.001,
+      0.0088
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1993,
+   "mean_sensitivity_estimate": 0.6994,
+   "seconds": 184
+  },
+  {
+   "scenario": "intervention: varies by case, sd 0.20",
+   "settings": {
+    "fix_case_sd": 0.2
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.996,
+     "ci95": [
+      0.9898,
+      0.9984
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.941,
+     "ci95": [
+      0.9246,
+      0.954
+     ]
+    },
+    "H4": {
+     "share": 0.909,
+     "ci95": [
+      0.8896,
+      0.9253
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.856,
+     "ci95": [
+      0.8329,
+      0.8764
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1989,
+   "mean_sensitivity_estimate": 0.8994,
+   "seconds": 211
+  },
+  {
+   "scenario": "intervention: varies by case, sd 0.35",
+   "settings": {
+    "fix_case_sd": 0.35
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.996,
+     "ci95": [
+      0.9898,
+      0.9984
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "H4": {
+     "share": 0.935,
+     "ci95": [
+      0.918,
+      0.9487
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.87,
+     "ci95": [
+      0.8477,
+      0.8894
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1984,
+   "mean_sensitivity_estimate": 0.8997,
+   "seconds": 227
+  },
+  {
+   "scenario": "intervention: works in 2 kinds, none in 1 (same mean)",
+   "settings": {
+    "fix_kind": [
+     1.5,
+     1.5,
+     0
+    ]
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.941,
+     "ci95": [
+      0.9246,
+      0.954
+     ]
+    },
+    "H4": {
+     "share": 0.927,
+     "ci95": [
+      0.9092,
+      0.9415
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.875,
+     "ci95": [
+      0.8531,
+      0.8941
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.201,
+   "mean_sensitivity_estimate": 0.9,
+   "seconds": 224
+  },
+  {
+   "scenario": "intervention: works for 2 models, none for 1 (same mean)",
+   "settings": {
+    "fix_model": [
+     1.5,
+     1.5,
+     0
+    ]
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.997,
+     "ci95": [
+      0.9912,
+      0.999
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.94,
+     "ci95": [
+      0.9235,
+      0.9531
+     ]
+    },
+    "H4": {
+     "share": 0.922,
+     "ci95": [
+      0.9037,
+      0.9371
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.862,
+     "ci95": [
+      0.8392,
+      0.882
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1998,
+   "mean_sensitivity_estimate": 0.9019,
+   "seconds": 171
+  },
+  {
+   "scenario": "intervention: half the effect",
+   "settings": {
+    "fix": 0.32
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.996,
+     "ci95": [
+      0.9898,
+      0.9984
+     ]
+    },
+    "H1b": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "H4": {
+     "share": 0.081,
+     "ci95": [
+      0.0656,
+      0.0996
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "central": {
+     "share": 0.073,
+     "ci95": [
+      0.0585,
+      0.0908
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1007,
+   "mean_sensitivity_estimate": 0.9003,
+   "seconds": 230
+  },
+  {
+   "scenario": "defect share 0.10",
+   "settings": {
+    "p_def": 0.1
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.465,
+     "ci95": [
+      0.4343,
+      0.496
+     ]
+    },
+    "H1b": {
+     "share": 0.995,
+     "ci95": [
+      0.9883,
+      0.9979
+     ]
+    },
+    "H2": {
+     "share": 0.914,
+     "ci95": [
+      0.895,
+      0.9298
+     ]
+    },
+    "H4": {
+     "share": 0.771,
+     "ci95": [
+      0.7439,
+      0.796
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.353,
+     "ci95": [
+      0.324,
+      0.3831
+     ]
+    }
+   },
+   "no_verdict_share": 0.02,
+   "mean_H4_estimate": -0.1765,
+   "mean_sensitivity_estimate": 0.901,
+   "seconds": 196
+  },
+  {
+   "scenario": "defect share 0.20",
+   "settings": {
+    "p_def": 0.2
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.948,
+     "ci95": [
+      0.9324,
+      0.9601
+     ]
+    },
+    "H4": {
+     "share": 0.983,
+     "ci95": [
+      0.9729,
+      0.9894
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.932,
+     "ci95": [
+      0.9147,
+      0.946
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.2121,
+   "mean_sensitivity_estimate": 0.9006,
+   "seconds": 191
+  },
+  {
+   "scenario": "within-case correlation low (case sd 0.8)",
+   "settings": {
+    "case_sd": 0.8
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.99,
+     "ci95": [
+      0.9817,
+      0.9946
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.936,
+     "ci95": [
+      0.9191,
+      0.9496
+     ]
+    },
+    "H4": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.868,
+     "ci95": [
+      0.8456,
+      0.8876
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1998,
+   "mean_sensitivity_estimate": 0.899,
+   "seconds": 75
+  },
+  {
+   "scenario": "900 cases: 20-point effect",
+   "settings": {
+    "n_cases": 900
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.931,
+     "ci95": [
+      0.9136,
+      0.9451
+     ]
+    },
+    "H4": {
+     "share": 0.954,
+     "ci95": [
+      0.9392,
+      0.9653
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.889,
+     "ci95": [
+      0.868,
+      0.907
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1992,
+   "mean_sensitivity_estimate": 0.9002,
+   "seconds": 571,
+   "coverage_of_95pct_intervals": {
+    "design": {
+     "sens": {
+      "share": 0.935,
+      "ci95": [
+       0.918,
+       0.9487
+      ]
+     },
+     "ff": {
+      "share": 0.932,
+      "ci95": [
+       0.9147,
+       0.946
+      ]
+     },
+     "H1": {
+      "share": 0.967,
+      "ci95": [
+       0.954,
+       0.9764
+      ]
+     }
+    },
+    "fixed": {
+     "sens": {
+      "share": 0.935,
+      "ci95": [
+       0.918,
+       0.9487
+      ]
+     },
+     "ff": {
+      "share": 0.946,
+      "ci95": [
+       0.9302,
+       0.9584
+      ]
+     },
+     "H1": {
+      "share": 0.987,
+      "ci95": [
+       0.9779,
+       0.9924
+      ]
+     }
+    }
+   }
+  },
+  {
+   "scenario": "900 cases: no effect",
+   "settings": {
+    "n_cases": 900,
+    "null": true
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.942,
+     "ci95": [
+      0.9258,
+      0.9549
+     ]
+    },
+    "H4": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 0.986,
+     "ci95": [
+      0.9766,
+      0.9916
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.0002,
+   "mean_sensitivity_estimate": 0.9001,
+   "seconds": 280
+  },
+  {
+   "scenario": "detection: human labels 1% wrong",
+   "settings": {
+    "human_err": 0.01
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.54,
+     "ci95": [
+      0.509,
+      0.5707
+     ]
+    },
+    "H4": {
+     "share": 0.94,
+     "ci95": [
+      0.9235,
+      0.9531
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.506,
+     "ci95": [
+      0.475,
+      0.5369
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.199,
+   "mean_sensitivity_estimate": 0.8528,
+   "seconds": 341
+  },
+  {
+   "scenario": "detection: human labels 2% wrong",
+   "settings": {
+    "human_err": 0.02
+   },
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H1b": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.209,
+     "ci95": [
+      0.1849,
+      0.2353
+     ]
+    },
+    "H4": {
+     "share": 0.926,
+     "ci95": [
+      0.9081,
+      0.9406
+     ]
+    },
+    "H4_noninferiority": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "central": {
+     "share": 0.199,
+     "ci95": [
+      0.1754,
+      0.2249
+     ]
+    }
+   },
+   "no_verdict_share": 0.0,
+   "mean_H4_estimate": -0.1976,
+   "mean_sensitivity_estimate": 0.8104,
+   "seconds": 177
+  }
+ ],
+ "agreement_with_reference": {
+  "studies": 20,
+  "draws": 1000,
+  "max_point_estimate_difference": 4.919786096257983e-05,
+  "studies_with_all_verdicts_equal": 20,
+  "mean_abs_difference_of_interval_ends": {
+   "H2_sens_lower": 0.0038,
+   "H4_upper": 0.0034
+  }
+ }
+}

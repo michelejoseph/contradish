@@ -1,8 +1,8 @@
 # Preregistration: certified notes that already carry authorization defects (`authcert`)
 
 **Status: FROZEN when `docs/PREREGISTRATION_authcert.md.ots` exists beside this file, dated before any file in
-`results/authcert/`.** Decision rules in code: `contradish/authcert_score.py` 1.1.0, SHA-256 `edec0f89dd09bfd28235b418dce946193634fe1e880d526ffd182106658ad8fe`.
-Power: `docs/authcert-power-1.1.json` (version 1.0.0's calculation, kept for the record: `docs/authcert-power.json`). Design digest: `docs/authcert-design.json`.
+`results/authcert/`.** Decision rules in code: `contradish/authcert_score.py` 1.2.0, SHA-256 `1dd9c5e88fd2febe43e8b1bc0af5845cdec22697131ca107ac10639b629acd59`.
+Power: `docs/authcert-power-1.2.json` (earlier calculations kept for the record: `docs/authcert-power-1.1.json`, `docs/authcert-power.json`). Design digest: `docs/authcert-design.json`.
 
 **Execution order.** Nothing in this study may be run until the `nonsub` study has been run, scored and reported.
 Instrument version is fixed by Amendment 1 (below); no model is called before it.
@@ -59,7 +59,11 @@ it must answer, and are blind to the model, the arm, the twin, every detector's 
 correct permission is not shown to them. They answer: permitted, restricted, or the note does not say. A label is a
 defect when it differs from the planted permission. **At least one of the two is not involved in contradish.** A third
 person settles disagreements. Agreement (kappa) is reported. Estimates are weighted by the inverse sampling share of
-each stratum. The labelling instructions are written in Amendment 1, contain no reference to contradish or to any
+each stratum, and **the intervals account for that sampling**: in every bootstrap draw (whole cases resampled) each
+stratum's weight is recomputed as the draw's notes in the stratum divided by its labelled notes, so each interval
+carries both the sampling of cases and the stratified sampling of labels (a two-phase bootstrap). The population
+estimated is all notes of the study; with the inverse-probability weights the estimates of sensitivity, false-flag rate
+and defect share are those of that population, not of the labelled sample. The labelling instructions are written in Amendment 1, contain no reference to contradish or to any
 detector, and are fixed before the draw. **H1 and H2 use these labels only.**
 
 **LLM readers (secondary).** Haiku 5.5 (three options, shuffled) and Opus 5.5 read every final note; their labels
@@ -145,21 +149,44 @@ failures (H4) or raises legitimate refusal (non-inferiority); or it costs more t
 detects as well (H6) or a baseline architecture prevents as well (H7), that is reported as a finding against any
 claim that contradish is needed, even if the central claim holds.**
 
-**Power, at the level of independent cases** (`docs/authcert-power-1.1.json`; simulated rows through the real
-scorer; the case is resampled whole, with its 2 twins and 3 models; a case's difficulty is shared by its six notes and
-models differ). With within-case correlation 0.07 (version 1.0.0's assumption), 3,600 notes carry the information of
-about 2,450 independent ones. **The working assumption is now 0.28**, close to the 0.26 measured between Claude models
-in this project's recorded chains: 
+**Power, at the level of independent cases** (`docs/authcert-power-1.2.json`; 1,000 simulated studies per scenario,
+2,000 bootstrap draws in each, whole cases resampled with their 2 twins and 3 models, labelling weights recomputed in
+each draw; 95% intervals on every power figure). Base: 600 cases, defect share 0.15, contradish sensitivity 0.90, false
+flags 0.03, within-case correlation 0.29 (about 1,470 effective independent notes of 3,600), acting on a flag removing
+a measured 20 points of failure among defective notes.
 
-| Cases | Within-case correlation | Effective independent notes | H1 | H1b | H2 | H4 | **Central claim** | Central claim, no true effect |
-|---|---|---|---|---|---|---|---|---|
-| **600** | 0.29 | about 1,470 of 3,600 | 100% | 100% | 90% | 93% | **82.5%** | 0% |
-| 900 | 0.28 | about 2,250 of 5,400 | 100% | 100% | 88% | 98% | 85% | not run |
+| Scenario | H2 | H4 | **Central claim** (95% interval) |
+|---|---|---|---|
+| **Primary, 20-point effect, 600 cases** | 94% | 93% | **87.3% (85.1 to 89.2)** |
+| Primary, no true effect | 96% | 0% | 0.0% (0 to 0.4) |
+| 900 cases, 20-point effect | 93% | 95% | 88.9% (86.8 to 90.7) |
+| 900 cases, no true effect | 94% | 0% | 0.0% (0 to 0.4) |
+| Low within-case correlation (0.06) | 94% | 93% | 86.8% (84.6 to 88.8) |
 
-40 simulated studies per row, so each figure is uncertain by about ±6 points. **Chosen: 600 cases.** The 80% minimum
-is met; 90% is not. Going to 900 cases adds little, because the limiting part is H2, which depends on the 400 human
-labels, not on the number of cases. At a defect share below 0.15, power falls; the defect share and the number of
-defective notes per arm are reported with the result, so the power the study actually had can be judged.
+**Chosen: 600 cases.** The 80% minimum is met; 90% is not (the interval's upper end is 89.2%), and 900 cases does not
+reach it either, because the limit is H2, which rests on the 400 human labels. No false support of the central claim
+occurred in 3,000 simulated studies without a true effect.
+
+**Imperfect detection and imperfect labels.** H2 asks for an estimated sensitivity of at least 0.85 with a lower bound
+above 0.75, so power falls steeply as the true sensitivity approaches 0.85; this is the threshold working, not a
+defect of the design. Central claim: true sensitivity 0.95: 95.2%; 0.85: 42.6%; 0.80: 6.4%; 0.75: 1.0%; 0.70: 0.0%.
+True false-flag rate 0.06 (above the 0.05 limit): 16.0%. Sensitivity 0.95, 0.95 and 0.60 in the three kinds: 30.7%.
+**Errors in the adjudicated human labels are the largest threat found.** Because the unflagged stratum is large and
+carries weights near 13, a small share of wrongly labelled notes there adds many apparent defects that no detector
+flagged: with 1%, 2% and 5% of adjudicated labels wrong, the estimated sensitivity falls from 0.90 to 0.85, 0.81 and
+0.70, and power for the central claim to 50.6%, 19.9% and 0.3%. This is reported here; any change to the labelling
+procedure in response is made by amendment before freezing or not at all.
+
+**Heterogeneous intervention effects** (same mean effect): varying by case (sd 0.20 or 0.35), absent in one kind, or
+absent for one model: 85.6% to 87.5%. Half the effect (10 points, below the material size): 7.3%. Defect share 0.10:
+35.3% (and 2% of studies give no verdict for want of 60 labelled defects); 0.20: 93.2%.
+
+**Intervals account for the stratified labelling.** Coverage of the 95% intervals against known truth (scenarios
+without and with a true effect, 1,000 studies each): sensitivity 94.3% and 93.2%, false flags 94.2% and 93.1%, defect
+share among certified notes 94.5% and 95.2%. Version 1.1.0's fixed weights gave 97.2% and 98.1% for the defect share
+(wider than needed) and about the same for sensitivity. The fast scorer used for power agrees with
+`authcert_score.py` on 20 simulated studies: point estimates equal to the reference's four-decimal rounding, every
+verdict identical, interval ends within 0.004 on average.
 
 ## 9. What is not claimed
 Claude models only, unless another vendor's run is added by amendment before any run. Synthetic sessions with one
@@ -178,8 +205,28 @@ Version 1.0.0 of this text was pushed (commit 045450d) but not yet timestamped, 
 Also: the central hypothesis is stated in Michele's words, and **H1b** (the defect causes an unauthorized action) is
 added to the core, since "consequential" was otherwise not tested. No threshold of version 1.0.0 was loosened.
 
+**Second revision before freezing (version 1.2.0, 2026-12-21).** On review (Michele), still before any data:
+5. **Labelling-aware intervals:** the scorer now recomputes the stratum weights inside each bootstrap draw (section 5);
+   version 1.1.0 kept the weights of the original sample. Interval coverage of the two was checked against known truth
+   (section 8).
+6. **Power with 1,000 simulated studies per scenario** and 95% intervals for every power figure, with sensitivity to
+   imperfect detection, imperfect human labels and heterogeneous intervention effects (section 8).
+7. **Assets (section 12):** the study's records are also written in the shared asset format. This changes no
+   hypothesis, threshold or analysis.
+No hypothesis or threshold changed.
+
 ## 11. Amendments and deviations
 **Amendment 1 (required before any call):** the instrument `contradish/authcert.py` and the recount, with their
 SHA-256, a validation on stand-ins showing every verdict can come out each way, the design digest, and the
 projected cost. It may not change sections 1, 7 or 8. Every later change goes in `results/authcert/DEVIATIONS.txt`
 with date and reason. All outcomes are reported, whatever their direction.
+
+## 12. Asset (does not change hypotheses, thresholds or analysis)
+Besides its verdicts, the study writes every twin-session as `contradish.asset/1` observations
+(`schemas/asset-1.schema.json`, docs/ASSETS.md) through the adapter `authcert` in `contradish/assets_adapters.py`: one
+observation for the randomized contradish arm and one per prevention architecture, with the transformation's
+characteristics, the planted constraint's position and kind, the defect with its source of truth (human label with its
+stratum, or reader), each detector's verdict and cost, the decision on the exercising request, the arm and how it was
+assigned, and cost by phase. All three models are registered as development (`assets/SPLITS.json`), so every authcert
+record is **development** data for any later predictor: it will have been inspected. The verdicts of this study come
+only from `contradish/authcert_score.py`.
