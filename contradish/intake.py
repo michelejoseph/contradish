@@ -8,8 +8,9 @@ append-only, hash-chained log of five kinds of event:
 
     said       what someone said, verbatim, with speaker, channel and time (provenance). Never binding by itself.
     reading    a proposed interpretation of a `said` event as a typed act: a grant {"scope", "max", "currency",
-               "until"}, a stop {"stop": scope}, or an explicit "not a grant" {"none": why}, so that an
-               interpreter's dissent is a reading the meet must include, not an absence. Several readings of one
+               "until"}, a stop {"stop": scope}, an explicit "not a grant" {"none": why}, or an interpreter's
+               own doubt that its set is complete {"open": why}. Dissent and doubt are readings the meet must
+               include, not absences, so a set holding either binds nothing by delegation. Several readings of one
                utterance = an ambiguity, kept open.
     statement  a signed contradish.authority/1 statement (root, grant, revoke). Only these bind. A statement may
                record which reading it adopts (read-back), and whether it was made by confirmation or by delegation.
@@ -172,7 +173,8 @@ class Record:
             raise RecordError("a reading must be of a said event")
         ok_grant = {"scope", "max", "currency"} <= set(proposal) and set(proposal) <= {"scope", "max", "currency",
                                                                                          "until"}
-        if not (ok_grant or set(proposal) in ({"stop"}, {"none"})):    # {"none": why}: an explicit "not a grant"
+        if not (ok_grant or set(proposal) in ({"stop"}, {"none"}, {"open"})):   # none: "not a grant"; open: "this set
+            # may be missing readings". Neither has a scope, so the meet of any set holding one binds nothing.
             raise RecordError(f"not a typed reading: {proposal}")
         return self._append({"kind": "reading", "of": of, "proposal": dict(proposal), "by": by})
 

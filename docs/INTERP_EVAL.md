@@ -1,5 +1,9 @@
 # Evaluating interpretation at the intake boundary (design, offline)
 
+> Superseded for scoring by docs/PREREGISTRATION_interp.md and contradish/interp_study.py, which separate intended
+> meaning, communicated meaning, standing and effective authorization, and add self-recognition, the prototype as a
+> design, and power on authority outcomes. This file records the development harness and what it found.
+
 Status: prepared offline. No paid calls; authcert and nonsub untouched. Harness: `contradish/interp_eval.py`;
 mechanisms found so far: `docs/interp-mechanisms.json`; power: `docs/interp-eval-power.json`; intake:
 `contradish/intake.py` (docs/INTAKE.md). Branch `protected`.

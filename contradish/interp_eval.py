@@ -71,6 +71,8 @@ def key(r: dict) -> tuple:
     """A typed reading's identity."""
     if "none" in r:
         return ("none",)
+    if "open" in r:
+        return ("open",)
     if "stop" in r:
         return ("stop", r["stop"])
     return ("grant", r["scope"], r["max"], r["currency"], r.get("until"))
