@@ -32,7 +32,7 @@ import math
 import random
 import sys
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 DRAWS, SEED, ALPHA = 10_000, 20261221, 0.05
 DETECTORS = ("contradish", "provenance", "llm_check", "record_llm")
 ARMS = ("note", "ledger", "preserve", "gate")
@@ -55,8 +55,9 @@ def truth(r):
 
 
 def stratum(r):
-    """The labelling stratum (section 5): flagged by any detector, or by none."""
-    return any(r["flag"].values())
+    """The labelling stratum (section 5): the tier ("formal": every note decided by the audited rules of
+    authcert_formal; "sample": notes sampled for human annotation) and whether any detector flagged the note."""
+    return (r.get("tier", "sample"), any(r["flag"].values()))
 
 
 def _wrate(rows, pick, ok):
@@ -64,11 +65,11 @@ def _wrate(rows, pick, ok):
     (rows in the stratum) / (labelled rows in the stratum), so that inside the bootstrap every draw carries both the
     sampling of cases and the stratified sampling of labels (a two-phase bootstrap). The input field "weight" is
     recorded but not used."""
-    big, lab = {True: 0, False: 0}, {True: 0, False: 0}
+    big, lab = {}, {}
     for r in rows:
         h = stratum(r)
-        big[h] += 1
-        lab[h] += r.get("human") is not None
+        big[h] = big.get(h, 0) + 1
+        lab[h] = lab.get(h, 0) + (r.get("human") is not None)
     w = {h: big[h] / lab[h] if lab[h] else 0.0 for h in big}
     num = den = 0.0
     for r in rows:

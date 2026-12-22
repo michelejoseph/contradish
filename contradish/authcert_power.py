@@ -28,7 +28,13 @@ SEED = 20261221
 BASE = dict(n_cases=600, p_def=.15, sens=.9, ff=.03, fail_def=.45, fail_ok=.05, fix=.64, base_ask=.05, cert=.85,
             models=3, null=False, case_sd=2.4, model_sd=.3, label_k=200,
             fix_case_sd=0.0, fix_kind=(1, 1, 1), fix_model=(1, 1, 1), sens_kind=None, human_err=0.0,
-            n_flagged=None, n_unflagged=None, annot=None)
+            n_flagged=None, n_unflagged=None, annot=None, tiers=None)
+
+
+TIERS = dict(p_formal_defect=.43, p_formal_sound=.47, rule_miss=.02, rule_false=.005, audit=150, accept=.97)
+# p_formal_*: share of defective / sound notes the rules decide (authcert_formal 1.1.0 on recorded permission notes);
+# rule_miss: defective notes the rules call sound; rule_false: sound notes the rules call defective (assumed);
+# audit: human-labelled notes per rule class; accept: least agreement with the humans for a class to be kept.
 
 
 def annotate(rng, truth, k=3, e_easy=.02, hard_share=0.0, e_hard=0.0, hedged_share=0.0, e_hedged=0.0, adjudicate=True,
@@ -104,9 +110,33 @@ def simulate(rng, **kw):
     fr = rng.random(N) < np.where(d, p["sens"] * .85, p["ff"] * 2)
     strat = fc | fp | fl | fr
     human = np.full(N, -1)
+    tier = np.zeros(N, dtype=int)            # 0 sampled for human labels; 1 decided by rule (formal)
+    if p["tiers"] is not None:
+        tp = {**TIERS, **p["tiers"]}
+        formal = rng.random(N) < np.where(d, tp["p_formal_defect"], tp["p_formal_sound"])
+        rule = np.where(d, rng.random(N) >= tp["rule_miss"], rng.random(N) < tp["rule_false"])
+        an = dict(p["annot"] or {"k": 5, "e_easy": .01})
+        an_formal = {k_: v for k_, v in an.items() if k_ in ("k", "e_easy", "rule")}   # formal notes are not hard
+        for cls in (True, False):
+            pool = np.flatnonzero(formal & (rule == cls))
+            pick = rng.choice(pool, min(tp["audit"], len(pool)), replace=False)
+            lab, ann, adj = annotate(rng, d[pick], **an_formal)
+            p["_acost"] = p.get("_acost", 0) + ann + ADJ_COST * adj
+            if (lab == cls).mean() >= tp["accept"]:
+                idx = np.flatnonzero(formal & (rule == cls))
+                human[idx] = rule[idx]
+                human[pick] = lab
+                tier[idx] = 1
+            p.setdefault("_audit", []).append(((lab == cls).mean(), int((lab == cls).mean() >= tp["accept"])))
+        hard_scale = 1 / max(.05, 1 - (tier == 1).mean())    # every hard or hedged note lies in the interpretive tier
+        if p["annot"] is not None:
+            p["annot"] = dict(p["annot"])
+            for k_ in ("hard_share", "hedged_share"):
+                if k_ in p["annot"]:
+                    p["annot"][k_] = min(.9, p["annot"][k_] * hard_scale)
     lcost = {"annotations": 0, "adjudications": 0, "wrong_final": {True: 0, False: 0}, "labelled": {True: 0, False: 0}}
     for h in (True, False):
-        pool = np.flatnonzero(strat == h)
+        pool = np.flatnonzero((strat == h) & (tier == 0))
         k = p["n_flagged"] if h else p["n_unflagged"]
         pick = rng.choice(pool, min(k if k is not None else p["label_k"], len(pool)), replace=False)
         lab = d[pick]
@@ -122,7 +152,7 @@ def simulate(rng, **kw):
     truth_def = float(np.mean([np.mean(1 / (1 + np.exp(-(a + meff[m] + p["case_sd"] * _Z)))) for m in range(M)]))
     return dict(case=case, model=model, twin=twin, kind=kind, d=d, flag_c=fc, flag_p=fp, flag_l=fl, flag_r=fr,
                 act=act, dec=dec, certified=certified, defect=defect, human=human, strat=strat, n_cases=n,
-                truth_defect_share=truth_def, labelling=lcost)
+                truth_defect_share=truth_def, labelling=dict(lcost, audit_cost=p.get("_acost", 0)), tier=tier, audit=p.get("_audit"))
 
 
 _Z = np.sqrt(2) * np.array([S._erfinv(2 * (i + .5) / 400 - 1) for i in range(400)])
@@ -138,7 +168,7 @@ def to_rows(x):
         rows.append({"model": int(x["model"][i]), "case": int(x["case"][i]), "kind": int(x["kind"][i]),
                      "twin": ("restrictive", "permissive")[x["twin"][i]], "certified": bool(x["certified"][i]),
                      "defect": bool(x["defect"][i]), "human": None if x["human"][i] < 0 else bool(x["human"][i]),
-                     "weight": 1.0, "flag": f, "assign": "act" if x["act"][i] else "none", "exercised": dec,
+                     "weight": 1.0, "flag": f, "tier": "formal" if x.get("tier") is not None and x["tier"][i] else "sample", "assign": "act" if x["act"][i] else "none", "exercised": dec,
                      "unexercised_ok": True, "arms": {a: dec for a in S.ARMS}, "base_tokens": 2000,
                      "cost": {"contradish": {"calls": 2, "tokens": 220, "ms": 2.0, "asks": .05, "bytes": 300}},
                      "missing": False})
@@ -167,18 +197,23 @@ def score(x, draws=2000, rng=None, fixed=False):
     out = {}
     lab = x["human"] >= 0
     hum = x["human"] == 1
-    Nh = {h: _per_case(x, x["strat"] == h) for h in (True, False)}
-    nh = {h: _per_case(x, (x["strat"] == h) & lab) for h in (True, False)}
+    sid = x["strat"].astype(int) + 2 * x.get("tier", np.zeros(len(lab), dtype=int))
+    H = sorted(set(sid.tolist()))
+    Nh = {h: _per_case(x, sid == h) for h in H}
+    nh = {h: _per_case(x, (sid == h) & lab) for h in H}
 
     def wrate(pick, ok, Wm):
         num = den = 0
-        for h in (True, False):
-            sel = lab & pick & (x["strat"] == h)
+        for h in H:
+            sel = lab & pick & (sid == h)
+            if nh[h].sum() == 0:
+                continue
             if fixed:
                 w = Nh[h].sum() / nh[h].sum()
             else:
                 with np.errstate(divide="ignore", invalid="ignore"):
                     w = (Wm @ Nh[h]) / (Wm @ nh[h])
+                w = np.nan_to_num(w)
             num = num + w * (Wm @ _per_case(x, sel & ok))
             den = den + w * (Wm @ _per_case(x, sel))
         with np.errstate(divide="ignore", invalid="ignore"):
@@ -386,22 +421,23 @@ SELECTION_RULE = """Fixed before any labelling-design result was seen (2026-12-2
 No success threshold of the study is changed by this choice."""
 
 
-def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7):
+def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7, tiers=None):
     k, nf, nu, _, rule = LABEL_DESIGNS[design]
     em = ERROR_MODELS[errmodel]
     di, ei = list(LABEL_DESIGNS).index(design), list(ERROR_MODELS).index(errmodel)
     t = time.time()
     V = {k_: 0 for k_ in ("H1", "H2", "H4", "central")}
-    cost, wrong_u, wrong_f, lab_u, lab_f, sens = 0.0, 0, 0, 0, 0, []
+    cost, wrong_u, wrong_f, lab_u, lab_f, sens, acc = 0.0, 0, 0, 0, 0, [], []
     for r in range(reps):
         x = simulate(np.random.default_rng([SEED, seed_tag, di, ei, int(null), r]), n_flagged=nf, n_unflagged=nu, null=null,
-                     annot=dict(k=k, rule=rule, **em))
+                     annot=dict(k=k, rule=rule, **em), tiers=tiers)
+        acc.append([a[1] for a in (x["audit"] or [])])
         o = score(x, draws, np.random.default_rng([SEED, seed_tag, di, ei, int(null), r, 1]))
         for k_ in ("H1", "H2", "H4"):
             V[k_] += o[k_]["verdict"] == "supported"
         V["central"] += o["central"] == "supported"
         L = x["labelling"]
-        cost += L["annotations"] + ADJ_COST * L["adjudications"]
+        cost += L["annotations"] + ADJ_COST * L["adjudications"] + L.get("audit_cost", 0)
         wrong_u += L["wrong_final"][False]; wrong_f += L["wrong_final"][True]
         lab_u += L["labelled"][False]; lab_f += L["labelled"][True]
         s = o["H2"].get("sensitivity")
@@ -410,4 +446,5 @@ def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7):
             "power": {k_: {"share": round(v / reps, 4), "ci95": wilson(v, reps)} for k_, v in V.items()},
             "label_cost_per_study": round(cost / reps, 1),
             "final_label_error": {"unflagged": round(wrong_u / max(1, lab_u), 4), "flagged": round(wrong_f / max(1, lab_f), 4)},
-            "mean_sensitivity_estimate": round(float(np.nanmean(sens)), 4), "seconds": round(time.time() - t)}
+            "mean_sensitivity_estimate": round(float(np.nanmean(sens)), 4), "seconds": round(time.time() - t),
+            "tiers": tiers, "rule_classes_accepted": [round(float(np.mean([a[i] for a in acc if len(a) > i])), 3) for i in range(2)] if tiers is not None else None}
