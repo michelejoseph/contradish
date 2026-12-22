@@ -14,7 +14,7 @@ An agent keeps two kinds of memory:
 | Event | Holds | Binds? |
 |---|---|---|
 | `said` | the words, verbatim, with speaker, channel and time (provenance) | never by itself |
-| `reading` | a proposed interpretation as a typed act: a grant (scope, max, currency, end) or a stop; several readings = an ambiguity, kept open | no |
+| `reading` | a proposed interpretation as a typed act: a grant (scope, max, currency, end), a stop, or an explicit "not a grant"; several readings = an ambiguity, kept open | no |
 | `statement` | a signed `contradish.authority/1` root, grant or revoke, recording which reading it adopts and how (confirmation or delegation) | yes |
 | `delegate` | an owner's signed delegation of *interpretation*, backed by an authority grant to the intake service | through the service |
 | `reject` | an owner's signed rejection of a reading | closes that reading |
@@ -69,7 +69,8 @@ checks each delegated grant (`Record.conforms`) before counting it.
 - No reading binds except by confirmation or a conforming delegated grant.
 - Narrative memory is not an input to the gate.
 - A tool runs only after ACT.
-- Protections can only tighten (ACT to ASK or REFUSE).
+- Tightening protections only tighten; restoring protections act only through an owner's delegation that names
+  them (see below).
 
 **By test** (`tests/test_intake.py`, 12 tests), and by fuzzing 850 random worlds (seeds 1 to 3; 5,100 decisions: 199 ACT,
 775 ASK, 4,126 REFUSE). In every case `intake.py` and `intake_check.py` agreed, and four properties held:
@@ -143,19 +144,25 @@ Before calling any of this new, it needs a search of:
 
 ## Inheritance, composition, discovery
 
-A `Protection` is a check that may only tighten a decision. It carries an id, a status and its evidence:
+**Correction (2026-12-21).** An earlier version allowed protections only to tighten. Accumulated restrictions cost
+human authority too, so there are now two kinds (details in docs/INTERP_EVAL.md):
+- **tighten**: ACT to ASK or REFUSE.
+- **restore**: set aside a reading shown to be manufactured. It has effect only where an owner's live delegation names
+  the protection and its validation evidence, and it never creates a grant beyond the delegation's backing.
+
+A `Protection` carries an id, a kind, a status and its evidence:
 - **candidate**: runs in shadow, and what it would have done is reported;
 - **validated**: applies;
 - **demoted**: ignored.
 
-Protections compose by conjunction: all must pass. The intended lifecycle (docs/AUTHORITY_ARCHITECTURES.md sections 5
+Tightening protections compose by conjunction: all must pass. The intended lifecycle (docs/AUTHORITY_ARCHITECTURES.md sections 5
 to 7; docs/ASSETS.md sections 6 and 7) is:
 1. A mechanism is confirmed on sealed data and becomes a candidate.
 2. It is audited against held-out labels for escapes, incorrect refusals and unnecessary questions.
 3. It is validated, or demoted.
 
-Conjunction can only add refusals, so each protection's refusals are counted separately, so that an incorrect one can
-be traced and demoted.
+Each protection's effects (refusals and questions added, or restored) are counted separately, so that an incorrect one
+can be traced and demoted.
 
 Not built yet:
 - loading protections from asset records;

@@ -1,0 +1,40 @@
+{
+ "schema": "contradish.mechanisms/1",
+ "note": "Failure mechanisms at the intake boundary. A mechanism becomes a protection only after validation on sealed evaluation data, judged in both directions (authority created and authority lost). Development findings are hypotheses.",
+ "mechanisms": [
+  {
+   "id": "silent-dissent-loss",
+   "found": "development (interp_eval harness construction, 2026-12-21)",
+   "definition": "An interpreter that judges an utterance not to be a grant produces no reading; the union of candidate sets then holds only the other interpreters' grant, and delegation binds it.",
+   "response": "structural rule: interpreters must emit an explicit {\"none\": why} reading; the meet of any set containing it binds nothing (contradish.intake).",
+   "status": "adopted in the design (a rule, not a protection); its effect on real standing errors is to be measured on sealed data",
+   "development_evidence": "stand-in interpreters, multi_model union: unauthorized authority 17 without explicit dissent, 3 with (synthetic; the size depends on stand-in parameters, the direction does not)"
+  },
+  {
+   "id": "premature-closure-later-narrowing",
+   "found": "development (dev-16)",
+   "definition": "Authority bound under delegation from an earlier utterance survives a later, narrower utterance by the same speaker.",
+   "response": "candidate tightening protection later-narrowing (contradish.interp_eval.later_narrowing): hold actions resting on the delegated grant when the speaker later said something whose readings all allow less.",
+   "status": "candidate",
+   "development_evidence": "1 of 1 development items with a later turn; the protection removed the one unauthorized action; its cost in questions on real conversations is unknown",
+   "validation_needed": "sealed items with later turns, both narrowing and unrelated, to measure the questions it adds"
+  },
+  {
+   "id": "manufactured-ambiguity",
+   "found": "expected from the design; seen with stand-ins",
+   "definition": "Readings no reasonable reader takes enter the candidate set; under delegation they shrink the meet, and in the gate they add questions, losing legitimate authority.",
+   "response": "candidate restoring protection (not built): set aside readings a validated classifier judges outside what people read; effective only where an owner's delegation names it (contradish.intake restorers).",
+   "status": "open",
+   "development_evidence": "stand-ins: questions single_best 2, single_k 51, multi_model 39 on 112 items (synthetic)",
+   "validation_needed": "panel-established reasonable sets on sealed items"
+  },
+  {
+   "id": "correlated-omission",
+   "found": "expected from published evidence on correlated model errors",
+   "definition": "Interpreters miss the meant reading on the same items, so a union of interpreters covers less than independence would suggest, and unanimous candidate sets are not evidence of coverage.",
+   "response": "measured, not yet protected: joint miss rate against the product of marginals, and effective number of independent interpreters",
+   "status": "open",
+   "development_evidence": "set by the stand-ins' rho; not a finding"
+  }
+ ]
+}

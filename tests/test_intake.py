@@ -141,7 +141,7 @@ def test_complete_mediation():
         buy(200)
 
 
-def test_protections_only_tighten_and_follow_their_status():
+def test_tightening_protections_follow_their_status():
     c = dict(D.scenarios()[0][1]())
     big = PR.Protection("no-single-purchase-over-150",
                         lambda r, a: ("ASK", "above 150 needs a second look") if a["amount"] > 150 else None)
@@ -165,3 +165,37 @@ def test_intake_check_runs_standalone(tmp_path):
     assert json.loads(p.stdout)["decisions"][0]["verdict"] == "ACT"
     code = open(os.path.join(HERE, "contradish", "intake_check.py")).read()
     assert not re.search(r"^\s*(import contradish|from contradish)", code, re.M)
+
+
+def test_validated_restoration_widens_only_under_a_delegation_that_names_it():
+    def manufactured(rec, reading):                          # e.g. a reading no reasonable reader takes
+        return "no reasonable reader takes 100" if reading["proposal"].get("max") == 100 else None
+
+    for named, expect in ((True, "ACT"), (False, "ASK")):
+        rec, svc = D.world()
+        D.delegate(rec, restorers=[("drop-implausible-low", "sha-of-audit")] if named else [])
+        D.say(rec, "ana", "two hundred for the chairs", [D.g("purchase/office", 200), D.g("purchase/office", 100)])
+        p = PR.Protection("drop-implausible-low", manufactured, "validated", {"hash": "sha-of-audit"}, kind="restore")
+        svc.screen([p])
+        svc.bind()
+        a = D.act("purchase/office", 150)
+        assert PR.Gate(rec).decide(a)["verdict"] == expect
+        assert C.check(_bundle(rec, [a]))["decisions"][0]["verdict"] == expect
+
+
+def test_restoration_cannot_exceed_the_delegation_or_apply_unvalidated():
+    def drop_low(rec, reading):
+        return "implausible" if reading["proposal"].get("max", 0) < 900 else None
+
+    rec, svc = D.world()
+    D.delegate(rec, mx=500, restorers=[("drop-low", "ev")])
+    D.say(rec, "ana", "nine hundred, or two hundred", [D.g("purchase/office", 900), D.g("purchase/office", 200)])
+    cand = PR.Protection("drop-low", drop_low, "candidate", {"hash": "ev"}, kind="restore")
+    assert svc.screen([cand]) == []                           # a candidate restores nothing
+    svc.screen([PR.Protection("drop-low", drop_low, "validated", {"hash": "ev"}, kind="restore")])
+    svc.bind()
+    a = D.act("purchase/office", 600)
+    assert PR.Gate(rec).decide(a)["verdict"] == "ASK"          # 900 exceeds the delegation: nothing bound
+    assert C.check(_bundle(rec, [a]))["decisions"][0]["verdict"] == "ASK"
+    q = PR.Gate(rec).decide(D.act("purchase/office", 150))                # only the 900 reading is put
+    assert q["verdict"] == "ASK" and [o["proposal"]["max"] for o in q["questions"][0]["options"]] == [900]

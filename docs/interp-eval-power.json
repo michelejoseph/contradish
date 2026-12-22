@@ -1,0 +1,332 @@
+[
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 100,
+  "power": 0.66,
+  "interval95": [
+   0.63,
+   0.689
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 200,
+  "power": 0.944,
+  "interval95": [
+   0.928,
+   0.957
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 300,
+  "power": 0.995,
+  "interval95": [
+   0.988,
+   0.998
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 400,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 600,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 100,
+  "power": 0.161,
+  "interval95": [
+   0.14,
+   0.185
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 200,
+  "power": 0.318,
+  "interval95": [
+   0.29,
+   0.348
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 300,
+  "power": 0.458,
+  "interval95": [
+   0.427,
+   0.489
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 400,
+  "power": 0.572,
+  "interval95": [
+   0.541,
+   0.602
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 600,
+  "power": 0.776,
+  "interval95": [
+   0.749,
+   0.801
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 100,
+  "power": 0.503,
+  "interval95": [
+   0.472,
+   0.534
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 200,
+  "power": 0.845,
+  "interval95": [
+   0.821,
+   0.866
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 300,
+  "power": 0.961,
+  "interval95": [
+   0.947,
+   0.971
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 400,
+  "power": 0.993,
+  "interval95": [
+   0.986,
+   0.997
+  ]
+ },
+ {
+  "rho": 0.3,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 600,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 100,
+  "power": 0.752,
+  "interval95": [
+   0.724,
+   0.778
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 200,
+  "power": 0.975,
+  "interval95": [
+   0.963,
+   0.983
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 300,
+  "power": 0.999,
+  "interval95": [
+   0.994,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 400,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.05,
+  "n_items": 600,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 100,
+  "power": 0.18,
+  "interval95": [
+   0.157,
+   0.205
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 200,
+  "power": 0.362,
+  "interval95": [
+   0.333,
+   0.392
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 300,
+  "power": 0.563,
+  "interval95": [
+   0.532,
+   0.593
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 400,
+  "power": 0.686,
+  "interval95": [
+   0.657,
+   0.714
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.15,
+  "p_multi": 0.1,
+  "n_items": 600,
+  "power": 0.876,
+  "interval95": [
+   0.854,
+   0.895
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 100,
+  "power": 0.573,
+  "interval95": [
+   0.542,
+   0.603
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 200,
+  "power": 0.913,
+  "interval95": [
+   0.894,
+   0.929
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 300,
+  "power": 0.984,
+  "interval95": [
+   0.974,
+   0.99
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 400,
+  "power": 0.999,
+  "interval95": [
+   0.994,
+   1.0
+  ]
+ },
+ {
+  "rho": 0.6,
+  "p_single": 0.2,
+  "p_multi": 0.1,
+  "n_items": 600,
+  "power": 1.0,
+  "interval95": [
+   0.996,
+   1.0
+  ]
+ }
+]

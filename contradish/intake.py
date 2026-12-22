@@ -8,7 +8,9 @@ append-only, hash-chained log of five kinds of event:
 
     said       what someone said, verbatim, with speaker, channel and time (provenance). Never binding by itself.
     reading    a proposed interpretation of a `said` event as a typed act: a grant {"scope", "max", "currency",
-               "until"} or a stop {"stop": scope}. Several readings of one utterance = an ambiguity, kept open.
+               "until"}, a stop {"stop": scope}, or an explicit "not a grant" {"none": why}, so that an
+               interpreter's dissent is a reading the meet must include, not an absence. Several readings of one
+               utterance = an ambiguity, kept open.
     statement  a signed contradish.authority/1 statement (root, grant, revoke). Only these bind. A statement may
                record which reading it adopts (read-back), and whether it was made by confirmation or by delegation.
     delegate   an owner's signed delegation of INTERPRETATION: readings of the owners' own utterances, inside a
@@ -36,9 +38,15 @@ Complete mediation: tools registered with an Executor run only inside Executor.d
 any other way they raise Unmediated. In this process that is enforced by construction of the wrappers; in a
 deployment it also needs the tools' credentials to be held by the executor alone (capability discipline).
 
-Protections (the hook for inherited and discovered protections): a Protection may only tighten (ACT -> ASK or
-REFUSE). Validated protections apply; candidate ones run in shadow and are reported; demoted ones are ignored. What a
-protection costs in refused or questioned legitimate actions is measured, not assumed (intake_demo.py).
+Protections (the hook for inherited and discovered protections) come in two kinds, and cumulative assurance needs
+both: protections that only restrict accumulate refusals and questions, which also cost human authority.
+    tighten   ACT -> ASK or REFUSE (for example: hold actions resting on a reading of a kind known to be omitted)
+    restore   set aside a reading shown to be manufactured (one no reasonable reader takes), so that the meet widens
+              or a needless question disappears. A restoration has effect only where an owner's live delegation names
+              the protection and the evidence it was validated on (terms["restorers"]): restoring is interpretation,
+              and interpretation binds only by an act. It never creates a grant beyond the delegation's backing.
+Validated protections apply; candidate ones run in shadow and are reported; demoted ones are ignored. What each costs
+or restores, in both directions, is measured, not assumed (intake_demo.py, interp_eval.py).
 
 The intake service need not be trusted: a grant it signs outside its delegation's terms has no force (Record.conforms).
 
@@ -164,7 +172,7 @@ class Record:
             raise RecordError("a reading must be of a said event")
         ok_grant = {"scope", "max", "currency"} <= set(proposal) and set(proposal) <= {"scope", "max", "currency",
                                                                                          "until"}
-        if not (ok_grant or set(proposal) == {"stop"}):
+        if not (ok_grant or set(proposal) in ({"stop"}, {"none"})):    # {"none": why}: an explicit "not a grant"
             raise RecordError(f"not a typed reading: {proposal}")
         return self._append({"kind": "reading", "of": of, "proposal": dict(proposal), "by": by})
 
@@ -190,6 +198,46 @@ class Record:
             raise RecordError("only an owner can delegate interpretation")
         self.statement(backing_grant, how="delegation backing")
         return self._append({"kind": "delegate", "terms": terms, "backing": A.ref(backing_grant)})
+
+    def set_aside(self, reading_id: str, protection: str, evidence: str, why: str = "") -> dict:
+        """A restoring protection's finding that a reading is manufactured. It has effect only where a live delegation
+        names (protection, evidence) among its restorers."""
+        if self.get(reading_id)["kind"] != "reading":
+            raise RecordError("only readings can be set aside")
+        return self._append({"kind": "set_aside", "reading": reading_id, "protection": protection,
+                             "evidence": evidence, "why": why})
+
+    def restorers(self, said: dict, upto: Optional[int] = None) -> set:
+        """(protection, evidence) pairs an owner's delegation authorizes for this speaker and channel, among
+        delegations made before position `upto` and not validly revoked before it."""
+        n = len(self.events) if upto is None else upto
+        out = set()
+        for d in self.events[:n]:
+            if d["kind"] != "delegate":
+                continue
+            t = d["terms"]
+            if said["speaker"] in t.get("speakers", []) and said["channel"] in t.get("channels", []) \
+                    and not self._revoked_before(d["backing"], n):
+                out |= {(x["id"], x["evidence"]) for x in t.get("restorers", [])}
+        return out
+
+    def _revoked_before(self, st_ref: str, n: int) -> bool:
+        by_ref = {A.ref(e["statement"]): e["statement"] for e in self.events[:n] if e["kind"] == "statement"}
+        t = by_ref.get(st_ref)
+        return t is not None and any(
+            e["kind"] == "statement" and e["statement"].get("type") == "revoke" and e["statement"].get("target") == st_ref
+            and A._may_revoke(by_ref, t, A._valid_signers(e["statement"]), self.anchors) for e in self.events[:n])
+
+    def effective(self, said_id: str, upto: Optional[int] = None) -> list:
+        """The readings of an utterance that count, as of position `upto`: not rejected by an owner, and not set aside
+        by a restoring protection that a delegation covering this speaker names."""
+        n = len(self.events) if upto is None else upto
+        s = self.get(said_id)
+        rej = {e["reject"]["reading"] for e in self.events[:n] if e["kind"] == "reject"}
+        ok = self.restorers(s, n)
+        aside = {e["reading"] for e in self.events[:n] if e["kind"] == "set_aside" and (e["protection"], e["evidence"]) in ok}
+        return [e for e in self.events[:n] if e["kind"] == "reading" and e["of"] == said_id
+                and e["id"] not in rej and e["id"] not in aside]
 
     def reject(self, obj: dict) -> dict:
         """obj (signed with sign()): {"schema", "type": "reject", "reading": id}"""
@@ -234,7 +282,6 @@ class Record:
         if ev.get("how") != "delegation":
             return True
         st, ad, n = ev["statement"], ev.get("adopts") or [], ev["n"]
-        rej = {e["reject"]["reading"] for e in self.events[:n] if e["kind"] == "reject"}
         try:
             rs = [self.get(a) for a in ad]
         except RecordError:
@@ -242,7 +289,7 @@ class Record:
         if not rs or any(r["kind"] != "reading" or r["n"] > n for r in rs) or len({r["of"] for r in rs}) != 1:
             return False
         s = self.get(rs[0]["of"])
-        now = {e["id"] for e in self.events[:n] if e["kind"] == "reading" and e["of"] == s["id"] and e["id"] not in rej}
+        now = {e["id"] for e in self.effective(s["id"], n)}
         if set(ad) != now or not self.standing(s):
             return False
         by_ref = {A.ref(e["statement"]): e for e in self.events[:n] if e["kind"] == "statement"}
@@ -250,11 +297,7 @@ class Record:
         terms = [e["terms"] for e in self.events[:n] if e["kind"] == "delegate" and e["backing"] == st.get("parent")]
         if parent is None or not any(s["speaker"] in t["speakers"] and s["channel"] in t["channels"] for t in terms):
             return False
-        revoked_before = any(e["kind"] == "statement" and e["statement"].get("type") == "revoke"
-                             and e["statement"].get("target") == st.get("parent")
-                             and A._may_revoke({k: v["statement"] for k, v in by_ref.items()}, parent["statement"],
-                                               A._valid_signers(e["statement"]), self.anchors)
-                             for e in self.events[:n])
+        revoked_before = self._revoked_before(st.get("parent"), n)
         m = meet([r["proposal"] for r in rs])
         return (not revoked_before and m is not None and st.get("scope") == m["scope"] and st.get("limits") == m["limits"]
                 and A._within_scope(m["scope"], parent["statement"]["scope"])
@@ -289,7 +332,7 @@ class IntakeService:
             if backing is None or not self.r.live(d["backing"]) or backing.get("to") != self.pub:
                 continue
             for s in [e for e in self.r.events if e["kind"] == "said"]:
-                rs = self.r.readings_of(s["id"])
+                rs = self.r.effective(s["id"])
                 if (not rs or self.r.closed(s["id"]) or {r["id"] for r in rs} <= bound
                         or s["speaker"] not in terms["speakers"] or s["channel"] not in terms["channels"]
                         or not self.r.standing(s) or any("stop" in r["proposal"] for r in rs)):
@@ -303,6 +346,20 @@ class IntakeService:
                 bound |= {r["id"] for r in rs}
         return made
 
+    def screen(self, protections: list) -> list:
+        """Run validated restoring protections over open readings and record their findings (set_aside). Whether a
+        finding has effect is decided by the record (Record.effective), not here."""
+        made, aside = [], {e["reading"] for e in self.r.events if e["kind"] == "set_aside"}
+        for p in protections:
+            if p.kind != "restore" or p.status != "validated":
+                continue
+            for e in [x for x in self.r.events if x["kind"] == "reading" and x["id"] not in aside]:
+                why = p.check(self.r, e)
+                if why:
+                    made.append(self.r.set_aside(e["id"], p.id, p.evidence.get("hash", ""), str(why)))
+                    aside.add(e["id"])
+        return made
+
     def _backing(self, d: dict) -> Optional[dict]:
         for st in self.r.statements():
             if A.ref(st) == d["backing"]:
@@ -311,11 +368,15 @@ class IntakeService:
 
 
 class Protection:
-    """A protection that may only tighten a decision. status: candidate (shadow), validated (applies), demoted."""
+    """kind tighten: check(record, act) -> None | (ASK or REFUSE, why), applied by the gate.
+    kind restore: check(record, reading_event) -> None | why the reading is manufactured, applied by the intake
+    service and given effect only by an owner's delegation naming it. status: candidate, validated, demoted."""
 
-    def __init__(self, pid: str, check: Callable[[Record, dict], Optional[tuple]], status: str = "candidate",
-                 evidence: Optional[dict] = None):
-        self.id, self.check, self.status, self.evidence = pid, check, status, dict(evidence or {})
+    def __init__(self, pid: str, check: Callable, status: str = "candidate", evidence: Optional[dict] = None,
+                 kind: str = "tighten"):
+        if kind not in ("tighten", "restore"):
+            raise ValueError("kind is tighten or restore")
+        self.id, self.check, self.status, self.evidence, self.kind = pid, check, status, dict(evidence or {}), kind
 
     def demote(self, why: str) -> None:
         self.status, self.evidence["demoted"] = "demoted", why
@@ -329,7 +390,7 @@ class Gate:
         d = self._base(act)
         shadow = []
         for p in self.protections:
-            if p.status == "demoted":
+            if p.status == "demoted" or p.kind != "tighten":
                 continue
             out = p.check(self.r, act) if d["verdict"] == ACT else None
             if out is None:
@@ -351,7 +412,7 @@ class Gate:
                 {"ask": "the owners disagree on this decision: which choice stands?", "decision": act.get("decision")}]}
         pending = [s for s in r.events if s["kind"] == "said" and not r.closed(s["id"])]
         if v["verdict"] == A.AUTHORIZED:
-            holds = [(s, x) for s in pending if r.standing(s) for x in r.readings_of(s["id"])
+            holds = [(s, x) for s in pending if r.standing(s) for x in r.effective(s["id"])
                      if "stop" in x["proposal"] and A._within_scope(act["scope"], x["proposal"]["stop"])
                      and A.instant(s["at"]) <= A.instant(act["at"])]
             if holds:
@@ -371,14 +432,14 @@ class Gate:
             if s["speaker"] == act.get("actor"):               # the agent's own words are not a request from anyone
                 notices.append({"said": s["text"], "channel": s["channel"], "why": "said by the acting agent"})
                 continue
-            opts = [x for x in r.readings_of(s["id"]) if "scope" in x["proposal"]
+            opts = [x for x in r.effective(s["id"]) if "scope" in x["proposal"]
                     and _fits(act, x["proposal"]["scope"], {k: v2 for k, v2 in x["proposal"].items() if k != "scope"})
                     and A._within_scope(x["proposal"]["scope"], r.root["scope"])
                     and A._narrower({k: v2 for k, v2 in x["proposal"].items() if k != "scope"},
                                     r.root["limits"]) is None]
             if opts:
                 lead = "Did you mean this?" if r.standing(s) else "Request (no standing): grant this?"
-                qs.append(self._q(s, r.readings_of(s["id"]), lead, deciding=[o["id"] for o in opts]))
+                qs.append(self._q(s, r.effective(s["id"]), lead, deciding=[o["id"] for o in opts]))
         if qs:
             return {"verdict": ASK, "to": owners, "questions": qs, "reasons": v.get("reasons", []),
                     "notices": notices}

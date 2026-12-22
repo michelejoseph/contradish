@@ -149,10 +149,19 @@ class Book:
         return True
 
     def readings(self, sid, before=None):
-        """The readings of an utterance not rejected (as of position `before`, if given)."""
+        """The readings of an utterance that count as of position `before`: not rejected by an owner, and not set
+        aside by a restoring protection that an unrevoked delegation covering this speaker and channel names."""
         lim = len(self.ev) if before is None else before
+        s = self.by[sid]
+        named = set()
+        for d in self.ev[:lim]:
+            if d["kind"] == "delegate" and _signed_by(d["terms"], TAG_P) & self.owners \
+                    and s["speaker"] in d["terms"].get("speakers", []) and s["channel"] in d["terms"].get("channels", []) \
+                    and self.revoked.get(d["backing"], lim) >= lim:
+                named |= {(x["id"], x["evidence"]) for x in d["terms"].get("restorers", [])}
+        aside = {e["reading"] for e in self.ev[:lim] if e["kind"] == "set_aside" and (e["protection"], e["evidence"]) in named}
         return [e for e in self.ev if e["kind"] == "reading" and e["of"] == sid and e["n"] < lim
-                and self.rejected_at.get(e["id"], lim) >= lim]
+                and self.rejected_at.get(e["id"], lim) >= lim and e["id"] not in aside]
 
     def has_standing(self, s):
         return s["speaker"] in self.owners and s["channel"] in self.channels

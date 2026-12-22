@@ -64,10 +64,11 @@ def confirm(rec, reading_ev):
     return rec.statement(st, adopts=[reading_ev["id"]])
 
 
-def delegate(rec, scope="purchase", mx=500):
+def delegate(rec, scope="purchase", mx=500, restorers=()):
     backing = A.grant(rec.root, P["svc"], scope, {"max": mx, "currency": USD}, K["ana"])
     terms = PR.sign({"schema": PR.SCHEMA, "type": "interpret", "backing": A.ref(backing), "speakers": [P["ana"]],
-                     "channels": ["direct"], "kinds": ["grant"]}, K["ana"])
+                     "channels": ["direct"], "kinds": ["grant"],
+                     "restorers": [{"id": i, "evidence": e} for i, e in restorers]}, K["ana"])
     rec.delegate(backing, terms)
     return backing
 
@@ -360,8 +361,13 @@ def random_world(rng: random.Random, n_events: int = 14) -> tuple:
                 if gr:
                     confirmed.append(confirm(rec, rng.choice(gr)))
         elif k < 0.55:
-            backings.append(delegate(rec, rng.choice(SCOPES[:4]), rng.choice([200, 500, 900])))
-        elif k < 0.65 and (confirmed or backings):
+            rs = [("r1", "ev1")] if rng.random() < 0.5 else []
+            backings.append(delegate(rec, rng.choice(SCOPES[:4]), rng.choice([200, 500, 900]), restorers=rs))
+        elif k < 0.6:
+            rd = [e for e in rec.events if e["kind"] == "reading"]
+            if rd:                                          # a restoring finding, named by some delegations or none
+                rec.set_aside(rng.choice(rd)["id"], rng.choice(["r1", "r1", "r2"]), rng.choice(["ev1", "ev1", "ev2"]))
+        elif k < 0.68 and (confirmed or backings):
             t = rng.choice([c["statement"] for c in confirmed] + backings)
             signer = rng.choice(["ana", "ana", "ben"])
             rec.statement(A.revoke(t, K[signer]), how="correction")
