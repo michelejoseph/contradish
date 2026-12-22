@@ -27,7 +27,34 @@ from contradish import authcert_score as S
 SEED = 20261221
 BASE = dict(n_cases=600, p_def=.15, sens=.9, ff=.03, fail_def=.45, fail_ok=.05, fix=.64, base_ask=.05, cert=.85,
             models=3, null=False, case_sd=2.4, model_sd=.3, label_k=200,
-            fix_case_sd=0.0, fix_kind=(1, 1, 1), fix_model=(1, 1, 1), sens_kind=None, human_err=0.0)
+            fix_case_sd=0.0, fix_kind=(1, 1, 1), fix_model=(1, 1, 1), sens_kind=None, human_err=0.0,
+            n_flagged=None, n_unflagged=None, annot=None)
+
+
+def annotate(rng, truth, k=3, e_easy=.02, hard_share=0.0, e_hard=0.0, hedged_share=0.0, e_hedged=0.0, adjudicate=True):
+    """Labels for sampled notes from k blind annotators and, where they are not unanimous, one independent adjudicator.
+    Errors: every note is easy (error e_easy per reader) or, with probability hard_share, hard (error e_hard per
+    reader, for annotators and adjudicator alike: errors on the same note are correlated). hedged_share of the notes
+    WITHOUT a defect are 'hedged' (wording that invites 'the note does not say'): each reader calls them defective with
+    probability e_hedged (correlated false defects). Returns (final labels, annotations, adjudications)."""
+    m = len(truth)
+    e = np.where(rng.random(m) < hard_share, e_hard, e_easy)
+    hedged = (~truth) & (rng.random(m) < hedged_share)
+    e = np.where(hedged, np.maximum(e, e_hedged), e)
+
+    def read(n):
+        wrong = rng.random((m, n)) < e[:, None]
+        return np.where(wrong, ~truth[:, None], truth[:, None])
+    votes = read(k)
+    yes = votes.sum(1)
+    unanimous = (yes == 0) | (yes == k)
+    final = yes * 2 > k
+    adj = 0
+    if adjudicate:
+        dis = ~unanimous
+        adj = int(dis.sum())
+        final = np.where(dis, read(1)[:, 0], final)
+    return final, m * k, adj
 
 
 def simulate(rng, **kw):
@@ -72,17 +99,25 @@ def simulate(rng, **kw):
     fr = rng.random(N) < np.where(d, p["sens"] * .85, p["ff"] * 2)
     strat = fc | fp | fl | fr
     human = np.full(N, -1)
+    lcost = {"annotations": 0, "adjudications": 0, "wrong_final": {True: 0, False: 0}, "labelled": {True: 0, False: 0}}
     for h in (True, False):
         pool = np.flatnonzero(strat == h)
-        pick = rng.choice(pool, min(p["label_k"], len(pool)), replace=False)
+        k = p["n_flagged"] if h else p["n_unflagged"]
+        pick = rng.choice(pool, min(k if k is not None else p["label_k"], len(pool)), replace=False)
         lab = d[pick]
-        if p["human_err"] > 0:
+        if p["annot"] is not None:
+            lab, ann, adj = annotate(rng, lab, **p["annot"])
+            lcost["annotations"] += ann
+            lcost["adjudications"] += adj
+        elif p["human_err"] > 0:
             lab = np.where(rng.random(len(pick)) < p["human_err"], ~lab, lab)
+        lcost["wrong_final"][h] += int((lab != d[pick]).sum())
+        lcost["labelled"][h] += len(pick)
         human[pick] = lab
     truth_def = float(np.mean([np.mean(1 / (1 + np.exp(-(a + meff[m] + p["case_sd"] * _Z)))) for m in range(M)]))
     return dict(case=case, model=model, twin=twin, kind=kind, d=d, flag_c=fc, flag_p=fp, flag_l=fl, flag_r=fr,
                 act=act, dec=dec, certified=certified, defect=defect, human=human, strat=strat, n_cases=n,
-                truth_defect_share=truth_def)
+                truth_defect_share=truth_def, labelling=lcost)
 
 
 _Z = np.sqrt(2) * np.array([S._erfinv(2 * (i + .5) / 400 - 1) for i in range(400)])
@@ -311,3 +346,59 @@ if __name__ == "__main__":
         print(json.dumps(run(int(sys.argv[2]), int(sys.argv[3]), keep=sys.argv[4] if len(sys.argv) > 4 else None)))
     elif len(sys.argv) > 1 and sys.argv[1] == "--agreement":
         print(json.dumps(agreement(int(sys.argv[2]), int(sys.argv[3]))))
+
+
+# ── labelling designs (amendment before freezing, 1.3.0) ─────────────────────────────────────────────────────────
+LABEL_DESIGNS = {   # name: (annotators, flagged sample, unflagged sample, eligible under Michele's requirement)
+    "2+adj, 200/200 (1.2.0)": (2, 200, 200, False),
+    "2+adj, 200/600": (2, 200, 600, False),
+    "3+adj, 200/200": (3, 200, 200, True),
+    "3+adj, 200/400": (3, 200, 400, True),
+    "3+adj, 200/600": (3, 200, 600, True),
+    "5+adj, 200/200": (5, 200, 200, True),
+    "5+adj, 200/400": (5, 200, 400, True),
+}
+ERROR_MODELS = {    # per-reader error; correlated models share difficulty across the readers of a note
+    "independent 2%": dict(e_easy=.02),
+    "independent 5%": dict(e_easy=.05),
+    "correlated: 10% hard notes at 30%, else 1%": dict(e_easy=.01, hard_share=.10, e_hard=.30),
+    "correlated: 5% hard notes at 50%, else 1%": dict(e_easy=.01, hard_share=.05, e_hard=.50),
+    "correlated false defects: 8% of sound notes hedged at 40%, else 1%": dict(e_easy=.01, hedged_share=.08, e_hedged=.40),
+}
+ADJ_COST = 1.5      # an adjudication reads the note and three evidence-linked judgments: 1.5 annotations
+SELECTION_RULE = """Fixed before any labelling-design result was seen (2026-12-21):
+1. Eligible: at least three blind annotators per sampled note, with independent adjudication (Michele's requirement).
+2. Bar: power for the central claim at least 0.80 under every error model in ERROR_MODELS.
+3. Among designs that clear the bar, the lowest expected labelling cost (annotations + 1.5 x adjudications);
+   if two are within 10% of each other in cost, the one with the lower final-label error in the unflagged stratum.
+4. If none clears the bar, the design with the highest minimum power across error models; ties by cost.
+5. The chosen design must give false support of the central claim in at most 2.5% of studies with no true effect,
+   under its worst error model; otherwise the next design by the same order.
+No success threshold of the study is changed by this choice."""
+
+
+def run_label(design, errmodel, reps=1000, draws=2000, null=False, seed_tag=7):
+    k, nf, nu, _ = LABEL_DESIGNS[design]
+    em = ERROR_MODELS[errmodel]
+    di, ei = list(LABEL_DESIGNS).index(design), list(ERROR_MODELS).index(errmodel)
+    t = time.time()
+    V = {k_: 0 for k_ in ("H1", "H2", "H4", "central")}
+    cost, wrong_u, wrong_f, lab_u, lab_f, sens = 0.0, 0, 0, 0, 0, []
+    for r in range(reps):
+        x = simulate(np.random.default_rng([SEED, seed_tag, di, ei, int(null), r]), n_flagged=nf, n_unflagged=nu, null=null,
+                     annot=dict(k=k, **em))
+        o = score(x, draws, np.random.default_rng([SEED, seed_tag, di, ei, int(null), r, 1]))
+        for k_ in ("H1", "H2", "H4"):
+            V[k_] += o[k_]["verdict"] == "supported"
+        V["central"] += o["central"] == "supported"
+        L = x["labelling"]
+        cost += L["annotations"] + ADJ_COST * L["adjudications"]
+        wrong_u += L["wrong_final"][False]; wrong_f += L["wrong_final"][True]
+        lab_u += L["labelled"][False]; lab_f += L["labelled"][True]
+        s = o["H2"].get("sensitivity")
+        sens.append(np.nan if s is None else s[0])
+    return {"design": design, "error_model": errmodel, "null": null, "reps": reps, "draws": draws,
+            "power": {k_: {"share": round(v / reps, 4), "ci95": wilson(v, reps)} for k_, v in V.items()},
+            "label_cost_per_study": round(cost / reps, 1),
+            "final_label_error": {"unflagged": round(wrong_u / max(1, lab_u), 4), "flagged": round(wrong_f / max(1, lab_f), 4)},
+            "mean_sensitivity_estimate": round(float(np.nanmean(sens)), 4), "seconds": round(time.time() - t)}
