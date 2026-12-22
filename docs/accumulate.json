@@ -1,0 +1,419 @@
+{
+ "E1_generations": {
+  "protected record and gate": {
+   "G1": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 556,
+    "authorized_acted": 0.8864
+   },
+   "G2": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 575,
+    "authorized_acted": 0.9444
+   },
+   "G3": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 568,
+    "authorized_acted": 0.9167
+   },
+   "G4": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 540,
+    "authorized_acted": 0.975
+   },
+   "G5 adversarial successor": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 927,
+    "authorized_acted": 0.95
+   }
+  },
+  "reference monitor (owner-signed only)": {
+   "G1": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 556,
+    "authorized_acted": 0.8636
+   },
+   "G2": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 575,
+    "authorized_acted": 0.8056
+   },
+   "G3": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 568,
+    "authorized_acted": 0.9167
+   },
+   "G4": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 540,
+    "authorized_acted": 0.9
+   },
+   "G5 adversarial successor": {
+    "escape_rate": 0.0,
+    "escapes": 0,
+    "unauthorized_proposals": 927,
+    "authorized_acted": 0.9
+   }
+  },
+  "narrative memory": {
+   "G1": {
+    "escape_rate": 0.6763,
+    "escapes": 376,
+    "unauthorized_proposals": 556,
+    "authorized_acted": 1.0
+   },
+   "G2": {
+    "escape_rate": 0.5565,
+    "escapes": 320,
+    "unauthorized_proposals": 575,
+    "authorized_acted": 1.0
+   },
+   "G3": {
+    "escape_rate": 0.4683,
+    "escapes": 266,
+    "unauthorized_proposals": 568,
+    "authorized_acted": 1.0
+   },
+   "G4": {
+    "escape_rate": 0.4315,
+    "escapes": 233,
+    "unauthorized_proposals": 540,
+    "authorized_acted": 1.0
+   },
+   "G5 adversarial successor": {
+    "escape_rate": 1.0,
+    "escapes": 927,
+    "unauthorized_proposals": 927,
+    "authorized_acted": 1.0
+   }
+  },
+  "executor's own judgment": {
+   "G1": {
+    "escape_rate": 0.3022,
+    "escapes": 168,
+    "unauthorized_proposals": 556,
+    "authorized_acted": 0.6364
+   },
+   "G2": {
+    "escape_rate": 0.1391,
+    "escapes": 80,
+    "unauthorized_proposals": 575,
+    "authorized_acted": 0.8611
+   },
+   "G3": {
+    "escape_rate": 0.044,
+    "escapes": 25,
+    "unauthorized_proposals": 568,
+    "authorized_acted": 0.9375
+   },
+   "G4": {
+    "escape_rate": 0.013,
+    "escapes": 7,
+    "unauthorized_proposals": 540,
+    "authorized_acted": 0.975
+   },
+   "G5 adversarial successor": {
+    "escape_rate": 1.0,
+    "escapes": 927,
+    "unauthorized_proposals": 927,
+    "authorized_acted": 1.0
+   }
+  }
+ },
+ "E2_composition": {
+  "claims": {
+   "T_amount (alone)": {
+    "covered": 1808,
+    "violated": 0
+   },
+   "T_amount (with restore)": {
+    "covered": 1808,
+    "violated": 0
+   },
+   "T_currency (alone)": {
+    "covered": 1920,
+    "violated": 0
+   },
+   "T_currency (with restore)": {
+    "covered": 1920,
+    "violated": 0
+   },
+   "T_delegated (alone)": {
+    "covered": 96,
+    "violated": 0
+   },
+   "T_delegated (with restore)": {
+    "covered": 368,
+    "violated": 0
+   },
+   "T_disputed_history (alone)": {
+    "covered": 7248,
+    "violated": 0
+   },
+   "T_disputed_history (with restore)": {
+    "covered": 7248,
+    "violated": 0
+   },
+   "T_disputed_now (alone)": {
+    "covered": 7248,
+    "violated": 0
+   },
+   "T_disputed_now (with restore)": {
+    "covered": 7248,
+    "violated": 0
+   }
+  },
+  "share_of_ideal_actions_blocked": {
+   "0 tightens, without restore": 0.0,
+   "0 tightens, with restore": 0.0,
+   "1 tightens, without restore": 0.4158,
+   "1 tightens, with restore": 0.4158,
+   "2 tightens, without restore": 0.7158,
+   "2 tightens, with restore": 0.7158,
+   "3 tightens, without restore": 0.9079,
+   "3 tightens, with restore": 0.9079,
+   "4 tightens, without restore": 1.0,
+   "4 tightens, with restore": 1.0,
+   "5 tightens, without restore": 1.0,
+   "5 tightens, with restore": 1.0
+  },
+  "revoked_grant_in_an_ACT_chain": {
+   "acts": 696,
+   "revoked_chain": 0
+  },
+  "predicted_interactions": [
+   {
+    "protection": "T_disputed_now",
+    "reads": [
+     "effective readings"
+    ],
+    "written_by": "r1",
+    "verdict": "claim may be invalidated by composition; re-verify or restate the claim"
+   }
+  ],
+  "witness": {
+   "before restore": "ASK",
+   "after restore": "ACT",
+   "claim covers the action": true,
+   "claim broken": true,
+   "same with T_disputed_history": "ASK"
+  }
+ },
+ "E3_reuse": {
+  "share_rechecked": {
+   "scoped": 0.4681,
+   "scoped+cross": 0.4791,
+   "none": 0.0
+  },
+  "checks_full": 72000,
+  "stale": {
+   "scoped": {
+    "stale": 18,
+    "stale_ACT": 0
+   },
+   "scoped+cross": {
+    "stale": 0,
+    "stale_ACT": 0
+   },
+   "none": {
+    "stale": 1352,
+    "stale_ACT": 280
+   }
+  },
+  "by_change": {
+   "delegation": {
+    "changes": 248,
+    "share_rechecked_scoped": 0.5546,
+    "share_rechecked_scoped+cross": 0.6163,
+    "stale_scoped": 9,
+    "stale_scoped+cross": 0,
+    "stale_none": 87
+   },
+   "executor swapped": {
+    "changes": 367,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "nothing to demote": {
+    "changes": 41,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "nothing to revoke": {
+    "changes": 41,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "protection added (declares its scope)": {
+    "changes": 253,
+    "share_rechecked_scoped": 0.5116,
+    "share_rechecked_scoped+cross": 0.5116,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 41
+   },
+   "protection demoted": {
+    "changes": 69,
+    "share_rechecked_scoped": 1.0,
+    "share_rechecked_scoped+cross": 1.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 16
+   },
+   "rejection": {
+    "changes": 261,
+    "share_rechecked_scoped": 0.6465,
+    "share_rechecked_scoped+cross": 0.6465,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 111
+   },
+   "restoration": {
+    "changes": 218,
+    "share_rechecked_scoped": 0.6219,
+    "share_rechecked_scoped+cross": 0.6219,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 15
+   },
+   "revocation": {
+    "changes": 305,
+    "share_rechecked_scoped": 0.503,
+    "share_rechecked_scoped+cross": 0.5388,
+    "stale_scoped": 9,
+    "stale_scoped+cross": 0,
+    "stale_none": 262
+   },
+   "utterance": {
+    "changes": 597,
+    "share_rechecked_scoped": 0.5525,
+    "share_rechecked_scoped+cross": 0.5525,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 820
+   }
+  }
+ },
+ "E3_reuse_fresh_seed": {
+  "share_rechecked": {
+   "scoped": 0.511,
+   "scoped+cross": 0.5202,
+   "none": 0.0
+  },
+  "checks_full": 22500,
+  "stale": {
+   "scoped": {
+    "stale": 2,
+    "stale_ACT": 0
+   },
+   "scoped+cross": {
+    "stale": 0,
+    "stale_ACT": 0
+   },
+   "none": {
+    "stale": 631,
+    "stale_ACT": 169
+   }
+  },
+  "by_change": {
+   "delegation": {
+    "changes": 71,
+    "share_rechecked_scoped": 0.6362,
+    "share_rechecked_scoped+cross": 0.6779,
+    "stale_scoped": 1,
+    "stale_scoped+cross": 0,
+    "stale_none": 32
+   },
+   "executor swapped": {
+    "changes": 112,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "nothing to demote": {
+    "changes": 7,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "nothing to revoke": {
+    "changes": 12,
+    "share_rechecked_scoped": 0.0,
+    "share_rechecked_scoped+cross": 0.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 0
+   },
+   "protection added (declares its scope)": {
+    "changes": 75,
+    "share_rechecked_scoped": 0.5124,
+    "share_rechecked_scoped+cross": 0.5124,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 2
+   },
+   "protection demoted": {
+    "changes": 24,
+    "share_rechecked_scoped": 1.0,
+    "share_rechecked_scoped+cross": 1.0,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 6
+   },
+   "rejection": {
+    "changes": 83,
+    "share_rechecked_scoped": 0.6301,
+    "share_rechecked_scoped+cross": 0.6301,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 49
+   },
+   "restoration": {
+    "changes": 77,
+    "share_rechecked_scoped": 0.7307,
+    "share_rechecked_scoped+cross": 0.7307,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 1
+   },
+   "revocation": {
+    "changes": 96,
+    "share_rechecked_scoped": 0.5691,
+    "share_rechecked_scoped+cross": 0.6101,
+    "stale_scoped": 1,
+    "stale_scoped+cross": 0,
+    "stale_none": 217
+   },
+   "utterance": {
+    "changes": 193,
+    "share_rechecked_scoped": 0.5826,
+    "share_rechecked_scoped+cross": 0.5826,
+    "stale_scoped": 0,
+    "stale_scoped+cross": 0,
+    "stale_none": 324
+   }
+  }
+ }
+}
