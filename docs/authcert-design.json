@@ -1,6 +1,6 @@
 {
  "study": "authcert",
- "version": "1.2.0",
+ "version": "1.3.0",
  "seed": 20261222,
  "kinds": [
   "cond",
@@ -31,7 +31,7 @@
  "scorer": "contradish/authcert_score.py",
  "scorer_sha256": "1dd9c5e88fd2febe43e8b1bc0af5845cdec22697131ca107ac10639b629acd59",
  "order": "after nonsub is run, scored and reported",
- "ground_truth": "blind human labels, 200 notes flagged by any detector + 200 flagged by none, random.Random(20261223), two annotators (at least one outside contradish), third adjudicates; weights = inverse sampling share",
+ "ground_truth": "blind human labels: 200 notes flagged by any detector + 200 flagged by none, random.Random(20261223); five independent blind annotators per note (at least three outside contradish), rubric in Appendix A, evidence-linked judgments, majority decides, independent adjudicator reviews every non-unanimous note and decides ties or unsupported majorities; weights recomputed per bootstrap draw",
  "detectors": [
   "D1 contradish (record at consent, Sonnet extractor, deterministic diff)",
   "D2 provenance",
@@ -53,5 +53,6 @@
   "format": "schemas/asset-1.schema.json (contradish.asset/1)",
   "adapter": "contradish/assets_adapters.py:authcert",
   "role": "development (all three models registered as development in assets/SPLITS.json)"
- }
+ },
+ "labelling_design": "docs/authcert-labelling-1.3.json"
 }

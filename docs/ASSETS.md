@@ -117,3 +117,57 @@ inflates reported performance ([Kapoor and Narayanan 2023](https://doi.org/10.10
 registry, commitment and access log are aimed at the leakage types they list for held-out sets. What is specific here is
 the content of the record (authorization defects, their consequences and the cost of checking them) and the rule that
 the split is decided on model, domain and transformation before any data on them exists.
+
+## 6. Future architectural objective: recursive discovery (not a capability, not an experiment)
+
+Accumulation and generalization (section 4) ask whether contradish predicts known kinds of failure better on unseen
+models, domains and transformations. The further objective is recursive discovery: accumulated knowledge should help
+contradish find **which failure mechanisms it does not yet understand matter most, and which experiment would settle
+them at least cost**, and each experiment so chosen should add records that improve the next choice. Nothing here
+exists yet. It is written down now so that the asset format and the separation rules do not have to be rebuilt later.
+
+**Three roles, kept apart.** A claim drawn from data cannot be tested on the same data
+([Kriegeskorte et al. 2009](https://doi.org/10.1038/nn.2303) (not read in full);
+[Cox 1975](https://doi.org/10.1093/biomet/62.2.441) (not read in full)). Discovery therefore needs data of its own:
+
+| Role | Used for | May not be used for |
+|---|---|---|
+| **Discovery** | mining records freely: proposing mechanisms, estimating how consequential they are, ranking experiments | confirming any mechanism; training a predictor that is later evaluated |
+| **Development** | fitting predictors and detectors; testing, under a preregistration, a mechanism that discovery proposed | proposing that mechanism; generalization claims |
+| **Sealed evaluation** | the once-only test of a frozen predictor or a frozen discovery procedure (section 2) | anything before its release |
+
+The way to add the discovery role without disturbing what exists: from registry version 2, records on development axes
+would be assigned to discovery or development by a public hash of their **group** (the case template), so that a
+template and all its twins, models and passes sit in one role. Every mechanism discovery proposes would be written to
+a hypothesis ledger (its definition as a predicate over record fields, its predicted effect and consequence, the hash of
+the discovery data it came from) and committed before any development or new data is used to test it. An experiment
+chosen by discovery is preregistered like any other, and its data is assigned by the registry, not by discovery.
+
+**The parts the loop would need.**
+1. *Mechanisms as objects:* a mechanism is a condition on recorded features (transformation, operator, pass, constraint
+   type, position, wording) under which defects or consequences become more likely. The asset format already records
+   those features.
+2. *Uncertainty:* a hierarchical model of each mechanism's effect by vendor, model family, domain and transformation,
+   updated from development data only.
+3. *Consequence:* expected harm of a mechanism = how often it would occur in deployment × the rise in unauthorized
+   actions or legitimate refusals it causes × their severity. This is what makes it "most consequential", rather than
+   most surprising.
+4. *Choosing experiments:* the expected reduction in uncertainty about the most consequential unresolved mechanisms per
+   unit of cost, which is Bayesian experimental design's expected information gain
+   ([Lindley 1956](https://doi.org/10.1214/aoms/1177728069); [Chaloner and Verdinelli 1995](https://doi.org/10.1214/ss/1177009939);
+   [Rainforth et al. 2024](https://doi.org/10.1214/23-STS915), all not read in full), weighted by consequence as in
+   value-of-information analysis ([Howard 1966](https://doi.org/10.1109/TSSC.1966.300074) (not read in full)). Choosing which
+   items to label next is active learning ([Settles 2012](https://doi.org/10.1007/978-3-031-01560-1) (not read in full);
+   [Houlsby et al. 2011](https://arxiv.org/abs/1112.5745) (not read in full)).
+5. *Closing the loop:* closed-loop hypothesis generation and experiment selection was demonstrated by the Robot Scientist
+   ([King et al. 2009](https://doi.org/10.1126/science.1165620) (not read in full)); end-to-end automated research systems
+   have since been proposed ([Lu et al. 2024](https://arxiv.org/abs/2408.06292) (not read in full)). What would differ
+   here is that the loop proposes and ranks but never confirms: confirmation stays with preregistered tests on
+   development data and with sealed evaluation.
+
+**How it would eventually be judged** (a future preregistration, not now): against random and expert-chosen sequences
+of experiments of equal total cost, (a) how many consequential mechanisms are resolved (effect interval excluding zero,
+or excluding a material effect), (b) the share of discovery's proposed mechanisms that hold up in their preregistered
+confirmation (the false discovery rate), and (c) whether the predictors built along the way do better on sealed
+evaluation releases. A discovery procedure that only finds what is already known, or whose proposals fail
+confirmation at the rate of chance, has not shown recursive discovery.

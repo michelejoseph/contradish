@@ -68,3 +68,16 @@ def test_weights_are_recomputed_inside_each_draw():
     est2 = S._wrate(rows + [row(False, True)], lambda r: True, lambda r: r["human"])
     w = 9 / 3
     assert abs(est2 - (2 * 1 + w * 2) / (2 * 2 + w * 3)) < 1e-12
+
+
+def test_majority_uses_extra_annotators_and_adjudicator_alone_does_not():
+    np = __import__("pytest").importorskip("numpy")
+    from contradish import authcert_power as P
+    truth = np.zeros(200000, dtype=bool)
+    err = {}
+    for k, rule in ((3, "alone"), (3, "majority"), (5, "majority")):
+        lab, ann, adj = P.annotate(np.random.default_rng(1), truth, k=k, e_easy=.05, rule=rule)
+        err[(k, rule)] = lab.mean()
+    assert abs(err[(3, "majority")] - (3 * .05 ** 2 * .95 + .05 ** 3)) < .002
+    assert err[(5, "majority")] < err[(3, "majority")] / 3
+    assert abs(err[(3, "alone")] - err[(3, "majority")]) < .003      # adjudicator alone: no better than majority of 3
