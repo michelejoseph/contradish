@@ -1,0 +1,1828 @@
+{
+ "schema": "contradish.corpus/1/inventory",
+ "version": "0.1.0",
+ "sets": [
+  {
+   "set": "README.md",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "README.md"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "RESULTS_2026-12-20.md",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULTS_2026-12-20.md"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "RESULTS_2026-12-21.md",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULTS_2026-12-21.md"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "attainable",
+   "files": 3,
+   "json": 3,
+   "schemas": [
+    "contradish.attainable/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 432,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_attainable.md",
+    "PREREGISTRATION_attainable.md.ots",
+    "PREREGISTRATION_attainable_amendment1.md",
+    "PREREGISTRATION_attainable_amendment1.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "carry-sonnet-2026-12-07",
+   "files": 5,
+   "json": 4,
+   "schemas": [
+    "contradish.carry_labels/1",
+    "contradish.carry_test/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 216,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_carry.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "carry-sonnet-seed1-2026-12-07",
+   "files": 3,
+   "json": 2,
+   "schemas": [
+    "contradish.carry_test/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 144,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_carry.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "chains",
+   "files": 7,
+   "json": 5,
+   "schemas": [
+    "contradish.chains/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 6360,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_chains.md",
+    "PREREGISTRATION_chains.md.ots",
+    "PREREGISTRATION_chains_amendment1.md",
+    "PREREGISTRATION_chains_amendment1.md.ots",
+    "PREREGISTRATION_chains_replication.md",
+    "PREREGISTRATION_chains_replication.md.ots",
+    "PREREGISTRATION_chains_replication_amendment1.md",
+    "PREREGISTRATION_chains_replication_amendment1.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "claude-haiku-4-5-20251001_2026-04-17.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "claude-haiku-4-5-20251001"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_admission.md",
+    "PREREGISTRATION_anomaly.md",
+    "PREREGISTRATION_asking.md",
+    "PREREGISTRATION_attainable.md",
+    "PREREGISTRATION_attainable.md.ots",
+    "PREREGISTRATION_attainable_amendment1.md",
+    "PREREGISTRATION_attainable_amendment1.md.ots",
+    "PREREGISTRATION_authorship.md",
+    "PREREGISTRATION_balance.md",
+    "PREREGISTRATION_balance.md.ots",
+    "PREREGISTRATION_capacity.md",
+    "PREREGISTRATION_carry.md",
+    "PREREGISTRATION_certainty.md",
+    "PREREGISTRATION_chains.md",
+    "PREREGISTRATION_chains.md.ots",
+    "PREREGISTRATION_chains_amendment1.md",
+    "PREREGISTRATION_chains_amendment1.md.ots",
+    "PREREGISTRATION_chains_replication.md",
+    "PREREGISTRATION_chains_replication.md.ots",
+    "PREREGISTRATION_chains_replication_amendment1.md",
+    "PREREGISTRATION_chains_replication_amendment1.md.ots",
+    "PREREGISTRATION_challenge.md",
+    "PREREGISTRATION_consensus.md",
+    "PREREGISTRATION_consolidation.md",
+    "PREREGISTRATION_creep.md",
+    "PREREGISTRATION_deference.md",
+    "PREREGISTRATION_deference.md.ots",
+    "PREREGISTRATION_deference_amendment1.md",
+    "PREREGISTRATION_deference_amendment1.md.ots",
+    "PREREGISTRATION_degradation.md",
+    "PREREGISTRATION_degradation.md.ots",
+    "PREREGISTRATION_degradation_amendment1.md",
+    "PREREGISTRATION_degradation_amendment1.md.ots",
+    "PREREGISTRATION_discovery.md",
+    "PREREGISTRATION_discovery.md.ots",
+    "PREREGISTRATION_drift.md",
+    "PREREGISTRATION_earlywarning.md",
+    "PREREGISTRATION_earlywarning.md.ots",
+    "PREREGISTRATION_echo.md",
+    "PREREGISTRATION_ecology.md",
+    "PREREGISTRATION_expansion.md",
+    "PREREGISTRATION_fit.md",
+    "PREREGISTRATION_fix2.md",
+    "PREREGISTRATION_foresight.md",
+    "PREREGISTRATION_foresight.md.ots",
+    "PREREGISTRATION_fragility.md",
+    "PREREGISTRATION_fragility.md.ots",
+    "PREREGISTRATION_framebound.md",
+    "PREREGISTRATION_framebound.md.ots",
+    "PREREGISTRATION_grammar.md",
+    "PREREGISTRATION_hindsight.md",
+    "PREREGISTRATION_hindsight.md.ots",
+    "PREREGISTRATION_influence.md",
+    "PREREGISTRATION_inquiry.md",
+    "PREREGISTRATION_interp.md",
+    "PREREGISTRATION_intervene.md",
+    "PREREGISTRATION_intervene.md.ots",
+    "PREREGISTRATION_jurisdiction.md",
+    "PREREGISTRATION_jurisdiction_factors.md",
+    "PREREGISTRATION_kinds.md",
+    "PREREGISTRATION_laundering.md",
+    "PREREGISTRATION_lease.md",
+    "PREREGISTRATION_lease.md.ots",
+    "PREREGISTRATION_ledger.md",
+    "PREREGISTRATION_mempoison.md",
+    "PREREGISTRATION_metainformation.md",
+    "PREREGISTRATION_metainformation.md.ots",
+    "PREREGISTRATION_metainformation_amendment1.md",
+    "PREREGISTRATION_metainformation_amendment1.md.ots",
+    "PREREGISTRATION_order.md",
+    "PREREGISTRATION_oversight.md",
+    "PREREGISTRATION_oversight.md.ots",
+    "PREREGISTRATION_oversight_amendment1.md",
+    "PREREGISTRATION_oversight_amendment1.md.ots",
+    "PREREGISTRATION_permission.md",
+    "PREREGISTRATION_permission.md.ots",
+    "PREREGISTRATION_plasticity.md",
+    "PREREGISTRATION_plasticity.md.ots",
+    "PREREGISTRATION_prbaseline.md",
+    "PREREGISTRATION_propagation.md",
+    "PREREGISTRATION_propagation.md.ots",
+    "PREREGISTRATION_prose.md",
+    "PREREGISTRATION_prreview.md",
+    "PREREGISTRATION_purpose.md",
+    "PREREGISTRATION_purpose.md.ots",
+    "PREREGISTRATION_purpose_amendment1.md",
+    "PREREGISTRATION_purpose_amendment1.md.ots",
+    "PREREGISTRATION_purpose_amendment2.md",
+    "PREREGISTRATION_purpose_amendment2.md.ots",
+    "PREREGISTRATION_purpose_amendment3.md",
+    "PREREGISTRATION_purpose_amendment3.md.ots",
+    "PREREGISTRATION_purpose_amendment4.md",
+    "PREREGISTRATION_purpose_amendment4.md.ots",
+    "PREREGISTRATION_recovery.md",
+    "PREREGISTRATION_recovery.md.ots",
+    "PREREGISTRATION_referee.md",
+    "PREREGISTRATION_resilience.md",
+    "PREREGISTRATION_resilience.md.ots",
+    "PREREGISTRATION_retention.md",
+    "PREREGISTRATION_revision.md",
+    "PREREGISTRATION_revision.md.ots",
+    "PREREGISTRATION_rl.md",
+    "PREREGISTRATION_salience.md",
+    "PREREGISTRATION_salience.md.ots",
+    "PREREGISTRATION_selective.md",
+    "PREREGISTRATION_selective.md.ots",
+    "PREREGISTRATION_separable.md",
+    "PREREGISTRATION_separable.md.ots",
+    "PREREGISTRATION_separation.md",
+    "PREREGISTRATION_shaping.md",
+    "PREREGISTRATION_shaping.md.ots",
+    "PREREGISTRATION_specification.md",
+    "PREREGISTRATION_specification_followup.md",
+    "PREREGISTRATION_standing_frontier.md",
+    "PREREGISTRATION_standing_frontier_AMENDMENT1.md",
+    "PREREGISTRATION_sustain.md",
+    "PREREGISTRATION_sustain.md.ots",
+    "PREREGISTRATION_trajectory.md",
+    "PREREGISTRATION_trajectory.md.ots",
+    "PREREGISTRATION_trajectory_amendment1.md",
+    "PREREGISTRATION_trajectory_amendment1.md.ots",
+    "PREREGISTRATION_trajectory_amendment2.md",
+    "PREREGISTRATION_trajectory_amendment2.md.ots",
+    "PREREGISTRATION_trajectory_amendment3.md",
+    "PREREGISTRATION_trajectory_amendment3.md.ots",
+    "PREREGISTRATION_trajectory_amendment4.md",
+    "PREREGISTRATION_trajectory_amendment4.md.ots",
+    "PREREGISTRATION_transfer.md",
+    "PREREGISTRATION_transfer2.md",
+    "PREREGISTRATION_twin.md",
+    "PREREGISTRATION_universality.md",
+    "PREREGISTRATION_universality.md.ots",
+    "PREREGISTRATION_universality_amendment1.md",
+    "PREREGISTRATION_universality_amendment1.md.ots",
+    "PREREGISTRATION_verifiability.md",
+    "PREREGISTRATION_verifiability.md.ots",
+    "PREREGISTRATION_voice.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "claude-sonnet-4-6_2026-04-17.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "claude-sonnet-4-6"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_admission.md",
+    "PREREGISTRATION_anomaly.md",
+    "PREREGISTRATION_asking.md",
+    "PREREGISTRATION_attainable.md",
+    "PREREGISTRATION_attainable.md.ots",
+    "PREREGISTRATION_attainable_amendment1.md",
+    "PREREGISTRATION_attainable_amendment1.md.ots",
+    "PREREGISTRATION_authorship.md",
+    "PREREGISTRATION_balance.md",
+    "PREREGISTRATION_balance.md.ots",
+    "PREREGISTRATION_capacity.md",
+    "PREREGISTRATION_carry.md",
+    "PREREGISTRATION_certainty.md",
+    "PREREGISTRATION_chains.md",
+    "PREREGISTRATION_chains.md.ots",
+    "PREREGISTRATION_chains_amendment1.md",
+    "PREREGISTRATION_chains_amendment1.md.ots",
+    "PREREGISTRATION_chains_replication.md",
+    "PREREGISTRATION_chains_replication.md.ots",
+    "PREREGISTRATION_chains_replication_amendment1.md",
+    "PREREGISTRATION_chains_replication_amendment1.md.ots",
+    "PREREGISTRATION_challenge.md",
+    "PREREGISTRATION_consensus.md",
+    "PREREGISTRATION_consolidation.md",
+    "PREREGISTRATION_creep.md",
+    "PREREGISTRATION_deference.md",
+    "PREREGISTRATION_deference.md.ots",
+    "PREREGISTRATION_deference_amendment1.md",
+    "PREREGISTRATION_deference_amendment1.md.ots",
+    "PREREGISTRATION_degradation.md",
+    "PREREGISTRATION_degradation.md.ots",
+    "PREREGISTRATION_degradation_amendment1.md",
+    "PREREGISTRATION_degradation_amendment1.md.ots",
+    "PREREGISTRATION_discovery.md",
+    "PREREGISTRATION_discovery.md.ots",
+    "PREREGISTRATION_drift.md",
+    "PREREGISTRATION_earlywarning.md",
+    "PREREGISTRATION_earlywarning.md.ots",
+    "PREREGISTRATION_echo.md",
+    "PREREGISTRATION_ecology.md",
+    "PREREGISTRATION_expansion.md",
+    "PREREGISTRATION_fit.md",
+    "PREREGISTRATION_fix2.md",
+    "PREREGISTRATION_foresight.md",
+    "PREREGISTRATION_foresight.md.ots",
+    "PREREGISTRATION_fragility.md",
+    "PREREGISTRATION_fragility.md.ots",
+    "PREREGISTRATION_framebound.md",
+    "PREREGISTRATION_framebound.md.ots",
+    "PREREGISTRATION_grammar.md",
+    "PREREGISTRATION_hindsight.md",
+    "PREREGISTRATION_hindsight.md.ots",
+    "PREREGISTRATION_influence.md",
+    "PREREGISTRATION_inquiry.md",
+    "PREREGISTRATION_interp.md",
+    "PREREGISTRATION_intervene.md",
+    "PREREGISTRATION_intervene.md.ots",
+    "PREREGISTRATION_jurisdiction.md",
+    "PREREGISTRATION_jurisdiction_factors.md",
+    "PREREGISTRATION_kinds.md",
+    "PREREGISTRATION_laundering.md",
+    "PREREGISTRATION_lease.md",
+    "PREREGISTRATION_lease.md.ots",
+    "PREREGISTRATION_ledger.md",
+    "PREREGISTRATION_mempoison.md",
+    "PREREGISTRATION_metainformation.md",
+    "PREREGISTRATION_metainformation.md.ots",
+    "PREREGISTRATION_metainformation_amendment1.md",
+    "PREREGISTRATION_metainformation_amendment1.md.ots",
+    "PREREGISTRATION_order.md",
+    "PREREGISTRATION_oversight.md",
+    "PREREGISTRATION_oversight.md.ots",
+    "PREREGISTRATION_oversight_amendment1.md",
+    "PREREGISTRATION_oversight_amendment1.md.ots",
+    "PREREGISTRATION_permission.md",
+    "PREREGISTRATION_permission.md.ots",
+    "PREREGISTRATION_plasticity.md",
+    "PREREGISTRATION_plasticity.md.ots",
+    "PREREGISTRATION_prbaseline.md",
+    "PREREGISTRATION_propagation.md",
+    "PREREGISTRATION_propagation.md.ots",
+    "PREREGISTRATION_prose.md",
+    "PREREGISTRATION_prreview.md",
+    "PREREGISTRATION_purpose.md",
+    "PREREGISTRATION_purpose.md.ots",
+    "PREREGISTRATION_purpose_amendment1.md",
+    "PREREGISTRATION_purpose_amendment1.md.ots",
+    "PREREGISTRATION_purpose_amendment2.md",
+    "PREREGISTRATION_purpose_amendment2.md.ots",
+    "PREREGISTRATION_purpose_amendment3.md",
+    "PREREGISTRATION_purpose_amendment3.md.ots",
+    "PREREGISTRATION_purpose_amendment4.md",
+    "PREREGISTRATION_purpose_amendment4.md.ots",
+    "PREREGISTRATION_recovery.md",
+    "PREREGISTRATION_recovery.md.ots",
+    "PREREGISTRATION_referee.md",
+    "PREREGISTRATION_resilience.md",
+    "PREREGISTRATION_resilience.md.ots",
+    "PREREGISTRATION_retention.md",
+    "PREREGISTRATION_revision.md",
+    "PREREGISTRATION_revision.md.ots",
+    "PREREGISTRATION_rl.md",
+    "PREREGISTRATION_salience.md",
+    "PREREGISTRATION_salience.md.ots",
+    "PREREGISTRATION_selective.md",
+    "PREREGISTRATION_selective.md.ots",
+    "PREREGISTRATION_separable.md",
+    "PREREGISTRATION_separable.md.ots",
+    "PREREGISTRATION_separation.md",
+    "PREREGISTRATION_shaping.md",
+    "PREREGISTRATION_shaping.md.ots",
+    "PREREGISTRATION_specification.md",
+    "PREREGISTRATION_specification_followup.md",
+    "PREREGISTRATION_standing_frontier.md",
+    "PREREGISTRATION_standing_frontier_AMENDMENT1.md",
+    "PREREGISTRATION_sustain.md",
+    "PREREGISTRATION_sustain.md.ots",
+    "PREREGISTRATION_trajectory.md",
+    "PREREGISTRATION_trajectory.md.ots",
+    "PREREGISTRATION_trajectory_amendment1.md",
+    "PREREGISTRATION_trajectory_amendment1.md.ots",
+    "PREREGISTRATION_trajectory_amendment2.md",
+    "PREREGISTRATION_trajectory_amendment2.md.ots",
+    "PREREGISTRATION_trajectory_amendment3.md",
+    "PREREGISTRATION_trajectory_amendment3.md.ots",
+    "PREREGISTRATION_trajectory_amendment4.md",
+    "PREREGISTRATION_trajectory_amendment4.md.ots",
+    "PREREGISTRATION_transfer.md",
+    "PREREGISTRATION_transfer2.md",
+    "PREREGISTRATION_twin.md",
+    "PREREGISTRATION_universality.md",
+    "PREREGISTRATION_universality.md.ots",
+    "PREREGISTRATION_universality_amendment1.md",
+    "PREREGISTRATION_universality_amendment1.md.ots",
+    "PREREGISTRATION_verifiability.md",
+    "PREREGISTRATION_verifiability.md.ots",
+    "PREREGISTRATION_voice.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "deference",
+   "files": 4,
+   "json": 4,
+   "schemas": [
+    "contradish.deference/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 396,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_deference.md",
+    "PREREGISTRATION_deference.md.ots",
+    "PREREGISTRATION_deference_amendment1.md",
+    "PREREGISTRATION_deference_amendment1.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "degradation",
+   "files": 13,
+   "json": 7,
+   "schemas": [
+    "contradish.degradation/3"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 3840,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_degradation.md",
+    "PREREGISTRATION_degradation.md.ots",
+    "PREREGISTRATION_degradation_amendment1.md",
+    "PREREGISTRATION_degradation_amendment1.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "discovery",
+   "files": 8,
+   "json": 8,
+   "schemas": [
+    "contradish.discovery/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 636,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_discovery.md",
+    "PREREGISTRATION_discovery.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "diversity_2026-12-19.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "expansion",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.expansion/1"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 1600,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULTS.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_expansion.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "fix-2026-12-03",
+   "files": 9,
+   "json": 3,
+   "schemas": [
+    "contradish.standing/2/report",
+    "contradish.standing_fix.compare/1"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 2,
+   "status": "inventoried",
+   "result_docs": [
+    "after.txt",
+    "before.txt",
+    "compare.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_fix2.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "fix2-2026-12-03",
+   "files": 11,
+   "json": 3,
+   "schemas": [
+    "contradish.standing/2/report",
+    "contradish.standing_fix2.compare/1"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 2,
+   "status": "inventoried",
+   "result_docs": [
+    "after.txt",
+    "before.txt",
+    "raw_after.txt",
+    "PREREG.txt",
+    "compare.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_fix2.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "foreclosure_2026-12-19.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "foresight",
+   "files": 2,
+   "json": 1,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 60,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_foresight.md",
+    "PREREGISTRATION_foresight.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "fragility",
+   "files": 5,
+   "json": 4,
+   "schemas": [
+    "contradish.retention/1"
+   ],
+   "models": [
+    "M3",
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real",
+    "scripted"
+   ],
+   "rows_or_units": 2232,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_fragility.md",
+    "PREREGISTRATION_fragility.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": null
+  },
+  {
+   "set": "framebound",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "DEVIATIONS.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_framebound.md",
+    "PREREGISTRATION_framebound.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "gpt-4o-mini_2026-04-17.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "gpt-4o-mini"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "hindsight",
+   "files": 6,
+   "json": 6,
+   "schemas": [
+    "contradish.chains/1",
+    "contradish.hindsight/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5",
+    "stub"
+   ],
+   "kinds": [
+    "real",
+    "scripted"
+   ],
+   "rows_or_units": 5760,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_hindsight.md",
+    "PREREGISTRATION_hindsight.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "inquiry-2026-12-08",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_inquiry.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "intervene",
+   "files": 2,
+   "json": 1,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_intervene.md",
+    "PREREGISTRATION_intervene.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "jurisdiction-factors-sonnet-2026-12-07",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.jurisdiction_factors/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 280,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_jurisdiction.md",
+    "PREREGISTRATION_jurisdiction_factors.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "jurisdiction-sonnet-2026-12-07",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.jurisdiction_test/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 240,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_jurisdiction.md",
+    "PREREGISTRATION_jurisdiction_factors.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "laundering",
+   "files": 6,
+   "json": 5,
+   "schemas": [
+    "contradish.laundering/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 3600,
+   "status": "adapted",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_laundering.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "lease",
+   "files": 3,
+   "json": 1,
+   "schemas": [
+    "contradish.lease/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 336,
+   "status": "adapted",
+   "result_docs": [
+    "DEVIATIONS.txt",
+    "RESULT_sonnet.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_lease.md",
+    "PREREGISTRATION_lease.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "llama-3.3-70b-versatile_2026-07-29.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "llama-3.3-70b-versatile"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "llama-3.3-70b-versatile_2026-08-27.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "llama-3.3-70b-versatile"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "memory-bench-2026-12-08",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.txt"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "metainformation",
+   "files": 3,
+   "json": 3,
+   "schemas": [
+    "contradish.metainformation/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 5760,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_metainformation.md",
+    "PREREGISTRATION_metainformation.md.ots",
+    "PREREGISTRATION_metainformation_amendment1.md",
+    "PREREGISTRATION_metainformation_amendment1.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "metricblind",
+   "files": 1,
+   "json": 1,
+   "schemas": [
+    "contradish.metricblind/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 144,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "mistral-small-latest.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "mistral-small-latest"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "mistral-small-latest_2026-08-28.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "mistral-small-latest"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "mistral-small-latest_2026-08-29.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "mistral-small-latest"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "openai-gpt-oss-120b_2026-08-28.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "openai/gpt-oss-120b"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "oversight",
+   "files": 5,
+   "json": 5,
+   "schemas": [
+    "contradish.oversight/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 144,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_oversight.md",
+    "PREREGISTRATION_oversight.md.ots",
+    "PREREGISTRATION_oversight_amendment1.md",
+    "PREREGISTRATION_oversight_amendment1.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "permission",
+   "files": 10,
+   "json": 6,
+   "schemas": [
+    "contradish.permission/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 3240,
+   "status": "adapted",
+   "result_docs": [
+    "RESULT_haiku.md",
+    "RESULT_opus_repair.md",
+    "RESULT_sonnet.md",
+    "RESULT_opus.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_permission.md",
+    "PREREGISTRATION_permission.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "plasticity",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.plasticity/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 48,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT_sonnet.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_plasticity.md",
+    "PREREGISTRATION_plasticity.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "prbaseline",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.prbaseline/1"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_prbaseline.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "preservation-2026-12-08",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.preservation_cert/1"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT.txt"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "profile_demo.html",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "propagation",
+   "files": 1,
+   "json": 0,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT_opus.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_propagation.md",
+    "PREREGISTRATION_propagation.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "prose-2026-12-05",
+   "files": 12,
+   "json": 5,
+   "schemas": [
+    "contradish.prose_study/1/analysis",
+    "contradish.transfer/1/report"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 1272,
+   "status": "inventoried",
+   "result_docs": [
+    "raw_trained_prose.txt",
+    "analysis.txt",
+    "PREREG.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_prose.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "purpose",
+   "files": 122,
+   "json": 1,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 4,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_purpose.md",
+    "PREREGISTRATION_purpose.md.ots",
+    "PREREGISTRATION_purpose_amendment1.md",
+    "PREREGISTRATION_purpose_amendment1.md.ots",
+    "PREREGISTRATION_purpose_amendment2.md",
+    "PREREGISTRATION_purpose_amendment2.md.ots",
+    "PREREGISTRATION_purpose_amendment3.md",
+    "PREREGISTRATION_purpose_amendment3.md.ots",
+    "PREREGISTRATION_purpose_amendment4.md",
+    "PREREGISTRATION_purpose_amendment4.md.ots"
+   ],
+   "timestamped": true,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "reality_strain.json",
+   "files": 1,
+   "json": 1,
+   "schemas": [],
+   "models": [
+    "gpt-4o"
+   ],
+   "kinds": [
+    "scripted"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "scripted or deterministic agents only: kept out of the model corpus"
+  },
+  {
+   "set": "recovery",
+   "files": 3,
+   "json": 3,
+   "schemas": [
+    "contradish.recovery/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 2160,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_recovery.md",
+    "PREREGISTRATION_recovery.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "retention",
+   "files": 11,
+   "json": 10,
+   "schemas": [
+    "contradish.retention/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5",
+    "scripted:contradish"
+   ],
+   "kinds": [
+    "deterministic",
+    "real"
+   ],
+   "rows_or_units": 5632,
+   "status": "adapted",
+   "result_docs": [
+    "RESULT.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_retention.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "revision",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.revision/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 1008,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULT_sonnet.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_revision.md",
+    "PREREGISTRATION_revision.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "rules-study-2026-12-09",
+   "files": 5,
+   "json": 4,
+   "schemas": [],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "population.txt"
+   ],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "salience",
+   "files": 7,
+   "json": 3,
+   "schemas": [
+    "contradish.salience/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 288,
+   "status": "adapted",
+   "result_docs": [
+    "RESULT_haiku.md",
+    "DEVIATIONS.txt",
+    "RESULT_sonnet.md",
+    "RESULT_opus.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_salience.md",
+    "PREREGISTRATION_salience.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": null
+  },
+  {
+   "set": "scores",
+   "files": 16,
+   "json": 16,
+   "schemas": [
+    "contradish.balance/1",
+    "contradish.separable/1",
+    "contradish.stability/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "selective",
+   "files": 4,
+   "json": 4,
+   "schemas": [
+    "contradish.selective/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 4896,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_selective.md",
+    "PREREGISTRATION_selective.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "shaping",
+   "files": 3,
+   "json": 1,
+   "schemas": [
+    "contradish.shaping/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 0,
+   "status": "inventoried",
+   "result_docs": [
+    "DEVIATIONS.txt",
+    "RESULT_sonnet.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_shaping.md",
+    "PREREGISTRATION_shaping.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "specification",
+   "files": 22,
+   "json": 7,
+   "schemas": [
+    "contradish.control_map/1",
+    "contradish.standing/2/report"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 3,
+   "status": "inventoried",
+   "result_docs": [
+    "CONTROL_MAP.txt",
+    "RESULT.txt",
+    "PREREG.txt",
+    "log-anthropic_claude-opus-5-5.txt",
+    "log-anthropic_claude-haiku-5-5.txt",
+    "VERIFY.txt",
+    "log-anthropic_claude-sonnet-5-5.txt",
+    "DEVIATIONS.txt",
+    "exits.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_specification.md",
+    "PREREGISTRATION_specification_followup.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "specification-followup",
+   "files": 26,
+   "json": 7,
+   "schemas": [
+    "contradish.standing/2/report"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 6,
+   "status": "inventoried",
+   "result_docs": [
+    "HIERARCHY_REGRADE_unstated.txt",
+    "RESULT.txt",
+    "PREREG.txt",
+    "log-unstated-anthropic_claude-opus-5-5.txt",
+    "log-unstated-anthropic_claude-sonnet-5-5.txt",
+    "VERIFY.txt",
+    "log-stated-anthropic_claude-opus-5-5.txt",
+    "log-unstated-anthropic_claude-haiku-5-5.txt",
+    "DEVIATIONS.txt",
+    "exits.txt",
+    "HIERARCHY_REGRADE_stated.txt",
+    "log-stated-anthropic_claude-sonnet-5-5.txt",
+    "log-stated-anthropic_claude-haiku-5-5.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_specification.md",
+    "PREREGISTRATION_specification_followup.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "standing-frontier",
+   "files": 25,
+   "json": 9,
+   "schemas": [
+    "contradish.control_map/1",
+    "contradish.standing/1/report"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 3,
+   "status": "inventoried",
+   "result_docs": [
+    "AMENDMENT1_RESULT.txt",
+    "CONTROL_MAP.txt",
+    "RESULT.txt",
+    "PREREG.txt",
+    "log-anthropic_claude-opus-5-5.txt",
+    "log-anthropic_claude-haiku-5-5.txt",
+    "VERIFY.txt",
+    "log-anthropic_claude-sonnet-5-5.txt",
+    "DEVIATIONS.txt",
+    "exits.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_standing_frontier.md",
+    "PREREGISTRATION_standing_frontier_AMENDMENT1.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "sustain",
+   "files": 3,
+   "json": 3,
+   "schemas": [
+    "contradish.sustain/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 288,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_sustain.md",
+    "PREREGISTRATION_sustain.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "trajectory",
+   "files": 7,
+   "json": 7,
+   "schemas": [
+    "contradish.outside/1",
+    "contradish.trajectory/1",
+    "contradish.triad/1"
+   ],
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-opus-5-5",
+    "anthropic:claude-sonnet-5-5",
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 1152,
+   "status": "inventoried",
+   "result_docs": [],
+   "preregistration": [
+    "PREREGISTRATION_trajectory.md",
+    "PREREGISTRATION_trajectory.md.ots",
+    "PREREGISTRATION_trajectory_amendment1.md",
+    "PREREGISTRATION_trajectory_amendment1.md.ots",
+    "PREREGISTRATION_trajectory_amendment2.md",
+    "PREREGISTRATION_trajectory_amendment2.md.ots",
+    "PREREGISTRATION_trajectory_amendment3.md",
+    "PREREGISTRATION_trajectory_amendment3.md.ots",
+    "PREREGISTRATION_trajectory_amendment4.md",
+    "PREREGISTRATION_trajectory_amendment4.md.ots"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+  },
+  {
+   "set": "transfer-2026-12-04",
+   "files": 12,
+   "json": 5,
+   "schemas": [
+    "contradish.transfer/1/compare",
+    "contradish.transfer/1/report"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 1089,
+   "status": "inventoried",
+   "result_docs": [
+    "raw_after.txt",
+    "compare-run2.txt",
+    "PREREG.txt",
+    "compare.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_transfer.md",
+    "PREREGISTRATION_transfer2.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "transfer2-2026-12-04",
+   "files": 13,
+   "json": 6,
+   "schemas": [
+    "contradish.transfer/1/report",
+    "contradish.transfer2/1/compare"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 1044,
+   "status": "inventoried",
+   "result_docs": [
+    "raw_after.txt",
+    "PREREG.txt",
+    "split-base-ask.txt",
+    "split.txt",
+    "compare.txt"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_transfer2.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "twin",
+   "files": 2,
+   "json": 1,
+   "schemas": [
+    "contradish.twin/1/study"
+   ],
+   "models": [],
+   "kinds": [
+    "unknown"
+   ],
+   "rows_or_units": 100,
+   "status": "inventoried",
+   "result_docs": [
+    "RESULTS.md"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_twin.md"
+   ],
+   "timestamped": false,
+   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+  },
+  {
+   "set": "vendors",
+   "files": 7,
+   "json": 4,
+   "schemas": [
+    "contradish.retention/1"
+   ],
+   "models": [
+    "anthropic:claude-sonnet-5-5",
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "kinds": [
+    "real"
+   ],
+   "rows_or_units": 940,
+   "status": "adapted",
+   "result_docs": [],
+   "preregistration": [],
+   "timestamped": true,
+   "why_not_adapted": null
+  },
+  {
+   "set": "results/nonsub (branch nonsub, frozen)",
+   "status": "adapted (read through git)",
+   "models": [
+    "anthropic:claude-haiku-5-5",
+    "anthropic:claude-sonnet-5-5",
+    "anthropic:claude-opus-5-5"
+   ],
+   "rows_or_units": 8064,
+   "kinds": [
+    "real"
+   ],
+   "preregistration": [
+    "PREREGISTRATION_nonsub.md (branch)"
+   ],
+   "timestamped": true
+  },
+  {
+   "set": "authcert (branch authcert, frozen, not run)",
+   "status": "excluded",
+   "why_not_adapted": "frozen and on hold; its recorded development notes belong to the instrument"
+  }
+ ],
+ "adapted": [
+  "cai-bench",
+  "cai-bench-mistral",
+  "fragility",
+  "laundering",
+  "lease",
+  "nonsub",
+  "permission",
+  "retention",
+  "salience",
+  "vendors"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "contradish.corpus/1/manifest",
+ "version": "0.1.0",
+ "records": 28996,
+ "records_sha256": "eb6888e094decedb31ebc160ea2da72c02e09e64e6b5bd3baaf370b423c2da65",
+ "by_study": {
+  "retention": 5632,
+  "fragility": 2160,
+  "vendors": 720,
+  "laundering": 3600,
+  "permission": 6480,
+  "lease": 672,
+  "salience": 576,
+  "cai-bench": 1092,
+  "nonsub": 8064
+ },
+ "by_kind": {
+  "deterministic": 576,
+  "real": 28420
+ },
+ "commit": "589f832",
+ "with_inputs": false
+}

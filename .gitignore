@@ -40,3 +40,6 @@ Claude outputs/
 
 # the shift ledger: sealed shifts stay private until revealed (docs/SHIFTLEDGER.md)
 ledger/sealed/
+
+# the development corpus is rebuilt from results/ (python3 -m contradish.corpus build)
+corpus/build/

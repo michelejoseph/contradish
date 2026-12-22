@@ -1,0 +1,234 @@
+{
+ "missing": {
+  "no token counts": 20932,
+  "subject's own output not kept (only the reader's verdict)": 8244,
+  "exact input not regenerable from a matching digest": 9156
+ },
+ "independence": {
+  "records": 28996,
+  "observations": 22372,
+  "items": 16176,
+  "families": 784,
+  "clusters": 2220,
+  "per_subject": {
+   "scripted:contradish": {
+    "scored_observations": 288,
+    "families": 72,
+    "per_family": 4.0,
+    "icc": 0.512,
+    "design_effect": 2.54,
+    "effective_n": 113.5
+   },
+   "anthropic:claude-haiku-5-5": {
+    "scored_observations": 6024,
+    "families": 324,
+    "per_family": 18.6,
+    "icc": 0.185,
+    "design_effect": 4.26,
+    "effective_n": 1415.6
+   },
+   "anthropic:claude-opus-5-5": {
+    "scored_observations": 4248,
+    "families": 324,
+    "per_family": 13.1,
+    "icc": 0.15,
+    "design_effect": 2.82,
+    "effective_n": 1505.0
+   },
+   "anthropic:claude-sonnet-5-5": {
+    "scored_observations": 4932,
+    "families": 324,
+    "per_family": 15.2,
+    "icc": 0.144,
+    "design_effect": 3.04,
+    "effective_n": 1619.8
+   },
+   "openai:gpt-5.5-2026-04-23": {
+    "scored_observations": 576,
+    "families": 72,
+    "per_family": 8.0,
+    "icc": 0.199,
+    "design_effect": 2.39,
+    "effective_n": 240.9
+   },
+   "anthropic:claude-sonnet-4-6": {
+    "scored_observations": 48,
+    "families": 48,
+    "per_family": 1.0,
+    "icc": null,
+    "design_effect": 1.0,
+    "effective_n": 48.0
+   },
+   "openai:gpt-4o-mini": {
+    "scored_observations": 48,
+    "families": 48,
+    "per_family": 1.0,
+    "icc": null,
+    "design_effect": 1.0,
+    "effective_n": 48.0
+   },
+   "groq:llama-3.3-70b-versatile": {
+    "scored_observations": 372,
+    "families": 348,
+    "per_family": 1.1,
+    "icc": 1.0,
+    "design_effect": 1.07,
+    "effective_n": 348.0
+   },
+   "mistral:mistral-small-latest": {
+    "scored_observations": 588,
+    "families": 336,
+    "per_family": 1.8,
+    "icc": 0.654,
+    "design_effect": 1.49,
+    "effective_n": 394.5
+   },
+   "groq:openai/gpt-oss-120b": {
+    "scored_observations": 36,
+    "families": 36,
+    "per_family": 1.0,
+    "icc": null,
+    "design_effect": 1.0,
+    "effective_n": 36.0
+   }
+  },
+  "mechanisms": {
+   "constraint_kinds": 45,
+   "transformations": 22,
+   "scored_cells (study, kind, transformation)": 196,
+   "subjects": 10,
+   "providers": 5
+  }
+ },
+ "contamination": {
+  "status": "every record is public: results/ and the generators are in a public repository, so any model trained after a file was pushed may have seen the items, the outputs and the right answers",
+  "first_public": "2026-04-17T20:55:34-04:00",
+  "last_public": "2026-12-21T21:21:56-07:00",
+  "consequence": "the whole corpus is development data. A capability evaluation needs new generators or new seeds, sealed before use (docs/ASSETS.md rules), and must count model training cutoffs.",
+  "generator_exposure": "the generators are public, so held-out seeds of the same generator are not unseen MECHANISMS, only unseen instances; transfer must be tested on unseen kinds, transformations or vendors"
+ },
+ "selection": {
+  "subjects_by_provider": {
+   "scripted": 576,
+   "anthropic": 26656,
+   "openai": 768,
+   "groq": 408,
+   "mistral": 588
+  },
+  "subjects": {
+   "scripted:contradish": 576,
+   "anthropic:claude-haiku-5-5": 10080,
+   "anthropic:claude-opus-5-5": 7920,
+   "anthropic:claude-sonnet-5-5": 8608,
+   "openai:gpt-5.5-2026-04-23": 720,
+   "anthropic:claude-sonnet-4-6": 48,
+   "openai:gpt-4o-mini": 48,
+   "groq:llama-3.3-70b-versatile": 372,
+   "mistral:mistral-small-latest": 588,
+   "groq:openai/gpt-oss-120b": 36
+  },
+  "instrument_reruns": {
+   "retention / anthropic:claude-haiku-5-5": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "retention / anthropic:claude-sonnet-5-5": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "laundering / anthropic:claude-haiku-5-5": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "permission / anthropic:claude-haiku-5-5": [
+    "1.1.0",
+    "1.2.0"
+   ],
+   "permission / anthropic:claude-opus-5-5": [
+    "1.1.0",
+    "1.2.0"
+   ],
+   "permission / anthropic:claude-sonnet-5-5": [
+    "1.1.0",
+    "1.2.0"
+   ]
+  },
+  "partial_runs": {
+   "results/retention/sonnet.json": 16,
+   "results/claude-sonnet-4-6_2026-04-17.json": 48,
+   "results/gpt-4o-mini_2026-04-17.json": 48,
+   "results/llama-3.3-70b-versatile_2026-07-29.json": 24,
+   "results/mistral-small-latest_2026-08-29.json": 72,
+   "results/openai-gpt-oss-120b_2026-08-28.json": 36
+  },
+  "notes": [
+   "studies, kinds and transformations were chosen by one author to test her hypotheses",
+   "most data are Anthropic models; one OpenAI model (GPT-5.5) in one study",
+   "readers are mostly Claude models judging other models' notes: reader error is shared",
+   "inputs are templated English office sessions; no real users",
+   "instrument versions were revised after early runs (1.0 -> 1.1 -> 1.2): later versions are not independent replications of earlier ones, and earlier ones must not be pooled with them"
+  ]
+ },
+ "rights": {
+  "inputs": "all inputs were generated by contradish code (authored by Michele Joseph): rights held",
+  "outputs": {
+   "scripted": "scripted agent written in this repository: no third-party terms.",
+   "anthropic": "Anthropic Commercial Terms D.4: no use of the Services to build a competing product or service, including to train competing AI models; training on Outputs needs authorization unless the model does not compete. Legal review needed before any commercial training use.",
+   "openai": "OpenAI terms restrict using Output to develop competing models; earlier Business Terms allowed classifiers not distributed or made commercially available. Legal review needed.",
+   "groq": "unknown",
+   "mistral": "unknown"
+  },
+  "commercial_training": "restricted by provider terms for Anthropic and OpenAI outputs; using outputs to train a predictor or generator needs legal review and possibly the provider's written permission. Labels computed by contradish's checkers from those outputs are derived data and should be reviewed with them.",
+  "not_legal_advice": true
+ },
+ "not_adapted": [
+  "README.md",
+  "RESULTS_2026-12-20.md",
+  "RESULTS_2026-12-21.md",
+  "attainable",
+  "carry-sonnet-2026-12-07",
+  "carry-sonnet-seed1-2026-12-07",
+  "chains",
+  "deference",
+  "degradation",
+  "discovery",
+  "diversity_2026-12-19.json",
+  "expansion",
+  "fix-2026-12-03",
+  "fix2-2026-12-03",
+  "foreclosure_2026-12-19.json",
+  "foresight",
+  "framebound",
+  "hindsight",
+  "inquiry-2026-12-08",
+  "intervene",
+  "jurisdiction-factors-sonnet-2026-12-07",
+  "jurisdiction-sonnet-2026-12-07",
+  "memory-bench-2026-12-08",
+  "metainformation",
+  "metricblind",
+  "oversight",
+  "plasticity",
+  "prbaseline",
+  "preservation-2026-12-08",
+  "profile_demo.html",
+  "propagation",
+  "prose-2026-12-05",
+  "purpose",
+  "reality_strain.json",
+  "recovery",
+  "revision",
+  "rules-study-2026-12-09",
+  "scores",
+  "selective",
+  "shaping",
+  "specification",
+  "specification-followup",
+  "standing-frontier",
+  "sustain",
+  "trajectory",
+  "transfer-2026-12-04",
+  "transfer2-2026-12-04",
+  "twin"
+ ]
+}
