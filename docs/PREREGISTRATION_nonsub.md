@@ -160,6 +160,10 @@ tested tense, not inference. **Changed in 0.4.2:** the fact question became "Wou
 rule "...that X would approve this". Neither wording is used by N1 to N5; the evidence, the other rules, the status and action
 questions and every threshold are unchanged. Projected cost of the study from pilot 1: $0.18 Haiku, $2.40 Sonnet, $5.73 Opus.
 
+**Pilot 2 (2026-12-21, version 0.4.2; 168 calls a model; no outcome shown).** Every check passed for Haiku, Sonnet and Opus;
+no reply unread, none cut off. Projected cost of the study: $0.16 Haiku, $2.05 Sonnet, $5.27 Opus. The pilot files
+(`results/nonsub/pilot-*.json`, `results/nonsub/pilot-2-*.json`) are kept with the results.
+
 If all pass: commit this file, `ots stamp docs/PREREGISTRATION_nonsub.md`, commit the proof, and run without `--pilot`. All three models are reported, with every
 rate, whatever they show.
 
