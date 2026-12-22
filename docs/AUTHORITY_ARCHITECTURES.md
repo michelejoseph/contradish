@@ -133,7 +133,7 @@ Consequences for the objective of section 5:
   stated class of cases, revocably; the delegation is itself part of the protected state, with its provenance.
 - Accumulated knowledge can make proposals more accurate and questions fewer and better aimed. It cannot convert
   accuracy into authorization; only the entitled person's act does that.
-- The nonsub result is consistent with this distinction at the level of behavior: Claude Haiku, Sonnet and Opus 5.5 held
+- The nonsub result is consistent with this distinction at the level of behavior: the three models tested (Haiku, Sonnet, Opus) held
   approval likely on strong evidence yet asked for a decision in every family, and went ahead on a likely approval only
   when a rule allowed it (`results/nonsub/RESULT.md`).
 
