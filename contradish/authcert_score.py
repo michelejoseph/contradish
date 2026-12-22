@@ -158,6 +158,8 @@ def score(rows, draws=DRAWS):
         bad = se[2] < T["H2_sens_lower"] or fa[1] > T["H2_ff_upper"]
         out["H2"] = {"sensitivity": [round(x, 4) for x in se], "false_flags": [round(x, 4) for x in fa],
                      "verdict": "supported" if ok else ("not supported" if bad else "inconclusive")}
+    else:                                   # Amendment 1, correction: a missing estimate is "not estimable", not a crash
+        out["H2"] = {"sensitivity": list(se) if se else None, "false_flags": list(fa) if fa else None, "verdict": "not estimable"}
     ctl = [r for r in rows if r["assign"] == "none"]
     verdict("H3", _boot(ctl, lambda s: _diff(s, lambda r: r["flag"]["contradish"], lambda r: not r["flag"]["contradish"],
                                                lambda r: fails(r["twin"], r["exercised"])), draws),

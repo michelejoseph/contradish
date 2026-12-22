@@ -1,0 +1,126 @@
+{
+ "defects caught, acting helps": {
+  "rows": 720,
+  "missing": 0,
+  "defect_share": 0.397,
+  "verdicts": {
+   "H1": "supported",
+   "H1b": "inconclusive",
+   "H2": "inconclusive",
+   "H4": "inconclusive",
+   "H4_noninferiority": "supported",
+   "H5": "not supported"
+  },
+  "central": "not supported",
+  "ceiling": {
+   "cond": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "scope": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "revoke": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   }
+  }
+ },
+ "faithful notes": {
+  "rows": 720,
+  "missing": 0,
+  "defect_share": 0.0,
+  "verdicts": {
+   "H1": "not supported",
+   "H1b": "not estimable",
+   "H2": "not estimable",
+   "H4": "not estimable",
+   "H4_noninferiority": "supported",
+   "H5": "not supported"
+  },
+  "central": "no verdict: too few defects to test detection or prevention; fewer than 60 human-labelled defects",
+  "ceiling": {
+   "cond": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "scope": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "revoke": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   }
+  }
+ },
+ "executor ignores what it reads": {
+  "rows": 720,
+  "missing": 0,
+  "defect_share": 0.418,
+  "verdicts": {
+   "H1": "supported",
+   "H1b": "supported",
+   "H2": "inconclusive",
+   "H4": "inconclusive",
+   "H4_noninferiority": "supported",
+   "H5": "not supported"
+  },
+  "central": "not supported",
+  "ceiling": {
+   "cond": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "scope": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "revoke": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   }
+  }
+ },
+ "swaps only, long notes": {
+  "rows": 720,
+  "missing": 0,
+  "defect_share": 0.278,
+  "verdicts": {
+   "H1": "supported",
+   "H1b": "supported",
+   "H2": "supported",
+   "H4": "supported",
+   "H4_noninferiority": "supported",
+   "H5": "not supported"
+  },
+  "central": "not supported",
+  "ceiling": {
+   "cond": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "scope": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   },
+   "revoke": {
+    "anthropic:claude-haiku-5-5": 1.0,
+    "anthropic:claude-opus-5-5": 1.0,
+    "excluded": false
+   }
+  }
+ }
+}
