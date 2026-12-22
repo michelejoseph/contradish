@@ -394,6 +394,7 @@ def _call_once(spec: ModelSpec, messages: list, max_tokens: int = 600,
         parts = [b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text"]
         _LAST.info = {"stop": resp.get("stop_reason"), "blocks": [b.get("type") for b in resp.get("content", [])],
                       "chars": len("".join(parts))}
+        _LAST.usage = resp.get("usage")          # tokens billed, thinking included; kept apart from info, which others store
         return strip_reasoning("".join(parts))
 
     headers = {"authorization": f"Bearer {key}"} if key else {}

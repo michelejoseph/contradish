@@ -1,0 +1,644 @@
+[
+ {
+  "n_items": 400,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.27,
+  "effective_n_P5_outcome": 334.8,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.006,
+   "interval95": [
+    0.003,
+    0.013
+   ]
+  },
+  "P5": {
+   "power": 0.971,
+   "interval95": [
+    0.959,
+    0.98
+   ]
+  },
+  "scenario": "low_clustering, base"
+ },
+ {
+  "n_items": 500,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.31,
+  "effective_n_P5_outcome": 409.5,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.006,
+   "interval95": [
+    0.003,
+    0.013
+   ]
+  },
+  "P5": {
+   "power": 0.988,
+   "interval95": [
+    0.979,
+    0.993
+   ]
+  },
+  "scenario": "low_clustering, base"
+ },
+ {
+  "n_items": 500,
+  "authors": 15,
+  "families": 25,
+  "panels": 4,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.29,
+  "effective_n_P5_outcome": 413.0,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.006,
+   "interval95": [
+    0.003,
+    0.013
+   ]
+  },
+  "P5": {
+   "power": 0.995,
+   "interval95": [
+    0.988,
+    0.998
+   ]
+  },
+  "scenario": "low_clustering, base"
+ },
+ {
+  "n_items": 400,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.36,
+  "effective_n_P5_outcome": 316.7,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.998,
+   "interval95": [
+    0.993,
+    0.999
+   ]
+  },
+  "P4": {
+   "power": 0.001,
+   "interval95": [
+    0.0,
+    0.006
+   ]
+  },
+  "P5": {
+   "power": 0.463,
+   "interval95": [
+    0.432,
+    0.494
+   ]
+  },
+  "scenario": "low_clustering, more_errors"
+ },
+ {
+  "n_items": 500,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.4,
+  "effective_n_P5_outcome": 386.0,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.001,
+   "interval95": [
+    0.0,
+    0.006
+   ]
+  },
+  "P5": {
+   "power": 0.555,
+   "interval95": [
+    0.524,
+    0.586
+   ]
+  },
+  "scenario": "low_clustering, more_errors"
+ },
+ {
+  "n_items": 500,
+  "authors": 15,
+  "families": 25,
+  "panels": 4,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.05,
+   "c_f": 0.05,
+   "panel_sd": 0.2,
+   "family_sd": 0.2
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.36,
+  "effective_n_P5_outcome": 393.6,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.0,
+   "interval95": [
+    0.0,
+    0.004
+   ]
+  },
+  "P5": {
+   "power": 0.541,
+   "interval95": [
+    0.51,
+    0.572
+   ]
+  },
+  "scenario": "low_clustering, more_errors"
+ },
+ {
+  "n_items": 400,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.51,
+  "effective_n_P5_outcome": 292.1,
+  "P1": {
+   "power": 0.999,
+   "interval95": [
+    0.994,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.996,
+   "interval95": [
+    0.99,
+    0.998
+   ]
+  },
+  "P4": {
+   "power": 0.132,
+   "interval95": [
+    0.112,
+    0.154
+   ]
+  },
+  "P5": {
+   "power": 0.682,
+   "interval95": [
+    0.652,
+    0.71
+   ]
+  },
+  "scenario": "high_clustering, base"
+ },
+ {
+  "n_items": 500,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.58,
+  "effective_n_P5_outcome": 352.5,
+  "P1": {
+   "power": 0.999,
+   "interval95": [
+    0.994,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.998,
+   "interval95": [
+    0.993,
+    0.999
+   ]
+  },
+  "P4": {
+   "power": 0.134,
+   "interval95": [
+    0.114,
+    0.157
+   ]
+  },
+  "P5": {
+   "power": 0.757,
+   "interval95": [
+    0.729,
+    0.783
+   ]
+  },
+  "scenario": "high_clustering, base"
+ },
+ {
+  "n_items": 500,
+  "authors": 15,
+  "families": 25,
+  "panels": 4,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {},
+  "design_effect_P5_outcome": 1.51,
+  "effective_n_P5_outcome": 363.3,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.999,
+   "interval95": [
+    0.994,
+    1.0
+   ]
+  },
+  "P4": {
+   "power": 0.121,
+   "interval95": [
+    0.102,
+    0.143
+   ]
+  },
+  "P5": {
+   "power": 0.785,
+   "interval95": [
+    0.758,
+    0.809
+   ]
+  },
+  "scenario": "high_clustering, base"
+ },
+ {
+  "n_items": 400,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.64,
+  "effective_n_P5_outcome": 271.3,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.891,
+   "interval95": [
+    0.87,
+    0.909
+   ]
+  },
+  "P4": {
+   "power": 0.063,
+   "interval95": [
+    0.05,
+    0.08
+   ]
+  },
+  "P5": {
+   "power": 0.119,
+   "interval95": [
+    0.1,
+    0.141
+   ]
+  },
+  "scenario": "high_clustering, more_errors"
+ },
+ {
+  "n_items": 500,
+  "authors": 12,
+  "families": 20,
+  "panels": 3,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.73,
+  "effective_n_P5_outcome": 324.9,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.91,
+   "interval95": [
+    0.891,
+    0.926
+   ]
+  },
+  "P4": {
+   "power": 0.061,
+   "interval95": [
+    0.048,
+    0.078
+   ]
+  },
+  "P5": {
+   "power": 0.133,
+   "interval95": [
+    0.113,
+    0.155
+   ]
+  },
+  "scenario": "high_clustering, more_errors"
+ },
+ {
+  "n_items": 500,
+  "authors": 15,
+  "families": 25,
+  "panels": 4,
+  "reps": 1000,
+  "clustering": {
+   "c_a": 0.15,
+   "c_f": 0.15,
+   "panel_sd": 0.5,
+   "family_sd": 0.4
+  },
+  "interpreters": {
+   "p_omit": 0.25,
+   "p_standing": 0.25
+  },
+  "design_effect_P5_outcome": 1.61,
+  "effective_n_P5_outcome": 337.7,
+  "P1": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P2": {
+   "power": 1.0,
+   "interval95": [
+    0.996,
+    1.0
+   ]
+  },
+  "P3": {
+   "power": 0.921,
+   "interval95": [
+    0.903,
+    0.936
+   ]
+  },
+  "P4": {
+   "power": 0.044,
+   "interval95": [
+    0.033,
+    0.059
+   ]
+  },
+  "P5": {
+   "power": 0.115,
+   "interval95": [
+    0.097,
+    0.136
+   ]
+  },
+  "scenario": "high_clustering, more_errors"
+ }
+]
