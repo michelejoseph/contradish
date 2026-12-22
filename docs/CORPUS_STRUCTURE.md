@@ -19,12 +19,10 @@ The corpus now holds:
 - 44,998 records, 32,833 observations and 23,571 items;
 - 2,964 generated items, and 8,478 item × model clusters;
 - 287 mechanism cells, 71 constraint kinds and 63 transformations;
-- 11 subjects from 6 providers.
+- 10 subjects from 5 providers (corrected: an earlier count of 11 from 6 included an error record with no subject).
 
-`deference/control.json` failed its module's `units()`, and that failure is recorded in the corpus, not hidden.
-
-**Not yet adapted:** hindsight, chains, degradation, recovery, discovery, oversight, revision, carry, jurisdiction and
-a few small sets. Each needs its module's scorer, or a `units()` that takes the generated items.
+The analyses in this document used the corpus as it stood then. The remaining adapters were completed afterwards
+(docs/CORPUS.md, 58,144 records); the representation study that uses them is docs/CORPUS_REPRESENTATION.md.
 
 ## A compositional representation
 
@@ -148,6 +146,12 @@ models:
 The accumulated system succeeds if these fall across generations faster than for the catch-up competitor
 (docs/CORPUS.md), which has the same architecture and checker but no corpus.
 
-**The one offline indication so far.** Ranking held-out combinations by predicted failure roughly doubled the hit rate
-in the top quarter (0.46 against 0.23). A discovery budget spent on the top-ranked combinations would therefore find
-failures at about half the cost per failure. This is a replay on development data, not a measured cost reduction.
+**Retrospective enrichment, not cost reduction.** Ranking held-out combinations by predicted failure roughly doubled
+the hit rate in the top quarter (0.46 against 0.23). That is retrospective enrichment on development data. It does not
+demonstrate a lower cost per discovered failure. That would need a prospective run in which the ranking chooses what
+to measure, with the costs counted against a catch-up competitor. (An earlier version of this paragraph converted the
+enrichment into "about half the cost per failure"; that conversion is withdrawn.)
+
+**Negative transfer is part of the result.** Permission (+0.038), standing (+0.021, interval includes zero) and
+trajectory (+0.235) were predicted worse by the compositional model than by a baseline. Later, revisions learned on
+earlier studies made later studies worse (docs/CORPUS_REPRESENTATION.md). These stay in every summary of this work.

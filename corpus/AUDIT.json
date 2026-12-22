@@ -1,17 +1,16 @@
 {
  "missing": {
-  "no token counts": 36934,
-  "subject's own output not kept (only the reader's verdict)": 19890,
-  "exact input not regenerable from a matching digest": 25158,
-  "no sample index": 4357,
-  "no ground truth": 1
+  "no token counts": 50080,
+  "subject's own output not kept (only the reader's verdict)": 32373,
+  "exact input not regenerable from a matching digest": 38304,
+  "no sample index": 5019
  },
  "independence": {
-  "records": 44998,
-  "observations": 32833,
-  "items": 23571,
-  "families": 2964,
-  "clusters": 8478,
+  "records": 58144,
+  "observations": 45979,
+  "items": 28454,
+  "families": 4078,
+  "clusters": 10134,
   "per_subject": {
    "scripted:contradish": {
     "scored_observations": 288,
@@ -22,28 +21,28 @@
     "effective_n": 113.5
    },
    "anthropic:claude-haiku-5-5": {
-    "scored_observations": 7588,
-    "families": 383,
-    "per_family": 19.8,
-    "icc": 0.216,
-    "design_effect": 5.07,
-    "effective_n": 1496.5
+    "scored_observations": 10613,
+    "families": 726,
+    "per_family": 14.6,
+    "icc": 0.269,
+    "design_effect": 4.66,
+    "effective_n": 2276.6
    },
    "anthropic:claude-opus-5-5": {
-    "scored_observations": 5812,
-    "families": 383,
-    "per_family": 15.2,
-    "icc": 0.185,
-    "design_effect": 3.62,
-    "effective_n": 1606.3
+    "scored_observations": 8268,
+    "families": 630,
+    "per_family": 13.1,
+    "icc": 0.178,
+    "design_effect": 3.16,
+    "effective_n": 2617.5
    },
    "anthropic:claude-sonnet-5-5": {
-    "scored_observations": 6496,
-    "families": 383,
-    "per_family": 17.0,
-    "icc": 0.215,
-    "design_effect": 4.44,
-    "effective_n": 1463.7
+    "scored_observations": 10754,
+    "families": 1378,
+    "per_family": 7.8,
+    "icc": 0.193,
+    "design_effect": 2.31,
+    "effective_n": 4648.6
    },
    "openai:gpt-5.5-2026-04-23": {
     "scored_observations": 688,
@@ -95,11 +94,11 @@
    }
   },
   "mechanisms": {
-   "constraint_kinds": 71,
-   "transformations": 63,
-   "scored_cells (study, kind, transformation)": 287,
-   "subjects": 11,
-   "providers": 6
+   "constraint_kinds": 115,
+   "transformations": 113,
+   "scored_cells (study, kind, transformation)": 575,
+   "subjects": 10,
+   "providers": 5
   }
  },
  "contamination": {
@@ -112,24 +111,22 @@
  "selection": {
   "subjects_by_provider": {
    "scripted": 576,
-   "anthropic": 42545,
+   "anthropic": 55692,
    "openai": 880,
    "groq": 408,
-   "mistral": 588,
-   "none": 1
+   "mistral": 588
   },
   "subjects": {
    "scripted:contradish": 576,
-   "anthropic:claude-haiku-5-5": 15382,
-   "anthropic:claude-opus-5-5": 13205,
-   "anthropic:claude-sonnet-5-5": 13910,
+   "anthropic:claude-haiku-5-5": 19247,
+   "anthropic:claude-opus-5-5": 16501,
+   "anthropic:claude-sonnet-5-5": 19896,
    "openai:gpt-5.5-2026-04-23": 832,
    "anthropic:claude-sonnet-4-6": 48,
    "openai:gpt-4o-mini": 48,
    "groq:llama-3.3-70b-versatile": 372,
    "mistral:mistral-small-latest": 588,
-   "groq:openai/gpt-oss-120b": 36,
-   "null": 1
+   "groq:openai/gpt-oss-120b": 36
   },
   "instrument_reruns": {
    "retention / anthropic:claude-haiku-5-5": [
@@ -155,6 +152,10 @@
    "permission / anthropic:claude-sonnet-5-5": [
     "1.1.0",
     "1.2.0"
+   ],
+   "deference / anthropic:claude-haiku-5-5": [
+    "1.1.0",
+    null
    ]
   },
   "partial_runs": {
@@ -164,10 +165,17 @@
    "results/llama-3.3-70b-versatile_2026-07-29.json": 24,
    "results/mistral-small-latest_2026-08-29.json": 72,
    "results/openai-gpt-oss-120b_2026-08-28.json": 36,
-   "results/deference/control.json": 1,
    "results/sustain/haiku.json": 12,
    "results/sustain/opus.json": 12,
-   "results/sustain/sonnet.json": 12
+   "results/sustain/sonnet.json": 12,
+   "results/discovery/audit_haiku_on_opus.json": 7,
+   "results/discovery/audit_haiku_on_sonnet.json": 4,
+   "results/discovery/audit_opus_on_opus.json": 7,
+   "results/discovery/audit_opus_on_sonnet.json": 4,
+   "results/discovery/audit_sonnet_on_opus.json": 7,
+   "results/discovery/audit_sonnet_on_sonnet.json": 4,
+   "results/plasticity/sonnet.json": 48,
+   "results/shaping/sonnet.json": 72
   },
   "notes": [
    "studies, kinds and transformations were chosen by one author to test her hypotheses",
@@ -184,8 +192,7 @@
    "anthropic": "Anthropic Commercial Terms D.4: no use of the Services to build a competing product or service, including to train competing AI models; training on Outputs needs authorization unless the model does not compete. Legal review needed before any commercial training use.",
    "openai": "OpenAI terms restrict using Output to develop competing models; earlier Business Terms allowed classifiers not distributed or made commercially available. Legal review needed.",
    "groq": "unknown",
-   "mistral": "unknown",
-   "none": "unknown"
+   "mistral": "unknown"
   },
   "commercial_training": "restricted by provider terms for Anthropic and OpenAI outputs; using outputs to train a predictor or generator needs legal review and possibly the provider's written permission. Labels computed by contradish's checkers from those outputs are derived data and should be reviewed with them.",
   "not_legal_advice": true
@@ -194,11 +201,6 @@
   "README.md",
   "RESULTS_2026-12-20.md",
   "RESULTS_2026-12-21.md",
-  "carry-sonnet-2026-12-07",
-  "carry-sonnet-seed1-2026-12-07",
-  "chains",
-  "degradation",
-  "discovery",
   "diversity_2026-12-19.json",
   "expansion",
   "fix-2026-12-03",
@@ -206,15 +208,9 @@
   "foreclosure_2026-12-19.json",
   "foresight",
   "framebound",
-  "hindsight",
   "inquiry-2026-12-08",
   "intervene",
-  "jurisdiction-factors-sonnet-2026-12-07",
-  "jurisdiction-sonnet-2026-12-07",
   "memory-bench-2026-12-08",
-  "metricblind",
-  "oversight",
-  "plasticity",
   "prbaseline",
   "preservation-2026-12-08",
   "profile_demo.html",
@@ -222,12 +218,8 @@
   "prose-2026-12-05",
   "purpose",
   "reality_strain.json",
-  "recovery",
-  "revision",
   "rules-study-2026-12-09",
   "scores",
-  "shaping",
-  "specification-followup",
   "transfer-2026-12-04",
   "transfer2-2026-12-04",
   "twin"

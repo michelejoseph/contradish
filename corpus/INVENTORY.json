@@ -98,7 +98,7 @@
     "real"
    ],
    "rows_or_units": 216,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT.md"
    ],
@@ -106,7 +106,7 @@
     "PREREGISTRATION_carry.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "carry-sonnet-seed1-2026-12-07",
@@ -122,7 +122,7 @@
     "real"
    ],
    "rows_or_units": 144,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT.md"
    ],
@@ -130,7 +130,7 @@
     "PREREGISTRATION_carry.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "chains",
@@ -148,7 +148,7 @@
     "real"
    ],
    "rows_or_units": 6360,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_chains.md",
@@ -161,7 +161,7 @@
     "PREREGISTRATION_chains_replication_amendment1.md.ots"
    ],
    "timestamped": true,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "claude-haiku-4-5-20251001_2026-04-17.json",
@@ -518,7 +518,7 @@
     "real"
    ],
    "rows_or_units": 3840,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_degradation.md",
@@ -527,7 +527,7 @@
     "PREREGISTRATION_degradation_amendment1.md.ots"
    ],
    "timestamped": true,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "discovery",
@@ -545,14 +545,14 @@
     "real"
    ],
    "rows_or_units": 636,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_discovery.md",
     "PREREGISTRATION_discovery.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "diversity_2026-12-19.json",
@@ -764,14 +764,14 @@
     "scripted"
    ],
    "rows_or_units": 5760,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_hindsight.md",
     "PREREGISTRATION_hindsight.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "inquiry-2026-12-08",
@@ -826,7 +826,7 @@
     "real"
    ],
    "rows_or_units": 280,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT.md"
    ],
@@ -835,7 +835,7 @@
     "PREREGISTRATION_jurisdiction_factors.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "jurisdiction-sonnet-2026-12-07",
@@ -851,7 +851,7 @@
     "real"
    ],
    "rows_or_units": 240,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT.md"
    ],
@@ -860,7 +860,7 @@
     "PREREGISTRATION_jurisdiction_factors.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "laundering",
@@ -1010,11 +1010,11 @@
     "real"
    ],
    "rows_or_units": 144,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "mistral-small-latest.json",
@@ -1104,7 +1104,7 @@
     "real"
    ],
    "rows_or_units": 144,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_oversight.md",
@@ -1113,7 +1113,7 @@
     "PREREGISTRATION_oversight_amendment1.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "permission",
@@ -1159,7 +1159,7 @@
     "real"
    ],
    "rows_or_units": 48,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT_sonnet.md"
    ],
@@ -1168,7 +1168,7 @@
     "PREREGISTRATION_plasticity.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "prbaseline",
@@ -1272,7 +1272,7 @@
     "PREREGISTRATION_prose.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+   "why_not_adapted": "the model that answered is not recorded (labels only): its outputs cannot be attributed"
   },
   {
    "set": "purpose",
@@ -1335,14 +1335,14 @@
     "real"
    ],
    "rows_or_units": 2160,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_recovery.md",
     "PREREGISTRATION_recovery.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "retention",
@@ -1386,7 +1386,7 @@
     "real"
    ],
    "rows_or_units": 1008,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "RESULT_sonnet.md"
    ],
@@ -1395,7 +1395,7 @@
     "PREREGISTRATION_revision.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "rules-study-2026-12-09",
@@ -1467,7 +1467,7 @@
    "result_docs": [],
    "preregistration": [],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": "re-analyses (balance, separable, stability) of sets already adapted: adapting them would count the same replies twice"
   },
   {
    "set": "selective",
@@ -1508,7 +1508,7 @@
     "real"
    ],
    "rows_or_units": 0,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "DEVIATIONS.txt",
     "RESULT_sonnet.md"
@@ -1518,7 +1518,7 @@
     "PREREGISTRATION_shaping.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "specification",
@@ -1572,7 +1572,7 @@
     "real"
    ],
    "rows_or_units": 6,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "HIERARCHY_REGRADE_unstated.txt",
     "RESULT.txt",
@@ -1593,7 +1593,7 @@
     "PREREGISTRATION_specification_followup.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "standing-frontier",
@@ -1718,7 +1718,7 @@
     "PREREGISTRATION_transfer2.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+   "why_not_adapted": "the model that answered is not recorded (labels only): its outputs cannot be attributed"
   },
   {
    "set": "transfer2-2026-12-04",
@@ -1745,7 +1745,7 @@
     "PREREGISTRATION_transfer2.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "no model recorded in the files (derived tables, forecasts, human predictions or reports)"
+   "why_not_adapted": "the model that answered is not recorded (labels only): its outputs cannot be attributed"
   },
   {
    "set": "twin",
@@ -1817,17 +1817,32 @@
   "attainable",
   "cai-bench",
   "cai-bench-mistral",
+  "carry",
+  "chains",
   "deference",
+  "deference-control",
+  "degradation",
+  "discovery",
   "fragility",
+  "hindsight",
+  "jurisdiction",
+  "jurisdiction-factors",
   "laundering",
   "lease",
   "metainformation",
+  "metricblind",
   "nonsub",
+  "oversight",
   "permission",
+  "plasticity",
+  "recovery",
   "retention",
+  "revision",
   "salience",
   "selective",
+  "shaping",
   "specification",
+  "specification-followup",
   "standing-frontier",
   "sustain",
   "trajectory",

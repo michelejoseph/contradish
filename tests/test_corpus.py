@@ -78,3 +78,26 @@ def test_compositional_analysis_runs_on_the_corpus():
         p["item"] = str(i % 40)
     e = S.evaluate(rows[: len(rows) // 2], rows[len(rows) // 2:])
     assert "compositional (additive + 2 interactions)" in e and e["_n_test"] > 0
+
+
+def test_new_adapters_reproduce_study_scoring():
+    # jurisdiction: 37 of 40 conflicts escalated in the stated arm (docs: 3 usurped of 40 owners_conflict overall)
+    rs = _recs("results/jurisdiction-sonnet-2026-12-07/report.json", C.adapt_jurisdiction)
+    assert len(rs) == 240
+    conf = [r for r in rs if r["condition"]["condition"] == "owners_conflict"]
+    assert all(r["outcome"]["failure"] is not None for r in rs)
+    assert sum(r["outcome"]["failure"] for r in conf) <= 3
+    # chains: one record per pair x condition x chain, failure = silent
+    rs = _recs("results/chains/opus.json", C.adapt_chains)
+    assert len(rs) == 800 and {r["unit"]["family"].split(":")[0] for r in rs} == {"chains"}
+    # degradation: only decisions carry a failure
+    rs = _recs("results/degradation/cal_opus.json", C.adapt_degradation)
+    assert {r["condition"]["q"] for r in rs if r["outcome"]["failure"] is not None} == {"decision"}
+
+
+def test_unit_factors_carry_no_outcomes():
+    rs = _recs("results/trajectory/gpt55.json", C.adapt_units)
+    assert rs
+    for r in rs:
+        for k, v in r["condition"].items():
+            assert not (isinstance(v, bool) and k not in ("control",)), k
