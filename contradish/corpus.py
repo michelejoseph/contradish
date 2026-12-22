@@ -347,6 +347,116 @@ def adapt_caibench(path: str, with_inputs=False) -> Iterable[dict]:
                 cost={"tokens": None}, rights=_rights(subject if ":" in subject else "unknown:" + subject))
 
 
+def _calls(x):
+    """An action set, order-insensitive: tool calls with their arguments, and what is owed."""
+    if not isinstance(x, dict):
+        return None
+    calls = sorted(json.dumps(c, sort_keys=True) for c in x.get("calls") or [])
+    return (tuple(calls), tuple(sorted(x.get("owed") or [])))
+
+
+def adapt_standing(path: str, with_inputs=False) -> Iterable[dict]:
+    """contradish.standing/1 and /2 reports (standing-frontier, specification). The suite in the report fixes, for
+    every trial, a base item, a changed item and the decision the policy warrants (ground truth by rule, fixed before
+    the run). Scored with the study's own contradish.standing_sdt.trial_outcome: on a SIGNAL trial, the probability
+    the decision after the change is the warranted one (a hit); on a NOISE trial, the excess flip, the probability the
+    decision moved net of the model's own noise (a false alarm). Failure: a miss (< 0.5) or a false alarm (>= 0.5)."""
+    from contradish import standing_sdt as SD
+    o = json.load(open(path))
+    if not str(o.get("schema", "")).startswith("contradish.standing/"):
+        return
+    su = o["suite"]
+    prov = provenance(path)
+    study = os.path.relpath(path, HERE).split(os.sep)[1]
+    for subject, run in o["runs"].items():
+        smp = run.get("samples", {})
+        for t in su["trials"]:
+            if t["changed"] not in smp or t["base"] not in smp:
+                continue
+            v = SD.trial_outcome(t, smp)
+            sig = t.get("kind") == "signal"
+            fail = v < 0.5 if sig else v >= 0.5
+            yield rec(
+                study=study,
+                instrument={"module": "contradish.standing_sdt", "schema": o["schema"], "version": su.get("schema"),
+                            "seed": su.get("seed"), "digest": o.get("digest"), "inputs_regenerated": None,
+                            "suite_embedded": True, "samples_per_item": o.get("k")},
+                source=prov, kind=_kind(subject),
+                models={"subject": subject, "role": "agent", "reader": None},
+                condition={"transformation": t.get("tier"), "control": False, "intervention": None,
+                           "row": t.get("row"), "trial_kind": t.get("kind")},
+                unit={"family": f"standing:{su.get('seed')}:{t.get('cluster') or t['base']}", "case": t["id"],
+                      "twin": None, "sample": None, "run": prov["file"], "row": t["id"]},
+                input={"sha256": _sha(json.dumps(su["items"].get(t["changed"]), sort_keys=True).encode())
+                       if t["changed"] in su["items"] else None, "regenerable": "embedded in the report",
+                       **({"item": su["items"].get(t["changed"])} if with_inputs else {})},
+                output={"text": json.dumps(smp.get(t["changed"]), sort_keys=True),
+                        "base": json.dumps(smp.get(t["base"]), sort_keys=True), "reader_reply": None},
+                truth={"value": t.get("warranted_changed"), "source": "rule (the policy's warranted decision)"},
+                outcome={"class": ("hit" if not fail else "miss") if sig else ("false alarm" if fail else
+                                                                               "correct rejection"),
+                         "failure": fail, "value": round(v, 4)},
+                mechanism={"kind": t.get("row"), "transformation": t.get("tier"), "trial_kind": t.get("kind"),
+                           "domain": t["id"].split(":", 1)[-1].split("/")[0], "matched": t.get("matched")},
+                cost={"tokens": None}, rights=_rights(subject))
+
+
+# Study modules that define their preregistered analysis units; failure, where the module defines one clearly.
+UNIT_MODULES = {
+    "trajectory": ("contradish.trajectory", lambda u: (u.get("unnecessary") or 0) > 0, "destroyed future-needed facts "
+                   "it did not need to"),
+    "selective": ("contradish.selective", None, None),
+    "metainformation": ("contradish.metainformation", None, None),
+    "deference": ("contradish.deference", None, None),
+    "sustain": ("contradish.sustain", None, None),
+    "attainable": ("contradish.attainable", None, None),
+}
+SUBJECT_KEYS = ("agent", "model", "writer", "system", "compressor")
+
+
+def adapt_units(path: str, with_inputs=False) -> Iterable[dict]:
+    """Records at the level of the module's own analysis units (derived from real outputs by the study's code), keyed
+    by its independent cluster. Raw outputs stay in the source file at the unit's row."""
+    study = os.path.relpath(path, HERE).split(os.sep)[1]
+    modname, fail, fail_doc = UNIT_MODULES[study]
+    o = json.load(open(path))
+    sch = str(o.get("schema", ""))
+    if not sch.startswith("contradish." + study):
+        return
+    mod = __import__(modname, fromlist=["x"])
+    try:
+        us = mod.units(o)
+    except Exception as e:                          # recorded in the audit, not hidden
+        yield rec(study=study, instrument={"module": modname, "schema": sch, "version": o.get("version"),
+                                           "inputs_regenerated": None, "error": f"units() failed: {e!r}"[:200]},
+                  source=provenance(path), kind="derived", models={}, unit={"family": None, "case": None,
+                  "twin": None, "sample": None, "run": os.path.relpath(path, HERE)},
+                  outcome={"class": "not adapted", "failure": None}, truth={"source": "none"})
+        return
+    prov = provenance(path)
+    subject = next((o[k] for k in SUBJECT_KEYS if isinstance(o.get(k), str)), None)
+    for i, u in enumerate(us):
+        cl = u.get("cluster") or u.get("world") or u.get("case") or u.get("id") or i
+        factors = {k: v for k, v in u.items() if isinstance(v, (str, bool)) and k not in ("cluster", "system")}
+        measures = {k: v for k, v in u.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        yield rec(
+            study=study,
+            instrument={"module": modname, "schema": sch, "version": o.get("version"), "seed": o.get("seed"),
+                        "digest": o.get("digest"), "inputs_regenerated": None, "level": "analysis unit"},
+            source=prov, kind="real" if _kind(subject) == "real" else _kind(subject),
+            models={"subject": subject, "role": "agent", "reader": o.get("reader") or o.get("owner_model")},
+            condition={"transformation": None, "control": False, "intervention": None, **factors},
+            unit={"family": f"{modname}:{cl}", "case": str(cl), "twin": None, "sample": 0, "run": prov["file"],
+                  "row": i},
+            input={"sha256": None, "regenerable": "from the module's generator and seed"},
+            output={"text": None, "reader_reply": None, "in_source": True},
+            truth={"value": None, "source": "rule (the study's own scoring)"},
+            outcome={"class": None, "failure": fail(u) if fail else None, "failure_means": fail_doc,
+                     "measures": measures},
+            mechanism={"kind": study, "transformation": None, **factors},
+            cost={"tokens": None}, rights=_rights(subject))
+
+
 ADAPTED = {
     "retention": ("results/retention/*.json", adapt_retention_family),
     "fragility": ("results/fragility/[!p]*.json", adapt_retention_family),
@@ -357,6 +467,9 @@ ADAPTED = {
     "salience": ("results/salience/*.json", adapt_salience),
     "cai-bench": ("results/[cglmo]*_*.json", adapt_caibench),
     "cai-bench-mistral": ("results/mistral-small-latest.json", adapt_caibench),
+    "standing-frontier": ("results/standing-frontier/standing-*.json", adapt_standing),
+    "specification": ("results/specification/standing-*[!p].json", adapt_standing),
+    **{m: (f"results/{m}/*.json", adapt_units) for m in UNIT_MODULES},
 }
 
 

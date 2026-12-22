@@ -72,7 +72,7 @@
     "real"
    ],
    "rows_or_units": 432,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_attainable.md",
@@ -81,7 +81,7 @@
     "PREREGISTRATION_attainable_amendment1.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "carry-sonnet-2026-12-07",
@@ -491,7 +491,7 @@
     "real"
    ],
    "rows_or_units": 396,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_deference.md",
@@ -500,7 +500,7 @@
     "PREREGISTRATION_deference_amendment1.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "degradation",
@@ -985,7 +985,7 @@
     "real"
    ],
    "rows_or_units": 5760,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_metainformation.md",
@@ -994,7 +994,7 @@
     "PREREGISTRATION_metainformation_amendment1.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "metricblind",
@@ -1485,14 +1485,14 @@
     "real"
    ],
    "rows_or_units": 4896,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_selective.md",
     "PREREGISTRATION_selective.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "shaping",
@@ -1537,7 +1537,7 @@
     "real"
    ],
    "rows_or_units": 3,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "CONTROL_MAP.txt",
     "RESULT.txt",
@@ -1554,7 +1554,7 @@
     "PREREGISTRATION_specification_followup.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "specification-followup",
@@ -1612,7 +1612,7 @@
     "real"
    ],
    "rows_or_units": 3,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [
     "AMENDMENT1_RESULT.txt",
     "CONTROL_MAP.txt",
@@ -1630,7 +1630,7 @@
     "PREREGISTRATION_standing_frontier_AMENDMENT1.md"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "sustain",
@@ -1648,14 +1648,14 @@
     "real"
    ],
    "rows_or_units": 288,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_sustain.md",
     "PREREGISTRATION_sustain.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "trajectory",
@@ -1676,7 +1676,7 @@
     "real"
    ],
    "rows_or_units": 1152,
-   "status": "inventoried",
+   "status": "adapted",
    "result_docs": [],
    "preregistration": [
     "PREREGISTRATION_trajectory.md",
@@ -1691,7 +1691,7 @@
     "PREREGISTRATION_trajectory_amendment4.md.ots"
    ],
    "timestamped": false,
-   "why_not_adapted": "real-model data in its own format: adapter not written yet (ground truth needs the module's scorer)"
+   "why_not_adapted": null
   },
   {
    "set": "transfer-2026-12-04",
@@ -1814,15 +1814,23 @@
   }
  ],
  "adapted": [
+  "attainable",
   "cai-bench",
   "cai-bench-mistral",
+  "deference",
   "fragility",
   "laundering",
   "lease",
+  "metainformation",
   "nonsub",
   "permission",
   "retention",
   "salience",
+  "selective",
+  "specification",
+  "standing-frontier",
+  "sustain",
+  "trajectory",
   "vendors"
  ]
 }

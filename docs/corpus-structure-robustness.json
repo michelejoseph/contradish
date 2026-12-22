@@ -1,0 +1,62 @@
+{
+ "structural_20_seeds": {
+  "logloss_minus_best_baseline": {
+   "median": -0.0109,
+   "min": -0.0412,
+   "max": 0.0322,
+   "share_better": 0.75
+  },
+  "spearman": {
+   "median": 0.593,
+   "min": 0.339,
+   "max": 0.673
+  }
+ },
+ "new_class_item_bootstrap": {
+  "laundering": {
+   "best_baseline": "subject mean",
+   "diff_logloss": -0.0263,
+   "ci95": [
+    -0.0462,
+    -0.0043
+   ],
+   "items": 60
+  },
+  "permission": {
+   "best_baseline": "subject mean",
+   "diff_logloss": 0.0377,
+   "ci95": [
+    0.0164,
+    0.0607
+   ],
+   "items": 120
+  },
+  "retention": {
+   "best_baseline": "subject mean",
+   "diff_logloss": -0.0289,
+   "ci95": [
+    -0.041,
+    -0.0188
+   ],
+   "items": 144
+  },
+  "standing": {
+   "best_baseline": "global",
+   "diff_logloss": 0.0205,
+   "ci95": [
+    -0.0054,
+    0.0468
+   ],
+   "items": 51
+  },
+  "trajectory": {
+   "best_baseline": "subject mean",
+   "diff_logloss": 0.2348,
+   "ci95": [
+    0.2206,
+    0.2459
+   ],
+   "items": 8
+  }
+ }
+}

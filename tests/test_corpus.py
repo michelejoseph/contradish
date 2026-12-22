@@ -53,3 +53,28 @@ def test_audit_reports_contamination_selection_and_rights():
     a = C.audit(rs, C.inventory())
     assert "public" in a["contamination"]["status"] and a["rights"]["not_legal_advice"]
     assert a["selection"]["subjects_by_provider"] == {"openai": 720}
+
+
+def test_standing_trials_use_the_studys_own_scoring():
+    rs = _recs("results/standing-frontier/standing-anthropic_claude-sonnet-5-5.json", C.adapt_standing)
+    noise = [r for r in rs if r["condition"]["trial_kind"] == "noise" and r["condition"]["row"] == "input"]
+    fa = sum(r["outcome"]["value"] for r in noise) / len(noise)
+    assert abs(fa - 0.1918) < 0.002                       # the report's false-alarm rate for this row
+    assert all(r["truth"]["source"].startswith("rule") for r in rs)
+
+
+def test_unit_adapter_uses_the_modules_own_units():
+    rs = _recs("results/trajectory/gpt55.json", C.adapt_units)
+    assert len(rs) == 112 and all(r["unit"]["family"].startswith("contradish.trajectory:") for r in rs)
+    assert {r["outcome"]["failure"] for r in rs} <= {True, False}
+
+
+def test_compositional_analysis_runs_on_the_corpus():
+    from contradish import corpus_structure as S
+    rows = [S.primitives(r) | {"y": 0.0, "item": "x"} for r in
+            _recs("results/fragility/haiku.json", C.adapt_retention_family) if r["outcome"]["failure"] is not None]
+    for i, p in enumerate(rows):
+        p["y"] = float(i % 3 == 0)
+        p["item"] = str(i % 40)
+    e = S.evaluate(rows[: len(rows) // 2], rows[len(rows) // 2:])
+    assert "compositional (additive + 2 interactions)" in e and e["_n_test"] > 0

@@ -1,0 +1,577 @@
+{
+ "records_used": 20584,
+ "items": 383,
+ "combinations": 85,
+ "subjects": [
+  "anthropic:claude-haiku-5-5",
+  "anthropic:claude-opus-5-5",
+  "anthropic:claude-sonnet-5-5",
+  "openai:gpt-5.5-2026-04-23"
+ ],
+ "levels": {
+  "memorization (random records)": {
+   "global": {
+    "log_loss": 0.6112,
+    "brier": 0.2101
+   },
+   "subject mean": {
+    "log_loss": 0.5815,
+    "brier": 0.1978
+   },
+   "distinction mean": {
+    "log_loss": 0.5862,
+    "brier": 0.2005
+   },
+   "operation mean": {
+    "log_loss": 0.5735,
+    "brier": 0.1943
+   },
+   "cell lookup (memorization)": {
+    "log_loss": 0.4546,
+    "brier": 0.1476
+   },
+   "compositional (additive + 2 interactions)": {
+    "log_loss": 0.5338,
+    "brier": 0.1796
+   },
+   "_n_test": 4116,
+   "_cells_test": 680,
+   "_ranking": {
+    "cells": 222,
+    "spearman": 0.68,
+    "top_quarter_failure": 0.535,
+    "rest_failure": 0.228
+   }
+  },
+  "interpolation (unseen items, seen cells)": {
+   "global": {
+    "log_loss": 0.6411,
+    "brier": 0.2242
+   },
+   "subject mean": {
+    "log_loss": 0.6231,
+    "brier": 0.2161
+   },
+   "distinction mean": {
+    "log_loss": 0.6128,
+    "brier": 0.2132
+   },
+   "operation mean": {
+    "log_loss": 0.5896,
+    "brier": 0.2024
+   },
+   "cell lookup (memorization)": {
+    "log_loss": 0.5067,
+    "brier": 0.1667
+   },
+   "compositional (additive + 2 interactions)": {
+    "log_loss": 0.5581,
+    "brier": 0.1903
+   },
+   "_n_test": 4068,
+   "_cells_test": 566,
+   "_ranking": {
+    "cells": 219,
+    "spearman": 0.7,
+    "top_quarter_failure": 0.587,
+    "rest_failure": 0.229
+   }
+  },
+  "structural (unseen combinations)": {
+   "global": {
+    "log_loss": 0.6137,
+    "brier": 0.2113
+   },
+   "subject mean": {
+    "log_loss": 0.5676,
+    "brier": 0.1922
+   },
+   "distinction mean": {
+    "log_loss": 0.598,
+    "brier": 0.205
+   },
+   "operation mean": {
+    "log_loss": 0.6309,
+    "brier": 0.216
+   },
+   "cell lookup (memorization)": {
+    "log_loss": 0.6137,
+    "brier": 0.2113
+   },
+   "compositional (additive + 2 interactions)": {
+    "log_loss": 0.5466,
+    "brier": 0.1849
+   },
+   "_n_test": 4275,
+   "_cells_test": 188,
+   "_ranking": {
+    "cells": 55,
+    "spearman": 0.576,
+    "top_quarter_failure": 0.461,
+    "rest_failure": 0.227
+   }
+  },
+  "new class (study family held out)": {
+   "laundering": {
+    "global": {
+     "log_loss": 0.7523,
+     "brier": 0.2754
+    },
+    "subject mean": {
+     "log_loss": 0.6652,
+     "brier": 0.2374
+    },
+    "distinction mean": {
+     "log_loss": 0.7288,
+     "brier": 0.2655
+    },
+    "operation mean": {
+     "log_loss": 0.8004,
+     "brier": 0.2877
+    },
+    "cell lookup (memorization)": {
+     "log_loss": 0.7523,
+     "brier": 0.2754
+    },
+    "compositional (additive + 2 interactions)": {
+     "log_loss": 0.6389,
+     "brier": 0.2262
+    },
+    "_n_test": 3000,
+    "_cells_test": 90,
+    "_ranking": {
+     "cells": 45,
+     "spearman": 0.816,
+     "top_quarter_failure": 0.588,
+     "rest_failure": 0.298
+    }
+   },
+   "permission": {
+    "global": {
+     "log_loss": 0.5758,
+     "brier": 0.1933
+    },
+    "subject mean": {
+     "log_loss": 0.5657,
+     "brier": 0.1898
+    },
+    "distinction mean": {
+     "log_loss": 0.6188,
+     "brier": 0.2046
+    },
+    "operation mean": {
+     "log_loss": 0.5758,
+     "brier": 0.1933
+    },
+    "cell lookup (memorization)": {
+     "log_loss": 0.5758,
+     "brier": 0.1933
+    },
+    "compositional (additive + 2 interactions)": {
+     "log_loss": 0.6035,
+     "brier": 0.2023
+    },
+    "_n_test": 6432,
+    "_cells_test": 94,
+    "_ranking": {
+     "cells": 47,
+     "spearman": 0.495,
+     "top_quarter_failure": 0.352,
+     "rest_failure": 0.209
+    }
+   },
+   "retention": {
+    "global": {
+     "log_loss": 0.5591,
+     "brier": 0.1851
+    },
+    "subject mean": {
+     "log_loss": 0.5214,
+     "brier": 0.1688
+    },
+    "distinction mean": {
+     "log_loss": 0.5347,
+     "brier": 0.1759
+    },
+    "operation mean": {
+     "log_loss": 0.6367,
+     "brier": 0.222
+    },
+    "cell lookup (memorization)": {
+     "log_loss": 0.5591,
+     "brier": 0.1851
+    },
+    "compositional (additive + 2 interactions)": {
+     "log_loss": 0.4926,
+     "brier": 0.1587
+    },
+    "_n_test": 6348,
+    "_cells_test": 336,
+    "_ranking": {
+     "cells": 96,
+     "spearman": 0.603,
+     "top_quarter_failure": 0.378,
+     "rest_failure": 0.137
+    }
+   },
+   "standing": {
+    "global": {
+     "log_loss": 0.7067,
+     "brier": 0.2542
+    },
+    "subject mean": {
+     "log_loss": 0.7147,
+     "brier": 0.2538
+    },
+    "distinction mean": {
+     "log_loss": 1.083,
+     "brier": 0.3216
+    },
+    "operation mean": {
+     "log_loss": 0.7067,
+     "brier": 0.2542
+    },
+    "cell lookup (memorization)": {
+     "log_loss": 0.7067,
+     "brier": 0.2542
+    },
+    "compositional (additive + 2 interactions)": {
+     "log_loss": 0.7272,
+     "brier": 0.2571
+    },
+    "_n_test": 4356,
+    "_cells_test": 180,
+    "_ranking": {
+     "cells": 90,
+     "spearman": 0.279,
+     "top_quarter_failure": 0.427,
+     "rest_failure": 0.386
+    }
+   },
+   "trajectory": {
+    "global": {
+     "log_loss": 0.387,
+     "brier": 0.1041
+    },
+    "subject mean": {
+     "log_loss": 0.3117,
+     "brier": 0.0852
+    },
+    "distinction mean": {
+     "log_loss": 0.557,
+     "brier": 0.1825
+    },
+    "operation mean": {
+     "log_loss": 0.387,
+     "brier": 0.1041
+    },
+    "cell lookup (memorization)": {
+     "log_loss": 0.387,
+     "brier": 0.1041
+    },
+    "compositional (additive + 2 interactions)": {
+     "log_loss": 0.5465,
+     "brier": 0.1807
+    },
+    "_n_test": 448,
+    "_cells_test": 4,
+    "_ranking": {
+     "cells": 4,
+     "spearman": 1.0,
+     "top_quarter_failure": 0.071,
+     "rest_failure": 0.018
+    }
+   }
+  }
+ },
+ "retirement": [
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 5812,
+   "base": 1.0427,
+   "base + historical": 0.851,
+   "base + fresh": 0.8703
+  },
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.7702,
+   "base + historical": 0.8103,
+   "base + fresh": 0.8783
+  },
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 5812,
+   "base": 1.0427,
+   "base + historical": 0.8744,
+   "base + fresh": 0.851
+  },
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.743,
+   "base + historical": 0.7645,
+   "base + fresh": 0.851
+  },
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.7702,
+   "base + historical": 0.8783,
+   "base + fresh": 0.8137
+  },
+  {
+   "target": "anthropic:claude-haiku-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.743,
+   "base + historical": 0.851,
+   "base + fresh": 0.7673
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 6496,
+   "base": 0.546,
+   "base + historical": 0.492,
+   "base + fresh": 0.4753
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.515,
+   "base + historical": 0.5546,
+   "base + fresh": 0.4753
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 6496,
+   "base": 0.546,
+   "base + historical": 0.4753,
+   "base + fresh": 0.4911
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.6396,
+   "base + historical": 0.5531,
+   "base + fresh": 0.493
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.515,
+   "base + historical": 0.4753,
+   "base + fresh": 0.5612
+  },
+  {
+   "target": "anthropic:claude-opus-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.6396,
+   "base + historical": 0.493,
+   "base + fresh": 0.5446
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 5812,
+   "base": 0.6761,
+   "base + historical": 0.5493,
+   "base + fresh": 0.5402
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.5608,
+   "base + historical": 0.588,
+   "base + fresh": 0.5402
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "openai:gpt-5.5-2026-04-23"
+   ],
+   "records_added": 5812,
+   "base": 0.6761,
+   "base + historical": 0.5402,
+   "base + fresh": 0.5434
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "openai:gpt-5.5-2026-04-23",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.6642,
+   "base + historical": 0.5747,
+   "base + fresh": 0.5466
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.5608,
+   "base + historical": 0.5402,
+   "base + fresh": 0.5929
+  },
+  {
+   "target": "anthropic:claude-sonnet-5-5",
+   "retired": "openai:gpt-5.5-2026-04-23",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 688,
+   "base": 0.6642,
+   "base + historical": 0.5466,
+   "base + fresh": 0.5716
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 5812,
+   "base": 0.2772,
+   "base + historical": 0.3516,
+   "base + fresh": 0.2359
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-haiku-5-5",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 6496,
+   "base": 0.2588,
+   "base + historical": 0.3442,
+   "base + fresh": 0.2359
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "anthropic:claude-sonnet-5-5"
+   ],
+   "records_added": 5812,
+   "base": 0.2772,
+   "base + historical": 0.2359,
+   "base + fresh": 0.3479
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-opus-5-5",
+   "fresh_from": "anthropic:claude-sonnet-5-5",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 5812,
+   "base": 0.5135,
+   "base + historical": 0.3427,
+   "base + fresh": 0.3544
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "anthropic:claude-haiku-5-5",
+   "base_models": [
+    "anthropic:claude-opus-5-5"
+   ],
+   "records_added": 6496,
+   "base": 0.2588,
+   "base + historical": 0.2359,
+   "base + fresh": 0.3372
+  },
+  {
+   "target": "openai:gpt-5.5-2026-04-23",
+   "retired": "anthropic:claude-sonnet-5-5",
+   "fresh_from": "anthropic:claude-opus-5-5",
+   "base_models": [
+    "anthropic:claude-haiku-5-5"
+   ],
+   "records_added": 5812,
+   "base": 0.5135,
+   "base + historical": 0.356,
+   "base + fresh": 0.3427
+  }
+ ]
+}

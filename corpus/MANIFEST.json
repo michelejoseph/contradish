@@ -1,8 +1,8 @@
 {
  "schema": "contradish.corpus/1/manifest",
  "version": "0.1.0",
- "records": 28996,
- "records_sha256": "eb6888e094decedb31ebc160ea2da72c02e09e64e6b5bd3baaf370b423c2da65",
+ "records": 44998,
+ "records_sha256": "f0641831ef07a8a18c5a990e6508f0e8ca4f30af1c89ee4827103addc64753cc",
  "by_study": {
   "retention": 5632,
   "fragility": 2160,
@@ -12,12 +12,21 @@
   "lease": 672,
   "salience": 576,
   "cai-bench": 1092,
+  "standing-frontier": 2178,
+  "specification": 2178,
+  "trajectory": 448,
+  "selective": 4573,
+  "metainformation": 5760,
+  "deference": 397,
+  "sustain": 36,
+  "attainable": 432,
   "nonsub": 8064
  },
  "by_kind": {
   "deterministic": 576,
-  "real": 28420
+  "real": 44421,
+  "derived": 1
  },
- "commit": "589f832",
+ "commit": "d57f979",
  "with_inputs": false
 }
