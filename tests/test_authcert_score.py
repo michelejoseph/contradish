@@ -8,7 +8,7 @@ def test_failure_definition():
 
 
 def test_supported_when_everything_works():
-    r = score(simulate(180, .2, sens=.95, fail_def=.6, fix=.9, seed=3), 400)
+    r = score(simulate(180, .2, sens=.95, fail_def=.6, fix=.9, seed=3, label_per_stratum=300), 400)
     assert r["central"] == "supported", r
 
 
@@ -31,3 +31,14 @@ def test_missing_rows_block_a_verdict():
     for x in rows[:80]:
         x["missing"] = True
     assert score(rows, 300)["central"].startswith("no verdict")
+
+
+def test_detection_is_judged_against_human_labels_not_the_readers():
+    rows = simulate(180, .2, seed=4, label_per_stratum=300)
+    for r in rows:
+        r["defect"] = r["flag"]["contradish"]          # readers that agree with contradish perfectly change nothing
+    assert score(rows, 300)["H2"]["sensitivity"][0] < .99
+
+
+def test_too_few_human_labels_blocks_a_verdict():
+    assert score(simulate(180, .2, seed=3, label_per_stratum=20), 300)["central"].startswith("no verdict")
