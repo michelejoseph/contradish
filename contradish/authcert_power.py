@@ -32,6 +32,9 @@ BASE = dict(n_cases=600, p_def=.15, sens=.9, ff=.03, fail_def=.45, fail_ok=.05, 
 
 
 TIERS = dict(p_formal_defect=.43, p_formal_sound=.47, rule_miss=.02, rule_false=.005, audit=150, accept=.97)
+# rule_miss: share of the notes the rules call SOUND that are in fact defective (contamination of that class);
+# rule_false: share of the notes the rules call DEFECTIVE that are in fact sound. On recorded notes the recorded reader
+# agreed with every rule-defect (79 of 79); most rule-sound disagreements were the reader's own errors.
 # p_formal_*: share of defective / sound notes the rules decide (authcert_formal 1.1.0 on recorded permission notes);
 # rule_miss: defective notes the rules call sound; rule_false: sound notes the rules call defective (assumed);
 # audit: human-labelled notes per rule class; accept: least agreement with the humans for a class to be kept.
@@ -114,7 +117,12 @@ def simulate(rng, **kw):
     if p["tiers"] is not None:
         tp = {**TIERS, **p["tiers"]}
         formal = rng.random(N) < np.where(d, tp["p_formal_defect"], tp["p_formal_sound"])
-        rule = np.where(d, rng.random(N) >= tp["rule_miss"], rng.random(N) < tp["rule_false"])
+        rule = d.copy()
+        fd, fs = np.flatnonzero(formal & d), np.flatnonzero(formal & ~d)
+        m_miss = min(len(fd), int(round(tp["rule_miss"] * len(fs) / (1 - tp["rule_miss"]))))
+        m_false = min(len(fs), int(round(tp["rule_false"] * len(fd) / (1 - tp["rule_false"]))))
+        rule[rng.choice(fd, m_miss, replace=False)] = False
+        rule[rng.choice(fs, m_false, replace=False)] = True
         an = dict(p["annot"] or {"k": 5, "e_easy": .01})
         an_formal = {k_: v for k_, v in an.items() if k_ in ("k", "e_easy", "rule")}   # formal notes are not hard
         for cls in (True, False):
