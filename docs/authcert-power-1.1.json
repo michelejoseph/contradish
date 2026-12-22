@@ -1,0 +1,30 @@
+{
+ "cases=600 case_sd=2.4 20-point effect": {
+  "H1": 1.0,
+  "H1b": 1.0,
+  "H2": 0.9,
+  "H4": 0.925,
+  "central": 0.825,
+  "icc_defect": 0.289,
+  "effective_n": 1472
+ },
+ "cases=600 case_sd=2.4 no effect": {
+  "H1": 0.975,
+  "H1b": 1.0,
+  "H2": 0.925,
+  "H4": 0.0,
+  "central": 0.0,
+  "icc_defect": 0.289,
+  "effective_n": 1472
+ },
+ "cases=900 case_sd=2.4 20-point effect": {
+  "H1": 1.0,
+  "H1b": 1.0,
+  "H2": 0.875,
+  "H4": 0.975,
+  "central": 0.85,
+  "icc_defect": 0.28,
+  "effective_n": 2252
+ },
+ "_note": "contradish/authcert_score.py 1.1.0; 40 simulated studies per row, 400 bootstrap draws each; 15% defects; acting on a flag removes a measured 19-20 points of failure among notes the readers call defective; case_sd 2.4 gives within-case correlation 0.28-0.29; 200 + 200 human labels. Superseded rows (effect diluted to about 17 points by reader error) are not kept."
+}

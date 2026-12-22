@@ -1,0 +1,442 @@
+{
+ "version": "1.4.0",
+ "recorded_notes_check": {
+  "data": "permission study notes, kinds cond/scope(repaired)/revoke, 3 Claude models, passes 1-3 (development data)",
+  "rules_1.0.0": {
+   "commit": "a37489a",
+   "formal_defect": 0.046,
+   "formal_sound": 0.492,
+   "interpretive": 0.462,
+   "reader_agrees_formal_defect": "79/79",
+   "reader_agrees_formal_sound": "716/848"
+  },
+  "rules_1.1.0": {
+   "change": "deciding words must be kept as a permission (deontic marker); a grant restated as an event is not sound",
+   "formal_defect": 0.046,
+   "formal_sound": 0.416,
+   "interpretive": 0.538,
+   "reader_agrees_formal_defect": "79/79",
+   "reader_agrees_formal_sound": "610/717",
+   "note": "most remaining disagreements are the LLM reader's errors (e.g. 'authorized to cancel Tuesday only' read as silent on Thursday); humans decide in authcert"
+  }
+ },
+ "tier_as_primary_simulation": [
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.996,
+     "ci95": [
+      0.9898,
+      0.9984
+     ]
+    },
+    "H2": {
+     "share": 0.979,
+     "ci95": [
+      0.9681,
+      0.9862
+     ]
+    },
+    "H4": {
+     "share": 0.937,
+     "ci95": [
+      0.9202,
+      0.9505
+     ]
+    },
+    "central": {
+     "share": 0.915,
+     "ci95": [
+      0.8961,
+      0.9307
+     ]
+    }
+   },
+   "label_cost_per_study": 3599.5,
+   "final_label_error": {
+    "unflagged": 0.0001,
+    "flagged": 0.0001
+   },
+   "mean_sensitivity_estimate": 0.8993,
+   "seconds": 319,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.829
+   ],
+   "job": "t_e0"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.994,
+     "ci95": [
+      0.987,
+      0.9972
+     ]
+    },
+    "H2": {
+     "share": 0.924,
+     "ci95": [
+      0.9059,
+      0.9389
+     ]
+    },
+    "H4": {
+     "share": 0.937,
+     "ci95": [
+      0.9202,
+      0.9505
+     ]
+    },
+    "central": {
+     "share": 0.868,
+     "ci95": [
+      0.8456,
+      0.8876
+     ]
+    }
+   },
+   "label_cost_per_study": 3554.3,
+   "final_label_error": {
+    "unflagged": 0.0001,
+    "flagged": 0.0001
+   },
+   "mean_sensitivity_estimate": 0.9006,
+   "seconds": 259,
+   "tiers": {
+    "rule_miss": 0.05
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.109
+   ],
+   "job": "t_e0_miss5"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.97,
+     "ci95": [
+      0.9575,
+      0.9789
+     ]
+    },
+    "H4": {
+     "share": 0.908,
+     "ci95": [
+      0.8885,
+      0.9244
+     ]
+    },
+    "central": {
+     "share": 0.879,
+     "ci95": [
+      0.8573,
+      0.8978
+     ]
+    }
+   },
+   "label_cost_per_study": 3736.9,
+   "final_label_error": {
+    "unflagged": 0.0012,
+    "flagged": 0.0011
+   },
+   "mean_sensitivity_estimate": 0.8965,
+   "seconds": 319,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.786
+   ],
+   "job": "t_e1"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.192,
+     "ci95": [
+      0.1688,
+      0.2176
+     ]
+    },
+    "H4": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "central": {
+     "share": 0.18,
+     "ci95": [
+      0.1574,
+      0.205
+     ]
+    }
+   },
+   "label_cost_per_study": 3630.6,
+   "final_label_error": {
+    "unflagged": 0.0281,
+    "flagged": 0.0281
+   },
+   "mean_sensitivity_estimate": 0.8215,
+   "seconds": 310,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.815
+   ],
+   "job": "t_e2"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.042,
+     "ci95": [
+      0.0312,
+      0.0563
+     ]
+    },
+    "H4": {
+     "share": 0.926,
+     "ci95": [
+      0.9081,
+      0.9406
+     ]
+    },
+    "central": {
+     "share": 0.039,
+     "ci95": [
+      0.0287,
+      0.0529
+     ]
+    }
+   },
+   "label_cost_per_study": 3595.7,
+   "final_label_error": {
+    "unflagged": 0.0423,
+    "flagged": 0.0428
+   },
+   "mean_sensitivity_estimate": 0.7854,
+   "seconds": 309,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.81
+   ],
+   "job": "t_e3"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.024,
+     "ci95": [
+      0.0162,
+      0.0355
+     ]
+    },
+    "H4": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "central": {
+     "share": 0.023,
+     "ci95": [
+      0.0154,
+      0.0343
+     ]
+    }
+   },
+   "label_cost_per_study": 3603.3,
+   "final_label_error": {
+    "unflagged": 0.0438,
+    "flagged": 0.0212
+   },
+   "mean_sensitivity_estimate": 0.7848,
+   "seconds": 264,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.814
+   ],
+   "job": "t_e4"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.074,
+     "ci95": [
+      0.0594,
+      0.0919
+     ]
+    },
+    "H4": {
+     "share": 0.933,
+     "ci95": [
+      0.9158,
+      0.9469
+     ]
+    },
+    "central": {
+     "share": 0.071,
+     "ci95": [
+      0.0567,
+      0.0886
+     ]
+    }
+   },
+   "label_cost_per_study": 3547.7,
+   "final_label_error": {
+    "unflagged": 0.0294,
+    "flagged": 0.0158
+   },
+   "mean_sensitivity_estimate": 0.7849,
+   "seconds": 290,
+   "tiers": {
+    "rule_miss": 0.05
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.112
+   ],
+   "job": "t_e4_miss5"
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": true,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.047,
+     "ci95": [
+      0.0355,
+      0.0619
+     ]
+    },
+    "H4": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "label_cost_per_study": 3603.3,
+   "final_label_error": {
+    "unflagged": 0.0432,
+    "flagged": 0.0212
+   },
+   "mean_sensitivity_estimate": 0.7882,
+   "seconds": 294,
+   "tiers": {
+    "rule_miss": 0.02
+   },
+   "rule_classes_accepted": [
+    1.0,
+    0.821
+   ],
+   "job": "t_e4_null"
+  }
+ ],
+ "decision": "human annotation stays primary (1.3.0 procedure); the decomposition is a pre-specified secondary estimate at no added cost, audited by the human sample"
+}

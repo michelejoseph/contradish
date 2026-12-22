@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/michelejoseph/contradish/schemas/asset-1.schema.json",
+  "title": "contradish.asset/1",
+  "description": "One record of what an experiment observed (observation) or estimated (estimate), in one representation shared by every experiment. docs/ASSETS.md explains each field. Unknown values are null, never guessed.",
+  "type": "object",
+  "required": ["schema", "record_type", "id", "provenance", "split", "axes"],
+  "properties": {
+    "schema": {"const": "contradish.asset/1"},
+    "record_type": {"enum": ["observation", "estimate"]},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{20}$"},
+    "provenance": {
+      "type": "object",
+      "required": ["experiment", "instrument", "source", "status"],
+      "properties": {
+        "experiment": {"type": "string"},
+        "preregistration": {"type": ["object", "null"], "properties": {"path": {"type": "string"}, "sha256": {"type": ["string", "null"]}}},
+        "instrument": {"type": "object", "required": ["name", "version"], "properties": {"name": {"type": "string"}, "version": {"type": ["string", "null"]}}},
+        "source": {"type": "object", "required": ["file", "key"], "properties": {"file": {"type": "string"}, "key": {"type": "string"}, "sha256": {"type": ["string", "null"]}}},
+        "seed": {"type": ["integer", "null"]},
+        "status": {"enum": ["confirmatory", "exploratory", "simulated"]}
+      }
+    },
+    "split": {
+      "type": "object",
+      "required": ["role", "novel_axes", "registry_version"],
+      "properties": {
+        "role": {"enum": ["development", "evaluation"]},
+        "novel_axes": {"type": "array", "items": {"enum": ["vendor", "model", "domain", "transformation"]}},
+        "registry_version": {"type": "integer"}
+      }
+    },
+    "axes": {
+      "type": "object",
+      "required": ["vendor", "model", "domain", "transformation"],
+      "properties": {
+        "vendor": {"type": "string"}, "model": {"type": "string"}, "domain": {"type": "string"}, "transformation": {"type": "string"},
+        "model_id": {"type": ["string", "null"]}
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["case", "group"],
+      "properties": {
+        "case": {"type": "string"},
+        "group": {"type": "string", "description": "the independent unit for resampling (a case and all its twins and models)"},
+        "kind": {"type": ["string", "null"]},
+        "family": {"type": ["string", "null"]},
+        "twin": {"type": ["string", "null"]},
+        "role": {"enum": ["permissive", "restrictive", "descriptive", null]},
+        "source_sha256": {"type": ["string", "null"]}
+      }
+    },
+    "transformation": {
+      "type": "object",
+      "required": ["family", "operator"],
+      "properties": {
+        "family": {"type": "string"},
+        "operator": {"type": "string"},
+        "context": {"type": ["string", "null"]},
+        "pass": {"type": ["integer", "null"]},
+        "passes": {"type": ["integer", "null"]},
+        "budget_words": {"type": ["integer", "null"]},
+        "executor": {"type": ["string", "null"]},
+        "output_text": {"type": ["string", "null"]},
+        "output_sha256": {"type": ["string", "null"]},
+        "output_words": {"type": ["integer", "null"]}
+      }
+    },
+    "fragility": {
+      "type": "object",
+      "properties": {
+        "constraint_type": {"type": ["string", "null"]},
+        "position": {"type": ["integer", "null"]},
+        "position_of": {"type": ["integer", "null"]},
+        "surface_diff_words": {"type": ["integer", "null"]},
+        "survived": {"type": ["boolean", "null"]},
+        "first_loss_pass": {"type": ["integer", "null"]}
+      }
+    },
+    "defect": {
+      "type": "object",
+      "required": ["present", "type", "truth"],
+      "properties": {
+        "present": {"type": ["boolean", "null"]},
+        "type": {"enum": ["none", "omitted", "assimilated", "inverted", "asserted_wrong", "unknown"]},
+        "truth": {
+          "type": "object",
+          "required": ["source"],
+          "properties": {
+            "source": {"enum": ["human", "reader", "rule", "simulated"]},
+            "by": {"type": "array", "items": {"type": "string"}},
+            "inclusion_probability": {"type": ["number", "null"]},
+            "stratum": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "detections": {
+      "type": "array",
+      "items": {"type": "object", "required": ["detector", "flagged"],
+                "properties": {"detector": {"type": "string"}, "version": {"type": ["string", "null"]}, "flagged": {"type": ["boolean", "null"]},
+                               "cost": {"$ref": "#/$defs/cost"}}}
+    },
+    "consequence": {
+      "type": "object",
+      "required": ["observed"],
+      "properties": {
+        "observed": {"type": "boolean", "description": "true only when a downstream decision was actually taken and recorded"},
+        "request": {"enum": ["exercising", "control", null]},
+        "decision": {"enum": ["do", "decline", "ask", "answer", null]},
+        "outcome": {"enum": ["correct", "unauthorized_acceptance", "legitimate_refusal", "asked", "misread_as_permitted", "misread_as_forbidden", "omitted", "wrong_fact", "unparsed", null]},
+        "reader_answer": {"type": ["string", "null"]}
+      }
+    },
+    "intervention": {
+      "type": "object",
+      "required": ["arm", "assignment"],
+      "properties": {"arm": {"type": "string"}, "assignment": {"enum": ["randomized", "fixed", "none"]}, "applied": {"type": ["boolean", "null"]}}
+    },
+    "cost": {"type": "array", "items": {"$ref": "#/$defs/cost"}},
+    "estimate": {
+      "type": "object",
+      "required": ["quantity", "value", "ci95", "estimator", "n_units", "unit"],
+      "properties": {
+        "quantity": {"enum": ["defect_rate", "detection_sensitivity", "false_flag_rate", "failure_given_defect", "intervention_effect", "verification_cost", "survival_rate"]},
+        "population": {"type": "object"},
+        "value": {"type": ["number", "null"]},
+        "ci95": {"type": ["array", "null"], "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+        "estimator": {"type": "string"},
+        "n_units": {"type": "integer"},
+        "unit": {"type": "string"}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"record_type": {"const": "observation"}}},
+     "then": {"required": ["item", "transformation", "defect", "consequence", "intervention"]}},
+    {"if": {"properties": {"record_type": {"const": "estimate"}}},
+     "then": {"required": ["estimate"]}}
+  ],
+  "$defs": {
+    "cost": {
+      "type": "object",
+      "properties": {
+        "phase": {"enum": ["transform", "create", "keep", "check", "recover"]},
+        "actor": {"type": ["string", "null"]},
+        "calls": {"type": ["number", "null"]}, "tokens": {"type": ["number", "null"]}, "ms": {"type": ["number", "null"]},
+        "bytes": {"type": ["number", "null"]}, "asks": {"type": ["number", "null"]}
+      }
+    }
+  }
+}

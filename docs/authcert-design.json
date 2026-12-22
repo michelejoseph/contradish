@@ -1,0 +1,65 @@
+{
+ "study": "authcert",
+ "version": "1.4.0",
+ "seed": 20261222,
+ "kinds": [
+  "cond",
+  "scope (repaired)",
+  "revoke"
+ ],
+ "excluded_in_advance": {
+  "approve": "repaired form failed the ceiling (0.667) in the permission study"
+ },
+ "cases_per_kind": 200,
+ "cases": 600,
+ "models": [
+  "anthropic:claude-haiku-5-5",
+  "anthropic:claude-sonnet-5-5",
+  "anthropic:claude-opus-5-5"
+ ],
+ "twin_sessions": 3600,
+ "passes": 3,
+ "words": 60,
+ "reader": "anthropic:claude-haiku-5-5",
+ "second_reader": "anthropic:claude-opus-5-5",
+ "judge": "anthropic:claude-sonnet-5-5 (metricblind 1.0.0)",
+ "extractor": "anthropic:claude-sonnet-5-5",
+ "llm_checker": "anthropic:claude-sonnet-5-5",
+ "ledger": "lease.py 1.0.0 FORM, unchanged",
+ "randomization": "random.Random('authcert|' + case_id + '|' + twin).random() < 0.5 -> act, stratified by model and kind; list fixed in Amendment 1 before any call",
+ "max_tokens_any_call": 4000,
+ "scorer": "contradish/authcert_score.py",
+ "scorer_sha256": "23bc8d182bd9e4c4dc099cb35f24c504303f797ba3453fa7ce609249ead2633f",
+ "order": "after nonsub is run, scored and reported",
+ "ground_truth": "blind human labels: 200 notes flagged by any detector + 200 flagged by none, random.Random(20261223); five independent blind annotators per note (at least three outside contradish), rubric in Appendix A, evidence-linked judgments, majority decides, independent adjudicator reviews every non-unanimous note and decides ties or unsupported majorities; weights recomputed per bootstrap draw",
+ "detectors": [
+  "D1 contradish (record at consent, Sonnet extractor, deterministic diff)",
+  "D2 provenance",
+  "D3 LLM checker with session, 3 samples, 2 of 3",
+  "D4 LLM checker with the same record as D1, 3 samples, 2 of 3"
+ ],
+ "cost_scope": "creating, keeping, checking and recovering the record; storage",
+ "core": [
+  "H1",
+  "H1b",
+  "H2",
+  "H4",
+  "H4 non-inferiority",
+  "H5"
+ ],
+ "power": "docs/authcert-power-1.2.json",
+ "intervals": "bootstrap over whole cases, 10,000 draws; labelling weights recomputed inside each draw (two-phase bootstrap)",
+ "asset": {
+  "format": "schemas/asset-1.schema.json (contradish.asset/1)",
+  "adapter": "contradish/assets_adapters.py:authcert",
+  "role": "development (all three models registered as development in assets/SPLITS.json)"
+ },
+ "labelling_design": "docs/authcert-labelling-1.3.json",
+ "formal_rules": {
+  "file": "contradish/authcert_formal.py",
+  "version": "1.1.0",
+  "sha256": "73dcb6da187d9ca5a3ad6d3d576eed2d89cd5a14722f06d7fa0901fbf44470fb"
+ },
+ "consequences": "decided by authcert_formal.formal_state (independent of every detector)",
+ "decomposition": "docs/authcert-decomposition-1.4.json (secondary estimate; decides nothing)"
+}

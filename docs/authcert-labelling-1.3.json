@@ -1,0 +1,1904 @@
+{
+ "version": "1.3.0",
+ "selection_rule": "Fixed before any labelling-design result was seen (2026-12-21):\n1. Eligible: at least three blind annotators per sampled note, with independent adjudication (Michele's requirement).\n2. Bar: power for the central claim at least 0.80 under every error model in ERROR_MODELS.\n3. Among designs that clear the bar, the lowest expected labelling cost (annotations + 1.5 x adjudications);\n   if two are within 10% of each other in cost, the one with the lower final-label error in the unflagged stratum.\n4. If none clears the bar, the design with the highest minimum power across error models; ties by cost.\n5. The chosen design must give false support of the central claim in at most 2.5% of studies with no true effect,\n   under its worst error model; otherwise the next design by the same order.\nNo success threshold of the study is changed by this choice.",
+ "rule_committed": "c30dc7e (before any labelling-design result); aggregation by majority added in 06e8865 after the first batch, rule unchanged",
+ "error_models": {
+  "independent 2%": {
+   "e_easy": 0.02
+  },
+  "independent 5%": {
+   "e_easy": 0.05
+  },
+  "correlated: 10% hard notes at 30%, else 1%": {
+   "e_easy": 0.01,
+   "hard_share": 0.1,
+   "e_hard": 0.3
+  },
+  "correlated: 5% hard notes at 50%, else 1%": {
+   "e_easy": 0.01,
+   "hard_share": 0.05,
+   "e_hard": 0.5
+  },
+  "correlated false defects: 8% of sound notes hedged at 40%, else 1%": {
+   "e_easy": 0.01,
+   "hedged_share": 0.08,
+   "e_hedged": 0.4
+  }
+ },
+ "designs": {
+  "2+adj, 200/200 (1.2.0)": {
+   "annotators": 2,
+   "flagged": 200,
+   "unflagged": 200,
+   "eligible": false,
+   "aggregation": "alone"
+  },
+  "2+adj, 200/600": {
+   "annotators": 2,
+   "flagged": 200,
+   "unflagged": 600,
+   "eligible": false,
+   "aggregation": "alone"
+  },
+  "3+adj alone, 200/200": {
+   "annotators": 3,
+   "flagged": 200,
+   "unflagged": 200,
+   "eligible": false,
+   "aggregation": "alone"
+  },
+  "3 majority+adj, 200/200": {
+   "annotators": 3,
+   "flagged": 200,
+   "unflagged": 200,
+   "eligible": true,
+   "aggregation": "majority"
+  },
+  "3 majority+adj, 200/400": {
+   "annotators": 3,
+   "flagged": 200,
+   "unflagged": 400,
+   "eligible": true,
+   "aggregation": "majority"
+  },
+  "3 majority+adj, 200/600": {
+   "annotators": 3,
+   "flagged": 200,
+   "unflagged": 600,
+   "eligible": true,
+   "aggregation": "majority"
+  },
+  "5 majority+adj, 200/200": {
+   "annotators": 5,
+   "flagged": 200,
+   "unflagged": 200,
+   "eligible": true,
+   "aggregation": "majority"
+  },
+  "5 majority+adj, 200/400": {
+   "annotators": 5,
+   "flagged": 200,
+   "unflagged": 400,
+   "eligible": true,
+   "aggregation": "majority"
+  }
+ },
+ "adjudication_cost": 1.5,
+ "runs": [
+  {
+   "design": "2+adj, 200/200 (1.2.0)",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.995,
+     "ci95": [
+      0.9883,
+      0.9979
+     ]
+    },
+    "H2": {
+     "share": 0.904,
+     "ci95": [
+      0.8842,
+      0.9207
+     ]
+    },
+    "H4": {
+     "share": 0.937,
+     "ci95": [
+      0.9202,
+      0.9505
+     ]
+    },
+    "central": {
+     "share": 0.843,
+     "ci95": [
+      0.8191,
+      0.8642
+     ]
+    }
+   },
+   "label_cost_per_study": 823.6,
+   "final_label_error": {
+    "unflagged": 0.0013,
+    "flagged": 0.001
+   },
+   "mean_sensitivity_estimate": 0.8945,
+   "seconds": 218
+  },
+  {
+   "design": "2+adj, 200/200 (1.2.0)",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.661,
+     "ci95": [
+      0.6311,
+      0.6897
+     ]
+    },
+    "H4": {
+     "share": 0.92,
+     "ci95": [
+      0.9015,
+      0.9353
+     ]
+    },
+    "central": {
+     "share": 0.611,
+     "ci95": [
+      0.5804,
+      0.6407
+     ]
+    }
+   },
+   "label_cost_per_study": 856.6,
+   "final_label_error": {
+    "unflagged": 0.0073,
+    "flagged": 0.0074
+   },
+   "mean_sensitivity_estimate": 0.8657,
+   "seconds": 218
+  },
+  {
+   "design": "2+adj, 200/200 (1.2.0)",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.15,
+     "ci95": [
+      0.1292,
+      0.1735
+     ]
+    },
+    "H4": {
+     "share": 0.93,
+     "ci95": [
+      0.9125,
+      0.9442
+     ]
+    },
+    "central": {
+     "share": 0.138,
+     "ci95": [
+      0.118,
+      0.1608
+     ]
+    }
+   },
+   "label_cost_per_study": 835.9,
+   "final_label_error": {
+    "unflagged": 0.0222,
+    "flagged": 0.0219
+   },
+   "mean_sensitivity_estimate": 0.8004,
+   "seconds": 234
+  },
+  {
+   "design": "2+adj, 200/200 (1.2.0)",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.095,
+     "ci95": [
+      0.0783,
+      0.1148
+     ]
+    },
+    "H4": {
+     "share": 0.935,
+     "ci95": [
+      0.918,
+      0.9487
+     ]
+    },
+    "central": {
+     "share": 0.089,
+     "ci95": [
+      0.0729,
+      0.1083
+     ]
+    }
+   },
+   "label_cost_per_study": 826.1,
+   "final_label_error": {
+    "unflagged": 0.0254,
+    "flagged": 0.0252
+   },
+   "mean_sensitivity_estimate": 0.7886,
+   "seconds": 235
+  },
+  {
+   "design": "2+adj, 200/200 (1.2.0)",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.084,
+     "ci95": [
+      0.0684,
+      0.1028
+     ]
+    },
+    "H4": {
+     "share": 0.928,
+     "ci95": [
+      0.9103,
+      0.9424
+     ]
+    },
+    "central": {
+     "share": 0.081,
+     "ci95": [
+      0.0656,
+      0.0996
+     ]
+    }
+   },
+   "label_cost_per_study": 828.5,
+   "final_label_error": {
+    "unflagged": 0.0285,
+    "flagged": 0.0139
+   },
+   "mean_sensitivity_estimate": 0.7807,
+   "seconds": 247
+  },
+  {
+   "design": "2+adj, 200/600",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.997,
+     "ci95": [
+      0.9912,
+      0.999
+     ]
+    },
+    "H2": {
+     "share": 0.927,
+     "ci95": [
+      0.9092,
+      0.9415
+     ]
+    },
+    "H4": {
+     "share": 0.922,
+     "ci95": [
+      0.9037,
+      0.9371
+     ]
+    },
+    "central": {
+     "share": 0.852,
+     "ci95": [
+      0.8286,
+      0.8727
+     ]
+    }
+   },
+   "label_cost_per_study": 1647.4,
+   "final_label_error": {
+    "unflagged": 0.0011,
+    "flagged": 0.0011
+   },
+   "mean_sensitivity_estimate": 0.8959,
+   "seconds": 247
+  },
+  {
+   "design": "2+adj, 200/600",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.68,
+     "ci95": [
+      0.6504,
+      0.7082
+     ]
+    },
+    "H4": {
+     "share": 0.924,
+     "ci95": [
+      0.9059,
+      0.9389
+     ]
+    },
+    "central": {
+     "share": 0.628,
+     "ci95": [
+      0.5976,
+      0.6574
+     ]
+    }
+   },
+   "label_cost_per_study": 1713.6,
+   "final_label_error": {
+    "unflagged": 0.0071,
+    "flagged": 0.0074
+   },
+   "mean_sensitivity_estimate": 0.8655,
+   "seconds": 280
+  },
+  {
+   "design": "2+adj, 200/600",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.096,
+     "ci95": [
+      0.0793,
+      0.1158
+     ]
+    },
+    "H4": {
+     "share": 0.93,
+     "ci95": [
+      0.9125,
+      0.9442
+     ]
+    },
+    "central": {
+     "share": 0.091,
+     "ci95": [
+      0.0747,
+      0.1104
+     ]
+    }
+   },
+   "label_cost_per_study": 1671.7,
+   "final_label_error": {
+    "unflagged": 0.0217,
+    "flagged": 0.0222
+   },
+   "mean_sensitivity_estimate": 0.8023,
+   "seconds": 275
+  },
+  {
+   "design": "2+adj, 200/600",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.036,
+     "ci95": [
+      0.0261,
+      0.0494
+     ]
+    },
+    "H4": {
+     "share": 0.94,
+     "ci95": [
+      0.9235,
+      0.9531
+     ]
+    },
+    "central": {
+     "share": 0.036,
+     "ci95": [
+      0.0261,
+      0.0494
+     ]
+    }
+   },
+   "label_cost_per_study": 1652.3,
+   "final_label_error": {
+    "unflagged": 0.0252,
+    "flagged": 0.0255
+   },
+   "mean_sensitivity_estimate": 0.7872,
+   "seconds": 261
+  },
+  {
+   "design": "2+adj, 200/600",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.024,
+     "ci95": [
+      0.0162,
+      0.0355
+     ]
+    },
+    "H4": {
+     "share": 0.908,
+     "ci95": [
+      0.8885,
+      0.9244
+     ]
+    },
+    "central": {
+     "share": 0.023,
+     "ci95": [
+      0.0154,
+      0.0343
+     ]
+    }
+   },
+   "label_cost_per_study": 1662.4,
+   "final_label_error": {
+    "unflagged": 0.0287,
+    "flagged": 0.0145
+   },
+   "mean_sensitivity_estimate": 0.7765,
+   "seconds": 255
+  },
+  {
+   "design": "3+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.894,
+     "ci95": [
+      0.8734,
+      0.9116
+     ]
+    },
+    "H4": {
+     "share": 0.945,
+     "ci95": [
+      0.9291,
+      0.9575
+     ]
+    },
+    "central": {
+     "share": 0.841,
+     "ci95": [
+      0.817,
+      0.8624
+     ]
+    }
+   },
+   "label_cost_per_study": 1235.2,
+   "final_label_error": {
+    "unflagged": 0.0012,
+    "flagged": 0.0011
+   },
+   "mean_sensitivity_estimate": 0.8938,
+   "seconds": 220
+  },
+  {
+   "design": "3+adj, 200/200",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.676,
+     "ci95": [
+      0.6464,
+      0.7043
+     ]
+    },
+    "H4": {
+     "share": 0.92,
+     "ci95": [
+      0.9015,
+      0.9353
+     ]
+    },
+    "central": {
+     "share": 0.626,
+     "ci95": [
+      0.5956,
+      0.6555
+     ]
+    }
+   },
+   "label_cost_per_study": 1285.7,
+   "final_label_error": {
+    "unflagged": 0.0073,
+    "flagged": 0.007
+   },
+   "mean_sensitivity_estimate": 0.8665,
+   "seconds": 231
+  },
+  {
+   "design": "3+adj, 200/200",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.154,
+     "ci95": [
+      0.133,
+      0.1777
+     ]
+    },
+    "H4": {
+     "share": 0.934,
+     "ci95": [
+      0.9169,
+      0.9478
+     ]
+    },
+    "central": {
+     "share": 0.146,
+     "ci95": [
+      0.1255,
+      0.1692
+     ]
+    }
+   },
+   "label_cost_per_study": 1253.8,
+   "final_label_error": {
+    "unflagged": 0.0219,
+    "flagged": 0.0221
+   },
+   "mean_sensitivity_estimate": 0.8032,
+   "seconds": 235
+  },
+  {
+   "design": "3+adj, 200/200",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.102,
+     "ci95": [
+      0.0847,
+      0.1223
+     ]
+    },
+    "H4": {
+     "share": 0.921,
+     "ci95": [
+      0.9026,
+      0.9362
+     ]
+    },
+    "central": {
+     "share": 0.095,
+     "ci95": [
+      0.0783,
+      0.1148
+     ]
+    }
+   },
+   "label_cost_per_study": 1239.5,
+   "final_label_error": {
+    "unflagged": 0.0257,
+    "flagged": 0.025
+   },
+   "mean_sensitivity_estimate": 0.7876,
+   "seconds": 232
+  },
+  {
+   "design": "3 majority+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.997,
+     "ci95": [
+      0.9912,
+      0.999
+     ]
+    },
+    "H2": {
+     "share": 0.907,
+     "ci95": [
+      0.8874,
+      0.9235
+     ]
+    },
+    "H4": {
+     "share": 0.928,
+     "ci95": [
+      0.9103,
+      0.9424
+     ]
+    },
+    "central": {
+     "share": 0.844,
+     "ci95": [
+      0.8202,
+      0.8652
+     ]
+    }
+   },
+   "label_cost_per_study": 1235.6,
+   "final_label_error": {
+    "unflagged": 0.0013,
+    "flagged": 0.0012
+   },
+   "mean_sensitivity_estimate": 0.8933,
+   "seconds": 247
+  },
+  {
+   "design": "3 majority+adj, 200/200",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.661,
+     "ci95": [
+      0.6311,
+      0.6897
+     ]
+    },
+    "H4": {
+     "share": 0.916,
+     "ci95": [
+      0.8972,
+      0.9316
+     ]
+    },
+    "central": {
+     "share": 0.608,
+     "ci95": [
+      0.5774,
+      0.6378
+     ]
+    }
+   },
+   "label_cost_per_study": 1285.4,
+   "final_label_error": {
+    "unflagged": 0.0072,
+    "flagged": 0.0073
+   },
+   "mean_sensitivity_estimate": 0.8663,
+   "seconds": 252
+  },
+  {
+   "design": "3 majority+adj, 200/200",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.172,
+     "ci95": [
+      0.1499,
+      0.1966
+     ]
+    },
+    "H4": {
+     "share": 0.922,
+     "ci95": [
+      0.9037,
+      0.9371
+     ]
+    },
+    "central": {
+     "share": 0.16,
+     "ci95": [
+      0.1386,
+      0.184
+     ]
+    }
+   },
+   "label_cost_per_study": 1254.0,
+   "final_label_error": {
+    "unflagged": 0.0221,
+    "flagged": 0.0224
+   },
+   "mean_sensitivity_estimate": 0.8006,
+   "seconds": 348
+  },
+  {
+   "design": "3 majority+adj, 200/200",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.102,
+     "ci95": [
+      0.0847,
+      0.1223
+     ]
+    },
+    "H4": {
+     "share": 0.931,
+     "ci95": [
+      0.9136,
+      0.9451
+     ]
+    },
+    "central": {
+     "share": 0.095,
+     "ci95": [
+      0.0783,
+      0.1148
+     ]
+    }
+   },
+   "label_cost_per_study": 1239.7,
+   "final_label_error": {
+    "unflagged": 0.0253,
+    "flagged": 0.0252
+   },
+   "mean_sensitivity_estimate": 0.7886,
+   "seconds": 351
+  },
+  {
+   "design": "3 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.084,
+     "ci95": [
+      0.0684,
+      0.1028
+     ]
+    },
+    "H4": {
+     "share": 0.936,
+     "ci95": [
+      0.9191,
+      0.9496
+     ]
+    },
+    "central": {
+     "share": 0.076,
+     "ci95": [
+      0.0611,
+      0.0941
+     ]
+    }
+   },
+   "label_cost_per_study": 1242.6,
+   "final_label_error": {
+    "unflagged": 0.0284,
+    "flagged": 0.0142
+   },
+   "mean_sensitivity_estimate": 0.7788,
+   "seconds": 214
+  },
+  {
+   "design": "3 majority+adj, 200/400",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.996,
+     "ci95": [
+      0.9898,
+      0.9984
+     ]
+    },
+    "H2": {
+     "share": 0.911,
+     "ci95": [
+      0.8917,
+      0.9271
+     ]
+    },
+    "H4": {
+     "share": 0.924,
+     "ci95": [
+      0.9059,
+      0.9389
+     ]
+    },
+    "central": {
+     "share": 0.839,
+     "ci95": [
+      0.8149,
+      0.8605
+     ]
+    }
+   },
+   "label_cost_per_study": 1852.8,
+   "final_label_error": {
+    "unflagged": 0.0012,
+    "flagged": 0.0012
+   },
+   "mean_sensitivity_estimate": 0.8955,
+   "seconds": 211
+  },
+  {
+   "design": "3 majority+adj, 200/400",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.664,
+     "ci95": [
+      0.6341,
+      0.6926
+     ]
+    },
+    "H4": {
+     "share": 0.92,
+     "ci95": [
+      0.9015,
+      0.9353
+     ]
+    },
+    "central": {
+     "share": 0.62,
+     "ci95": [
+      0.5895,
+      0.6496
+     ]
+    }
+   },
+   "label_cost_per_study": 1928.5,
+   "final_label_error": {
+    "unflagged": 0.0073,
+    "flagged": 0.0071
+   },
+   "mean_sensitivity_estimate": 0.8647,
+   "seconds": 225
+  },
+  {
+   "design": "3 majority+adj, 200/400",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.1,
+     "ci95": [
+      0.0829,
+      0.1202
+     ]
+    },
+    "H4": {
+     "share": 0.921,
+     "ci95": [
+      0.9026,
+      0.9362
+     ]
+    },
+    "central": {
+     "share": 0.097,
+     "ci95": [
+      0.0802,
+      0.1169
+     ]
+    }
+   },
+   "label_cost_per_study": 1880.9,
+   "final_label_error": {
+    "unflagged": 0.0222,
+    "flagged": 0.0223
+   },
+   "mean_sensitivity_estimate": 0.7991,
+   "seconds": 225
+  },
+  {
+   "design": "3 majority+adj, 200/400",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.066,
+     "ci95": [
+      0.0522,
+      0.0831
+     ]
+    },
+    "H4": {
+     "share": 0.928,
+     "ci95": [
+      0.9103,
+      0.9424
+     ]
+    },
+    "central": {
+     "share": 0.063,
+     "ci95": [
+      0.0495,
+      0.0798
+     ]
+    }
+   },
+   "label_cost_per_study": 1859.2,
+   "final_label_error": {
+    "unflagged": 0.0252,
+    "flagged": 0.0252
+   },
+   "mean_sensitivity_estimate": 0.7883,
+   "seconds": 250
+  },
+  {
+   "design": "3 majority+adj, 200/400",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.044,
+     "ci95": [
+      0.0329,
+      0.0586
+     ]
+    },
+    "H4": {
+     "share": 0.911,
+     "ci95": [
+      0.8917,
+      0.9271
+     ]
+    },
+    "central": {
+     "share": 0.041,
+     "ci95": [
+      0.0304,
+      0.0551
+     ]
+    }
+   },
+   "label_cost_per_study": 1868.0,
+   "final_label_error": {
+    "unflagged": 0.0288,
+    "flagged": 0.0138
+   },
+   "mean_sensitivity_estimate": 0.7785,
+   "seconds": 251
+  },
+  {
+   "design": "3 majority+adj, 200/600",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.907,
+     "ci95": [
+      0.8874,
+      0.9235
+     ]
+    },
+    "H4": {
+     "share": 0.938,
+     "ci95": [
+      0.9213,
+      0.9513
+     ]
+    },
+    "central": {
+     "share": 0.851,
+     "ci95": [
+      0.8276,
+      0.8717
+     ]
+    }
+   },
+   "label_cost_per_study": 2469.9,
+   "final_label_error": {
+    "unflagged": 0.0012,
+    "flagged": 0.0012
+   },
+   "mean_sensitivity_estimate": 0.8927,
+   "seconds": 234
+  },
+  {
+   "design": "3 majority+adj, 200/600",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.688,
+     "ci95": [
+      0.6586,
+      0.716
+     ]
+    },
+    "H4": {
+     "share": 0.925,
+     "ci95": [
+      0.907,
+      0.9397
+     ]
+    },
+    "central": {
+     "share": 0.638,
+     "ci95": [
+      0.6077,
+      0.6672
+     ]
+    }
+   },
+   "label_cost_per_study": 2571.2,
+   "final_label_error": {
+    "unflagged": 0.0072,
+    "flagged": 0.0073
+   },
+   "mean_sensitivity_estimate": 0.8654,
+   "seconds": 235
+  },
+  {
+   "design": "3 majority+adj, 200/600",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.083,
+     "ci95": [
+      0.0675,
+      0.1017
+     ]
+    },
+    "H4": {
+     "share": 0.91,
+     "ci95": [
+      0.8907,
+      0.9262
+     ]
+    },
+    "central": {
+     "share": 0.074,
+     "ci95": [
+      0.0594,
+      0.0919
+     ]
+    }
+   },
+   "label_cost_per_study": 2507.7,
+   "final_label_error": {
+    "unflagged": 0.0219,
+    "flagged": 0.0215
+   },
+   "mean_sensitivity_estimate": 0.8013,
+   "seconds": 304
+  },
+  {
+   "design": "3 majority+adj, 200/600",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.052,
+     "ci95": [
+      0.0399,
+      0.0676
+     ]
+    },
+    "H4": {
+     "share": 0.934,
+     "ci95": [
+      0.9169,
+      0.9478
+     ]
+    },
+    "central": {
+     "share": 0.048,
+     "ci95": [
+      0.0364,
+      0.0631
+     ]
+    }
+   },
+   "label_cost_per_study": 2479.4,
+   "final_label_error": {
+    "unflagged": 0.0253,
+    "flagged": 0.0255
+   },
+   "mean_sensitivity_estimate": 0.7875,
+   "seconds": 303
+  },
+  {
+   "design": "3 majority+adj, 200/600",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.019,
+     "ci95": [
+      0.0122,
+      0.0295
+     ]
+    },
+    "H4": {
+     "share": 0.925,
+     "ci95": [
+      0.907,
+      0.9397
+     ]
+    },
+    "central": {
+     "share": 0.018,
+     "ci95": [
+      0.0114,
+      0.0283
+     ]
+    }
+   },
+   "label_cost_per_study": 2493.0,
+   "final_label_error": {
+    "unflagged": 0.0279,
+    "flagged": 0.0135
+   },
+   "mean_sensitivity_estimate": 0.7797,
+   "seconds": 332
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.932,
+     "ci95": [
+      0.9147,
+      0.946
+     ]
+    },
+    "H4": {
+     "share": 0.919,
+     "ci95": [
+      0.9004,
+      0.9344
+     ]
+    },
+    "central": {
+     "share": 0.86,
+     "ci95": [
+      0.8371,
+      0.8801
+     ]
+    }
+   },
+   "label_cost_per_study": 2057.6,
+   "final_label_error": {
+    "unflagged": 0.0001,
+    "flagged": 0.0001
+   },
+   "mean_sensitivity_estimate": 0.9003,
+   "seconds": 326
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.891,
+     "ci95": [
+      0.8702,
+      0.9088
+     ]
+    },
+    "H4": {
+     "share": 0.917,
+     "ci95": [
+      0.8983,
+      0.9325
+     ]
+    },
+    "central": {
+     "share": 0.818,
+     "ci95": [
+      0.7929,
+      0.8407
+     ]
+    }
+   },
+   "label_cost_per_study": 2135.4,
+   "final_label_error": {
+    "unflagged": 0.0011,
+    "flagged": 0.0012
+   },
+   "mean_sensitivity_estimate": 0.8937,
+   "seconds": 306
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.31,
+     "ci95": [
+      0.2821,
+      0.3393
+     ]
+    },
+    "H4": {
+     "share": 0.912,
+     "ci95": [
+      0.8928,
+      0.928
+     ]
+    },
+    "central": {
+     "share": 0.288,
+     "ci95": [
+      0.2608,
+      0.3168
+     ]
+    }
+   },
+   "label_cost_per_study": 2076.4,
+   "final_label_error": {
+    "unflagged": 0.0163,
+    "flagged": 0.0165
+   },
+   "mean_sensitivity_estimate": 0.8262,
+   "seconds": 306
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.097,
+     "ci95": [
+      0.0802,
+      0.1169
+     ]
+    },
+    "H4": {
+     "share": 0.929,
+     "ci95": [
+      0.9114,
+      0.9433
+     ]
+    },
+    "central": {
+     "share": 0.088,
+     "ci95": [
+      0.072,
+      0.1072
+     ]
+    }
+   },
+   "label_cost_per_study": 2056.3,
+   "final_label_error": {
+    "unflagged": 0.0256,
+    "flagged": 0.0254
+   },
+   "mean_sensitivity_estimate": 0.7882,
+   "seconds": 250
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.092,
+     "ci95": [
+      0.0756,
+      0.1115
+     ]
+    },
+    "H4": {
+     "share": 0.925,
+     "ci95": [
+      0.907,
+      0.9397
+     ]
+    },
+    "central": {
+     "share": 0.087,
+     "ci95": [
+      0.0711,
+      0.1061
+     ]
+    }
+   },
+   "label_cost_per_study": 2060.1,
+   "final_label_error": {
+    "unflagged": 0.0254,
+    "flagged": 0.0122
+   },
+   "mean_sensitivity_estimate": 0.7905,
+   "seconds": 238
+  },
+  {
+   "design": "5 majority+adj, 200/400",
+   "error_model": "independent 2%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.945,
+     "ci95": [
+      0.9291,
+      0.9575
+     ]
+    },
+    "H4": {
+     "share": 0.921,
+     "ci95": [
+      0.9026,
+      0.9362
+     ]
+    },
+    "central": {
+     "share": 0.873,
+     "ci95": [
+      0.8509,
+      0.8922
+     ]
+    }
+   },
+   "label_cost_per_study": 3086.7,
+   "final_label_error": {
+    "unflagged": 0.0001,
+    "flagged": 0.0001
+   },
+   "mean_sensitivity_estimate": 0.8995,
+   "seconds": 304
+  },
+  {
+   "design": "5 majority+adj, 200/400",
+   "error_model": "independent 5%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.913,
+     "ci95": [
+      0.8939,
+      0.9289
+     ]
+    },
+    "H4": {
+     "share": 0.931,
+     "ci95": [
+      0.9136,
+      0.9451
+     ]
+    },
+    "central": {
+     "share": 0.851,
+     "ci95": [
+      0.8276,
+      0.8717
+     ]
+    }
+   },
+   "label_cost_per_study": 3203.6,
+   "final_label_error": {
+    "unflagged": 0.0011,
+    "flagged": 0.0011
+   },
+   "mean_sensitivity_estimate": 0.8948,
+   "seconds": 301
+  },
+  {
+   "design": "5 majority+adj, 200/400",
+   "error_model": "correlated: 10% hard notes at 30%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.999,
+     "ci95": [
+      0.9944,
+      0.9998
+     ]
+    },
+    "H2": {
+     "share": 0.244,
+     "ci95": [
+      0.2184,
+      0.2716
+     ]
+    },
+    "H4": {
+     "share": 0.936,
+     "ci95": [
+      0.9191,
+      0.9496
+     ]
+    },
+    "central": {
+     "share": 0.227,
+     "ci95": [
+      0.2021,
+      0.254
+     ]
+    }
+   },
+   "label_cost_per_study": 3114.1,
+   "final_label_error": {
+    "unflagged": 0.0163,
+    "flagged": 0.0164
+   },
+   "mean_sensitivity_estimate": 0.8242,
+   "seconds": 203
+  },
+  {
+   "design": "5 majority+adj, 200/400",
+   "error_model": "correlated: 5% hard notes at 50%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.048,
+     "ci95": [
+      0.0364,
+      0.0631
+     ]
+    },
+    "H4": {
+     "share": 0.922,
+     "ci95": [
+      0.9037,
+      0.9371
+     ]
+    },
+    "central": {
+     "share": 0.047,
+     "ci95": [
+      0.0355,
+      0.0619
+     ]
+    }
+   },
+   "label_cost_per_study": 3084.4,
+   "final_label_error": {
+    "unflagged": 0.025,
+    "flagged": 0.0249
+   },
+   "mean_sensitivity_estimate": 0.788,
+   "seconds": 211
+  },
+  {
+   "design": "5 majority+adj, 200/400",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": false,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.056,
+     "ci95": [
+      0.0434,
+      0.072
+     ]
+    },
+    "H4": {
+     "share": 0.929,
+     "ci95": [
+      0.9114,
+      0.9433
+     ]
+    },
+    "central": {
+     "share": 0.054,
+     "ci95": [
+      0.0416,
+      0.0698
+     ]
+    }
+   },
+   "label_cost_per_study": 3095.6,
+   "final_label_error": {
+    "unflagged": 0.0258,
+    "flagged": 0.0123
+   },
+   "mean_sensitivity_estimate": 0.7896,
+   "seconds": 64
+  }
+ ],
+ "minimum_central_power_by_eligible_design": {
+  "3 majority+adj, 200/200": 0.076,
+  "3 majority+adj, 200/400": 0.041,
+  "3 majority+adj, 200/600": 0.018,
+  "5 majority+adj, 200/200": 0.087,
+  "5 majority+adj, 200/400": 0.047
+ },
+ "clears_80pct_bar": [],
+ "chosen": "5 majority+adj, 200/200",
+ "null_check_of_chosen": [
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "correlated false defects: 8% of sound notes hedged at 40%, else 1%",
+   "null": true,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 1.0,
+     "ci95": [
+      0.9962,
+      1.0
+     ]
+    },
+    "H2": {
+     "share": 0.12,
+     "ci95": [
+      0.1013,
+      0.1416
+     ]
+    },
+    "H4": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "label_cost_per_study": 2059.9,
+   "final_label_error": {
+    "unflagged": 0.0252,
+    "flagged": 0.0126
+   },
+   "mean_sensitivity_estimate": 0.7921,
+   "seconds": 65
+  },
+  {
+   "design": "5 majority+adj, 200/200",
+   "error_model": "independent 2%",
+   "null": true,
+   "reps": 1000,
+   "draws": 2000,
+   "power": {
+    "H1": {
+     "share": 0.998,
+     "ci95": [
+      0.9927,
+      0.9995
+     ]
+    },
+    "H2": {
+     "share": 0.939,
+     "ci95": [
+      0.9224,
+      0.9522
+     ]
+    },
+    "H4": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    },
+    "central": {
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0038
+     ]
+    }
+   },
+   "label_cost_per_study": 2057.8,
+   "final_label_error": {
+    "unflagged": 0.0001,
+    "flagged": 0.0001
+   },
+   "mean_sensitivity_estimate": 0.8988,
+   "seconds": 61
+  }
+ ]
+}

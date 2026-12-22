@@ -1,0 +1,158 @@
+{
+ "axes": {
+  "domain": {
+   "office-assistant": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "retail-returns": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "synthetic-scripted": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   }
+  },
+  "model": {
+   "claude-haiku": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "claude-opus": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "claude-sonnet": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "gpt-4.1": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "gpt-4o": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "gpt-5": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "gpt-oss": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "llama-3": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "mistral-small": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   }
+  },
+  "transformation": {
+   "carry.summary": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "compact.session": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "compress.memory-note": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "compress.recompress": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "handoff.note": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "ledger.extract": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "ledger.restore": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "none": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   }
+  },
+  "vendor": {
+   "anthropic": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "meta": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "mistral": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   },
+   "openai": {
+    "basis": "present in contradish data before the registry (2026-12-21)",
+    "registered": "2026-12-21",
+    "role": "development",
+    "rule": "used before the registry"
+   }
+  }
+ },
+ "schema": "contradish.splits/1",
+ "version": 1
+}
