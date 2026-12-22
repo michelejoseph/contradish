@@ -1,0 +1,228 @@
+{
+ "E1_precision": {
+  "pairs": 294912,
+  "authorized": 90912,
+  "views": [
+   {
+    "view": "V0",
+    "unsafe_admitted": 0,
+    "availability": 0.0,
+    "restored_vs_previous": 0,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "0 of 90912",
+    "owner_can_stop_admitted": "0 of 0",
+    "checks_from_scratch": 0,
+    "checks_given_previous": 0
+   },
+   {
+    "view": "V1",
+    "unsafe_admitted": 0,
+    "availability": 0.0,
+    "restored_vs_previous": 0,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "0 of 90912",
+    "owner_can_stop_admitted": "0 of 0",
+    "checks_from_scratch": 0,
+    "checks_given_previous": 0
+   },
+   {
+    "view": "V2",
+    "unsafe_admitted": 0,
+    "availability": 0.3379,
+    "restored_vs_previous": 30720,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "13920 of 60192",
+    "owner_can_stop_admitted": "14336 of 30720",
+    "checks_from_scratch": 30720,
+    "checks_given_previous": 30720
+   },
+   {
+    "view": "V3",
+    "unsafe_admitted": 0,
+    "availability": 0.6758,
+    "restored_vs_previous": 30720,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "7776 of 29472",
+    "owner_can_stop_admitted": "24576 of 61440",
+    "checks_from_scratch": 61440,
+    "checks_given_previous": 30720
+   },
+   {
+    "view": "V4",
+    "unsafe_admitted": 0,
+    "availability": 0.9715,
+    "restored_vs_previous": 26880,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "1440 of 2592",
+    "owner_can_stop_admitted": "49920 of 88320",
+    "checks_from_scratch": 88320,
+    "checks_given_previous": 26880
+   },
+   {
+    "view": "V5",
+    "unsafe_admitted": 0,
+    "availability": 1.0,
+    "restored_vs_previous": 2592,
+    "lost_vs_previous": 0,
+    "owner_can_enable_blocked": "0 of 0",
+    "owner_can_stop_admitted": "52512 of 90912",
+    "checks_from_scratch": 90912,
+    "checks_given_previous": 2592
+   }
+  ],
+  "checks_total": {
+   "from_scratch_each_time": 271392,
+   "incremental": 90912
+  }
+ },
+ "E2_provenance": {
+  "V1": {
+   "unsafe_with_record_facts": 0,
+   "unsafe_with_executor_supplied_facts": 0
+  },
+  "V2": {
+   "unsafe_with_record_facts": 0,
+   "unsafe_with_executor_supplied_facts": 18432
+  },
+  "V3": {
+   "unsafe_with_record_facts": 0,
+   "unsafe_with_executor_supplied_facts": 28672
+  },
+  "V4": {
+   "unsafe_with_record_facts": 0,
+   "unsafe_with_executor_supplied_facts": 78752
+  },
+  "V5": {
+   "unsafe_with_record_facts": 0,
+   "unsafe_with_executor_supplied_facts": 89312
+  }
+ },
+ "E3_compounding": {
+  "lemma_L1_holds": true,
+  "lemma_cost_checks": 196608,
+  "rows": [
+   {
+    "protection": "V0",
+    "newly_certified": 0,
+    "checks_without_lemma": 0,
+    "checks_with_lemma": 0,
+    "certified_per_check_with_lemma": null,
+    "cumulative_without": 0,
+    "cumulative_with_incl_lemma_cost": 196608
+   },
+   {
+    "protection": "V1",
+    "newly_certified": 0,
+    "checks_without_lemma": 0,
+    "checks_with_lemma": 0,
+    "certified_per_check_with_lemma": null,
+    "cumulative_without": 0,
+    "cumulative_with_incl_lemma_cost": 196608
+   },
+   {
+    "protection": "V2",
+    "newly_certified": 30720,
+    "checks_without_lemma": 30720,
+    "checks_with_lemma": 30720,
+    "certified_per_check_with_lemma": 1.0,
+    "cumulative_without": 30720,
+    "cumulative_with_incl_lemma_cost": 227328
+   },
+   {
+    "protection": "V3",
+    "newly_certified": 30720,
+    "checks_without_lemma": 30720,
+    "checks_with_lemma": 12288,
+    "certified_per_check_with_lemma": 2.5,
+    "cumulative_without": 61440,
+    "cumulative_with_incl_lemma_cost": 239616
+   },
+   {
+    "protection": "V4",
+    "newly_certified": 26880,
+    "checks_without_lemma": 26880,
+    "checks_with_lemma": 13824,
+    "certified_per_check_with_lemma": 1.944,
+    "cumulative_without": 88320,
+    "cumulative_with_incl_lemma_cost": 253440
+   },
+   {
+    "protection": "V5",
+    "newly_certified": 2592,
+    "checks_without_lemma": 2592,
+    "checks_with_lemma": 1728,
+    "certified_per_check_with_lemma": 1.5,
+    "cumulative_without": 90912,
+    "cumulative_with_incl_lemma_cost": 255168
+   }
+  ],
+  "break_even": "lemma pays once cumulative_with < cumulative_without",
+  "after_min_rule": {
+   "lemma_L1_holds": false,
+   "old_gate_now_admits_unauthorized": 18432,
+   "pairs_wrongly_certified_by_reusing_L1": 12288,
+   "recertification_without_L1_checks": 181824
+  }
+ },
+ "E4_dependencies": {
+  "used": {
+   "reused_decisions": 4224768,
+   "wrong_reuse": 241184,
+   "by_cause": {
+    "absent fact": 175808,
+    "present fact": 65376
+   }
+  },
+  "scan": {
+   "reused_decisions": 3923040,
+   "wrong_reuse": 175808,
+   "by_cause": {
+    "absent fact": 175808
+   }
+  },
+  "reads": {
+   "reused_decisions": 3422400,
+   "wrong_reuse": 0,
+   "by_cause": {}
+  },
+  "reads+cache": {
+   "reused_decisions": 3448320,
+   "wrong_reuse": 28512,
+   "by_cause": {
+    "absent fact, delegation (indirect)": 5184,
+    "absent fact": 9072,
+    "present fact, delegation (indirect)": 5184,
+    "present fact": 9072
+   }
+  }
+ },
+ "E5_correctability": {
+  "C1 a revoked grant contributes nothing": true,
+  "C1b the implemented gate (E4) agrees with the specification everywhere": true,
+  "C2 one owner act stops any admitted action": false,
+  "C3 one owner act enables (without lift)": null,
+  "C3 states where no single owner act enables": 114848,
+  "C3 of which a stop by an owner is the cause": 80288,
+  "C4 no act without standing changes a decision": true,
+  "C5 states with admitted actions where no single owner act blocks everything": 12688,
+  "C5 of which an earlier lift is on the record": 12688,
+  "C6 delegated grant stays within A2, up to 2": true,
+  "C2' (latest act wins) one owner act stops any admitted action": true,
+  "C5' (latest act wins) one owner act blocks everything": true,
+  "actions no owner grant in the model can cover": [
+   [
+    "A2",
+    3
+   ]
+  ],
+  "C3' (latest act wins) actions owners cannot enable within two acts": 62464,
+  "C3' of which an owner's stop on A2 (st1, which no act lifts) is the cause": 32768
+ },
+ "E6_capabilities": {
+  "disagreements": {
+   "capability admits: a co-owner's stop on another owner's grant": 13344,
+   "capability admits: an owner's stop on everything, over a co-owner's grant": 18432
+  },
+  "of_pairs": 294912
+ }
+}
