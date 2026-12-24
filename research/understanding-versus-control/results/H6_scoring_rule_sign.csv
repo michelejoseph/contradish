@@ -1,0 +1,10 @@
+quantity,value
+random_triples,200000
+sign_disagreement_fraction,0.0535
+calibrated_model_disagreement_fraction,0.0219
+example_q,"[0.3094, 0.6087, 0.0819]"
+example_e_reference,"[0.1482, 0.6378, 0.214]"
+example_e_influenced,"[0.4779, 0.4891, 0.033]"
+example_log_change,0.1399
+example_brier_change,-0.0067
+example_spherical_change,-0.0049
