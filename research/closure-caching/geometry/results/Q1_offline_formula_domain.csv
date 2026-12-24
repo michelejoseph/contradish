@@ -1,0 +1,3 @@
+setting,sequences,lower_bound_violations,equality_fails_example,opt,formula
+"graphic K4, m=2 (rank 3)",55986,0,"((0, 1), (2, 3), (0, 2), (1, 3))",4,3
+"vector space F2^4, m=2 (ambient m+2)",20000,0,"['1010', '1001', '0100', '1000', '0011', '1100', '1000', '0001']",6,5
