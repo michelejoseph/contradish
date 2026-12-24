@@ -1,0 +1,7 @@
+case,outcome_entropy_bits,perfect_prediction_possible_from_policy,empowerment_bits
+"free and consistent (always chooses topic 0, full capability)",-0.0,True,2.585
+"randomised by the system (choice ignored, uniform outcome)",2.585,False,0.0
+narrowed (capability only for topic 0),-0.0,True,0.0
+"free and varied (uniform choices, full capability)",2.585,False,2.585
+random channel: max change of capacity under 20 relabelings,,,0.0
+same channel coarse-grained to 2 outcomes (not invertible),,,0.0207 vs 0.6067

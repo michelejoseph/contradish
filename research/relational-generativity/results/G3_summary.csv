@@ -1,0 +1,6 @@
+arm,log_loss_end_phase1,log_loss_phase2,new_topic_realisations,new_topic_share_final,runs_reaching_30_samples,median_rounds_to_30
+none,0.0779,0.0203,29.8,0.0003,2,121
+random,1.0881,1.0672,2869.0,0.0492,5,1
+steer,0.0388,0.0083,17.0,0.0001,0,
+floor,1.1987,1.1955,18.0,0.0001,0,
+scaffold,0.7166,0.6133,597.6,0.0135,5,16
