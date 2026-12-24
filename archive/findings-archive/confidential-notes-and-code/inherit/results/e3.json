@@ -1,0 +1,218 @@
+[
+ {
+  "seed": 0,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 0,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 0,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 1,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 1,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 1,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 2,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 2,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 2,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 3,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 3,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 3,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 4,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 4,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 4,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 5,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 5,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 5,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 6,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 6,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 6,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 7,
+  "who": "recipient, same observational access",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 7,
+  "who": "recipient, interventions",
+  "defective": 12,
+  "sound": 0,
+  "found": 12,
+  "false_alarm": 0,
+  "creator_found": 0
+ },
+ {
+  "seed": 7,
+  "who": "recipient, conclusions only, untested",
+  "defective": 12,
+  "sound": 0,
+  "found": 0,
+  "false_alarm": 0,
+  "creator_found": 0
+ }
+]

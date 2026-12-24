@@ -1,0 +1,130 @@
+[
+ {
+  "round": 0,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.731,
+   0.731,
+   0.731
+  ],
+  "majority_of_reports": 0.731,
+  "majority_if_independent": 0.731,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 1,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.73,
+   0.73,
+   0.73
+  ],
+  "majority_of_reports": 0.73,
+  "majority_if_independent": 0.73,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 2,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.733,
+   0.733,
+   0.733
+  ],
+  "majority_of_reports": 0.733,
+  "majority_if_independent": 0.733,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 3,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.733,
+   0.733,
+   0.733
+  ],
+  "majority_of_reports": 0.733,
+  "majority_if_independent": 0.733,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 4,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.73,
+   0.73,
+   0.73
+  ],
+  "majority_of_reports": 0.73,
+  "majority_if_independent": 0.73,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 5,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.734,
+   0.734,
+   0.734
+  ],
+  "majority_of_reports": 0.734,
+  "majority_if_independent": 0.734,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 6,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.734,
+   0.734,
+   0.734
+  ],
+  "majority_of_reports": 0.734,
+  "majority_if_independent": 0.734,
+  "pairwise_agreement": 1.0
+ },
+ {
+  "round": 7,
+  "lam": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_accuracy": [
+   0.734,
+   0.734,
+   0.734
+  ],
+  "majority_of_reports": 0.734,
+  "majority_if_independent": 0.734,
+  "pairwise_agreement": 1.0
+ }
+]

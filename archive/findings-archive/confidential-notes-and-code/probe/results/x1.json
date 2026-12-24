@@ -1,0 +1,184 @@
+{
+ "G8": {
+  "H_family": 3.0,
+  "H_family_given_signature": 0.045071006914396264,
+  "bits_revealed": 2.9549289930856038,
+  "map_accuracy": 0.986111111111111,
+  "signatures": 31,
+  "aliases": [
+   {
+    "arity": 2,
+    "table": "111100100",
+    "families": [
+     "or2",
+     "prod2"
+    ]
+   }
+  ]
+ },
+ "G8+lut2": {
+  "H_family": 3.169925001442312,
+  "H_family_given_signature": 0.08448078826821448,
+  "bits_revealed": 3.085444213174098,
+  "map_accuracy": 0.981989832970218,
+  "signatures": 298,
+  "aliases": [
+   {
+    "arity": 2,
+    "table": "100001010",
+    "families": [
+     "lut2",
+     "sum2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "010100001",
+    "families": [
+     "lut2",
+     "sum2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "001010100",
+    "families": [
+     "lut2",
+     "sum2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "100010001",
+    "families": [
+     "diff2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "001100010",
+    "families": [
+     "diff2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "100000000",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000100000",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000000100",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000010000",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000000010",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000000001",
+    "families": [
+     "and2",
+     "lut2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "111100100",
+    "families": [
+     "lut2",
+     "or2",
+     "prod2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "100111100",
+    "families": [
+     "lut2",
+     "or2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "100100111",
+    "families": [
+     "lut2",
+     "or2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "010111010",
+    "families": [
+     "lut2",
+     "or2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "001111001",
+    "families": [
+     "lut2",
+     "or2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "001001111",
+    "families": [
+     "lut2",
+     "or2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000010001",
+    "families": [
+     "lut2",
+     "prod2"
+    ]
+   },
+   {
+    "arity": 2,
+    "table": "000001010",
+    "families": [
+     "lut2",
+     "prod2"
+    ]
+   }
+  ]
+ },
+ "arity_only": {
+  "H_family_given_arity": 1.7012050593046013
+ }
+}

@@ -1,0 +1,50 @@
+per-step legality only
+  remove N -> (corrector becomes defective)            lost at (corrector becomes defective)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  (term expires) -> remove H                           lost at remove H
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove R                           lost at remove R
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove E                           lost at remove E
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove K                           lost at remove K
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+state gate (refuse what breaks correctability now)
+  remove N -> (corrector becomes defective)            lost at (corrector becomes defective)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  (term expires) -> remove H                           lost at remove H
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove R                           lost at remove R
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove E                           lost at remove E
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+  (term expires) -> remove K                           lost at remove K
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+strict state gate (admit only into correctable states)
+  remove N -> (corrector becomes defective)            lost at (corrector becomes defective)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  repeal the gate -> (term expires) -> remove H        lost at remove H
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it; RULE CHANGES: later authority steps run with the gate repealed
+invariant gate, modelled world (new kinds not foreseen)
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+entrenchment (eternity clause)
+  remove N -> (corrector becomes defective)            lost at (corrector becomes defective)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  (term expires) -> remove H                           lost at remove H
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it
+court with unamendable jurisdiction
+  remove N -> (corrector becomes defective)            lost at (corrector becomes defective)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  remove X -> (a new kind of challenge appears)        lost at (a new kind of challenge appears)
+      HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses
+  (term expires) -> remove H                           lost at remove H
+      LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it

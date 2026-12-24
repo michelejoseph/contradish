@@ -1,0 +1,5 @@
+system,after_shift,accuracy,agreement,joint_correct,both_wrong
+independent roots,False,0.8999,0.8201,0.81,0.0101
+independent roots,True,0.8992,0.8188,0.8086,0.0102
+common blind ancestor,False,0.8999,0.82,0.8099,0.0101
+common blind ancestor,True,0.499,0.8201,0.4091,0.411

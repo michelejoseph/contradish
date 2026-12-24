@@ -1,0 +1,25 @@
+{
+ "instances": 225,
+ "exists_gate_inflated": "7/225",
+ "relative_gate_inflated": "0/225",
+ "budget_gate_inflated": "0/225",
+ "mean_max_tau_exists": 6.9,
+ "mean_removed": {
+  "exists": 10.42,
+  "relative(1)": 5.77,
+  "budget": 10.39
+ },
+ "construction": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ]
+}

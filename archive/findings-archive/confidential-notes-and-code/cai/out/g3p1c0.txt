@@ -1,0 +1,13 @@
+  example E1r control (AB) equal, prediction differs: n=3 labels=100 delta[s][a][b]= s0:0000 s1:0000 s2:0001
+  example E1 prediction equal, control (AB) differs: n=3 labels=100 delta[s][a][b]= s0:0000 s1:0001 s2:0011
+  example E1s prediction equal, some ability of O differs: n=3 labels=100 delta[s][a][b]= s0:0000 s1:0001 s2:0011
+n=3 props=1 class=0 games=4251528
+  E1 prediction equal, control (AB) differs                                                    pairs=1306368
+  E1s prediction equal, some ability of O differs                                              pairs=1306368
+  E1r control (AB) equal, prediction differs                                                   pairs=505440
+  E2 immediate abilities equal (label, one-step), future abilities differ                      pairs=0
+  E3 prediction + one-step abilities equal, control differs                                    pairs=0
+  E3s prediction + all static abilities equal, control (AB) differs  [falsifies C1]            pairs=0
+  E4 each single reach ability equal, joint reach (F p and F q) differs                        pairs=0
+  E5 present choice structure equal (one round of AB), future abilities differ                 pairs=0
+  AB not refining static abilities (sanity: should be 0)                                       pairs=0

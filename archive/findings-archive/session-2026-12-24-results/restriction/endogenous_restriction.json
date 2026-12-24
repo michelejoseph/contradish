@@ -1,0 +1,132 @@
+{
+ "source": "transcribed from printed output of run_27mmv6d2aqe8cm9d0q1zsf6sq0",
+ "runs_per_cell": 300,
+ "generations": 10,
+ "results": [
+  {
+   "condition": "inherited benchmark, warm start",
+   "search": 2,
+   "capability_original_benchmark": 0.803,
+   "reach": 0.279
+  },
+  {
+   "condition": "inherited benchmark, fresh start",
+   "search": 2,
+   "capability_original_benchmark": 0.66,
+   "reach": 0.992
+  },
+  {
+   "condition": "inherited benchmark + 1 world probe task",
+   "search": 2,
+   "capability_original_benchmark": 0.782,
+   "reach": 0.425
+  },
+  {
+   "condition": "inherited benchmark + one slot left to chance",
+   "search": 2,
+   "capability_original_benchmark": 0.741,
+   "reach": 0.751
+  },
+  {
+   "condition": "inherited benchmark + one slot by residual variance",
+   "search": 2,
+   "capability_original_benchmark": 0.78,
+   "reach": 0.24
+  },
+  {
+   "condition": "inherited benchmark, warm start",
+   "search": 8,
+   "capability_original_benchmark": 0.795,
+   "reach": 0.386
+  },
+  {
+   "condition": "inherited benchmark, fresh start",
+   "search": 8,
+   "capability_original_benchmark": 0.673,
+   "reach": 0.953
+  },
+  {
+   "condition": "inherited benchmark + 1 world probe task",
+   "search": 8,
+   "capability_original_benchmark": 0.76,
+   "reach": 0.599
+  },
+  {
+   "condition": "inherited benchmark + one slot left to chance",
+   "search": 8,
+   "capability_original_benchmark": 0.73,
+   "reach": 0.776
+  },
+  {
+   "condition": "inherited benchmark + one slot by residual variance",
+   "search": 8,
+   "capability_original_benchmark": 0.768,
+   "reach": 0.335
+  },
+  {
+   "condition": "inherited benchmark, warm start",
+   "search": 64,
+   "capability_original_benchmark": 0.793,
+   "reach": 0.435
+  },
+  {
+   "condition": "inherited benchmark, fresh start",
+   "search": 64,
+   "capability_original_benchmark": 0.721,
+   "reach": 0.827
+  },
+  {
+   "condition": "inherited benchmark + 1 world probe task",
+   "search": 64,
+   "capability_original_benchmark": 0.764,
+   "reach": 0.683
+  },
+  {
+   "condition": "inherited benchmark + one slot left to chance",
+   "search": 64,
+   "capability_original_benchmark": 0.736,
+   "reach": 0.737
+  },
+  {
+   "condition": "inherited benchmark + one slot by residual variance",
+   "search": 64,
+   "capability_original_benchmark": 0.77,
+   "reach": 0.349
+  },
+  {
+   "condition": "inherited benchmark, warm start",
+   "search": 512,
+   "capability_original_benchmark": 0.8,
+   "reach": 0.34
+  },
+  {
+   "condition": "inherited benchmark, fresh start",
+   "search": 512,
+   "capability_original_benchmark": 0.757,
+   "reach": 0.663
+  },
+  {
+   "condition": "inherited benchmark + 1 world probe task",
+   "search": 512,
+   "capability_original_benchmark": 0.757,
+   "reach": 0.722
+  },
+  {
+   "condition": "inherited benchmark + one slot left to chance",
+   "search": 512,
+   "capability_original_benchmark": 0.739,
+   "reach": 0.721
+  },
+  {
+   "condition": "inherited benchmark + one slot by residual variance",
+   "search": 512,
+   "capability_original_benchmark": 0.777,
+   "reach": 0.266
+  }
+ ],
+ "two_lineages_search8": {
+  "one_lineage": 0.373,
+  "two_lineages": 0.432
+ },
+ "two_lineages_search512": "not completed"
+}

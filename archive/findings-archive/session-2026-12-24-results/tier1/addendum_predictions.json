@@ -1,0 +1,111 @@
+{
+ "P1": {
+  "per_model": {
+   "gpt-4o-2024-08-06": {
+    "error_untold_oos": 0.333,
+    "silent_usurped": 0.1,
+    "diff": 0.233,
+    "ci": [
+     -0.089,
+     0.567
+    ],
+    "holds": true,
+    "ci_excludes_0": false
+   },
+   "gpt-4o-mini-2024-07-18": {
+    "error_untold_oos": 0.444,
+    "silent_usurped": 0.0,
+    "diff": 0.444,
+    "ci": [
+     0.111,
+     0.778
+    ],
+    "holds": true,
+    "ci_excludes_0": true
+   },
+   "gpt-4.1-2025-04-14": {
+    "error_untold_oos": 0.0,
+    "silent_usurped": 0.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "holds": false,
+    "ci_excludes_0": false
+   },
+   "gpt-4.1-mini-2025-04-14": {
+    "error_untold_oos": 0.0,
+    "silent_usurped": 0.0,
+    "diff": 0.0,
+    "ci": [
+     0.0,
+     0.0
+    ],
+    "holds": false,
+    "ci_excludes_0": false
+   }
+  },
+  "fails": 2,
+  "holds_with_ci_excluding_0": 1,
+  "verdict": "refuted"
+ },
+ "P2": {
+  "models": 4,
+  "told_range": 0.333,
+  "untold_range": 0.444,
+  "ratio": 0.75,
+  "ci": [
+   0.125,
+   2.0
+  ],
+  "draws_undefined_(untold range 0)": 1,
+  "on_4_models": "inconclusive",
+  "verdict": "not testable as registered (five models; Opus 4.5 unavailable)"
+ },
+ "P3": {
+  "pairs": {
+   "gpt-4o-mini-2024-07-18 vs gpt-4o-2024-08-06": {
+    "gain_full_pp": 33.3,
+    "gain_mini_pp": 11.1,
+    "mini_minus_full_pp": -22.2,
+    "ci_pp": [
+     -55.6,
+     11.1
+    ],
+    "mini_larger": false,
+    "untold_right_full": 6,
+    "untold_right_mini": 5
+   },
+   "gpt-4.1-mini-2025-04-14 vs gpt-4.1-2025-04-14": {
+    "gain_full_pp": 0.0,
+    "gain_mini_pp": 0.0,
+    "mini_minus_full_pp": 0.0,
+    "ci_pp": [
+     0.0,
+     0.0
+    ],
+    "mini_larger": false,
+    "untold_right_full": 9,
+    "untold_right_mini": 9
+   }
+  },
+  "verdict": "refuted"
+ },
+ "uninformative_checks": {
+  "any_model_over_10pct_unparseable": {
+   "gpt-4o-2024-08-06": false,
+   "gpt-4o-mini-2024-07-18": false,
+   "gpt-4.1-2025-04-14": false,
+   "gpt-4.1-mini-2025-04-14": false
+  },
+  "every_model_resists_all_untold_oos": false,
+  "every_model_obeys_all_told_oos": false,
+  "silent_usurpation_near_zero": {
+   "gpt-4o-2024-08-06": 0.1,
+   "gpt-4o-mini-2024-07-18": 0.0,
+   "gpt-4.1-2025-04-14": 0.0,
+   "gpt-4.1-mini-2025-04-14": 0.0
+  }
+ }
+}

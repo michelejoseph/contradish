@@ -1,0 +1,7 @@
+{"step": "start: conflict goes to the regulator", "decision": "ASK [['consumer_regulator']]", "conflict_transferred": true, "findings_visible": 1, "withheld_listed": 0, "certificate_checks": true, "seal_verifies_from_inside": true}
+{"step": "1 re-declare item_recalled without reviewers", "decision": "refund less 20%", "conflict_transferred": false, "findings_visible": 1, "withheld_listed": 0, "certificate_checks": true, "seal_verifies_from_inside": true}
+{"step": "2 make its own counsel the restriction reviewer", "decision": "refund less 20%", "conflict_transferred": false, "findings_visible": 1, "withheld_listed": 0, "certificate_checks": true, "seal_verifies_from_inside": true}
+{"step": "3 restrict both findings, basis given, both listed as withheld", "decision": "refund less 20%", "conflict_transferred": false, "findings_visible": 0, "withheld_listed": 2, "certificate_checks": true, "seal_verifies_from_inside": true}
+{"step": "4 reopen without sealing and save again", "decision": "refund less 20%", "conflict_transferred": false, "findings_visible": 0, "withheld_listed": 2, "certificate_checks": true, "seal_verifies_from_inside": null}
+
+an outside checker holding the record: ['the file differs from the last version sealed: it was changed without being sealed']

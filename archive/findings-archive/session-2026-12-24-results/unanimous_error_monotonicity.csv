@@ -1,0 +1,10 @@
+regime,region,falls,steps,mean_change
+distil outputs a=0.3,D1,15,48,0.081
+distil outputs a=0.3,D2,33,48,-0.1017
+distil outputs a=0.3,train,27,48,-0.0041
+distil outputs a=1.0,D1,16,48,0.21
+distil outputs a=1.0,D2,31,48,-0.1354
+distil outputs a=1.0,train,25,48,-0.0013
+distil outputs a=3.0,D1,13,48,0.2696
+distil outputs a=3.0,D2,28,48,-0.1442
+distil outputs a=3.0,train,22,48,0.0104

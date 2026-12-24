@@ -1,0 +1,33 @@
+{
+ "days_since_fill classes, base policy": 22,
+ "days_since_fill class boundaries, meet over 11 possible insurer thresholds (50% to 100%)": 24,
+ "boundaries": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  24
+ ],
+ "history bytes": 2613,
+ "memory bytes, base": 930,
+ "secs": 76
+}

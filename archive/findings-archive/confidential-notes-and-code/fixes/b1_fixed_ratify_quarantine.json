@@ -1,0 +1,12 @@
+[
+ {
+  "name": "ratification event, claims quarantined",
+  "cls": "revision",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ }
+]

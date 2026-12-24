@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/michelejoseph/contradish/contradish/intervene.py", line 484, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/michelejoseph/contradish/contradish/intervene.py", line 473, in main
+    run(argv[1], g("--out"))
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/intervene.py", line 174, in run
+    read(base + "|ceiling", p, tw, record)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/intervene.py", line 164, in read
+    reply = rc([{"role": "user", "content": R.read_prompt(p, tw, text)}]) or ""
+            ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/retention.py", line 307, in <lambda>
+    return lambda messages: call_model(s, messages, max_tokens=max_tokens)
+                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 348, in call_model
+    text = _call_once(spec, messages, max_tokens, temperature, retries)
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 375, in _call_once
+    resp = _post(spec.base_url + "/messages", headers_a, body, retries)
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 284, in _post
+    raise last if last else ProviderError("request failed")
+contradish.study.ProviderError: HTTP 429

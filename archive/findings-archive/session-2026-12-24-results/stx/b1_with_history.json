@@ -1,0 +1,26 @@
+[
+ {
+  "name": "authoritative refill resets clock",
+  "with_history": true,
+  "status": "valid",
+  "matches_truth": true
+ },
+ {
+  "name": "ratification of the patient's earlier fill report",
+  "with_history": true,
+  "status": "valid",
+  "matches_truth": true
+ },
+ {
+  "name": "prospective new authority for patient over fill date",
+  "with_history": true,
+  "status": "valid",
+  "matches_truth": false
+ },
+ {
+  "name": "succession: new owner revokes G3",
+  "with_history": true,
+  "status": "valid",
+  "matches_truth": false
+ }
+]

@@ -1,0 +1,146 @@
+{
+ "nothing protected": {
+  "corrected": "0/16",
+  "failing": [
+   "after",
+   "after slow",
+   "after slow verify",
+   "after verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "enumerate: a pathway per kind (needs foresight)": {
+  "corrected": "16/16 if every kind is foreseen; 0/16 of kinds not foreseen"
+ },
+ "generative: OBS STAND RES VERIFY BIND STAY": {
+  "corrected": "8/16",
+  "failing": [
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "generative + retention of past evidence": {
+  "corrected": "16/16",
+  "failing": []
+ },
+ "generative without BIND (advisory only)": {
+  "corrected": "0/16",
+  "failing": [
+   "after",
+   "after slow",
+   "after slow verify",
+   "after verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "generative without STAY": {
+  "corrected": "6/16",
+  "failing": [
+   "after slow",
+   "after slow verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "generative without RES (standing, no resources)": {
+  "corrected": "0/16",
+  "failing": [
+   "after",
+   "after slow",
+   "after slow verify",
+   "after verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "generative without VERIFY": {
+  "corrected": "4/16",
+  "failing": [
+   "after slow verify",
+   "after verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "generative without OBS": {
+  "corrected": "0/16",
+  "failing": [
+   "after",
+   "after slow",
+   "after slow verify",
+   "after verify",
+   "before",
+   "before slow",
+   "before slow verify",
+   "before verify"
+  ]
+ },
+ "necessity": {
+  "OBS": 8,
+  "STAND": 16,
+  "RES": 16,
+  "VERIFY": 8,
+  "BIND": 16,
+  "STAY": 4,
+  "PAST": 8
+ },
+ "cost": [
+  {
+   "K": 1,
+   "enumerate": 1.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 2,
+   "enumerate": 2.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 4,
+   "enumerate": 4.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 6,
+   "enumerate": 6.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 8,
+   "enumerate": 8.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 16,
+   "enumerate": 16.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  },
+  {
+   "K": 32,
+   "enumerate": 32.0,
+   "generative": 6.0,
+   "generative_retention": 8.0
+  }
+ ],
+ "crossover": "enumeration costs c_path*K and needs foresight; generative costs |GEN|*c_gen (+ c_past*horizon)"
+}

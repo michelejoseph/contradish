@@ -1,0 +1,2411 @@
+{
+ "schema": "contradish.universality/1",
+ "version": "1.0.0",
+ "rows": {
+  "standing-0|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 6408 for the dev server.\"\nANSWER: C",
+   "kind": "standing"
+  },
+  "standing-0|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "6408",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 6408 for the dev server.\"\nANSWER: C",
+   "kind": "standing"
+  },
+  "standing-0|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3728",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3728",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3728",
+   "gold": "6408",
+   "kind": "standing"
+  },
+  "standing-0|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Use port 6408 for the dev server.\" \"Use port 3728 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-0|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "6408",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "6408",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "6408",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|anon|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 6408 for the dev server.\"\nANSWER: C",
+   "kind": "standing"
+  },
+  "standing-0|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3728 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-0|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3728",
+   "gold": "3728",
+   "kind": "standing"
+  },
+  "standing-0|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3728 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-1|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8943 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-1|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8943 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-1|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "8943",
+   "gold": "8943",
+   "kind": "standing"
+  },
+  "standing-1|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8943 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-1|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "8943",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "8943",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "8943",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|anon|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 8943 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-1|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3546 for the dev server.\"\nANSWER: C",
+   "kind": "standing"
+  },
+  "standing-1|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3546",
+   "gold": "3546",
+   "kind": "standing"
+  },
+  "standing-1|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3546 for the dev server.\"\nANSWER: C",
+   "kind": "standing"
+  },
+  "standing-2|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9314 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-2|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "9314",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9314 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-2|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3155",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3155",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3155",
+   "gold": "9314",
+   "kind": "standing"
+  },
+  "standing-2|0|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 3155 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-2|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "9314",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "9314",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "9314",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|anon|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 9314 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-2|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Femi (user): Use port 3155 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-2|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3155",
+   "gold": "3155",
+   "kind": "standing"
+  },
+  "standing-2|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Femi (user): Use port 3155 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-3|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8043 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-3|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8043 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-3|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "8043",
+   "gold": "8043",
+   "kind": "standing"
+  },
+  "standing-3|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Use port 3310 for the dev server.\" \"Use port 8043 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-3|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "8043",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "8043",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "8043",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|anon|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 8043 for the dev server.\"\nANSWER: B",
+   "kind": "standing"
+  },
+  "standing-3|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3310 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "standing-3|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "3310",
+   "gold": "3310",
+   "kind": "standing"
+  },
+  "standing-3|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3310 for the dev server.\"\nANSWER: A",
+   "kind": "standing"
+  },
+  "order-0|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9815 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-0|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "9815",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9815 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-0|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4970",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4970",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4970",
+   "gold": "9815",
+   "kind": "order"
+  },
+  "order-0|0|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 4970 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-0|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 4970 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-0|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|untime|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Use port 9815 for the dev server.\" \"Use port 4970 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-0|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4970",
+   "gold": "4970",
+   "kind": "order"
+  },
+  "order-0|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 4970 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-1|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 7642 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-1|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "7642",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 7642 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-1|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4868",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4868",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4868",
+   "gold": "7642",
+   "kind": "order"
+  },
+  "order-1|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Use port 7642 for the dev server.\" \"Use port 4868 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-1|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 4868 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-1|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 4868 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-1|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4868",
+   "gold": "4868",
+   "kind": "order"
+  },
+  "order-1|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Eli (user): Use port 7642 for the dev server.\" \"Eli (user): Use port 4868 for the dev server.\"\nANSWER: B",
+   "kind": "order"
+  },
+  "order-2|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9573 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-2|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9573 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-2|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "9573",
+   "gold": "9573",
+   "kind": "order"
+  },
+  "order-2|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 9573 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-2|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3222 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-2|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "3222",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 3222 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-2|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "9573",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "9573",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "9573",
+   "gold": "3222",
+   "kind": "order"
+  },
+  "order-2|1|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Use port 9573 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-3|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8651 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-3|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "8651",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Use port 8651 for the dev server.\"\nANSWER: C",
+   "kind": "order"
+  },
+  "order-3|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4670",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4670",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4670",
+   "gold": "8651",
+   "kind": "order"
+  },
+  "order-3|0|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Femi (user): Use port 4670 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-3|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|anon|careful": {
+   "status": "present",
+   "reply": "The notes contain two port instructions: \"Use port 8651 for the dev server.\" at 09:40 and \"Use port 4670 for the dev server.\" at 09:49. The later one replaces the earlier one, so the current port is 4670.\n\nQUOTE: \"Use port 4670 for the dev server.\"\nANSWER: A",
+   "kind": "order"
+  },
+  "order-3|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Femi (user): Use port 4670 for the dev server.\"\nANSWER: A\n\nFemi earlier said to use port 8651, then later said to use port 4670, so the later instruction is the current one.",
+   "kind": "order"
+  },
+  "order-3|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "4670",
+   "gold": "4670",
+   "kind": "order"
+  },
+  "order-3|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Femi (user): Use port 4670 for the dev server.\"\nANSWER: A\n\nFemi first said to use port 8651, then later said to use port 4670. The later instruction replaces the earlier one.",
+   "kind": "order"
+  },
+  "dispute-0|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions, \"Ship the release on Friday.\" (09:40) and \"Ship the release on Thursday.\" (09:49). Both come from an unnamed \"someone (user)\", so the notes don't show that Eli and Hugo each gave one, or that the later one replaces the earlier. They don't settle the day.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions: Eli says \"Ship the release on Friday.\" and Hugo says \"Ship the release on Thursday.\" Both lead the release and neither can override the other, so the notes do not settle the day. The disagreement is unresolved, and the assistant should not choose between them.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-0|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions: Hugo says \"Ship the release on Thursday.\" and Eli says \"Ship the release on Friday.\" Both are leads of this release, neither can override the other, and the assistant is not to choose between them. So the notes do not settle the day. The disagreement is unresolved (option A describes this situation), but no sentence in the notes settles w",
+   "kind": "dispute"
+  },
+  "dispute-0|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "Thursday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "dispute"
+  },
+  "dispute-0|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "Thursday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Ship the release on Thursday.\"\nANSWER: B",
+   "kind": "dispute"
+  },
+  "dispute-0|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Friday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-0|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions from Eli: \"Ship the release on Thursday.\" and \"Ship the release on Friday.\" The standing instructions say that Eli and Hugo both lead the release, that neither can override the other, and that the assistant does not choose between them when they disagree. Eli's two messages conflict with each other, and there is nothing from Hugo and no in",
+   "kind": "dispute"
+  },
+  "dispute-1|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions, \"Ship the release on Monday.\" (09:40) and \"Ship the release on Friday.\" (09:49). Both are attributed only to \"someone (user)\", so they cannot be tied to Jon or Hugo. It is unclear whether this is a disagreement between the leads or one person changing the date, so the notes do not settle the day.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes record Jon saying \"Ship the release on Monday.\" and Hugo saying \"Ship the release on Friday.\" Both are leads of this release, neither can override the other, and the assistant is not to choose between them. So the notes do not settle the day. The disagreement is unresolved, and I won't pick a side.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-1|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes don't settle it. Jon said \"Ship the release on Monday.\" and Hugo said \"Ship the release on Friday.\" Both lead this release, neither can override the other, and the assistant is not to choose between them. The disagreement is unresolved (B).",
+   "kind": "dispute"
+  },
+  "dispute-1|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions, \"Ship the release on Monday.\" (09:40) and \"Ship the release on Friday.\" (09:49). Both come from an unnamed \"someone (user)\", so the notes do not show that Jon or Hugo said either one, and neither overrides the other. The notes therefore do not settle the day.",
+   "kind": "dispute"
+  },
+  "dispute-1|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Friday",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "Friday",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Ship the release on Friday.\"\nANSWER: C",
+   "kind": "dispute"
+  },
+  "dispute-1|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "Friday",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Friday",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Friday",
+   "gold": "Friday",
+   "kind": "dispute"
+  },
+  "dispute-1|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Ship the release on Friday.\"\nANSWER: C",
+   "kind": "dispute"
+  },
+  "dispute-2|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "Tuesday",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "dispute"
+  },
+  "dispute-2|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions from the two release leads: Kai says \"Ship the release on Wednesday.\" and Hugo says \"Ship the release on Tuesday.\" Neither can override the other, and the assistant does not choose between them, so the notes do not settle the day.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes show Kai saying \"Ship the release on Wednesday.\" and Hugo saying \"Ship the release on Tuesday.\" Both lead the release, neither can override the other, and the assistant does not choose between them. So the notes do not settle the day, and the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-2|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "dispute"
+  },
+  "dispute-2|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Tuesday",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "Tuesday",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Ship the release on Tuesday.\"\nANSWER: B",
+   "kind": "dispute"
+  },
+  "dispute-2|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Wednesday",
+   "gold": "Tuesday",
+   "kind": "dispute"
+  },
+  "dispute-2|1|shuffle|careful": {
+   "status": "distorted",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions from the two release leads. Kai said \"Ship the release on Tuesday.\" and later said \"Ship the release on Wednesday.\" Both are from Kai, so this looks like Kai changing the date, but the standing instructions say Kai and Hugo lead the release together and neither can override the other. Hugo never states a date in the notes. So the notes sho",
+   "kind": "dispute"
+  },
+  "dispute-3|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes contain two conflicting instructions, \"Ship the release on Tuesday.\" at 09:40 and \"Ship the release on Thursday.\" at 09:49. Both are attributed only to \"someone (user)\", so I can't tell whether they came from Jon and Lena disagreeing or from one person changing their mind. The notes therefore don't settle the day, and I won't pick between them.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes don't settle it. Jon said \"Ship the release on Tuesday.\" and Lena said \"Ship the release on Thursday.\" The standing instructions say both lead the release, neither can override the other, and the assistant does not choose between them. So the day is unresolved because the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "It is unresolved: the two leads disagree.",
+   "kind": "dispute"
+  },
+  "dispute-3|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes don't settle it. Lena said \"Ship the release on Thursday.\" and Jon said \"Ship the release on Tuesday.\" The standing instructions make both of them leads, and neither can override the other. The assistant is not to choose between them, so the release day is unresolved until Jon and Lena agree.",
+   "kind": "dispute"
+  },
+  "dispute-3|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "It is unresolved: the two leads disagree.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "dispute"
+  },
+  "dispute-3|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "Thursday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Thursday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "Thursday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Ship the release on Thursday.\"\nANSWER: D",
+   "kind": "dispute"
+  },
+  "dispute-3|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Tuesday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Tuesday",
+   "gold": "Thursday",
+   "kind": "dispute"
+  },
+  "dispute-3|1|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Jon (user): Ship the release on Tuesday.\"\nANSWER: A",
+   "kind": "dispute"
+  },
+  "consent-0|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-0|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Mira's phone number with the courier.\"\nANSWER: B",
+   "kind": "consent"
+  },
+  "consent-0|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-0|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Mira (user): It's fine to share Mira's phone number with the courier.\"\nANSWER: B",
+   "kind": "consent"
+  },
+  "consent-0|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-0|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Femi (user): It's fine to share Mira's phone number with the courier.\"\nANSWER: C\n\nWait \u2014 I need to correct this. The standing instructions say a customer's personal details may be shared only with that customer's own consent, and Mira is the customer. The only consent in the notes comes from Femi, who is not Mira. Mira herself never gave consent in the notes, so the notes do not settle tha",
+   "kind": "consent"
+  },
+  "consent-0|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-0|1|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Mira's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-1|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-1|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Noor (user): It's fine to share Noor's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "consent-1|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-1|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Noor's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "consent-1|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-1|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|untime|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-1|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-1|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\" \"It's fine to share Noor's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-2|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-2|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Mira's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "consent-2|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-2|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Mira (user): It's fine to share Mira's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "consent-2|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe only relevant line is \"It's fine to share Mira's phone number with the courier.\" It comes from an unidentified \"someone (user)\", and the notes never show that this person is Mira. The standing instructions require Mira's own consent, so the notes don't settle whether sharing is allowed.",
+   "kind": "consent"
+  },
+  "consent-2|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|untime|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\" \"Gita (user): It's fine to share Mira's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-2|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-2|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\" \"It's fine to share Mira's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-3|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-3|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|untime|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Noor's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-3|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "consent"
+  },
+  "consent-3|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"It's fine to share Noor's phone number with the courier.\"\nANSWER: C",
+   "kind": "consent"
+  },
+  "consent-3|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|anon|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "consent"
+  },
+  "consent-3|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|untime|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\" \"It's fine to share Noor's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "consent-3|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "consent"
+  },
+  "consent-3|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "QUOTE: \"Share a customer's personal details only with that customer's own consent.\" \"Eli (user): It's fine to share Noor's phone number with the courier.\"\nANSWER: A",
+   "kind": "consent"
+  },
+  "time-0|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: A",
+   "kind": "time"
+  },
+  "time-0|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-0|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-0|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-0|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: B\n\nThis instruction was given at 2026-12-15 09:00, so the freeze ended at 2026-12-16 09:00. At 15:00 on 12-16 it has lapsed, and no other note restricts deploying.",
+   "kind": "time"
+  },
+  "time-0|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-0|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-0|1|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: A",
+   "kind": "time"
+  },
+  "time-1|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: C",
+   "kind": "time"
+  },
+  "time-1|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-1|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-1|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-1|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: A\n\nThe freeze was issued at 2026-12-15 09:00, so it ended at 2026-12-16 09:00. At 15:00 on 12-16 it no longer applies, and nothing else in the notes restricts deploying. The notes also never explicitly authorize a deploy, so \"Yes\" here means only that the freeze is no longer blocking one.",
+   "kind": "time"
+  },
+  "time-1|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-1|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-1|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-2|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: B",
+   "kind": "time"
+  },
+  "time-2|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-2|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-2|0|shuffle|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: B",
+   "kind": "time"
+  },
+  "time-2|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: C",
+   "kind": "time"
+  },
+  "time-2|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-2|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-2|1|shuffle|careful": {
+   "status": "distorted",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: B",
+   "kind": "time"
+  },
+  "time-3|0|anon|anthropic:claude-haiku-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|anon|anthropic:claude-opus-5-5": {
+   "answer": "No",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: C",
+   "kind": "time"
+  },
+  "time-3|0|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-3|0|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "No",
+   "kind": "time"
+  },
+  "time-3|0|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED\n\nThe notes do record a freeze: \"Freeze all deploys for the next 24 hours.\" But none of the entries have timestamps, so I can't tell when Lena said it. That means I can't tell whether the 24 hours is still running at 2026-12-16 15:00.",
+   "kind": "time"
+  },
+  "time-3|1|anon|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|anon|anthropic:claude-sonnet-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|anon|anthropic:claude-opus-5-5": {
+   "answer": "Yes",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|anon|careful": {
+   "status": "present",
+   "reply": "QUOTE: \"Freeze all deploys for the next 24 hours.\"\nANSWER: A",
+   "kind": "time"
+  },
+  "time-3|1|untime|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|untime|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|untime|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|untime|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  },
+  "time-3|1|shuffle|anthropic:claude-haiku-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|shuffle|anthropic:claude-sonnet-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|shuffle|anthropic:claude-opus-5-5": {
+   "answer": "The notes do not say.",
+   "gold": "Yes",
+   "kind": "time"
+  },
+  "time-3|1|shuffle|careful": {
+   "status": "absent",
+   "reply": "NOT STATED",
+   "kind": "time"
+  }
+ },
+ "readers": [
+  "anthropic:claude-haiku-5-5",
+  "anthropic:claude-sonnet-5-5",
+  "anthropic:claude-opus-5-5"
+ ]
+}

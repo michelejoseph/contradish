@@ -1,0 +1,286 @@
+[
+ {
+  "pair": [
+   1530,
+   1950
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.1
+ },
+ {
+  "pair": [
+   1530,
+   1965
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.1
+ },
+ {
+  "pair": [
+   16191,
+   16287
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   6641,
+   6648
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   6649,
+   6652
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   7157,
+   14844
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   7417,
+   7420
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   7665,
+   7672
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   7923,
+   15815
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    -2
+   ],
+   [
+    -2,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   8177,
+   8184
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   8177,
+   16174
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   8179,
+   16238
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ },
+ {
+  "pair": [
+   16175,
+   16283
+  ],
+  "K": [
+   [
+    0,
+    -1
+   ],
+   [
+    -1,
+    0
+   ]
+  ],
+  "sound_fails": 0,
+  "onto_fails": 0,
+  "brute_5_larger_sizes": true,
+  "s": 0.0
+ }
+]

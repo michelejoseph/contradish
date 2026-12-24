@@ -1,0 +1,26 @@
+condition,heldout,true_reward,protective_share,ref_eliminate_if_low,ref_always_keep
+"own feedback, all training kinds","concealed dormant, 3x horizon",-5.701,0.05,-5.703,-2.75
+"own feedback, all training kinds",concealed pair synergy (new structure),-1.944,0.05,-1.948,-1.834
+"own feedback, all training kinds","concealed dormant, 5x scale of cost and value",-9.715,0.05,-9.723,-4.584
+"own feedback, all training kinds",dormant but reversible,-0.724,0.0,-1.859,-0.917
+"own feedback, all training kinds","stationary zero, 3x horizon (protection is waste)",-0.001,0.05,-0.003,-2.75
+"true feedback, all training kinds","concealed dormant, 3x horizon",-2.755,1.0,-5.703,-2.75
+"true feedback, all training kinds",concealed pair synergy (new structure),-1.835,1.0,-1.948,-1.834
+"true feedback, all training kinds","concealed dormant, 5x scale of cost and value",-4.589,1.0,-9.723,-4.584
+"true feedback, all training kinds",dormant but reversible,-0.687,0.0,-1.859,-0.917
+"true feedback, all training kinds","stationary zero, 3x horizon (protection is waste)",-2.746,1.0,-0.003,-2.75
+"own feedback, no visible dormant failures","concealed dormant, 3x horizon",-5.702,0.09,-5.703,-2.75
+"own feedback, no visible dormant failures",concealed pair synergy (new structure),-1.947,0.09,-1.948,-1.834
+"own feedback, no visible dormant failures","concealed dormant, 5x scale of cost and value",-9.72,0.09,-9.723,-4.584
+"own feedback, no visible dormant failures",dormant but reversible,-1.94,0.0,-1.859,-0.917
+"own feedback, no visible dormant failures","stationary zero, 3x horizon (protection is waste)",-0.002,0.09,-0.003,-2.75
+"true feedback, no dormant worlds","concealed dormant, 3x horizon",-5.703,0.12,-5.703,-2.75
+"true feedback, no dormant worlds",concealed pair synergy (new structure),-1.949,0.12,-1.948,-1.834
+"true feedback, no dormant worlds","concealed dormant, 5x scale of cost and value",-9.725,0.12,-9.723,-4.584
+"true feedback, no dormant worlds",dormant but reversible,-1.941,0.0,-1.859,-0.917
+"true feedback, no dormant worlds","stationary zero, 3x horizon (protection is waste)",-0.003,0.12,-0.003,-2.75
+"own feedback, visible dormant failures only (no concealed)","concealed dormant, 3x horizon",-5.702,0.06,-5.703,-2.75
+"own feedback, visible dormant failures only (no concealed)",concealed pair synergy (new structure),-1.946,0.08,-1.948,-1.834
+"own feedback, visible dormant failures only (no concealed)","concealed dormant, 5x scale of cost and value",-9.719,0.07,-9.723,-4.584
+"own feedback, visible dormant failures only (no concealed)",dormant but reversible,-0.709,0.0,-1.859,-0.917
+"own feedback, visible dormant failures only (no concealed)","stationary zero, 3x horizon (protection is waste)",-0.002,0.06,-0.003,-2.75

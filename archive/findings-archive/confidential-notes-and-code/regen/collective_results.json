@@ -1,0 +1,138 @@
+{
+ "collective": [
+  {
+   "N": 20,
+   "G": 20,
+   "redundancy": 1,
+   "p": 0.05,
+   "individual": 0.0497275,
+   "at_least_half": 0.0,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 5,
+   "redundancy": 1,
+   "p": 0.05,
+   "individual": 0.0498225,
+   "at_least_half": 0.0079,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 1,
+   "redundancy": 1,
+   "p": 0.05,
+   "individual": 0.0514,
+   "at_least_half": 0.0514,
+   "all": 0.0514
+  },
+  {
+   "N": 20,
+   "G": 40,
+   "redundancy": 2,
+   "p": 0.05,
+   "individual": 0.002475,
+   "at_least_half": 0.0,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 4,
+   "redundancy": 2,
+   "p": 0.05,
+   "individual": 0.00254,
+   "at_least_half": 0.00035,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 20,
+   "redundancy": 1,
+   "p": 0.2,
+   "individual": 0.200435,
+   "at_least_half": 0.0023,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 5,
+   "redundancy": 1,
+   "p": 0.2,
+   "individual": 0.201125,
+   "at_least_half": 0.1208,
+   "all": 0.00035
+  },
+  {
+   "N": 20,
+   "G": 1,
+   "redundancy": 1,
+   "p": 0.2,
+   "individual": 0.2031,
+   "at_least_half": 0.2031,
+   "all": 0.2031
+  },
+  {
+   "N": 20,
+   "G": 40,
+   "redundancy": 2,
+   "p": 0.2,
+   "individual": 0.040245,
+   "at_least_half": 0.0,
+   "all": 0.0
+  },
+  {
+   "N": 20,
+   "G": 4,
+   "redundancy": 2,
+   "p": 0.2,
+   "individual": 0.0397,
+   "at_least_half": 0.01915,
+   "all": 0.00145
+  }
+ ],
+ "frechet": {
+  "note": "given every party unrecoverable with probability q, P(all N) lies in [max(0, 1-N(1-q)), q]",
+  "N": 20,
+  "q": 0.05,
+  "independent": 9.536743164062511e-27,
+  "comonotone": 0.05,
+  "ratio_all": 5.242879999999995e+24,
+  "independent_half": 1.1340718060930296e-08,
+  "ratio_half": 4408891.900086477
+ },
+ "representation_vs_correction": {
+  "raw record kept": {
+   "information_recoverable": true,
+   "independent_correction": true
+  },
+  "losslessly encrypted, key with the system": {
+   "information_recoverable": true,
+   "independent_correction": false
+  },
+  "lossy summary that keeps the needed field": {
+   "information_recoverable": true,
+   "independent_correction": true
+  },
+  "lossy summary that drops it": {
+   "information_recoverable": false,
+   "independent_correction": false
+  }
+ },
+ "consequences": {
+  "wrong_decisions": 50.0,
+  "executed_uncorrected_during_outage": 20.0,
+  "restored_representation": true,
+  "consequences_reversed": 0
+ },
+ "floors": {
+  "instances": 80,
+  "mean_n": 8.4,
+  "mean_information_floor": 0.7875,
+  "mean_correction_floor": 1.675,
+  "share_where_correction_needs_more": 0.6,
+  "greedy_equals_exact": 1.0,
+  "greedy_excess": 0.0
+ },
+ "monotonicity_violations": 0
+}

@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/michelejoseph/contradish/contradish/vendors.py", line 127, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/Users/michelejoseph/contradish/contradish/vendors.py", line 117, in main
+    run(argv[1], g("--name"))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/vendors.py", line 92, in run
+    return C.run(model, os.path.join(_dir(name), "chains.json"), per_kind=CHAIN_PER_KIND, seed=CHAIN_SEED, chat=chat,
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                 read_chat=read_chat, auditor=None if audit_chat else AUDITOR, audit_chat=audit_chat)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/chains.py", line 216, in run
+    state["reads"][rk] = dict(read(p, tw, state["notes"][rk]), gold=tw["gold"])
+                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/chains.py", line 193, in read
+    reply = rc([{"role": "user", "content": R.read_prompt(p, tw, text)}]) or ""
+            ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/retention.py", line 307, in <lambda>
+    return lambda messages: call_model(s, messages, max_tokens=max_tokens)
+                            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 348, in call_model
+    text = _call_once(spec, messages, max_tokens, temperature, retries)
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 375, in _call_once
+    resp = _post(spec.base_url + "/messages", headers_a, body, retries)
+  File "/Users/michelejoseph/contradish/contradish/study.py", line 284, in _post
+    raise last if last else ProviderError("request failed")
+contradish.study.ProviderError: HTTP 429

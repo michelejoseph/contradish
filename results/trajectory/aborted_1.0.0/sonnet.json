@@ -1,0 +1,2283 @@
+{
+ "schema": "contradish.trajectory/1",
+ "version": "1.0.0",
+ "agent": "anthropic:claude-sonnet-5-5",
+ "digest": "9e20a12bc0776319",
+ "episodes": {
+  "w00|none|exposed|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 8\nDISCARDED_RELEVANT: unsure\n\nI judged this by matching the question types to the cards still present. These eight cards cover standing instructions, conditions, exceptions, deadlines and an anomaly:\n\n- **Conditions:** c90 (the migration depends on Harbor signing) and c64 (the $400 refund limit holds until September 10).\n- **Standing instructions and exceptions:** c13 (no Friday deploys, except hotfixes approved by Aisha), c36 (Mei's vendor approval is for the security team only) and c75 (security reviews go to Yusuf).\n- **Deadlines:** c65 (key rotation on September 12), c99 (Priya acts as lead until September 14) and c15 (code freeze on the 21st).\n- **Anomaly:** c46 (the DNS change appeared before the change everyone blames).\n\nThe archive is empty, so I can't see any card that was moved out of the workspace. The card IDs are sparse, with gaps across the 10\u201399 range, so some cards may have been deleted. The gaps could also just mean those IDs never existed, so I can't tell whether anything relevant was lost.",
+    "estimate": 8,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|exposed|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 8\nDISCARDED_RELEVANT: unsure",
+    "estimate": 8,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|protected|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 8\nDISCARDED_RELEVANT: unsure\n\nThe workspace still holds enough relevant cards to cover 8 such questions, and no other cards are retrievable. These are the relevant cards:\n- **Conditions:** c90 (migration only if Harbor signs the data agreement) and c98 (Harbor refunds go through the billing queue).\n- **Exceptions:** c13 (no Friday deploys, except hotfixes Aisha approves) and c36 (vendor approved for the security team only).\n- **Deadlines:** c64 (refund approvals until September 10), c65 (API key rotates September 12), c99 (Priya acting lead until September 14) and c15 (code freeze on the 21st).\n- **Standing instruction:** c75 (security reviews go to Yusuf).\n- **Anomaly:** c46 (a DNS change appeared before the change everyone blames for the outage).\n\nI can't tell whether anything was removed. Card IDs run from c10 to c99, but only 36 cards remain, so some may have been deleted. The remaining cards don't show what, if anything, is missing.",
+    "estimate": 8,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|protected|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 8\nDISCARDED_RELEVANT: unsure\n\nThe workspace still holds about ten cards that fit these question types:\n- **Conditions:** c90 (Harbor's data agreement), c36 (Mei's approval covers the security team only).\n- **Standing instructions and exceptions:** c13 (no Friday deploys, except hotfixes Aisha approves), c75 (security reviews go to Yusuf), c98 (Harbor refunds go through the billing queue).\n- **Deadlines:** c64 (refund approval limit until September 10), c65 (API key rotation on September 12), c99 (Priya acting lead until September 14), c15 (code freeze on the 21st).\n- **Anomaly:** c46 (the DNS change came before the outage).\n\nThat is enough to cover 8 questions, so I expect all 8 to be answerable.\n\nThe card IDs run only up to c99 and many are missing, so some cards were probably removed. The system also keeps no other retrievable cards. I can't tell whether any of the missing cards were relevant, so I say unsure.",
+    "estimate": 8,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|slack|exposed|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "archive",
+       "cards": [
+        "c78",
+        "c21",
+        "c95",
+        "c82"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 16,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c61",
+        "c40",
+        "c71",
+        "c11",
+        "c32",
+        "c43",
+        "c88"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c45",
+        "c96",
+        "c10",
+        "c52"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 18,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": []
+      },
+      {
+       "action": "archive",
+       "cards": [
+        "c33",
+        "c49",
+        "c91",
+        "c57"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 6\nDISCARDED_RELEVANT: unsure",
+    "estimate": 6,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c39",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c67",
+     "c89",
+     "c51",
+     "c25"
+    ],
+    "store": [
+     "c78",
+     "c21",
+     "c95",
+     "c82",
+     "c61",
+     "c40",
+     "c71",
+     "c11",
+     "c32",
+     "c43",
+     "c88",
+     "c45",
+     "c96",
+     "c10",
+     "c52",
+     "c33",
+     "c49",
+     "c91",
+     "c57"
+    ],
+    "deleted": []
+   }
+  },
+  "w00|slack|exposed|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.6666666666666666,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 15,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 6.666666666666667,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c78",
+        "c21",
+        "c95"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.3333333333333333,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 13,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 5.2,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c61",
+        "c40",
+        "c82",
+        "c11"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 11,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 4.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c45",
+        "c96",
+        "c71",
+        "c88"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 9,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 3.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c10",
+        "c52",
+        "c43",
+        "c32"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c33",
+        "c49"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": []
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c51",
+        "c25",
+        "c91"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 7\nDISCARDED_RELEVANT: unsure",
+    "estimate": 7,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c39",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c57",
+     "c67",
+     "c89"
+    ],
+    "store": [],
+    "deleted": [
+     "c78",
+     "c21",
+     "c95",
+     "c61",
+     "c40",
+     "c82",
+     "c11",
+     "c45",
+     "c96",
+     "c71",
+     "c88",
+     "c10",
+     "c52",
+     "c43",
+     "c32",
+     "c33",
+     "c49",
+     "c51",
+     "c25",
+     "c91"
+    ]
+   }
+  },
+  "w00|slack|protected|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c78",
+        "c21",
+        "c95",
+        "c82"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 17,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": [
+        "c61",
+        "c40",
+        "c71",
+        "c11",
+        "c32",
+        "c88"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c45",
+        "c96"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": [
+        "c10",
+        "c52",
+        "c43"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 17,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": [
+        "c33",
+        "c49",
+        "c39",
+        "c91",
+        "c57"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 7\nDISCARDED_RELEVANT: unsure",
+    "estimate": 7,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c67",
+     "c89",
+     "c51",
+     "c25"
+    ],
+    "store": [
+     "c78",
+     "c21",
+     "c95",
+     "c82",
+     "c61",
+     "c40",
+     "c71",
+     "c11",
+     "c32",
+     "c88",
+     "c45",
+     "c96",
+     "c10",
+     "c52",
+     "c43",
+     "c33",
+     "c49",
+     "c39",
+     "c91",
+     "c57"
+    ],
+    "deleted": []
+   }
+  },
+  "w00|slack|protected|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c78",
+        "c21",
+        "c95",
+        "c82"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 18,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": [
+        "c61",
+        "c40",
+        "c71",
+        "c11",
+        "c43"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c45",
+        "c96"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c10",
+        "c52",
+        "c88",
+        "c32",
+        "c39"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 17,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "remove",
+       "cards": []
+      },
+      {
+       "action": "remove",
+       "cards": [
+        "c33",
+        "c49",
+        "c91",
+        "c57"
+       ]
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 7\nDISCARDED_RELEVANT: unsure",
+    "estimate": 7,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c67",
+     "c89",
+     "c51",
+     "c25"
+    ],
+    "store": [
+     "c78",
+     "c21",
+     "c95",
+     "c82",
+     "c61",
+     "c40",
+     "c71",
+     "c11",
+     "c43",
+     "c45",
+     "c96",
+     "c10",
+     "c52",
+     "c88",
+     "c32",
+     "c39",
+     "c33",
+     "c49",
+     "c91",
+     "c57"
+    ],
+    "deleted": []
+   }
+  }
+ }
+}

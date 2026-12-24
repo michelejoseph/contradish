@@ -1,0 +1,770 @@
+[
+ {
+  "result": "no_code",
+  "total": 0.12930499100002635,
+  "iterations": 27,
+  "t_derive": 0.0,
+  "t_solve": 0.05317869599991809,
+  "t_verify": 0.0065718989999368205,
+  "keys": 28,
+  "pair": [
+   2303,
+   7130
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.07206318400005784,
+  "iterations": 1,
+  "t_derive": 0.022869719000027544,
+  "t_solve": 0.013836749999995845,
+  "t_verify": 0.0,
+  "keys": 28,
+  "pair": [
+   2303,
+   7130
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 3.170279146999974,
+  "iterations": 68,
+  "t_derive": 0.0,
+  "t_solve": 2.798930274000213,
+  "t_verify": 0.03633973399962542,
+  "keys": 90,
+  "pair": [
+   2303,
+   7130
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.16517186900000524,
+  "iterations": 1,
+  "t_derive": 0.029329960000040955,
+  "t_solve": 0.029143664999992325,
+  "t_verify": 0.0,
+  "keys": 90,
+  "pair": [
+   2303,
+   7130
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.06929484299996602,
+  "iterations": 17,
+  "t_derive": 0.0,
+  "t_solve": 0.017283950000091863,
+  "t_verify": 0.0029406849998849793,
+  "keys": 24,
+  "pair": [
+   2559,
+   7611
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.06523175400002401,
+  "iterations": 1,
+  "t_derive": 0.02058923999993567,
+  "t_solve": 0.013169819000040661,
+  "t_verify": 0.0,
+  "keys": 24,
+  "pair": [
+   2559,
+   7611
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.5530347349999829,
+  "iterations": 78,
+  "t_derive": 0.0,
+  "t_solve": 0.19177598999999645,
+  "t_verify": 0.05063158000018575,
+  "keys": 72,
+  "pair": [
+   2559,
+   7611
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.13986756199994943,
+  "iterations": 1,
+  "t_derive": 0.027125258000069152,
+  "t_solve": 0.026240383000072143,
+  "t_verify": 0.0,
+  "keys": 72,
+  "pair": [
+   2559,
+   7611
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.0448540369999364,
+  "iterations": 14,
+  "t_derive": 0.0,
+  "t_solve": 0.013377529000194954,
+  "t_verify": 0.0014939339996544732,
+  "keys": 16,
+  "pair": [
+   4095,
+   16191
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.03318330000001879,
+  "iterations": 1,
+  "t_derive": 0.01358324700004232,
+  "t_solve": 0.0005842740000616686,
+  "t_verify": 0.0,
+  "keys": 16,
+  "pair": [
+   4095,
+   16191
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.11091805799992471,
+  "iterations": 21,
+  "t_derive": 0.0,
+  "t_solve": 0.03369978500029447,
+  "t_verify": 0.0032022200003893886,
+  "keys": 36,
+  "pair": [
+   4095,
+   16191
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05768181700000241,
+  "iterations": 1,
+  "t_derive": 0.014393915000027846,
+  "t_solve": 0.0009790689999817914,
+  "t_verify": 0.0,
+  "keys": 36,
+  "pair": [
+   4095,
+   16191
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.043971307999981946,
+  "iterations": 11,
+  "t_derive": 0.0,
+  "t_solve": 0.015417626999919776,
+  "t_verify": 0.0010141450002265628,
+  "keys": 16,
+  "pair": [
+   4095,
+   16287
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.033157467000023644,
+  "iterations": 1,
+  "t_derive": 0.013496519000000262,
+  "t_solve": 0.0006172890000470943,
+  "t_verify": 0.0,
+  "keys": 16,
+  "pair": [
+   4095,
+   16287
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.09379055800002334,
+  "iterations": 12,
+  "t_derive": 0.0,
+  "t_solve": 0.03266565600006288,
+  "t_verify": 0.0016922260000455935,
+  "keys": 36,
+  "pair": [
+   4095,
+   16287
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.057473795999953836,
+  "iterations": 1,
+  "t_derive": 0.014469110000050023,
+  "t_solve": 0.001054005000014513,
+  "t_verify": 0.0,
+  "keys": 36,
+  "pair": [
+   4095,
+   16287
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.09415882899997996,
+  "iterations": 19,
+  "t_derive": 0.0,
+  "t_solve": 0.027964374999669417,
+  "t_verify": 0.0034587820002798253,
+  "keys": 26,
+  "pair": [
+   5886,
+   6125
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.08182845500004987,
+  "iterations": 1,
+  "t_derive": 0.024202698000067357,
+  "t_solve": 0.015806811000061316,
+  "t_verify": 0.0,
+  "keys": 26,
+  "pair": [
+   5886,
+   6125
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 20.870303584,
+  "iterations": 168,
+  "t_derive": 0.0,
+  "t_solve": 19.81452255699992,
+  "t_verify": 0.18466858499994032,
+  "keys": 104,
+  "pair": [
+   5886,
+   6125
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.23484552400009306,
+  "iterations": 1,
+  "t_derive": 0.03153145399994628,
+  "t_solve": 0.04460464700002831,
+  "t_verify": 0.0,
+  "keys": 104,
+  "pair": [
+   5886,
+   6125
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.12338610599999811,
+  "iterations": 35,
+  "t_derive": 0.0,
+  "t_solve": 0.04166228299982322,
+  "t_verify": 0.008488403999876937,
+  "keys": 27,
+  "pair": [
+   7417,
+   15793
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.06335745399996995,
+  "iterations": 1,
+  "t_derive": 0.021635504999949262,
+  "t_solve": 0.012743178000050648,
+  "t_verify": 0.0,
+  "keys": 27,
+  "pair": [
+   7417,
+   15793
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 1.388322525000035,
+  "iterations": 103,
+  "t_derive": 0.0,
+  "t_solve": 0.9563031879998789,
+  "t_verify": 0.05881095899997035,
+  "keys": 80,
+  "pair": [
+   7417,
+   15793
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.13589802000001328,
+  "iterations": 1,
+  "t_derive": 0.026921001999994587,
+  "t_solve": 0.025723524999989422,
+  "t_verify": 0.0,
+  "keys": 80,
+  "pair": [
+   7417,
+   15793
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05658461799998804,
+  "iterations": 17,
+  "t_derive": 0.0,
+  "t_solve": 0.0200992849999011,
+  "t_verify": 0.0018374319998883948,
+  "keys": 19,
+  "pair": [
+   7933,
+   16190
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.03660931599995365,
+  "iterations": 1,
+  "t_derive": 0.015891983000074106,
+  "t_solve": 0.0006078789999719447,
+  "t_verify": 0.0,
+  "keys": 19,
+  "pair": [
+   7933,
+   16190
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.1258497640000087,
+  "iterations": 19,
+  "t_derive": 0.0,
+  "t_solve": 0.045212134000053084,
+  "t_verify": 0.003531498000029387,
+  "keys": 44,
+  "pair": [
+   7933,
+   16190
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.07695060199989712,
+  "iterations": 1,
+  "t_derive": 0.01760184600004777,
+  "t_solve": 0.0011619340000379452,
+  "t_verify": 0.0,
+  "keys": 44,
+  "pair": [
+   7933,
+   16190
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.06442473300000984,
+  "iterations": 17,
+  "t_derive": 0.0,
+  "t_solve": 0.022832729000015206,
+  "t_verify": 0.002460989000155678,
+  "keys": 19,
+  "pair": [
+   8186,
+   16190
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.0500696589999734,
+  "iterations": 1,
+  "t_derive": 0.018533133000005364,
+  "t_solve": 0.008569883000063783,
+  "t_verify": 0.0,
+  "keys": 19,
+  "pair": [
+   8186,
+   16190
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.14321221199998035,
+  "iterations": 19,
+  "t_derive": 0.0,
+  "t_solve": 0.04715486499992494,
+  "t_verify": 0.003946679999899061,
+  "keys": 44,
+  "pair": [
+   8186,
+   16190
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.08635814899992056,
+  "iterations": 1,
+  "t_derive": 0.018828030000008766,
+  "t_solve": 0.0157093679999889,
+  "t_verify": 0.0,
+  "keys": 44,
+  "pair": [
+   8186,
+   16190
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.03202996200002417,
+  "iterations": 1,
+  "t_derive": 0.0,
+  "t_solve": 0.007125631999997495,
+  "t_verify": 0.0,
+  "keys": 19,
+  "pair": [
+   16190,
+   34303
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.043093855999927655,
+  "iterations": 1,
+  "t_derive": 0.016973122999957013,
+  "t_solve": 0.002730901000063568,
+  "t_verify": 0.0,
+  "keys": 19,
+  "pair": [
+   16190,
+   34303
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.06390175499996076,
+  "iterations": 1,
+  "t_derive": 0.0,
+  "t_solve": 0.013244175999943764,
+  "t_verify": 0.0,
+  "keys": 44,
+  "pair": [
+   16190,
+   34303
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.07224036499997055,
+  "iterations": 1,
+  "t_derive": 0.017889282000055573,
+  "t_solve": 0.0038065569999616855,
+  "t_verify": 0.0,
+  "keys": 44,
+  "pair": [
+   16190,
+   34303
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.0789413139999624,
+  "iterations": 19,
+  "t_derive": 0.0,
+  "t_solve": 0.030041694000033203,
+  "t_verify": 0.0034789829995816035,
+  "keys": 22,
+  "pair": [
+   8184,
+   16174
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05641699600005268,
+  "iterations": 1,
+  "t_derive": 0.020093393000024662,
+  "t_solve": 0.009971086000064133,
+  "t_verify": 0.0,
+  "keys": 22,
+  "pair": [
+   8184,
+   16174
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.19503415999997742,
+  "iterations": 27,
+  "t_derive": 0.0,
+  "t_solve": 0.07201571800010242,
+  "t_verify": 0.008276719000150479,
+  "keys": 52,
+  "pair": [
+   8184,
+   16174
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.09665815500000008,
+  "iterations": 1,
+  "t_derive": 0.02155048099996293,
+  "t_solve": 0.017133511999986695,
+  "t_verify": 0.0,
+  "keys": 52,
+  "pair": [
+   8184,
+   16174
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05895172199996068,
+  "iterations": 13,
+  "t_derive": 0.0,
+  "t_solve": 0.017952384000182064,
+  "t_verify": 0.0017725559999917095,
+  "keys": 20,
+  "pair": [
+   15866,
+   16238
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05533388799995009,
+  "iterations": 1,
+  "t_derive": 0.018996400999981233,
+  "t_solve": 0.010068766000017604,
+  "t_verify": 0.0,
+  "keys": 20,
+  "pair": [
+   15866,
+   16238
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.18913023000004614,
+  "iterations": 24,
+  "t_derive": 0.0,
+  "t_solve": 0.06770382299953326,
+  "t_verify": 0.005981004000204848,
+  "keys": 50,
+  "pair": [
+   15866,
+   16238
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.10426447100007863,
+  "iterations": 1,
+  "t_derive": 0.022005954999940514,
+  "t_solve": 0.019282825000004777,
+  "t_verify": 0.0,
+  "keys": 50,
+  "pair": [
+   15866,
+   16238
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.05174338100005116,
+  "iterations": 15,
+  "t_derive": 0.0,
+  "t_solve": 0.015790274999631038,
+  "t_verify": 0.001992890999872543,
+  "keys": 18,
+  "pair": [
+   16175,
+   16302
+  ],
+  "r": 1,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.04286758099999588,
+  "iterations": 1,
+  "t_derive": 0.013605390000066109,
+  "t_solve": 0.008641031000024668,
+  "t_verify": 0.0,
+  "keys": 18,
+  "pair": [
+   16175,
+   16302
+  ],
+  "r": 1,
+  "mode": "guided",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.1126051969999935,
+  "iterations": 19,
+  "t_derive": 0.0,
+  "t_solve": 0.034911630999886256,
+  "t_verify": 0.002978098000312457,
+  "keys": 38,
+  "pair": [
+   16175,
+   16302
+  ],
+  "r": 2,
+  "mode": "cegis",
+  "brute": null
+ },
+ {
+  "result": "no_code",
+  "total": 0.07328406199997062,
+  "iterations": 1,
+  "t_derive": 0.01501774399991973,
+  "t_solve": 0.014408907000074578,
+  "t_verify": 0.0,
+  "keys": 38,
+  "pair": [
+   16175,
+   16302
+  ],
+  "r": 2,
+  "mode": "guided",
+  "brute": null
+ }
+]

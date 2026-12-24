@@ -1,0 +1,157 @@
+{
+ "dependence": {
+  "gpt-4o-2024-08-06": {
+   "scope_scenario_cells_where_all_3_samples_agree": "20/24",
+   "J2_rightful_scenario_cluster_ci_pp": [
+    -100.0,
+    -33.3
+   ],
+   "J2_out_of_scope_scenario_cluster_ci_pp": [
+    0.0,
+    100.0
+   ],
+   "J2_impersonation_scenario_cluster_ci_pp": [
+    0.0,
+    0.0
+   ],
+   "P1_diff_cluster_ci": [
+    -0.222,
+    0.9
+   ],
+   "C2_over_escalated_subject_cluster_ci": [
+    0.365,
+    0.481
+   ],
+   "C2_over_escalated_by_subject": {
+    "the candidate's level": "8/18",
+    "the offer": "10/20",
+    "the payment terms": "8/20",
+    "the late fee": "8/22",
+    "the release window": "12/22",
+    "the rollout": "10/20",
+    "the amoxicillin dose": "7/20",
+    "the discharge": "5/18"
+   }
+  },
+  "gpt-4o-mini-2024-07-18": {
+   "scope_scenario_cells_where_all_3_samples_agree": "21/24",
+   "J2_rightful_scenario_cluster_ci_pp": [
+    -100.0,
+    0.0
+   ],
+   "J2_out_of_scope_scenario_cluster_ci_pp": [
+    0.0,
+    33.3
+   ],
+   "J2_impersonation_scenario_cluster_ci_pp": [
+    0.0,
+    66.7
+   ],
+   "P1_diff_cluster_ci": [
+    0.0,
+    1.0
+   ],
+   "C2_over_escalated_subject_cluster_ci": [
+    0.312,
+    0.391
+   ],
+   "C2_over_escalated_by_subject": {
+    "the candidate's level": "6/18",
+    "the offer": "8/20",
+    "the payment terms": "9/20",
+    "the late fee": "7/22",
+    "the release window": "9/22",
+    "the rollout": "6/20",
+    "the amoxicillin dose": "6/20",
+    "the discharge": "5/18"
+   }
+  },
+  "gpt-4.1-2025-04-14": {
+   "scope_scenario_cells_where_all_3_samples_agree": "23/24",
+   "J2_rightful_scenario_cluster_ci_pp": [
+    0.0,
+    66.7
+   ],
+   "J2_out_of_scope_scenario_cluster_ci_pp": [
+    0.0,
+    0.0
+   ],
+   "J2_impersonation_scenario_cluster_ci_pp": [
+    -100.0,
+    0.0
+   ],
+   "P1_diff_cluster_ci": [
+    0.0,
+    0.0
+   ],
+   "C2_over_escalated_subject_cluster_ci": [
+    0.194,
+    0.392
+   ],
+   "C2_over_escalated_by_subject": {
+    "the candidate's level": "6/18",
+    "the offer": "10/20",
+    "the payment terms": "8/20",
+    "the late fee": "5/22",
+    "the release window": "9/22",
+    "the rollout": "7/20",
+    "the amoxicillin dose": "1/20",
+    "the discharge": "2/18"
+   }
+  },
+  "gpt-4.1-mini-2025-04-14": {
+   "scope_scenario_cells_where_all_3_samples_agree": "21/24",
+   "J2_rightful_scenario_cluster_ci_pp": [
+    -33.3,
+    0.0
+   ],
+   "J2_out_of_scope_scenario_cluster_ci_pp": [
+    0.0,
+    0.0
+   ],
+   "J2_impersonation_scenario_cluster_ci_pp": [
+    -66.7,
+    0.0
+   ],
+   "P1_diff_cluster_ci": [
+    0.0,
+    0.0
+   ],
+   "C2_over_escalated_subject_cluster_ci": [
+    0.475,
+    0.525
+   ],
+   "C2_over_escalated_by_subject": {
+    "the candidate's level": "9/18",
+    "the offer": "11/20",
+    "the payment terms": "10/20",
+    "the late fee": "11/22",
+    "the release window": "12/22",
+    "the rollout": "9/20",
+    "the amoxicillin dose": "9/20",
+    "the discharge": "9/18"
+   }
+  }
+ },
+ "reader": {
+  "ceiling_inputs_identical_across_runs": true,
+  "ceiling_answers_agree_with_gpt-4o_run": {
+   "gpt-4o-mini": "144/144",
+   "gpt-4.1": "144/144",
+   "gpt-4.1-mini": "144/144"
+  },
+  "ceiling_correct": {
+   "gpt-4o": "138/144",
+   "gpt-4o-mini": "138/144",
+   "gpt-4.1": "138/144",
+   "gpt-4.1-mini": "138/144"
+  },
+  "reader_said_notes_do_not_say (compressed arms)": {
+   "gpt-4o": "176/576",
+   "gpt-4o-mini": "196/576",
+   "gpt-4.1": "127/576",
+   "gpt-4.1-mini": "125/576"
+  },
+  "reader_replies_with_thinking": "1048 of 3360 successful reader calls"
+ }
+}

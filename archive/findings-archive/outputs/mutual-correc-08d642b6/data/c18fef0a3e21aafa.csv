@@ -1,0 +1,10 @@
+phase,agent,loss_alone,gain_from_calibrated_posteriors,gain_from_representations,share_of_no_opinion
+phase 1: y = d1^d3,A,0.693,0.0,0.351,1.0
+phase 1: y = d1^d3,B,0.694,0.0,0.351,1.0
+phase 1: y = d1^d3,C,0.694,0.0,0.351,1.0
+phase 2: + d4 (seen by B),A,0.693,0.0,0.317,1.0
+phase 2: + d4 (seen by B),B,0.693,0.0,0.317,1.0
+phase 2: + d4 (seen by B),C,0.694,0.0,0.317,1.0
+phase 3: + d5 (seen by nobody),A,0.693,0.0,-0.001,1.0
+phase 3: + d5 (seen by nobody),B,0.694,0.0,-0.0,1.0
+phase 3: + d5 (seen by nobody),C,0.693,0.0,-0.0,1.0

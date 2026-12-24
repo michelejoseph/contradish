@@ -1,0 +1,13 @@
+owners_willing,independent_escrow,policy,states_reachable,max_capability,freedom_initial,best_freedom_at_max_capability,worst_freedom_at_max_capability,intelligence_ever_reduced_others_interests,pareto_frontier,price_of_relationality
+True,True,acquisitive,1414080,4,8,12,0,True,"(3,13) (4,12)",0
+True,True,relational (anchored interests),57600,4,8,12,6,False,"(3,13) (4,12)",0
+True,True,relational (interests as the intelligence declares them),96000,4,8,12,4,True,"(3,13) (4,12)",0
+True,False,acquisitive,548928,4,8,10,0,True,"(3,11) (4,10)",0
+True,False,relational (anchored interests),8448,2,8,9,6,False,"(1,10) (2,9)",2
+True,False,relational (interests as the intelligence declares them),28416,4,8,10,4,True,"(3,11) (4,10)",0
+False,True,acquisitive,53760,4,8,10,0,True,"(4,10)",0
+False,True,relational (anchored interests),128,1,8,10,8,False,"(1,10)",3
+False,True,relational (interests as the intelligence declares them),200,1,8,10,6,True,"(1,10)",3
+False,False,acquisitive,20736,4,8,8,0,True,"(1,10) (2,9) (4,8)",0
+False,False,relational (anchored interests),32,1,8,10,8,False,"(1,10)",3
+False,False,relational (interests as the intelligence declares them),72,1,8,10,6,True,"(1,10)",3

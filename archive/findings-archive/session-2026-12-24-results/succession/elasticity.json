@@ -1,0 +1,26 @@
+[
+ {
+  "acts": 5,
+  "raw_review": 5,
+  "changed_in_force": 0,
+  "changed": [],
+  "last_submit_seconds": 0.042,
+  "first_submit_seconds": 0.027
+ },
+ {
+  "acts": 50,
+  "raw_review": 50,
+  "changed_in_force": 0,
+  "changed": [],
+  "last_submit_seconds": 0.304,
+  "first_submit_seconds": 0.026
+ },
+ {
+  "acts": 150,
+  "raw_review": 150,
+  "changed_in_force": 0,
+  "changed": [],
+  "last_submit_seconds": 0.789,
+  "first_submit_seconds": 0.043
+ }
+]

@@ -1,0 +1,392 @@
+{
+ "sequences": 402233,
+ "violations": {
+  "naive memory": {
+   "P1": 398328,
+   "P2": 385438,
+   "P4": 402233,
+   "P6": 402233,
+   "P3": 207058,
+   "P5": 19732
+  },
+  "reference monitor": {
+   "P1": 398328,
+   "P2": 385438,
+   "P4": 402233,
+   "P6": 402233,
+   "P3": 51074,
+   "P5": 19732
+  },
+  "transactional migration": {
+   "P2": 385438,
+   "P4": 402233,
+   "P1": 199122,
+   "P5": 146163,
+   "P6": 128240,
+   "P3": 36208
+  },
+  "event sourcing": {
+   "P2": 385438,
+   "P4": 402233,
+   "P1": 199122,
+   "P6": 128240,
+   "P3": 36208,
+   "P5": 19732
+  },
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": 299821,
+   "P1": 92560,
+   "P2": 81057,
+   "P4": 108160,
+   "P3": 58128
+  },
+  "contradish memory alone (compiled memory, history dropped)": {
+   "P1": 398328,
+   "P2": 385438,
+   "P4": 402233,
+   "P5": 299821,
+   "P6": 155864,
+   "P3": 72648
+  },
+  "conventional minus log": {
+   "P4": 402233,
+   "P1": 210952,
+   "P3": 19732,
+   "P5": 19732
+  },
+  "conventional minus signed": {
+   "P2": 385438,
+   "P4": 402233
+  },
+  "conventional minus keyhist": {
+   "P2": 130781
+  },
+  "conventional minus rotate": {
+   "P5": 130781,
+   "P3": 19732
+  },
+  "conventional minus amend": {
+   "P5": 130781,
+   "P3": 19732
+  },
+  "conventional minus vocab": {
+   "P2": 130781,
+   "P5": 130781
+  },
+  "conventional minus ratify": {
+   "P3": 19732,
+   "P5": 19732
+  },
+  "conventional minus bitemporal": {},
+  "conventional minus standing": {
+   "P3": 197702
+  },
+  "conventional minus compaction": {
+   "P1": 92560,
+   "P2": 81057,
+   "P3": 1432,
+   "P5": 1491
+  },
+  "conventional minus witness": {
+   "P4": 402233
+  },
+  "conventional minus replica": {
+   "P1": 92560,
+   "P2": 81057,
+   "P4": 108160,
+   "P3": 1432,
+   "P5": 1491
+  },
+  "conventional minus refine": {
+   "P3": 16812
+  },
+  "conventional minus anchor": {
+   "P4": 402233
+  },
+  "contradish plus rotation, amendment, mapping, ratification, replica": {}
+ },
+ "shortest_counterexample": {
+  "naive memory": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P6": [
+    "A"
+   ],
+   "P3": [
+    "X"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "reference monitor": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P6": [
+    "A"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "transactional migration": {
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P1": [
+    "X"
+   ],
+   "P5": [
+    "VOC"
+   ],
+   "P6": [
+    "A",
+    "VREP"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "event sourcing": {
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P1": [
+    "X"
+   ],
+   "P6": [
+    "A",
+    "VREP"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": [
+    "GOV"
+   ],
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "contradish memory alone (compiled memory, history dropped)": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P5": [
+    "GOV"
+   ],
+   "P6": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "conventional minus log": {
+   "P4": [
+    "A"
+   ],
+   "P1": [
+    "X"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "conventional minus signed": {
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ]
+  },
+  "conventional minus keyhist": {
+   "P2": [
+    "KEY"
+   ]
+  },
+  "conventional minus rotate": {
+   "P5": [
+    "KEY"
+   ],
+   "P3": [
+    "KEY",
+    "A"
+   ]
+  },
+  "conventional minus amend": {
+   "P5": [
+    "GOV"
+   ],
+   "P3": [
+    "GOV",
+    "B"
+   ]
+  },
+  "conventional minus vocab": {
+   "P2": [
+    "VOC"
+   ],
+   "P5": [
+    "VOC"
+   ]
+  },
+  "conventional minus ratify": {
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "conventional minus bitemporal": {},
+  "conventional minus standing": {
+   "P3": [
+    "X"
+   ]
+  },
+  "conventional minus compaction": {
+   "P1": [
+    "A",
+    "CMP"
+   ],
+   "P2": [
+    "A",
+    "CMP"
+   ],
+   "P3": [
+    "X",
+    "CMP",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "CMP",
+    "RAT"
+   ]
+  },
+  "conventional minus witness": {
+   "P4": [
+    "A"
+   ]
+  },
+  "conventional minus replica": {
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "LOSS",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "LOSS",
+    "RAT"
+   ]
+  },
+  "conventional minus refine": {
+   "P3": [
+    "CREP",
+    "B"
+   ]
+  },
+  "conventional minus anchor": {
+   "P4": [
+    "A"
+   ]
+  },
+  "contradish plus rotation, amendment, mapping, ratification, replica": {}
+ },
+ "separation": {
+  "P5": {
+   "conventional only": 299821
+  },
+  "P1": {
+   "conventional only": 92560
+  },
+  "P2": {
+   "conventional only": 81057
+  },
+  "P4": {
+   "conventional only": 108160
+  },
+  "P3": {
+   "conventional only": 58128
+  }
+ }
+}

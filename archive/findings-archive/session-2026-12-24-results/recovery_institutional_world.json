@@ -1,0 +1,260 @@
+{
+ "proxy": {
+  "form": {
+   "within_world_rho": 0.198,
+   "worlds": 40
+  },
+  "functional": {
+   "within_world_rho": 0.129,
+   "worlds": 40
+  },
+  "observed_dependency": {
+   "within_world_rho": 0.11,
+   "worlds": 40
+  },
+  "control": {
+   "within_world_rho": 0.184,
+   "worlds": 40
+  },
+  "history": {
+   "within_world_rho": 0.056,
+   "worlds": 40
+  },
+  "true_dependency": {
+   "within_world_rho": 0.207,
+   "worlds": 40
+  },
+  "true_control": {
+   "within_world_rho": 0.174,
+   "worlds": 40
+  }
+ },
+ "counterexamples": {
+  "diff_form_shared": 6,
+  "diff_form": 21220,
+  "same_form_independent": 7724,
+  "same_form": 9980
+ },
+ "portfolios": {
+  "k=2 most efficient": {
+   "unseen": 0.991,
+   "seen_types": 0.999,
+   "worlds": 40
+  },
+  "k=2 different form": {
+   "unseen": 0.998,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 functionally diverse": {
+   "unseen": 0.999,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 observed dependencies disjoint": {
+   "unseen": 0.994,
+   "seen_types": 0.999,
+   "worlds": 40
+  },
+  "k=2 independent control (observed)": {
+   "unseen": 0.991,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 robust on history": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 combined observable": {
+   "unseen": 0.999,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 oracle (unseen known)": {
+   "unseen": 1.0,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=2 random": {
+   "unseen": 0.992,
+   "seen_types": null,
+   "worlds": 40
+  },
+  "k=3 most efficient": {
+   "unseen": 0.994,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 different form": {
+   "unseen": 1.0,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 functionally diverse": {
+   "unseen": 1.0,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 observed dependencies disjoint": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 independent control (observed)": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 robust on history": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 combined observable": {
+   "unseen": 1.0,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 oracle (unseen known)": {
+   "unseen": 1.0,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "k=3 random": {
+   "unseen": 0.998,
+   "seen_types": null,
+   "worlds": 40
+  },
+  "12 incumbents (same family, same root)": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  },
+  "12 most efficient": {
+   "unseen": 0.996,
+   "seen_types": 1.0,
+   "worlds": 40
+  }
+ },
+ "compression": {
+  "all 20 kept": 1.0,
+  "efficiency": 0.996,
+  "functional dedupe": 0.996,
+  "history coverage": 0.996,
+  "combined observable": 1.0
+ },
+ "economics": [
+  {
+   "error_rate": 0.01,
+   "value_over_cost": 1,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.01,
+   "value_over_cost": 5,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.01,
+   "value_over_cost": 20,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.01,
+   "value_over_cost": 100,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.05,
+   "value_over_cost": 1,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.05,
+   "value_over_cost": 5,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.05,
+   "value_over_cost": 20,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.05,
+   "value_over_cost": 100,
+   "share_pairs_paying_ordinarily": 0.999
+  },
+  {
+   "error_rate": 0.1,
+   "value_over_cost": 1,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.1,
+   "value_over_cost": 5,
+   "share_pairs_paying_ordinarily": 0.0
+  },
+  {
+   "error_rate": 0.1,
+   "value_over_cost": 20,
+   "share_pairs_paying_ordinarily": 0.699
+  },
+  {
+   "error_rate": 0.1,
+   "value_over_cost": 100,
+   "share_pairs_paying_ordinarily": 1.0
+  }
+ ],
+ "good_turing": {
+  "estimate": 0.12366666666666666,
+  "true_unseen_mass": 0.12239242382566758,
+  "realised_unseen_share": 0.12400000000000003,
+  "abs_err": 0.032385345781610994
+ },
+ "portfolios_stress_set": {
+  "k=2 most efficient": 0.859,
+  "k=2 different form": 0.931,
+  "k=2 functionally diverse": 0.892,
+  "k=2 observed dependencies disjoint": 0.872,
+  "k=2 independent control (observed)": 0.866,
+  "k=2 robust on history": 0.869,
+  "k=2 combined observable": 0.912,
+  "k=2 oracle": 1.0,
+  "k=2 random": 0.908,
+  "k=3 most efficient": 0.896,
+  "k=3 different form": 0.978,
+  "k=3 functionally diverse": 0.947,
+  "k=3 observed dependencies disjoint": 0.903,
+  "k=3 independent control (observed)": 0.908,
+  "k=3 robust on history": 0.906,
+  "k=3 combined observable": 0.961,
+  "k=3 oracle": 1.0,
+  "k=3 random": 0.956,
+  "12 incumbents (same family, same root)": 0.884,
+  "12 most efficient": 0.944,
+  "_stress types": 17.45
+ },
+ "stress_types_by_kind": {
+  "comp": {
+   "n": 290,
+   "mean_impact": 9.306896551724138
+  },
+  "assume": {
+   "n": 120,
+   "mean_impact": 13.891666666666667
+  },
+  "root": {
+   "n": 78,
+   "mean_impact": 20.243589743589745
+  },
+  "office": {
+   "n": 118,
+   "mean_impact": 9.067796610169491
+  },
+  "unit": {
+   "n": 92,
+   "mean_impact": 6.489130434782608
+  }
+ }
+}

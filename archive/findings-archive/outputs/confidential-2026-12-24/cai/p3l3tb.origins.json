@@ -1,0 +1,39 @@
+{
+ "pairs_agree_now": 536739840,
+ "forever": 577536,
+ "O_probeable": 503316480,
+ "exposed_only_by_others": 32845824,
+ "O_only_classes": 1024,
+ "O_only_rounds": [
+  64,
+  256,
+  512,
+  1024
+ ],
+ "BU_refines_Oonly": true,
+ "pairs_together_after_round": [
+  536739840,
+  134086656,
+  20316160,
+  6201344,
+  1187328,
+  798720,
+  580608,
+  577536
+ ],
+ "unprobeable_pairs_sampled": 1010,
+ "bit_differs_share": {
+  "G0∋0": 0.0,
+  "G0∋1": 0.471,
+  "G0∋2": 0.493,
+  "G1∋0": 0.0,
+  "G1∋1": 0.508,
+  "G1∋2": 0.518,
+  "S2∋0": 0.0,
+  "S2∋1": 0.508,
+  "S2∋2": 0.496,
+  "S3∋0": 0.0,
+  "S3∋1": 0.499,
+  "S3∋2": 0.497
+ }
+}

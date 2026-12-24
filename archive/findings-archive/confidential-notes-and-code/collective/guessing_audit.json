@@ -1,0 +1,10 @@
+{
+ "elements": 5040,
+ "constructive_words_correct": 5040,
+ "constructive_comparisons_max": 21,
+ "constructive_swaps_mean": 10.5,
+ "constructive_swaps_max": 21,
+ "constructive_word_is_shortest": 1.0,
+ "blind_bfs_candidates_uniform_mean": 12569.1,
+ "blind_bfs_candidates_task_stream_mean": 10503.1
+}

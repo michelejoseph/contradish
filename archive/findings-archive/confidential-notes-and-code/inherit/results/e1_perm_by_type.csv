@@ -1,0 +1,289 @@
+type,recipient,ok,evals,queries
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,True,7350,48
+sum2+sum2,"methods + concepts, mapping given",True,3036,32
+sum2+sum2,"nothing (eq, meta)",True,6372,48
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,32
+eq,methods + concepts,True,17,32
+eq,"methods + concepts, mapping given",True,1,32
+eq,"nothing (eq, meta)",True,15,32
+eq+eq,methods + concepts,True,2732,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,234,32
+sum2+sum2,methods + concepts,True,3471,32
+sum2+sum2,"methods + concepts, mapping given",True,2732,32
+sum2+sum2,"nothing (eq, meta)",True,3032,32
+eq+eq,methods + concepts,True,414,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,180,32
+eq+eq,methods + concepts,True,538,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,84,32
+eq+eq,methods + concepts,True,351,32
+eq+eq,"methods + concepts, mapping given",True,130,32
+eq+eq,"nothing (eq, meta)",True,51,32
+sum2+sum2,methods + concepts,True,1364,32
+sum2+sum2,"methods + concepts, mapping given",True,3608,32
+sum2+sum2,"nothing (eq, meta)",True,3908,32
+eq+eq,methods + concepts,True,414,32
+eq+eq,"methods + concepts, mapping given",True,135,32
+eq+eq,"nothing (eq, meta)",True,31,32
+sum2,methods + concepts,True,47,32
+sum2,"methods + concepts, mapping given",True,33,32
+sum2,"nothing (eq, meta)",True,333,32
+eq+eq,methods + concepts,True,208,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,180,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,True,56,32
+sum2,"methods + concepts, mapping given",True,45,32
+sum2,"nothing (eq, meta)",True,345,32
+sum2,methods + concepts,True,69,32
+sum2,"methods + concepts, mapping given",True,60,32
+sum2,"nothing (eq, meta)",True,360,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+eq,methods + concepts,True,31,32
+eq,"methods + concepts, mapping given",True,3,32
+eq,"nothing (eq, meta)",True,15,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,351,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,195,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,526,32
+eq+eq,"methods + concepts, mapping given",True,126,32
+eq+eq,"nothing (eq, meta)",True,84,32
+eq+eq,methods + concepts,True,451,32
+eq+eq,"methods + concepts, mapping given",True,133,32
+eq+eq,"nothing (eq, meta)",True,245,32
+eq+eq,methods + concepts,True,394,32
+eq+eq,"methods + concepts, mapping given",True,135,32
+eq+eq,"nothing (eq, meta)",True,222,32
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,16
+eq+eq,methods + concepts,True,373,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,195,32
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,True,42,32
+sum2,"methods + concepts, mapping given",True,33,32
+sum2,"nothing (eq, meta)",True,333,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,True,103,32
+sum2,"methods + concepts, mapping given",True,103,32
+sum2,"nothing (eq, meta)",True,403,32
+sum2+sum2,methods + concepts,True,7822,48
+sum2+sum2,"methods + concepts, mapping given",True,6318,48
+sum2+sum2,"nothing (eq, meta)",True,6830,48
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,16
+eq+eq,methods + concepts,True,538,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,132,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+eq,methods + concepts,True,31,32
+eq,"methods + concepts, mapping given",True,3,32
+eq,"nothing (eq, meta)",True,20,32
+eq+eq,methods + concepts,True,280,32
+eq+eq,"methods + concepts, mapping given",True,130,32
+eq+eq,"nothing (eq, meta)",True,116,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,True,3471,32
+sum2+sum2,"methods + concepts, mapping given",True,2732,32
+sum2+sum2,"nothing (eq, meta)",True,3032,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+eq,methods + concepts,True,18,32
+eq,"methods + concepts, mapping given",True,6,32
+eq,"nothing (eq, meta)",True,1,32
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,2808,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,245,32
+eq+eq,methods + concepts,True,583,32
+eq+eq,"methods + concepts, mapping given",True,126,32
+eq+eq,"nothing (eq, meta)",True,180,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,True,5256,32
+sum2+sum2,"methods + concepts, mapping given",True,5066,32
+sum2+sum2,"nothing (eq, meta)",True,5366,32
+sum2+sum2,methods + concepts,True,5066,32
+sum2+sum2,"methods + concepts, mapping given",True,4805,32
+sum2+sum2,"nothing (eq, meta)",True,5105,32
+eq+eq,methods + concepts,True,256,32
+eq+eq,"methods + concepts, mapping given",True,133,32
+eq+eq,"nothing (eq, meta)",True,180,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,True,56,32
+sum2,"methods + concepts, mapping given",True,48,32
+sum2,"nothing (eq, meta)",True,348,32
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,583,32
+eq+eq,"methods + concepts, mapping given",True,121,32
+eq+eq,"nothing (eq, meta)",True,180,32
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,32
+sum2,"nothing (eq, meta)",False,60000,16
+sum2,methods + concepts,True,86,32
+sum2,"methods + concepts, mapping given",True,82,32
+sum2,"nothing (eq, meta)",True,382,32
+eq,methods + concepts,True,27,32
+eq,"methods + concepts, mapping given",True,1,32
+eq,"nothing (eq, meta)",True,13,32
+eq,methods + concepts,True,27,32
+eq,"methods + concepts, mapping given",True,2,32
+eq,"nothing (eq, meta)",True,13,32
+eq,methods + concepts,True,17,32
+eq,"methods + concepts, mapping given",True,3,32
+eq,"nothing (eq, meta)",True,3,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+sum2,methods + concepts,True,82,32
+sum2,"methods + concepts, mapping given",True,79,32
+sum2,"nothing (eq, meta)",True,379,32
+sum2,methods + concepts,False,60000,16
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,16
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,351,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,180,32
+eq,methods + concepts,True,27,32
+eq,"methods + concepts, mapping given",True,3,32
+eq,"nothing (eq, meta)",True,16,32
+eq,methods + concepts,True,19,32
+eq,"methods + concepts, mapping given",True,4,32
+eq,"nothing (eq, meta)",True,4,32
+eq,methods + concepts,True,31,32
+eq,"methods + concepts, mapping given",True,5,32
+eq,"nothing (eq, meta)",True,23,32
+eq+eq,methods + concepts,True,433,32
+eq+eq,"methods + concepts, mapping given",True,135,32
+eq+eq,"nothing (eq, meta)",True,209,32
+sum2+sum2,methods + concepts,False,60000,16
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,16
+eq+eq,methods + concepts,True,499,32
+eq+eq,"methods + concepts, mapping given",True,328,32
+eq+eq,"nothing (eq, meta)",True,116,32
+eq,methods + concepts,True,7,32
+eq,"methods + concepts, mapping given",True,8,32
+eq,"nothing (eq, meta)",True,20,32
+eq+eq,methods + concepts,True,208,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,116,32
+eq+eq,methods + concepts,True,414,32
+eq+eq,"methods + concepts, mapping given",True,126,32
+eq+eq,"nothing (eq, meta)",True,164,32
+sum2+sum2,methods + concepts,False,60000,32
+sum2+sum2,"methods + concepts, mapping given",False,60000,32
+sum2+sum2,"nothing (eq, meta)",False,60000,32
+eq+eq,methods + concepts,True,160,32
+eq+eq,"methods + concepts, mapping given",True,130,32
+eq+eq,"nothing (eq, meta)",True,180,32
+sum2,methods + concepts,True,86,32
+sum2,"methods + concepts, mapping given",True,84,32
+sum2,"nothing (eq, meta)",True,579,48
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,32
+sum2+sum2,methods + concepts,True,5325,32
+sum2+sum2,"methods + concepts, mapping given",True,5066,32
+sum2+sum2,"nothing (eq, meta)",True,5366,32
+eq+eq,methods + concepts,True,414,32
+eq+eq,"methods + concepts, mapping given",True,135,32
+eq+eq,"nothing (eq, meta)",True,255,32
+eq+eq,methods + concepts,True,499,32
+eq+eq,"methods + concepts, mapping given",True,115,32
+eq+eq,"nothing (eq, meta)",True,68,32
+sum2,methods + concepts,True,82,32
+sum2,"methods + concepts, mapping given",True,80,32
+sum2,"nothing (eq, meta)",True,380,32
+sum2,methods + concepts,False,60000,32
+sum2,"methods + concepts, mapping given",False,60000,16
+sum2,"nothing (eq, meta)",False,60000,48
+eq+eq,methods + concepts,True,526,32
+eq+eq,"methods + concepts, mapping given",True,351,32
+eq+eq,"nothing (eq, meta)",True,84,32

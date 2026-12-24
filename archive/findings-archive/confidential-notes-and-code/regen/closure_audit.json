@@ -1,0 +1,20 @@
+{
+ "counterexample": {
+  "admitted_state_regenerable": true,
+  "after_lapse_regenerable": false,
+  "repaired_gate_would_have_admitted_removal_of_c": false,
+  "repaired_gate_admits_state_without_c": false
+ },
+ "exhaustive": {
+  "instances": 321,
+  "states": 7775,
+  "unsafe": 0
+ },
+ "ability": {
+  "0.0": 7.88,
+  "0.2": 7.82,
+  "0.4": 6.92,
+  "0.6": 4.1,
+  "0.8": 1.53
+ }
+}

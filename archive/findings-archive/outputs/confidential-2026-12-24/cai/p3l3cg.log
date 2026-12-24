@@ -1,0 +1,4 @@
+P=3 A=2 L=3 game=1 bits=18 states=262144 moves/actor=37
+BU classes=76672 rounds=6 hist: 64 640 5504 43072 76416 76672
+AB classes=77056 rounds=5 hist: 64 1024 7936 48832 77056
+done

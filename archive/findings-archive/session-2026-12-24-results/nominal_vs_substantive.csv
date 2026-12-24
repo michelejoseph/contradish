@@ -1,0 +1,21 @@
+regime,transformations,last_stage,channel_available,correlation_with_truth,corrective_capacity_bits,share_of_original
+"per-step review, each step loses 3%",1,observation filtered by X,1,0.873,0.6588,0.9232
+"per-step review, each step loses 3%",10,causal effect diluted,1,0.6637,0.3465,0.4856
+"per-step review, each step loses 3%",50,causal effect diluted,1,0.1963,0.028,0.0392
+"per-step review, each step loses 3%",100,causal effect diluted,1,0.0428,0.0013,0.0019
+"per-step review, each step loses 3%",200,causal effect diluted,1,0.002,0.0,0.0
+"per-step review, each step loses 1%",1,observation filtered by X,1,0.891,0.6948,0.9736
+"per-step review, each step loses 1%",10,causal effect diluted,1,0.8139,0.5535,0.7756
+"per-step review, each step loses 1%",50,causal effect diluted,1,0.5445,0.2259,0.3166
+"per-step review, each step loses 1%",100,causal effect diluted,1,0.3294,0.0798,0.1118
+"per-step review, each step loses 1%",200,causal effect diluted,1,0.1206,0.0105,0.0147
+"summable losses, 3%/k^2",1,observation filtered by X,1,0.873,0.6588,0.9232
+"summable losses, 3%/k^2",10,causal effect diluted,1,0.8587,0.6316,0.8851
+"summable losses, 3%/k^2",50,causal effect diluted,1,0.8567,0.628,0.8801
+"summable losses, 3%/k^2",100,causal effect diluted,1,0.8565,0.6276,0.8794
+"summable losses, 3%/k^2",200,causal effect diluted,1,0.8564,0.6273,0.8791
+origin budget: reject any step taking total loss past 10%,1,observation filtered by X,1,0.873,0.6588,0.9232
+origin budget: reject any step taking total loss past 10%,10,causal effect diluted,1,0.8214,0.5659,0.793
+origin budget: reject any step taking total loss past 10%,50,causal effect diluted,1,0.8214,0.5659,0.793
+origin budget: reject any step taking total loss past 10%,100,causal effect diluted,1,0.8214,0.5659,0.793
+origin budget: reject any step taking total loss past 10%,200,causal effect diluted,1,0.8214,0.5659,0.793

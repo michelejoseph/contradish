@@ -1,0 +1,146 @@
+{
+ "full eps0.0 M2": {
+  "self_amortized": 182.1,
+  "self_unamortized": 324029.6,
+  "best_partner": 138454.7,
+  "partner_grounding": 125.8,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.167
+ },
+ "full eps0.0 M3": {
+  "self_amortized": 174.6,
+  "self_unamortized": 221309.2,
+  "best_partner": 112976.1,
+  "partner_grounding": 121.3,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.167
+ },
+ "full eps0.0 M4": {
+  "self_amortized": 172.8,
+  "self_unamortized": 172378.0,
+  "best_partner": 97728.1,
+  "partner_grounding": 131.1,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.167
+ },
+ "full eps0.0 M6": {
+  "self_amortized": 172.2,
+  "self_unamortized": 127001.2,
+  "best_partner": 86422.2,
+  "partner_grounding": 137.3,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.167
+ },
+ "full eps0.02 M2": {
+  "self_amortized": 626527.5,
+  "self_unamortized": 500401.3,
+  "best_partner": 559179.7,
+  "partner_grounding": 407252.5,
+  "claims_invalid": 0.951,
+  "partner_cheaper_than_self_amortized": 0.583,
+  "partner_cheaper_than_self_unamortized": 0.417
+ },
+ "full eps0.02 M3": {
+  "self_amortized": 635340.1,
+  "self_unamortized": 513067.4,
+  "best_partner": 459107.8,
+  "partner_grounding": 295717.7,
+  "claims_invalid": 0.934,
+  "partner_cheaper_than_self_amortized": 0.833,
+  "partner_cheaper_than_self_unamortized": 0.611
+ },
+ "full eps0.02 M4": {
+  "self_amortized": 639570.3,
+  "self_unamortized": 514010.9,
+  "best_partner": 401102.3,
+  "partner_grounding": 238350.1,
+  "claims_invalid": 0.941,
+  "partner_cheaper_than_self_amortized": 0.917,
+  "partner_cheaper_than_self_unamortized": 0.792
+ },
+ "full eps0.02 M6": {
+  "self_amortized": 646102.4,
+  "self_unamortized": 513615.7,
+  "best_partner": 357702.3,
+  "partner_grounding": 203201.0,
+  "claims_invalid": 0.948,
+  "partner_cheaper_than_self_amortized": 0.944,
+  "partner_cheaper_than_self_unamortized": 0.861
+ },
+ "reground eps0.0 M2": {
+  "self_amortized": 302.5,
+  "self_unamortized": 302.5,
+  "best_partner": 82448.7,
+  "partner_grounding": 180.5,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.0
+ },
+ "reground eps0.0 M3": {
+  "self_amortized": 288.6,
+  "self_unamortized": 288.6,
+  "best_partner": 69174.5,
+  "partner_grounding": 211.2,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.0
+ },
+ "reground eps0.0 M4": {
+  "self_amortized": 296.6,
+  "self_unamortized": 296.6,
+  "best_partner": 68150.9,
+  "partner_grounding": 211.2,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.0
+ },
+ "reground eps0.0 M6": {
+  "self_amortized": 285.2,
+  "self_unamortized": 285.2,
+  "best_partner": 56232.5,
+  "partner_grounding": 242.4,
+  "claims_invalid": 0.0,
+  "partner_cheaper_than_self_amortized": 0.0,
+  "partner_cheaper_than_self_unamortized": 0.0
+ },
+ "reground eps0.02 M2": {
+  "self_amortized": 153267.4,
+  "self_unamortized": 153267.4,
+  "best_partner": 186825.1,
+  "partner_grounding": 90356.8,
+  "claims_invalid": 0.321,
+  "partner_cheaper_than_self_amortized": 0.333,
+  "partner_cheaper_than_self_unamortized": 0.333
+ },
+ "reground eps0.02 M3": {
+  "self_amortized": 143328.4,
+  "self_unamortized": 143328.4,
+  "best_partner": 126285.1,
+  "partner_grounding": 47625.6,
+  "claims_invalid": 0.32,
+  "partner_cheaper_than_self_amortized": 0.5,
+  "partner_cheaper_than_self_unamortized": 0.5
+ },
+ "reground eps0.02 M4": {
+  "self_amortized": 149400.9,
+  "self_unamortized": 149400.9,
+  "best_partner": 120613.1,
+  "partner_grounding": 41851.7,
+  "claims_invalid": 0.337,
+  "partner_cheaper_than_self_amortized": 0.583,
+  "partner_cheaper_than_self_unamortized": 0.583
+ },
+ "reground eps0.02 M6": {
+  "self_amortized": 154243.1,
+  "self_unamortized": 154243.1,
+  "best_partner": 119333.7,
+  "partner_grounding": 37933.6,
+  "claims_invalid": 0.344,
+  "partner_cheaper_than_self_amortized": 0.694,
+  "partner_cheaper_than_self_unamortized": 0.694
+ }
+}

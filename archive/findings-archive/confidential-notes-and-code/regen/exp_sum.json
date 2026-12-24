@@ -1,0 +1,24 @@
+{
+ "pairs": 18504,
+ "false_admit": 0,
+ "false_refuse": 222,
+ "both_admit": 14352,
+ "both_refuse": 3930,
+ "singles_not_sufficient": {
+  "seed": 0,
+  "S": [
+   1,
+   3
+  ],
+  "D": [
+   0,
+   4
+  ],
+  "singles": [
+   3,
+   3
+  ],
+  "pair": 5
+ },
+ "note": "a pair whose shared cost lies strictly between max and sum of its singles: singles do not determine it"
+}

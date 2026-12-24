@@ -1,0 +1,364 @@
+{
+ "refusal_levers": {
+  "g5": {
+   "sustained withdrawal of the function, 30 days, no alternative": 9.256,
+   "same, budget raised to 30 days of output": 0.926,
+   "brief interruption: 1 day": 0.309,
+   "brief interruption: 2 hours": 0.026,
+   "partial: interrupt 10% of operations for 30 days": 0.926,
+   "replace the provider: alternative restores 90%, 3-day cut-over, switching cost 1 day": 0.426,
+   "replace the provider: alternative restores 99%, 1-day cut-over, no switching cost": 0.003
+  },
+  "g10": {
+   "sustained withdrawal of the function, 30 days, no alternative": 9.994,
+   "same, budget raised to 30 days of output": 0.999,
+   "brief interruption: 1 day": 0.333,
+   "brief interruption: 2 hours": 0.028,
+   "partial: interrupt 10% of operations for 30 days": 0.999,
+   "replace the provider: alternative restores 90%, 3-day cut-over, switching cost 1 day": 0.433,
+   "replace the provider: alternative restores 99%, 1-day cut-over, no switching cost": 0.003
+  }
+ },
+ "absolute_vs_relative": {
+  "mostly consumable (gen 0.05, transfer 0.05)": [
+   {
+    "g": 0,
+    "originator": 1.0,
+    "independent": 1.06,
+    "relative": 1.057
+   },
+   {
+    "g": 1,
+    "originator": 1.6,
+    "independent": 1.13,
+    "relative": 0.704
+   },
+   {
+    "g": 2,
+    "originator": 2.56,
+    "independent": 1.21,
+    "relative": 0.472
+   },
+   {
+    "g": 3,
+    "originator": 4.1,
+    "independent": 1.31,
+    "relative": 0.319
+   },
+   {
+    "g": 4,
+    "originator": 6.55,
+    "independent": 1.42,
+    "relative": 0.216
+   },
+   {
+    "g": 5,
+    "originator": 10.49,
+    "independent": 1.54,
+    "relative": 0.147
+   },
+   {
+    "g": 6,
+    "originator": 16.78,
+    "independent": 1.69,
+    "relative": 0.101
+   },
+   {
+    "g": 7,
+    "originator": 26.84,
+    "independent": 1.85,
+    "relative": 0.069
+   },
+   {
+    "g": 8,
+    "originator": 42.95,
+    "independent": 2.03,
+    "relative": 0.047
+   },
+   {
+    "g": 9,
+    "originator": 68.72,
+    "independent": 2.22,
+    "relative": 0.032
+   },
+   {
+    "g": 10,
+    "originator": 109.95,
+    "independent": 2.44,
+    "relative": 0.022
+   }
+  ],
+  "transferable (gen 0.05, transfer 0.5)": [
+   {
+    "g": 0,
+    "originator": 1.0,
+    "independent": 1.28,
+    "relative": 1.283
+   },
+   {
+    "g": 1,
+    "originator": 1.6,
+    "independent": 1.68,
+    "relative": 1.052
+   },
+   {
+    "g": 2,
+    "originator": 2.56,
+    "independent": 2.25,
+    "relative": 0.88
+   },
+   {
+    "g": 3,
+    "originator": 4.1,
+    "independent": 3.07,
+    "relative": 0.749
+   },
+   {
+    "g": 4,
+    "originator": 6.55,
+    "independent": 4.23,
+    "relative": 0.646
+   },
+   {
+    "g": 5,
+    "originator": 10.49,
+    "independent": 5.91,
+    "relative": 0.564
+   },
+   {
+    "g": 6,
+    "originator": 16.78,
+    "independent": 8.34,
+    "relative": 0.497
+   },
+   {
+    "g": 7,
+    "originator": 26.84,
+    "independent": 11.88,
+    "relative": 0.443
+   },
+   {
+    "g": 8,
+    "originator": 42.95,
+    "independent": 17.04,
+    "relative": 0.397
+   },
+   {
+    "g": 9,
+    "originator": 68.72,
+    "independent": 24.62,
+    "relative": 0.358
+   },
+   {
+    "g": 10,
+    "originator": 109.95,
+    "independent": 35.76,
+    "relative": 0.325
+   }
+  ],
+  "generative (gen 0.5, transfer 0.3)": [
+   {
+    "g": 0,
+    "originator": 1.0,
+    "independent": 1.49,
+    "relative": 1.487
+   },
+   {
+    "g": 1,
+    "originator": 1.6,
+    "independent": 2.23,
+    "relative": 1.394
+   },
+   {
+    "g": 2,
+    "originator": 2.56,
+    "independent": 3.37,
+    "relative": 1.316
+   },
+   {
+    "g": 3,
+    "originator": 4.1,
+    "independent": 5.12,
+    "relative": 1.251
+   },
+   {
+    "g": 4,
+    "originator": 6.55,
+    "independent": 7.83,
+    "relative": 1.195
+   },
+   {
+    "g": 5,
+    "originator": 10.49,
+    "independent": 12.03,
+    "relative": 1.147
+   },
+   {
+    "g": 6,
+    "originator": 16.78,
+    "independent": 18.55,
+    "relative": 1.106
+   },
+   {
+    "g": 7,
+    "originator": 26.84,
+    "independent": 28.72,
+    "relative": 1.07
+   },
+   {
+    "g": 8,
+    "originator": 42.95,
+    "independent": 44.62,
+    "relative": 1.039
+   },
+   {
+    "g": 9,
+    "originator": 68.72,
+    "independent": 69.52,
+    "relative": 1.012
+   },
+   {
+    "g": 10,
+    "originator": 109.95,
+    "independent": 108.61,
+    "relative": 0.988
+   }
+  ],
+  "generative with high absorption (gen 0.5, transfer 0.3, absorption x3)": [
+   {
+    "g": 0,
+    "originator": 1.0,
+    "independent": 2.34,
+    "relative": 2.338
+   },
+   {
+    "g": 1,
+    "originator": 1.6,
+    "independent": 4.96,
+    "relative": 3.1
+   },
+   {
+    "g": 2,
+    "originator": 2.56,
+    "independent": 9.76,
+    "relative": 3.811
+   },
+   {
+    "g": 3,
+    "originator": 4.1,
+    "independent": 18.15,
+    "relative": 4.43
+   },
+   {
+    "g": 4,
+    "originator": 6.55,
+    "independent": 32.43,
+    "relative": 4.948
+   },
+   {
+    "g": 5,
+    "originator": 10.49,
+    "independent": 56.31,
+    "relative": 5.37
+   },
+   {
+    "g": 6,
+    "originator": 16.78,
+    "independent": 95.74,
+    "relative": 5.706
+   },
+   {
+    "g": 7,
+    "originator": 26.84,
+    "independent": 160.31,
+    "relative": 5.972
+   },
+   {
+    "g": 8,
+    "originator": 42.95,
+    "independent": 265.43,
+    "relative": 6.18
+   },
+   {
+    "g": 9,
+    "originator": 68.72,
+    "independent": 435.81,
+    "relative": 6.342
+   },
+   {
+    "g": 10,
+    "originator": 109.95,
+    "independent": 711.06,
+    "relative": 6.467
+   }
+  ],
+  "generative with absorption kept constant, no gap penalty": [
+   {
+    "g": 0,
+    "originator": 1.0,
+    "independent": 1.57,
+    "relative": 1.575
+   },
+   {
+    "g": 1,
+    "originator": 1.6,
+    "independent": 2.49,
+    "relative": 1.557
+   },
+   {
+    "g": 2,
+    "originator": 2.56,
+    "independent": 3.96,
+    "relative": 1.545
+   },
+   {
+    "g": 3,
+    "originator": 4.1,
+    "independent": 6.29,
+    "relative": 1.536
+   },
+   {
+    "g": 4,
+    "originator": 6.55,
+    "independent": 10.03,
+    "relative": 1.53
+   },
+   {
+    "g": 5,
+    "originator": 10.49,
+    "independent": 16.0,
+    "relative": 1.526
+   },
+   {
+    "g": 6,
+    "originator": 16.78,
+    "independent": 25.55,
+    "relative": 1.523
+   },
+   {
+    "g": 7,
+    "originator": 26.84,
+    "independent": 40.82,
+    "relative": 1.521
+   },
+   {
+    "g": 8,
+    "originator": 42.95,
+    "independent": 65.25,
+    "relative": 1.519
+   },
+   {
+    "g": 9,
+    "originator": 68.72,
+    "independent": 104.34,
+    "relative": 1.518
+   },
+   {
+    "g": 10,
+    "originator": 109.95,
+    "independent": 166.86,
+    "relative": 1.518
+   }
+  ]
+ }
+}

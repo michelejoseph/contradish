@@ -1,0 +1,105 @@
+{
+ "superiority_escalation_U_to_C": {
+  "24": {
+   "shift -0.05": 0.352,
+   "shift -0.1": 0.883,
+   "shift -0.2": 1.0
+  },
+  "48": {
+   "shift -0.05": 0.604,
+   "shift -0.1": 0.994,
+   "shift -0.2": 1.0
+  },
+  "96": {
+   "shift -0.05": 0.877,
+   "shift -0.1": 1.0,
+   "shift -0.2": 1.0
+  },
+  "160": {
+   "shift -0.05": 0.986,
+   "shift -0.1": 1.0,
+   "shift -0.2": 1.0
+  },
+  "240": {
+   "shift -0.05": 1.0,
+   "shift -0.1": 1.0,
+   "shift -0.2": 1.0
+  }
+ },
+ "equivalence_C_vs_Rplus_model_noise": {
+  "24": {
+   "true diff 0.0": 0.413,
+   "true diff 0.02": 0.262
+  },
+  "48": {
+   "true diff 0.0": 0.834,
+   "true diff 0.02": 0.556
+  },
+  "96": {
+   "true diff 0.0": 0.993,
+   "true diff 0.02": 0.807
+  },
+  "160": {
+   "true diff 0.0": 1.0,
+   "true diff 0.02": 0.955
+  },
+  "240": {
+   "true diff 0.0": 1.0,
+   "true diff 0.02": 0.995
+  }
+ },
+ "equivalence_deterministic_discordance": {
+  "24": {
+   "discordant 0.02": 0.61925,
+   "discordant 0.05": 0.295,
+   "discordant 0.1": 0.084,
+   "discordant 0.2": 0.00475
+  },
+  "48": {
+   "discordant 0.02": 0.48325,
+   "discordant 0.05": 0.214,
+   "discordant 0.1": 0.054,
+   "discordant 0.2": 0.001
+  },
+  "96": {
+   "discordant 0.02": 0.8855,
+   "discordant 0.05": 0.495,
+   "discordant 0.1": 0.09125,
+   "discordant 0.2": 0.0005
+  },
+  "160": {
+   "discordant 0.02": 0.97075,
+   "discordant 0.05": 0.75475,
+   "discordant 0.1": 0.29725,
+   "discordant 0.2": 0.0035
+  },
+  "240": {
+   "discordant 0.02": 0.99825,
+   "discordant 0.05": 0.9085,
+   "discordant 0.1": 0.56425,
+   "discordant 0.2": 0.08475
+  }
+ },
+ "retention_superiority": {
+  "24": {
+   "shift 0.05": 0.144,
+   "shift 0.1": 0.434
+  },
+  "48": {
+   "shift 0.05": 0.226,
+   "shift 0.1": 0.678
+  },
+  "96": {
+   "shift 0.05": 0.421,
+   "shift 0.1": 0.92
+  },
+  "160": {
+   "shift 0.05": 0.595,
+   "shift 0.1": 0.99
+  },
+  "240": {
+   "shift 0.05": 0.77,
+   "shift 0.1": 1.0
+  }
+ }
+}

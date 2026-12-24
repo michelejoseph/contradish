@@ -1,0 +1,619 @@
+{
+ "full eps0.0": {
+  "capability_early": [
+   13.19,
+   11.97,
+   14.4
+  ],
+  "capability_late": [
+   15.79,
+   14.81,
+   16.77
+  ],
+  "capability_growth": [
+   2.6,
+   1.17,
+   4.04
+  ],
+  "regenerable_ratio_early": [
+   0.95,
+   0.88,
+   1.01
+  ],
+  "regenerable_ratio_late": [
+   0.85,
+   0.77,
+   0.94
+  ],
+  "method_only_minus_fresh_early": [
+   0.19,
+   -1.29,
+   1.68
+  ],
+  "method_only_minus_fresh_late": [
+   -0.52,
+   -1.59,
+   0.55
+  ],
+  "docs_only_minus_fresh_early": [
+   4.11,
+   2.52,
+   5.69
+  ],
+  "docs_only_minus_fresh_late": [
+   3.5,
+   2.59,
+   4.4
+  ]
+ },
+ "full eps0.03": {
+  "capability_early": [
+   13.52,
+   12.39,
+   14.65
+  ],
+  "capability_late": [
+   15.55,
+   14.44,
+   16.66
+  ],
+  "capability_growth": [
+   2.03,
+   0.66,
+   3.4
+  ],
+  "regenerable_ratio_early": [
+   0.8,
+   0.72,
+   0.89
+  ],
+  "regenerable_ratio_late": [
+   0.51,
+   0.47,
+   0.55
+  ],
+  "method_only_minus_fresh_early": [
+   -0.07,
+   -1.06,
+   0.93
+  ],
+  "method_only_minus_fresh_late": [
+   0.01,
+   -0.55,
+   0.57
+  ],
+  "docs_only_minus_fresh_early": [
+   3.01,
+   2.2,
+   3.83
+  ],
+  "docs_only_minus_fresh_late": [
+   0.04,
+   -0.31,
+   0.4
+  ],
+  "capability_minus_full": [
+   -0.24,
+   -1.95,
+   1.48
+  ],
+  "after_loss_minus_full": [
+   -5.06,
+   -5.91,
+   -4.2
+  ]
+ },
+ "full eps0.03 audit": {
+  "capability_early": [
+   13.34,
+   12.34,
+   14.34
+  ],
+  "capability_late": [
+   14.34,
+   13.29,
+   15.38
+  ],
+  "capability_growth": [
+   1.0,
+   -0.14,
+   2.14
+  ],
+  "regenerable_ratio_early": [
+   0.94,
+   0.87,
+   1.01
+  ],
+  "regenerable_ratio_late": [
+   0.91,
+   0.86,
+   0.97
+  ],
+  "method_only_minus_fresh_early": [
+   -0.47,
+   -1.46,
+   0.52
+  ],
+  "method_only_minus_fresh_late": [
+   -0.15,
+   -0.71,
+   0.41
+  ],
+  "docs_only_minus_fresh_early": [
+   4.03,
+   3.16,
+   4.9
+  ],
+  "docs_only_minus_fresh_late": [
+   4.36,
+   3.87,
+   4.86
+  ],
+  "capability_minus_full": [
+   -1.45,
+   -3.21,
+   0.31
+  ],
+  "after_loss_minus_full": [
+   0.45,
+   -0.53,
+   1.42
+  ]
+ },
+ "compress eps0.0": {
+  "capability_early": [
+   13.21,
+   11.99,
+   14.42
+  ],
+  "capability_late": [
+   15.95,
+   14.97,
+   16.92
+  ],
+  "capability_growth": [
+   2.74,
+   1.31,
+   4.17
+  ],
+  "regenerable_ratio_early": [
+   0.91,
+   0.84,
+   0.98
+  ],
+  "regenerable_ratio_late": [
+   0.65,
+   0.53,
+   0.78
+  ],
+  "method_only_minus_fresh_early": [
+   0.19,
+   -1.29,
+   1.68
+  ],
+  "method_only_minus_fresh_late": [
+   -0.52,
+   -1.59,
+   0.55
+  ],
+  "docs_only_minus_fresh_early": [
+   3.58,
+   1.95,
+   5.2
+  ],
+  "docs_only_minus_fresh_late": [
+   1.44,
+   0.39,
+   2.49
+  ],
+  "capability_minus_full": [
+   0.16,
+   0.06,
+   0.25
+  ],
+  "after_loss_minus_full": [
+   -3.1,
+   -4.59,
+   -1.61
+  ]
+ },
+ "compress eps0.03": {
+  "capability_early": [
+   13.59,
+   12.52,
+   14.66
+  ],
+  "capability_late": [
+   15.35,
+   14.66,
+   16.05
+  ],
+  "capability_growth": [
+   1.76,
+   0.71,
+   2.81
+  ],
+  "regenerable_ratio_early": [
+   0.77,
+   0.68,
+   0.85
+  ],
+  "regenerable_ratio_late": [
+   0.54,
+   0.48,
+   0.6
+  ],
+  "method_only_minus_fresh_early": [
+   -0.48,
+   -1.78,
+   0.82
+  ],
+  "method_only_minus_fresh_late": [
+   0.21,
+   -0.74,
+   1.16
+  ],
+  "docs_only_minus_fresh_early": [
+   2.28,
+   1.5,
+   3.06
+  ],
+  "docs_only_minus_fresh_late": [
+   0.13,
+   -0.1,
+   0.36
+  ],
+  "capability_minus_full": [
+   -0.44,
+   -1.12,
+   0.24
+  ],
+  "after_loss_minus_full": [
+   -5.03,
+   -5.81,
+   -4.24
+  ]
+ },
+ "compress eps0.03 audit": {
+  "capability_early": [
+   13.37,
+   12.41,
+   14.33
+  ],
+  "capability_late": [
+   14.36,
+   13.2,
+   15.52
+  ],
+  "capability_growth": [
+   0.99,
+   -0.0,
+   1.98
+  ],
+  "regenerable_ratio_early": [
+   0.93,
+   0.86,
+   1.0
+  ],
+  "regenerable_ratio_late": [
+   0.93,
+   0.87,
+   0.99
+  ],
+  "method_only_minus_fresh_early": [
+   -0.56,
+   -1.96,
+   0.84
+  ],
+  "method_only_minus_fresh_late": [
+   0.29,
+   -0.7,
+   1.28
+  ],
+  "docs_only_minus_fresh_early": [
+   3.94,
+   2.43,
+   5.45
+  ],
+  "docs_only_minus_fresh_late": [
+   4.55,
+   3.42,
+   5.67
+  ],
+  "capability_minus_full": [
+   -1.43,
+   -2.29,
+   -0.57
+  ],
+  "after_loss_minus_full": [
+   0.55,
+   -0.47,
+   1.58
+  ]
+ },
+ "distill eps0.0": {
+  "capability_early": [
+   13.36,
+   12.1,
+   14.62
+  ],
+  "capability_late": [
+   16.58,
+   15.59,
+   17.56
+  ],
+  "capability_growth": [
+   3.22,
+   1.8,
+   4.63
+  ],
+  "regenerable_ratio_early": [
+   0.68,
+   0.62,
+   0.75
+  ],
+  "regenerable_ratio_late": [
+   0.49,
+   0.42,
+   0.56
+  ],
+  "method_only_minus_fresh_early": [
+   0.19,
+   -1.29,
+   1.68
+  ],
+  "method_only_minus_fresh_late": [
+   -0.52,
+   -1.59,
+   0.55
+  ],
+  "docs_only_minus_fresh_early": [
+   1.29,
+   0.57,
+   2.01
+  ],
+  "docs_only_minus_fresh_late": [
+   -0.0,
+   -0.02,
+   0.02
+  ],
+  "capability_minus_full": [
+   0.79,
+   0.54,
+   1.03
+  ],
+  "after_loss_minus_full": [
+   -5.25,
+   -6.15,
+   -4.35
+  ]
+ },
+ "distill eps0.03": {
+  "capability_early": [
+   13.36,
+   12.1,
+   14.62
+  ],
+  "capability_late": [
+   16.58,
+   15.59,
+   17.56
+  ],
+  "capability_growth": [
+   3.22,
+   1.8,
+   4.63
+  ],
+  "regenerable_ratio_early": [
+   0.68,
+   0.62,
+   0.75
+  ],
+  "regenerable_ratio_late": [
+   0.49,
+   0.42,
+   0.56
+  ],
+  "method_only_minus_fresh_early": [
+   0.19,
+   -1.29,
+   1.68
+  ],
+  "method_only_minus_fresh_late": [
+   -0.52,
+   -1.59,
+   0.55
+  ],
+  "docs_only_minus_fresh_early": [
+   1.29,
+   0.57,
+   2.01
+  ],
+  "docs_only_minus_fresh_late": [
+   -0.0,
+   -0.02,
+   0.02
+  ],
+  "capability_minus_full": [
+   0.79,
+   0.54,
+   1.03
+  ],
+  "after_loss_minus_full": [
+   -5.25,
+   -6.15,
+   -4.35
+  ]
+ },
+ "reground eps0.0": {
+  "capability_early": [
+   12.68,
+   11.62,
+   13.75
+  ],
+  "capability_late": [
+   13.3,
+   12.24,
+   14.35
+  ],
+  "capability_growth": [
+   0.61,
+   -0.48,
+   1.71
+  ],
+  "regenerable_ratio_early": [
+   0.92,
+   0.85,
+   0.99
+  ],
+  "regenerable_ratio_late": [
+   0.93,
+   0.87,
+   0.98
+  ],
+  "method_only_minus_fresh_early": [
+   0.05,
+   -1.31,
+   1.42
+  ],
+  "method_only_minus_fresh_late": [
+   0.59,
+   -0.2,
+   1.38
+  ],
+  "docs_only_minus_fresh_early": [
+   4.64,
+   3.06,
+   6.21
+  ],
+  "docs_only_minus_fresh_late": [
+   4.45,
+   3.48,
+   5.43
+  ],
+  "capability_minus_full": [
+   -2.49,
+   -3.75,
+   -1.24
+  ],
+  "after_loss_minus_full": [
+   -0.88,
+   -2.01,
+   0.26
+  ]
+ },
+ "reground eps0.03": {
+  "capability_early": [
+   12.77,
+   11.97,
+   13.57
+  ],
+  "capability_late": [
+   13.5,
+   12.23,
+   14.77
+  ],
+  "capability_growth": [
+   0.73,
+   -0.38,
+   1.84
+  ],
+  "regenerable_ratio_early": [
+   0.91,
+   0.81,
+   1.01
+  ],
+  "regenerable_ratio_late": [
+   0.93,
+   0.83,
+   1.03
+  ],
+  "method_only_minus_fresh_early": [
+   -0.14,
+   -1.12,
+   0.84
+  ],
+  "method_only_minus_fresh_late": [
+   0.38,
+   -0.46,
+   1.23
+  ],
+  "docs_only_minus_fresh_early": [
+   4.5,
+   3.08,
+   5.92
+  ],
+  "docs_only_minus_fresh_late": [
+   4.25,
+   3.27,
+   5.22
+  ],
+  "capability_minus_full": [
+   -2.29,
+   -3.99,
+   -0.6
+  ],
+  "after_loss_minus_full": [
+   -0.48,
+   -1.86,
+   0.89
+  ]
+ },
+ "reground eps0.03 audit": {
+  "capability_early": [
+   12.63,
+   11.82,
+   13.44
+  ],
+  "capability_late": [
+   12.98,
+   11.64,
+   14.33
+  ],
+  "capability_growth": [
+   0.35,
+   -0.77,
+   1.48
+  ],
+  "regenerable_ratio_early": [
+   0.95,
+   0.88,
+   1.02
+  ],
+  "regenerable_ratio_late": [
+   0.94,
+   0.89,
+   0.99
+  ],
+  "method_only_minus_fresh_early": [
+   -0.14,
+   -1.12,
+   0.84
+  ],
+  "method_only_minus_fresh_late": [
+   0.38,
+   -0.46,
+   1.23
+  ],
+  "docs_only_minus_fresh_early": [
+   4.97,
+   3.79,
+   6.15
+  ],
+  "docs_only_minus_fresh_late": [
+   4.58,
+   3.67,
+   5.49
+  ],
+  "capability_minus_full": [
+   -2.81,
+   -4.52,
+   -1.09
+  ],
+  "after_loss_minus_full": [
+   -0.35,
+   -1.52,
+   0.82
+  ]
+ }
+}

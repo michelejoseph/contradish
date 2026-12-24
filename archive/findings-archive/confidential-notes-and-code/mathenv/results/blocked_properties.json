@@ -1,0 +1,302 @@
+[
+ {
+  "pair": [
+   2303,
+   7130
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   2559,
+   7611
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   4095,
+   16191
+  ],
+  "torus_equal": true,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   4095,
+   16287
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "pair": [
+   5886,
+   6125
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   true,
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "pair": [
+   7417,
+   15793
+  ],
+  "torus_equal": true,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   7933,
+   16190
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   8186,
+   16190
+  ],
+  "torus_equal": true,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   16190,
+   34303
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   8184,
+   16174
+  ],
+  "torus_equal": true,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   15866,
+   16238
+  ],
+  "torus_equal": true,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   true,
+   true,
+   true
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ },
+ {
+  "pair": [
+   16175,
+   16302
+  ],
+  "torus_equal": false,
+  "row_graph_isomorphic_n1..4": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "out_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "in_quotient_match": [
+   false,
+   false,
+   false,
+   false
+  ]
+ }
+]

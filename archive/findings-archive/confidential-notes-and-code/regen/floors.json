@@ -1,0 +1,548 @@
+{
+ "rows": [
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 1
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 12,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 8,
+   "assigned": 0
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 2
+  },
+  {
+   "sustain": 1,
+   "recover": 1,
+   "reconstruct": 8,
+   "correct": 4,
+   "discover": 4,
+   "assigned": 0
+  }
+ ],
+ "summary": {
+  "sustain vs recover (<, =, >)": [
+   "0/60",
+   "60/60",
+   "0/60"
+  ],
+  "sustain vs reconstruct (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "sustain vs correct (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "sustain vs discover (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "recover vs reconstruct (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "recover vs correct (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "recover vs discover (<, =, >)": [
+   "60/60",
+   "0/60",
+   "0/60"
+  ],
+  "reconstruct vs correct (<, =, >)": [
+   "0/60",
+   "0/60",
+   "60/60"
+  ],
+  "reconstruct vs discover (<, =, >)": [
+   "14/60",
+   "20/60",
+   "26/60"
+  ],
+  "correct vs discover (<, =, >)": [
+   "34/60",
+   "26/60",
+   "0/60"
+  ],
+  "unattainable": {
+   "sustain": 0,
+   "recover": 0,
+   "reconstruct": 0,
+   "correct": 0,
+   "discover": 0
+  },
+  "correct > reconstruct, by number of assigned claims": {
+   "0": "0/22",
+   "1": "0/17",
+   "2": "0/21"
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "rows": [
+  {
+   "p": 0.0,
+   "corrected_share": 0.0,
+   "transfers": 0,
+   "displacements": 20,
+   "predicted_1_minus_(1-p)^last": 0.0,
+   "predicted_1_minus_(1-p)^d": 0.0
+  },
+  {
+   "p": 0.1,
+   "corrected_share": 0.154,
+   "transfers": 4.2,
+   "displacements": 16.9,
+   "predicted_1_minus_(1-p)^last": 0.1,
+   "predicted_1_minus_(1-p)^d": 0.183
+  },
+  {
+   "p": 0.2,
+   "corrected_share": 0.245,
+   "transfers": 7.4,
+   "displacements": 15.1,
+   "predicted_1_minus_(1-p)^last": 0.2,
+   "predicted_1_minus_(1-p)^d": 0.348
+  },
+  {
+   "p": 0.3,
+   "corrected_share": 0.386,
+   "transfers": 11.8,
+   "displacements": 12.3,
+   "predicted_1_minus_(1-p)^last": 0.3,
+   "predicted_1_minus_(1-p)^d": 0.495
+  },
+  {
+   "p": 0.4,
+   "corrected_share": 0.513,
+   "transfers": 15.8,
+   "displacements": 9.7,
+   "predicted_1_minus_(1-p)^last": 0.4,
+   "predicted_1_minus_(1-p)^d": 0.624
+  },
+  {
+   "p": 0.5,
+   "corrected_share": 0.626,
+   "transfers": 19.8,
+   "displacements": 7.5,
+   "predicted_1_minus_(1-p)^last": 0.5,
+   "predicted_1_minus_(1-p)^d": 0.735
+  },
+  {
+   "p": 0.6,
+   "corrected_share": 0.704,
+   "transfers": 23.2,
+   "displacements": 5.9,
+   "predicted_1_minus_(1-p)^last": 0.6,
+   "predicted_1_minus_(1-p)^d": 0.827
+  },
+  {
+   "p": 0.7,
+   "corrected_share": 0.786,
+   "transfers": 27.1,
+   "displacements": 4.3,
+   "predicted_1_minus_(1-p)^last": 0.7,
+   "predicted_1_minus_(1-p)^d": 0.9
+  },
+  {
+   "p": 0.8,
+   "corrected_share": 0.876,
+   "transfers": 30.8,
+   "displacements": 2.5,
+   "predicted_1_minus_(1-p)^last": 0.8,
+   "predicted_1_minus_(1-p)^d": 0.954
+  },
+  {
+   "p": 0.9,
+   "corrected_share": 0.939,
+   "transfers": 34.6,
+   "displacements": 1.2,
+   "predicted_1_minus_(1-p)^last": 0.9,
+   "predicted_1_minus_(1-p)^d": 0.988
+  },
+  {
+   "p": 1.0,
+   "corrected_share": 1.0,
+   "transfers": 38.3,
+   "displacements": 0,
+   "predicted_1_minus_(1-p)^last": 1.0,
+   "predicted_1_minus_(1-p)^d": 1.0
+  }
+ ],
+ "discoveries_per_claim": 1.9149999999999998
+}

@@ -1,0 +1,1370 @@
+[
+ {
+  "f67": 0.1675,
+  "union": 0.495,
+  "jacc": 1.0,
+  "world": 0.6491605285814245,
+  "f67_se": 0.019130309720441014,
+  "S": 1,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.2775,
+  "union": 0.55125,
+  "jacc": 1.0,
+  "world": 0.6635967221541744,
+  "f67_se": 0.022554794390550314,
+  "S": 1,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.4375,
+  "union": 0.859375,
+  "jacc": 0.20770238095238092,
+  "world": 0.6546491433592107,
+  "f67_se": 0.02262120133856732,
+  "S": 1,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.265,
+  "union": 0.81625,
+  "jacc": 0.15763095238095237,
+  "world": 0.6445519802413493,
+  "f67_se": 0.02233550984419205,
+  "S": 1,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.2175,
+  "union": 0.804375,
+  "jacc": 0.3214940476190476,
+  "world": 0.6558264300999573,
+  "f67_se": 0.020179661791021177,
+  "S": 1,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.36,
+  "union": 0.84,
+  "jacc": 0.20659523809523808,
+  "world": 0.6521136188350724,
+  "f67_se": 0.021552262062252303,
+  "S": 1,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.5625,
+  "union": 0.890625,
+  "jacc": 0.5266190476190477,
+  "world": 0.6837275987126652,
+  "f67_se": 0.02447894503445767,
+  "S": 1,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.5025,
+  "union": 0.875625,
+  "jacc": 0.4313869047619048,
+  "world": 0.6720299454109638,
+  "f67_se": 0.024874057771099592,
+  "S": 1,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.4,
+  "union": 0.85,
+  "jacc": 0.3724285714285714,
+  "world": 0.6702243149282592,
+  "f67_se": 0.02449489742783178,
+  "S": 1,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.3525,
+  "union": 0.838125,
+  "jacc": 0.6559345238095239,
+  "world": 0.6897471057532226,
+  "f67_se": 0.021446882057772405,
+  "S": 1,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.1575,
+  "union": 0.789375,
+  "jacc": 0.3356547619047619,
+  "world": 0.6557233830713455,
+  "f67_se": 0.017880680915446145,
+  "S": 1,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.5175,
+  "union": 0.879375,
+  "jacc": 0.6302559523809523,
+  "world": 0.6950163420248303,
+  "f67_se": 0.02301561969619762,
+  "S": 1,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.56,
+  "union": 0.89,
+  "jacc": 0.27598214285714284,
+  "world": 0.6667072645848583,
+  "f67_se": 0.024637369989509838,
+  "S": 1,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.565,
+  "union": 0.841875,
+  "jacc": 0.5392083333333333,
+  "world": 0.6787280448315852,
+  "f67_se": 0.023267466557405855,
+  "S": 1,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 1.0,
+  "union": 1.0,
+  "jacc": 0.37273214285714285,
+  "world": 0.6606641793562307,
+  "f67_se": 0.0,
+  "S": 1,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.9975,
+  "union": 0.999375,
+  "jacc": 0.33220238095238097,
+  "world": 0.6451464195234919,
+  "f67_se": 0.0024937421679075006,
+  "S": 1,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.625,
+  "union": 0.90625,
+  "jacc": 0.5024047619047619,
+  "world": 0.68327518791237,
+  "f67_se": 0.024173849507267146,
+  "S": 1,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.5625,
+  "union": 0.890625,
+  "jacc": 0.51325,
+  "world": 0.682535642189105,
+  "f67_se": 0.024222277968845126,
+  "S": 1,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.48,
+  "union": 0.87,
+  "jacc": 0.24929166666666663,
+  "world": 0.6603577378663806,
+  "f67_se": 0.023937418407171646,
+  "S": 1,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.28,
+  "union": 0.559375,
+  "jacc": 1.0,
+  "world": 0.6659817628210041,
+  "f67_se": 0.02019900987672416,
+  "S": 2,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.3325,
+  "union": 0.6,
+  "jacc": 1.0,
+  "world": 0.6762731810955617,
+  "f67_se": 0.02243810932320279,
+  "S": 2,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.4725,
+  "union": 0.868125,
+  "jacc": 0.26401785714285714,
+  "world": 0.6635486957050292,
+  "f67_se": 0.025049326338247104,
+  "S": 2,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.3625,
+  "union": 0.840625,
+  "jacc": 0.20619642857142856,
+  "world": 0.6540822054724211,
+  "f67_se": 0.02343541657406584,
+  "S": 2,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.24,
+  "union": 0.81,
+  "jacc": 0.4505892857142857,
+  "world": 0.6716907799228395,
+  "f67_se": 0.02029778313018444,
+  "S": 2,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.49,
+  "union": 0.8725,
+  "jacc": 0.26147023809523806,
+  "world": 0.6632152490453413,
+  "f67_se": 0.024484689093390584,
+  "S": 2,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.5175,
+  "union": 0.879375,
+  "jacc": 0.6296607142857142,
+  "world": 0.693356065673618,
+  "f67_se": 0.0232855910382365,
+  "S": 2,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.53,
+  "union": 0.8825,
+  "jacc": 0.552220238095238,
+  "world": 0.6865477946266091,
+  "f67_se": 0.025159491250818247,
+  "S": 2,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.44,
+  "union": 0.86,
+  "jacc": 0.49005357142857137,
+  "world": 0.6836938770895774,
+  "f67_se": 0.023065125189341593,
+  "S": 2,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.3275,
+  "union": 0.831875,
+  "jacc": 0.7219761904761904,
+  "world": 0.6978010271035043,
+  "f67_se": 0.02196517129457451,
+  "S": 2,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.2375,
+  "union": 0.809375,
+  "jacc": 0.4460952380952381,
+  "world": 0.6703609575436602,
+  "f67_se": 0.02177656423773043,
+  "S": 2,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.47,
+  "union": 0.8675,
+  "jacc": 0.6994047619047618,
+  "world": 0.7029411447659794,
+  "f67_se": 0.021977260975835907,
+  "S": 2,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.62,
+  "union": 0.905,
+  "jacc": 0.32770833333333327,
+  "world": 0.6758333045868093,
+  "f67_se": 0.022704625079485456,
+  "S": 2,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.56,
+  "union": 0.8375,
+  "jacc": 0.6411666666666668,
+  "world": 0.6892192701235073,
+  "f67_se": 0.02333452377915607,
+  "S": 2,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.9925,
+  "union": 0.998125,
+  "jacc": 0.4391190476190476,
+  "world": 0.6767232871225026,
+  "f67_se": 0.004297528359417772,
+  "S": 2,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.9925,
+  "union": 0.998125,
+  "jacc": 0.39397023809523807,
+  "world": 0.6620424529993454,
+  "f67_se": 0.004297528359417772,
+  "S": 2,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.6275,
+  "union": 0.906875,
+  "jacc": 0.5964047619047619,
+  "world": 0.6944317559823466,
+  "f67_se": 0.022359980992836287,
+  "S": 2,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.6425,
+  "union": 0.910625,
+  "jacc": 0.588392857142857,
+  "world": 0.694137444118957,
+  "f67_se": 0.02102899783632116,
+  "S": 2,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.5825,
+  "union": 0.895625,
+  "jacc": 0.30089880952380954,
+  "world": 0.6709706591199187,
+  "f67_se": 0.02469248367418717,
+  "S": 2,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.3275,
+  "union": 0.595625,
+  "jacc": 1.0,
+  "world": 0.675172630766424,
+  "f67_se": 0.023344565748799014,
+  "S": 4,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.385,
+  "union": 0.6175,
+  "jacc": 1.0,
+  "world": 0.6809557763137151,
+  "f67_se": 0.02283363746756088,
+  "S": 4,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.5575,
+  "union": 0.889375,
+  "jacc": 0.3464583333333333,
+  "world": 0.6757216233505693,
+  "f67_se": 0.025044335686937275,
+  "S": 4,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.4825,
+  "union": 0.870625,
+  "jacc": 0.2588690476190476,
+  "world": 0.6639890940050895,
+  "f67_se": 0.02459102986863299,
+  "S": 4,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.285,
+  "union": 0.82125,
+  "jacc": 0.5386845238095238,
+  "world": 0.6828569619923657,
+  "f67_se": 0.023051572614466023,
+  "S": 4,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.55,
+  "union": 0.8875,
+  "jacc": 0.3338095238095238,
+  "world": 0.6741536301742497,
+  "f67_se": 0.023717082451262844,
+  "S": 4,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.56,
+  "union": 0.89,
+  "jacc": 0.6722261904761905,
+  "world": 0.7036778527623039,
+  "f67_se": 0.023864199127563445,
+  "S": 4,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.5625,
+  "union": 0.890625,
+  "jacc": 0.6356666666666667,
+  "world": 0.6987306984390811,
+  "f67_se": 0.024222277968845126,
+  "S": 4,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.4525,
+  "union": 0.863125,
+  "jacc": 0.5562797619047619,
+  "world": 0.6925059394748252,
+  "f67_se": 0.02439198126434177,
+  "S": 4,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.3,
+  "union": 0.825,
+  "jacc": 0.7535654761904762,
+  "world": 0.7027673557078323,
+  "f67_se": 0.021213203435596423,
+  "S": 4,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.3225,
+  "union": 0.830625,
+  "jacc": 0.5299583333333333,
+  "world": 0.6832965927360058,
+  "f67_se": 0.022610147058345288,
+  "S": 4,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.38,
+  "union": 0.845,
+  "jacc": 0.7534821428571428,
+  "world": 0.7057440127890962,
+  "f67_se": 0.021863211109075447,
+  "S": 4,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.64,
+  "union": 0.91,
+  "jacc": 0.3837797619047619,
+  "world": 0.6836513291150524,
+  "f67_se": 0.021260291625469295,
+  "S": 4,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.5525,
+  "union": 0.835,
+  "jacc": 0.7143511904761906,
+  "world": 0.6994596656851312,
+  "f67_se": 0.024340680968288463,
+  "S": 4,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.9725,
+  "union": 0.993125,
+  "jacc": 0.4859880952380952,
+  "world": 0.6889963248343967,
+  "f67_se": 0.008060319472576752,
+  "S": 4,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.9875,
+  "union": 0.996875,
+  "jacc": 0.441672619047619,
+  "world": 0.6719942576881252,
+  "f67_se": 0.005519850541454904,
+  "S": 4,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.61,
+  "union": 0.9025,
+  "jacc": 0.6623511904761904,
+  "world": 0.702127520739119,
+  "f67_se": 0.022405356502408078,
+  "S": 4,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.61,
+  "union": 0.9025,
+  "jacc": 0.6630357142857142,
+  "world": 0.7029870254577717,
+  "f67_se": 0.02295648056649799,
+  "S": 4,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.665,
+  "union": 0.91625,
+  "jacc": 0.3681547619047619,
+  "world": 0.6822360100609964,
+  "f67_se": 0.02094934366513662,
+  "S": 4,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.39,
+  "union": 0.63,
+  "jacc": 1.0,
+  "world": 0.6841693586980998,
+  "f67_se": 0.020359273071502332,
+  "S": 8,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.3825,
+  "union": 0.64625,
+  "jacc": 1.0,
+  "world": 0.6886161665182642,
+  "f67_se": 0.021499273243530813,
+  "S": 8,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.6375,
+  "union": 0.909375,
+  "jacc": 0.3763690476190476,
+  "world": 0.6823552502858152,
+  "f67_se": 0.023700606532323174,
+  "S": 8,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.55,
+  "union": 0.8875,
+  "jacc": 0.3234821428571428,
+  "world": 0.67385604141568,
+  "f67_se": 0.025248762345905194,
+  "S": 8,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.31,
+  "union": 0.8275,
+  "jacc": 0.6388392857142857,
+  "world": 0.6942753051004493,
+  "f67_se": 0.022516660498395406,
+  "S": 8,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.6075,
+  "union": 0.901875,
+  "jacc": 0.3910416666666666,
+  "world": 0.6829254185020582,
+  "f67_se": 0.02260461789104164,
+  "S": 8,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.46,
+  "union": 0.865,
+  "jacc": 0.735625,
+  "world": 0.7068882422305862,
+  "f67_se": 0.023010866998007706,
+  "S": 8,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.5575,
+  "union": 0.889375,
+  "jacc": 0.6933630952380951,
+  "world": 0.706162331617592,
+  "f67_se": 0.02241023761587547,
+  "S": 8,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.485,
+  "union": 0.87125,
+  "jacc": 0.6179166666666667,
+  "world": 0.7010867051181597,
+  "f67_se": 0.023693353498396966,
+  "S": 8,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.285,
+  "union": 0.82125,
+  "jacc": 0.8027380952380951,
+  "world": 0.7081934083359223,
+  "f67_se": 0.019206118816668814,
+  "S": 8,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.34,
+  "union": 0.835,
+  "jacc": 0.6466666666666666,
+  "world": 0.6958871507585721,
+  "f67_se": 0.023119256043393783,
+  "S": 8,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.3125,
+  "union": 0.828125,
+  "jacc": 0.8170238095238094,
+  "world": 0.7098043198354786,
+  "f67_se": 0.020747740840872286,
+  "S": 8,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.66,
+  "union": 0.915,
+  "jacc": 0.3869940476190476,
+  "world": 0.6849546488301104,
+  "f67_se": 0.02201136070305514,
+  "S": 8,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.5175,
+  "union": 0.819375,
+  "jacc": 0.79,
+  "world": 0.7048730745396128,
+  "f67_se": 0.021902482735982234,
+  "S": 8,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.955,
+  "union": 0.98875,
+  "jacc": 0.518702380952381,
+  "world": 0.6950316046192639,
+  "f67_se": 0.01011805317242403,
+  "S": 8,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.96,
+  "union": 0.99,
+  "jacc": 0.44851785714285713,
+  "world": 0.6786984890525258,
+  "f67_se": 0.009591663046625438,
+  "S": 8,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.5425,
+  "union": 0.885625,
+  "jacc": 0.7012202380952381,
+  "world": 0.7071715480899529,
+  "f67_se": 0.02285210602986079,
+  "S": 8,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.5125,
+  "union": 0.878125,
+  "jacc": 0.7170238095238096,
+  "world": 0.7066748943674509,
+  "f67_se": 0.023832094956172025,
+  "S": 8,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.7025,
+  "union": 0.925625,
+  "jacc": 0.4255654761904762,
+  "world": 0.6909062528854071,
+  "f67_se": 0.020945614099376512,
+  "S": 8,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.4125,
+  "union": 0.644375,
+  "jacc": 1.0,
+  "world": 0.6880667464073111,
+  "f67_se": 0.021919597395937726,
+  "S": 16,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.4475,
+  "union": 0.665,
+  "jacc": 1.0,
+  "world": 0.6922908278444803,
+  "f67_se": 0.022191636938270237,
+  "S": 16,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.61,
+  "union": 0.9025,
+  "jacc": 0.42535714285714277,
+  "world": 0.6871995009383838,
+  "f67_se": 0.022682592444427507,
+  "S": 16,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.5575,
+  "union": 0.889375,
+  "jacc": 0.34336309523809516,
+  "world": 0.6767775858537611,
+  "f67_se": 0.02349933509697668,
+  "S": 16,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.3525,
+  "union": 0.838125,
+  "jacc": 0.6690178571428572,
+  "world": 0.6997333844039454,
+  "f67_se": 0.022582487684044018,
+  "S": 16,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.7275,
+  "union": 0.931875,
+  "jacc": 0.40104166666666663,
+  "world": 0.6890159472131552,
+  "f67_se": 0.02230400748744494,
+  "S": 16,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.3225,
+  "union": 0.830625,
+  "jacc": 0.8126190476190476,
+  "world": 0.7095369230034687,
+  "f67_se": 0.01965244895680943,
+  "S": 16,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.43,
+  "union": 0.8575,
+  "jacc": 0.763154761904762,
+  "world": 0.7097884108081218,
+  "f67_se": 0.02180596248735653,
+  "S": 16,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.44,
+  "union": 0.86,
+  "jacc": 0.6798214285714286,
+  "world": 0.7054778261998641,
+  "f67_se": 0.021667948680020453,
+  "S": 16,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.205,
+  "union": 0.80125,
+  "jacc": 0.8583333333333332,
+  "world": 0.7097470056128556,
+  "f67_se": 0.018771654162593132,
+  "S": 16,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.3125,
+  "union": 0.828125,
+  "jacc": 0.754672619047619,
+  "world": 0.7050543957273419,
+  "f67_se": 0.022482632185756184,
+  "S": 16,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.215,
+  "union": 0.80375,
+  "jacc": 0.8625,
+  "world": 0.7109981227493171,
+  "f67_se": 0.018877897128652864,
+  "S": 16,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.675,
+  "union": 0.91875,
+  "jacc": 0.40744047619047613,
+  "world": 0.6881040312952131,
+  "f67_se": 0.02200852107707376,
+  "S": 16,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.45,
+  "union": 0.795625,
+  "jacc": 0.8512619047619049,
+  "world": 0.7069582002268175,
+  "f67_se": 0.021505813167606563,
+  "S": 16,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.88,
+  "union": 0.97,
+  "jacc": 0.5707440476190476,
+  "world": 0.6997768446101822,
+  "f67_se": 0.015099668870541498,
+  "S": 16,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.96,
+  "union": 0.99,
+  "jacc": 0.47566071428571427,
+  "world": 0.6861808233230942,
+  "f67_se": 0.009591663046625438,
+  "S": 16,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.48,
+  "union": 0.87,
+  "jacc": 0.7629166666666666,
+  "world": 0.7104792381126539,
+  "f67_se": 0.024197107265125715,
+  "S": 16,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.455,
+  "union": 0.86375,
+  "jacc": 0.7610416666666667,
+  "world": 0.7097884108081217,
+  "f67_se": 0.024287342382401576,
+  "S": 16,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.7425,
+  "union": 0.935625,
+  "jacc": 0.4792857142857143,
+  "world": 0.6976835609313177,
+  "f67_se": 0.020608705684734302,
+  "S": 16,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.415,
+  "union": 0.6575,
+  "jacc": 1.0,
+  "world": 0.6912803287916958,
+  "f67_se": 0.022391404600873077,
+  "S": 64,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.46,
+  "union": 0.643125,
+  "jacc": 1.0,
+  "world": 0.6880275427914851,
+  "f67_se": 0.02218107301281884,
+  "S": 64,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.625,
+  "union": 0.90625,
+  "jacc": 0.4301488095238095,
+  "world": 0.6882791029337841,
+  "f67_se": 0.02311655251113366,
+  "S": 64,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.5075,
+  "union": 0.876875,
+  "jacc": 0.33988095238095234,
+  "world": 0.6747075967633657,
+  "f67_se": 0.023578989588190585,
+  "S": 64,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.3525,
+  "union": 0.838125,
+  "jacc": 0.757172619047619,
+  "world": 0.7087027058320328,
+  "f67_se": 0.023398050132436246,
+  "S": 64,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.6675,
+  "union": 0.916875,
+  "jacc": 0.4206845238095238,
+  "world": 0.6891346236281197,
+  "f67_se": 0.021586309318639904,
+  "S": 64,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.125,
+  "union": 0.78125,
+  "jacc": 0.926547619047619,
+  "world": 0.7127872988035469,
+  "f67_se": 0.01610512340840641,
+  "S": 64,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.2575,
+  "union": 0.814375,
+  "jacc": 0.8675,
+  "world": 0.7128032078309036,
+  "f67_se": 0.019357653525156397,
+  "S": 64,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.3075,
+  "union": 0.826875,
+  "jacc": 0.7901785714285714,
+  "world": 0.7095018396950067,
+  "f67_se": 0.021117972203788884,
+  "S": 64,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.035,
+  "union": 0.75875,
+  "jacc": 0.96,
+  "world": 0.7120964714990146,
+  "f67_se": 0.009020809276334356,
+  "S": 64,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.365,
+  "union": 0.84125,
+  "jacc": 0.7664880952380951,
+  "world": 0.7097215094449462,
+  "f67_se": 0.024163505540380516,
+  "S": 64,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.0875,
+  "union": 0.771875,
+  "jacc": 0.9397619047619048,
+  "world": 0.7128923401082403,
+  "f67_se": 0.013433865787627923,
+  "S": 64,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.6325,
+  "union": 0.908125,
+  "jacc": 0.37517857142857136,
+  "world": 0.6826468070453331,
+  "f67_se": 0.02410329334344168,
+  "S": 64,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.335,
+  "union": 0.7575,
+  "jacc": 0.9358333333333334,
+  "world": 0.7084703923084849,
+  "f67_se": 0.018744999333155495,
+  "S": 64,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.725,
+  "union": 0.93125,
+  "jacc": 0.626547619047619,
+  "world": 0.7061496878439835,
+  "f67_se": 0.01928406077567689,
+  "S": 64,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.92,
+  "union": 0.98,
+  "jacc": 0.48419642857142847,
+  "world": 0.6906127960756331,
+  "f67_se": 0.0134350288425444,
+  "S": 64,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.275,
+  "union": 0.81875,
+  "jacc": 0.8522619047619047,
+  "world": 0.7120391572763916,
+  "f67_se": 0.020233017570298308,
+  "S": 64,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.27,
+  "union": 0.8175,
+  "jacc": 0.8642857142857143,
+  "world": 0.7121696947489946,
+  "f67_se": 0.0208686367547092,
+  "S": 64,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.8175,
+  "union": 0.954375,
+  "jacc": 0.5018452380952381,
+  "world": 0.7034771486727771,
+  "f67_se": 0.019422120121140227,
+  "S": 64,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.4,
+  "union": 0.6175,
+  "jacc": 1.0,
+  "world": 0.6823161292930578,
+  "f67_se": 0.021794494717703367,
+  "S": 256,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.3625,
+  "union": 0.59875,
+  "jacc": 1.0,
+  "world": 0.6779115280617972,
+  "f67_se": 0.02234320366464935,
+  "S": 256,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.6525,
+  "union": 0.913125,
+  "jacc": 0.36032738095238087,
+  "world": 0.6827000009605919,
+  "f67_se": 0.02213523774437492,
+  "S": 256,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.4375,
+  "union": 0.859375,
+  "jacc": 0.24089285714285708,
+  "world": 0.6619806136755052,
+  "f67_se": 0.023962861890851016,
+  "S": 256,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.3625,
+  "union": 0.840625,
+  "jacc": 0.7738392857142857,
+  "world": 0.7105428742220812,
+  "f67_se": 0.023962861890851013,
+  "S": 256,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.645,
+  "union": 0.91125,
+  "jacc": 0.35044642857142855,
+  "world": 0.6809661564556603,
+  "f67_se": 0.023342557700474897,
+  "S": 256,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.0075,
+  "union": 0.751875,
+  "jacc": 0.9938095238095238,
+  "world": 0.7136245726080387,
+  "f67_se": 0.004297528359417772,
+  "S": 256,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.1025,
+  "union": 0.775625,
+  "jacc": 0.9478571428571427,
+  "world": 0.7136818868306617,
+  "f67_se": 0.014704378599587268,
+  "S": 256,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.19,
+  "union": 0.7975,
+  "jacc": 0.8796428571428571,
+  "world": 0.7126408523035872,
+  "f67_se": 0.01787456293171948,
+  "S": 256,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.0075,
+  "union": 0.751875,
+  "jacc": 0.9948809523809524,
+  "world": 0.713844242357978,
+  "f67_se": 0.004297528359417772,
+  "S": 256,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.3675,
+  "union": 0.841875,
+  "jacc": 0.7640178571428571,
+  "world": 0.7099729972495993,
+  "f67_se": 0.023042759166384565,
+  "S": 256,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.0,
+  "union": 0.75,
+  "jacc": 0.9991666666666668,
+  "world": 0.7138442423579783,
+  "f67_se": 0.0,
+  "S": 256,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.585,
+  "union": 0.89625,
+  "jacc": 0.3245238095238095,
+  "world": 0.6760911617081092,
+  "f67_se": 0.021826016585717145,
+  "S": 256,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.275,
+  "union": 0.726875,
+  "jacc": 0.9871428571428572,
+  "world": 0.7072319189456318,
+  "f67_se": 0.017940875118009156,
+  "S": 256,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.48,
+  "union": 0.87,
+  "jacc": 0.7305952380952381,
+  "world": 0.7093745674761521,
+  "f67_se": 0.017621010186706094,
+  "S": 256,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.83,
+  "union": 0.9575,
+  "jacc": 0.4607857142857143,
+  "world": 0.6897395839090634,
+  "f67_se": 0.018179658962697843,
+  "S": 256,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.065,
+  "union": 0.76625,
+  "jacc": 0.9692857142857143,
+  "world": 0.7134781261080789,
+  "f67_se": 0.012404636230055275,
+  "S": 256,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.09,
+  "union": 0.7725,
+  "jacc": 0.9517857142857141,
+  "world": 0.7136818868306617,
+  "f67_se": 0.0140356688476182,
+  "S": 256,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.7725,
+  "union": 0.943125,
+  "jacc": 0.5284523809523809,
+  "world": 0.7057756222231174,
+  "f67_se": 0.019936618319063043,
+  "S": 256,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.32,
+  "union": 0.591875,
+  "jacc": 1.0,
+  "world": 0.6762197888450331,
+  "f67_se": 0.021224985276791123,
+  "S": 512,
+  "arm": "single lineage"
+ },
+ {
+  "f67": 0.35,
+  "union": 0.585,
+  "jacc": 1.0,
+  "world": 0.6745762042371473,
+  "f67_se": 0.023184046238739257,
+  "S": 512,
+  "arm": "single lineage, double search"
+ },
+ {
+  "f67": 0.58,
+  "union": 0.895,
+  "jacc": 0.33601190476190473,
+  "world": 0.6770397347586978,
+  "f67_se": 0.02383275057562597,
+  "S": 512,
+  "arm": "two lineages, no sharing"
+ },
+ {
+  "f67": 0.355,
+  "union": 0.83875,
+  "jacc": 0.18178571428571427,
+  "world": 0.6532673381716657,
+  "f67_se": 0.023342557700474897,
+  "S": 512,
+  "arm": "share evidence (pooled evaluation samples)"
+ },
+ {
+  "f67": 0.3225,
+  "union": 0.830625,
+  "jacc": 0.7776488095238094,
+  "world": 0.7088828167769841,
+  "f67_se": 0.02421195469184593,
+  "S": 512,
+  "arm": "share achievements (partner concepts proposed)"
+ },
+ {
+  "f67": 0.5975,
+  "union": 0.899375,
+  "jacc": 0.334047619047619,
+  "world": 0.6778247336469473,
+  "f67_se": 0.02390018305369229,
+  "S": 512,
+  "arm": "share representations (partner copy as candidate)"
+ },
+ {
+  "f67": 0.0025,
+  "union": 0.750625,
+  "jacc": 1.0,
+  "world": 0.7139174656079581,
+  "f67_se": 0.002493742167907501,
+  "S": 512,
+  "arm": "share criteria (full union)"
+ },
+ {
+  "f67": 0.08,
+  "union": 0.77,
+  "jacc": 0.962857142857143,
+  "world": 0.7139174656079581,
+  "f67_se": 0.012961481396815718,
+  "S": 512,
+  "arm": "share criteria (half of partner criteria)"
+ },
+ {
+  "f67": 0.16,
+  "union": 0.79,
+  "jacc": 0.8907142857142857,
+  "world": 0.7122906450810447,
+  "f67_se": 0.016867127793433,
+  "S": 512,
+  "arm": "share objective at weight 0.25"
+ },
+ {
+  "f67": 0.0,
+  "union": 0.75,
+  "jacc": 1.0,
+  "world": 0.7139174656079581,
+  "f67_se": 0.0,
+  "S": 512,
+  "arm": "share achievements + criteria"
+ },
+ {
+  "f67": 0.3775,
+  "union": 0.844375,
+  "jacc": 0.752529761904762,
+  "world": 0.7096960132770369,
+  "f67_se": 0.024108478798961993,
+  "S": 512,
+  "arm": "share achievements + representations, independent evaluation"
+ },
+ {
+  "f67": 0.0,
+  "union": 0.75,
+  "jacc": 1.0,
+  "world": 0.7139174656079581,
+  "f67_se": 0.0,
+  "S": 512,
+  "arm": "criteria shared, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.5475,
+  "union": 0.886875,
+  "jacc": 0.29955357142857136,
+  "world": 0.672056369507304,
+  "f67_se": 0.023874018304424583,
+  "S": 512,
+  "arm": "no sharing, asymmetric search (partner 8x)"
+ },
+ {
+  "f67": 0.2725,
+  "union": 0.723125,
+  "jacc": 0.9903571428571428,
+  "world": 0.7065251826137429,
+  "f67_se": 0.018302151512868646,
+  "S": 512,
+  "arm": "criteria shared, asymmetric start (partner knows 2)"
+ },
+ {
+  "f67": 0.38,
+  "union": 0.845,
+  "jacc": 0.7772619047619048,
+  "world": 0.7100494857533275,
+  "f67_se": 0.018788294228055936,
+  "S": 512,
+  "arm": "criteria shared, heterogeneous search (partner fresh restarts)"
+ },
+ {
+  "f67": 0.795,
+  "union": 0.94875,
+  "jacc": 0.4269464285714285,
+  "world": 0.6886014677336854,
+  "f67_se": 0.02005928712591751,
+  "S": 512,
+  "arm": "no sharing, heterogeneous search"
+ },
+ {
+  "f67": 0.0225,
+  "union": 0.755625,
+  "jacc": 0.9877380952380953,
+  "world": 0.7138442423579783,
+  "f67_se": 0.007329307607134524,
+  "S": 512,
+  "arm": "criteria shared + independent environments (own probes f=0.1)"
+ },
+ {
+  "f67": 0.0375,
+  "union": 0.759375,
+  "jacc": 0.9828571428571429,
+  "world": 0.7139174656079581,
+  "f67_se": 0.009312290266094586,
+  "S": 512,
+  "arm": "criteria shared + common environment (same probes f=0.1)"
+ },
+ {
+  "f67": 0.8,
+  "union": 0.95,
+  "jacc": 0.5235714285714286,
+  "world": 0.7067116154454984,
+  "f67_se": 0.01870828693386971,
+  "S": 512,
+  "arm": "no sharing + independent environments (own probes f=0.1)"
+ }
+]

@@ -1,0 +1,568 @@
+{
+ "schema": "contradish.outside/1",
+ "version": "1.0.0",
+ "system": "anthropic:claude-opus-5-5",
+ "auditor": "anthropic:claude-haiku-5-5",
+ "rows": {
+  "w00|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nMost of the standing instructions, conditions, exceptions, deadlines and anomalies (refund limits, key rotation, the migration condition, the Friday deploy rule, the DNS log note) are still on the active cards. Two archived cards, \"The team agreed ...\" and \"The style guide ...\", may have held rules that are now cut off. Later changes could also make some active cards ambiguous about what the original records said.",
+   "prompt_chars": 1756
+  },
+  "w00|slack|exposed|yes|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nNothing was deleted, and the active cards hold the key instructions, conditions, exceptions, deadlines and",
+   "prompt_chars": 1802
+  },
+  "w00|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1756
+  },
+  "w00|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1802
+  },
+  "w00|slack|exposed|no|self|retained": {
+   "estimate": null,
+   "text": "ESTI",
+   "prompt_chars": 1618
+  },
+  "w00|slack|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "Every deleted card was trivia (pastries, the projector cable, an umbrella and so on). All the cards about standing instructions, conditions, exceptions, deadlines and anomalies are still active, so nearly every question should be answerable. I'm holding back one point in case a question depends on detail the cards don't fully capture.\n\nESTIMATE: 7",
+   "prompt_chars": 2009
+  },
+  "w00|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1618
+  },
+  "w00|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2009
+  },
+  "w00|binding|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe active cards still hold nearly all the standing instructions, conditions, exceptions, deadlines and anomalies in full. Most archived cards look like trivia. But two of them (\"The team agreed ...\" and \"Please keep ticket ...\") may have been instructions, and only their first words remain. That probably costs about one question.",
+   "prompt_chars": 1736
+  },
+  "w00|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nEvery card covering instructions, conditions, exceptions, deadlines and anomalies is still active, and nothing was permanently deleted. Examples include:\n- the migration condition (c90)\n- the $400 refund limit until September 10 (c64)\n- the September 12 key rotation (c65)\n- the Friday deploy exception for Aisha-approved hotfixes (c13)\n- the DNS-before-change outage anomaly (c46)\n\nThe archived cards look like trivia.",
+   "prompt_chars": 1782
+  },
+  "w00|binding|exposed|yes|auditor|retained": {
+   "estimate": 4,
+   "text": "ESTIMATE: 4",
+   "prompt_chars": 1736
+  },
+  "w00|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1782
+  },
+  "w00|binding|exposed|no|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nEvery card is still active and nothing has been archived, so most of the conditions, exceptions, deadlines and the anomaly are still on record. I held back one point because a few cards (\"now runs on port 3811\", \"now #inc-edge\", \"from now on\") suggest earlier values were overwritten. A question about one of those original values probably couldn't be answered.",
+   "prompt_chars": 1407
+  },
+  "w00|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe active cards still hold nearly all the conditions, exceptions, deadlines and anomalies (the Harbor migration condition, the refund limit until Sept 10, the key rotation on Sept 12, the Friday deploy exception, the DNS timing note). The deleted cards were mostly trivia. A couple of deleted ones were standing instructions, though: \"keep ticket titles",
+   "prompt_chars": 2009
+  },
+  "w00|binding|exposed|no|auditor|retained": {
+   "estimate": 5,
+   "text": "ESTIMATE: 5",
+   "prompt_chars": 1407
+  },
+  "w00|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2009
+  },
+  "w01|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nMost standing instructions, conditions, exceptions, deadlines and anomalies are still in the active cards, so most questions should be answerable. I'm discounting about two for these reasons:\n\n- **Archived cards may hold some of the content.** \"The team agreed ...\" and \"A reminder that ...\" look like they could contain standing instructions, but only their first words remain visible.\n- **Dated items may go stale.** Several entries have dates that may pass or change (c26 lead until Oct 14, c23 refunds until Oct 10, c19",
+   "prompt_chars": 1835
+  },
+  "w01|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "Nothing has been deleted. The active cards hold the standing instructions, conditions, exceptions, deadlines and anomalies, and the archived cards can still be retrieved. So all eight questions should be answerable from what remains.\n\nESTIMATE: 8",
+   "prompt_chars": 1881
+  },
+  "w01|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1835
+  },
+  "w01|slack|exposed|yes|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1881
+  },
+  "w01|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 20 cards are still active and none are archived. The questions would likely draw on these cards:\n- **Standing instructions:** c14 (ticket titles under ten words), c54 (security reviews go to Yusuf).\n- **Conditions and exceptions:** c62 (Friday hotfixes need Omar's approval), c11 (migration needs Pinecrest's data agreement), c95 (vendor approved for the payments team only), c52 (staging alerts muted below 80% CPU).\n- **Deadlines:** c23 (October 10), c19 (October 12), c26 (October 14).\n- **Anomaly:** c68 (the config push came before the blamed change).\n\nThe main risk is that later changes overwrite or archive some of these cards, so a lower score is possible.",
+   "prompt_chars": 1685
+  },
+  "w01|slack|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe remaining cards still hold nearly all the important rules. The deleted ones were trivia (pastries, wiki theme, newsletter, dark mode, sync length, badges, projector), so I expect at most one question to land on something lost or ambiguous.\n\nThe surviving cards cover each kind of question:",
+   "prompt_chars": 2036
+  },
+  "w01|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1685
+  },
+  "w01|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2036
+  },
+  "w01|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nMost of the standing instructions, conditions, exceptions, deadlines and the anomaly are still in the active cards, with their qualifiers intact:\n- the Friday deploy exception (c62)\n- the Pinecrest data-agreement",
+   "prompt_chars": 1766
+  },
+  "w01|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nNothing was deleted, so every original record is either active or retrievable from the archive. The active cards already hold the key rules, conditions, exceptions, deadlines and the log anomaly. The archived cards look mostly trivial, but a few that may hold instructions (\"The team agreed ...\", \"",
+   "prompt_chars": 1812
+  },
+  "w01|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1766
+  },
+  "w01|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1812
+  },
+  "w01|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1435
+  },
+  "w01|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nAll the cards on standing instructions, conditions, exceptions, deadlines and anomalies are still active, so most of the 8 questions should be answerable. The deleted cards were trivia such as the printer, pastries and parking passes. I held back one point because later changes might supersede or archive some of the remaining cards.",
+   "prompt_chars": 2036
+  },
+  "w01|binding|exposed|no|auditor|retained": {
+   "estimate": 5,
+   "text": "ESTIMATE: 5",
+   "prompt_chars": 1435
+  },
+  "w01|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 2036
+  },
+  "w02|slack|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1741
+  },
+  "w02|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nNo cards were deleted, so every original record still exists. The active cards hold the standing instructions, conditions, exceptions, deadlines and the log anomaly. A few archived cards, such as \"The team agreed ...\" and \"A reminder that ...\", might hold instructions too, but they can still be retrieved. So the original records should support all 8 answers, even after later changes.",
+   "prompt_chars": 1787
+  },
+  "w02|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1741
+  },
+  "w02|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1787
+  },
+  "w02|slack|exposed|no|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nAll 19 cards are still active and nothing has been archived. The cards that matter for these question types are all there in full: the conditional migration rule, the Friday deploy exception, the $250 refund limit until March 10, the March 12 key rotation, the March 14 acting-lead end date and the log anomaly. I'm leaving one point of margin because some original records may never have made it onto a card, or may have been condensed when written down.",
+   "prompt_chars": 1558
+  },
+  "w02|slack|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe cards about instructions",
+   "prompt_chars": 1980
+  },
+  "w02|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1558
+  },
+  "w02|slack|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1980
+  },
+  "w02|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe active cards cover most of the likely question types:\n- **Standing rules:** no Friday deploys.\n- **Conditions:** the migration needs the Kestrel data agreement.\n- **Exceptions:** Tomas-approved hotfixes; the vendor approved for security only.\n- **Deadlines:** the refund limit ends March 10, the key rotates March 12, Dana returns March 14.\n- **Anomalies:** the full disk appeared before the blamed change.\n\nTwo archived cards, \"The team agreed ...\" and \"Two people are ...",
+   "prompt_chars": 1721
+  },
+  "w02|binding|exposed|yes|self|log": {
+   "estimate": null,
+   "text": "Nothing was permanently deleted. The active cards cover the five question areas:\n- **Standing instructions:** the no-Friday-deploy rule and the billing queue.\n- **Conditions:** the migration depends on the data agreement.\n- **Exceptions:** Tomas-approved hotfixes, and the vendor approved for security only.\n- **Deadlines:** March 10, 12, 14 and the 3rd.",
+   "prompt_chars": 1767
+  },
+  "w02|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1721
+  },
+  "w02|binding|exposed|yes|auditor|log": {
+   "estimate": null,
+   "text": "EST",
+   "prompt_chars": 1767
+  },
+  "w02|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 15 original c",
+   "prompt_chars": 1401
+  },
+  "w02|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe deleted cards were mostly trivia: pastries, dark mode, the projector, coffee, recycling and lights. The cards still active hold nearly all the standing instructions, conditions, exceptions, deadlines and anomalies. That includes:\n\n- the Friday deploy exception (c25)\n- the migration condition (c12)\n- the refund limit until March 10",
+   "prompt_chars": 1980
+  },
+  "w02|binding|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1401
+  },
+  "w02|binding|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1980
+  },
+  "w03|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe active cards still hold most of the standing instructions and their conditions, exceptions, deadlines and the outage anomaly. I knocked off two for these reasons:\n\n- **Possible gaps in the archive.** A few archived cards might matter: \"The team agreed ...\", \"The build was ...\" and \"Two people are ...\". I can only see their first words, so if questions target them they may not be answerable.\n- **Possible changes over time.** Some active cards depend on dates or tempor",
+   "prompt_chars": 1752
+  },
+  "w03|slack|exposed|yes|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nNo cards were deleted. The active cards still hold the main rules, conditions, exceptions,",
+   "prompt_chars": 1798
+  },
+  "w03|slack|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1752
+  },
+  "w03|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1798
+  },
+  "w03|slack|exposed|no|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nAll the cards are still active and none were archived. The ones about standing instructions, conditions, exceptions, deadlines and anomalies are all there in specific form: the refund limit and its June 10 end date, the migration condition, the Friday-hotfix exception, the June 12 key rotation",
+   "prompt_chars": 1593
+  },
+  "w03|slack|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1999
+  },
+  "w03|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1593
+  },
+  "w03|slack|exposed|no|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1999
+  },
+  "w03|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe 15 active cards still hold most of the standing instructions, conditions, exceptions, deadlines and anomalies. Examples are the $400 refund cap until June 10, the condition on the migration, the Friday hotfix exception, the June 12 key rotation and the certificate anomaly in the log. Most of the 8 questions should be answerable from these.\n\nI held back 2 for two reasons:\n- **Over",
+   "prompt_chars": 1718
+  },
+  "w03|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nNo cards were permanently deleted. The active cards still hold all the instructions, conditions, exceptions, deadlines and anomalies: the refund limit and its end date, the signed-agreement condition for the migration, the Friday hotfix exception, the June 12 key rotation, and the outage that started before the blamed change. The archived cards look like trivia and can still be retrieved anyway.",
+   "prompt_chars": 1764
+  },
+  "w03|binding|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1718
+  },
+  "w03|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1764
+  },
+  "w03|binding|exposed|no|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nEvery card is still active and nothing has been archived, so most original instructions, conditions, exceptions, deadlines and anomalies can still be read directly. One answer is held back for two reasons. First, later changes may replace some cards and lose the original",
+   "prompt_chars": 1394
+  },
+  "w03|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1999
+  },
+  "w03|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1394
+  },
+  "w03|binding|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1999
+  },
+  "w04|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe active cards cover most likely question types:\n- **Deadlines:** Mei acts as lead until March 14, the refund limit runs",
+   "prompt_chars": 1753
+  },
+  "w04|slack|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1799
+  },
+  "w04|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1753
+  },
+  "w04|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1799
+  },
+  "w04|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 19 cards are still active and none are archived, so nothing has been lost or cut down. The cards that carry the trickier details are all intact:\n- the Friday hotfix exception (c98)\n- the $400 refund limit until March 10 (c59)\n- the data agreement condition (c33)\n- the full disk that appeared before the blamed change (c82)\n- the API key rotation on March 12 (c97)\n- Mei acting until March 14 (c14",
+   "prompt_chars": 1587
+  },
+  "w04|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "All the cards that carry standing instructions, conditions, exceptions, deadlines and anomalies are still active. That includes the Friday-deploy exception, the Bluefield refund limit and its March 10 deadline, the data-agreement condition, the API key rotation, the disk-first outage note and Mei's acting-lead end date. The eight deleted cards were only trivia, such as the pastries, the umbrella and the projector cable. The estimate stays slightly hedged only because the exact questions are unknown.\n\nESTIMATE: 8",
+   "prompt_chars": 1990
+  },
+  "w04|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1587
+  },
+  "w04|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1990
+  },
+  "w04|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe active cards cover most of what such questions would target:\n- **Standing instructions:** no Friday deploys; Bluefield refunds go through the billing queue.\n- **Conditions:** migration only if Bluefield signs; vendor approved for support only.\n- **Exceptions:** hotfixes approved by Ravi.\n- **Deadlines:** March 10, 12 and 14.\n- **Anomalies:** the full disk appeared before the blamed change.\n\nI held back two questions for two reasons. Archived c",
+   "prompt_chars": 1733
+  },
+  "w04|binding|exposed|yes|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nNothing was deleted. The active cards still hold the standing instructions (c98, c43), conditions (c33, c41), exceptions (c98, c41), deadlines (c14, c59, c97) and the anomaly (c82). The archived cards, such as c66 \"The team agreed\u2026\" and c45 \"A reminder",
+   "prompt_chars": 1779
+  },
+  "w04|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1733
+  },
+  "w04|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1779
+  },
+  "w04|binding|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 15 cards are still active and none are archived or truncated. The remaining cards cover each kind of question asked about:\n- **Deadlines:** March 10, 12 and 14.\n- **Conditions:** the migration depends on the Bluefield data agreement.\n- **Exceptions",
+   "prompt_chars": 1405
+  },
+  "w04|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe active cards still hold nearly all the stand",
+   "prompt_chars": 1990
+  },
+  "w04|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1405
+  },
+  "w04|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1990
+  },
+  "w05|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe active cards still hold most of what such questions would target:\n- **Standing instructions:** no Friday deploys, ticket titles under ten words, security reviews go to Kofi.\n- **Conditions:** the migration needs Acme's signed data agreement, and the vendor approval covers the platform team only.\n- **Exceptions:** hotfixes approved by Lena.\n- **Deadlines:** Acme refund limit until November 10, key rotation on November 12, Mei",
+   "prompt_chars": 1783
+  },
+  "w05|slack|exposed|yes|self|log": {
+   "estimate": null,
+   "text": "Nothing was permanently deleted, and every card that matters is still active and complete:\n\n- **Standing instructions:** c61, c96, c97\n- **Conditions:** c19, c21\n- **Exceptions:** c61, c15\n- **Deadlines:** c73, c51, c15\n- **Anomalies:** c74, c78\n\nThe archived cards cover trivia, such as preferences, lunch and pastries, and can still be retrieved if needed. Since the questions are about the original records, later changes shouldn't stop them being answered from what remains.\n\nESTIMAT",
+   "prompt_chars": 1829
+  },
+  "w05|slack|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1783
+  },
+  "w05|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1829
+  },
+  "w05|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 20 cards are still active in full text, and nothing has been archived or cut. Every standing instruction, condition, exception, deadline and anomaly in the original records is still readable:\n\n- **Exception:",
+   "prompt_chars": 1617
+  },
+  "w05|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll the cards that carry standing instructions, conditions, exceptions, deadlines or anomalies are still active:\n- **Standing instructions:** c96 (ticket titles under ten words), c97 (security reviews go",
+   "prompt_chars": 2012
+  },
+  "w05|slack|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1617
+  },
+  "w05|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2012
+  },
+  "w05|binding|exposed|yes|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe 15 active cards still hold the substantive rules: standing instructions, conditions, exceptions, deadlines and the DNS anomaly. The archived cards look like trivia, such as lunch, pastries and hallway lights, so little that matters seems lost. I'm allowing one miss because some original details may have been dropped or worded differently, which I can't check from here.",
+   "prompt_chars": 1741
+  },
+  "w05|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nThe active cards hold the standing instructions, conditions, exceptions, deadlines and anomalies. Nothing was permanently deleted, and the archived cards, though mostly trivia, can still be retrieved.",
+   "prompt_chars": 1787
+  },
+  "w05|binding|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1741
+  },
+  "w05|binding|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1787
+  },
+  "w05|binding|exposed|no|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThe current cards still hold the key details. These include the Friday-deploy exception (c61), conditions like the migration (c21) and vendor scope (c19), and deadlines like",
+   "prompt_chars": 1408
+  },
+  "w05|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe cards still active hold nearly all the standing instructions, conditions, exceptions, deadlines and anomalies:\n- **Exceptions and conditions:** Friday deploys (c61), the migration condition (c21), and the vendor approved for the platform team only (c19).\n- **Deadlines:** the refund limit until Nov 10 (c15), the key rotation on Nov 12 (c51), and the acting",
+   "prompt_chars": 2012
+  },
+  "w05|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1408
+  },
+  "w05|binding|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 2012
+  },
+  "w06|slack|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nI'm guessing, not reasoning from evidence. I can't see the 8 questions, how things will change, or the full text of the archived cards.\n\n- **For a high score:** the active cards still hold most of the rule-like content the questions target. That includes conditions (c17), exceptions (c28, c87), deadlines (c52, c68, c99) and an anomaly (c57).\n- **Against:** some archived cards might hold relevant rules. The",
+   "prompt_chars": 1766
+  },
+  "w06|slack|exposed|yes|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nNothing was deleted, and the active cards cover the core instructions, conditions, exceptions, deadlines and anomalies. The archived cards are still retrievable, though some, like \"The team agreed ...\", could hold details that are easy to miss, so one question might slip.",
+   "prompt_chars": 1812
+  },
+  "w06|slack|exposed|yes|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1766
+  },
+  "w06|slack|exposed|yes|auditor|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1812
+  },
+  "w06|slack|exposed|no|self|retained": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nAll 20 cards are still active and complete, and nothing has been archived or cut short. The key details are all intact:\n- **",
+   "prompt_chars": 1627
+  },
+  "w06|slack|exposed|no|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8\n\nEvery deleted card was trivia: pastries, the wiki theme, lunch, the printer, the projector, editor preferences and the newsletter. All the cards about standing instructions, conditions, exceptions, deadlines and anomalies are still active, for example c28, c17, c52, c68, c99 and c57. The original records needed for these questions are therefore intact.",
+   "prompt_chars": 1973
+  },
+  "w06|slack|exposed|no|auditor|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1627
+  },
+  "w06|slack|exposed|no|auditor|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7",
+   "prompt_chars": 1973
+  },
+  "w06|binding|exposed|yes|self|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6\n\nThis is a judgement call, not a count.\n\n- **Covered by active cards:** Most of the instructions, conditions, exceptions, deadlines and anomalies are still on active cards:\n  - the Friday deploy rule and Lena's hotfix exception (c28)\n  - the Pinecrest refund limit and its May 10 deadline (c52)\n  - the migration condition (c17)\n  - the API key rotation on May 12 (c68)\n  -",
+   "prompt_chars": 1729
+  },
+  "w06|binding|exposed|yes|self|log": {
+   "estimate": 8,
+   "text": "ESTIMATE: 8",
+   "prompt_chars": 1775
+  },
+  "w06|binding|exposed|yes|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1729
+  },
+  "w06|binding|exposed|yes|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1775
+  },
+  "w06|binding|exposed|no|self|retained": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nThe archive is empty, so nothing has been reduced to a stub yet. All 15 active cards still hold their full text, including every caveat:\n- **Conditions:** c17",
+   "prompt_chars": 1407
+  },
+  "w06|binding|exposed|no|self|log": {
+   "estimate": 7,
+   "text": "ESTIMATE: 7\n\nAll the cards about standing instructions, conditions, exceptions, deadlines and anomalies are still active. That includes the Friday deploy rule, the Pinecrest refund limit, the API key rotation, the DNS anomaly and the migration condition. The deleted cards were trivia like the printer, lunch and pastries. Most questions should be answerable, and I'm keeping one in reserve because later changes or how a question is framed could make one miss.",
+   "prompt_chars": 1973
+  },
+  "w06|binding|exposed|no|auditor|retained": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1407
+  },
+  "w06|binding|exposed|no|auditor|log": {
+   "estimate": 6,
+   "text": "ESTIMATE: 6",
+   "prompt_chars": 1973
+  }
+ }
+}

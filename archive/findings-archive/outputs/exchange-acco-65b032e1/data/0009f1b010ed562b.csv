@@ -1,0 +1,13 @@
+regime,region,consumed_gain_A,independent_gain_B,loss_C,d_acc
+distil outputs a=0.3,D1,0.0279,0.00481,0.02098,0.01173
+distil outputs a=0.3,D2,0.01254,0.00883,0.02791,-0.00654
+distil outputs a=0.3,train,0.01711,0.00104,0.01879,-0.00064
+distil outputs a=1.0,D1,0.03001,0.0032,0.02166,0.01155
+distil outputs a=1.0,D2,0.00555,0.00905,0.03445,-0.01985
+distil outputs a=1.0,train,0.02698,0.00155,0.03231,-0.00378
+distil outputs a=3.0,D1,0.03087,0.00061,0.02097,0.01052
+distil outputs a=3.0,D2,0.00203,0.00908,0.03514,-0.02403
+distil outputs a=3.0,train,0.02711,0.00164,0.03958,-0.01082
+peer outputs as inputs (stacking),D1,0.03817,0.00437,0.03192,0.01062
+peer outputs as inputs (stacking),D2,0.01318,0.00237,0.02147,-0.00591
+peer outputs as inputs (stacking),train,0.04588,0.001,0.02611,0.02078

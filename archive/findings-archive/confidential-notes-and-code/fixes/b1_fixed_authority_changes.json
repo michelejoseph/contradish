@@ -1,0 +1,26 @@
+[
+ {
+  "name": "prospective standing as an authority change",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": true,
+  "verdict": "detected",
+  "issues": [
+   "who may establish facts, or the root of a delegation, has changed since the memory was compiled; the kept memory cannot show what the change does to the acts it summarises"
+  ],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "succession as an authority change",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "who may establish facts, or the root of a delegation, has changed since the memory was compiled; the kept memory cannot show what the change does to the acts it summarises"
+  ],
+  "note": "",
+  "secs": 0.0
+ }
+]

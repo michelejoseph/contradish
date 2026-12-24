@@ -1,0 +1,23 @@
+{
+ "no atrophy, additions": {
+  "runs": 54,
+  "share_unheld_independently_regenerable": 1.0,
+  "share_unheld_regenerable_by_anyone": 1.0,
+  "runs_with_some_loss": 0,
+  "mean_independent_rules_left": 10.44
+ },
+ "atrophy, no additions (control)": {
+  "runs": 54,
+  "share_unheld_independently_regenerable": 0.608,
+  "share_unheld_regenerable_by_anyone": 0.608,
+  "runs_with_some_loss": 54,
+  "mean_independent_rules_left": 4.43
+ },
+ "atrophy, additions": {
+  "runs": 54,
+  "share_unheld_independently_regenerable": 0.0,
+  "share_unheld_regenerable_by_anyone": 1.0,
+  "runs_with_some_loss": 54,
+  "mean_independent_rules_left": 0.0
+ }
+}

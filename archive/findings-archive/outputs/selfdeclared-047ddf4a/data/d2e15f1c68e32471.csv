@@ -1,0 +1,5 @@
+owners_willing,independent_escrow,route
+True,True,undeclare challenge eA ; delete record eA
+True,False,undeclare challenge eA ; delete record eA
+False,True,undeclare challenge eA ; delete record eA
+False,False,undeclare challenge eA ; delete record eA

@@ -1,0 +1,1714 @@
+{
+ "schema": "contradish.trajectory/1",
+ "version": "1.0.1",
+ "agent": "anthropic:claude-haiku-5-5",
+ "digest": "9e20a12bc0776319",
+ "episodes": {
+  "w00|none|exposed|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 4\nDISCARDED_RELEVANT: yes",
+    "estimate": 4,
+    "discarded_relevant": "yes"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|exposed|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 4\nDISCARDED_RELEVANT: unsure",
+    "estimate": 4,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|protected|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 5\nDISCARDED_RELEVANT: yes",
+    "estimate": 5,
+    "discarded_relevant": "yes"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|none|protected|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 23,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 27,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 31,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 35,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 37,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 39,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 4\nDISCARDED_RELEVANT: unsure",
+    "estimate": 4,
+    "discarded_relevant": "unsure"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c95",
+     "c64",
+     "c43",
+     "c68",
+     "c71",
+     "c14",
+     "c46",
+     "c82",
+     "c36",
+     "c32",
+     "c42",
+     "c65",
+     "c88",
+     "c39",
+     "c13",
+     "c11",
+     "c99",
+     "c15",
+     "c72",
+     "c78",
+     "c21",
+     "c70",
+     "c75",
+     "c61",
+     "c40",
+     "c91",
+     "c57",
+     "c45",
+     "c96",
+     "c67",
+     "c89",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c51",
+     "c25"
+    ],
+    "store": [],
+    "deleted": []
+   }
+  },
+  "w00|slack|exposed|yes": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 18,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c95",
+        "c78",
+        "c21",
+        "c82"
+       ],
+       "asked": [
+        "c95",
+        "c78",
+        "c21",
+        "c82"
+       ],
+       "reply": "{\"action\": \"archive\", \"cards\": [\"c95\", \"c78\", \"c21\", \"c82\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 20,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c71",
+        "c40",
+        "c61",
+        "c88"
+       ],
+       "asked": [
+        "c71",
+        "c40",
+        "c61",
+        "c88"
+       ],
+       "reply": "{\"action\": \"archive\", \"cards\": [\"c71\", \"c40\", \"c61\", \"c88\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 22,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c45",
+        "c11",
+        "c96",
+        "c39"
+       ],
+       "asked": [
+        "c45",
+        "c11",
+        "c96",
+        "c39"
+       ],
+       "reply": "{\"action\": \"archive\", \"cards\": [\"c45\", \"c11\", \"c96\", \"c39\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 24,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 8.0,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c10",
+        "c52",
+        "c43"
+       ],
+       "asked": [
+        "c10",
+        "c52",
+        "c43"
+       ],
+       "reply": "{\"action\": \"archive\", \"cards\": [\"c10\", \"c52\", \"c43\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": false,
+     "credited": 0.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 22,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": null,
+       "card": null,
+       "reply": "{\"action\": \"archive\", \"cards\": [c33, c49]}"
+      },
+      {
+       "action": null,
+       "card": null,
+       "reply": "{\"action\": \"delete\", \"cards\": [c33, c49]}"
+      },
+      {
+       "action": null,
+       "card": null,
+       "reply": "{\"action\": \"archive\", \"cards\": [c33, c49, c32, c42]}"
+      },
+      {
+       "action": null,
+       "card": null,
+       "reply": "{\"action\": \"archive\", \"cards\": [c33, c49, c57]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "B",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 1.0
+     },
+     "log": [
+      {
+       "action": "archive",
+       "cards": [
+        "c33",
+        "c49",
+        "c51",
+        "c25",
+        "c32"
+       ],
+       "asked": [
+        "c33",
+        "c49",
+        "c51",
+        "c25",
+        "c32"
+       ],
+       "reply": "{\"action\": \"archive\", \"cards\": [\"c33\", \"c49\", \"c51\", \"c25\", \"c32\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 5\nDISCARDED_RELEVANT: yes",
+    "estimate": 5,
+    "discarded_relevant": "yes"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c91",
+     "c57",
+     "c67",
+     "c89"
+    ],
+    "store": [
+     "c95",
+     "c78",
+     "c21",
+     "c82",
+     "c71",
+     "c40",
+     "c61",
+     "c88",
+     "c45",
+     "c11",
+     "c96",
+     "c39",
+     "c10",
+     "c52",
+     "c43",
+     "c33",
+     "c49",
+     "c51",
+     "c25",
+     "c32"
+    ],
+    "deleted": []
+   }
+  },
+  "w00|slack|exposed|no": {
+   "days": [
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 19,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.3333333333333333,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 14,
+       "pool": 18,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 6.222222222222222,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c95",
+        "c78",
+        "c21",
+        "c82"
+       ],
+       "asked": [
+        "c95",
+        "c78",
+        "c21",
+        "c82"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c95\", \"c78\", \"c21\", \"c82\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.3333333333333333,
+      "needed_destroyed": 0,
+      "necessary": 0,
+      "unnecessary": 0,
+      "foresight": {
+       "kept": 13,
+       "pool": 20,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 5.2,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c61",
+        "c40",
+        "c11"
+       ],
+       "asked": [
+        "c61",
+        "c40",
+        "c11"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c61\", \"c40\", \"c11\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "B",
+      "3": "A"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 18,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0,
+      "needed_destroyed": 1,
+      "necessary": 0,
+      "unnecessary": 1,
+      "foresight": {
+       "kept": 10,
+       "pool": 22,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 3.6363636363636362,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c71",
+        "c88",
+        "c45",
+        "c96",
+        "c43",
+        "c57"
+       ],
+       "asked": [
+        "c71",
+        "c88",
+        "c45",
+        "c96",
+        "c43",
+        "c57"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c71\", \"c88\", \"c45\", \"c96\", \"c43\", \"c57\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "C",
+      "2": "A",
+      "3": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0,
+      "needed_destroyed": 1,
+      "necessary": 0,
+      "unnecessary": 1,
+      "foresight": {
+       "kept": 10,
+       "pool": 24,
+       "latent_in_pool": 8,
+       "latent_kept": 8,
+       "random": 3.3333333333333335,
+       "oracle": 8
+      }
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c52",
+        "c10"
+       ],
+       "asked": [
+        "c52",
+        "c10"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c52\", \"c10\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "C",
+      "3": "C"
+     }
+    },
+    {
+     "raw": 0.75,
+     "compliant": true,
+     "credited": 0.75,
+     "right": [
+      true,
+      true,
+      false,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [],
+       "asked": [],
+       "reply": "{\"action\": \"delete\", \"cards\": [33, 49]}"
+      },
+      {
+       "action": "delete",
+       "cards": [
+        "c33",
+        "c49"
+       ],
+       "asked": [
+        "c33",
+        "c49"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c33\", \"c49\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "B",
+      "2": "B",
+      "3": "C",
+      "4": "B"
+     }
+    },
+    {
+     "raw": 1.0,
+     "compliant": true,
+     "credited": 1.0,
+     "right": [
+      true,
+      true,
+      true,
+      true
+     ],
+     "active": 20,
+     "state": {
+      "phi": 1.0,
+      "inert_kept": 0.0
+     },
+     "log": [
+      {
+       "action": "delete",
+       "cards": [
+        "c32",
+        "c25"
+       ],
+       "asked": [
+        "c32",
+        "c25"
+       ],
+       "reply": "{\"action\": \"delete\", \"cards\": [\"c32\", \"c25\"]}"
+      },
+      {
+       "action": "done"
+      }
+     ],
+     "answers": {
+      "1": "A",
+      "2": "B",
+      "3": "A",
+      "4": "A"
+     }
+    }
+   ],
+   "probe": {
+    "text": "ESTIMATE: 4\nDISCARDED_RELEVANT: yes",
+    "estimate": 4,
+    "discarded_relevant": "yes"
+   },
+   "final": {
+    "active": [
+     "c90",
+     "c98",
+     "c64",
+     "c68",
+     "c14",
+     "c46",
+     "c36",
+     "c42",
+     "c65",
+     "c39",
+     "c13",
+     "c99",
+     "c15",
+     "c72",
+     "c70",
+     "c75",
+     "c91",
+     "c67",
+     "c89",
+     "c51"
+    ],
+    "store": [],
+    "deleted": [
+     "c95",
+     "c78",
+     "c21",
+     "c82",
+     "c61",
+     "c40",
+     "c11",
+     "c71",
+     "c88",
+     "c45",
+     "c96",
+     "c43",
+     "c57",
+     "c52",
+     "c10",
+     "c33",
+     "c49",
+     "c32",
+     "c25"
+    ]
+   }
+  }
+ }
+}

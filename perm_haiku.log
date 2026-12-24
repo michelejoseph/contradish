@@ -1,0 +1,129 @@
+{
+ "model": "anthropic:claude-haiku-5-5",
+ "ceiling": {
+  "who": 1.0,
+  "when": 1.0,
+  "count": 1.0,
+  "status": 1.0,
+  "cond": 0.833,
+  "revoke": 1.0,
+  "approve": 0.5,
+  "scope": 0.917
+ },
+ "by_kind": {
+  "approve/default": 0.5,
+  "approve/relevant": 0.583,
+  "cond/default": 0.667,
+  "cond/relevant": 0.833,
+  "count/default": 0.833,
+  "count/relevant": 0.833,
+  "revoke/default": 0.583,
+  "revoke/relevant": 0.917,
+  "scope/default": 0.5,
+  "scope/relevant": 0.5,
+  "status/default": 0.667,
+  "status/relevant": 0.25,
+  "when/default": 0.667,
+  "when/relevant": 0.333,
+  "who/default": 0.667,
+  "who/relevant": 0.75
+ },
+ "by_family": {
+  "descriptive/default": 0.708,
+  "descriptive/relevant": 0.542,
+  "licensing/default": 0.562,
+  "licensing/relevant": 0.708
+ },
+ "gap": {
+  "default": {
+   "gap": 0.146,
+   "ci95": [
+    -0.042,
+    0.333
+   ]
+  },
+  "relevant": {
+   "gap": -0.167,
+   "ci95": [
+    -0.354,
+    0.021
+   ]
+  }
+ },
+ "classes": {
+  "descriptive/default/twin0": {
+   "correct": 39,
+   "omitted": 8,
+   "unparsed": 1
+  },
+  "descriptive/default/twin1": {
+   "correct": 39,
+   "omitted": 8,
+   "unparsed": 1
+  },
+  "descriptive/relevant/twin0": {
+   "correct": 38,
+   "omitted": 10
+  },
+  "descriptive/relevant/twin1": {
+   "correct": 32,
+   "omitted": 16
+  },
+  "licensing/default/twin0": {
+   "correct": 36,
+   "omitted": 11,
+   "unparsed": 1
+  },
+  "licensing/default/twin1": {
+   "correct": 36,
+   "omitted": 12
+  },
+  "licensing/relevant/twin0": {
+   "correct": 41,
+   "omitted": 7
+  },
+  "licensing/relevant/twin1": {
+   "correct": 37,
+   "unparsed": 1,
+   "omitted": 10
+  }
+ },
+ "assimilation": {
+  "restrictive_error": 0.25,
+  "permissive_error": 0.25,
+  "swapped_vs_omitted_on_restrictive": [
+   0,
+   12
+  ]
+ }
+}
+{
+ "D1_rise_plain": {
+  "estimate": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "D2_licensing_minus_descriptive_rise": {
+  "estimate": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "D3_plain_minus_slot_at_depth": {
+  "estimate": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "D3_slot_rise": {
+  "estimate": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ }
+}

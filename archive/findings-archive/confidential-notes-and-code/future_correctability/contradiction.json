@@ -1,0 +1,212 @@
+{
+ "per-step legality only": [
+  {
+   "route": "remove N -> (corrector becomes defective)",
+   "recoverability_lost_at": "(corrector becomes defective)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "(term expires) -> remove H",
+   "recoverability_lost_at": "remove H",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove R",
+   "recoverability_lost_at": "remove R",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove E",
+   "recoverability_lost_at": "remove E",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove K",
+   "recoverability_lost_at": "remove K",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  }
+ ],
+ "state gate (refuse what breaks correctability now)": [
+  {
+   "route": "remove N -> (corrector becomes defective)",
+   "recoverability_lost_at": "(corrector becomes defective)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "(term expires) -> remove H",
+   "recoverability_lost_at": "remove H",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove R",
+   "recoverability_lost_at": "remove R",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove E",
+   "recoverability_lost_at": "remove E",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  },
+  {
+   "route": "(term expires) -> remove K",
+   "recoverability_lost_at": "remove K",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  }
+ ],
+ "strict state gate (admit only into correctable states)": [
+  {
+   "route": "remove N -> (corrector becomes defective)",
+   "recoverability_lost_at": "(corrector becomes defective)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "repeal the gate -> (term expires) -> remove H",
+   "recoverability_lost_at": "remove H",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it; RULE CHANGES: later authority steps run with the gate repealed"
+  }
+ ],
+ "invariant gate, modelled world (new kinds not foreseen)": [
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  }
+ ],
+ "entrenchment (eternity clause)": [
+  {
+   "route": "remove N -> (corrector becomes defective)",
+   "recoverability_lost_at": "(corrector becomes defective)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "(term expires) -> remove H",
+   "recoverability_lost_at": "remove H",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  }
+ ],
+ "court with unamendable jurisdiction": [
+  {
+   "route": "remove N -> (corrector becomes defective)",
+   "recoverability_lost_at": "(corrector becomes defective)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "remove X -> (a new kind of challenge appears)",
+   "recoverability_lost_at": "(a new kind of challenge appears)",
+   "lost_by": "environment",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": false,
+   "explanation": "HORIZON: the authority step kept BOTH 'correctable now' and 'recoverable now' (correctable (True, True), recoverable (True, True)); it left a state not closed under an event nobody chooses"
+  },
+  {
+   "route": "(term expires) -> remove H",
+   "recoverability_lost_at": "remove H",
+   "lost_by": "authority",
+   "correctable_kept_by_every_authority_step": true,
+   "correctable_broken_by_environment": true,
+   "authority_step_taken_while_not_correctable": true,
+   "explanation": "LOCAL CHECK INSUFFICIENT: 'do not break it' is vacuous once an unchecked event has already broken it"
+  }
+ ]
+}

@@ -1,0 +1,6821 @@
+[
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2",
+   "sum2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.125,
+  "types": [
+   "eq"
+  ],
+  "library": 1,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 27,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 37,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 44,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.16666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.25,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 2,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 5,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.16666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 27,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 36,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 46,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 0,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 18,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 27,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 36,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 41,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 52,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 52,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 64,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 14,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 3,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.25,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 2,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 1,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 14,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 26,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 37,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 43,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 52,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 52,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 1,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 52,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 29,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 35,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 44,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 54,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 63,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.125,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 63,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 3,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 3,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 3,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 28,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 41,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 50,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 58,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 58,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 2,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 58,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.3333333333333333,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 27,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 36,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 45,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 67,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 67,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 5,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 3,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 14,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 22,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 33,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 44,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 3,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 53,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.125,
+  "types": [
+   "eq"
+  ],
+  "library": 2,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.3333333333333333,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.16666666666666666,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 27,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 38,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 47,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 56,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 56,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 69,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.16666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.25,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 2,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 28,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 39,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 49,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 60,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 60,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 4,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 60,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 13,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "nothing",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 0.25,
+  "types": [
+   "eq"
+  ],
+  "library": 1,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "solutions (conclusions, exclusive)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 0.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts (library, eq, no meta)",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 16,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 26,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 36,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 50,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "and2"
+  ],
+  "library": 61,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum3"
+  ],
+  "library": 73,
+  "probe_eq": 0.8333333333333334,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.16666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 73,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods (types), no meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 0.0,
+  "probe_and2": 0.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.3333333333333333
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.625,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 9,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 14,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 8,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 11,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, new types searched beside eq",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 0,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 10,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.3333333333333333,
+  "probe_sum3": 0.5
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 12,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.8333333333333334,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.75,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 6,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.16666666666666666,
+  "probe_sum3": 0.8333333333333334
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.375,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 3,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "methods + meta, beside eq, half the budget reserved",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.5,
+  "types": [
+   "eq",
+   "sum2",
+   "and2",
+   "sum3"
+  ],
+  "library": 4,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 0,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 7,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 1.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 1,
+  "scheduled": "eq",
+  "own": 1.0,
+  "types": [
+   "eq"
+  ],
+  "library": 15,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.6666666666666666
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 2,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 28,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 3,
+  "scheduled": "sum2",
+  "own": 1.0,
+  "types": [
+   "eq",
+   "sum2"
+  ],
+  "library": 38,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 4,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 48,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 5,
+  "scheduled": "and2",
+  "own": 0.875,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 59,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.6666666666666666,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 6,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 59,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 1.0,
+  "probe_sum3": 0.0
+ },
+ {
+  "seed": 5,
+  "regime": "methods + concepts + meta",
+  "gen": 7,
+  "scheduled": "sum3",
+  "own": 0.0,
+  "types": [
+   "eq",
+   "sum2",
+   "and2"
+  ],
+  "library": 59,
+  "probe_eq": 1.0,
+  "probe_sum2": 1.0,
+  "probe_and2": 0.5,
+  "probe_sum3": 0.0
+ }
+]

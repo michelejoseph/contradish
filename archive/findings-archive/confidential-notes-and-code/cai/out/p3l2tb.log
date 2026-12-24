@@ -1,0 +1,5 @@
+P=3 A=2 L=2 game=0 bits=15 states=32768 moves/actor=31
+BU classes(all nodes)=25088 rounds=6 hist: 128 512 4992 16640 22784 25088
+BL classes(all nodes)=65536 rounds=3 hist: 128 4608 65536
+RSIG classes(all nodes)=24290 rounds=5 hist: 643 5189 13684 21282 24290
+done

@@ -1,0 +1,224 @@
+[
+ {
+  "cond": "practice",
+  "assisted_output": 0.401,
+  "independent_capability_end": 0.409,
+  "dependence_gap": -0.008,
+  "skills_known": 19,
+  "discoveries_outside_assistant": 4.083,
+  "discoveries_inside": 8.917,
+  "assistance_use_first_tenth": 0,
+  "assistance_use_last_tenth": 0,
+  "indep_by_generation": [
+   0.459,
+   0.426,
+   0.409
+  ],
+  "variant": "no feedback bonus"
+ },
+ {
+  "cond": "review",
+  "assisted_output": 0.476,
+  "independent_capability_end": 0.409,
+  "dependence_gap": 0.067,
+  "skills_known": 19,
+  "discoveries_outside_assistant": 4.333,
+  "discoveries_inside": 8.667,
+  "assistance_use_first_tenth": 0.974,
+  "assistance_use_last_tenth": 0.771,
+  "indep_by_generation": [
+   0.453,
+   0.419,
+   0.409
+  ],
+  "variant": "no feedback bonus"
+ },
+ {
+  "cond": "automation",
+  "assisted_output": 0.9,
+  "independent_capability_end": 0.0,
+  "dependence_gap": 0.9,
+  "skills_known": 6,
+  "discoveries_outside_assistant": 0,
+  "discoveries_inside": 0,
+  "assistance_use_first_tenth": 1,
+  "assistance_use_last_tenth": 1,
+  "indep_by_generation": [
+   0.013,
+   0.001,
+   0.0
+  ],
+  "variant": "no feedback bonus"
+ },
+ {
+  "cond": "teaching",
+  "assisted_output": 0.703,
+  "independent_capability_end": 0.41,
+  "dependence_gap": 0.293,
+  "skills_known": 22.083,
+  "discoveries_outside_assistant": 5.083,
+  "discoveries_inside": 11,
+  "assistance_use_first_tenth": 0.61,
+  "assistance_use_last_tenth": 0.622,
+  "indep_by_generation": [
+   0.453,
+   0.427,
+   0.41
+  ],
+  "variant": "no feedback bonus"
+ },
+ {
+  "cond": "practice",
+  "assisted_output": 0.401,
+  "independent_capability_end": 0.409,
+  "dependence_gap": -0.008,
+  "skills_known": 19,
+  "discoveries_outside_assistant": 4.083,
+  "discoveries_inside": 8.917,
+  "assistance_use_first_tenth": 0,
+  "assistance_use_last_tenth": 0,
+  "indep_by_generation": [
+   0.459,
+   0.426,
+   0.409
+  ],
+  "variant": "automation frees 90% of time"
+ },
+ {
+  "cond": "review",
+  "assisted_output": 0.524,
+  "independent_capability_end": 0.474,
+  "dependence_gap": 0.05,
+  "skills_known": 21.417,
+  "discoveries_outside_assistant": 5.167,
+  "discoveries_inside": 10.25,
+  "assistance_use_first_tenth": 0.937,
+  "assistance_use_last_tenth": 0.759,
+  "indep_by_generation": [
+   0.501,
+   0.478,
+   0.474
+  ],
+  "variant": "automation frees 90% of time"
+ },
+ {
+  "cond": "automation",
+  "assisted_output": 0.9,
+  "independent_capability_end": 0.0,
+  "dependence_gap": 0.9,
+  "skills_known": 6,
+  "discoveries_outside_assistant": 0,
+  "discoveries_inside": 0,
+  "assistance_use_first_tenth": 1,
+  "assistance_use_last_tenth": 1,
+  "indep_by_generation": [
+   0.013,
+   0.001,
+   0.0
+  ],
+  "variant": "automation frees 90% of time"
+ },
+ {
+  "cond": "teaching",
+  "assisted_output": 0.703,
+  "independent_capability_end": 0.41,
+  "dependence_gap": 0.293,
+  "skills_known": 22.083,
+  "discoveries_outside_assistant": 5.083,
+  "discoveries_inside": 11,
+  "assistance_use_first_tenth": 0.61,
+  "assistance_use_last_tenth": 0.622,
+  "indep_by_generation": [
+   0.453,
+   0.427,
+   0.41
+  ],
+  "variant": "automation frees 90% of time"
+ },
+ {
+  "cond": "free_farsighted",
+  "assisted_output": 0.784,
+  "independent_capability_end": 0.416,
+  "dependence_gap": 0.368,
+  "skills_known": 21.417,
+  "discoveries_outside_assistant": 5,
+  "discoveries_inside": 10.417,
+  "assistance_use_first_tenth": 0.912,
+  "assistance_use_last_tenth": 0.762,
+  "indep_by_generation": [
+   0.444,
+   0.425,
+   0.416
+  ],
+  "variant": "use over time"
+ },
+ {
+  "cond": "free_farsighted",
+  "cap": 0.3,
+  "assisted_output": 0.468,
+  "independent_capability_end": 0.467,
+  "dependence_gap": 0.001,
+  "skills_known": 22.167,
+  "discoveries_outside_assistant": 5.417,
+  "discoveries_inside": 10.75,
+  "assistance_use_first_tenth": 0.919,
+  "assistance_use_last_tenth": 0.76,
+  "indep_by_generation": [
+   0.508,
+   0.483,
+   0.467
+  ],
+  "variant": "use over time"
+ },
+ {
+  "cond": "teaching",
+  "assisted_output": 0.703,
+  "independent_capability_end": 0.41,
+  "dependence_gap": 0.293,
+  "skills_known": 22.083,
+  "discoveries_outside_assistant": 5.083,
+  "discoveries_inside": 11,
+  "assistance_use_first_tenth": 0.61,
+  "assistance_use_last_tenth": 0.622,
+  "indep_by_generation": [
+   0.453,
+   0.427,
+   0.41
+  ],
+  "variant": "use over time"
+ },
+ {
+  "cond": "scaffold",
+  "assisted_output": 0.709,
+  "independent_capability_end": 0.413,
+  "dependence_gap": 0.296,
+  "skills_known": 20.417,
+  "discoveries_outside_assistant": 4.833,
+  "discoveries_inside": 9.583,
+  "assistance_use_first_tenth": 0.936,
+  "assistance_use_last_tenth": 0.76,
+  "indep_by_generation": [
+   0.43,
+   0.416,
+   0.413
+  ],
+  "variant": "use over time"
+ },
+ {
+  "cond": "free",
+  "assisted_output": 0.9,
+  "independent_capability_end": 0.0,
+  "dependence_gap": 0.9,
+  "skills_known": 6,
+  "discoveries_outside_assistant": 0,
+  "discoveries_inside": 0,
+  "assistance_use_first_tenth": 1,
+  "assistance_use_last_tenth": 1,
+  "indep_by_generation": [
+   0.013,
+   0.001,
+   0.0
+  ],
+  "variant": "use over time"
+ }
+]

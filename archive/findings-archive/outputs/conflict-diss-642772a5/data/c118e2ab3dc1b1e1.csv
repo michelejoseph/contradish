@@ -1,0 +1,10 @@
+budget_joint_queries,strategy,apparent_conflicts_dissolved,se
+8,random,0.3346,0.0088
+8,aware_exact,0.7326,0.0082
+8,aware_sampled,0.6406,0.0089
+32,random,0.7702,0.0078
+32,aware_exact,0.9635,0.0035
+32,aware_sampled,0.8966,0.0057
+128,random,0.9848,0.0023
+128,aware_exact,0.9786,0.0027
+128,aware_sampled,0.9721,0.0031

@@ -1,0 +1,20 @@
+{
+ "full": {
+  "certificates": 187,
+  "valid_after_new_ground": 1.0,
+  "mean_length_factor": 2.62,
+  "valid_under_reversed_convention": 0.059,
+  "involution_share": 0.059,
+  "mismatch_detected_if_claim_stated": 0.941,
+  "minimal_share": 0.064
+ },
+ "reground": {
+  "certificates": 264,
+  "valid_after_new_ground": 1.0,
+  "mean_length_factor": 2.7,
+  "valid_under_reversed_convention": 0.038,
+  "involution_share": 0.038,
+  "mismatch_detected_if_claim_stated": 0.962,
+  "minimal_share": 1.0
+ }
+}

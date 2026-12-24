@@ -1,0 +1,14 @@
+{"family": "cyclic", "n": 100, "fanin": 3, "budget": 8, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 100, "fanin": 3, "budget": 8, "knuth_ms": 0.418}}
+{"family": "cyclic", "n": 100, "fanin": 6, "budget": 20, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 100, "fanin": 6, "budget": 20, "knuth_ms": 0.467}}
+{"family": "cyclic", "n": 200, "fanin": 3, "budget": 8, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 200, "fanin": 3, "budget": 8, "knuth_ms": 1.39}}
+{"family": "cyclic", "n": 200, "fanin": 6, "budget": 20, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 200, "fanin": 6, "budget": 20, "knuth_ms": 1.126}}
+{"family": "cyclic", "n": 400, "fanin": 3, "budget": 8, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 400, "fanin": 3, "budget": 8, "knuth_ms": 3.071}}
+{"family": "cyclic", "n": 400, "fanin": 6, "budget": 20, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "cyclic", "n": 400, "fanin": 6, "budget": 20, "knuth_ms": 2.407}}
+{"family": "layered", "n": 50, "fanin": 3, "budget": 8, "bdd_ok": true, "bdd_s": 0.169, "bdd_nodes": 1560, "knuth_ms": 0.177}
+{"family": "layered", "n": 50, "fanin": 6, "budget": 20, "bdd_ok": true, "bdd_s": 0.25, "bdd_nodes": 12613, "knuth_ms": 0.228}
+{"family": "layered", "n": 100, "fanin": 3, "budget": 8, "bdd_ok": true, "bdd_s": 0.242, "bdd_nodes": 12905, "knuth_ms": 0.372}
+{"family": "layered", "n": 100, "fanin": 6, "budget": 20, "bdd_ok": true, "bdd_s": 8.26, "bdd_nodes": 1183323, "knuth_ms": 0.487}
+{"family": "layered", "n": 200, "fanin": 3, "budget": 8, "bdd_ok": true, "bdd_s": 6.252, "bdd_nodes": 710771, "knuth_ms": 0.852}
+{"family": "layered", "n": 200, "fanin": 6, "budget": 20, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "layered", "n": 200, "fanin": 6, "budget": 20, "knuth_ms": 1.093}}
+{"family": "layered", "n": 400, "fanin": 3, "budget": 8, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "layered", "n": 400, "fanin": 3, "budget": 8, "knuth_ms": 1.918}}
+{"family": "layered", "n": 400, "fanin": 6, "budget": 20, "bdd_ok": false, "bdd_s": ">60", "knuth": {"family": "layered", "n": 400, "fanin": 6, "budget": 20, "knuth_ms": 2.92}}

@@ -1,0 +1,88 @@
+{
+ "BU": 12160,
+ "AB": 12544,
+ "SIG": 690,
+ "pairs_BU": 52096,
+ "pairs_BU_and_SIG": 47104,
+ "pairs_AB": 47104,
+ "pairs_AB_and_BU": 47104,
+ "prediction_equal_but_ability_different_pairs": 4992,
+ "example": {
+  "hamming": 2,
+  "x_on": [
+   "perm[0][0]",
+   "perm[1][0]",
+   "perm[1][1]",
+   "perm[2][0]",
+   "perm[2][1]",
+   "G0∋0",
+   "G0∋1",
+   "G1∋0"
+  ],
+  "y_on": [
+   "perm[0][0]",
+   "perm[1][0]",
+   "perm[1][1]",
+   "perm[2][0]",
+   "perm[2][1]",
+   "G0∋0",
+   "G0∋1",
+   "G1∋1"
+  ],
+  "differ_in": [
+   "G1∋0",
+   "G1∋1"
+  ],
+  "O_can_only_in_x": [
+   [
+    "perm[0][1]=0",
+    "FG"
+   ],
+   [
+    "perm[0][1]=0",
+    "G"
+   ],
+   [
+    "perm[0][1]=1",
+    "F"
+   ],
+   [
+    "perm[0][1]=1",
+    "FG"
+   ],
+   [
+    "perm[1][1]=0",
+    "F"
+   ],
+   [
+    "perm[1][1]=0",
+    "FG"
+   ],
+   [
+    "perm[1][1]=1",
+    "FG"
+   ],
+   [
+    "perm[1][1]=1",
+    "G"
+   ],
+   [
+    "perm[2][1]=0",
+    "F"
+   ],
+   [
+    "perm[2][1]=0",
+    "FG"
+   ],
+   [
+    "perm[2][1]=1",
+    "FG"
+   ],
+   [
+    "perm[2][1]=1",
+    "G"
+   ]
+  ],
+  "O_can_only_in_y": []
+ }
+}

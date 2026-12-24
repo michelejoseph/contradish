@@ -1,0 +1,27 @@
+{
+ "owner act with registered key": {
+  "id": "u1",
+  "counts": true,
+  "failed": null,
+  "austin": null,
+  "why": "every condition holds",
+  "attested_by": "signature",
+  "event": {
+   "id": "u1",
+   "target": "limit",
+   "op": "set",
+   "by": "cfo",
+   "value": 8000,
+   "at": "2026-12-11"
+  }
+ },
+ "owner act with replacement key (old key lost)": {
+  "id": "u2",
+  "counts": false,
+  "failed": "insincere",
+  "austin": "G.1",
+  "why": "the signature does not verify under cfo's key"
+ },
+ "amend to install the new key": "refused: a register's constitution cannot be amended by its operator: who owns a rule changes only ",
+ "verify": []
+}

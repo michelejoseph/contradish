@@ -1,0 +1,136 @@
+[
+ {
+  "pair": [
+   941,
+   956
+  ],
+  "F->G": {
+   "found": false,
+   "nodes": 2760,
+   "ms": 139
+  },
+  "G->F": {
+   "found": false,
+   "nodes": 2760,
+   "ms": 138
+  },
+  "F->rot(G)": {
+   "found": false,
+   "nodes": 24,
+   "ms": 2
+  },
+  "rot(G)->F": {
+   "found": false,
+   "nodes": 2760,
+   "ms": 135
+  }
+ },
+ {
+  "pair": [
+   5605,
+   6120
+  ],
+  "F->G": {
+   "found": false,
+   "nodes": 1656,
+   "ms": 135
+  },
+  "G->F": {
+   "found": false,
+   "nodes": 744,
+   "ms": 136
+  },
+  "F->rot(G)": {
+   "found": false,
+   "nodes": 24,
+   "ms": 0
+  },
+  "rot(G)->F": {
+   "found": false,
+   "nodes": 22008,
+   "ms": 149
+  }
+ },
+ {
+  "pair": [
+   6057,
+   6058
+  ],
+  "F->G": {
+   "found": true,
+   "nodes": 35,
+   "ms": 135,
+   "verify3x3": [
+    true,
+    190
+   ]
+  },
+  "G->F": {
+   "found": false,
+   "nodes": 744,
+   "ms": 135
+  },
+  "F->rot(G)": {
+   "found": false,
+   "nodes": 24,
+   "ms": 0
+  },
+  "rot(G)->F": {
+   "found": false,
+   "nodes": 504,
+   "ms": 136
+  }
+ },
+ {
+  "pair": [
+   6630,
+   7350
+  ],
+  "F->G": {
+   "found": false,
+   "nodes": 1512,
+   "ms": 136
+  },
+  "G->F": {
+   "found": false,
+   "nodes": 1512,
+   "ms": 135
+  },
+  "F->rot(G)": {
+   "found": false,
+   "nodes": 24,
+   "ms": 0
+  },
+  "rot(G)->F": {
+   "found": false,
+   "nodes": 120408,
+   "ms": 251
+  }
+ },
+ {
+  "pair": [
+   15469,
+   15484
+  ],
+  "F->G": {
+   "found": false,
+   "nodes": 6840,
+   "ms": 149
+  },
+  "G->F": {
+   "found": false,
+   "nodes": 744,
+   "ms": 135
+  },
+  "F->rot(G)": {
+   "found": false,
+   "nodes": 6840,
+   "ms": 4
+  },
+  "rot(G)->F": {
+   "found": false,
+   "nodes": 744,
+   "ms": 148
+  }
+ }
+]

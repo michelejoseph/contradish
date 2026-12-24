@@ -1,0 +1,61 @@
+n,challenge_class,classes,min_bits
+1,conclusion only,2,1.0
+1,exclude any one voter; challenger brings nothing,1,0.0
+1,exclude any one voter; challenger brings that voter's signed ballot,2,1.0
+1,exclude any set of voters; challenger brings nothing,2,1.0
+1,exclude any set; challenger brings their signed ballots,2,1.0
+2,conclusion only,2,1.0
+2,exclude any one voter; challenger brings nothing,4,2.0
+2,exclude any one voter; challenger brings that voter's signed ballot,3,1.585
+2,exclude any set of voters; challenger brings nothing,4,2.0
+2,exclude any set; challenger brings their signed ballots,3,1.585
+3,conclusion only,2,1.0
+3,exclude any one voter; challenger brings nothing,5,2.322
+3,exclude any one voter; challenger brings that voter's signed ballot,4,2.0
+3,exclude any set of voters; challenger brings nothing,8,3.0
+3,exclude any set; challenger brings their signed ballots,4,2.0
+4,conclusion only,2,1.0
+4,exclude any one voter; challenger brings nothing,8,3.0
+4,exclude any one voter; challenger brings that voter's signed ballot,5,2.322
+4,exclude any set of voters; challenger brings nothing,16,4.0
+4,exclude any set; challenger brings their signed ballots,5,2.322
+5,conclusion only,2,1.0
+5,exclude any one voter; challenger brings nothing,12,3.585
+5,exclude any one voter; challenger brings that voter's signed ballot,6,2.585
+5,exclude any set of voters; challenger brings nothing,32,5.0
+5,exclude any set; challenger brings their signed ballots,6,2.585
+6,conclusion only,2,1.0
+6,exclude any one voter; challenger brings nothing,22,4.459
+6,exclude any one voter; challenger brings that voter's signed ballot,7,2.807
+6,exclude any set of voters; challenger brings nothing,64,6.0
+6,exclude any set; challenger brings their signed ballots,7,2.807
+7,conclusion only,2,1.0
+7,exclude any one voter; challenger brings nothing,37,5.209
+7,exclude any one voter; challenger brings that voter's signed ballot,8,3.0
+7,exclude any set of voters; challenger brings nothing,128,7.0
+7,exclude any set; challenger brings their signed ballots,8,3.0
+8,conclusion only,2,1.0
+8,exclude any one voter; challenger brings nothing,72,6.17
+8,exclude any one voter; challenger brings that voter's signed ballot,9,3.17
+8,exclude any set of voters; challenger brings nothing,256,8.0
+8,exclude any set; challenger brings their signed ballots,9,3.17
+9,conclusion only,2,1.0
+9,exclude any one voter; challenger brings nothing,128,7.0
+9,exclude any one voter; challenger brings that voter's signed ballot,10,3.322
+9,exclude any set of voters; challenger brings nothing,512,9.0
+9,exclude any set; challenger brings their signed ballots,10,3.322
+10,conclusion only,2,1.0
+10,exclude any one voter; challenger brings nothing,254,7.989
+10,exclude any one voter; challenger brings that voter's signed ballot,11,3.459
+10,exclude any set of voters; challenger brings nothing,1024,10.0
+10,exclude any set; challenger brings their signed ballots,11,3.459
+11,conclusion only,2,1.0
+11,exclude any one voter; challenger brings nothing,464,8.858
+11,exclude any one voter; challenger brings that voter's signed ballot,12,3.585
+11,exclude any set of voters; challenger brings nothing,2048,11.0
+11,exclude any set; challenger brings their signed ballots,12,3.585
+12,conclusion only,2,1.0
+12,exclude any one voter; challenger brings nothing,926,9.855
+12,exclude any one voter; challenger brings that voter's signed ballot,13,3.7
+12,exclude any set of voters; challenger brings nothing,4096,12.0
+12,exclude any set; challenger brings their signed ballots,13,3.7

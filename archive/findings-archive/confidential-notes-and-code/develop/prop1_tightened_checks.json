@@ -1,0 +1,15 @@
+{
+ "partitions": 52,
+ "min_over_compliant_equals_pi_R": {
+  "trials": 600,
+  "violations": 0
+ },
+ "randomized_components": {
+  "kernels": 400,
+  "violations": 0
+ },
+ "chains_and_side_information": {
+  "trials": 300,
+  "violations": 0
+ }
+}

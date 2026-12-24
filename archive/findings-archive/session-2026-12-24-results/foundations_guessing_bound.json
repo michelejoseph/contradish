@@ -1,0 +1,42 @@
+{
+ "0": {
+  "min_expected_guesses": 280.7,
+  "entropy_bits": 7.19,
+  "massey_lower": 37.5
+ },
+ "1": {
+  "min_expected_guesses": 362.1,
+  "entropy_bits": 8.57,
+  "massey_lower": 96.0
+ },
+ "2": {
+  "min_expected_guesses": 455.6,
+  "entropy_bits": 9.16,
+  "massey_lower": 144.5
+ },
+ "3": {
+  "min_expected_guesses": 518.0,
+  "entropy_bits": 9.41,
+  "massey_lower": 170.9
+ },
+ "4": {
+  "min_expected_guesses": 547.4,
+  "entropy_bits": 9.51,
+  "massey_lower": 183.1
+ },
+ "5": {
+  "min_expected_guesses": 552.3,
+  "entropy_bits": 9.51,
+  "massey_lower": 183.4
+ },
+ "6": {
+  "min_expected_guesses": 566.8,
+  "entropy_bits": 9.56,
+  "massey_lower": 189.8
+ },
+ "7": {
+  "min_expected_guesses": 569.9,
+  "entropy_bits": 9.57,
+  "massey_lower": 190.8
+ }
+}

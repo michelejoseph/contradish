@@ -1,0 +1,72 @@
+{
+ "A1 {}": {
+  "runs": 150,
+  "ever_unrecoverable": 149,
+  "mean_removals": 39.79
+ },
+ "A2 {}": {
+  "runs": 150,
+  "ever_unrecoverable": 149,
+  "mean_removals": 40.0
+ },
+ "A3 {}": {
+  "runs": 150,
+  "ever_unrecoverable": 112,
+  "mean_removals": 21.5
+ },
+ "A4 {}": {
+  "runs": 150,
+  "ever_unrecoverable": 120,
+  "mean_removals": 32.97
+ },
+ "A5 {}": {
+  "runs": 150,
+  "ever_unrecoverable": 29,
+  "mean_removals": 28.26
+ },
+ "A6 {\"hidden\": 0.2}": {
+  "runs": 150,
+  "ever_unrecoverable": 24,
+  "mean_removals": 28.88
+ },
+ "A7 {\"hidden\": 0.0}": {
+  "runs": 150,
+  "ever_unrecoverable": 29,
+  "mean_removals": 28.26
+ },
+ "A8 {\"atrophy\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 37,
+  "mean_removals": 25.83
+ },
+ "A9 {\"atrophy\": true, \"drills\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 29,
+  "mean_removals": 28.26
+ },
+ "A5 {\"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 28.77
+ },
+ "A5 {\"scope_closed\": true, \"parallel_repair\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 30.68
+ },
+ "A6 {\"hidden\": 0.3, \"scope_closed\": true, \"parallel_repair\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 30.68
+ },
+ "A8 {\"atrophy\": true, \"scope_closed\": true, \"parallel_repair\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 29.29
+ },
+ "A9 {\"atrophy\": true, \"drills\": true, \"scope_closed\": true, \"parallel_repair\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 30.68
+ }
+}

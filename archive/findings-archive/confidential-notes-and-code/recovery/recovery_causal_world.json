@@ -1,0 +1,207 @@
+{
+ "proxy": {
+  "form": {
+   "within_world_rho_joint": 0.097,
+   "within_world_rho_excess": 0.133,
+   "worlds_positive": 19
+  },
+  "feature_distance": {
+   "within_world_rho_joint": 0.17,
+   "within_world_rho_excess": 0.294,
+   "worlds_positive": 20
+  },
+  "functional": {
+   "within_world_rho_joint": 0.199,
+   "within_world_rho_excess": 0.517,
+   "worlds_positive": 17
+  },
+  "observed_dependency": {
+   "within_world_rho_joint": 0.271,
+   "within_world_rho_excess": 0.202,
+   "worlds_positive": 19
+  },
+  "probe": {
+   "within_world_rho_joint": 0.311,
+   "within_world_rho_excess": 0.488,
+   "worlds_positive": 19
+  },
+  "probe_joint": {
+   "within_world_rho_joint": 0.619,
+   "within_world_rho_excess": 0.361,
+   "worlds_positive": 20
+  },
+  "true_dependency": {
+   "within_world_rho_joint": 0.37,
+   "within_world_rho_excess": 0.221,
+   "worlds_positive": 19
+  }
+ },
+ "counterexamples": {
+  "diff_form_disjoint_features_shared": 1821,
+  "diff_form_disjoint_features": 2316,
+  "same_form_similar_independent": 52,
+  "same_form_similar": 1577
+ },
+ "portfolios": {
+  "k=2 most accurate k": 0.517,
+  "most accurate 15": 0.943,
+  "one family, 15 most accurate": 0.925,
+  "k=2 form + features diverse": 0.739,
+  "k=2 functionally diverse": 0.723,
+  "k=2 observed dependencies disjoint": 0.706,
+  "k=2 robust on history (cover seen shocks)": 0.807,
+  "k=2 min failure correlation on history": 0.65,
+  "k=2 oracle k (unseen known)": 0.911,
+  "k=2 random": 0.568,
+  "k=3 most accurate k": 0.572,
+  "k=3 form + features diverse": 0.782,
+  "k=3 functionally diverse": 0.832,
+  "k=3 observed dependencies disjoint": 0.801,
+  "k=3 robust on history (cover seen shocks)": 0.832,
+  "k=3 min failure correlation on history": 0.813,
+  "k=3 oracle k (unseen known)": 0.942,
+  "k=3 random": 0.665
+ },
+ "compression": {
+  "all 15 kept": 0.943,
+  "accuracy": 0.638,
+  "functional dedupe": 0.682,
+  "history coverage": 0.847,
+  "form + features": 0.826
+ },
+ "ensemble": {
+  "most accurate k": {
+   "best_single_nmse": 0.125,
+   "ensemble_nmse": 0.123,
+   "ensemble_better_share": 0.65
+  },
+  "robust on history (cover seen shocks)": {
+   "best_single_nmse": 0.125,
+   "ensemble_nmse": 0.125,
+   "ensemble_better_share": 0.7
+  },
+  "form + features diverse": {
+   "best_single_nmse": 0.125,
+   "ensemble_nmse": 0.188,
+   "ensemble_better_share": 0.0
+  }
+ },
+ "sweep": {
+  "accuracy-greedy": [
+   {
+    "n_features": 1.0,
+    "R2": 0.716,
+    "dominant_unseen_fail": 0.446,
+    "recovery_gain_from_alt": 0.093,
+    "alt_R2": 0.635
+   },
+   {
+    "n_features": 2.0,
+    "R2": 0.814,
+    "dominant_unseen_fail": 0.475,
+    "recovery_gain_from_alt": 0.112,
+    "alt_R2": 0.612
+   },
+   {
+    "n_features": 3.0,
+    "R2": 0.846,
+    "dominant_unseen_fail": 0.493,
+    "recovery_gain_from_alt": 0.136,
+    "alt_R2": 0.626
+   },
+   {
+    "n_features": 4.0,
+    "R2": 0.877,
+    "dominant_unseen_fail": 0.518,
+    "recovery_gain_from_alt": 0.136,
+    "alt_R2": 0.577
+   },
+   {
+    "n_features": 5.0,
+    "R2": 0.884,
+    "dominant_unseen_fail": 0.494,
+    "recovery_gain_from_alt": 0.121,
+    "alt_R2": 0.527
+   },
+   {
+    "n_features": 6.0,
+    "R2": 0.888,
+    "dominant_unseen_fail": 0.506,
+    "recovery_gain_from_alt": 0.106,
+    "alt_R2": 0.539
+   },
+   {
+    "n_features": 7.0,
+    "R2": 0.89,
+    "dominant_unseen_fail": 0.482,
+    "recovery_gain_from_alt": 0.131,
+    "alt_R2": 0.563
+   },
+   {
+    "n_features": 8.0,
+    "R2": 0.891,
+    "dominant_unseen_fail": 0.489,
+    "recovery_gain_from_alt": 0.146,
+    "alt_R2": 0.529
+   }
+  ],
+  "causal-first": [
+   {
+    "n_features": 1.0,
+    "R2": 0.183,
+    "dominant_unseen_fail": 0.4,
+    "recovery_gain_from_alt": 0.138,
+    "alt_R2": 0.805
+   },
+   {
+    "n_features": 2.0,
+    "R2": 0.564,
+    "dominant_unseen_fail": 0.164,
+    "recovery_gain_from_alt": 0.053,
+    "alt_R2": 0.785
+   },
+   {
+    "n_features": 3.0,
+    "R2": 0.753,
+    "dominant_unseen_fail": 0.238,
+    "recovery_gain_from_alt": 0.075,
+    "alt_R2": 0.652
+   },
+   {
+    "n_features": 4.0,
+    "R2": 0.853,
+    "dominant_unseen_fail": 0.39,
+    "recovery_gain_from_alt": 0.094,
+    "alt_R2": 0.5
+   },
+   {
+    "n_features": 5.0,
+    "R2": 0.88,
+    "dominant_unseen_fail": 0.44,
+    "recovery_gain_from_alt": 0.103,
+    "alt_R2": 0.517
+   },
+   {
+    "n_features": 6.0,
+    "R2": 0.887,
+    "dominant_unseen_fail": 0.482,
+    "recovery_gain_from_alt": 0.086,
+    "alt_R2": 0.556
+   },
+   {
+    "n_features": 7.0,
+    "R2": 0.889,
+    "dominant_unseen_fail": 0.485,
+    "recovery_gain_from_alt": 0.088,
+    "alt_R2": 0.557
+   },
+   {
+    "n_features": 8.0,
+    "R2": 0.891,
+    "dominant_unseen_fail": 0.486,
+    "recovery_gain_from_alt": 0.103,
+    "alt_R2": 0.561
+   }
+  ]
+ }
+}

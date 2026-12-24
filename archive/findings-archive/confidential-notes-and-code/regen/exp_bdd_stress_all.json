@@ -1,0 +1,194 @@
+{
+ "random n=50 fanin=3 budget=8": [
+  true,
+  0.143,
+  573,
+  0.17
+ ],
+ "random n=50 fanin=6 budget=20": [
+  true,
+  0.731,
+  115656,
+  0.232
+ ],
+ "random n=100 fanin=3 budget=8": [
+  true,
+  0.243,
+  1543,
+  0.364
+ ],
+ "random n=100 fanin=6 budget=20": [
+  true,
+  46.494,
+  6226333,
+  0.482
+ ],
+ "random n=200 fanin=3 budget=8": [
+  true,
+  20.881,
+  4977,
+  1.299
+ ],
+ "random n=200 fanin=6 budget=20": [
+  false,
+  74.722,
+  null,
+  1.01
+ ],
+ "random n=400 fanin=3 budget=8": [
+  true,
+  0.285,
+  12538,
+  1.569
+ ],
+ "random n=400 fanin=6 budget=20": [
+  false,
+  70.461,
+  null,
+  3.476
+ ],
+ "hub n=50 fanin=3 budget=8": [
+  true,
+  0.05,
+  2032,
+  0.425
+ ],
+ "hub n=50 fanin=6 budget=20": [
+  true,
+  1.516,
+  178056,
+  0.277
+ ],
+ "hub n=100 fanin=3 budget=8": [
+  true,
+  0.728,
+  9334,
+  0.819
+ ],
+ "hub n=100 fanin=6 budget=20": [
+  false,
+  84.29,
+  null,
+  0.634
+ ],
+ "hub n=200 fanin=3 budget=8": [
+  true,
+  0.973,
+  169779,
+  0.859
+ ],
+ "hub n=200 fanin=6 budget=20": [
+  false,
+  83.855,
+  null,
+  1.114
+ ],
+ "hub n=400 fanin=3 budget=8": [
+  false,
+  72.216,
+  null,
+  1.869
+ ],
+ "hub n=400 fanin=6 budget=20": [
+  false,
+  76.212,
+  null,
+  2.495
+ ],
+ "cyclic n=50 fanin=3 budget=8": [
+  true,
+  0.488,
+  30823,
+  0.23
+ ],
+ "cyclic n=50 fanin=6 budget=20": [
+  true,
+  49.086,
+  5430583,
+  0.309
+ ],
+ "cyclic n=100 fanin=3 budget=8": [
+  false,
+  ">60",
+  null,
+  0.418
+ ],
+ "cyclic n=100 fanin=6 budget=20": [
+  false,
+  ">60",
+  null,
+  0.467
+ ],
+ "cyclic n=200 fanin=3 budget=8": [
+  false,
+  ">60",
+  null,
+  1.39
+ ],
+ "cyclic n=200 fanin=6 budget=20": [
+  false,
+  ">60",
+  null,
+  1.126
+ ],
+ "cyclic n=400 fanin=3 budget=8": [
+  false,
+  ">60",
+  null,
+  3.071
+ ],
+ "cyclic n=400 fanin=6 budget=20": [
+  false,
+  ">60",
+  null,
+  2.407
+ ],
+ "layered n=50 fanin=3 budget=8": [
+  true,
+  0.169,
+  1560,
+  0.177
+ ],
+ "layered n=50 fanin=6 budget=20": [
+  true,
+  0.25,
+  12613,
+  0.228
+ ],
+ "layered n=100 fanin=3 budget=8": [
+  true,
+  0.242,
+  12905,
+  0.372
+ ],
+ "layered n=100 fanin=6 budget=20": [
+  true,
+  8.26,
+  1183323,
+  0.487
+ ],
+ "layered n=200 fanin=3 budget=8": [
+  true,
+  6.252,
+  710771,
+  0.852
+ ],
+ "layered n=200 fanin=6 budget=20": [
+  false,
+  ">60",
+  null,
+  1.093
+ ],
+ "layered n=400 fanin=3 budget=8": [
+  false,
+  ">60",
+  null,
+  1.918
+ ],
+ "layered n=400 fanin=6 budget=20": [
+  false,
+  ">60",
+  null,
+  2.92
+ ]
+}

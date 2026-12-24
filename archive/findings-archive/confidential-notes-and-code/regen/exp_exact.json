@@ -1,0 +1,24 @@
+{
+ "instances": 160,
+ "states": 40016,
+ "disagree": 0,
+ "k1_equals_kn": 160,
+ "by_family": {
+  "random": [
+   40,
+   0
+  ],
+  "layered": [
+   40,
+   0
+  ],
+  "cyclic": [
+   40,
+   0
+  ],
+  "hub": [
+   40,
+   0
+  ]
+ }
+}

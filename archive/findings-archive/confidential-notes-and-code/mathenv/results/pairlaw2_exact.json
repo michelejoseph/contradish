@@ -1,0 +1,121 @@
+[
+ {
+  "pair": [
+   15866,
+   16238
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 0.8,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 0.6,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   16190,
+   34303
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 0.5,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 0.3,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   2559,
+   7611
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 2.8,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 10.5,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   4095,
+   16287
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 0.5,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 0.1,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   5886,
+   6125
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 7.0,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 143.8,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   8184,
+   16174
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 1.1,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 0.8,
+  "control_drop_window_rejected": true
+ },
+ {
+  "pair": [
+   8186,
+   16190
+  ],
+  "height1_all_widths": true,
+  "width1_all_heights": true,
+  "height2_all_widths": true,
+  "width2_all_heights": true,
+  "height3_all_widths": true,
+  "width3_all_heights": true,
+  "s": 0.4,
+  "height4_all_widths": true,
+  "width4_all_heights": true,
+  "s4": 0.3,
+  "control_drop_window_rejected": true
+ }
+]

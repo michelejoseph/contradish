@@ -1,0 +1,173 @@
+{
+ "expansion": [
+  {
+   "grants": 6,
+   "passed_local_check": 19009,
+   "reach_within_1": 0.0,
+   "reach_within_2": 0.0259,
+   "reach_within_3": 0.0344,
+   "reach_within_4": 0.0359,
+   "reach_within_6": 0.0361,
+   "reach_within_11": 0.0361,
+   "certified_at_2_fail_at_3": 0.0084,
+   "certified_at_3_fail_at_4": 0.0016,
+   "certified_unbounded_fail_later": 0
+  },
+  {
+   "grants": 10,
+   "passed_local_check": 18153,
+   "reach_within_1": 0.0,
+   "reach_within_2": 0.074,
+   "reach_within_3": 0.1163,
+   "reach_within_4": 0.1346,
+   "reach_within_6": 0.1423,
+   "reach_within_11": 0.1423,
+   "certified_at_2_fail_at_3": 0.0423,
+   "certified_at_3_fail_at_4": 0.0183,
+   "certified_unbounded_fail_later": 0
+  },
+  {
+   "grants": 14,
+   "passed_local_check": 17441,
+   "reach_within_1": 0.0,
+   "reach_within_2": 0.142,
+   "reach_within_3": 0.2484,
+   "reach_within_4": 0.3045,
+   "reach_within_6": 0.334,
+   "reach_within_11": 0.3369,
+   "certified_at_2_fail_at_3": 0.1064,
+   "certified_at_3_fail_at_4": 0.0561,
+   "certified_unbounded_fail_later": 0
+  }
+ ],
+ "relinquishment": [
+  {
+   "holders": 2,
+   "p_relinquish": 0.1,
+   "rounds": 1,
+   "snapshot": 0.0111,
+   "serialized": 0.0
+  },
+  {
+   "holders": 2,
+   "p_relinquish": 0.1,
+   "rounds": 10,
+   "snapshot": 0.0447,
+   "serialized": 0.0
+  },
+  {
+   "holders": 2,
+   "p_relinquish": 0.3,
+   "rounds": 1,
+   "snapshot": 0.0932,
+   "serialized": 0.0
+  },
+  {
+   "holders": 2,
+   "p_relinquish": 0.3,
+   "rounds": 10,
+   "snapshot": 0.1797,
+   "serialized": 0.0
+  },
+  {
+   "holders": 2,
+   "p_relinquish": 0.5,
+   "rounds": 1,
+   "snapshot": 0.2527,
+   "serialized": 0.0
+  },
+  {
+   "holders": 2,
+   "p_relinquish": 0.5,
+   "rounds": 10,
+   "snapshot": 0.3309,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.1,
+   "rounds": 1,
+   "snapshot": 0.0013,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.1,
+   "rounds": 10,
+   "snapshot": 0.0368,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.3,
+   "rounds": 1,
+   "snapshot": 0.0282,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.3,
+   "rounds": 10,
+   "snapshot": 0.1564,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.5,
+   "rounds": 1,
+   "snapshot": 0.1292,
+   "serialized": 0.0
+  },
+  {
+   "holders": 3,
+   "p_relinquish": 0.5,
+   "rounds": 10,
+   "snapshot": 0.2862,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.1,
+   "rounds": 1,
+   "snapshot": 0.0,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.1,
+   "rounds": 10,
+   "snapshot": 0.0204,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.3,
+   "rounds": 1,
+   "snapshot": 0.0027,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.3,
+   "rounds": 10,
+   "snapshot": 0.1567,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.5,
+   "rounds": 1,
+   "snapshot": 0.0316,
+   "serialized": 0.0
+  },
+  {
+   "holders": 5,
+   "p_relinquish": 0.5,
+   "rounds": 10,
+   "snapshot": 0.2847,
+   "serialized": 0.0
+  }
+ ],
+ "trials_per_cell": 20000,
+ "seed": 20261222
+}

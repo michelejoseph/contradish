@@ -1,0 +1,196 @@
+{
+ "sequences": 402233,
+ "violations": {
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": 299821,
+   "P1": 92560,
+   "P2": 81057,
+   "P4": 108160,
+   "P3": 58128
+  },
+  "contradish after fixes (rotate, amend; ratification in memory only)": {
+   "P5": 146163,
+   "P1": 92560,
+   "P2": 81057,
+   "P4": 108160,
+   "P3": 19732
+  },
+  "contradish after fixes, crediting ratification": {
+   "P5": 132038,
+   "P1": 92560,
+   "P2": 81057,
+   "P4": 108160,
+   "P3": 1432
+  },
+  "contradish after fixes plus vocabulary mapping and replica (not built)": {}
+ },
+ "shortest_counterexample": {
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": [
+    "GOV"
+   ],
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "contradish after fixes (rotate, amend; ratification in memory only)": {
+   "P5": [
+    "VOC"
+   ],
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "contradish after fixes, crediting ratification": {
+   "P5": [
+    "VOC"
+   ],
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "LOSS",
+    "RAT"
+   ]
+  },
+  "contradish after fixes plus vocabulary mapping and replica (not built)": {}
+ },
+ "separation": {
+  "P5": {
+   "conventional only": 299821
+  },
+  "P1": {
+   "conventional only": 92560
+  },
+  "P2": {
+   "conventional only": 81057
+  },
+  "P4": {
+   "conventional only": 108160
+  },
+  "P3": {
+   "conventional only": 58128
+  }
+ },
+ "seconds": 15.6,
+ "vectors": {
+  "conventional composition": {
+   "log": "all",
+   "signed": true,
+   "keyhist": true,
+   "rotate": true,
+   "amend": true,
+   "vocab": "map",
+   "ratify": true,
+   "bitemporal": true,
+   "standing": true,
+   "compaction": "snapshot",
+   "witness": true,
+   "replica": true,
+   "refine": true,
+   "anchor": true
+  },
+  "contradish (register, gate, seal, memory with history)": {
+   "log": "all",
+   "signed": true,
+   "keyhist": true,
+   "rotate": false,
+   "amend": false,
+   "vocab": "none",
+   "ratify": false,
+   "bitemporal": true,
+   "standing": true,
+   "compaction": "snapshot",
+   "witness": true,
+   "replica": false,
+   "refine": true,
+   "anchor": true
+  },
+  "contradish after fixes (rotate, amend; ratification in memory only)": {
+   "log": "all",
+   "signed": true,
+   "keyhist": true,
+   "rotate": true,
+   "amend": true,
+   "vocab": "none",
+   "ratify": false,
+   "bitemporal": true,
+   "standing": true,
+   "compaction": "snapshot",
+   "witness": true,
+   "replica": false,
+   "refine": true,
+   "anchor": true
+  },
+  "contradish after fixes, crediting ratification": {
+   "log": "all",
+   "signed": true,
+   "keyhist": true,
+   "rotate": true,
+   "amend": true,
+   "vocab": "none",
+   "ratify": true,
+   "bitemporal": true,
+   "standing": true,
+   "compaction": "snapshot",
+   "witness": true,
+   "replica": false,
+   "refine": true,
+   "anchor": true
+  },
+  "contradish after fixes plus vocabulary mapping and replica (not built)": {
+   "log": "all",
+   "signed": true,
+   "keyhist": true,
+   "rotate": true,
+   "amend": true,
+   "vocab": "map",
+   "ratify": true,
+   "bitemporal": true,
+   "standing": true,
+   "compaction": "snapshot",
+   "witness": true,
+   "replica": true,
+   "refine": true,
+   "anchor": true
+  }
+ }
+}

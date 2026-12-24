@@ -1,0 +1,24 @@
+{
+ "full": {
+  "archive": 60.625,
+  "y_foundations": 29.125,
+  "dict_build": 94442.875,
+  "direct_total": 213689.125,
+  "direct_unreachable": 1.875,
+  "translated_share": 0.995,
+  "translate_total": 99305.25,
+  "adopt_total": 27325.0,
+  "dict_symbols_still_grounded": 1.0
+ },
+ "compress": {
+  "archive": 60.625,
+  "y_foundations": 29.125,
+  "dict_build": 94442.875,
+  "direct_total": 213689.125,
+  "direct_unreachable": 1.875,
+  "translated_share": 0.995,
+  "translate_total": 99305.25,
+  "adopt_total": 27325.0,
+  "dict_symbols_still_grounded": 0.233
+ }
+}
