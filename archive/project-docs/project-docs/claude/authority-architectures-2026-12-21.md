@@ -1,0 +1,26 @@
+# Two architectures for protecting authority through transformation (2026-12-21)
+
+Repo: docs/AUTHORITY_ARCHITECTURES.md (authcert branch, commit df4e3c8). authcert frozen and on hold; instrument and amendment hashes unchanged.
+
+## Distinction
+- V, verify the narrative: guarantee = detection (to the detector's sensitivity); every reader of the text benefits; misses are silent; cost per transformation.
+- S, separate authority from narrative (record + gate): guarantee = enforcement at the decision point; needs complete mediation and a correct translation into the record; does not detect narrative errors, which can still mislead people or actions outside the gate.
+- Neither implies the other; both can be combined.
+
+## Correction (Michele's direction)
+Repeated reading is not universally irreducible and nondeterminism does not prevent composition. It depends on what a rewrite hands over. Conditions: C1 structured transformations (typed fields, copy/drop-logged/narrow only, syntactic check); C2 certificate-carrying rewrites (cited spans per protected entry; deterministic if claims verbatim/structural); C3 composition (checked against previous checked state, transitive property, sound checks; judged steps accumulate error up to k*e); C4 incremental (hash-pinned spans); C5 reading remains only for uncertified free text or interpretive properties. The cost accounting doc was corrected.
+
+## Critical boundary
+Translation of natural-language intent into protected state must preserve ambiguity (open entries, gate asks), provenance (verbatim, speaker, channel, time; inference never recorded as consent), legitimate authority (no standing = request, not grant), correctability (amend/revoke by entitled parties, append-only, read-back). authcert's frozen record format cannot represent ambiguity: known gap, not changed.
+
+## Objective: confirmed mechanisms into structural protections (sections 5-7, commit 2e4cf39)
+Future objective only. Convert independently confirmed mechanisms into structural protections where formalization is sound in the protective direction (accepts only when the property holds; incompleteness costs questions, never authority), decides only within its premises, preserves ambiguity/provenance/standing/correctability, frozen, audited, demotable. Measure: structural share rises while escapes on sealed evaluation stay at zero and the four properties hold; questions to people as the price.
+
+Corrected (f93f334): incompleteness is not free. Over-refusal and over-clarification undermine effective human authority (failure in the opposite direction). Condition 6 added: preserve legitimate action availability (authorized actions stay available at no greater burden; no legitimate future option closed off). Goal: increasingly precise, not increasingly restrictive, protection. Measures (preset limits, absolute rates with intervals): unauthorized escapes, incorrect refusals, unnecessary clarification, verification cost, effective human control, preservation of legitimate future possibilities; trading escapes for refusals moves the failure, it does not meet the objective. Observed zero (bounds the rate, about 3/n at 95%) is distinct from formally established impossibility (proof or sound-by-construction check with stated premises); every claim says which.
+
+Epistemic vs institutional resolution: confidence about meaning is a belief; authorization is a fact constituted by an act of someone with standing. Structural protections may encode readings only as proposals (gate asks) unless interpretation of a stated class was delegated by an institutional act (itself recorded, revocable). nonsub is consistent: models believed approval likely yet asked, acting only where a rule allowed.
+
+Strongest precedents found (abstracts only): AutoCedar (arXiv 2607.03656: reviewable intent atoms, human intent review before policy, verifier) and autoformalization of agent instructions into Cedar (arXiv 2606.26649) are the closest; nl2spec (CAV 2023) and ambiguity-aware NL-to-STL keep/resolve ambiguity of meaning; Belnap-logic policies and XACML give "undefined/conflict" as authorization values; UCON obligations; Catala; Liquid types; seL4; Simplex runtime assurance (same shape: complex judgment + simple verified core + fallback, here a person's decision). Possibly specific, not claimed: piecemeal conversational intent from several people with different standing; ambiguity of who may resolve carried as state; accuracy-never-authorizes as an architectural rule; conversion governed by confirmation and demotion.
+
+## Prior art (DOIs checked, not read in full)
+Reference monitor (Anderson 1972; Saltzer & Schroeder 1975), capabilities (Dennis & Van Horn 1966; CaMeL for agents), policy-as-code (OPA; Cedar 2024), proof-carrying code (Necula 1997), translation validation (Pnueli, Siegel, Singerman 1998), certifying algorithms (McConnell et al. 2011), autonomic computing (Kephart & Chess 2003). Enforcement by separation, attenuation, analyzable policy and per-run checking are all established. Possibly specific, to be searched before any claim: protected state originating in conversational consent, model-performed translation that must carry ambiguity/provenance/standing, protection against the agent's own compression.

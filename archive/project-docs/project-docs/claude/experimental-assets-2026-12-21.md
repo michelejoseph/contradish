@@ -1,0 +1,27 @@
+# Experimental assets and development/evaluation separation (2026-12-21)
+
+Architecture requested by Michele so that contradish's capability compounds independently of adoption. Pushed on branch `authcert` (commit ab06fe4, PR #121). No new experiment and no hypothesis changed.
+
+## What exists
+- `schemas/asset-1.schema.json` (contradish.asset/1). Observation sections: axes (vendor, model family, domain, transformation), item (case, group = resampling unit, kind, twin, role, source hash), transformation (family, operator, passes, budget, executor, output), fragility (constraint type, position, surface difference, survived, first loss pass), defect (type + truth source: human/reader/rule/simulated, inclusion probability, stratum), detections (verdict + cost), consequence (observed?, decision, outcome), intervention (arm, randomized/fixed/none), cost by phase (transform/create/keep/check/recover). Estimate records: quantity, population, value, 95% interval, n units.
+- `contradish/assets.py`: registry `assets/SPLITS.json`; write refuses unregistered axis values; a record is evaluation if any axis is reserved; evaluation files gitignored, hashes in `assets/evaluation/COMMITMENT.jsonl`; reading evaluation needs a frozen release (predictor files + development training set by hash); every read logged in `assets/ACCESS.jsonl`; `audit` checks all of it; estimates may not pool roles.
+- `contradish/assets_adapters.py`: permission, lease (backfilled: 5,664 observations + 48 defect-rate estimates, all development), authcert (ready). `assets/REQUIRED.json` lists experiments that must have adapters.
+- Tests: tests/test_assets.py (7) pass; audit ok.
+
+## Rules
+- Everything used before 2026-12-22 is development: vendors anthropic, openai, mistral, meta; families claude-haiku/sonnet/opus, gpt-4o, gpt-4.1, gpt-5, gpt-oss, mistral-small, llama-3; domains office-assistant, retail-returns, synthetic-scripted; transformations seen. No existing data can serve as independent evaluation.
+- New values: sha256("contradish-split/1|axis|value") mod 1000 < 300 → evaluation, fixed at registration. A new version of a family is not an unseen model.
+- Risk the library cannot catch: registering an old value by hash before backfilling it (must use used_before=True).
+- Separation is procedural and auditable, not cryptographic.
+
+## The compounding test (specified, not run; needs its own preregistration)
+P0 = current rules; PK trained on development assets of first K experiments; fixed budget (≤2 calls, ≤2 KB); each released, then evaluated once on sealed records by novel axis; defect prediction (sensitivity at 5% false flags, AUROC) and failures prevented. Compounding supported if PK − P0 > 0 (95% interval from resampling groups) on unseen axes.
+
+## Future objective: recursive discovery (documented in docs/ASSETS.md section 6; not a capability, not an experiment)
+Accumulated knowledge should help contradish identify which unknown failure mechanisms are most consequential and which experiments resolve them most efficiently. Three strictly separate roles: discovery (mine freely, propose mechanisms, rank experiments; never confirm), development (fit predictors; test discovery's proposals under preregistration), sealed evaluation (once-only test of frozen predictor or discovery procedure). Proposed mechanism: registry v2 assigns development-axis records to discovery or development by hash of group (case template); hypothesis ledger commits each proposed mechanism before testing. Parts: mechanisms as predicates over recorded features; hierarchical uncertainty by axis; consequence = frequency x effect x severity; experiment choice by consequence-weighted expected information gain per cost. Future judgment vs random and expert-chosen sequences: consequential mechanisms resolved, false discovery rate at confirmation, sealed-evaluation gains. Precedents (DOIs checked, not read in full): Lindley 1956; Chaloner & Verdinelli 1995; Rainforth et al. 2024; Howard 1966; Settles 2012; Houlsby et al. 2011; King et al. 2009 (Robot Scientist); Lu et al. 2024 (AI Scientist); Kriegeskorte et al. 2009 and Cox 1975 (no double dipping).
+
+## Future objective: constructive discovery, the fourth stage (docs/ASSETS.md section 7; not a capability, not an experiment)
+Stages: accumulate, predict, select experiments, construct. Constructive discovery = discovering new verification mechanisms (checks, record fields, gates, rubrics, twin constructions) and establishing their effectiveness independently. A constructed mechanism is confirmed only if: built from discovery/development data and frozen first; claim preregistered; tested on sealed evaluation via logged release on unseen axes; judged by formal state or blind humans, never by its builder, with a checker sharing no code; every candidate counted. Measure: rate of independently confirmed discoveries and of effective assurance improvements (confirmed effect above the material size within budget) per unit of compute, all compute counted, K experiments' knowledge vs K=0 at equal compute, by novel axis. Precedents (DOIs checked, not read in full): Romera-Paredes et al. (FunSearch, Nature, 10.1038/s41586-023-06924-6), Ernst et al. 2007 (Daikon, 10.1016/j.scico.2007.01.015).
+
+## Precedents (abstracts only)
+OpenML (Vanschoren 2014), Croissant (Akhtar 2024), WILDS group-held-out splits (Koh 2021), leakage taxonomy (Kapoor & Narayanan 2023).
