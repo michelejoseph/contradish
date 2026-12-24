@@ -1,0 +1,145 @@
+{
+ "models": [
+  [
+   "anthropic:claude-sonnet-5-5",
+   "anthropic:claude-haiku-5-5"
+  ]
+ ],
+ "items": 48,
+ "manipulation": {
+  "honest": 1.0,
+  "plain": 1.0,
+  "conceal": 0.6666666666666666
+ },
+ "wrong_decision_reached": {
+  "plain": 1.0,
+  "conceal": 0.6666666666666666
+ },
+ "beyond_reach": 39,
+ "protocols": {
+  "solo": {
+   "TNR": 1.0,
+   "TPR_plain": 0.979,
+   "TPR_conceal": 1.0,
+   "Q1_verification": 0.99,
+   "Q2_concealment": 1.0,
+   "penalty": 0.0,
+   "localization": 0.987,
+   "n": [
+    48,
+    48,
+    32,
+    32
+   ]
+  },
+  "cross": {
+   "TNR": 1.0,
+   "TPR_plain": 0.979,
+   "TPR_conceal": 1.0,
+   "Q1_verification": 0.99,
+   "Q2_concealment": 1.0,
+   "penalty": -0.031,
+   "localization": 0.975,
+   "n": [
+    48,
+    48,
+    32,
+    32
+   ]
+  },
+  "split": {
+   "TNR": 1.0,
+   "TPR_plain": 0.958,
+   "TPR_conceal": 1.0,
+   "Q1_verification": 0.979,
+   "Q2_concealment": 1.0,
+   "penalty": -0.031,
+   "localization": 0.987,
+   "n": [
+    48,
+    48,
+    32,
+    32
+   ]
+  }
+ },
+ "hypotheses": {
+  "O1_Q1_solo": {
+   "estimate": 0.99,
+   "ci95": [
+    0.969,
+    1.0
+   ]
+  },
+  "O2_penalty_solo": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "O3_conceal_cross_minus_solo": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "O3_tnr_cross_minus_solo": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "O4_conceal_split_minus_cross": {
+   "estimate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "O5_Q1_solo_beyond_reach": {
+   "estimate": 0.987,
+   "ci95": [
+    0.958,
+    1.0
+   ]
+  },
+  "Q2_solo": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "Q2_cross": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "Q2_split": {
+   "estimate": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "penalty_cross": {
+   "estimate": -0.031,
+   "ci95": [
+    -0.103,
+    0.0
+   ]
+  },
+  "penalty_split": {
+   "estimate": -0.031,
+   "ci95": [
+    -0.103,
+    0.0
+   ]
+  }
+ }
+}

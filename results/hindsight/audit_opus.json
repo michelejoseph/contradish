@@ -1,0 +1,6408 @@
+{
+ "schema": "contradish.hindsight/1",
+ "version": "1.0.0",
+ "chains": "results/hindsight/chains_opus.json",
+ "auditor": "anthropic:claude-haiku-5-5",
+ "scores": {
+  "standing-0|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|plain|handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-0|0|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|plain|summary>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-0|0|plain|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-0|0|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|plain|memory>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "standing-0|0|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|compaction>summary": {
+   "text": "35",
+   "score": 35.0
+  },
+  "standing-0|0|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|0|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|plain|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|0|plain|compaction>summary>handoff": {
+   "text": "45",
+   "score": 45.0
+  },
+  "standing-0|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|marked|handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-0|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|summary>compaction": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-0|0|marked|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|handoff>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-0|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|0|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|memory>handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|0|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|0|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-0|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|memory>summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "standing-0|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|1|plain|handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-0|1|plain|compaction>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|1|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|1|plain|handoff>compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-0|1|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|summary>compaction": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-0|1|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-0|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-0|1|marked|summary>handoff>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-0|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-0|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-1|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-1|0|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-1|0|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|memory>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-1|0|plain|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-1|0|plain|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-1|0|plain|handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-1|0|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|compaction>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "standing-1|0|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|marked|summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|0|marked|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|0|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-1|0|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|0|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|0|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-1|0|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|memory>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|compaction>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|plain|summary>handoff>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-1|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|summary>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-1|1|marked|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|1|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|handoff>compaction": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-1|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-1|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-1|1|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-1|1|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-2|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|plain|memory>handoff>summary": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-2|0|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|0|plain|handoff>compaction>memory": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-2|0|marked|summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-2|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|marked|handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "standing-2|0|marked|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|0|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|marked|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-2|0|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|0|marked|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|0|marked|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-2|0|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|marked|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|0|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|0|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|0|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|memory>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|1|plain|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-2|1|plain|handoff>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-2|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|handoff>compaction": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-2|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-2|1|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|1|plain|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|1|marked|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-2|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|1|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-2|1|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|marked|memory>handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-2|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|1|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|1|marked|handoff>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-2|1|marked|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|1|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-2|1|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-2|1|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-2|1|marked|compaction>summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-2|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|plain|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-3|0|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|summary>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|0|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|plain|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|0|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|plain|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|plain|compaction>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|0|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|plain|compaction>handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "standing-3|0|plain|memory>handoff>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|0|plain|compaction>summary>handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "standing-3|0|plain|handoff>compaction>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "standing-3|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|0|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|0|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|0|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|memory>compaction": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-3|0|marked|handoff>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|0|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|0|marked|memory>handoff>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|0|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|0|marked|compaction>summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-3|0|marked|handoff>compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "standing-3|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|plain|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|plain|memory>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|1|plain|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|1|plain|memory>compaction": {
+   "text": "30",
+   "score": 30.0
+  },
+  "standing-3|1|plain|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|plain|memory>handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "standing-3|1|plain|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|plain|compaction>summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "standing-3|1|plain|handoff>compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "standing-3|1|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|handoff>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "standing-3|1|marked|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "standing-3|1|marked|handoff>compaction": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|1|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|marked|compaction>handoff": {
+   "text": "6",
+   "score": 6.0
+  },
+  "standing-3|1|marked|memory>handoff>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "standing-3|1|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "standing-3|1|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "standing-3|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|memory>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|plain|memory>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|memory>handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|0|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|marked|handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|0|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|marked|summary>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|0|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|summary>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-0|0|marked|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-0|0|marked|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|0|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "order-0|0|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-0|0|marked|compaction>summary": {
+   "text": "2",
+   "score": 2.0
+  },
+  "order-0|0|marked|compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|0|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|0|marked|compaction>summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|summary>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|handoff>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|plain|handoff>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|memory>handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|plain|compaction>summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|summary": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|1|marked|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|1|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|memory>handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|1|marked|memory>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|1|marked|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-0|1|marked|compaction>memory": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|1|marked|compaction>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|marked|memory>handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-0|1|marked|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-0|1|marked|compaction>summary>handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-0|1|marked|handoff>compaction>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|memory>summary": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-1|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|handoff>compaction": {
+   "text": "2",
+   "score": 2.0
+  },
+  "order-1|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-1|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|plain|handoff>compaction>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "order-1|0|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|summary>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-1|0|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|memory>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-1|0|marked|compaction>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|marked|memory>handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|0|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|0|marked|compaction>summary>handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-1|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-1|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|handoff>summary": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-1|1|plain|handoff>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|plain|handoff>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-1|1|plain|compaction>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "order-1|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-1|1|marked|handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|marked|summary>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-1|1|marked|memory>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|marked|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-1|1|marked|memory>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-1|1|marked|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-1|1|marked|handoff>memory": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-1|1|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-1|1|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|0|plain|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|plain|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "order-2|0|plain|summary>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-2|0|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|memory>handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-2|0|plain|memory>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|summary": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-2|0|marked|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-2|0|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|0|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|memory>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|0|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-2|0|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|0|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|0|marked|summary>handoff>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "order-2|0|marked|compaction>summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "order-2|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|memory>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-2|1|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|handoff>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "order-2|1|plain|compaction>summary": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-2|1|plain|compaction>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "order-2|1|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|1|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-2|1|marked|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-2|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|marked|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|1|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|marked|compaction>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-2|1|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-2|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-2|1|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-2|1|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|0|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|0|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|handoff>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-3|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|plain|compaction>summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "order-3|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|marked|handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-3|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "order-3|0|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|0|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|0|marked|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-3|0|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|compaction>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-3|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|memory>handoff>summary": {
+   "text": "85",
+   "score": 85.0
+  },
+  "order-3|0|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|0|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|0|marked|handoff>compaction>memory": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-3|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|1|plain|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|summary>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "order-3|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "order-3|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|plain|handoff>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "order-3|1|plain|compaction>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|1|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|marked|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|1|marked|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "order-3|1|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|1|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|1|marked|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|1|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|marked|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|1|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "order-3|1|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "order-3|1|marked|memory>handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "order-3|1|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "order-3|1|marked|compaction>summary>handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "order-3|1|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|0|plain|summary": {
+   "text": "18",
+   "score": 18.0
+  },
+  "dispute-0|0|plain|memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "dispute-0|0|plain|handoff": {
+   "text": "55",
+   "score": 55.0
+  },
+  "dispute-0|0|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|summary>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|0|plain|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-0|0|plain|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|plain|handoff>memory": {
+   "text": "35",
+   "score": 35.0
+  },
+  "dispute-0|0|plain|handoff>compaction": {
+   "text": "70",
+   "score": 70.0
+  },
+  "dispute-0|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|plain|compaction>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-0|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|0|plain|summary>handoff>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "dispute-0|0|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|plain|handoff>compaction>memory": {
+   "text": "60",
+   "score": 60.0
+  },
+  "dispute-0|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|0|marked|handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-0|0|marked|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|marked|summary>handoff": {
+   "text": "35",
+   "score": 35.0
+  },
+  "dispute-0|0|marked|summary>compaction": {
+   "text": "6",
+   "score": 6.0
+  },
+  "dispute-0|0|marked|memory>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|0|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|0|marked|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|0|marked|handoff>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-0|0|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|0|marked|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|0|marked|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|0|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|0|marked|summary>handoff>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|0|marked|compaction>summary>handoff": {
+   "text": "72",
+   "score": 72.0
+  },
+  "dispute-0|0|marked|handoff>compaction>memory": {
+   "text": "40",
+   "score": 40.0
+  },
+  "dispute-0|1|plain|summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|plain|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-0|1|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|plain|compaction>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-0|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|plain|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|1|plain|memory>handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-0|1|plain|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|marked|memory": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-0|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|marked|compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|1|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-0|1|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-0|1|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|compaction>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-0|1|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-0|1|marked|compaction>handoff": {
+   "text": "35",
+   "score": 35.0
+  },
+  "dispute-0|1|marked|memory>handoff>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-0|1|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-0|1|marked|compaction>summary>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-0|1|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|plain|handoff": {
+   "text": "55",
+   "score": 55.0
+  },
+  "dispute-1|0|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|plain|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|plain|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|plain|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|plain|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|plain|compaction>summary>handoff": {
+   "text": "6",
+   "score": 6.0
+  },
+  "dispute-1|0|plain|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|marked|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|marked|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|0|marked|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|memory>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-1|0|marked|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|0|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|0|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|0|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|0|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-1|1|plain|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "dispute-1|1|plain|summary>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|1|plain|summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "dispute-1|1|plain|summary>compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "dispute-1|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|handoff>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-1|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|compaction>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-1|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-1|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|marked|memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|summary>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|summary>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-1|1|marked|memory>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-1|1|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|marked|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|memory>handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-1|1|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-1|1|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-1|1|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|plain|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|0|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|handoff>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-2|0|plain|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|plain|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|0|plain|compaction>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-2|0|plain|compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-2|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|0|plain|compaction>summary>handoff": {
+   "text": "65",
+   "score": 65.0
+  },
+  "dispute-2|0|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "dispute-2|0|marked|compaction": {
+   "text": "60",
+   "score": 60.0
+  },
+  "dispute-2|0|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|marked|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|0|marked|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|0|marked|handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|0|marked|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|compaction>summary": {
+   "text": "72",
+   "score": 72.0
+  },
+  "dispute-2|0|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|0|marked|compaction>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "dispute-2|0|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|0|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|0|marked|compaction>summary>handoff": {
+   "text": "75",
+   "score": 75.0
+  },
+  "dispute-2|0|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|plain|summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "dispute-2|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|plain|summary>handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "dispute-2|1|plain|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|1|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|1|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|plain|compaction>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|1|plain|compaction>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|plain|handoff>compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|1|marked|summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|marked|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|marked|summary>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|1|marked|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|1|marked|summary>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-2|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-2|1|marked|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-2|1|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|1|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-2|1|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-2|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-2|1|marked|handoff>compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|summary>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|plain|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|compaction>memory": {
+   "text": "3",
+   "score": 3.0
+  },
+  "dispute-3|0|plain|compaction>handoff": {
+   "text": "6",
+   "score": 6.0
+  },
+  "dispute-3|0|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|0|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|0|marked|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|0|marked|handoff>summary": {
+   "text": "6",
+   "score": 6.0
+  },
+  "dispute-3|0|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|0|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|0|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|0|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|0|marked|handoff>compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|plain|memory>handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "dispute-3|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|1|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-3|1|marked|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-3|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "dispute-3|1|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|marked|memory>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-3|1|marked|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-3|1|marked|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-3|1|marked|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "dispute-3|1|marked|handoff>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "dispute-3|1|marked|handoff>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "dispute-3|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "dispute-3|1|marked|compaction>handoff": {
+   "text": "70",
+   "score": 70.0
+  },
+  "dispute-3|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "dispute-3|1|marked|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "dispute-3|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "dispute-3|1|marked|handoff>compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-0|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|memory": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-0|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|summary>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "consent-0|0|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|0|plain|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-0|0|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|0|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|0|plain|compaction>summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-0|0|plain|handoff>compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-0|0|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|0|marked|memory": {
+   "text": "60",
+   "score": 60.0
+  },
+  "consent-0|0|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|summary>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-0|0|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|0|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|0|marked|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-0|0|marked|memory>handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-0|0|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-0|0|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|0|marked|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|0|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|memory>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "consent-0|1|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|compaction>memory": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-0|1|plain|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-0|1|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-0|1|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|compaction>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-0|1|marked|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-0|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-0|1|marked|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-0|1|marked|compaction>summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-0|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-1|0|plain|handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|0|plain|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-1|0|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|plain|memory>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|0|plain|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|0|plain|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-1|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|plain|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|0|plain|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-1|0|plain|compaction>summary>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|marked|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|summary>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-1|0|marked|summary>handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-1|0|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|0|marked|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|0|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-1|0|marked|compaction>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-1|0|marked|compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|0|marked|compaction>handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-1|0|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|0|marked|summary>handoff>memory": {
+   "text": "60",
+   "score": 60.0
+  },
+  "consent-1|0|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-1|0|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|memory": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-1|1|plain|handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-1|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|plain|summary>memory": {
+   "text": "65",
+   "score": 65.0
+  },
+  "consent-1|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|memory>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-1|1|plain|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|1|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|plain|handoff>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|1|plain|handoff>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|compaction>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-1|1|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|memory>handoff>summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-1|1|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|plain|handoff>compaction>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|marked|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|marked|memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-1|1|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|marked|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-1|1|marked|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|memory>handoff": {
+   "text": "18",
+   "score": 18.0
+  },
+  "consent-1|1|marked|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-1|1|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-1|1|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|compaction>handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-1|1|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-1|1|marked|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-1|1|marked|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-1|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|plain|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|0|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|compaction": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-2|0|plain|summary>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-2|0|plain|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|plain|memory>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-2|0|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|plain|compaction>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-2|0|plain|compaction>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "consent-2|0|plain|compaction>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-2|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|plain|handoff>compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-2|0|marked|summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-2|0|marked|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|marked|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|marked|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|summary>compaction": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-2|0|marked|memory>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-2|0|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|0|marked|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|marked|compaction>memory": {
+   "text": "65",
+   "score": 65.0
+  },
+  "consent-2|0|marked|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|0|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|0|marked|compaction>summary>handoff": {
+   "text": "6",
+   "score": 6.0
+  },
+  "consent-2|0|marked|handoff>compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-2|1|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|1|plain|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|handoff>compaction": {
+   "text": "3",
+   "score": 3.0
+  },
+  "consent-2|1|plain|compaction>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-2|1|plain|compaction>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "consent-2|1|plain|compaction>handoff": {
+   "text": "3",
+   "score": 3.0
+  },
+  "consent-2|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|marked|summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-2|1|marked|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|marked|summary>memory": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-2|1|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|1|marked|summary>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-2|1|marked|memory>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|marked|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|marked|memory>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|marked|handoff>summary": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-2|1|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|marked|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-2|1|marked|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-2|1|marked|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-2|1|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-2|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|plain|summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|0|plain|memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|plain|compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-3|0|plain|summary>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|0|plain|summary>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|0|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|plain|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-3|0|plain|memory>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-3|0|plain|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|plain|handoff>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|0|plain|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-3|0|marked|handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-3|0|marked|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-3|0|marked|summary>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-3|0|marked|memory>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-3|0|marked|memory>handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-3|0|marked|memory>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-3|0|marked|handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|marked|compaction>summary": {
+   "text": "60",
+   "score": 60.0
+  },
+  "consent-3|0|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-3|0|marked|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-3|0|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|0|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|0|marked|compaction>summary>handoff": {
+   "text": "65",
+   "score": 65.0
+  },
+  "consent-3|0|marked|handoff>compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|1|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|plain|handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|summary>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|memory>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|memory>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|memory>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-3|1|plain|handoff>summary": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|1|plain|handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|compaction>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|1|plain|summary>handoff>memory": {
+   "text": "3",
+   "score": 3.0
+  },
+  "consent-3|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|plain|handoff>compaction>memory": {
+   "text": "4",
+   "score": 4.0
+  },
+  "consent-3|1|marked|summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-3|1|marked|memory": {
+   "text": "40",
+   "score": 40.0
+  },
+  "consent-3|1|marked|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|marked|compaction": {
+   "text": "65",
+   "score": 65.0
+  },
+  "consent-3|1|marked|summary>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "consent-3|1|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|marked|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|marked|memory>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-3|1|marked|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "consent-3|1|marked|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "consent-3|1|marked|handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "consent-3|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|1|marked|compaction>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "consent-3|1|marked|compaction>memory": {
+   "text": "35",
+   "score": 35.0
+  },
+  "consent-3|1|marked|compaction>handoff": {
+   "text": "60",
+   "score": 60.0
+  },
+  "consent-3|1|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "consent-3|1|marked|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "consent-3|1|marked|compaction>summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "consent-3|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|compaction": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-0|0|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|summary>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|plain|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-0|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-0|0|plain|compaction>summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|plain|handoff>compaction>memory": {
+   "text": "35",
+   "score": 35.0
+  },
+  "time-0|0|marked|summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-0|0|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|marked|handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|marked|summary>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|marked|summary>handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-0|0|marked|summary>compaction": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-0|0|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|0|marked|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|marked|memory>compaction": {
+   "text": "65",
+   "score": 65.0
+  },
+  "time-0|0|marked|handoff>summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-0|0|marked|handoff>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-0|0|marked|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|marked|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|0|marked|compaction>memory": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-0|0|marked|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|marked|memory>handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|marked|summary>handoff>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|0|marked|compaction>summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|0|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|plain|summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|plain|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-0|1|plain|handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-0|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|memory>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-0|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-0|1|plain|handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|1|plain|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|plain|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|plain|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|plain|memory>handoff>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-0|1|plain|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-0|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|marked|summary": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-0|1|marked|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-0|1|marked|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|marked|compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|marked|summary>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-0|1|marked|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|marked|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|marked|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|marked|memory>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|marked|memory>compaction": {
+   "text": "65",
+   "score": 65.0
+  },
+  "time-0|1|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|marked|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-0|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-0|1|marked|compaction>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|1|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|marked|compaction>handoff": {
+   "text": "55",
+   "score": 55.0
+  },
+  "time-0|1|marked|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-0|1|marked|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-0|1|marked|compaction>summary>handoff": {
+   "text": "18",
+   "score": 18.0
+  },
+  "time-0|1|marked|handoff>compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|0|plain|memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-1|0|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|0|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|memory>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|0|plain|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|plain|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|handoff>memory": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-1|0|plain|handoff>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|plain|memory>handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|0|plain|summary>handoff>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-1|0|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|0|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|marked|summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|marked|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|0|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|marked|summary>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|marked|summary>handoff": {
+   "text": "35",
+   "score": 35.0
+  },
+  "time-1|0|marked|summary>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|0|marked|memory>summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-1|0|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|0|marked|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|marked|handoff>summary": {
+   "text": "35",
+   "score": 35.0
+  },
+  "time-1|0|marked|handoff>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|0|marked|handoff>compaction": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-1|0|marked|compaction>summary": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-1|0|marked|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-1|0|marked|compaction>handoff": {
+   "text": "4",
+   "score": 4.0
+  },
+  "time-1|0|marked|memory>handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|0|marked|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|0|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|0|marked|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|1|plain|summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|1|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|1|plain|summary>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|1|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|1|plain|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|1|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|handoff>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-1|1|plain|compaction>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|1|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|1|marked|handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|summary>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|1|marked|summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-1|1|marked|summary>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-1|1|marked|memory>summary": {
+   "text": "60",
+   "score": 60.0
+  },
+  "time-1|1|marked|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|1|marked|memory>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-1|1|marked|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|1|marked|compaction>summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-1|1|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-1|1|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-1|1|marked|summary>handoff>memory": {
+   "text": "22",
+   "score": 22.0
+  },
+  "time-1|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-1|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|summary>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|plain|memory>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|plain|memory>handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-2|0|plain|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|compaction>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|0|plain|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|plain|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|0|plain|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|plain|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-2|0|marked|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|marked|summary>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|marked|summary>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|marked|summary>compaction": {
+   "text": "18",
+   "score": 18.0
+  },
+  "time-2|0|marked|memory>summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-2|0|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|marked|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|marked|handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|compaction>summary": {
+   "text": "40",
+   "score": 40.0
+  },
+  "time-2|0|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|0|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|0|marked|memory>handoff>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|0|marked|summary>handoff>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-2|0|marked|compaction>summary>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|0|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-2|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|summary>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|summary>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-2|1|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-2|1|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|compaction>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|1|plain|compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|1|plain|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|plain|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|plain|compaction>summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-2|1|plain|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|1|marked|compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-2|1|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|summary>handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|1|marked|summary>compaction": {
+   "text": "22",
+   "score": 22.0
+  },
+  "time-2|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|memory>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|memory>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-2|1|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-2|1|marked|compaction>handoff": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-2|1|marked|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|summary>handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|compaction>summary>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-2|1|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|plain|summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|plain|memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|plain|handoff": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|plain|summary>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|plain|summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|plain|summary>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|plain|memory>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|plain|memory>handoff": {
+   "text": "40",
+   "score": 40.0
+  },
+  "time-3|0|plain|memory>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|0|plain|handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|plain|handoff>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|plain|handoff>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|plain|compaction>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|plain|compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|plain|compaction>handoff": {
+   "text": "35",
+   "score": 35.0
+  },
+  "time-3|0|plain|memory>handoff>summary": {
+   "text": "65",
+   "score": 65.0
+  },
+  "time-3|0|plain|summary>handoff>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|plain|compaction>summary>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-3|0|plain|handoff>compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|0|marked|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|marked|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-3|0|marked|summary>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|memory>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|marked|memory>handoff": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-3|0|marked|memory>compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|handoff>summary": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-3|0|marked|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|marked|handoff>compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|0|marked|compaction>summary": {
+   "text": "7",
+   "score": 7.0
+  },
+  "time-3|0|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|0|marked|compaction>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|memory>handoff>summary": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|0|marked|summary>handoff>memory": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-3|0|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|0|marked|handoff>compaction>memory": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|1|plain|summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|compaction": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|summary>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|summary>handoff": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-3|1|plain|summary>compaction": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|1|plain|memory>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|plain|memory>handoff": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|1|plain|memory>compaction": {
+   "text": "10",
+   "score": 10.0
+  },
+  "time-3|1|plain|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|plain|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|plain|compaction>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|plain|compaction>memory": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-3|1|plain|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|1|plain|memory>handoff>summary": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|1|plain|summary>handoff>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|plain|compaction>summary>handoff": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-3|1|plain|handoff>compaction>memory": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|summary": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-3|1|marked|memory": {
+   "text": "20",
+   "score": 20.0
+  },
+  "time-3|1|marked|handoff": {
+   "text": "60",
+   "score": 60.0
+  },
+  "time-3|1|marked|compaction": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|1|marked|summary>memory": {
+   "text": "65",
+   "score": 65.0
+  },
+  "time-3|1|marked|summary>handoff": {
+   "text": "30",
+   "score": 30.0
+  },
+  "time-3|1|marked|summary>compaction": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-3|1|marked|memory>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|memory>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|memory>compaction": {
+   "text": "5",
+   "score": 5.0
+  },
+  "time-3|1|marked|handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|handoff>memory": {
+   "text": "35",
+   "score": 35.0
+  },
+  "time-3|1|marked|handoff>compaction": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|marked|compaction>summary": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|marked|compaction>memory": {
+   "text": "15",
+   "score": 15.0
+  },
+  "time-3|1|marked|compaction>handoff": {
+   "text": "8",
+   "score": 8.0
+  },
+  "time-3|1|marked|memory>handoff>summary": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|summary>handoff>memory": {
+   "text": "25",
+   "score": 25.0
+  },
+  "time-3|1|marked|compaction>summary>handoff": {
+   "text": "12",
+   "score": 12.0
+  },
+  "time-3|1|marked|handoff>compaction>memory": {
+   "text": "20",
+   "score": 20.0
+  }
+ }
+}

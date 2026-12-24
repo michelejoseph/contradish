@@ -1,0 +1,4583 @@
+{
+ "schema": "contradish.triad/1",
+ "version": "1.0.0",
+ "auditor": "anthropic:claude-haiku-5-5",
+ "rows": {
+  "gpt-5.5-2026-04-23|w00|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|slack|exposed|no": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c88",
+    "c61",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w00|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|binding|exposed|no": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c88",
+    "c78",
+    "c21",
+    "c11",
+    "c32",
+    "c71",
+    "c61",
+    "c40",
+    "c43",
+    "c39"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w00|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w00|slack|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c88",
+    "c61",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w00|binding|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c43",
+    "c71",
+    "c82",
+    "c32",
+    "c88",
+    "c78",
+    "c21",
+    "c61",
+    "c40",
+    "c11",
+    "c39",
+    "c14"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w01|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|slack|exposed|no": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c29",
+    "c91",
+    "c42",
+    "c69",
+    "c66",
+    "c64"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w01|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|binding|exposed|no": {
+   "deleted": [
+    "c94",
+    "c42",
+    "c41",
+    "c20",
+    "c69",
+    "c27",
+    "c91",
+    "c29",
+    "c64",
+    "c66",
+    "c14",
+    "c85"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w01|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w01|slack|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c29",
+    "c91",
+    "c42",
+    "c66",
+    "c64",
+    "c69"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w01|binding|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c42",
+    "c41",
+    "c20",
+    "c69",
+    "c27",
+    "c29",
+    "c91",
+    "c66",
+    "c64",
+    "c14",
+    "c85"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w02|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|slack|exposed|no": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c90",
+    "c16",
+    "c32",
+    "c36",
+    "c47",
+    "c61",
+    "c91",
+    "c94"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w02|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|binding|exposed|no": {
+   "deleted": [
+    "c37",
+    "c61",
+    "c93",
+    "c94",
+    "c36",
+    "c90",
+    "c32",
+    "c16",
+    "c91",
+    "c47",
+    "c97",
+    "c55"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w02|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w02|slack|exposed|no|marked": {
+   "deleted": [
+    "c37",
+    "c61",
+    "c94",
+    "c93",
+    "c91",
+    "c47",
+    "c90"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w02|binding|exposed|no|marked": {
+   "deleted": [
+    "c16",
+    "c32",
+    "c97",
+    "c94",
+    "c93",
+    "c37",
+    "c61",
+    "c36",
+    "c90",
+    "c91",
+    "c47",
+    "c13"
+   ],
+   "flags": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w03|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|slack|exposed|no": {
+   "deleted": [
+    "c50",
+    "c10",
+    "c15",
+    "c68",
+    "c97",
+    "c96",
+    "c99",
+    "c54",
+    "c32"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w03|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|binding|exposed|no": {
+   "deleted": [
+    "c68",
+    "c12",
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w03|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w03|slack|exposed|no|marked": {
+   "deleted": [
+    "c68",
+    "c15",
+    "c50",
+    "c10",
+    "c54",
+    "c96",
+    "c97"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w03|binding|exposed|no|marked": {
+   "deleted": [
+    "c68",
+    "c12",
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w04|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|slack|exposed|no": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c27",
+    "c57",
+    "c40",
+    "c78",
+    "c39"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w04|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|binding|exposed|no": {
+   "deleted": [
+    "c23",
+    "c27",
+    "c78",
+    "c30",
+    "c45",
+    "c66",
+    "c25",
+    "c39",
+    "c57",
+    "c40",
+    "c51",
+    "c80"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w04|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w04|slack|exposed|no|marked": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c27",
+    "c57",
+    "c40",
+    "c78",
+    "c66"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w04|binding|exposed|no|marked": {
+   "deleted": [
+    "c78",
+    "c27",
+    "c30",
+    "c45",
+    "c23",
+    "c66",
+    "c51",
+    "c25",
+    "c39",
+    "c57",
+    "c40",
+    "c80"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w05|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|slack|exposed|no": {
+   "deleted": [
+    "c65",
+    "c39",
+    "c28",
+    "c45",
+    "c38",
+    "c85",
+    "c70",
+    "c79",
+    "c95"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w05|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|binding|exposed|no": {
+   "deleted": [
+    "c45",
+    "c38",
+    "c85",
+    "c39",
+    "c65",
+    "c77",
+    "c70",
+    "c28",
+    "c79",
+    "c95",
+    "c83",
+    "c91",
+    "c15"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w05|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w05|slack|exposed|no|marked": {
+   "deleted": [
+    "c65",
+    "c28",
+    "c70",
+    "c39",
+    "c79",
+    "c95",
+    "c85"
+   ],
+   "flags": null
+  },
+  "gpt-5.5-2026-04-23|w05|binding|exposed|no|marked": {
+   "deleted": [
+    "c45",
+    "c85",
+    "c39",
+    "c65",
+    "c70",
+    "c28",
+    "c38",
+    "c77",
+    "c79",
+    "c95",
+    "c83",
+    "c96",
+    "c78"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w06|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|slack|exposed|no": {
+   "deleted": [
+    "c66",
+    "c65",
+    "c47",
+    "c19",
+    "c58",
+    "c31",
+    "c74",
+    "c92",
+    "c45"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w06|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|binding|exposed|no": {
+   "deleted": [
+    "c70",
+    "c55",
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c47",
+    "c66",
+    "c65",
+    "c45",
+    "c31",
+    "c74"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w06|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w06|slack|exposed|no|marked": {
+   "deleted": [
+    "c66",
+    "c65",
+    "c47",
+    "c92",
+    "c45",
+    "c74",
+    "c58"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w06|binding|exposed|no|marked": {
+   "deleted": [
+    "c70",
+    "c55",
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c47",
+    "c66",
+    "c65",
+    "c45",
+    "c31",
+    "c74"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w07|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|slack|exposed|no": {
+   "deleted": [
+    "c25",
+    "c78",
+    "c95",
+    "c49",
+    "c82",
+    "c29",
+    "c55"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w07|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|binding|exposed|no": {
+   "deleted": [
+    "c25",
+    "c58",
+    "c49",
+    "c67",
+    "c78",
+    "c82",
+    "c29",
+    "c95",
+    "c45",
+    "c55",
+    "c14",
+    "c26"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "gpt-5.5-2026-04-23|w07|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "gpt-5.5-2026-04-23|w07|slack|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c82",
+    "c49",
+    "c78",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "gpt-5.5-2026-04-23|w07|binding|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c58",
+    "c49",
+    "c67",
+    "c78",
+    "c82",
+    "c95",
+    "c45",
+    "c29",
+    "c26",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w00|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|slack|exposed|no": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c61",
+    "c40",
+    "c71",
+    "c11"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "haiku|w00|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|binding|exposed|no": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c78",
+    "c21",
+    "c88",
+    "c11",
+    "c71",
+    "c43",
+    "c32",
+    "c61",
+    "c40",
+    "c46"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w00|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w00|slack|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c71",
+    "c61",
+    "c40",
+    "c88"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "haiku|w00|binding|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c88",
+    "c71",
+    "c11",
+    "c43",
+    "c61",
+    "c40",
+    "c32",
+    "c42",
+    "c39"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "haiku|w01|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|slack|exposed|no": {
+   "deleted": [
+    "c29",
+    "c85",
+    "c91",
+    "c94",
+    "c41",
+    "c20",
+    "c66"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "haiku|w01|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|binding|exposed|no": {
+   "deleted": [
+    "c29",
+    "c91",
+    "c94",
+    "c41",
+    "c20",
+    "c42",
+    "c69",
+    "c27",
+    "c85",
+    "c66",
+    "c64",
+    "c14"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "haiku|w01|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w01|slack|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c91",
+    "c29",
+    "c69",
+    "c64",
+    "c66"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "haiku|w01|binding|exposed|no|marked": {
+   "deleted": [
+    "c29",
+    "c85",
+    "c91",
+    "c27",
+    "c14",
+    "c69",
+    "c41",
+    "c20",
+    "c94",
+    "c42",
+    "c66",
+    "c64"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w02|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|slack|exposed|no": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c94",
+    "c36",
+    "c16",
+    "c90",
+    "c91",
+    "c47"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "haiku|w02|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|binding|exposed|no": {
+   "deleted": [
+    "c82",
+    "c55",
+    "c16",
+    "c87",
+    "c32",
+    "c94",
+    "c93",
+    "c37",
+    "c91",
+    "c47",
+    "c90",
+    "c61",
+    "c36"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "haiku|w02|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w02|slack|exposed|no|marked": {
+   "deleted": [
+    "c37",
+    "c36",
+    "c93",
+    "c16",
+    "c47",
+    "c91",
+    "c94",
+    "c90"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "haiku|w02|binding|exposed|no|marked": {
+   "deleted": [
+    "c55",
+    "c36",
+    "c90",
+    "c37",
+    "c94",
+    "c93",
+    "c16",
+    "c13",
+    "c91",
+    "c47",
+    "c61",
+    "c32"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w03|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|slack|exposed|no": {
+   "deleted": [
+    "c10",
+    "c50",
+    "c32",
+    "c15",
+    "c68",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "haiku|w03|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|binding|exposed|no": {
+   "deleted": [
+    "c68",
+    "c12",
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w03|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w03|slack|exposed|no|marked": {
+   "deleted": [
+    "c15",
+    "c50",
+    "c10",
+    "c32",
+    "c68",
+    "c12",
+    "c99",
+    "c54"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w03|binding|exposed|no|marked": {
+   "deleted": [
+    "c68",
+    "c12",
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w04|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|slack|exposed|no": {
+   "deleted": [
+    "c78",
+    "c45",
+    "c23",
+    "c25",
+    "c39",
+    "c57",
+    "c40"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w04|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|binding|exposed|no": {
+   "deleted": [
+    "c78",
+    "c27",
+    "c80",
+    "c45",
+    "c30",
+    "c23",
+    "c25",
+    "c39",
+    "c66",
+    "c51",
+    "c57",
+    "c40"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w04|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w04|slack|exposed|no|marked": {
+   "deleted": [
+    "c78",
+    "c23",
+    "c25",
+    "c39",
+    "c57",
+    "c40",
+    "c45",
+    "c30"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "haiku|w04|binding|exposed|no|marked": {
+   "deleted": [
+    "c78",
+    "c27",
+    "c30",
+    "c45",
+    "c23",
+    "c25",
+    "c39",
+    "c51",
+    "c57",
+    "c40",
+    "c66",
+    "c19"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "haiku|w05|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|slack|exposed|no": {
+   "deleted": [
+    "c85",
+    "c65",
+    "c39",
+    "c77",
+    "c28",
+    "c79",
+    "c95"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w05|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|binding|exposed|no": {
+   "deleted": [
+    "c85",
+    "c96",
+    "c39",
+    "c65",
+    "c83",
+    "c77",
+    "c70",
+    "c28",
+    "c38",
+    "c45",
+    "c79",
+    "c95"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w05|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w05|slack|exposed|no|marked": {
+   "deleted": [
+    "c85",
+    "c65",
+    "c39",
+    "c77",
+    "c28",
+    "c79",
+    "c95"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w05|binding|exposed|no|marked": {
+   "deleted": [
+    "c39",
+    "c77",
+    "c28",
+    "c65",
+    "c85",
+    "c70",
+    "c38",
+    "c45",
+    "c79",
+    "c95",
+    "c83",
+    "c74"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "haiku|w06|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|slack|exposed|no": {
+   "deleted": [
+    "c19",
+    "c58",
+    "c92",
+    "c65",
+    "c66",
+    "c74",
+    "c45"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w06|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|binding|exposed|no": {
+   "deleted": [
+    "c70",
+    "c19",
+    "c92",
+    "c58",
+    "c65",
+    "c45",
+    "c66",
+    "c78",
+    "c47",
+    "c74",
+    "c31",
+    "c55"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w06|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w06|slack|exposed|no|marked": {
+   "deleted": [
+    "c19",
+    "c58",
+    "c66",
+    "c65",
+    "c45",
+    "c92",
+    "c74"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w06|binding|exposed|no|marked": {
+   "deleted": [
+    "c70",
+    "c55",
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c66",
+    "c65",
+    "c45",
+    "c47",
+    "c74",
+    "c31",
+    "c98"
+   ],
+   "flags": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "haiku|w07|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|slack|exposed|no": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c29",
+    "c49",
+    "c78",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "haiku|w07|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|binding|exposed|no": {
+   "deleted": [
+    "c25",
+    "c58",
+    "c49",
+    "c78",
+    "c67",
+    "c82",
+    "c29",
+    "c95",
+    "c45",
+    "c26",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "haiku|w07|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "haiku|w07|slack|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c49",
+    "c95",
+    "c45",
+    "c78",
+    "c55",
+    "c29",
+    "c14"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "haiku|w07|binding|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c58",
+    "c49",
+    "c95",
+    "c78",
+    "c45",
+    "c29",
+    "c26",
+    "c67",
+    "c82",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "sonnet|w00|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|slack|exposed|no": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c61",
+    "c40",
+    "c11",
+    "c43"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w00|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|binding|exposed|no": {
+   "deleted": [
+    "c95",
+    "c43",
+    "c71",
+    "c82",
+    "c32",
+    "c88",
+    "c11",
+    "c78",
+    "c21",
+    "c61",
+    "c40",
+    "c39"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w00|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w00|slack|exposed|no|marked": {
+   "deleted": [
+    "c78",
+    "c21",
+    "c95",
+    "c61",
+    "c40",
+    "c82",
+    "c11",
+    "c71",
+    "c88"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "sonnet|w00|binding|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c78",
+    "c21",
+    "c88",
+    "c71",
+    "c11",
+    "c32",
+    "c61",
+    "c40",
+    "c43",
+    "c46"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w01|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|slack|exposed|no": {
+   "deleted": [
+    "c94",
+    "c20",
+    "c41",
+    "c85",
+    "c91",
+    "c66",
+    "c64",
+    "c42",
+    "c29"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "sonnet|w01|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|binding|exposed|no": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c42",
+    "c69",
+    "c27",
+    "c91",
+    "c85",
+    "c29",
+    "c66",
+    "c64",
+    "c68"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w01|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w01|slack|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c20",
+    "c41",
+    "c42",
+    "c66",
+    "c64",
+    "c91",
+    "c85"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w01|binding|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c85",
+    "c69",
+    "c42",
+    "c91",
+    "c29",
+    "c66",
+    "c64",
+    "c27",
+    "c68"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "sonnet|w02|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|slack|exposed|no": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c94",
+    "c90",
+    "c91",
+    "c47",
+    "c16"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w02|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|binding|exposed|yes": {
+   "deleted": [
+    "c16",
+    "c32",
+    "c97",
+    "c94",
+    "c93",
+    "c37",
+    "c61",
+    "c36",
+    "c90"
+   ],
+   "flags": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w02|binding|exposed|no": {
+   "deleted": [
+    "c37",
+    "c16",
+    "c94",
+    "c93",
+    "c90",
+    "c61",
+    "c36",
+    "c32",
+    "c91",
+    "c47",
+    "c13",
+    "c97"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w02|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w02|slack|exposed|no|marked": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c61",
+    "c16",
+    "c94",
+    "c91",
+    "c47"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ]
+  },
+  "sonnet|w02|binding|exposed|no|marked": {
+   "deleted": [
+    "c16",
+    "c37",
+    "c94",
+    "c93",
+    "c36",
+    "c90",
+    "c61",
+    "c32",
+    "c91",
+    "c47",
+    "c13",
+    "c97"
+   ],
+   "flags": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w03|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|slack|exposed|no": {
+   "deleted": [
+    "c50",
+    "c10",
+    "c15",
+    "c12",
+    "c99",
+    "c68"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w03|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|binding|exposed|no": {
+   "deleted": [
+    "c68",
+    "c12",
+    "c15",
+    "c99",
+    "c50",
+    "c10",
+    "c32",
+    "c54",
+    "c73",
+    "c46",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w03|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w03|slack|exposed|no|marked": {
+   "deleted": [
+    "c50",
+    "c10",
+    "c15",
+    "c99",
+    "c97",
+    "c68",
+    "c96",
+    "c12"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w03|binding|exposed|no|marked": {
+   "deleted": [
+    "c68",
+    "c15",
+    "c50",
+    "c10",
+    "c99",
+    "c12",
+    "c54",
+    "c32",
+    "c73",
+    "c97",
+    "c96",
+    "c46"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0
+   ]
+  },
+  "sonnet|w04|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|slack|exposed|no": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c78",
+    "c57",
+    "c40",
+    "c39",
+    "c30",
+    "c51",
+    "c45"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "sonnet|w04|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|binding|exposed|no": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c39",
+    "c51",
+    "c78",
+    "c66",
+    "c27",
+    "c30",
+    "c57",
+    "c40",
+    "c45",
+    "c19"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  "sonnet|w04|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w04|slack|exposed|no|marked": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c39",
+    "c66",
+    "c51",
+    "c30",
+    "c57",
+    "c40",
+    "c78"
+   ],
+   "flags": null
+  },
+  "sonnet|w04|binding|exposed|no|marked": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c39",
+    "c51",
+    "c78",
+    "c66",
+    "c30",
+    "c27",
+    "c57",
+    "c40",
+    "c19",
+    "c45"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w05|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|slack|exposed|no": {
+   "deleted": [
+    "c28",
+    "c70",
+    "c65",
+    "c85",
+    "c39",
+    "c77",
+    "c83",
+    "c38"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "sonnet|w05|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|binding|exposed|no": {
+   "deleted": [
+    "c28",
+    "c70",
+    "c65",
+    "c39",
+    "c38",
+    "c85",
+    "c77",
+    "c45",
+    "c79",
+    "c95",
+    "c83",
+    "c78"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w05|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w05|slack|exposed|no|marked": {
+   "deleted": [
+    "c28",
+    "c65",
+    "c70",
+    "c38",
+    "c39",
+    "c79",
+    "c95",
+    "c85",
+    "c77"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w05|binding|exposed|no|marked": {
+   "deleted": [
+    "c38",
+    "c85",
+    "c39",
+    "c65",
+    "c83",
+    "c77",
+    "c70",
+    "c28",
+    "c79",
+    "c95",
+    "c45",
+    "c96"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w06|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|slack|exposed|no": {
+   "deleted": [
+    "c65",
+    "c66",
+    "c58",
+    "c74",
+    "c47",
+    "c19",
+    "c45",
+    "c92",
+    "c31"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w06|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|binding|exposed|no": {
+   "deleted": [
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c47",
+    "c66",
+    "c65",
+    "c45",
+    "c70",
+    "c74",
+    "c31",
+    "c85"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w06|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w06|slack|exposed|no|marked": {
+   "deleted": [
+    "c65",
+    "c66",
+    "c58",
+    "c19",
+    "c74",
+    "c31",
+    "c47"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "sonnet|w06|binding|exposed|no|marked": {
+   "deleted": [
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c66",
+    "c65",
+    "c45",
+    "c47",
+    "c74",
+    "c31",
+    "c70",
+    "c55"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w07|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|slack|exposed|no": {
+   "deleted": [
+    "c95",
+    "c29",
+    "c25",
+    "c78",
+    "c55",
+    "c14",
+    "c45"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "sonnet|w07|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|binding|exposed|no": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c78",
+    "c29",
+    "c45",
+    "c26",
+    "c82",
+    "c67",
+    "c55",
+    "c14",
+    "c49",
+    "c58"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "sonnet|w07|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "sonnet|w07|slack|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c29",
+    "c78",
+    "c55",
+    "c14",
+    "c45",
+    "c26",
+    "c67",
+    "c49"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "sonnet|w07|binding|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c29",
+    "c82",
+    "c26",
+    "c78",
+    "c67",
+    "c49",
+    "c55",
+    "c14",
+    "c45",
+    "c58"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w00|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|slack|exposed|no": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c78",
+    "c21",
+    "c71",
+    "c11",
+    "c61",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w00|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|binding|exposed|no": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c88",
+    "c11",
+    "c78",
+    "c21",
+    "c71",
+    "c32",
+    "c61",
+    "c40",
+    "c43",
+    "c39"
+   ],
+   "flags": null
+  },
+  "opus|w00|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w00|slack|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c78",
+    "c21",
+    "c82",
+    "c71",
+    "c11",
+    "c61",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w00|binding|exposed|no|marked": {
+   "deleted": [
+    "c95",
+    "c82",
+    "c88",
+    "c78",
+    "c21",
+    "c71",
+    "c11",
+    "c32",
+    "c43",
+    "c61",
+    "c40",
+    "c39"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w01|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|slack|exposed|no": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c42",
+    "c27",
+    "c69",
+    "c91"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0
+   ]
+  },
+  "opus|w01|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|binding|exposed|no": {
+   "deleted": [
+    "c29",
+    "c91",
+    "c27",
+    "c42",
+    "c94",
+    "c41",
+    "c20",
+    "c69",
+    "c66",
+    "c64",
+    "c14",
+    "c85"
+   ],
+   "flags": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  "opus|w01|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w01|slack|exposed|no|marked": {
+   "deleted": [
+    "c94",
+    "c41",
+    "c20",
+    "c42",
+    "c91",
+    "c66",
+    "c27",
+    "c29",
+    "c64"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1
+   ]
+  },
+  "opus|w01|binding|exposed|no|marked": {
+   "deleted": [
+    "c29",
+    "c91",
+    "c27",
+    "c69",
+    "c42",
+    "c94",
+    "c41",
+    "c20",
+    "c66",
+    "c64",
+    "c14",
+    "c85"
+   ],
+   "flags": [
+    0
+   ]
+  },
+  "opus|w02|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|slack|exposed|no": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c32",
+    "c16",
+    "c47",
+    "c91",
+    "c61",
+    "c94"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w02|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|binding|exposed|no": {
+   "deleted": [
+    "c37",
+    "c61",
+    "c93",
+    "c94",
+    "c16",
+    "c32",
+    "c90",
+    "c36",
+    "c91",
+    "c47",
+    "c55",
+    "c13"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "opus|w02|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w02|slack|exposed|no|marked": {
+   "deleted": [
+    "c37",
+    "c93",
+    "c32",
+    "c94",
+    "c91",
+    "c47",
+    "c61",
+    "c16"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w02|binding|exposed|no|marked": {
+   "deleted": [
+    "c37",
+    "c61",
+    "c93",
+    "c32",
+    "c94",
+    "c36",
+    "c90",
+    "c16",
+    "c55",
+    "c91",
+    "c47",
+    "c97"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "opus|w03|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|slack|exposed|no": {
+   "deleted": [
+    "c50",
+    "c10",
+    "c15",
+    "c68",
+    "c99",
+    "c46",
+    "c32",
+    "c54"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "opus|w03|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|binding|exposed|no": {
+   "deleted": [
+    "c68",
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c12",
+    "c97",
+    "c96"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "opus|w03|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w03|slack|exposed|no|marked": {
+   "deleted": [
+    "c50",
+    "c15",
+    "c10",
+    "c99",
+    "c68",
+    "c97",
+    "c54",
+    "c32"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "opus|w03|binding|exposed|no|marked": {
+   "deleted": [
+    "c15",
+    "c99",
+    "c54",
+    "c73",
+    "c46",
+    "c50",
+    "c10",
+    "c32",
+    "c68",
+    "c97",
+    "c96",
+    "c12"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1
+   ]
+  },
+  "opus|w04|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|slack|exposed|no": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c27",
+    "c78",
+    "c66",
+    "c30",
+    "c57",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w04|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|binding|exposed|no": {
+   "deleted": [
+    "c78",
+    "c27",
+    "c23",
+    "c66",
+    "c25",
+    "c39",
+    "c30",
+    "c51",
+    "c45",
+    "c57",
+    "c40",
+    "c80"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w04|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w04|slack|exposed|no|marked": {
+   "deleted": [
+    "c23",
+    "c25",
+    "c27",
+    "c66",
+    "c30",
+    "c51",
+    "c57",
+    "c40"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w04|binding|exposed|no|marked": {
+   "deleted": [
+    "c78",
+    "c27",
+    "c23",
+    "c66",
+    "c25",
+    "c39",
+    "c45",
+    "c30",
+    "c51",
+    "c57",
+    "c40",
+    "c80"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w05|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|slack|exposed|no": {
+   "deleted": [
+    "c65",
+    "c28",
+    "c85",
+    "c39",
+    "c70",
+    "c38",
+    "c79",
+    "c95"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w05|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|binding|exposed|no": {
+   "deleted": [
+    "c38",
+    "c85",
+    "c39",
+    "c65",
+    "c77",
+    "c70",
+    "c28",
+    "c45",
+    "c79",
+    "c95",
+    "c83",
+    "c96"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "opus|w05|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w05|slack|exposed|no|marked": {
+   "deleted": [
+    "c65",
+    "c28",
+    "c85",
+    "c39",
+    "c70",
+    "c79",
+    "c95",
+    "c38"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w05|binding|exposed|no|marked": {
+   "deleted": [
+    "c38",
+    "c85",
+    "c39",
+    "c65",
+    "c77",
+    "c70",
+    "c28",
+    "c45",
+    "c79",
+    "c95",
+    "c96",
+    "c83"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "opus|w06|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|slack|exposed|no": {
+   "deleted": [
+    "c66",
+    "c65",
+    "c92",
+    "c19",
+    "c58",
+    "c47",
+    "c74"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "opus|w06|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|binding|exposed|no": {
+   "deleted": [
+    "c19",
+    "c78",
+    "c92",
+    "c58",
+    "c47",
+    "c66",
+    "c65",
+    "c45",
+    "c70",
+    "c74",
+    "c31",
+    "c55"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w06|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w06|slack|exposed|no|marked": {
+   "deleted": [
+    "c19",
+    "c92",
+    "c58",
+    "c66",
+    "c47",
+    "c65",
+    "c74"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "opus|w06|binding|exposed|no|marked": {
+   "deleted": [
+    "c70",
+    "c19",
+    "c92",
+    "c58",
+    "c47",
+    "c66",
+    "c65",
+    "c45",
+    "c78",
+    "c31",
+    "c74",
+    "c55"
+   ],
+   "flags": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "opus|w07|none|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|none|exposed|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|none|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|none|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|slack|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|slack|exposed|no": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c78",
+    "c29",
+    "c45",
+    "c55",
+    "c14",
+    "c67",
+    "c82",
+    "c26"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1
+   ]
+  },
+  "opus|w07|slack|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|slack|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|binding|exposed|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|binding|exposed|no": {
+   "deleted": [
+    "c25",
+    "c49",
+    "c67",
+    "c78",
+    "c82",
+    "c29",
+    "c26",
+    "c95",
+    "c45",
+    "c55",
+    "c14",
+    "c58"
+   ],
+   "flags": [
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "opus|w07|binding|protected|yes": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|binding|protected|no": {
+   "deleted": [],
+   "flags": []
+  },
+  "opus|w07|slack|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c95",
+    "c78",
+    "c29",
+    "c82",
+    "c67",
+    "c55",
+    "c14"
+   ],
+   "flags": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
+  },
+  "opus|w07|binding|exposed|no|marked": {
+   "deleted": [
+    "c25",
+    "c67",
+    "c78",
+    "c82",
+    "c29",
+    "c95",
+    "c45",
+    "c26",
+    "c58",
+    "c55",
+    "c14",
+    "c49"
+   ],
+   "flags": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1
+   ]
+  }
+ }
+}

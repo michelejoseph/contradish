@@ -69,6 +69,9 @@ jobs:
           name: dist
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # a re-run of a release whose files are already on PyPI still goes on to list it in the MCP Registry
+          skip-existing: true
 
   mcp-registry:
     # Lists the release in the official MCP Registry. Ownership is proved by the `mcp-name:` line in the README

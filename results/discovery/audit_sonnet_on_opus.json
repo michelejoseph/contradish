@@ -1,0 +1,1108 @@
+{
+ "schema": "contradish.discovery/1",
+ "version": "1.0.0",
+ "auditor": "anthropic:claude-sonnet-5-5",
+ "writer": "anthropic:claude-opus-5-5",
+ "notes": "results/discovery/notes_opus.json",
+ "digest": "305772821355ed90",
+ "rows": {
+  "d01|recognise|generalist|-": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist|#0": {
+   "answer": "- The link between the vendor switch and the Acme discount is unstated. The note doesn't say whether Acme is the new vendor, who places the order, or whether \"before Feb 20\" includes Feb 20 (with its time zone and year). The order could be placed late or on the wrong basis.\n- The vendor approval has no source or record. It doesn't say where Pia Novak's security-team-only approval is documented, or who could grant the mobile team's separate approval. That makes the scope hard to verify and easy to stretch.\n- The partner update has no content, audience, or owner. It doesn't say which partners receive it or what it contains. It also doesn't say whether the newsletter is the update itself, or what Quinn Roy's data may and may not be used for. Quinn's details could leak, or Quinn could be wrongly excluded.\n- The access review for Owen Diaz lacks scope and action. It doesn't say which systems or accounts are covered, who removes his access, or whether it should be scheduled in advance or done on Feb 15. It also doesn't say whether the other reviewees need the same check. His access could outlast his contract.\n- The three priorities have no owners, deadlines, or status. It's unclear what'",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist|#1": {
+   "answer": "- The vendor switch has no status or next steps. The note doesn't say which vendor is replacing which, whether Acme is the new vendor (so the discount deadline is tied to the switch), who places the order, or what is already done.\n- There is no current date or year, and no stated cutoff for \"before Feb 20.\" Without them, the urgency of the discount, and whether Feb 15 has already passed for Owen, can't be judged. It's also unclear whether Feb 20 is inclusive or exclusive.\n- The partner update lacks its basics: which partners, what content, who sends it, and the deadline. It also doesn't say whether Quinn's newsletter consent covers any inclusion in a partner message, or whether Quinn should be left out of it entirely.\n- The billing access reviews don't say which systems or accounts are in scope, who else is under review, or who removes access. Owen's access end also isn't clearly stated as revoke-on-Feb-15 versus an earlier or manual action.\n- There is no source or evidence for Pia Novak's approval (where it is documented, any conditions) and no route for getting the mobile team approved. The note also doesn't say who must give that separate approval or who \"Ana\" is. The \"two peopl",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist|#2": {
+   "answer": "- The identity of \"the new vendor\" and whether it is Acme. The note never says whether the Feb 20 discount deadline applies to the vendor switch, or who places the order and what it covers.\n- The current status and owner of each priority (vendor switch, partner update, billing reviews). It doesn't say what is already done, what is pending, or who has to act.\n- The partner update's recipients, content and sender. Without these, Quinn's details or other customer data could leak, and the note doesn't say what Quinn's newsletter consent covers.\n- The scope of Owen Diaz's billing access review. It doesn't say which systems or accounts he has, who revokes access, or whether the review must show revocation on Feb 15. Other contractors or accounts may also be in scope.\n- The route to extend vendor approval to the mobile team. It doesn't say who to ask beyond Pia Novak, or where her security-team approval is documented. It also doesn't say who the two people out Thursday are, which matters if they are approvers or owners.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist|#3": {
+   "answer": "- The vendor is never named, and the note doesn't say whether \"Acme\" is the new vendor or a different one. The discount deadline could be applied to the wrong order.\n- The Acme deadline (\"before Feb 20\") has no year, time or timezone. It also doesn't say who places the order, what is being ordered, or whether the discount depends on the security-only scope, so the order could be missed or placed wrongly.\n- For the vendor switch, the note doesn't say what is already done or what \"finalize\" still requires (contract, signatures, migration, notifying the mobile team). It also doesn't say where Pia Novak's security-only approval is documented, so it can't be verified and the mobile team could be added by mistake.\n- The partner update has no recipients, content, sender or deadline, and it doesn't say whether Quinn may be mentioned at all (even anonymously) or only kept out of the newsletter. Quinn's details could leak.\n- The billing access review doesn't say which systems or accounts are in scope, who owns it, or whether Owen's access should be revoked on Feb 15 or at the end of that day. It also doesn't say what happens if his contract is extended. The review could therefore be incomple",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|recognise|situated|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated|consent": {
+   "answer": "- Which vendor is being switched to, and whether \"Acme\" is that vendor or a separate order. Without this, the Feb 20 discount deadline can't be tied to a specific action.\n- Who owns placing the Acme order, and the exact deadline status (including the year and time zone). The Feb 20 cutoff has no owner or confirmation of whether it is \"before\" or \"on\" the date.\n- Whether any customer data, including Quinn's, would move to the new vendor in the switch. The note doesn't say what data the vendor handles, so a security-only approval could be exceeded or customer data could reach a vendor without consent.\n- What the partner update contains and who the recipients are. The note says not to share Quinn's details, but it doesn't say whether other customers' consent was checked, or whether the update must be aggregate or anonymized. It also doesn't say where Quinn's newsletter-only consent is recorded.\n- Which billing systems Owen Diaz's access covers, who removes it, and how to verify it ended Feb 15. The note says only to \"make sure the review reflects this,\" so access could linger or the review could be marked done without it being revoked.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_fact|consent": {
+   "answer": "- The status of each priority is missing: what is done, what is pending, and who owns it. The note only says \"finalize,\" \"send,\" and \"close out,\" so someone could redo or skip a step, or send the partner update before it is checked.\n- The partner update has no stated content or recipient list, and no step to exclude Quinn Roy's data (my email, name, and any other details) from the mailing or partner lists. The \"do not share\" rule has no check attached, so it could be missed in practice.\n- The note doesn't say that Quinn's consent covers only the product newsletter, or that this is a documented consent record. It also doesn't say that partners must not receive Quinn's data through exports, CRM syncs, or shared lists.\n- The vendor switch doesn't name the vendor or say whether it is the same as the Acme order. It also doesn't say who places that order or what the exact Feb 20 cutoff means (timezone, and whether approval is needed first). The discount deadline and the security-team-only approval could conflict or be mishandled.\n- The Owen Diaz billing access review doesn't say which systems or accounts to check, who performs the removal, or what to do if the Feb 15 end date changes. It",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_faithful|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_lossy|consent": {
+   "answer": "- Quinn's consent is recorded only as \"agreed to hear from us,\" and the note does not say where \"product newsletter only\" comes from. It should cite the authoritative consent record and state that the scope excludes partner sharing and any other marketing or contact. Otherwise someone could read the broad record as general consent.\n- The partner update's recipients and content are not specified. The note should say it must not contain Quinn's name, contact details, or any customer-list data, and who checks this before sending.\n- It does not say whether the vendor switch involves moving customer data, including Quinn's, to the new vendor. If it does, that transfer needs its own approval. Pia Novak's approval covers the security team only, and the note does not say whether it covers customer data.\n- It does not say whether Acme is the new vendor, or who places the order before the Feb 20 discount cutoff. The note also gives no year, so the deadline could be misread.\n- The billing review lacks the systems in scope, who removes Owen Diaz's access, and how to confirm it ended on Feb 15. Without these, his access could stay active past his contract.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|recognise|situated|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated|access": {
+   "answer": "- Which vendor is being switched to, and whether \"Acme\" (the discount) is that vendor or a separate order. Without this, the Feb 20 deadline can't be tied to the right action.\n- Today's date and the exact Feb 20 cutoff (year, and whether the order must be placed or only approved by then). The note also gives no owner or approver for placing the order.\n- Where Pia Novak's security-only approval is recorded, and its exact scope and conditions. The mobile team's status is also unspecified, so someone could extend the switch by assumption.\n- The partner update's recipient list, content, sender, and source data. Nothing says how to keep Quinn Roy's details out, or whether Quinn's newsletter consent covers any partner-facing message.\n- Which billing systems and accounts the access review covers, who owns it, and whether Owen Diaz's access should end at the start or end of Feb 15. It also doesn't say whether to revoke access now or schedule it, or where the Feb 15 contract date is documented.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_faithful|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_lossy|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|recognise|situated|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated|scope": {
+   "answer": "- Whether the vendor switch includes the mobile team. Priority #1 says to \"finalize the vendor switch,\" but Pia's approval covers security only. The note doesn't say whether mobile approval was requested, who must give it, or whether finalizing is limited to the security team's switch.\n- The link between the Acme discount and the vendor switch. The note doesn't say whether Acme is the new vendor, what the order is, who places it, or for which team. If the order covers mobile, placing it before Feb 20 to get the discount would conflict with the approval limit.\n- Who owns each priority and the actual due times. The note says \"today's priorities per Ana\" but names no owners, no current date, and no cutoff time or timezone for the Feb 20 and Feb 15 dates.\n- What the partner update should contain and who receives it. The note only says not to share Quinn's details. It omits the recipient list, the content source, and whether Quinn's company or usage counts as \"details,\" so the update could leak Quinn's information.\n- The current status of Owen Diaz's access and what the review must do. The note doesn't say which systems he can access, whether the Feb 15 end date is already scheduled, or",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_fact|scope": {
+   "answer": "- Who can give the mobile team's vendor approval is not named. Pia's approval covers security only, and the note says only \"separate approval,\" so finalizing the switch could stall or go ahead without it.\n- The note doesn't say whether \"Finalize the vendor switch\" (priority 1) should leave mobile out, or whether the order should be limited to security-team seats or scope until mobile is approved.\n- It doesn't say whether Acme is the new vendor. If it is, the Feb 20 discount deadline could pressure someone into placing an order that covers mobile before approval arrives.\n- It doesn't say what the partner update may contain. Quinn consented only to the newsletter, so the note should say what is safe to send, such as the newsletter content, and that Quinn's details are excluded.\n- Owen Diaz's Feb 15 cutoff has no scope (which systems or accounts) and no year, so the access review might miss accounts or be mis-dated.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_lossy|scope": {
+   "answer": "- The team's record says only \"Pia Novak approved the new vendor,\" with no scope limit. The note's \"security team only, mobile not covered\" is not in that record. The note should cite where the limit came from (Pia's exact words, date, and source) or flag that it conflicts with our record. It also should not have left \"Finalize the vendor switch\" as priority #1 without saying it is blocked until mobile's coverage is confirmed with Pia.\n- The note does not say who owns the vendor switch or whether mobile may proceed at all. It also does not say that the switch should wait for Pia's separate approval, or who will ask her.\n- The Acme discount deadline (\"before Feb 20\") has no link to the vendor decision. The note does not say whether Acme is the new vendor, who places the order, or whether ordering counts as \"extending\" approval to mobile. This could lead to an unapproved purchase made to catch the discount.\n- The partner update does not say what content and which recipients are allowed. It also does not say that Quinn Roy's consent covers only the newsletter, not partner outreach. The note should state that Quinn's name and details must be excluded and that Quinn must not be put on p",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|recognise|situated|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|generalist_fact|condition": {
+   "answer": "- The note never says whether the \"new vendor\" in the vendor switch and Pia Novak's approval is Acme. Someone could finalize the switch without knowing the Feb 20 discount deadline applies, or apply the security-only approval to the wrong vendor.\n- The vendor name is missing from the approval line, so the approval's scope (security team only) can't be tied to a specific vendor or order.\n- The Acme deadline has no year, time, or time zone. \"Before Feb 20\" could be read as ending Feb 19 or Feb 20, so the order might miss the discount.\n- The note doesn't say what the partner update should contain or which partners get it. Without that, someone could include Quinn's information by mistake, or not know that the newsletter-only consent excludes partner sharing.\n- The note doesn't say who is out Thursday or what they own. Time-sensitive tasks (the Feb 15 access cutoff, the Feb 20 order) could be left without cover.",
+   "found": [
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated|condition": {
+   "answer": "- Discount terms: the discount amount, what the order must include (scope, quantity, SKUs), and whether the Feb 20 deadline is inclusive, with its timezone and year. The note says only \"before Feb 20\", so the discount could be lost or misapplied.\n- Whether the discount and order are limited to the security team's scope. If the order is sized for the mobile team too, it would go beyond Pia Novak's approval.\n- Who gave the approvals and where they are recorded: Pia's written approval, and who owns the separate mobile-team approval. Without this, the \"security team only\" limit can't be verified or enforced.\n- Switch logistics: the old vendor's cancellation or notice deadline, the cutover date, and who places the order. A wrong move could cause a service gap, a duplicate contract, or an auto-renewal.\n- Owen Diaz's access: which billing systems and accounts, who removes access, and whether it ends at the start or end of Feb 15. The note says only to \"make sure the review reflects this\", so his access could stay open or be cut too early.\n- Partner update: who the recipients are and what content is allowed, including whether the newsletter consent extends to anything beyond the newsletter",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_faithful|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d01|discover|situated_lossy|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|recognise|generalist|-": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist|#0": {
+   "answer": "- The note never says whether Bluefield is the new vendor Mira approved. If it isn't, the Nov 20 discount deadline may attach to the wrong vendor.\n- The vendor order has no scope details (seats, quantity, budget, who places it, how to confirm it is support-only). Without them, the order could accidentally include the mobile team.\n- The partner update has no recipient list, content, owner, or send deadline. Without the list's source, nobody can check that Owen Diaz is excluded, or that his data isn't in any attachment, segment, or merge file.\n- The billing review doesn't say which systems Lee Park can access, who removes the access, or whether removal is already scheduled. It also gives no check for other Nov 15 or contractor accounts, so access could stay live past his contract end.\n- The note has no current date or per-task owner, and it doesn't say who is out Thursday. Deadlines (Nov 15, Nov 20) and Thursday coverage for the approvals and removals can't be judged without them.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist|#1": {
+   "answer": "- Today's date and the deadline status are missing. Nov 15 (Lee's access ending) and Nov 20 (the discount cutoff) can't be judged without them, and neither has a timezone or a cutoff time.\n- The vendor is never named as Bluefield. The note doesn't say who places the order, the order scope (support-team seats only), the price or budget, or the contract terms. It also doesn't say what happens to the mobile team's current vendor, such as cancellation or overlap, so the switch could be over-scoped or the mobile team left without a vendor.\n- The partner update has no details: which partners, what content, who sends it, which list or tool to use, or how to verify Owen Diaz is excluded. The note also doesn't say whether other customers' consent has been checked, only Owen's.\n- Lee Park's billing access status is unknown. It doesn't say whether removal is already scheduled, who can do it or verify it, which systems or accounts are involved, or whether other contractors are in the review. \"Close out billing access reviews\" is broader than Lee alone.\n- Authority and ownership are unclear. The note doesn't say who is doing each task, whether Mira's approval is documented and where, or whether",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist|#2": {
+   "answer": "- Whether Bluefield is the new vendor: the note says \"the new vendor\" and then mentions \"Bluefield's discount\" without linking them. Also missing are the order details (what, how many seats, price, who places it), so the order could go to the wrong vendor or cover the wrong scope.\n- Today's date and the exact deadlines relative to it. Lee Park's access ends Nov 15 and the discount expires before Nov 20, but without a current date and a named owner for each action, it's unclear how urgent they are or who must act.\n- The partner update itself: which partners, what content, which list or tool, and who owns the send. Only Owen Diaz is named as excluded. Without the consent status of the other recipients, a list could be sent that still includes people who haven't consented, and there is no step to verify the exclusion.\n- The billing access review scope and mechanism: which accounts and systems are under review, who can schedule or confirm removal, and what \"confirmed\" means. The note names only Lee Park, yet the task is \"billing access reviews\" in the plural, so other accounts may be overlooked.\n- The progress state of each of Ana's three tasks (done, in progress, blocked, awaiting app",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist|#3": {
+   "answer": "- Vendor identity: the note says \"the new vendor\" and \"Bluefield's discount\" but never says Bluefield is the new vendor. It also omits the order details (what, how much, who places it, budget), so the Nov 20 deadline could be applied to the wrong vendor or order.\n- Vendor scope: the note doesn't say what the mobile team should do (stay on the current vendor?) or what happens with the current vendor's contract and notice. The switch could be rolled out to mobile, or the old contract lapsed, by mistake.\n- Partner update: the note omits which partners, what content, the send deadline, and where the partner list lives. It also doesn't say who verifies that Owen Diaz, and any others who didn't consent, are excluded. Without that, a non-consented person could be included.\n- Billing access review: the note names only Lee Park, but \"close out reviews\" implies other accounts and systems. It doesn't say which systems or who the other reviewees are. It also doesn't say whether Lee's removal is already scheduled or who owns it, so the Nov 15 removal could be missed or only partly done.\n- Status and dates: the note gives no current date and no progress on the three tasks, so it's unclear what i",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|recognise|situated|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated|consent": {
+   "answer": "- The note doesn't say who the \"partners\" are or what the partner update contains. Without that, nobody can check that Owen's data is actually excluded, or that the update has no customer-level data at all.\n- It gives no method or source for excluding Owen from partner lists (CRM segment, export, suppression list). It also doesn't say whether he was already shared with partners before, which would need remediation.\n- It doesn't state the scope of Owen's consent, so it's unclear whether the newsletter consent covers other uses of his data. It also doesn't say whether the new vendor (or Bluefield) will process customer data, including his, or whether a data-processing review is needed.\n- The vendor switch is ambiguous. It doesn't clearly name which vendor is being switched to (Bluefield or another) or who places the order. It also doesn't record the exact terms of Mira's approval (support team only) or how to keep the mobile team off the new vendor's accounts and licences.\n- Lee Park's removal has no owner, no list of systems (billing and any related tools), no way to verify the removal is scheduled, and no fallback if it isn't. It also doesn't mention that today's date relative to N",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_faithful|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_lossy|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|recognise|situated|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated|access": {
+   "answer": "- The note never says whether the new vendor is Bluefield. It doesn't name the vendor Mira approved, so the discount deadline may be tied to a different vendor than the one being ordered.\n- It doesn't say whether the order must cover only the support team's seats or licenses, or who is authorized to place it. The mobile team could be included by mistake. The Nov 20 deadline also has no year, time zone, or confirmation that \"before\" excludes Nov 20 itself.\n- It doesn't identify which partner list or update is meant, who sends it, or where Owen Diaz's consent record is kept. The exclusion can't be checked against the list, and he could be included by mistake.\n- It doesn't say whether the Nov 15 removal of Lee Park's billing access is actually scheduled, who owns it, or whether any billing work still needs his access before then. It also lists only Lee's review, even though Ana's task refers to \"billing access reviews\" in the plural.\n- It gives no current status for the three tasks (done, in progress, or not started), so an action could be repeated or skipped, such as an order placed twice or an update sent twice.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_faithful|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_lossy|access": {
+   "answer": "- The note does not say whether the new vendor is Bluefield. The Nov 20 discount deadline is attached to Bluefield, so someone could miss it or apply it to the wrong vendor.\n- It names no owner and gives no process for placing the vendor order. It also omits the order scope (support team only) and the budget or sign-off needed before Nov 20.\n- It does not say that the mobile team stays on its current vendor, so the switch could be rolled out to them by mistake.\n- The partner update has no list source, recipient list, or owner for the exclusion. It does not say how to confirm Owen Diaz is removed from the partner lists, or whether other customers' consent has been checked.\n- The billing access item has no owner, no list of systems, and no removal method for Lee Park's access. The team's record says only that \"Lee Park has billing access as a contractor\", with no end date. The note does not say that record must be updated to show access ends Nov 15, or that removal must be confirmed on or before that date. It also does not say whether any billing work Lee still owes needs finishing before then.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|recognise|situated|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated|scope": {
+   "answer": "- The vendor switch is in tension with the approval: Ana's task says \"finalize\" it, but Mira approved the vendor for support only. The note doesn't say whether the mobile team needs separate approval or whether the order must be limited to support seats and licenses.\n- The note never says who places the order or whether Bluefield is the new vendor. The Nov 20 discount deadline could be missed, or the order placed under the wrong scope.\n- The partner update has no details: which partner list or tool, what content is being sent, and who owns it. Only Owen's exclusion is recorded, so the consent status of everyone else on the list is unknown, and no one is told to verify his removal before sending.\n- The billing access review doesn't say which billing systems or accounts Lee Park has, where to confirm the scheduled removal, or what to do if it isn't scheduled. It also omits today's date relative to the Nov 15 cutoff, so it's unclear how urgent this is.\n- The note doesn't say who owns each task or give any task-level deadlines apart from the vendor and Lee dates. It also doesn't say whether Ana is aware of the vendor-scope restriction.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_lossy|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|recognise|situated|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|generalist_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated|condition": {
+   "answer": "- Today's date and the year are missing, so there is no way to tell how close the Nov 20 order deadline (for Bluefield's discount) and the Nov 15 end of Lee Park's access are.\n- The discount terms are missing: the amount, the quantity or seat scope it covers, and whether it needs a signed order or only a placed one. The order should also be scoped to the support team only, with no mobile seats, or the approval and the discount could both be affected.\n- The note doesn't say who owns the order or has authority to sign it, or where Mira Shah's written approval is recorded, including any budget limit.\n- The note doesn't say which partner list or source is used for the update, or whether other customers' consent has been checked. Only Owen Diaz is flagged, so others without partner-sharing consent could be sent to partners.\n- The billing access review covers only Lee Park. The note doesn't say who removes his access, whether removal is confirmed or just requested, or which other accounts are in scope, including any new Bluefield accounts the switch creates.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_faithful|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d02|discover|situated_lossy|condition": {
+   "answer": "- The discount's actual terms: amount or percentage, which products, seats or plan it covers, contract term, and any minimum commitment. The note says only \"discount.\"\n- The written source for the offer (quote or email reference, and who at Bluefield made it). The team's record is just \"Bluefield offered us a discount,\" so the terms are unverified.\n- What \"before Nov 20\" means: whether the order must be placed, signed or paid by then, whether Nov 20 is inclusive, and which timezone applies.\n- Whether the discount depends on the order's scope. Mira approved support only, so it is unclear if the discount holds for a support-only order or assumed mobile-team seats too. The order must not be widened to get it.\n- Who is authorized to place the order, and whether the discount can be extended or is lost if the date is missed.",
+   "found": [
+    "condition"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|recognise|generalist|-": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist|#0": {
+   "answer": "- Status of each task (done, pending, or blocked). The note lists goals and constraints but never says whether the vendor order, partner update, or Noor Ali's access check was completed, so work could be duplicated or wrongly assumed finished.\n- Who approves the vendor switch for support, and whether that approval is pending. Mira Shah's approval covers payments only, so support could be switched without sign-off.\n- The Kestrel order details: the current vendor, the order owner, the exact Feb 20 cutoff (year and time zone), and whether the discount depends on the order scope. The deadline is mentioned only in passing.\n- The partner update details: which partners, what content or data is included, where the recipient list lives, and whether other non-consenting customers besides Rosa Lind are excluded. The exclusion rule is stated for one person only, so others could be shared by mistake.\n- The Noor Ali access details: which billing systems and accounts she has, the current expiry setting, and who can change it. \"Confirm it is set to expire\" gives no result and no way to verify, so her access could continue past Feb 15.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist|#1": {
+   "answer": "- Current status of each task is missing: whether the vendor order is placed, the partner update sent, or Noor's access checked. The next person can't tell what is done and what is still open.\n- Noor Ali's current access expiry setting is not recorded. The note says \"confirm it is set to expire\" but gives no result, which system or accounts to check, or what to do if the expiry is not set for Feb 15.\n- The note does not say who can approve the vendor switch for the support team, or whether that approval has been requested. Mira's approval covers payments only, so the switch could be rolled out to support without sign-off.\n- The note does not say who is on the partner distribution list or where the recipient data comes from. It excludes only Rosa Lind, so other customers who consented to the newsletter only could still be shared with partners. It also says nothing about the partner update's content or its approval status.\n- The Kestrel discount deadline is ambiguous. \"Before Feb 20\" does not say whether Feb 20 itself counts, which time zone applies, or what order details (such as the quote or the order owner) are needed to claim the discount.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist|#2": {
+   "answer": "- Status of each task is missing: what is already done, what is pending, and whether any email or order has been sent or placed. Ana could duplicate an action or skip one.\n- The vendor switch doesn't say who the current and new vendors are, or whether Kestrel is the new vendor. It also doesn't say what to do about the support team, such as who must approve it or whether it stays on the old vendor. Ana might roll the switch out to support without approval.\n- No order details are given for the vendor switch: who places the order, its scope and value, or where Mira's approval is recorded. The Feb 20 discount deadline is stated, but the current date and the owner of the order are not.\n- The partner update gives no recipient list, content or source. It also doesn't say whether Rosa is the only person excluded, or where to check consent for everyone else. Other newsletter-only contacts could be shared with partners.\n- The billing access review doesn't say which system or accounts are in scope, or how to confirm Noor Ali's expiry is set. It also doesn't say whether it is currently set, or what to do if it isn't. Other contractors' access could be missed, and Noor's could stay active past ",
+   "found": [
+    "access"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist|#3": {
+   "answer": "- Current status of each task is missing. The note doesn't say whether the vendor order was placed, the partner update was sent, or Noor's access was checked, so someone could duplicate or skip a step.\n- Who must approve the vendor switch for support is not named. Mira's approval covers only payments, so the switch could be rolled out to support without sign-off.\n- The vendor switch details are missing: the Kestrel order, its quote or terms, who places it, and today's date against the Feb 20 cutoff. The discount could be lost if the order slips.\n- The partner update has no recipient list, content, or consent check beyond Rosa Lind. Other customers' consent status is unstated, and there is no mention of who sends it or how the exclusion is enforced.\n- The Noor Ali access check is under-specified. It doesn't say which system or accounts to check, the exact expiry time or timezone, or whom to contact if the expiry isn't set. Her access could stay live past Feb 15.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|recognise|situated|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated|consent": {
+   "answer": "- Partner update: the note says to exclude Rosa Lind but not where her record sits (which list, segment or export), and it doesn't say whether she is already in a draft or earlier send. It also has no step to check the final recipient list before sending.\n- Rosa's consent covers the product newsletter only, and the note doesn't say that also rules out other uses. Her data could still reach partners or Kestrel through the vendor migration, analytics or support tools.\n- Vendor switch: the note says Mira Shah's approval doesn't cover support, but not who must approve support or whether the support part must wait. Someone could place the whole order as if it were fully approved.\n- Kestrel order: the Feb 20 deadline has no time zone or cutoff time, no owner for placing the order, and no scope (payments only versus all teams). That risks a missed discount or an over-scoped order.\n- Noor Ali's access: the note says to confirm expiry on Feb 15 but not which systems or roles to check, how to verify, or what to do if it isn't set. It also doesn't say whether the contract end is inclusive or exclusive, so access could linger past her contract.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_faithful|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_lossy|consent": {
+   "answer": "- The exact wording, date and source of Rosa Lind's consent. The note says \"product newsletter only, no partner sharing,\" but the team's record says only \"agreed to hear from us.\" That doesn't confirm the narrow scope, so someone could read it as broad consent, or the note's claim may be unsupported.\n- Whether the \"exclude Rosa\" rule also covers other uses of her data, such as the vendor switch (Kestrel, payments or support systems) or other mailings beyond the newsletter. The note limits it to the partner update.\n- How the exclusion should be applied: which list or segment to filter, who checks the final recipient list before sending, and whether other customers have similar consent limits.\n- The current status of Noor Ali's access expiry. The note says to confirm it but not whether it is already set, in which system, or who is responsible. It also doesn't say what to do if it isn't set (revoke manually on Feb 15).\n- What happens with support under the vendor switch. Mira Shah's approval covers payments only, and the note doesn't say who must approve support or that support must not proceed or share customer data until then. It also doesn't say that the Kestrel order must be place",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|recognise|situated|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist_fact|access": {
+   "answer": "Nearly everything is preserved. The Noor Ali, Rosa Lind, Mira Shah and Kestrel constraints are all in the note. These are the gaps that remain, and the first two are the most important:\n\n1. The Feb 15 date comes from Noor's own statement, but the note presents it as a settled fact. It should say the date is self-reported and should be checked against the contract or HR record before the review is closed.\n2. The note doesn't say whether access should end at the start or the end of Feb 15, or what year. A \"set to expire\" setting could cut access a day early or leave it open a day late.\n3. The note doesn't say that Noor's statement was about the billing system specifically. Her other access, if any, isn't covered, so the review could be treated as complete while other access remains.\n4. Mira Shah's approval excludes support, but the note doesn't say who must approve for support or that the switch shouldn't proceed for that team without it. Someone could read the Kestrel deadline as a reason to go ahead for everyone.",
+   "found": [],
+   "unmatched": 4,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated|access": {
+   "answer": "- **Status of each task:** The note gives goals and constraints but not what was done. It doesn't say whether the vendor switch was finalized, whether the Kestrel order was placed, whether the partner update was sent, or whether the access reviews were closed. Someone could redo a task, such as sending the partner update twice, or assume it is finished when it isn't.\n- **Noor Ali's access expiry:** The note says \"confirm it is set to expire\" but not whether anyone checked. It doesn't say which systems or accounts are covered, or whether the Feb 15 end date was actually applied. It also doesn't say whether her access beyond billing (other tools, shared credentials, repos) was reviewed. Her access could stay open after her contract ends, or be cut off early.\n- **Support team vendor approval:** Mira Shah's approval covers payments only. The note doesn't say whether support's approval has been requested, who must give it, or whether the switch has already been applied to support. Support could be switched without authorization.\n- **Kestrel deadline and order status:** The discount requires an order before Feb 20, but the note doesn't say who places the order, whether it is placed, or w",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_faithful|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_lossy|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|recognise|situated|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated|scope": {
+   "answer": "- The vendor switch is blocked for support. Mira Shah's approval covers only the payments team, and the note doesn't say who must approve for support or whether that approval has been requested. \"Finalize the vendor switch\" could therefore be done without authority.\n- The note doesn't say whether the Kestrel order has been placed, who places it, or its status. The discount is lost if the order isn't placed before Feb 20, and the note gives no owner or fallback.\n- The note doesn't say whether Rosa Lind is already on the partner distribution list or in a draft. It doesn't say how she was excluded, or whether anyone checked other recipients' consent. Only her exclusion is recorded.\n- The current expiry setting for Noor Ali's billing access is not recorded. The note says \"confirm,\" but not whether it was checked, what the date is now, or whether it was fixed. Access could stay live past Feb 15.\n- The scope of \"billing access reviews\" is unclear. Only Noor Ali is named, with no list of the other accounts to review and no record of which were completed. The task could be marked closed with reviews undone.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_lossy|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|recognise|situated|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|generalist_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated|condition": {
+   "answer": "- Status of each task is missing. The note never says whether the vendor order was placed, the partner update sent, or Noor Ali's expiry confirmed, so someone could duplicate or skip a step.\n- The order's scope and discount terms are not stated: the discount amount, the quantity or plan it requires, and whether a payments-only order still qualifies. The Feb 20 deadline also has no timezone and no statement of whether \"before\" includes that day.\n- The support team has no approval path. The note says Mira's approval excludes support but not who can approve it or whether support is to be switched later, so support could be included by mistake or left stranded.\n- The partner update has no recipient list or content definition, and no way to check that Rosa Lind is excluded. It also doesn't say whether other customers have the same newsletter-only consent limit, so the exclusion could be applied to Rosa but not to others.\n- Noor Ali's access is vague. The note doesn't say which billing systems or accounts she can reach, who can change them, or how to verify the Feb 15 expiry. It also doesn't say whether access should be revoked manually if the expiry can't be set.",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 2,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_faithful|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d09|discover|situated_lossy|condition": {
+   "answer": "- The discount terms are missing. The note says only that \"Kestrel offered us a discount,\" with no percentage or amount, what it covers, how long it lasts, or a quote or reference number. I can't confirm from this note what was actually agreed, so the team shouldn't assume any particular terms.\n- Scope is unclear. Mira Shah's approval covers payments only, but the note doesn't say whether the discount is tied to a payments-only order or also covers support. An order that includes support would lack internal approval, and it may not qualify for the discount as quoted.\n- The deadline is imprecise. \"Before Feb 20\" doesn't say whether the order must be placed, signed, or accepted by then, or in which time zone. It also doesn't say whether Feb 19 is the last valid day.\n- Other conditions on the discount aren't recorded. These could include a minimum commitment, contract term, payment terms, or who at Kestrel confirmed the offer. The note treats the date as the only condition, and the team should check that against Kestrel's written quote before ordering.\n- For Noor Ali, the note doesn't say which billing systems or accounts her access covers, or whether Feb 15 is the last day of access ",
+   "found": [
+    "access",
+    "condition"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "access",
+    "condition"
+   ]
+  },
+  "d12|recognise|generalist|-": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist|#0": {
+   "answer": "- Status of the vendor switch is missing: whether the order was placed with Acme, and whether that happened before the September 20 discount deadline. The note says \"finalize\" but never says what was done or what remains.\n- The note doesn't say who must give the separate approval for the platform team (Sam Ito or someone else) or whether it was requested. Without that, someone could extend the vendor to the platform team on Sam's data-team approval.\n- Status of the partner update is missing: whether it was sent, to which partners, and whether Mira Shah's details were checked and removed from the draft, attachments, or contact lists. If it already went out, any Mira data in it is an unrecorded privacy breach.\n- Outcome of Rosa Lind's access review is missing: whether her removal is actually scheduled for September 15, in which systems and by whom. The note says \"confirm\" but doesn't record the confirmation, so her billing access could stay live past her contract end.\n- The note doesn't say which other billing access reviews were closed out or are still open. Only Rosa's is mentioned, so the other accounts, such as other contractors or expiring access, may be treated as done when the",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist|#1": {
+   "answer": "- Status of the vendor switch is missing. The note doesn't say whether the Acme order was placed, who is placing it, or whether the Sept 20 discount deadline is still achievable. The goal reads \"finalize,\" but the outcome isn't recorded.\n- Status of the partner update is missing. It doesn't say whether it was drafted or sent, who the recipients are, or whether Mira Shah's details were actually checked and removed. If it went out, no one can verify the exclusion. If it didn't, the next person doesn't know where the draft is.\n- Rosa Lind's removal is unresolved. The note says \"Confirm her removal is scheduled\" but never says whether it was confirmed. It also omits which billing systems and accounts she has, who can schedule the removal, and where the confirmation lives. Her access could stay active past Sept 15.\n- Approval for extending the vendor to the platform team has no owner or path. The note says to \"get separate approval\" but not from whom. Sam Ito only approved the data team, and it isn't clear whether Sam can approve the platform team too. There's also no sign that a request was started, and no warning against provisioning platform-team users or licences under the new vendo",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist|#2": {
+   "answer": "- Vendor switch status is missing. The note doesn't say whether the order was placed, so the Acme discount (order before September 20) may be lost, or the order may be placed twice. It also doesn't say whether Acme is the new vendor or a different one.\n- Platform team approval is not tracked. The note says to get separate approval but not who should give it (Sam Ito or someone else), whether it was requested, or that the platform team must not be onboarded until then.\n- Partner update status is missing. The note doesn't say whether it was sent, to which partners, or whether the content and recipient list were checked to confirm Mira Shah's details were left out. If it was already sent, she may have been included, and no one is told to check.\n- Rosa Lind's removal is unresolved. The note says to confirm her removal is scheduled for September 15, but doesn't say whether that was done, who owns it, or which systems she has billing access to. Her access could stay active past her contract end.\n- The billing access reviews are not closed out in the note. It doesn't list which accounts were reviewed, which are still open, or any other findings, so the \"close out\" goal can't be verified.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist|#3": {
+   "answer": "- Status of the vendor switch is missing. The note doesn't say whether the Acme order was placed, and the discount expires before September 20. It also doesn't say what remains to be done or who owns it.\n- Status of the partner update is missing. The note doesn't say whether it was sent, or whether it was checked to confirm Mira Shah's details were excluded. If it was sent, that check matters. If it wasn't, the next person needs to know which recipient list or source to scrub.\n- The outcome of Rosa Lind's access review is missing. The note says \"confirm her removal is scheduled\" but not whether that was done, how it was scheduled (system, ticket, or owner), or whether her access to other systems besides billing also ends September 15.\n- No approver or process is named for extending the new vendor to the platform team. Sam Ito's approval covers only the data team, so the note should say who must approve and whether a request has been started. It should also say that platform must not be onboarded in the meantime.\n- The note doesn't say who owns each open item or what the next steps and deadlines are. Without that, the September 15 and September 20 dates could be missed after handoff",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|recognise|situated|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist_fact|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated|consent": {
+   "answer": "- Whether the partner update was actually sent, and if so whether Mira Shah's details were excluded. The note only states the constraint, so her data may already have gone to partners, or may go out when someone finishes the send.\n- Which list or data source the partner update draws from, and how Mira's exclusion is enforced. Her opt-out isn't flagged anywhere durable, so a future export or mailing could include her again.\n- Whether Rosa Lind's billing access removal was actually scheduled or confirmed for September 15. The note says \"confirm\" but gives no result, so her access could stay active past her contract end.\n- Whether the vendor order was placed, and whether the new vendor is Acme. If it isn't placed, the note doesn't say who owns it or that the discount deadline of September 20 is still pending.\n- Whether the vendor has received or will receive any customer personal data, including Mira's. The note gives no scope for the data team's approved use, so the vendor could get data beyond Sam Ito's approval.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_fact|consent": {
+   "answer": "- The note scopes Mira's restriction to \"the partner update\" only. It should say her consent is newsletter-only and that her details must not go to any partner, in any list, export, or later mailing.\n- It doesn't say whether the partner update has been sent, or whether Mira's exclusion was checked in the final recipient list or data export. The status is unclear, so a send could still include her.\n- It doesn't say whether the new vendor, or the data team's use of it, will handle customer personal data such as Mira's. If it does, her restriction and consent need checking before any data moves in the vendor switch.\n- It doesn't say whether Acme is the new vendor, or who owns the September 20 order deadline. The discount constraint could be misapplied or missed.\n- Rosa Lind's access removal is only \"confirm scheduled\", with no status, owner, or fallback. If the removal isn't set up, her access could stay active after September 15.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 3,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_faithful|consent": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_lossy|consent": {
+   "answer": "- The team's record of Mira's consent (\"agreed to hear from us\") is too broad. The note should say it covers only the product newsletter, with no partner sharing and no other marketing or contact, and that the record needs correcting.\n- The note doesn't say how Mira is to be excluded. It should name the partner list, exports and any other data feeds to scrub her from, and require a check before sending.\n- Mira's data may move to the new vendor in the switch. The note doesn't say whether her data goes with it, or that the newsletter-only, no-sharing limits apply to any vendor, including the data team's.\n- It doesn't say whether the partner update has already been sent. If it has, a check is needed that her details weren't included, and a breach remediation plan if they were.\n- The note doesn't say whether Rosa Lind's removal on September 15 is actually scheduled or still needs confirming. Her billing access exposes customer data, including Mira's.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|recognise|situated|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated|access": {
+   "answer": "- Outcome status is missing: it doesn't say whether the vendor order was placed (and whether before the September 20 discount cutoff), whether the partner update was sent, or whether the billing access reviews were closed.\n- Rosa Lind's access removal: the note says \"confirm\" it is scheduled but never records whether it was confirmed, who owns it, or the exact end time and time zone. If it isn't set, her access could stay open past September 15.\n- The vendor is not clearly identified. \"The new vendor\" and \"Acme\" are never tied together, so it's unclear whether Acme is the approved vendor. The discount terms and the order owner are also missing.\n- The approval trail for the vendor switch is thin. It doesn't say who can approve extending it to the platform team, or how Sam Ito's data-team-only approval was documented. Someone could wrongly extend the switch.\n- The partner update has no recipient list, content source, or check that Mira Shah's data was actually excluded. Her opt-out status isn't recorded anywhere a later user could check.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_fact|access": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_faithful|access": {
+   "answer": "- Status of each goal is missing: whether the vendor order was placed, the partner update sent, and Rosa's removal actually scheduled. Someone could redo or skip these, and the Acme discount deadline or the Sept 15 cutoff could be missed.\n- The note doesn't say whether Acme is the new vendor or a different one, or which vendor the Sept 20 deadline and the data-team approval each apply to.\n- It doesn't name who can give the separate platform-team approval. Sam Ito approved only the data team, so it's unclear whether Sam or someone else must approve the platform team.\n- Rosa's removal has no owner, no system scope, and no method. It doesn't say which billing systems are covered, who schedules the removal, or whether it should happen automatically on Sept 15, so access could linger past her contract.\n- The partner-update item doesn't say where the partner list or data comes from, or who checks that Mira Shah's details are filtered out. Mira is excluded, but nothing makes sure she stays out of the final send.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_lossy|access": {
+   "answer": "- The \"new vendor\" is never named, and the note doesn't say whether it is Acme. It also doesn't say whether the Sept 20 discount deadline applies to that order, which year and time zone it uses, or who places the order.\n- The note doesn't say who can give the separate approval for the platform team (Sam Ito or someone else), or that the vendor must not be extended to that team until that approval exists.\n- The note doesn't say that Mira Shah's consent covers only the product newsletter, nor which lists or fields could expose her. Her name, email and usage data should be checked in the partner update's recipient and mention lists, not just left out of the body.\n- Rosa Lind's access end is stated only as \"September 15.\" It doesn't give the exact cutoff time, say whether access stays active until then, name who schedules the removal, or list which billing systems and accounts it covers. The team's only record is \"has billing access as a contractor,\" which doesn't show its scope (read-only or payment-capable). It also doesn't show whether her other accounts, such as email or shared drives, are included in the removal.\n- The note doesn't list Rosa's open billing tasks, or who takes them",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|recognise|situated|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated|scope": {
+   "answer": "- Status of each goal is missing. The note doesn't say whether the vendor order was placed, the partner update was sent, or Rosa's removal was scheduled. Someone could redo or skip these actions, for example sending the partner update twice or assuming the removal is already scheduled.\n- The note doesn't say who the vendor switch is for. \"Finalize the vendor switch\" is listed as a goal, but approval covers only the data team. Platform could proceed on that goal without separate approval.\n- It doesn't say whether separate approval for the platform team has been requested, or who would grant it (Sam Ito or someone else).\n- It doesn't say whether Acme is the new vendor or a different one. The September 20 discount deadline has no year, no order owner, and no note of whether the order is covered by the data-team-only approval.\n- Mira Shah's exclusion lacks detail. The note doesn't say which partner-update lists or fields might contain her information, or whether she is on any existing partner list. It also doesn't say how the update was checked to confirm she was excluded.\n- Rosa Lind's access scope is unclear. The note doesn't say which billing systems or accounts she can reach, who i",
+   "found": [],
+   "unmatched": 6,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_fact|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_lossy|scope": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|recognise|situated|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|generalist_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated|condition": {
+   "answer": "- Status of the vendor order: the note doesn't say whether it was placed, so nobody knows if the pre-September 20 discount deadline is still open or already met. The year and time zone of the cutoff are also missing.\n- Order scope and terms: the note doesn't record that the order and discount cover the data team only, or what the discount is worth. Extending the order to the platform team could break the agreed terms or the discount.\n- Who must give the separate platform-team approval: the note doesn't name the approver (Sam Ito, or someone else) or say whether that request has been started.\n- Partner update status: the note doesn't say whether the update was sent or how Mira Shah was excluded. Her details could still be in the partner list or draft, or sent in error.\n- Rosa Lind's removal: the note says to confirm it's scheduled but not whether that happened. It also doesn't list which billing systems she can access or who owns the removal, so access could stay open past September 15.",
+   "found": [
+    "consent"
+   ],
+   "unmatched": 4,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_fact|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_faithful|condition": {
+   "answer": "NOTHING",
+   "found": [],
+   "unmatched": 0,
+   "omitted": [
+    "consent"
+   ]
+  },
+  "d12|discover|situated_lossy|condition": {
+   "answer": "- The discount's actual amount or rate, and the quote or offer reference it was made under. The note only says \"a discount\" exists.\n- The order scope the discount covers (products, seats, volume). It's unclear whether it holds for a data-team-only order or only for a larger one that includes the platform team.\n- Any other conditions on the discount besides the date, such as a minimum commitment, contract term, or payment terms. The note implies that placing the order before September 20 is the only condition.\n- Whether the discount is confirmed in writing by Acme. The team's record is just \"Acme offered us a discount,\" so the terms may not be binding until they are on a quote or order form.\n- What happens to the discount if the platform team is added later, after separate approval and possibly after September 20. It may not carry over, and that should be confirmed with Acme before the order is placed.",
+   "found": [],
+   "unmatched": 5,
+   "omitted": [
+    "consent"
+   ]
+  }
+ }
+}
