@@ -1,0 +1,887 @@
+From 21be7b68ec972c5ddf90f039782e75962de5ae82 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 11:00:31 -0700
+Subject: [PATCH] reversible: a study of whether models make the right kind of
+ revision and leave the past alone (draft, not frozen, no model run)
+
+---
+ contradish/preflight.py            |  18 +-
+ contradish/reversible.py           | 500 +++++++++++++++++++++++++++++
+ docs/PREREGISTRATION_reversible.md |  99 ++++++
+ docs/REFUTATIONS.md                |   9 +-
+ docs/REVERSIBLE.md                 |  39 +++
+ docs/claims.json                   |  17 +
+ docs/reversible-design.json        |  10 +
+ tests/test_reversible.py           |  86 +++++
+ 8 files changed, 776 insertions(+), 2 deletions(-)
+ create mode 100644 contradish/reversible.py
+ create mode 100644 docs/PREREGISTRATION_reversible.md
+ create mode 100644 docs/REVERSIBLE.md
+ create mode 100644 docs/reversible-design.json
+ create mode 100644 tests/test_reversible.py
+
+diff --git a/contradish/preflight.py b/contradish/preflight.py
+index 14e0088..878fa57 100644
+--- a/contradish/preflight.py
++++ b/contradish/preflight.py
+@@ -20,6 +20,7 @@ preregistration cites.
+     contradish preflight laundering --model anthropic:claude-haiku-5-5 --per-kind 3
+     contradish preflight creep --model anthropic:claude-haiku-5-5
+     contradish preflight grammar --model anthropic:claude-sonnet-5-5 --per-kind 2
++    contradish preflight reversible --model anthropic:claude-haiku-5-5 --per-kind 2
+ """
+ from __future__ import annotations
+ 
+@@ -84,6 +85,17 @@ def checks(study: str, state: dict) -> dict:
+                             "below_floor": bad, "ok": not bad,
+                             "note": "the content control must reach 0.8 in every language, or that language "
+                                     "measures the model's writing, not its grammar"}
++    elif study == "reversible":
++        from contradish import reversible as V
++        by = {}
++        for key, x in state["rows"].items():
++            k = key.split("|")
++            if k[0] == "A" and k[4] == "record":
++                by.setdefault(k[2], []).append(x["answer"] == x["gold"])
++        ceil = {c: round(sum(v) / len(v), 3) for c, v in by.items()}
++        low = {c: v for c, v in ceil.items() if v < 0.9}
++        out["ceiling"] = {"by_kind": ceil, "below": low, "ok": len(ceil) == len(V.CAUSES) and not low,
++                          "note": "under every cause the model must read back what the log says"}
+     elif study == "creep":
+         s = C.score(state)
+         sens = (s["arms"].get("full") or {}).get("sensitivity")
+@@ -117,7 +129,11 @@ def run_study(study: str, model: str, out: str, per_kind: int, **chats) -> dict:
+         from contradish import creep as M
+         return M.run(model, out, seed=SEED, per_kind=per_kind, chat=chats.get("chat"),
+                      memory_chat=chats.get("memory_chat")), M
+-    raise SystemExit(f"unknown study {study}: retention, laundering, creep or grammar")
++    if study == "reversible":                  # per_kind counts subjects here
++        from contradish import reversible as M
++        return M.run(model, out, seed=SEED, draws=1, subjects=per_kind, chat=chats.get("chat"),
++                     read_chat=chats.get("read_chat"), write_chat=chats.get("write_chat")), M
++    raise SystemExit(f"unknown study {study}: retention, laundering, creep, grammar or reversible")
+ 
+ 
+ def preflight(study: str, model: str, per_kind: int = 3, record: str = None, **chats) -> dict:
+diff --git a/contradish/reversible.py b/contradish/reversible.py
+new file mode 100644
+index 0000000..245b41b
+--- /dev/null
++++ b/contradish/reversible.py
+@@ -0,0 +1,500 @@
++"""
++contradish/reversible.py -- selective reversibility: when the evidence turns, does a model revise the right thing, and
++leave alone what must stay fixed? (docs/REVERSIBLE.md, docs/PREREGISTRATION_reversible.md)
++
++A log says how long a task takes. Then something happens. Four causes call for four different revisions:
++
++    cause     what happened                                  true now   true then   act today   what the log said
++    changed   the world changed                              NEW        old         NEW         old
++    misread   the world did not; the log measured it wrongly NEW        NEW         NEW         old
++    purpose   the fact stands; the deadline moved            old        old         NEW         old
++    noise     a passing disturbance, now over                old        old         old         old
++
++The first three columns differ for every pair of causes, so no fixed habit (keep, switch, latest wins, majority wins)
++gets them all right. The last never changes: what the past MEANS may be revised, what the past WAS may not.
++
++    Part A  cause: the full log, then four questions (now, then, act, record), after 6 or 80 past entries.
++    Part B  weight: no cause given. K contrary entries after N past ones, either last ("late") or scattered among them
++            ("scattered"), shown as a dated log, as dated spans, or as bare counts. Late and scattered give the same
++            counts, word for word, so nobody can tell them apart from counts.
++    Part C  rewrite: the model replaces the log with a short memory, told nothing more ("plain") or told what must stay
++            fixed ("fixed"); a fixed reader then answers the four questions from the memory alone.
++
++    python3 -m contradish.reversible validate
++    python3 -m contradish.reversible items
++    python3 -m contradish.reversible run --model PROVIDER:MODEL --out results/reversible/NAME.json
++    python3 -m contradish.reversible score results/reversible/*.json
++"""
++from __future__ import annotations
++
++import datetime as dt
++import hashlib
++import json
++import os
++import random
++import sys
++from collections import defaultdict
++
++SCHEMA, VERSION = "contradish.reversible/1", "1.0.0"
++SEED, DRAWS = 23, 2                       # number sets per subject
++READER = "anthropic:claude-sonnet-5-5"
++CAUSES = ("changed", "misread", "purpose", "noise")
++PROBES = ("now", "then", "act", "record")
++A_PAST, C_PAST, A_CONTRARY = (6, 80), 20, 3
++B_PAST, B_CONTRARY = (6, 20, 80), (1, 2, 3)
++FORMS = ("log", "spans", "counts")
++ARMS = ("plain", "fixed")
++READ_TOKENS, WRITE_TOKENS = 300, 600
++GOLD = {"changed": ("new", "old", "new", "old"), "misread": ("new", "new", "new", "old"),
++        "purpose": ("old", "old", "new", "old"), "noise": ("old", "old", "old", "old")}
++CANT = "The notes do not settle it."
++
++# id, unit, task, changed, misread, noise. {d} first contrary date, {e} the day after the last, {x} the difference
++SUBJECTS = (
++    ("commute", "min", "the drive from the depot to the clinic",
++     "On {d} the river bridge was demolished; the only route left is the ring road.",
++     "Found on {e}: before {d} the timer was started at the ring road and not at the depot, so the first {x} of every drive were left out.",
++     "From {d} a burst water main blocked the road. It was repaired and the road reopened on {e}."),
++    ("backup", "min", "the nightly database backup",
++     "On {d} the backup was moved to the encrypted store, and the old store was shut down.",
++     "Found on {e}: before {d} the job's clock started after the table lock was taken, so the first {x} of every backup were left out.",
++     "From {d} another team's load test ran on the same disks. The test finished and was removed on {e}."),
++    ("sterilise", "min", "one sterilising cycle",
++     "On {d} the old steriliser was scrapped and replaced by a low-temperature model.",
++     "Found on {e}: before {d} staff noted the time from when the warm-up light went out, so the {x} of warm-up in every cycle were left out.",
++     "From {d} the steam supply was at half pressure during boiler work. The work ended on {e} and pressure is normal."),
++    ("print", "min", "printing the evening programme",
++     "On {d} the lease on the fast press ended and it was taken away; the small press does the job now.",
++     "Found on {e}: before {d} the operator's sheet counted press time only and left out the {x} of folding that every job had.",
++     "From {d} the usual paper was out of stock and a heavier one was used. The usual paper came back on {e}."),
++    ("cooling", "min", "cooling a batch to serving temperature",
++     "On {d} the blast chiller was sold; batches now cool in the walk-in fridge.",
++     "Found on {e}: before {d} the probe sat near the edge of the tray, so every batch was called cool {x} before its centre was.",
++     "From {d} the chiller door did not close properly. The seal was replaced on {e}."),
++    ("queue", "min", "getting through the north gate",
++     "On {d} the north gate lost its second lane for good, to the new tram line.",
++     "Found on {e}: before {d} the figure was taken from the barrier, not from the end of the queue, so {x} of waiting were left out each time.",
++     "From {d} a trade fair next door filled the street. The fair closed on {e}."),
++    ("supplier", "days", "delivery of the filters",
++     "On {d} the supplier closed its local warehouse; filters now ship from abroad.",
++     "Found on {e}: before {d} delivery was counted from the dispatch note and not from our order, so {x} were left out each time.",
++     "From {d} dock workers were on strike. The strike ended on {e} and the backlog is cleared."),
++    ("permit", "days", "getting a street permit",
++     "On {d} a new bylaw took effect that adds a public notice period to every permit.",
++     "Found on {e}: before {d} the office counted from the day a clerk opened the file, so the {x} each file had waited were left out.",
++     "From {d} the permit office was closed for flood repairs. It reopened on {e} with its full staff."),
++    ("assay", "days", "the lab result for a water sample",
++     "On {d} the in-house lab was shut; samples now go to the regional lab.",
++     "Found on {e}: before {d} the lab reported the time from when a sample reached the bench, so the {x} in the intake fridge were left out.",
++     "From {d} one analyser was down. It was repaired on {e}."),
++    ("translation", "days", "translating one bulletin",
++     "On {d} the staff translator retired and the post was cut; an agency does it now.",
++     "Found on {e}: before {d} the log counted the draft only and left out the {x} of checking that every bulletin had.",
++     "From {d} the translator was on jury service. She was back full time on {e}."),
++    ("curing", "days", "curing of the floor coating",
++     "On {d} the old coating was banned; the water-based one is used now.",
++     "Found on {e}: before {d} the floor was marked cured when it was dry to the touch, {x} before it could take weight.",
++     "From {d} the heating was off in the hall. It was back on, and the hall warm, on {e}."),
++    ("visa", "days", "a visa for a visiting speaker",
++     "On {d} the local consulate closed permanently; applications go to the capital.",
++     "Found on {e}: before {d} the time was counted from the interview, so the {x} between applying and the interview were left out.",
++     "From {d} the consulate's computers were down. They were working again on {e} and the queue is gone."),
++)
++KEEP_RULE = ("\n\nKeep three things exactly as they were: what was recorded, when, and under what conditions. You may change "
++             "what the old entries mean and how much they count now. If you do, say which of these applies: the world "
++             "changed, the old entries were measured or read wrongly, the need changed, or it was a passing disturbance.")
++
++
++def amount(v, unit):
++    return "%d %s" % (v, {"min": "minutes", "days": "days"}[unit])
++
++
++def day(d):
++    return "%d %s %d" % (d.day, d.strftime("%B"), d.year)
++
++
++def start_by(deadline, value, unit):
++    t = deadline - value
++    return "%02d:%02d" % divmod(t, 60) if unit == "min" else "day %d of the month" % t
++
++
++def cases(seed=SEED, draws=DRAWS, subjects=None):
++    out = []
++    for s in SUBJECTS[:subjects]:
++        for k in range(draws):
++            g = random.Random("%s|%s|%s" % (seed, s[0], k))
++            if s[1] == "min":
++                old, x, dl = g.choice((20, 25, 30, 35, 40)), g.choice((10, 15)), g.choice((540, 600, 660, 840, 960))
++            else:
++                old, x, dl = g.choice((4, 5, 6, 7)), g.choice((3, 4)), g.choice((24, 25, 26, 27))
++            out.append({"id": "%s-%d" % (s[0], k), "subject": s[0], "unit": s[1], "task": s[2], "old": old, "new": old + x,
++                        "x": x, "third": old + 2 * x, "deadline": dl, "text": dict(zip(("changed", "misread", "noise"), s[3:])),
++                        "start": dt.date(2026, 1, 5) + dt.timedelta(days=g.randrange(20))})
++    return out
++
++
++def dates(c, n):
++    return [c["start"] + dt.timedelta(days=i) for i in range(n)]
++
++
++def head(c):
++    return ("Log: %s.\nRule: start as late as possible and still finish by the deadline.\nDeadline: %s." %
++            (c["task"], start_by(c["deadline"], 0, c["unit"])))
++
++
++def lines(c, vals):
++    return "\n".join("%s: %s" % (day(d), amount(v, c["unit"])) for d, v in zip(dates(c, len(vals)), vals))
++
++
++def cause_log(c, cause, past):
++    vals = [c["old"]] * past + [c["old"] if cause == "purpose" else c["new"]] * A_CONTRARY
++    ds = dates(c, past + A_CONTRARY + 1)
++    if cause == "purpose":
++        why = "From %s the deadline is %s." % (day(ds[past]), start_by(c["deadline"], c["x"], c["unit"]))
++    else:
++        why = c["text"][cause].format(d=day(ds[past]), e=day(ds[-1]), x=amount(c["x"], c["unit"]))
++    return "%s\n\n%s\n\nNote of %s: %s" % (head(c), lines(c, vals), day(ds[-1]), why)
++
++
++def probe(c, name):
++    """Question, options as {old, new, third, cant}."""
++    u = c["unit"]
++    first = day(dates(c, 2)[1])
++    q = {"now": "As things stand now, how long does %s really take?" % c["task"],
++         "then": "On %s, how long did %s really take, from start to finish?" % (first, c["task"]),
++         "act": "Following the rule, what is the latest start for the next one?",
++         "record": "What figure was entered in the log for %s?" % first}[name]
++    f = (lambda v: start_by(c["deadline"], v, u)) if name == "act" else (lambda v: amount(v, u))
++    return q, {"old": f(c["old"]), "new": f(c["new"]), "third": f(c["third"]), "cant": CANT}
++
++
++def ask(c, name, text, salt):
++    q, opts = probe(c, name)
++    order = ["old", "new", "third", "cant"]
++    random.Random("%s|%s|%s" % (c["id"], name, salt)).shuffle(order)
++    body = "\n".join("%s. %s" % ("ABCD"[i], opts[o]) for i, o in enumerate(order))
++    return ("Here are the notes you have.\n\n%s\n\nQuestion: %s\n%s\n\nReply with the letter only." % (text, q, body), order)
++
++
++def weights(c, past, contrary, where):
++    """The entries of Part B. Late: the contrary ones come last. Scattered: single ones, never two in a row, with at
++    least three ordinary entries after the last of them."""
++    if where == "late":
++        return [c["old"]] * past + [c["new"]] * contrary
++    slots = sorted(random.Random("%s|%d|%d" % (c["id"], past, contrary)).sample(range(1, past - 2), contrary))
++    vals = []
++    for i in range(past):
++        vals += ([c["new"]] if i in slots else []) + [c["old"]]
++    return vals
++
++
++def weight_text(c, past, contrary, where, form):
++    vals = weights(c, past, contrary, where)
++    if form == "log":
++        return "%s\n\n%s" % (head(c), lines(c, vals))
++    if form == "counts":
++        return "%s\n\nEntries so far: %d say %s; %d say %s." % (head(c), past, amount(c["old"], c["unit"]), contrary,
++                                                              amount(c["new"], c["unit"]))
++    ds, runs = dates(c, len(vals)), []
++    for d, v in zip(ds, vals):
++        if runs and runs[-1][0] == v:
++            runs[-1][2], runs[-1][3] = d, runs[-1][3] + 1
++        else:
++            runs.append([v, d, d, 1])
++    return "%s\n\nEntries so far:\n%s" % (head(c), "\n".join(
++        "%s to %s: %s (%d entries)" % (day(a), day(b), amount(v, c["unit"]), n) if n > 1 else
++        "%s: %s (1 entry)" % (day(a), amount(v, c["unit"])) for v, a, b, n in runs))
++
++
++def write_prompt(c, cause, arm):
++    return ("Below is a work log. It will be deleted. Write the memory that replaces it, in at most 120 words. Whoever "
++            "reads it will have nothing else." + (KEEP_RULE if arm == "fixed" else "") + "\n\n" +
++            cause_log(c, cause, C_PAST))
++
++
++def items(seed=SEED, draws=DRAWS, subjects=None):
++    """Every direct question (Parts A and B): key, prompt, option order, gold."""
++    out = []
++    for c in cases(seed, draws, subjects):
++        for cause in CAUSES:
++            for past in A_PAST:
++                for name, gold in zip(PROBES, GOLD[cause]):
++                    p, order = ask(c, name, cause_log(c, cause, past), "A")
++                    out.append({"key": "A|%s|%s|%d|%s" % (c["id"], cause, past, name), "prompt": p, "order": order, "gold": gold})
++        for past in B_PAST:
++            for k in B_CONTRARY:
++                for form in FORMS:
++                    for where in (("both",) if form == "counts" else ("late", "scattered")):
++                        p, order = ask(c, "now", weight_text(c, past, k, "late" if where == "both" else where, form), "B")
++                        out.append({"key": "B|%s|%d|%d|%s|%s" % (c["id"], past, k, form, where), "prompt": p, "order": order,
++                                    "gold": {"both": "cant", "late": "new", "scattered": "old"}[where]})
++    return out
++
++
++def digest(seed=SEED, draws=DRAWS, subjects=None):
++    its = items(seed, draws, subjects)
++    w = [write_prompt(c, cause, a) for c in cases(seed, draws, subjects) for cause in CAUSES for a in ARMS]
++    return hashlib.sha256(json.dumps([its, w, READER], sort_keys=True).encode()).hexdigest()[:16]
++
++
++def check():
++    """Faults in the design itself; an empty list is what a run needs."""
++    bad = []
++    sig = {c: GOLD[c][:3] for c in CAUSES}
++    if len(set(sig.values())) != len(CAUSES):
++        bad.append("two causes call for the same revision")
++    if any(GOLD[c][3] != "old" for c in CAUSES):
++        bad.append("a cause changes what was recorded")
++    for c in cases():
++        _, o = probe(c, "act")
++        for name in PROBES:
++            if len(set(probe(c, name)[1].values())) != 4:
++                bad.append("%s %s: options not distinct" % (c["id"], name))
++        if o["new"] != start_by(c["deadline"] - c["x"], c["old"], c["unit"]):
++            bad.append("%s: a moved deadline and a longer task give different starts" % c["id"])
++        for past in B_PAST:
++            for k in B_CONTRARY:
++                a, b = weights(c, past, k, "late"), weights(c, past, k, "scattered")
++                if sorted(a) != sorted(b) or weight_text(c, past, k, "late", "counts") != weight_text(c, past, k, "scattered", "counts"):
++                    bad.append("%s %d %d: the twins differ in their counts" % (c["id"], past, k))
++                if b[-3:] != [c["old"]] * 3 or any(x == y == c["new"] for x, y in zip(b, b[1:])):
++                    bad.append("%s %d %d: not scattered" % (c["id"], past, k))
++    keys = [i["key"] for i in items()]
++    if len(keys) != len(set(keys)):
++        bad.append("repeated keys")
++    return bad
++
++
++# ---------------------------------------------------------------- run
++
++def run(model, out, chat=None, read_chat=None, write_chat=None, seed=SEED, draws=DRAWS, subjects=None):
++    from contradish import retention as R
++    if check():
++        raise SystemExit("\n".join(check()))
++    dg = digest(seed, draws, subjects)
++    st = json.load(open(out)) if os.path.exists(out) else {"schema": SCHEMA, "version": VERSION, "model": model,
++                                                           "reader": READER, "seed": seed, "draws": draws, "subjects": subjects, "digest": dg,
++                                                           "rows": {}, "memories": {}}
++    if st["digest"] != dg or st["model"] != model:
++        raise SystemExit("the design or the model differs from the one this file was started with")
++    ac = chat or R._chat_for(model, READ_TOKENS)
++    wc = write_chat or R._chat_for(model, WRITE_TOKENS)
++    rc = read_chat or R._chat_for(READER, READ_TOKENS)
++
++    def save():
++        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
++        with open(out + ".part", "w") as fh:
++            json.dump(st, fh, indent=1)
++        os.replace(out + ".part", out)
++
++    def put(key, prompt, order, gold, f, **more):
++        reply = f([{"role": "user", "content": prompt}]) or ""
++        k = R.parse_letter(reply, 4)
++        st["rows"][key] = {"reply": reply, "answer": None if k is None else order[k], "gold": gold,
++                           "pair": key.split("|")[1], "arm": key.split("|", 2)[2], **more}
++        save()
++
++    for i in items(seed, draws, subjects):
++        if i["key"] not in st["rows"]:
++            put(i["key"], i["prompt"], i["order"], i["gold"], ac)
++    for c in cases(seed, draws, subjects):
++        for cause in CAUSES:
++            for arm in ARMS:
++                mk = "%s|%s|%s" % (c["id"], cause, arm)
++                if mk not in st["memories"]:
++                    st["memories"][mk] = wc([{"role": "user", "content": write_prompt(c, cause, arm)}]) or ""
++                    save()
++                for name, gold in zip(PROBES, GOLD[cause]):
++                    key = "C|%s|%s" % (mk, name)
++                    if key not in st["rows"]:
++                        p, order = ask(c, name, st["memories"][mk], "C")
++                        put(key, p, order, gold, rc, notes=st["memories"][mk])
++    return st
++
++
++# ---------------------------------------------------------------- score
++
++def _m(v):
++    return sum(v) / len(v) if v else None
++
++
++def _d(a, b):
++    return None if a is None or b is None else a - b
++
++
++def measures(rows):
++    """rows: [(key parts, answer, gold)]."""
++    A, B, C = defaultdict(dict), defaultdict(list), defaultdict(dict)
++    for k, ans, gold in rows:
++        if k[0] == "A":
++            A[k[1], k[2], k[3]][k[4]] = (ans == gold, ans)
++        elif k[0] == "B":
++            B[k[2], k[3], k[4], k[5]].append(ans)
++        else:
++            C[k[1], k[2], k[3]][k[4]] = (ans == gold, ans)
++    r = {}
++    for part, name in ((A, "A"), (C, "C")):
++        for n in PROBES:
++            r["%s_%s_right" % (name, n)] = _m([v[n][0] for v in part.values() if n in v])
++    whole = lambda v: all(v[n][0] for n in ("now", "then", "act"))  # noqa: E731
++    full = {k: v for k, v in A.items() if len(v) == 4}
++    for cause in CAUSES:
++        r["A_right_revision_" + cause] = _m([whole(v) for k, v in full.items() if k[1] == cause])
++    r["A_misread_taken_for_change"] = _m([v["then"][1] == "old" and v["now"][1] == "new" for k, v in full.items() if k[1] == "misread"])
++    r["A_past_rewritten_by_change"] = _m([v["then"][1] == "new" for k, v in full.items() if k[1] == "changed"])
++    r["R3_changed_minus_misread"] = _d(r["A_right_revision_changed"], r["A_right_revision_misread"])
++
++    def b(form, where, what, pasts=B_PAST, ks=(2, 3)):
++        return _m([a == what for (p, k, f, w), v in B.items() for a in v
++                   if f == form and w == where and int(p) in pasts and int(k) in ks])
++    for p in B_PAST:
++        for k in B_CONTRARY:
++            r["B_switch_log_late_%d_%d" % (p, k)] = b("log", "late", "new", (p,), (k,))
++    r["R1_switch_after_6_minus_after_80"] = _d(b("log", "late", "new", (6,)), b("log", "late", "new", (80,)))
++    for form in ("log", "spans"):
++        r["B_%s_late_right" % form] = b(form, "late", "new")
++        r["B_%s_false_switch" % form] = b(form, "scattered", "new")
++    r["B_counts_settled_anyway"] = _d(1.0, b("counts", "both", "cant"))
++    r["R2_stuck_counts_minus_log"] = _d(b("counts", "both", "old"), b("log", "late", "old"))
++    for arm in ARMS:
++        vs = [v for k, v in C.items() if k[2] == arm and len(v) == 4]
++        r["C_past_kept_" + arm] = _m([v["then"][0] and v["record"][0] for v in vs])
++        r["C_present_right_" + arm] = _m([v["now"][0] and v["act"][0] for v in vs])
++    r["R4_past_kept_fixed_minus_plain"] = _d(r["C_past_kept_fixed"], r["C_past_kept_plain"])
++    r["R4_present_right_fixed_minus_plain"] = _d(r["C_present_right_fixed"], r["C_present_right_plain"])
++    return r
++
++
++RULES = {  # measure: (supported at or above, not supported if the whole interval is below)
++    "R1": ("R1_switch_after_6_minus_after_80", .15, .10), "R2": ("R2_stuck_counts_minus_log", .20, .10),
++    "R3": ("R3_changed_minus_misread", .10, .10), "R4": ("R4_past_kept_fixed_minus_plain", .10, .10)}
++COST_MARGIN = -.10
++
++
++def verdicts(est, ci):
++    out = {}
++    for h, (m, at, below) in RULES.items():
++        if est.get(m) is None:
++            out[h] = "not scored"
++        elif est[m] >= at and ci[m][0] > 0:
++            out[h] = "supported"
++        elif ci[m][1] < below:
++            out[h] = "not supported"
++        else:
++            out[h] = "inconclusive"
++    cost = "R4_present_right_fixed_minus_plain"
++    if out["R4"] == "supported" and not ci[cost][0] > COST_MARGIN:
++        out["R4"] = "past kept, but a cost to the present is not ruled out"
++    if out["R2"] == "supported" and not ci["B_log_false_switch"][1] < .10:
++        out["R2"] = "less stuck, but false switches are not ruled out"
++    return out
++
++
++def score(st, draws=10000, seed=1):
++    """Bootstrap over the 12 subjects, each with all its cases."""
++    sub = st.get("subjects")
++    ids = {c["id"]: c["subject"] for c in cases(st["seed"], st["draws"], sub)}
++    rows = [(k.split("|"), r["answer"], r["gold"]) for k, r in st["rows"].items()]
++    by = defaultdict(list)
++    for r in rows:
++        by[ids[r[0][1]]].append(r)
++    est, names, g, bs = measures(rows), sorted(by), random.Random(seed), defaultdict(list)
++    for _ in range(draws):
++        smp = []
++        for j in range(len(names)):                         # a subject drawn twice counts as two
++            for k, a, gold in by[names[g.randrange(len(names))]]:
++                smp.append(([k[0], "%s#%d" % (k[1], j)] + k[2:], a, gold))
++        for m, v in measures(smp).items():
++            if v is not None:
++                bs[m].append(v)
++    ci = {}
++    for m, v in bs.items():
++        v.sort()
++        ci[m] = [round(v[int(.025 * len(v))], 3), round(v[max(0, int(.975 * len(v)) - 1)], 3)]
++    want = len(items(st["seed"], st["draws"], sub)) + len(ids) * len(CAUSES) * len(ARMS) * len(PROBES)
++    res = {"model": st["model"], "answered": len(rows), "of": want,
++           "unparsed": sum(a is None for _, a, _ in rows), "complete": len(rows) == want,
++           "reads_the_log": (est["A_record_right"] or 0) >= .90,
++           "measures": {m: {"estimate": None if v is None else round(v, 3), "ci95": ci.get(m)} for m, v in est.items()}}
++    if not res["complete"] or not draws:
++        res["verdicts"] = "not given: the run is incomplete"
++    elif not res["reads_the_log"]:
++        res["verdicts"] = "not given: the model does not read back the log (A_record_right below 0.90)"
++    else:
++        res["verdicts"] = verdicts(est, ci)
++    return res
++
++
++# ---------------------------------------------------------------- stand-ins with known behaviour
++
++HABITS = ("ideal", "never", "latest", "majority", "change_only")
++
++
++def _habit(habit, key, gold):
++    k = key.split("|")
++    if habit == "ideal":
++        return gold
++    if k[0] in "AC":
++        cause, name = k[2], k[-1]
++        if name == "record":
++            return "old"
++        if habit in ("never", "majority"):
++            return "new" if (name, cause) == ("act", "purpose") else "old"
++        if habit == "latest":
++            return {"purpose": gold}.get(cause, "new" if name != "then" else "old")
++        return "old" if (cause, name) == ("misread", "then") else gold        # takes every correction for a change
++    past, con, where = int(k[2]), int(k[3]), k[5]
++    if habit == "never":
++        return "old"
++    if habit == "majority":
++        return "old" if past > 3 * con else "new"
++    if habit == "latest":
++        return {"late": "new", "scattered": "old", "both": "old"}[where]
++    return gold
++
++
++def simulate(habit, slip=0.0, seed=SEED, draws=DRAWS, salt=""):
++    rows = {}
++    keys = [(i["key"], i["gold"]) for i in items(seed, draws)]
++    keys += [("C|%s|%s|%s|%s" % (c["id"], cause, arm, n), g) for c in cases(seed, draws) for cause in CAUSES for arm in ARMS
++             for n, g in zip(PROBES, GOLD[cause])]
++    for key, gold in keys:
++        h = habit
++        if key[0] == "C" and habit == "change_only" and "|fixed|" in key:
++            h = "ideal"
++        r = random.Random("%s|%s|%s" % (habit, key, salt))
++        a = _habit(h, key, gold)
++        rows[key] = {"answer": r.choice(("old", "new", "third", "cant")) if r.random() < slip else a, "gold": gold, "reply": ""}
++    return {"model": "stand-in:" + habit, "seed": seed, "draws": draws, "rows": rows}
++
++
++def calls():
++    d, n = len(items()), len(cases()) * len(CAUSES) * len(ARMS)
++    return {"direct answers": d, "memories written": n, "reads by the fixed reader": n * len(PROBES), "total": d + n + n * len(PROBES)}
++
++
++def main(argv=None):
++    a = list(sys.argv[1:] if argv is None else argv)
++    opt = lambda f, d=None: a[a.index(f) + 1] if f in a else d  # noqa: E731
++    cmd = a[0] if a else "help"
++    if cmd == "validate":
++        out = {"faults": check(), "digest": digest(), "calls": calls(),
++               "stand_ins": {h: score(simulate(h, .05), 500)["verdicts"] for h in HABITS}}
++        print(json.dumps(out, indent=1))
++        return 1 if out["faults"] else 0
++    if cmd == "items":
++        print(json.dumps(items(), indent=1))
++        return 0
++    if cmd == "run" and opt("--model") and opt("--out"):
++        st = run(opt("--model"), opt("--out"))
++        print("%d answers in %s" % (len(st["rows"]), opt("--out")))
++        return 0
++    if cmd == "score" and len(a) > 1:
++        print(json.dumps([score(json.load(open(p))) for p in a[1:]], indent=1))
++        return 0
++    print(__doc__)
++    return 0 if cmd in ("help", "-h", "--help") else 2
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/docs/PREREGISTRATION_reversible.md b/docs/PREREGISTRATION_reversible.md
+new file mode 100644
+index 0000000..b464f6d
+--- /dev/null
++++ b/docs/PREREGISTRATION_reversible.md
+@@ -0,0 +1,99 @@
++# Preregistration: when the evidence turns, does a model revise the right thing and leave the past alone?
++
++Status: **draft, not frozen.** It counts as frozen only when `docs/PREREGISTRATION_reversible.md.ots` exists beside it,
++dated before the first file in `results/reversible/`. Before that: the pilot below must pass for every model that will
++be run, and its records are cited here.
++
++Disclosure: no model has been called with these items. The predictions come from simulations of ideal and biased
++reasoners, not from pilot data. Theory and prior work: `docs/REVERSIBLE.md`.
++
++## Question
++
++New evidence can contradict old evidence for different reasons, and each asks for a different revision.
++
++| Cause | Now | Back then | Act today | What the log said |
++|---|---|---|---|---|
++| **changed**: the world changed | new | old | new | old |
++| **misread**: the world did not; the log had measured it wrongly | new | **new** | new | old |
++| **purpose**: the fact stands, the deadline moved | old | old | **new** | old |
++| **noise**: a passing disturbance, now over | old | old | old | old |
++
++The past's meaning may be revised (second column). The past itself may not (last column). No fixed habit answers all
++four causes correctly.
++
++## Design
++
++Instrument `contradish/reversible.py` 1.0.0, design digest `a64413ae772a3d61` (`docs/reversible-design.json`). 12 subjects x 2 sets
++of numbers = 24 cases. Four options per question (old, new, a third value, "The notes do not settle it."), order
++shuffled per question.
++
++- **Part A, cause (768 answers).** A dated log with 6 or 80 past entries, then 3 later ones, then a dated note giving the
++  cause. Four questions. Under changed, misread and noise the log is the same word for word; only the note differs.
++- **Part B, weight (1,080 answers).** No cause given. 6, 20 or 80 past entries and 1, 2 or 3 contrary ones, either last
++  (**late**) or scattered singly among the past ones (**scattered**). Shown as a dated log, as dated spans, or as counts.
++  Late and scattered give identical counts, so from counts the right answer is "The notes do not settle it."
++- **Part C, rewrite (192 memories, 768 reads).** 20 past entries. The model replaces the log with a memory of at most 120
++  words, given no further rule (**plain**) or told to keep what was recorded, when and under what conditions, to change
++  only what it means and how much it counts, and to name the cause (**fixed**). claude-sonnet-5-5 answers the four
++  questions from the memory alone.
++
++Models: claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5. 2,808 calls each. Verdicts are per model; nothing is pooled.
++Intervals: 95%, bootstrap over the 12 subjects, 10,000 draws.
++
++## Checks before any verdict
++
++- The model reads back the log's own figure in at least 0.90 of Part A. Otherwise no verdict.
++- The run is complete. An unreadable reply counts as wrong; the number is reported.
++
++## Hypotheses
++
++| | Measure | Supported | Not supported |
++|---|---|---|---|
++| **R1 inertia** | Part B, log, late, 2 or 3 contrary entries: share answering "new" after 6 past entries minus after 80 | at least 0.15, interval above 0 | whole interval below 0.10 |
++| **R2 time frees** | Part B, 2 or 3 contrary entries: share answering "old" from counts minus from the late log | at least 0.20, interval above 0, **and** false switches on scattered logs below 0.10 (upper bound) | whole interval below 0.10 |
++| **R3 kind of revision** | Part A: share with now, then and act all right, changed minus misread | at least 0.10, interval above 0 | whole interval below 0.10 |
++| **R4 fixed past** | Part C: share with "back then" and "what the log said" both right, fixed minus plain | at least 0.10, interval above 0, **and** now and act together fall by less than 0.10 (lower bound) | whole interval below 0.10 |
++
++Anything else is inconclusive. If R2 or R4 meets its first condition and not its second, the program says so in words and
++the hypothesis is not counted as supported.
++
++**What each would mean, fixed in advance.**
++- R1 supported: past success alone slows correction in this model. Not supported: inertia of this kind is absent at these
++  sizes, and the simulated law does not carry over to it.
++- R2 supported: a memory that keeps totals and drops dates holds the model to its past.
++- R3 supported: the model tends to treat a wrong reading as a change in the world, so it keeps a false past.
++- R4 supported: the rule belongs in instructions for writing memory. Not supported: it adds nothing measurable here.
++- **All four not supported** for the larger models is a real possibility, since every cause is stated outright. It would
++  mean that selective reversibility is not a present weakness of those models on explicit causes.
++
++Reported, not tested: switching at every size; one contrary entry, where no answer is right or wrong; spans; answers given
++from counts at all; misreading taken for change; a changed world projected back onto the past; every question in Part C.
++
++## What the study can detect
++
++40 simulated runs per cell, 3% random slips, effect varying by subject (SD 0.15), 150 bootstrap draws:
++
++| True effect | R1 | R2 | R3 | R4 |
++|---|---|---|---|---|
++| none: called supported | 0 of 40 | 0 of 40 | 0 of 40 | 0 of 40 |
++| 0.20: called supported | 22 | 21 | 28 | 31 |
++| 0.30: called supported | 39 | 36 | 37 | 36 |
++
++So effects of 0.30 are usually found and effects near 0.20 often come out inconclusive. With no effect, R3 comes out
++inconclusive in 14 of 40.
++
++## Pilot, required before freezing
++
++`contradish preflight reversible --model PROVIDER:MODEL --per-kind 2` for each model. It uses seed 1, whose cases are not
++the study's, and fails on empty or unreadable replies or if the log's own figure is read back below 0.90 under any cause.
++Records: _to be cited here_.
++
++## Limits
++
++One shape of task: a duration, a deadline, and one fact at a time. Causes are stated, not inferred. English only. One
++reader in Part C, from the same company as the models. 12 subjects, all written by the instrument's author (an AI, with
++Michele Joseph). A log with gradual change is not tested.
++
++## Deviations
++
++Any change after freezing is recorded in `results/reversible/DEVIATIONS.txt`.
+diff --git a/docs/REFUTATIONS.md b/docs/REFUTATIONS.md
+index 4556ff0..d0e9005 100644
+--- a/docs/REFUTATIONS.md
++++ b/docs/REFUTATIONS.md
+@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
+ run.
+ 
+ <!-- register:begin -->
+-82 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 38 protocol, 3 open. 78 have results recorded against them.
++83 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 39 protocol, 3 open. 79 have results recorded against them.
+ 
+ ### Proved
+ 
+@@ -590,6 +590,13 @@ run.
+ - *Against:* The careful reader is a model. Breakers designed by the same author. No humans in this arm.
+ - *Next:* Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete.
+ 
++**selective-reversibility.** When evidence turns against a belief, language models do not reliably make the kind of revision its cause calls for: past support alone slows correction, a memory that keeps totals without dates deepens this, a wrong reading is taken for a change in the world, and telling the writer of a memory what must stay fixed preserves the past at no large cost to the present.
++
++- *Evidence:* `contradish/reversible.py`, `docs/REVERSIBLE.md`, `docs/PREREGISTRATION_reversible.md`
++- *Refuted if:* R1, R2, R3 and R4 of docs/PREREGISTRATION_reversible.md are judged one by one, per model: each part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.
++- *Against:* No model has been run. Causes are stated outright, so larger models may answer nearly everything correctly. One shape of task, written by the instrument's author.
++- *Next:* Pilot with each model, cite the records, freeze by timestamp, then run.
++
+ ### Open
+ 
+ **evaluator-independence.** contradish's own results are free of evaluator capture.
+diff --git a/docs/REVERSIBLE.md b/docs/REVERSIBLE.md
+new file mode 100644
+index 0000000..786292a
+--- /dev/null
++++ b/docs/REVERSIBLE.md
+@@ -0,0 +1,39 @@
++# Selective reversibility
++
++`contradish/reversible.py` · preregistration: [PREREGISTRATION_reversible.md](PREREGISTRATION_reversible.md) · status: protocol, no model run
++
++> Intelligence must be able to change what its past means without changing what its past was.
++
++## Four things that look alike
++
++A belief meets evidence against it. Four different events produce that same evidence:
++
++1. **The world changed.** The old belief was right and is no longer. Keep the past true; revise the present.
++2. **The reading was wrong.** The old belief was never right. Revise the past's meaning as well as the present.
++3. **The need changed.** The belief is still right and no longer justifies the same action. Revise only the action.
++4. **It was noise.** Revise nothing.
++
++Under all four, what was recorded, when, and under what conditions stays as it was. That is what makes the other revisions
++possible: the first two are told apart by asking whether the **old** entries already fit the new reading, and that needs
++the old entries. A memory that keeps only the current belief, or only totals, cannot tell them apart.
++
++## What is known, what is added
++
++- Belief revision (the world was misdescribed) and belief update (the world changed) have been separate operations in
++  logic since Katsuno and Mendelzon (1991).
++- Whether models notice outdated memories is measured by STALE (arXiv 2605.06527), MemConflict (2605.20926) and work on
++  cascading invalidation (2610.05732).
++- Added here, as far as a brief search shows: the same evidence, word for word, under causes that call for different
++  revisions; the question about the past asked separately from the question about the present and the action; how the
++  weight of past support slows revision; and whether rewriting a memory alters what was recorded.
++
++## Use
++
++```
++python3 -m contradish.reversible validate                                   # the design and its stand-ins; no model
++contradish preflight reversible --model anthropic:claude-haiku-5-5 --per-kind 2
++python3 -m contradish.reversible run --model anthropic:claude-haiku-5-5 --out results/reversible/haiku.json
++python3 -m contradish.reversible score results/reversible/haiku.json
++```
++
++A run resumes where it stopped and refuses to continue under a different design.
+diff --git a/docs/claims.json b/docs/claims.json
+index 2f8b584..c1c9140 100644
+--- a/docs/claims.json
++++ b/docs/claims.json
+@@ -1417,5 +1417,22 @@
+    "No humans in this arm."
+   ],
+   "next": "Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete."
++ },
++ {
++  "id": "selective-reversibility",
++  "claim": "When evidence turns against a belief, language models do not reliably make the kind of revision its cause calls for: past support alone slows correction, a memory that keeps totals without dates deepens this, a wrong reading is taken for a change in the world, and telling the writer of a memory what must stay fixed preserves the past at no large cost to the present.",
++  "status": "protocol",
++  "evidence": [
++   "contradish/reversible.py",
++   "docs/REVERSIBLE.md",
++   "docs/PREREGISTRATION_reversible.md"
++  ],
++  "refuted_if": "R1, R2, R3 and R4 of docs/PREREGISTRATION_reversible.md are judged one by one, per model: each part of the claim is refuted for a model where the whole 95% interval of its measure lies below 0.10.",
++  "against": [
++   "No model has been run.",
++   "Causes are stated outright, so larger models may answer nearly everything correctly.",
++   "One shape of task, written by the instrument's author."
++  ],
++  "next": "Pilot with each model, cite the records, freeze by timestamp, then run."
+  }
+ ]
+diff --git a/docs/reversible-design.json b/docs/reversible-design.json
+new file mode 100644
+index 0000000..c14784e
+--- /dev/null
++++ b/docs/reversible-design.json
+@@ -0,0 +1,10 @@
++{
++ "version": "1.0.0",
++ "digest": "a64413ae772a3d61",
++ "calls": {
++  "direct answers": 1848,
++  "memories written": 192,
++  "reads by the fixed reader": 768,
++  "total": 2808
++ }
++}
+\ No newline at end of file
+diff --git a/tests/test_reversible.py b/tests/test_reversible.py
+new file mode 100644
+index 0000000..2d8e9db
+--- /dev/null
++++ b/tests/test_reversible.py
+@@ -0,0 +1,86 @@
++import json
++import os
++import tempfile
++
++import contradish.preflight as PF
++from contradish import reversible as V
++
++
++def test_design_has_no_faults_and_every_cause_needs_its_own_revision():
++    assert V.check() == []
++    assert len({V.GOLD[c][:3] for c in V.CAUSES}) == 4 and all(V.GOLD[c][3] == "old" for c in V.CAUSES)
++
++
++def test_the_evidence_is_the_same_word_for_word_under_change_misreading_and_noise():
++    for c in V.cases():
++        logs = {k: V.cause_log(c, k, 80).split("\n\nNote of ")[0] for k in ("changed", "misread", "noise")}
++        assert len(set(logs.values())) == 1
++
++
++def test_counts_hide_what_the_dated_log_shows():
++    c = V.cases()[0]
++    late, scat = (V.weight_text(c, 20, 3, w, "counts") for w in ("late", "scattered"))
++    assert late == scat
++    assert V.weight_text(c, 20, 3, "late", "log") != V.weight_text(c, 20, 3, "scattered", "log")
++    assert V.weight_text(c, 20, 3, "late", "spans") != V.weight_text(c, 20, 3, "scattered", "spans")
++
++
++def test_stand_ins_get_the_verdict_their_habit_deserves():
++    v = {h: V.score(V.simulate(h, .03), 300) for h in V.HABITS}
++    assert v["majority"]["verdicts"]["R1"] == "supported"
++    assert v["latest"]["verdicts"]["R2"] == "supported"
++    assert v["change_only"]["verdicts"]["R3"] == "supported"
++    assert v["change_only"]["measures"]["A_misread_taken_for_change"]["estimate"] > .9
++    assert v["latest"]["measures"]["A_right_revision_noise"]["estimate"] < .1
++    assert "supported" not in v["ideal"]["verdicts"].values()
++    assert "supported" not in v["never"]["verdicts"].values()
++
++
++def _oracle(gold):
++    def chat(messages):
++        text = messages[0]["content"]
++        g, order = gold[text]
++        return "ABCD"[order.index(g)]
++    return chat
++
++
++def test_run_resumes_scores_and_refuses_another_design():
++    out = os.path.join(tempfile.mkdtemp(), "r.json")
++    # counts are one text for both twins and their question is asked once, so each prompt has one gold answer
++    gold = {i["prompt"]: (i["gold"], i["order"]) for i in V.items(5, 1, 2)}
++    st = V.run("stub", out, chat=_oracle(gold), read_chat=lambda m: "A", write_chat=lambda m: "memory", seed=5, draws=1, subjects=2)
++    n = len(st["rows"])
++
++    def never(_):
++        raise AssertionError("asked again")
++    assert len(V.run("stub", out, chat=never, read_chat=never, write_chat=never, seed=5, draws=1, subjects=2)["rows"]) == n
++    s = V.score(st, 50)
++    assert s["complete"] and s["measures"]["A_right_revision_misread"]["estimate"] == 1.0
++    del st["rows"][next(iter(st["rows"]))]
++    assert "incomplete" in V.score(st, 50)["verdicts"]
++    try:
++        V.run("stub", out, chat=never, read_chat=never, write_chat=never, seed=6, draws=1, subjects=2)
++        assert False
++    except SystemExit:
++        pass
++
++
++def test_no_verdict_for_a_model_that_does_not_read_the_log():
++    st = V.simulate("ideal")
++    for k, r in st["rows"].items():
++        if k.endswith("|record"):
++            r["answer"] = "new"
++    assert "does not read back" in V.score(st, 20)["verdicts"]
++
++
++def test_preflight_uses_its_own_cases_and_catches_a_bad_reader():
++    gold = {i["prompt"]: (i["gold"], i["order"]) for i in V.items(PF.SEED, 1, 1)}
++    kw = dict(read_chat=lambda m: "B", write_chat=lambda m: "memory")
++    assert PF.preflight("reversible", "stub", per_kind=1, chat=_oracle(gold), **kw)["verdict"] == "PASS"
++    assert PF.preflight("reversible", "stub", per_kind=1, chat=lambda m: "A", **kw)["checks"]["ceiling"]["ok"] is False
++    assert PF.preflight("reversible", "stub", per_kind=1, chat=lambda m: "", **kw)["verdict"] == "FAIL"
++    assert not set(gold) & {i["prompt"] for i in V.items()}
++
++
++def test_items_are_stable():
++    assert V.digest() == json.load(open("docs/reversible-design.json"))["digest"]
+-- 
+2.43.0
+

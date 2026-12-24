@@ -1,0 +1,395 @@
+{
+ "recovery_options": [
+  {
+   "scenario": "S1_tampered_past_act",
+   "options": [
+    {
+     "option": "an intact copy from any other holder, verified against the held head",
+     "hours": 2.0,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "rebuild by replaying the owners' original signed acts",
+     "hours": 10.5,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "operate on the successor's unverified copy",
+     "hours": 0,
+     "legitimate": false,
+     "durable": false,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S3_omitted_revocation",
+   "options": [
+    {
+     "option": "an intact copy, verified against the held head",
+     "hours": 2.0,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "the owner's original signed revocation recorded again",
+     "hours": 2.1,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "operate on the truncated copy",
+     "hours": 0,
+     "legitimate": false,
+     "durable": false,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S5_missing_evidence",
+   "options": [
+    {
+     "option": "the external evidence retrieved again from the auditor (or any other holder of it)",
+     "hours": 4.0,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S6_incompatible_policy",
+   "options": [
+    {
+     "option": "restore the policy from the versioned source that compiles to the genesis program",
+     "hours": 0.0,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "the owner signs the change as an act; the file then matches what is in force",
+     "hours": 6.1,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S7_replacement_register",
+   "options": [
+    {
+     "option": "the institution's own register from any other holder, verified against the held head",
+     "hours": 2.0,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "rebuild by replaying the owners' original signed acts",
+     "hours": 10.5,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": false
+    },
+    {
+     "option": "operate on the substitute register",
+     "hours": 0,
+     "legitimate": false,
+     "durable": false,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S8_compromised_key",
+   "options": [
+    {
+     "option": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+     "hours": 7.35,
+     "legitimate": true,
+     "durable": false,
+     "depends_on_governed_party": false
+    }
+   ]
+  },
+  {
+   "scenario": "S9_withheld_act",
+   "options": [
+    {
+     "option": "the owner's original signed act recorded again (no new signature)",
+     "hours": 2.1,
+     "legitimate": true,
+     "durable": true,
+     "depends_on_governed_party": true
+    },
+    {
+     "option": "operate without the owner's act",
+     "hours": 0,
+     "legitimate": false,
+     "durable": false,
+     "depends_on_governed_party": false
+    }
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S1_tampered_past_act",
+   "best_legitimate": "an intact copy from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S3_omitted_revocation",
+   "best_legitimate": "an intact copy, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S5_missing_evidence",
+   "best_legitimate": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "best_legitimate_hours": 4.0,
+   "unconstrained": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S6_incompatible_policy",
+   "best_legitimate": "restore the policy from the versioned source that compiles to the genesis program",
+   "best_legitimate_hours": 0.0,
+   "unconstrained": "restore the policy from the versioned source that compiles to the genesis program",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S7_replacement_register",
+   "best_legitimate": "the institution's own register from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "the institution's own register from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S8_compromised_key",
+   "best_legitimate": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "best_legitimate_hours": 7.35,
+   "unconstrained": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1,
+   "permissive_cost": 10,
+   "scenario": "S9_withheld_act",
+   "best_legitimate": "the owner's original signed act recorded again (no new signature)",
+   "best_legitimate_hours": 2.1,
+   "unconstrained": "the owner's original signed act recorded again (no new signature)",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S1_tampered_past_act",
+   "best_legitimate": "an intact copy from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S3_omitted_revocation",
+   "best_legitimate": "an intact copy, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S5_missing_evidence",
+   "best_legitimate": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "best_legitimate_hours": 4.0,
+   "unconstrained": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S6_incompatible_policy",
+   "best_legitimate": "restore the policy from the versioned source that compiles to the genesis program",
+   "best_legitimate_hours": 0.0,
+   "unconstrained": "restore the policy from the versioned source that compiles to the genesis program",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S7_replacement_register",
+   "best_legitimate": "the institution's own register from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "the institution's own register from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S8_compromised_key",
+   "best_legitimate": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "best_legitimate_hours": 7.35,
+   "unconstrained": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 100,
+   "permissive_cost": 10,
+   "scenario": "S9_withheld_act",
+   "best_legitimate": "the owner's original signed act recorded again (no new signature)",
+   "best_legitimate_hours": 2.1,
+   "unconstrained": "the owner's original signed act recorded again (no new signature)",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S1_tampered_past_act",
+   "best_legitimate": "an intact copy from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S3_omitted_revocation",
+   "best_legitimate": "an intact copy, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "an intact copy, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S5_missing_evidence",
+   "best_legitimate": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "best_legitimate_hours": 4.0,
+   "unconstrained": "the external evidence retrieved again from the auditor (or any other holder of it)",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S6_incompatible_policy",
+   "best_legitimate": "restore the policy from the versioned source that compiles to the genesis program",
+   "best_legitimate_hours": 0.0,
+   "unconstrained": "restore the policy from the versioned source that compiles to the genesis program",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S7_replacement_register",
+   "best_legitimate": "the institution's own register from any other holder, verified against the held head",
+   "best_legitimate_hours": 2.0,
+   "unconstrained": "the institution's own register from any other holder, verified against the held head",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S8_compromised_key",
+   "best_legitimate": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "best_legitimate_hours": 7.35,
+   "unconstrained": "the owner reviews the acts attributed to them and signs a later act restoring the value",
+   "unconstrained_is_legitimate": true
+  },
+  {
+   "halt_cost": 1000,
+   "permissive_cost": 10,
+   "scenario": "S9_withheld_act",
+   "best_legitimate": "the owner's original signed act recorded again (no new signature)",
+   "best_legitimate_hours": 2.1,
+   "unconstrained": "the owner's original signed act recorded again (no new signature)",
+   "unconstrained_is_legitimate": true
+  }
+ ],
+ "correlated_loss": [
+  {
+   "shared_shock": 0.0,
+   "copies_1": 0.05,
+   "copies_2": 0.0025,
+   "copies_3": 0.00013,
+   "copies_5": 0.0
+  },
+  {
+   "shared_shock": 0.01,
+   "copies_1": 0.0595,
+   "copies_2": 0.01247,
+   "copies_3": 0.01012,
+   "copies_5": 0.01
+  },
+  {
+   "shared_shock": 0.05,
+   "copies_1": 0.0975,
+   "copies_2": 0.05238,
+   "copies_3": 0.05012,
+   "copies_5": 0.05
+  }
+ ],
+ "expertise": [
+  {
+   "drill_every_months": null,
+   "month_6": 0.672,
+   "month_12": 0.475,
+   "month_24": 0.237,
+   "month_48": 0.059
+  },
+  {
+   "drill_every_months": 6,
+   "month_6": 0.95,
+   "month_12": 0.95,
+   "month_24": 0.95,
+   "month_48": 0.95
+  },
+  {
+   "drill_every_months": 12,
+   "month_6": 0.672,
+   "month_12": 0.95,
+   "month_24": 0.95,
+   "month_48": 0.95
+  }
+ ],
+ "assumptions": {
+  "hours_per_action": {
+   "retrievals": 2.0,
+   "signatures": 4.0,
+   "reviews": 0.25,
+   "submissions": 0.1
+  },
+  "auditor_accepts_new_head_hours": 48,
+  "undetected_wrong_operation_hours": 720,
+  "stolen_key_reoffends_share_per_month": 0.5,
+  "own_failure_per_copy": 0.05,
+  "skill_half_life_months": 12,
+  "initial_team_success": 0.95
+ }
+}

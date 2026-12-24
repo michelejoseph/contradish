@@ -1,0 +1,162 @@
+{
+ "5": {
+  "n": 5,
+  "N": 120,
+  "diameter": 10,
+  "mean_ground_cost": 175.1,
+  "L1_late_net": 457.978,
+  "L1_search_per_task": 181.4,
+  "L1_per_seed": [
+   468.916,
+   465.343,
+   448.275,
+   509.388,
+   431.189,
+   424.759
+  ],
+  "L2_late_net": 442.026,
+  "L2_search_per_task": 121.2,
+  "L2_per_seed": [
+   403.202,
+   467.622,
+   408.692,
+   490.379,
+   479.597,
+   402.663
+  ],
+  "L4_late_net": 420.309,
+  "L4_search_per_task": 102.1,
+  "L4_per_seed": [
+   434.547,
+   481.685,
+   363.539,
+   371.063,
+   381.761,
+   489.257
+  ],
+  "L4_over_L1": 0.92,
+  "L4_over_L2": 0.95,
+  "constructive_ops_max": 20,
+  "L4_search_over_constructive": 5.1
+ },
+ "6": {
+  "n": 6,
+  "N": 720,
+  "diameter": 15,
+  "mean_ground_cost": 1420.1,
+  "L1_late_net": 51.887,
+  "L1_search_per_task": 1330.5,
+  "L1_per_seed": [
+   53.428,
+   46.966,
+   56.114,
+   52.499,
+   45.319,
+   56.998
+  ],
+  "L2_late_net": 87.508,
+  "L2_search_per_task": 774.2,
+  "L2_per_seed": [
+   88.628,
+   85.127,
+   94.905,
+   101.319,
+   79.198,
+   75.873
+  ],
+  "L4_late_net": 90.868,
+  "L4_search_per_task": 610.4,
+  "L4_per_seed": [
+   88.505,
+   102.93,
+   75.731,
+   79.253,
+   104.713,
+   94.078
+  ],
+  "L4_over_L1": 1.75,
+  "L4_over_L2": 1.04,
+  "constructive_ops_max": 30,
+  "L4_search_over_constructive": 20.3
+ },
+ "7": {
+  "n": 7,
+  "N": 5040,
+  "diameter": 21,
+  "mean_ground_cost": 12569.1,
+  "L1_late_net": 5.523,
+  "L1_search_per_task": 10530.6,
+  "L1_per_seed": [
+   5.479,
+   5.974,
+   5.503,
+   5.338,
+   5.755,
+   5.089
+  ],
+  "L2_late_net": 12.527,
+  "L2_search_per_task": 5731.9,
+  "L2_per_seed": [
+   12.595,
+   11.445,
+   13.5,
+   12.154,
+   11.927,
+   13.543
+  ],
+  "L4_late_net": 14.473,
+  "L4_search_per_task": 4395.8,
+  "L4_per_seed": [
+   14.817,
+   14.412,
+   16.163,
+   13.164,
+   14.26,
+   14.02
+  ],
+  "L4_over_L1": 2.62,
+  "L4_over_L2": 1.16,
+  "constructive_ops_max": 42,
+  "L4_search_over_constructive": 104.7
+ },
+ "8": {
+  "n": 8,
+  "N": 40320,
+  "diameter": 28,
+  "mean_ground_cost": 121545.5,
+  "L1_late_net": 0.552,
+  "L1_search_per_task": 90471.5,
+  "L1_per_seed": [
+   0.529,
+   0.637,
+   0.512,
+   0.516,
+   0.518,
+   0.598
+  ],
+  "L2_late_net": 1.376,
+  "L2_search_per_task": 50395.2,
+  "L2_per_seed": [
+   1.554,
+   1.407,
+   1.337,
+   1.416,
+   1.218,
+   1.325
+  ],
+  "L4_late_net": 1.913,
+  "L4_search_per_task": 33430.7,
+  "L4_per_seed": [
+   1.794,
+   1.809,
+   2.25,
+   1.978,
+   1.698,
+   1.948
+  ],
+  "L4_over_L1": 3.47,
+  "L4_over_L2": 1.39,
+  "constructive_ops_max": 56,
+  "L4_search_over_constructive": 597.0
+ }
+}

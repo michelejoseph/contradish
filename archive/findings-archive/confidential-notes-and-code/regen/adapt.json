@@ -1,0 +1,98 @@
+[
+ {
+  "h": 0.0,
+  "L": 0,
+  "met": 0.9802,
+  "net": 0.9802,
+  "mean_discovery_wait": 49.9216,
+  "undiscovered": 0.25
+ },
+ {
+  "h": 0.0,
+  "L": 1,
+  "met": 0.991,
+  "net": 0.981,
+  "mean_discovery_wait": 24.4926,
+  "undiscovered": 0.25
+ },
+ {
+  "h": 0.0,
+  "L": 3,
+  "met": 0.996,
+  "net": 0.966,
+  "mean_discovery_wait": 11.7373,
+  "undiscovered": 0.0
+ },
+ {
+  "h": 0.005,
+  "L": 0,
+  "met": 0.9367,
+  "net": 0.9367,
+  "mean_discovery_wait": 45.1568,
+  "undiscovered": 0.75
+ },
+ {
+  "h": 0.005,
+  "L": 1,
+  "met": 0.9776,
+  "net": 0.9676,
+  "mean_discovery_wait": 24.797,
+  "undiscovered": 0.25
+ },
+ {
+  "h": 0.005,
+  "L": 3,
+  "met": 0.9938,
+  "net": 0.9637,
+  "mean_discovery_wait": 11.3449,
+  "undiscovered": 0.0
+ },
+ {
+  "h": 0.02,
+  "L": 0,
+  "met": 0.8212,
+  "net": 0.8212,
+  "mean_discovery_wait": 51.2927,
+  "undiscovered": 0.5
+ },
+ {
+  "h": 0.02,
+  "L": 1,
+  "met": 0.9377,
+  "net": 0.9277,
+  "mean_discovery_wait": 25.3034,
+  "undiscovered": 0.25
+ },
+ {
+  "h": 0.02,
+  "L": 3,
+  "met": 0.9855,
+  "net": 0.9555,
+  "mean_discovery_wait": 12.3813,
+  "undiscovered": 0.0
+ },
+ {
+  "h": 0.05,
+  "L": 0,
+  "met": 0.6561,
+  "net": 0.6561,
+  "mean_discovery_wait": 47.903,
+  "undiscovered": 0.75
+ },
+ {
+  "h": 0.05,
+  "L": 1,
+  "met": 0.854,
+  "net": 0.844,
+  "mean_discovery_wait": 24.2136,
+  "undiscovered": 0.0
+ },
+ {
+  "h": 0.05,
+  "L": 3,
+  "met": 0.9577,
+  "net": 0.9277,
+  "mean_discovery_wait": 12.6266,
+  "undiscovered": 0.0
+ }
+]

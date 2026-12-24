@@ -1,0 +1,212 @@
+[
+ {
+  "pair": [
+   2303,
+   7130
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   2559,
+   7611
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": [
+     1,
+     2
+    ]
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   4095,
+   16191
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   4095,
+   16287
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   5886,
+   6125
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   7417,
+   15793
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   7933,
+   16190
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   8186,
+   16190
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   16190,
+   34303
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [
+     2,
+     3
+    ],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   8184,
+   16174
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   15866,
+   16238
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ },
+ {
+  "pair": [
+   16175,
+   16302
+  ],
+  "detail": {
+   "a->b": {
+    "start_fails": [],
+    "end_fails": []
+   },
+   "b->a": {
+    "start_fails": [],
+    "end_fails": []
+   }
+  },
+  "no_window_code_any_radius": false
+ }
+]

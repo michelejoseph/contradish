@@ -1,0 +1,46 @@
+{
+ "k=1": {
+  "cases": 150,
+  "exact_ok": 23,
+  "individual_ok": 44,
+  "individual_but_not_collective": 21,
+  "necessary_ok": 23,
+  "necessary_false_pass": 0,
+  "graham_ok": 11,
+  "graham_unsound": 0,
+  "graham_refuses_feasible": 12
+ },
+ "k=2": {
+  "cases": 150,
+  "exact_ok": 43,
+  "individual_ok": 44,
+  "individual_but_not_collective": 1,
+  "necessary_ok": 43,
+  "necessary_false_pass": 0,
+  "graham_ok": 14,
+  "graham_unsound": 0,
+  "graham_refuses_feasible": 29
+ },
+ "k=3": {
+  "cases": 150,
+  "exact_ok": 44,
+  "individual_ok": 44,
+  "individual_but_not_collective": 0,
+  "necessary_ok": 44,
+  "necessary_false_pass": 0,
+  "graham_ok": 18,
+  "graham_unsound": 0,
+  "graham_refuses_feasible": 26
+ },
+ "k=99": {
+  "cases": 150,
+  "exact_ok": 44,
+  "individual_ok": 44,
+  "individual_but_not_collective": 0,
+  "necessary_ok": 44,
+  "necessary_false_pass": 0,
+  "graham_ok": 34,
+  "graham_unsound": 0,
+  "graham_refuses_feasible": 10
+ }
+}

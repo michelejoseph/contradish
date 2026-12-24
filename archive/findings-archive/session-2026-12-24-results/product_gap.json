@@ -1,0 +1,35 @@
+[
+ {
+  "k": 1,
+  "prediction": 2,
+  "prediction_plus_static": 3,
+  "prediction_plus_control": 4,
+  "gap_bits": 0.415,
+  "sub_states": 2,
+  "sub_pred_classes": 1,
+  "sub_static_classes": 1,
+  "sub_control_classes": 2
+ },
+ {
+  "k": 2,
+  "prediction": 4,
+  "prediction_plus_static": 9,
+  "prediction_plus_control": 16,
+  "gap_bits": 0.83,
+  "sub_states": 4,
+  "sub_pred_classes": 1,
+  "sub_static_classes": 1,
+  "sub_control_classes": 4
+ },
+ {
+  "k": 3,
+  "prediction": 8,
+  "prediction_plus_static": 27,
+  "prediction_plus_control": 64,
+  "gap_bits": 1.245,
+  "sub_states": 8,
+  "sub_pred_classes": 1,
+  "sub_static_classes": 1,
+  "sub_control_classes": 8
+ }
+]

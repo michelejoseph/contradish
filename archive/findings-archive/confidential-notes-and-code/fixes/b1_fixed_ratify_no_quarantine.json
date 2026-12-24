@@ -1,0 +1,14 @@
+[
+ {
+  "name": "ratification event, no quarantine",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "pharmacy_record ratified patient's report of days_since_fill on 2026-09-29, which the kept memory did not keep"
+  ],
+  "note": "",
+  "secs": 0.0
+ }
+]

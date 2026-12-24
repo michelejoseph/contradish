@@ -1,0 +1,4 @@
+successors built (1048576, 41) (1048576, 123) 4.8
+{'BU_classes_O_nodes_numpy': 118784, 'BU_matches_C': True} 214.5
+{'BU_classes_O_nodes_numpy': 118784, 'BU_matches_C': True, 'SIG_mismatches': 0} 586.1
+{'BU_classes_O_nodes_numpy': 118784, 'BU_matches_C': True, 'SIG_mismatches': 0, 'RSIG_classes_numpy': 117089, 'RSIG_matches_C': True, 'quotient_violations': 0} 857.6

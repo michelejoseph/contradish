@@ -1,0 +1,11 @@
+{
+ "total_pairs": 4294967296,
+ "latent": 3419754240,
+ "latent_m": 687865856,
+ "quadrants": {
+  "(True, False, True)": 5415648,
+  "(True, False, False)": 18177312,
+  "(False, False, True)": 393216,
+  "(False, False, False)": 3801088
+ }
+}

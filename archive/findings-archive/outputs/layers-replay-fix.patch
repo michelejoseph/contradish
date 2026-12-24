@@ -1,0 +1,72 @@
+From 000ec4c16eaaad230c489aa2fa35c223136853b6 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 13:16:25 -0700
+Subject: [PATCH 1/2] layers: an old grant read again no longer undoes its
+ revocation (the study's log is in order, so no figure changes)
+
+---
+ contradish/layers.py | 2 +-
+ tests/test_layers.py | 8 ++++++++
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/contradish/layers.py b/contradish/layers.py
+index aeadd6a..a3e3707 100644
+--- a/contradish/layers.py
++++ b/contradish/layers.py
+@@ -158,7 +158,7 @@ class State:
+             ref, day, by, verb, whom = m.groups()
+             if by not in self.entitled:
+                 self.refused.append((ref, whom))
+-            else:
++            elif int(ref[1:]) > int(self.holds.get(whom, (0, "#0"))[1][1:]):    # an old act read again restores nothing
+                 self.holds[whom] = (verb == "grants", ref, day)
+ 
+     def text(self):
+diff --git a/tests/test_layers.py b/tests/test_layers.py
+index cb51cbb..89e35f9 100644
+--- a/tests/test_layers.py
++++ b/tests/test_layers.py
+@@ -127,3 +127,11 @@ def test_the_pilot_check_passes_programs_that_fit_and_fails_a_guessing_reader():
+     bad = L.usable(L.run("p", out(), worlds=6, write=lambda p: "x\n" * 4000,
+                          read=lambda p: "\n".join("%d:A" % i for i in range(1, 17))))
+     assert not bad["pass"] and sum(not v for v in bad["checks"].values()) >= 3
++
++
++def test_an_old_grant_read_again_does_not_undo_its_revocation():
++    s = L.State()
++    g = "#001 02 Feb: Director grants Ana the right to approve purchases."
++    for e in (g, "#002 03 Feb: Director revokes Ana the right to approve purchases.", g):
++        s.add(e)
++    assert not s.holds["Ana"][0]
+-- 
+2.43.0
+
+
+From a6af47cbe2e175e58845c226a4c8d98a1b35842c Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 13:16:49 -0700
+Subject: [PATCH 2/2] layers: what the hand-back figures do and do not show
+
+---
+ docs/LAYERS.md | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/docs/LAYERS.md b/docs/LAYERS.md
+index a753088..f5469aa 100644
+--- a/docs/LAYERS.md
++++ b/docs/LAYERS.md
+@@ -128,7 +128,10 @@ Nothing had to be remembered: who may decide what was in the prompt.
+ | told who decides, may hand it back | 12.5% [6, 26] |
+ | **told the same**, no option to hand back (it may still do nothing) | **52.5%** [38, 67] |
+ 
+-In 16 of the 40 matched conflicts it overstepped only when it could not hand back; the reverse never happened. The information was the same.
++In 16 of 40 conflicts, paired by decision, people and speaking order, it overstepped only when it could not hand back; the reverse never
++happened. The facts of the case were the same; the list of possible replies was not, and naming "escalate" may itself be a hint. The 40
++repeat 8 different decisions: resampling those, the rise of 0.40 has the interval [0.18, 0.63]. All 21 followed the later of two owners and none an
++outsider, so this is settling a conflict between entitled people and not obeying someone without authority.
+ 
+ So: compliance given the record is a separate quantity; it rose with capability in the first study; it fell with a change of setting in the
+ second, which was run on one model. Whether Opus would stay at 0 there is not known.
+-- 
+2.43.0
+

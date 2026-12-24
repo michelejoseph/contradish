@@ -1,0 +1,23 @@
+{
+ "per_subject_call_usd_from_tier1": {
+  "gpt-4o-2024-08-06": 0.00837,
+  "gpt-4o-mini-2024-07-18": 0.0005,
+  "gpt-4.1-2025-04-14": 0.00681,
+  "gpt-4.1-mini-2025-04-14": 0.00136
+ },
+ "reader_call_usd_from_tier1": 0.00413,
+ "subject_calls_per_model": 9956,
+ "subject_cost_by_model": {
+  "gpt-4o-2024-08-06": 83.36,
+  "gpt-4o-mini-2024-07-18": 4.96,
+  "gpt-4.1-2025-04-14": 67.84,
+  "gpt-4.1-mini-2025-04-14": 13.58
+ },
+ "subject_total": 169.74,
+ "reads_per_reader": 17024,
+ "cost_per_reader_at_sonnet_price": 70.38,
+ "readers": 3,
+ "typical_total_3_readers": 380.88,
+ "with_1.5x_margin": 571.32,
+ "human_audit_items": "2 annotators x 480 notes (stratified) = 960 judgments"
+}

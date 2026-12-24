@@ -1,0 +1,46 @@
+{
+ "model1": {
+  "automatic": [
+   "H",
+   "R",
+   "E",
+   "K",
+   "N",
+   "X"
+  ],
+  "by_hand": [
+   "H",
+   "R",
+   "E",
+   "K",
+   "N",
+   "X"
+  ],
+  "budget_1": "unrecoverable even with everything held",
+  "budget_2": "unrecoverable even with everything held",
+  "budget_3": [
+   "H",
+   "R",
+   "E",
+   "K",
+   "N",
+   "X"
+  ],
+  "budget_4": [
+   "H",
+   "R",
+   "E",
+   "K",
+   "N",
+   "X"
+  ],
+  "budget_6": [
+   "H",
+   "R",
+   "E",
+   "K",
+   "N",
+   "X"
+  ]
+ }
+}

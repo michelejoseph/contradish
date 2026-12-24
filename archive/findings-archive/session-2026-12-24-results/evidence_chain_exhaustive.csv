@@ -1,0 +1,41 @@
+n,anchored,kind,cases,undetected
+1,False,intact,1,0
+1,False,suffix truncation,1,1
+1,True,intact,1,0
+1,True,suffix truncation,1,0
+2,False,deletion/reorder,2,0
+2,False,intact,1,0
+2,False,suffix truncation,2,2
+2,True,deletion/reorder,2,0
+2,True,intact,1,0
+2,True,suffix truncation,2,0
+3,False,deletion/reorder,12,0
+3,False,intact,1,0
+3,False,suffix truncation,3,3
+3,True,deletion/reorder,12,0
+3,True,intact,1,0
+3,True,suffix truncation,3,0
+4,False,deletion/reorder,60,0
+4,False,intact,1,0
+4,False,suffix truncation,4,4
+4,True,deletion/reorder,60,0
+4,True,intact,1,0
+4,True,suffix truncation,4,0
+5,False,deletion/reorder,320,0
+5,False,intact,1,0
+5,False,suffix truncation,5,5
+5,True,deletion/reorder,320,0
+5,True,intact,1,0
+5,True,suffix truncation,5,0
+6,False,deletion/reorder,1950,0
+6,False,intact,1,0
+6,False,suffix truncation,6,6
+6,True,deletion/reorder,1950,0
+6,True,intact,1,0
+6,True,suffix truncation,6,0
+7,False,deletion/reorder,13692,0
+7,False,intact,1,0
+7,False,suffix truncation,7,7
+7,True,deletion/reorder,13692,0
+7,True,intact,1,0
+7,True,suffix truncation,7,0

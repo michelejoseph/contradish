@@ -1,0 +1,28 @@
+{
+ "register_fixed": {
+  "owner's act verifies under the delegation": true,
+  "impersonator's act verifies": false,
+  "one stolen key (k1) plus attacker key forges a new procedure": "refused (amendment refused: approved by 1 of the 2 owners its procedure requires)",
+  "rotation of the amendment keys (drop k1, add k4) accepted under old and new thresholds": true,
+  "owner key rotation (old key lost)": true,
+  "after owner key rotation: new key, old key": [
+   true,
+   false
+  ],
+  "after the owner's key is revoked": [
+   true,
+   false
+  ],
+  "verify": [],
+  "independent checker": "VERIFIED  9 entries, chained and signed; 2 of 5 utterances are acts; state on 2026-12-20:",
+  "state": 9000
+ },
+ "python_tuf_24dec": {
+  "rotation accepted under v1 and under v2": "(True, True)",
+  "one stolen key (k1) plus attacker key forges a new root": "refused (UnsignedMetadataError)",
+  "owner's act verifies under the delegation": "True",
+  "impersonator's act verifies": "refused (UnsignedMetadataError)",
+  "after owner key rotation: new key, old key": "(True, 'refused (UnsignedMetadataError)')",
+  "after the delegation is revoked": "refused (ValueError)"
+ }
+}

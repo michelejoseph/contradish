@@ -1,0 +1,80 @@
+[
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split2)"
+  ],
+  "tried": 4,
+  "pruned": 1,
+  "t": 0.03507876099990881,
+  "verified_up_to": 24,
+  "d": 2,
+  "derived": true
+ },
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split2)"
+  ],
+  "tried": 5,
+  "pruned": 0,
+  "t": 0.033287973000028614,
+  "verified_up_to": 24,
+  "d": 2,
+  "derived": false
+ },
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split3)"
+  ],
+  "tried": 5,
+  "pruned": 1,
+  "t": 0.037309574999994766,
+  "verified_up_to": 24,
+  "d": 3,
+  "derived": true
+ },
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split3)"
+  ],
+  "tried": 6,
+  "pruned": 0,
+  "t": 0.038617094999949586,
+  "verified_up_to": 24,
+  "d": 3,
+  "derived": false
+ },
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split4)"
+  ],
+  "tried": 6,
+  "pruned": 1,
+  "t": 0.04040296000005128,
+  "verified_up_to": 24,
+  "d": 4,
+  "derived": true
+ },
+ {
+  "result": "found",
+  "direction": "A->B",
+  "program": [
+   "fix(split4)"
+  ],
+  "tried": 7,
+  "pruned": 0,
+  "t": 0.040922811999962505,
+  "verified_up_to": 24,
+  "d": 4,
+  "derived": false
+ }
+]

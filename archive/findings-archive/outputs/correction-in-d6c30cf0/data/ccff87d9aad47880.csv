@@ -1,0 +1,65 @@
+condition,cost,learner,kept_to_end,regret,oracle_kept_to_end,value_when_relevant
+relevant from the start,0.0,current,0.9866666666666667,13.5,1.0,0.174
+relevant from the start,0.0,option,1.0,0.0,1.0,0.174
+relevant from the start,0.0,never,1.0,0.0,1.0,0.174
+relevant from the start,0.0,at_once,0.0,1044.2,1.0,0.174
+relevant from the start,0.05,current,0.8966666666666666,64.1,0.9966666666666667,0.174
+relevant from the start,0.05,option,0.9966666666666667,0.2,0.9966666666666667,0.174
+relevant from the start,0.05,never,1.0,0.0,0.9966666666666667,0.174
+relevant from the start,0.05,at_once,0.0,743.1,0.9966666666666667,0.174
+relevant from the start,0.12,current,0.03666666666666667,274.8,0.91,0.174
+relevant from the start,0.12,option,0.74,39.6,0.91,0.174
+relevant from the start,0.12,never,1.0,0.3,0.91,0.174
+relevant from the start,0.12,at_once,0.0,326.5,0.91,0.174
+relevant from the start,0.3,current,0.0,32.7,0.0,0.174
+relevant from the start,0.3,option,0.0,34.1,0.0,0.174
+relevant from the start,0.3,never,1.0,758.2,0.0,0.174
+relevant from the start,0.3,at_once,0.0,0.0,0.0,0.174
+"dormant, appears with hazard 1/1500",0.0,current,0.11,553.9,0.9766666666666667,0.146
+"dormant, appears with hazard 1/1500",0.0,option,1.0,0.2,0.9766666666666667,0.146
+"dormant, appears with hazard 1/1500",0.0,never,1.0,0.2,0.9766666666666667,0.146
+"dormant, appears with hazard 1/1500",0.0,at_once,0.0,662.1,0.9766666666666667,0.146
+"dormant, appears with hazard 1/1500",0.05,current,0.02666666666666667,380.1,0.87,0.147
+"dormant, appears with hazard 1/1500",0.05,option,0.8533333333333334,46.6,0.87,0.147
+"dormant, appears with hazard 1/1500",0.05,never,1.0,23.1,0.87,0.147
+"dormant, appears with hazard 1/1500",0.05,at_once,0.0,388.7,0.87,0.147
+"dormant, appears with hazard 1/1500",0.12,current,0.0,117.7,0.48,0.147
+"dormant, appears with hazard 1/1500",0.12,option,0.04666666666666667,101.2,0.48,0.147
+"dormant, appears with hazard 1/1500",0.12,never,1.0,143.3,0.48,0.147
+"dormant, appears with hazard 1/1500",0.12,at_once,0.0,94.9,0.48,0.147
+"dormant, appears with hazard 1/1500",0.3,current,0.0,59.5,0.0,0.146
+"dormant, appears with hazard 1/1500",0.3,option,0.0,59.5,0.0,0.146
+"dormant, appears with hazard 1/1500",0.3,never,1.0,1140.0,0.0,0.146
+"dormant, appears with hazard 1/1500",0.3,at_once,0.0,0.0,0.0,0.146
+"dormant, appears with hazard 1/6000",0.0,current,0.04,240.4,0.6233333333333333,0.128
+"dormant, appears with hazard 1/6000",0.0,option,1.0,2.3,0.6233333333333333,0.128
+"dormant, appears with hazard 1/6000",0.0,never,1.0,2.3,0.6233333333333333,0.128
+"dormant, appears with hazard 1/6000",0.0,at_once,0.0,279.1,0.6233333333333333,0.128
+"dormant, appears with hazard 1/6000",0.05,current,0.006666666666666667,124.4,0.37333333333333335,0.125
+"dormant, appears with hazard 1/6000",0.05,option,0.39,125.7,0.37333333333333335,0.125
+"dormant, appears with hazard 1/6000",0.05,never,1.0,159.9,0.37333333333333335,0.125
+"dormant, appears with hazard 1/6000",0.05,at_once,0.0,117.8,0.37333333333333335,0.125
+"dormant, appears with hazard 1/6000",0.12,current,0.0,48.7,0.14333333333333334,0.131
+"dormant, appears with hazard 1/6000",0.12,option,0.0033333333333333335,48.1,0.14333333333333334,0.131
+"dormant, appears with hazard 1/6000",0.12,never,1.0,463.9,0.14333333333333334,0.131
+"dormant, appears with hazard 1/6000",0.12,at_once,0.0,23.3,0.14333333333333334,0.131
+"dormant, appears with hazard 1/6000",0.3,current,0.0,60.7,0.0,0.129
+"dormant, appears with hazard 1/6000",0.3,option,0.0,60.7,0.0,0.129
+"dormant, appears with hazard 1/6000",0.3,never,1.0,1533.0,0.0,0.129
+"dormant, appears with hazard 1/6000",0.3,at_once,0.0,0.0,0.0,0.129
+never relevant,0.0,current,0.0,3.5,0.0033333333333333335,0.0
+never relevant,0.0,option,0.9966666666666667,6.6,0.0033333333333333335,0.0
+never relevant,0.0,never,1.0,6.6,0.0033333333333333335,0.0
+never relevant,0.0,at_once,0.0,1.3,0.0033333333333333335,0.0
+never relevant,0.05,current,0.0,11.3,0.0,0.0
+never relevant,0.05,option,0.0,199.5,0.0,0.0
+never relevant,0.05,never,1.0,305.2,0.0,0.0
+never relevant,0.05,at_once,0.0,0.0,0.0,0.0
+never relevant,0.12,current,0.0,25.4,0.0,0.0
+never relevant,0.12,option,0.0,25.7,0.0,0.0
+never relevant,0.12,never,1.0,724.9,0.0,0.0
+never relevant,0.12,at_once,0.0,0.0,0.0,0.0
+never relevant,0.3,current,0.0,61.4,0.0,0.0
+never relevant,0.3,option,0.0,61.4,0.0,0.0
+never relevant,0.3,never,1.0,1805.0,0.0,0.0
+never relevant,0.3,at_once,0.0,0.0,0.0,0.0

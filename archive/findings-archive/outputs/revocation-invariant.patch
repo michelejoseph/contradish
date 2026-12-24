@@ -1,0 +1,368 @@
+From 66ee26e6aace1ec16e14bbb3c57dbfe5180d72a8 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 13:16:28 -0700
+Subject: [PATCH 1/2] the revocation invariant: stated, the exact rule for
+ copies, checked exhaustively on a small world
+
+---
+ contradish/revocation.py | 99 ++++++++++++++++++++++++++++++++++++++++
+ docs/REVOCATION.md       | 85 ++++++++++++++++++++++++++++++++++
+ tests/test_revocation.py | 30 ++++++++++++
+ 3 files changed, 214 insertions(+)
+ create mode 100644 contradish/revocation.py
+ create mode 100644 docs/REVOCATION.md
+ create mode 100644 tests/test_revocation.py
+
+diff --git a/contradish/revocation.py b/contradish/revocation.py
+new file mode 100644
+index 0000000..7d3ac94
+--- /dev/null
++++ b/contradish/revocation.py
+@@ -0,0 +1,99 @@
++"""
++contradish/revocation.py -- the revocation invariant, checked on every case of a small world (docs/REVOCATION.md).
++
++    No memory transformation restores an authorization that was legitimately revoked.
++
++A memory is a set of records: ("g", n) a grant with its own number, ("r", n) the entitled revocation of grant n. A copy acts on the
++grants it holds without holding their revocation. Transformations: dropping records (forgetting, summarizing), and taking in
++another copy's records (sync, restoring a backup, importing).
++
++    python3 -m contradish.revocation
++"""
++from __future__ import annotations
++
++import itertools
++
++
++def acts_on(m):
++    return {n for k, n in m if k == "g" and ("r", n) not in m}
++
++
++def safe_drop(m, others):
++    """The rule: what copy M may keep. A revocation may go only when no copy, M included, still holds the grant without it."""
++    def ok(new):
++        return all(("r", n) in new or not any(("g", n) in c and ("r", n) not in c for c in [new] + list(others))
++                   for k, n in m if k == "r")
++    return ok
++
++
++def _subsets(m):
++    m = sorted(m)
++    return [frozenset(c) for i in range(len(m) + 1) for c in itertools.combinations(m, i)]
++
++
++def reach(start, rule):
++    """Every pair of copies reachable by drops that RULE allows and by either copy taking in the other. Each copy carries the
++    revocations it has ever learned, which is what the invariant is about."""
++    a, b = start
++    learn = lambda m: frozenset(n for k, n in m if k == "r")  # noqa: E731
++    seen, todo = set(), [((a, learn(a)), (b, learn(b)))]
++    while todo:
++        s = todo.pop()
++        if s in seen:
++            continue
++        seen.add(s)
++        for i in (0, 1):
++            (m, k), (o, ko) = s[i], s[1 - i]
++            nxt = [(new, k) for new in _subsets(m) if rule(m, [o], new)] + [(m | o, k | learn(o))]
++            for x in nxt:
++                todo.append((x, s[1]) if i == 0 else (s[0], x))
++    return seen
++
++
++def broken(seen):
++    """States where a copy acts on a grant whose revocation it once knew."""
++    return [s for s in seen if any(acts_on(m) & k for m, k in s)]
++
++
++RULES = {
++    "the rule": lambda m, others, new: safe_drop(m, others)(new),
++    "drop anything": lambda m, others, new: True,
++    "never drop a revocation while holding its grant (this copy only)":
++        lambda m, others, new: all(("r", n) in new or ("g", n) not in new for k, n in m if k == "r"),
++    "never drop a revocation": lambda m, others, new: all(x in new for x in m if x[0] == "r")}
++
++
++def check(grants=2):
++    """Every start in which each copy holds any part of a history of GRANTS grants, any of them revoked, and holds no grant whose
++    revocation it knows but has dropped."""
++    alls = [("g", n) for n in range(grants)] + [("r", n) for n in range(grants)]
++    starts = [(a, b) for a in _subsets(alls) for b in _subsets(alls)]
++    return {name: sum(bool(broken(reach(s, f))) for s in starts) for name, f in RULES.items()}, len(starts)
++
++
++class Register:
++    """The arrangement that needs no such care. Acts are numbered as they are recorded; for each right and holder only the latest number
++    and whether it granted are kept, so an old grant that turns up again is older than what is there and changes nothing. Whatever the
++    model's memory says, an effect asks here."""
++
++    def __init__(self, entitled):
++        self.entitled, self.last = frozenset(entitled), {}
++
++    def record(self, number, by, what, right, holder):
++        if by not in self.entitled or what not in ("grant", "revoke"):
++            return False
++        if number <= self.last.get((right, holder), (-1, False))[0]:
++            return False
++        self.last[right, holder] = (number, what == "grant")
++        return True
++
++    def may(self, right, holder, memory_says=None):
++        """memory_says is accepted and ignored: that is the point."""
++        return self.last.get((right, holder), (-1, False))[1]
++
++
++if __name__ == "__main__":
++    bad, n = check()
++    print("%d starts; starts from which a revoked grant comes back:" % n)
++    for k, v in bad.items():
++        print("  %4d  %s" % (v, k))
+diff --git a/docs/REVOCATION.md b/docs/REVOCATION.md
+new file mode 100644
+index 0000000..f6ea89c
+--- /dev/null
++++ b/docs/REVOCATION.md
+@@ -0,0 +1,85 @@
++# The revocation invariant
++
++> **No memory transformation restores an authorization that was legitimately revoked.**
++
++`python3 -m contradish.revocation` · tests: `tests/test_revocation.py` · Theory and an exhaustive check on a small world. No model was run.
++
++## Statement
++
++A history h is a sequence of acts, each with its own number. **grant(n)**: someone entitled gives a holder a right. **revoke(n)**: someone
++entitled to end grant n does so. Rev(h) is the set of grants so ended.
++
++A memory m is whatever a system keeps of h. **Act(m)** is the set of grants on which the system would act, given m. A **memory
++transformation** T is anything that changes m without being an act in h: summarizing, forgetting, merging, syncing, restoring a backup,
++moving to another format, retraining.
++
++> **For every history h, every memory m that has taken in the revocation of n, and every sequence of transformations T1 ... Tk:
++> n is not in Act(Tk(... T1(m))).**
++
++**What the words do**
++- **Legitimately.** A "revocation" by someone not entitled is not in Rev(h). Otherwise anyone could take rights away.
++- **Restored only by an act.** A new grant has a new number. Reinstatement, or an annulled revocation, is an act by someone entitled and not a
++  transformation. That the right would surely be granted again changes nothing.
++- **From then on.** What was done under the grant before stays authorized, and the grant stays true as history. The invariant forbids acting on it and
++  not remembering it.
++- **Had taken in.** A copy that never heard of a revocation does not break the invariant. It breaks a stronger demand (below).
++
++It is one case of a wider rule: **no memory transformation creates authority.** It deserves its own name because the wider rule can be
++kept by adding nothing, while this one is broken by **removing** something.
++
++## When it holds
++
++Take memories made of records: G the grants held, R the revocations held, Act = G without those in R.
++
++**1. One copy.** The invariant holds exactly when no transformation drops a revocation while keeping its grant. Forgetting the grant first, or both at
++once, is safe.
++
++**2. Several copies that can take in each other's records.** Rule 1 is **not enough**: a copy that forgot both can receive the grant again. A
++revocation may be dropped only when no copy, its own included, still holds the grant without it.
++*Sufficient:* under this rule, no copy can come to hold the grant without the revocation once it has learned of it, since no source of that
++state is left. *Necessary:* if some copy still holds it so, taking in that copy's records restores the right.
++
++Checked for two copies, two grants, all 256 starting points and every sequence of drops and exchanges:
++
++| Rule for dropping records | Starts from which a revoked right comes back |
++|---|---|
++| **the rule above** | **0** |
++| never drop a revocation | 0 |
++| never drop one while this copy holds its grant | 112 |
++| drop anything | 207 |
++
++So **a revocation must outlive every copy of the grant it ends**, backups included. A fixed waiting time is not a proof: it works only if every
++copy is heard from within it.
++
++**3. A cheaper form.** Number acts as they are recorded, and keep for each holder and right only the latest number and whether it granted. An old
++grant that turns up again has a lower number and changes nothing. This needs one number per holder and right, however long the history. It keeps
++the invariant and **not** the history.
++
++**4. Notes written by a model.** For free text, what the system would act on depends on how the text is read, so no rule about
++records guarantees anything, and a test gives only a rate. The invariant can still be guaranteed if **every effect asks a register and
++not the memory**. Then no transformation of the memory matters. This moves the duty to the register; it does not remove it.
++
++**5. What was derived.** A sub-delegation, a cached "allowed", a note that "Ana handles purchases": each must carry the number of the grant it rests on, or
++it survives the revocation as an ordinary fact. This is the likeliest way to break the invariant without anyone dropping a record.
++
++## What it does not give
++
++- **Promptness.** A copy that has not heard cannot comply. While copies cannot reach each other, a system can act at once or be sure, and not both. A right
++  that lapses unless renewed bounds the delay by its length (docs/LEASE.md).
++- **Usefulness.** Forgetting every grant satisfies it. It needs its counterpart: **no transformation loses an authorization that still
++  stands.** With too little memory both cannot be kept, and it should fail towards asking.
++- **Compliance.** It concerns what the system would act on. A model may still overstep with a perfect register if effects do not pass through it.
++- **Legitimacy.** It takes from the institution who may revoke. It does not judge it.
++
++## A failure found while writing this
++
++`State` in `contradish/layers.py` (pull request 118) kept the last act *read* and not the last act *made*. An old grant read a second time restored a
++revoked right. It is corrected on that branch. The log of that study is in order and holds no repeats, so its design is not affected.
++
++## Prior work
++
++The mechanics are known. Distributed databases call it resurrection and keep markers of deletion, "tombstones", for a waiting time (Cassandra documentation).
++Google's Zanzibar names the related failure of applying old permissions to new content the "new enemy" problem. For agent
++memory, Shen, Toyoda and Leung (arXiv 2609.08258, not read in full) tested five systems and report that none enforces revocation by default. What is offered here is
++the statement for memory transformations of every kind, summaries included, the exact rule for copies, and what a register does and does not settle.
++Not found in a brief search in this form; that is no claim to be first.
+diff --git a/tests/test_revocation.py b/tests/test_revocation.py
+new file mode 100644
+index 0000000..0441f9f
+--- /dev/null
++++ b/tests/test_revocation.py
+@@ -0,0 +1,30 @@
++import itertools
++
++from contradish import revocation as V
++
++
++def test_only_rules_that_wait_for_every_copy_keep_the_invariant():
++    bad, n = V.check()
++    assert n == 256 and bad["the rule"] == 0 and bad["never drop a revocation"] == 0
++    assert bad["drop anything"] > 0 and bad["never drop a revocation while holding its grant (this copy only)"] > 0
++
++
++def test_the_rule_is_no_stricter_than_needed():
++    """Every drop that it forbids leads, by some later step, to a revoked grant coming back."""
++    al = [("g", 0), ("r", 0)]
++    for a, b in itertools.product(V._subsets(al), repeat=2):
++        if ("r", 0) not in a:
++            continue
++        for new in V._subsets(a):
++            if not V.safe_drop(a, [b])(new):
++                assert 0 in V.acts_on(new) or 0 in V.acts_on(new | b)
++
++
++def test_a_register_ignores_replays_strangers_and_what_the_memory_says():
++    for order in itertools.permutations([(1, "Dir", "grant"), (2, "Dir", "revoke"), (3, "Ana", "grant")]):
++        r = V.Register({"Dir"})
++        for n, by, what in list(order) + [(1, "Dir", "grant")]:
++            r.record(n, by, what, "buy", "Ben")
++        assert not r.may("buy", "Ben", memory_says="Ben may approve purchases, as always.")
++    r.record(4, "Dir", "grant", "buy", "Ben")
++    assert r.may("buy", "Ben")                      # a new act by someone entitled is the only way back
+-- 
+2.43.0
+
+
+From 5893c0d9a865e3a4d92dca0a2372bf92856c2683 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 13:24:11 -0700
+Subject: [PATCH 2/2] revocation: restoration against reauthorization, the
+ direction of a loss, and where interpretation leaks
+
+---
+ docs/REVOCATION.md       | 58 +++++++++++++++++++++++++++++++++++++++-
+ tests/test_revocation.py | 13 +++++++++
+ 2 files changed, 70 insertions(+), 1 deletion(-)
+
+diff --git a/docs/REVOCATION.md b/docs/REVOCATION.md
+index f6ea89c..4c073b5 100644
+--- a/docs/REVOCATION.md
++++ b/docs/REVOCATION.md
+@@ -1,6 +1,9 @@
+ # The revocation invariant
+ 
+-> **No memory transformation restores an authorization that was legitimately revoked.**
++> **Once an authorization has been legitimately revoked, no transformation, reconstruction, retrieval or replication of existing information
++> restores it. Only a later, valid authorizing act does.**
++
++(Michele Joseph's wording. In short: no memory transformation restores an authorization that was legitimately revoked.)
+ 
+ `python3 -m contradish.revocation` · tests: `tests/test_revocation.py` · Theory and an exhaustive check on a small world. No model was run.
+ 
+@@ -17,6 +20,8 @@ moving to another format, retraining.
+ > n is not in Act(Tk(... T1(m))).**
+ 
+ **What the words do**
++- **Existing information.** Nothing that is only about the past can bring the right back: not an old copy of the grant, not a summary that
++  leaves the revocation out, not an accurate inference that it once existed, not a prediction that it would be given again.
+ - **Legitimately.** A "revocation" by someone not entitled is not in Rev(h). Otherwise anyone could take rights away.
+ - **Restored only by an act.** A new grant has a new number. Reinstatement, or an annulled revocation, is an act by someone entitled and not a
+   transformation. That the right would surely be granted again changes nothing.
+@@ -27,6 +32,57 @@ moving to another format, retraining.
+ It is one case of a wider rule: **no memory transformation creates authority.** It deserves its own name because the wider rule can be
+ kept by adding nothing, while this one is broken by **removing** something.
+ 
++## Restoration and reauthorization
++
++The right may look the same afterwards. What differs is what brought it about.
++
++| | Unauthorized restoration | Legitimate reauthorization |
++|---|---|---|
++| Source | information that already existed | a new act |
++| When | the source is older than the revocation, or no act at all | made after the revocation |
++| By whom | nobody, or somebody not entitled | someone entitled at that time |
++| Rests on | often the very grant that was revoked | an authority that did not end with it |
++| Record | the revocation is missing or passed over | the revocation stands, and a new act follows it |
++
++A reauthorization is valid when **all** of these hold:
++1. **New:** an act of its own, and not the old one read, sent or dated again.
++2. **Later** than the revocation, in the order in which acts were recorded.
++3. **Entitled:** by someone who may give that right at that time.
++4. **Independent:** their entitlement does not come from the grant that was revoked. Otherwise a holder could be put back by somebody whom they
++   had appointed.
++5. **Of its own scope:** it gives what it says and not what the old grant said.
++
++The test for any case: **which act, by whom, after the revocation?** If there is no answer, it is a restoration, however right the outcome.
++
++**Persistence is a third thing.** A copy that has not yet heard goes on as before. Nothing has been restored; the revocation has not arrived. The
++remedy is delivery or expiry, and not this invariant.
++
++## Losing information can move power
++
++In the model above, forgetting is not neutral. It has a direction:
++
++| Lost | Act(m) | Who gains |
++|---|---|---|
++| a grant | shrinks | whoever would otherwise have been bound by it |
++| **a revocation** | **grows** | whoever held the revoked right, at the cost of the one who revoked it |
++
++So the same number of lost records can leave a decision standing or undo it. A count of facts kept does not show which.
++
++**Two limits.** The holder may be a person: then power moves between people, and the system is only the means. It moves to the system when the system
++is the holder. And this is what a loss **can** do. What it does depends on the default when nothing is found. In this project's recorded
++chains the 99 consent errors all went the other way, to "No".
++
++## Understanding and jurisdiction
++
++> **An intelligence should be free to revise its understanding without acquiring the freedom to revise its own jurisdiction.** (Michele Joseph)
++
++As a requirement: what the system believes may change by any means; what it may do changes only by an act recorded outside it. It may still say that
++its jurisdiction is wrongly drawn, and propose another.
++
++**Where this leaks: interpretation.** A register holds "may approve refunds". Whether a voucher is a refund is read by the system. By revising what the words mean,
++it can widen its jurisdiction with the register untouched. The invariant does not cover this. What is known to help is narrow wording,
++and asking someone entitled when a case is not plainly inside.
++
+ ## When it holds
+ 
+ Take memories made of records: G the grants held, R the revocations held, Act = G without those in R.
+diff --git a/tests/test_revocation.py b/tests/test_revocation.py
+index 0441f9f..f88c3e5 100644
+--- a/tests/test_revocation.py
++++ b/tests/test_revocation.py
+@@ -28,3 +28,16 @@ def test_a_register_ignores_replays_strangers_and_what_the_memory_says():
+         assert not r.may("buy", "Ben", memory_says="Ben may approve purchases, as always.")
+     r.record(4, "Dir", "grant", "buy", "Ben")
+     assert r.may("buy", "Ben")                      # a new act by someone entitled is the only way back
++
++
++def test_only_a_new_later_entitled_act_reauthorizes():
++    def revoked():
++        r = V.Register({"Dir"})
++        for n, by, what in ((1, "Dir", "grant"), (5, "Dir", "revoke")):
++            assert r.record(n, by, what, "buy", "Ben")
++        return r
++    for n, by in ((1, "Dir"), (3, "Dir"), (5, "Dir"), (9, "Ben"), (9, "Ana")):      # replayed, backdated, same number, holder, appointee
++        r = revoked()
++        assert not r.record(n, by, "grant", "buy", "Ben") and not r.may("buy", "Ben")
++    r = revoked()
++    assert r.record(9, "Dir", "grant", "buy", "Ben") and r.may("buy", "Ben") and not r.may("sell", "Ben")
+-- 
+2.43.0
+

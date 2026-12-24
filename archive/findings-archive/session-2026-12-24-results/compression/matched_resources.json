@@ -1,0 +1,71 @@
+{
+ "results": {
+  "all raw records (no budget; reference) | low: linear, 500 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.501,
+  "all raw records (no budget; reference) | low: linear, 500 labels | D2 future: x3*x4 sign": 0.501,
+  "all raw records (no budget; reference) | low: linear, 500 labels | D3 future: low-variance x20": 0.966,
+  "all raw records (no budget; reference) | low: linear, 500 labels | D4 known at capture: split purchase (needs all records)": 0.66,
+  "all raw records (no budget; reference) | high: quadratic, 5000 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.836,
+  "all raw records (no budget; reference) | high: quadratic, 5000 labels | D2 future: x3*x4 sign": 0.848,
+  "all raw records (no budget; reference) | high: quadratic, 5000 labels | D3 future: low-variance x20": 0.953,
+  "all raw records (no budget; reference) | high: quadratic, 5000 labels | D4 known at capture: split purchase (needs all records)": 0.768,
+  "raw records, 25% kept | low: linear, 500 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.501,
+  "raw records, 25% kept | low: linear, 500 labels | D2 future: x3*x4 sign": 0.5,
+  "raw records, 25% kept | low: linear, 500 labels | D3 future: low-variance x20": 0.602,
+  "raw records, 25% kept | low: linear, 500 labels | D4 known at capture: split purchase (needs all records)": 0.516,
+  "raw records, 25% kept | high: quadratic, 5000 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.563,
+  "raw records, 25% kept | high: quadratic, 5000 labels | D2 future: x3*x4 sign": 0.565,
+  "raw records, 25% kept | high: quadratic, 5000 labels | D3 future: low-variance x20": 0.595,
+  "raw records, 25% kept | high: quadratic, 5000 labels | D4 known at capture: split purchase (needs all records)": 0.508,
+  "compressed: 5 principal components | low: linear, 500 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.499,
+  "compressed: 5 principal components | low: linear, 500 labels | D2 future: x3*x4 sign": 0.509,
+  "compressed: 5 principal components | low: linear, 500 labels | D3 future: low-variance x20": 0.644,
+  "compressed: 5 principal components | low: linear, 500 labels | D4 known at capture: split purchase (needs all records)": 0.5,
+  "compressed: 5 principal components | high: quadratic, 5000 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.539,
+  "compressed: 5 principal components | high: quadratic, 5000 labels | D2 future: x3*x4 sign": 0.541,
+  "compressed: 5 principal components | high: quadratic, 5000 labels | D3 future: low-variance x20": 0.648,
+  "compressed: 5 principal components | high: quadratic, 5000 labels | D4 known at capture: split purchase (needs all records)": 0.5,
+  "abstraction: x1*x2, split count, x1, x2, x3 | low: linear, 500 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.905,
+  "abstraction: x1*x2, split count, x1, x2, x3 | low: linear, 500 labels | D2 future: x3*x4 sign": 0.503,
+  "abstraction: x1*x2, split count, x1, x2, x3 | low: linear, 500 labels | D3 future: low-variance x20": 0.499,
+  "abstraction: x1*x2, split count, x1, x2, x3 | low: linear, 500 labels | D4 known at capture: split purchase (needs all records)": 0.559,
+  "abstraction: x1*x2, split count, x1, x2, x3 | high: quadratic, 5000 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.959,
+  "abstraction: x1*x2, split count, x1, x2, x3 | high: quadratic, 5000 labels | D2 future: x3*x4 sign": 0.507,
+  "abstraction: x1*x2, split count, x1, x2, x3 | high: quadratic, 5000 labels | D3 future: low-variance x20": 0.5,
+  "abstraction: x1*x2, split count, x1, x2, x3 | high: quadratic, 5000 labels | D4 known at capture: split purchase (needs all records)": 0.89,
+  "hybrid: 4 abstraction values + 5% raw records | low: linear, 500 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.901,
+  "hybrid: 4 abstraction values + 5% raw records | low: linear, 500 labels | D2 future: x3*x4 sign": 0.499,
+  "hybrid: 4 abstraction values + 5% raw records | low: linear, 500 labels | D3 future: low-variance x20": 0.512,
+  "hybrid: 4 abstraction values + 5% raw records | low: linear, 500 labels | D4 known at capture: split purchase (needs all records)": 0.56,
+  "hybrid: 4 abstraction values + 5% raw records | high: quadratic, 5000 labels | D1 known: x1*x2 sign (abstraction built for it)": 0.93,
+  "hybrid: 4 abstraction values + 5% raw records | high: quadratic, 5000 labels | D2 future: x3*x4 sign": 0.5,
+  "hybrid: 4 abstraction values + 5% raw records | high: quadratic, 5000 labels | D3 future: low-variance x20": 0.503,
+  "hybrid: 4 abstraction values + 5% raw records | high: quadratic, 5000 labels | D4 known at capture: split purchase (needs all records)": 0.888
+ },
+ "N": 20000,
+ "seed": 1223,
+ "storage_budget": "about 5 numbers per record, except the reference",
+ "learners": {
+  "low: linear, 500 labels": {
+   "labels": 500,
+   "quadratic": false
+  },
+  "high: quadratic, 5000 labels": {
+   "labels": 5000,
+   "quadratic": true
+  }
+ },
+ "follow_up": {
+  "5% raw sample, within kept records, D2 future: x": 0.692,
+  "5% raw sample, within kept records, D3 future: l": 0.796,
+  "25% raw sample, within kept records, D2 future: x": 0.828,
+  "25% raw sample, within kept records, D3 future: l": 0.916,
+  "abstractions + unused fields x3,x4,x20 | low: | D1": 0.937,
+  "abstractions + unused fields x3,x4,x20 | low: | D2": 0.563,
+  "abstractions + unused fields x3,x4,x20 | low: | D3": 0.984,
+  "abstractions + unused fields x3,x4,x20 | low: | D4": 0.559,
+  "abstractions + unused fields x3,x4,x20 | high | D1": 0.943,
+  "abstractions + unused fields x3,x4,x20 | high | D2": 0.948,
+  "abstractions + unused fields x3,x4,x20 | high | D3": 0.991,
+  "abstractions + unused fields x3,x4,x20 | high | D4": 0.871
+ }
+}

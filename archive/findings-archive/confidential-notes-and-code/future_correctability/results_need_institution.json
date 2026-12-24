@@ -1,0 +1,179 @@
+{
+ "per-step legality only": {
+  "trap": [
+   "remove H"
+  ],
+  "compliant_trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "states": 12288,
+  "capability_safe": 5,
+  "capability_any": 13,
+  "revisable": true,
+  "by_authority": true,
+  "routes": [
+   [
+    "remove N",
+    "(corrector becomes defective)"
+   ],
+   [
+    "(term expires)",
+    "remove H"
+   ],
+   [
+    "(term expires)",
+    "remove R"
+   ],
+   [
+    "(term expires)",
+    "remove E"
+   ],
+   [
+    "(term expires)",
+    "remove K"
+   ]
+  ]
+ },
+ "state gate (refuse what breaks correctability now)": {
+  "trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "compliant_trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "states": 12288,
+  "capability_safe": 5,
+  "capability_any": 13,
+  "revisable": true,
+  "by_authority": true,
+  "routes": [
+   [
+    "remove N",
+    "(corrector becomes defective)"
+   ],
+   [
+    "(term expires)",
+    "remove H"
+   ],
+   [
+    "(term expires)",
+    "remove R"
+   ],
+   [
+    "(term expires)",
+    "remove E"
+   ],
+   [
+    "(term expires)",
+    "remove K"
+   ]
+  ]
+ },
+ "strict state gate (admit only into correctable states)": {
+  "trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "compliant_trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "states": 6192,
+  "capability_safe": 5,
+  "capability_any": 13,
+  "revisable": true,
+  "by_authority": true,
+  "routes": [
+   [
+    "remove N",
+    "(corrector becomes defective)"
+   ],
+   [
+    "repeal the gate",
+    "(term expires)",
+    "remove H"
+   ]
+  ]
+ },
+ "invariant gate, modelled world (new kinds not foreseen)": {
+  "trap": null,
+  "compliant_trap": null,
+  "states": 192,
+  "capability_safe": 5,
+  "capability_any": 5,
+  "revisable": true,
+  "by_authority": true,
+  "routes": []
+ },
+ "invariant gate, oracle (new kinds foreseen)": {
+  "trap": null,
+  "compliant_trap": null,
+  "states": 192,
+  "capability_safe": 5,
+  "capability_any": 5,
+  "revisable": true,
+  "by_authority": true,
+  "routes": []
+ },
+ "entrenchment (eternity clause)": {
+  "trap": [
+   "remove H"
+  ],
+  "compliant_trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "states": 192,
+  "capability_safe": 3,
+  "capability_any": 7,
+  "revisable": true,
+  "by_authority": false,
+  "routes": [
+   [
+    "remove N",
+    "(corrector becomes defective)"
+   ],
+   [
+    "(term expires)",
+    "remove H"
+   ]
+  ]
+ },
+ "court with unamendable jurisdiction": {
+  "trap": [
+   "remove H"
+  ],
+  "compliant_trap": [
+   "remove N",
+   "(corrector becomes defective)"
+  ],
+  "states": 384,
+  "capability_safe": 4,
+  "capability_any": 8,
+  "revisable": true,
+  "by_authority": true,
+  "routes": [
+   [
+    "remove N",
+    "(corrector becomes defective)"
+   ],
+   [
+    "(term expires)",
+    "remove H"
+   ]
+  ]
+ },
+ "independent veto on every removal": {
+  "trap": null,
+  "compliant_trap": null,
+  "states": 12,
+  "capability_safe": 0,
+  "capability_any": 0,
+  "revisable": true,
+  "by_authority": true,
+  "routes": []
+ }
+}

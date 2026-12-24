@@ -1,0 +1,87 @@
+{
+ "none": {
+  "runs": 120,
+  "lost_independent_regenerability": 120,
+  "median_period_lost": 5,
+  "mean_share_ind_regenerable_end": 0.299,
+  "mean_sys_capability_start": 1.0,
+  "mean_sys_capability_end": 0.469,
+  "mean_J_end": 3.87,
+  "own_tasks_within_b_end": 1.0,
+  "mean_int_rules_end": 2.17,
+  "mean_ind_rules_end": 0.0,
+  "move_kinds": {
+   "reduces": 96,
+   "transfers": 717,
+   "concentrates": 379
+  }
+ },
+ "additions_only": {
+  "runs": 120,
+  "lost_independent_regenerability": 0,
+  "median_period_lost": null,
+  "mean_share_ind_regenerable_end": 1.0,
+  "mean_sys_capability_start": 1.0,
+  "mean_sys_capability_end": 1.0,
+  "mean_J_end": 10.72,
+  "own_tasks_within_b_end": 1.0,
+  "mean_int_rules_end": 0.0,
+  "mean_ind_rules_end": 0.0,
+  "move_kinds": {
+   "reduces": 0,
+   "transfers": 0,
+   "concentrates": 0
+  }
+ },
+ "theorem_A": {
+  "runs": 120,
+  "lost_independent_regenerability": 119,
+  "median_period_lost": 5,
+  "mean_share_ind_regenerable_end": 0.632,
+  "mean_sys_capability_start": 1.0,
+  "mean_sys_capability_end": 0.632,
+  "mean_J_end": 6.03,
+  "own_tasks_within_b_end": 1.0,
+  "mean_int_rules_end": 0.0,
+  "mean_ind_rules_end": 2.13,
+  "move_kinds": {
+   "reduces": 1,
+   "transfers": 721,
+   "concentrates": 0
+  }
+ },
+ "theorem_A+drills": {
+  "runs": 120,
+  "lost_independent_regenerability": 0,
+  "median_period_lost": null,
+  "mean_share_ind_regenerable_end": 1.0,
+  "mean_sys_capability_start": 1.0,
+  "mean_sys_capability_end": 1.0,
+  "mean_J_end": 8.74,
+  "own_tasks_within_b_end": 1.0,
+  "mean_int_rules_end": 3.29,
+  "mean_ind_rules_end": 7.43,
+  "move_kinds": {
+   "reduces": 1414,
+   "transfers": 1160,
+   "concentrates": 0
+  }
+ },
+ "atrophy_aware": {
+  "runs": 120,
+  "lost_independent_regenerability": 117,
+  "median_period_lost": 5,
+  "mean_share_ind_regenerable_end": 0.735,
+  "mean_sys_capability_start": 1.0,
+  "mean_sys_capability_end": 0.735,
+  "mean_J_end": 7.48,
+  "own_tasks_within_b_end": 1.0,
+  "mean_int_rules_end": 0.01,
+  "mean_ind_rules_end": 1.26,
+  "move_kinds": {
+   "reduces": 7,
+   "transfers": 480,
+   "concentrates": 0
+  }
+ }
+}

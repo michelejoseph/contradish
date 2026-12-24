@@ -1,0 +1,15 @@
+{
+ "violations": {
+  "cases": 20356,
+  "E": 0,
+  "N": 0,
+  "S1": 0,
+  "S2": 0,
+  "T": 0
+ },
+ "reduction": {
+  "instances": 175,
+  "mismatches": 0
+ },
+ "verdict": "0 everywhere means: the two exact procedures agree, the necessary and both sufficient tests hold, and the reduction is exact"
+}

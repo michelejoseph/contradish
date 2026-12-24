@@ -1,0 +1,3279 @@
+{
+ "residual_pairs": [
+  {
+   "pair": [
+    207,
+    222
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    255,
+    13260
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    502,
+    1087
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    911,
+    926
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    941,
+    956
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    975,
+    990
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    1231,
+    1246
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    1530,
+    1950
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    1530,
+    1965
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    1950,
+    1965
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    1535,
+    14285
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    1951,
+    5791
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    1999,
+    2014
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2255,
+    2270
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2271,
+    2526
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2303,
+    2558
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2303,
+    3038
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2303,
+    3263
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2303,
+    7130
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    2558,
+    7130
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    3038,
+    7130
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    3263,
+    7130
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    2463,
+    4574
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2495,
+    5598
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2527,
+    6622
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2542,
+    2989
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2553,
+    2990
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2559,
+    3039
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2559,
+    6654
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2559,
+    7131
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    2559,
+    7134
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    2559,
+    7611
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    2559,
+    15310
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3039,
+    7131
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    3039,
+    7611
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6654,
+    7131
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6654,
+    7611
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7131,
+    7134
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7131,
+    7611
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7134,
+    7611
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7611,
+    15310
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    3007,
+    7102
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3071,
+    7163
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    3071,
+    7166
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3071,
+    15311
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3071,
+    15326
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7163,
+    7166
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3583,
+    7678
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    3583,
+    38639
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    8190
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    16191
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    4095,
+    16287
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    4095,
+    16349
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    4095,
+    16350
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    31710
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    31935
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    34815
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    38895
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4095,
+    40695
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8190,
+    16191
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8190,
+    16287
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8190,
+    16349
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    16287
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    16349
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    16350
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    31710
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    31935
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    34815
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    38895
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16191,
+    40695
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    16349
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    16350
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    31710
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    31935
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    34815
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    38895
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16287,
+    40695
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16349,
+    16350
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4589,
+    4590
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    4703,
+    5183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5085,
+    5086
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    5101,
+    5102
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    5370,
+    5880
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5370,
+    6390
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5370,
+    6870
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5370,
+    13740
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5370,
+    14790
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5880,
+    6390
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5880,
+    6870
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5880,
+    13740
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5880,
+    14790
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6390,
+    6870
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6390,
+    13740
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6390,
+    14790
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6870,
+    13740
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6870,
+    14790
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    13740,
+    14790
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5605,
+    6120
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5613,
+    5614
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    5882,
+    6902
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5882,
+    13471
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6902,
+    13471
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    5886,
+    6125
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6041,
+    6042
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6057,
+    6058
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6109,
+    6110
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6391,
+    6871
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6391,
+    7351
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6398,
+    6878
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6399,
+    6879
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6399,
+    7359
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6630,
+    7350
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6633,
+    7356
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6637,
+    6638
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6637,
+    6877
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6637,
+    6893
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6637,
+    7358
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6638,
+    6877
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6638,
+    6893
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6638,
+    7358
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6877,
+    6893
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6877,
+    7358
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6893,
+    7358
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6641,
+    6648
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6641,
+    7128
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6648,
+    7128
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6646,
+    7126
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6647,
+    7127
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6649,
+    6652
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6649,
+    7129
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6652,
+    7129
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6650,
+    7603
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    6655,
+    7135
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6901,
+    14702
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6910,
+    14814
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    6911,
+    14846
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7147,
+    7149
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7147,
+    7150
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7149,
+    7150
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7157,
+    14844
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7167,
+    15327
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7417,
+    7420
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7417,
+    15793
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7420,
+    15793
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7421,
+    7676
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7421,
+    34301
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7676,
+    34301
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7610,
+    34285
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7659,
+    7661
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7659,
+    7662
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7659,
+    7915
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7659,
+    7918
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7661,
+    7662
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7661,
+    7915
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7661,
+    7918
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7662,
+    7915
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7662,
+    7918
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7915,
+    7918
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7665,
+    7672
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7674,
+    34287
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7921,
+    15662
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7921,
+    34733
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7923,
+    15815
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7925,
+    15726
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7925,
+    38375
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7930,
+    13790
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7930,
+    13805
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7931,
+    7934
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7931,
+    15803
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7931,
+    15806
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7931,
+    15838
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7931,
+    15851
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7931,
+    38893
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7934,
+    15803
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7934,
+    15838
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7934,
+    15851
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7932,
+    15535
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7932,
+    15582
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7932,
+    15795
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7932,
+    15802
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7932,
+    15804
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15535,
+    15582
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15535,
+    15795
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15535,
+    15802
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15535,
+    15804
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15582,
+    15795
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15582,
+    15802
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15582,
+    15804
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15795,
+    15802
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    7933,
+    8186
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7933,
+    16190
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7933,
+    16286
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7933,
+    16301
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7933,
+    34303
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    7933,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8186,
+    16190
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8186,
+    16286
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8186,
+    16301
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8186,
+    34303
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8186,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16190,
+    16286
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16190,
+    16301
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16190,
+    34303
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16190,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16286,
+    34303
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16286,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16301,
+    34303
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16301,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    34303,
+    40183
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8177,
+    8184
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8177,
+    16174
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8177,
+    16282
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8177,
+    36031
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      2,
+      0,
+      1,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8184,
+    16174
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8184,
+    16282
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8184,
+    36031
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16174,
+    16282
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      3,
+      2,
+      0,
+      1
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    16174,
+    36031
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16282,
+    36031
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8179,
+    15866
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8179,
+    16238
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8179,
+    38391
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15866,
+    16238
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15866,
+    38391
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16238,
+    38391
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    8187,
+    16318
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      1,
+      0,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8187,
+    38909
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      2,
+      1,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8191,
+    16351
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8191,
+    31711
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    8191,
+    38911
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    13263,
+    13278
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    13519,
+    13534
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    14287,
+    14302
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    14829,
+    14830
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15469,
+    15484
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": true,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15471,
+    34749
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    15799,
+    15823
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    15807,
+    15839
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "a->b",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    16175,
+    16283
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16175,
+    16302
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16283,
+    16302
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16303,
+    16315
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16319,
+    31727
+   ],
+   "proved": false,
+   "attempts": []
+  },
+  {
+   "pair": [
+    16383,
+    31743
+   ],
+   "proved": true,
+   "attempts": [
+    {
+     "direction": "b->a",
+     "source_rev": false,
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "onto_k1": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    36863,
+    40955
+   ],
+   "proved": false,
+   "attempts": []
+  }
+ ],
+ "twin_reproved": 63,
+ "n_twin": 67
+}

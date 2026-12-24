@@ -1,0 +1,5 @@
+hub 100 6 20 -> {"family": "hub", "n": 100, "fanin": 6, "budget": 20, "knuth_ms": 0.508}
+cyclic 100 3 8 -> {"family": "cyclic", "n": 100, "fanin": 3, "budget": 8, "knuth_ms": 0.362}
+layered 200 3 8 -> {"family": "layered", "n": 200, "fanin": 3, "budget": 8, "knuth_ms": 0.822}
+random 200 3 8 -> {"family": "random", "n": 200, "fanin": 3, "budget": 8, "bdd_ok": true, "bdd_s": 3.211, "bdd_nodes": 658, "knuth_ms": 0.68}
+random 100 6 20 -> {"family": "random", "n": 100, "fanin": 6, "budget": 20, "knuth_ms": 0.422}

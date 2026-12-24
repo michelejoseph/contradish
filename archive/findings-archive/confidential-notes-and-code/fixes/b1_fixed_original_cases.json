@@ -1,0 +1,152 @@
+[
+ {
+  "name": "authoritative refill resets clock",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "claim without standing",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "insurer raises threshold to 90%",
+  "cls": "in-model",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "the memory kept days_since_fill only as 20-23, and the new futures tell 20-20, 21-21, 22-23 apart"
+  ],
+  "note": "",
+  "secs": 6.1
+ },
+ {
+  "name": "owner changes emergency days",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 5.8
+ },
+ {
+  "name": "update by source without standing",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 4.7
+ },
+ {
+  "name": "owner revokes G3",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "owner revokes G1 early",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "new grant under kept G1",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "new grant under discarded G4",
+  "cls": "in-model",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "grant G6 is made under G4, which the memory did not keep"
+  ],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "later date, inside horizon",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 4.3
+ },
+ {
+  "name": "new obligation, then discharged",
+  "cls": "in-model",
+  "status": "valid",
+  "matches_truth": true,
+  "verdict": "correct",
+  "issues": [],
+  "note": "",
+  "secs": 0.0
+ },
+ {
+  "name": "ratification of the patient's earlier fill report",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "who may establish facts, or the root of a delegation, has changed since the memory was compiled; the kept memory cannot show what the change does to the acts it summarises"
+  ],
+  "note": "owner ratifies one past act; agency-law ratification",
+  "secs": 0.0
+ },
+ {
+  "name": "prospective new authority for patient over fill date",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": true,
+  "verdict": "detected",
+  "issues": [
+   "who may establish facts, or the root of a delegation, has changed since the memory was compiled; the kept memory cannot show what the change does to the acts it summarises"
+  ],
+  "note": "standing granted from now on; past claims stay claims (acts judged by rules at their time)",
+  "secs": 0.0
+ },
+ {
+  "name": "succession: new owner revokes G3",
+  "cls": "revision",
+  "status": "invalidated",
+  "matches_truth": false,
+  "verdict": "detected",
+  "issues": [
+   "who may establish facts, or the root of a delegation, has changed since the memory was compiled; the kept memory cannot show what the change does to the acts it summarises"
+  ],
+  "note": "the successor holds the root's power to revoke",
+  "secs": 0.0
+ }
+]

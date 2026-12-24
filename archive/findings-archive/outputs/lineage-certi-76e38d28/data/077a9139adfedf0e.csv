@@ -1,0 +1,13 @@
+certificate,mean_bits,false_independent,false_dependent,mergeable
+exact lineage (set of root ids),43,0.0,0.0,union
+Bloom filter m=256,256,0.0,0.1613,bitwise OR
+Bloom filter m=1024,1024,0.0,0.0418,bitwise OR
+Bloom filter m=4096,4096,0.0,0.0067,bitwise OR
+Bloom filter m=16384,16384,0.0,0.001,bitwise OR
+MinHash k=16,1024,0.0053,0.0,elementwise min
+MinHash k=64,4096,0.0005,0.0,elementwise min
+MinHash k=256,16384,0.0,0.0,elementwise min
+"coarsened lineage, 10 classes",10,0.0,0.5845,union of classes
+"coarsened lineage, 40 classes",40,0.0,0.2313,union of classes
+"coarsened lineage, 200 classes",200,0.0,0.0505,union of classes
+"coarsened lineage, 1000 classes",1000,0.0,0.0143,union of classes

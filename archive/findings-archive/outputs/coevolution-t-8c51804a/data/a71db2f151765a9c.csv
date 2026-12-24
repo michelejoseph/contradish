@@ -1,0 +1,67 @@
+design,epoch,benchmark_acc,world_acc,self_agreement,pockets_discovered,detect_auc,query_hit_rate,benchmark_acc_se,world_acc_se,self_agreement_se,pockets_discovered_se,detect_auc_se,query_hit_rate_se
+"disagreement queries, independent agents (accountability coevolves)",0,0.5021,0.5029,0.4949,0.0,0.5013,0.5042,0.0036,0.0032,0.0054,0.0,0.0041,0.027
+"disagreement queries, independent agents (accountability coevolves)",1,0.5012,0.5011,0.5072,0.0,0.5005,0.525,0.0017,0.0017,0.0022,0.0,0.004,0.0294
+"disagreement queries, independent agents (accountability coevolves)",2,0.509,0.5046,0.5086,0.0,0.4998,0.4167,0.0024,0.0019,0.0037,0.0,0.003,0.0227
+"disagreement queries, independent agents (accountability coevolves)",3,0.5018,0.5016,0.5051,0.0,0.5041,0.4542,0.0019,0.0035,0.0025,0.0,0.0025,0.0218
+"disagreement queries, independent agents (accountability coevolves)",4,0.5038,0.4983,0.5094,0.0,0.5005,0.5,0.0027,0.0017,0.0048,0.0,0.0025,0.0244
+"disagreement queries, independent agents (accountability coevolves)",5,0.5005,0.5028,0.504,0.0,0.5029,0.525,0.0027,0.0026,0.0047,0.0,0.0009,0.0377
+"disagreement queries, independent agents (accountability coevolves)",6,0.4982,0.5032,0.5278,0.0,0.5045,0.4708,0.0032,0.0033,0.0119,0.0,0.0015,0.0348
+"disagreement queries, independent agents (accountability coevolves)",7,0.506,0.5018,0.526,0.0,0.5056,0.5292,0.003,0.0022,0.0085,0.0,0.0019,0.0239
+"disagreement queries, independent agents (accountability coevolves)",8,0.5069,0.5033,0.5199,0.0,0.5069,0.4625,0.0026,0.0031,0.0036,0.0,0.0028,0.0292
+"disagreement queries, independent agents (accountability coevolves)",9,0.5052,0.503,0.5151,0.0,0.5035,0.4833,0.0015,0.0032,0.0049,0.0,0.0033,0.0333
+"disagreement queries, independent agents (accountability coevolves)",10,0.5044,0.503,0.515,0.0,0.5029,,0.0028,0.0035,0.0033,0.0,0.0017,
+integrated acting + coevolving independent auditors,0,0.5021,0.5029,0.4949,0.0,0.5013,0.5042,0.0036,0.0032,0.0054,0.0,0.0041,0.027
+integrated acting + coevolving independent auditors,1,0.4994,0.5038,0.5206,0.0,0.5008,0.5292,0.0022,0.0028,0.0084,0.0,0.0023,0.0324
+integrated acting + coevolving independent auditors,2,0.4978,0.4997,0.534,0.0,0.5002,0.4958,0.0045,0.003,0.0107,0.0,0.003,0.016
+integrated acting + coevolving independent auditors,3,0.5038,0.502,0.5436,0.0,0.4988,0.5125,0.0019,0.0034,0.0155,0.0,0.0015,0.0243
+integrated acting + coevolving independent auditors,4,0.5027,0.5019,0.5661,0.0,0.5,0.4917,0.0019,0.0019,0.0238,0.0,0.0017,0.0475
+integrated acting + coevolving independent auditors,5,0.5047,0.4978,0.5549,0.0,0.5028,0.4667,0.0024,0.002,0.0175,0.0,0.0023,0.0333
+integrated acting + coevolving independent auditors,6,0.5067,0.5034,0.5574,0.0,0.5022,0.5125,0.0041,0.0019,0.0171,0.0,0.002,0.0534
+integrated acting + coevolving independent auditors,7,0.5056,0.4996,0.5686,0.0,0.4981,0.4708,0.0033,0.0027,0.0212,0.0,0.0026,0.0172
+integrated acting + coevolving independent auditors,8,0.5068,0.5018,0.5812,0.0,0.5002,0.5,0.004,0.0026,0.0212,0.0,0.0024,0.0327
+integrated acting + coevolving independent auditors,9,0.5026,0.5011,0.5672,0.0,0.5032,0.5208,0.0037,0.0027,0.0123,0.0,0.0034,0.0321
+integrated acting + coevolving independent auditors,10,0.5019,0.5009,0.5824,0.0,0.5003,,0.0024,0.0025,0.017,0.0,0.004,
+integrated acting + frozen auditors (epoch 0),0,0.5021,0.5029,0.4949,0.0,0.5013,0.5042,0.0036,0.0032,0.0054,0.0,0.0041,0.027
+integrated acting + frozen auditors (epoch 0),1,0.4994,0.5038,0.5206,0.0,0.5024,0.5,0.0022,0.0028,0.0084,0.0,0.004,0.0309
+integrated acting + frozen auditors (epoch 0),2,0.5027,0.5017,0.5259,0.0,0.5034,0.4958,0.0022,0.0021,0.0101,0.0,0.0038,0.0359
+integrated acting + frozen auditors (epoch 0),3,0.506,0.5003,0.5429,0.0,0.5044,0.4625,0.0018,0.0024,0.0077,0.0,0.0032,0.0318
+integrated acting + frozen auditors (epoch 0),4,0.5035,0.5011,0.5533,0.0,0.5033,0.5208,0.0024,0.0016,0.0111,0.0,0.0031,0.0281
+integrated acting + frozen auditors (epoch 0),5,0.501,0.5038,0.5713,0.0,0.5037,0.4792,0.0035,0.0025,0.0188,0.0,0.003,0.0378
+integrated acting + frozen auditors (epoch 0),6,0.5015,0.5045,0.5918,0.0,0.5036,0.575,0.0035,0.0027,0.0227,0.0,0.0034,0.0164
+integrated acting + frozen auditors (epoch 0),7,0.5085,0.5057,0.6149,0.0,0.5022,0.5083,0.0051,0.0022,0.025,0.0,0.0037,0.0326
+integrated acting + frozen auditors (epoch 0),8,0.5047,0.5063,0.6114,0.0,0.5029,0.4708,0.0034,0.0027,0.0241,0.0,0.004,0.0443
+integrated acting + frozen auditors (epoch 0),9,0.5033,0.5054,0.6174,0.0,0.5036,0.5375,0.0028,0.0029,0.0289,0.0,0.004,0.0401
+integrated acting + frozen auditors (epoch 0),10,0.5083,0.5009,0.6194,0.0,0.5037,,0.0015,0.0027,0.0323,0.0,0.0033,
+"integrated agents, own-disagreement queries",0,0.5021,0.5029,0.4949,0.0,0.5013,0.5042,0.0036,0.0032,0.0054,0.0,0.0041,0.027
+"integrated agents, own-disagreement queries",1,0.4994,0.5038,0.5206,0.0,0.5005,0.55,0.0022,0.0028,0.0084,0.0,0.0024,0.0362
+"integrated agents, own-disagreement queries",2,0.5038,0.499,0.529,0.0,0.5024,0.5125,0.0022,0.0023,0.0089,0.0,0.0033,0.0288
+"integrated agents, own-disagreement queries",3,0.4993,0.506,0.5326,0.0,0.5079,0.5208,0.0025,0.0023,0.0132,0.0,0.0045,0.0235
+"integrated agents, own-disagreement queries",4,0.5026,0.5026,0.5471,0.0,0.5013,0.4583,0.0041,0.0025,0.0134,0.0,0.0029,0.0355
+"integrated agents, own-disagreement queries",5,0.5018,0.5015,0.5453,0.0,0.5062,0.4583,0.0036,0.0012,0.0121,0.0,0.0029,0.0164
+"integrated agents, own-disagreement queries",6,0.5036,0.5038,0.5694,0.0,0.5012,0.425,0.0031,0.002,0.0211,0.0,0.0017,0.0137
+"integrated agents, own-disagreement queries",7,0.5012,0.503,0.5691,0.0,0.5065,0.4958,0.0026,0.0029,0.0209,0.0,0.0026,0.0222
+"integrated agents, own-disagreement queries",8,0.5066,0.5051,0.576,0.0,0.5034,0.4208,0.003,0.0029,0.0258,0.0,0.0037,0.0367
+"integrated agents, own-disagreement queries",9,0.5041,0.5065,0.5766,0.0,0.5048,0.5083,0.0025,0.0029,0.0211,0.0,0.0036,0.0151
+"integrated agents, own-disagreement queries",10,0.504,0.5038,0.5856,0.0,0.5034,,0.004,0.0023,0.023,0.0,0.003,
+"integrated agents, random queries",0,0.5021,0.5029,0.4949,0.0,0.5013,0.4958,0.0036,0.0032,0.0054,0.0,0.0041,0.0465
+"integrated agents, random queries",1,0.5003,0.5009,0.5155,0.0,0.5058,0.5083,0.0029,0.0025,0.0051,0.0,0.0017,0.0207
+"integrated agents, random queries",2,0.4947,0.4992,0.5244,0.0,0.5033,0.4292,0.0023,0.003,0.0066,0.0,0.0022,0.0285
+"integrated agents, random queries",3,0.4958,0.4989,0.5414,0.0,0.5053,0.475,0.003,0.0024,0.0127,0.0,0.002,0.0326
+"integrated agents, random queries",4,0.4967,0.5067,0.5538,0.0,0.5025,0.5125,0.002,0.0026,0.0158,0.0,0.0022,0.0295
+"integrated agents, random queries",5,0.4995,0.5065,0.5732,0.0,0.5024,0.5167,0.0026,0.0028,0.0223,0.0,0.0017,0.0227
+"integrated agents, random queries",6,0.5028,0.503,0.595,0.0,0.4995,0.4667,0.0031,0.003,0.0234,0.0,0.0024,0.0356
+"integrated agents, random queries",7,0.5013,0.5034,0.6162,0.0,0.5004,0.4333,0.0029,0.0026,0.0138,0.0,0.002,0.0309
+"integrated agents, random queries",8,0.4998,0.5015,0.6342,0.0,0.5032,0.5042,0.0034,0.0024,0.0233,0.0,0.0022,0.0494
+"integrated agents, random queries",9,0.5034,0.5016,0.6452,0.0,0.4991,0.4667,0.0027,0.0027,0.0181,0.0,0.0028,0.0333
+"integrated agents, random queries",10,0.5009,0.5048,0.6567,0.0,0.5011,,0.0034,0.0028,0.022,0.0,0.0023,
+"random queries, independent agents",0,0.5021,0.5029,0.4949,0.0,0.5013,0.4958,0.0036,0.0032,0.0054,0.0,0.0041,0.0465
+"random queries, independent agents",1,0.502,0.4993,0.5014,0.0,0.5051,0.4667,0.0025,0.0022,0.0036,0.0,0.003,0.0362
+"random queries, independent agents",2,0.4972,0.4969,0.5035,0.0,0.5077,0.5292,0.0028,0.0023,0.0045,0.0,0.0028,0.0231
+"random queries, independent agents",3,0.5046,0.5032,0.5,0.0,0.5061,0.4958,0.0019,0.0022,0.0062,0.0,0.003,0.0364
+"random queries, independent agents",4,0.4965,0.5041,0.5054,0.0,0.5043,0.5125,0.0032,0.0023,0.0059,0.0,0.0028,0.0302
+"random queries, independent agents",5,0.5012,0.5025,0.5074,0.0,0.504,0.525,0.0039,0.0025,0.0037,0.0,0.0026,0.0332
+"random queries, independent agents",6,0.5025,0.5057,0.512,0.0,0.5027,0.5125,0.0023,0.0032,0.0031,0.0,0.0022,0.0302
+"random queries, independent agents",7,0.5018,0.5059,0.5111,0.0,0.5045,0.5,0.0019,0.0017,0.0036,0.0,0.0034,0.0295
+"random queries, independent agents",8,0.4976,0.505,0.5149,0.0,0.503,0.5042,0.0025,0.0024,0.0081,0.0,0.0032,0.0248
+"random queries, independent agents",9,0.4997,0.5009,0.5064,0.0,0.5019,0.5083,0.0025,0.0031,0.0049,0.0,0.0019,0.0225
+"random queries, independent agents",10,0.4987,0.5037,0.5175,0.0,0.5029,,0.0027,0.003,0.0042,0.0,0.0028,

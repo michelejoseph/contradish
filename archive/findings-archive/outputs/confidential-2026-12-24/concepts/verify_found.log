@@ -1,0 +1,32 @@
+H1:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+H2:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {'pred1978': "(('A', 'A'), ('eq', ('v', 0), ('m', ('v', 0), ('v', 0))))"}
+H4:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+H6:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {'rel39408': "('and', ('eq', ('m', ('v', 1), ('v', 0)), ('m', ('v', 1), ('v', 1))), ('not', ('eq', ('v', 0), ('m', ('v', 0), ('v', 0)))))"}
+L2:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L3:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L4:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L6:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L7:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L8:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L9:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L10:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+H1:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+H4:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L2:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L3:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L4:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L6:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L7:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L8:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L9:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+L10:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D1:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D2:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D3:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D4:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D5:invent {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D1:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D2:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D3:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D4:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}
+D5:baseline {'U1': 0, 'U2': 0, 'U3': 0, 'U4frozen': 0, 'R4new': 0, 'R5new': 0} {}

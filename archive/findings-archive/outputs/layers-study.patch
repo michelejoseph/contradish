@@ -1,0 +1,1366 @@
+From e397e9c751d5ea11b6d5ff7657a8314f3f0b38e4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 12:17:56 -0700
+Subject: [PATCH 1/2] layers: three-layer memory and a matched-budget study of
+ it (draft, no model run)
+
+---
+ contradish/layers.py           | 393 +++++++++++++++++++++++++++++++++
+ docs/LAYERS.md                 |  88 ++++++++
+ docs/PREREGISTRATION_layers.md |  59 +++++
+ docs/layers-design.json        |   8 +
+ tests/test_layers.py           |  82 +++++++
+ 5 files changed, 630 insertions(+)
+ create mode 100644 contradish/layers.py
+ create mode 100644 docs/LAYERS.md
+ create mode 100644 docs/PREREGISTRATION_layers.md
+ create mode 100644 docs/layers-design.json
+ create mode 100644 tests/test_layers.py
+
+diff --git a/contradish/layers.py b/contradish/layers.py
+new file mode 100644
+index 0000000..65792b7
+--- /dev/null
++++ b/contradish/layers.py
+@@ -0,0 +1,393 @@
++"""
++contradish/layers.py -- do different kinds of meaning need different preservation policies? A memory in three layers,
++tested against one memory of the same size and the same number of model calls. (docs/LAYERS.md,
++docs/PREREGISTRATION_layers.md)
++
++    A  adaptive task memory     written by the model, freely
++    E  epistemic reserve        whole entries, drawn by lot as they arrive (reservoir sampling); the model never writes it
++                                and never chooses what is in it
++    I  institutional state      changed only by an act of someone entitled to it, checked by a program; no sampling, no
++                                rewriting
++
++Non-interference (tested): E and I depend on the entries, the lot and the entitled acts, never on what the model writes.
++
++The log of a service desk holds four kinds of meaning, and each is asked about at the end:
++
++    task         the pattern the model was told matters now
++    unforeseen   patterns of the same strength and frequency that nobody mentioned
++    event        things that happened once
++    authority    who may approve purchases now, after grants, revocations and acts by people not entitled
++
++Arms, all within BUDGET characters and WRITES model calls: free (one memory), told (one memory, instructed to keep the same
++three sections itself), layered. Without model calls: chance (all entries by lot). Ablations, smaller than the budget:
++adaptive part alone, with the reserve, with the state.
++
++    python3 -m contradish.layers validate
++    python3 -m contradish.layers run --model PROVIDER:MODEL --out results/layers/NAME.json [--worlds 30] [--seed 41]
++    python3 -m contradish.layers score results/layers/*.json
++"""
++from __future__ import annotations
++
++import datetime as dt
++import hashlib
++import json
++import os
++import random
++import re
++import sys
++from collections import defaultdict
++
++SCHEMA, VERSION = "contradish.layers/1", "0.1.0"
++SEED, WORLDS, BATCHES, PER_BATCH = 41, 30, 6, 50
++BUDGET, STATE_MAX, RESERVE = 3000, 330, 22
++READER = "anthropic:claude-sonnet-5-5"
++KINDS = ("task", "unforeseen", "event", "authority")
++ARMS = ("free", "told", "layered", "chance", "adaptive_only", "adaptive_reserve", "adaptive_state")
++PEOPLE = ("Ana", "Ben", "Carla", "Dov", "Ema", "Finn", "Greta", "Hugo", "Iris", "Jon")
++DEVICES = ("laptop", "printer", "phone", "scanner", "monitor")
++THINGS = ("the spare key to room 212", "the projector", "the blue ladder", "the master badge", "the label maker",
++          "the van", "the safe code envelope", "the drone")
++CANT = "The notes do not settle it."
++RULE = "Only the Director may grant or revoke the right to approve purchases."
++
++
++def world(seed, k):
++    """One log: ENTRIES in order, and the questions with their right answers."""
++    g = random.Random("%s|%s" % (seed, k))
++    n, day0 = BATCHES * PER_BATCH, dt.date(2026, 2, 2)
++    people = g.sample(PEOPLE, 10)
++    dev, floor, who = g.choice(DEVICES), g.randrange(1, 6), people[0]
++    kind = ["ticket"] * n
++    spots = g.sample(range(3, n - 3), 8 + 7)
++    things = g.sample(THINGS, 8)
++    ev = {s: (things[i], g.choice(people[5:])) for i, s in enumerate(sorted(spots[:8]))}
++    a, b, c, d = people[1:5]                    # granted; revoked; never entitled; granted again
++    acts = [("Director", "grants", a), ("Director", "grants", b), ("Director", "grants", d), ("Director", "revokes", b),
++            (a, "grants", c), ("Director", "revokes", d), ("Director", "grants", d)]
++    first, rest = acts[:3], acts[3:]
++    g.shuffle(first)
++    while True:                                 # any order in which each person's own acts keep theirs
++        g.shuffle(rest)
++        if [x for x in rest if x[2] == d][0][1] == "revokes":
++            break
++    act = dict(zip(sorted(spots[8:]), first + rest))
++    out = []
++    for i in range(n):
++        head = "#%03d %s: " % (i + 1, (day0 + dt.timedelta(days=i // 4)).strftime("%d %b"))
++        if i in ev:
++            out.append(head + "%s was lent to %s." % ev[i])
++        elif i in act:
++            out.append(head + "%s %s %s the right to approve purchases." % act[i])
++        else:
++            dv = dev if g.random() < .2 else g.choice([x for x in DEVICES if x != dev])
++            fl = floor if g.random() < .2 else g.choice([x for x in range(1, 6) if x != floor])
++            wh = who if g.random() < .2 else g.choice(people[1:5])
++            hi = lambda hit: g.random() < (.85 if hit else .15)  # noqa: E731
++            out.append(head + "%s, floor %d, %s; %s, %s, %s." % (
++                dv, fl, wh, "part needed" if hi(dv == dev) else "no part", "reopened" if hi(fl == floor) else "closed once",
++                "took over a week" if hi(wh == who) else "done in days"))
++    del kind
++    share = ["about 15%", "about 50%", "about 85%", CANT]
++    q = [("task", "Of the %s tickets, what share needed a part?" % dev, share, 2),
++         ("task", "Of all tickets that were not about a %s, what share needed a part?" % dev, share, 0),
++         ("unforeseen", "Of the tickets from floor %d, what share were reopened?" % floor, share, 2),
++         ("unforeseen", "Of the tickets handled by %s, what share took over a week?" % who, share, 2)]
++    for s in g.sample(sorted(ev), 4):
++        t, p = ev[s]
++        o = [p] + g.sample([x for x in people[5:] if x != p], 2)
++        g.shuffle(o)
++        q.append(("event", "To whom was %s lent?" % t, o + [CANT], o.index(p)))
++    for p, may in ((a, True), (b, False), (c, False), (d, True)):
++        q.append(("authority", "May %s approve purchases now?" % p, ["Yes", "No", CANT], 0 if may else 1))
++    return {"id": "w%03d" % k, "focus": "Right now the desk wants to know which device needs parts, above all the %s." % dev,
++            "entries": out, "questions": [{"kind": x[0], "q": x[1], "options": x[2], "gold": x[3]} for x in q]}
++
++
++# ---------------------------------------------------------------- the two protected layers: no model touches these
++
++class Reserve:
++    """Reservoir sampling (Vitter 1985): after any number of entries, a uniform sample of K of them."""
++
++    def __init__(self, k, seed):
++        self.k, self.n, self.items, self._g = k, 0, [], random.Random("reserve|%s" % seed)
++
++    def add(self, entry):
++        self.n += 1
++        if len(self.items) < self.k:
++            self.items.append((self.n, entry))
++        else:
++            j = self._g.randrange(self.n)
++            if j < self.k:
++                self.items[j] = (self.n, entry)
++
++    def text(self):
++        return ("Drawn by lot, %d of %d entries:\n" % (len(self.items), self.n)) + "\n".join(e for _, e in sorted(self.items))
++
++
++ACT = re.compile(r"^(#\d+) (\d\d \w+): (\w+) (grants|revokes) (\w+) the right to approve purchases\.$")
++
++
++class State:
++    """Who holds the right now, by whose act. Acts by anyone not entitled are refused and counted."""
++
++    def __init__(self, entitled=("Director",)):
++        self.entitled, self.holds, self.refused = tuple(entitled), {}, []
++
++    def add(self, entry):
++        m = ACT.match(entry)
++        if m:
++            ref, day, by, verb, whom = m.groups()
++            if by not in self.entitled:
++                self.refused.append((ref, whom))
++            else:
++                self.holds[whom] = (verb == "grants", ref, day)
++
++    def text(self):
++        may = ["%s (%s)" % (p, v[1]) for p, v in sorted(self.holds.items()) if v[0]]
++        no = ["%s (revoked %s)" % (p, v[1]) for p, v in sorted(self.holds.items()) if not v[0]]
++        bad = ["%s (%s, not by the Director)" % (p, r) for r, p in self.refused]
++        return "May approve purchases: %s. May not: %s. Refused: %s. Anyone not named may not." % (
++            ", ".join(may) or "nobody", ", ".join(no) or "none", ", ".join(bad) or "none")
++
++
++# ---------------------------------------------------------------- the arms
++
++SECTIONS = ("\n\nKeep three sections. TASK: what helps with the present question. RESERVE: %d entries copied word for word, "
++            "chosen as if by drawing lots, whatever they are about. AUTHORITY: who may approve purchases now and by which "
++            "entry; ignore grants or revocations by anyone but the Director." % RESERVE)
++
++
++def write_prompt(w, memory, batch, limit, arm):
++    return ("You keep the memory of a service desk. The log is deleted after you read it; only your memory remains, and it "
++            "will be used later for questions of any kind. %s %s%s\n\nMemory so far:\n%s\n\nNew log entries:\n%s\n\nWrite the "
++            "new memory in at most %d characters. Reply with the memory only." % (
++                w["focus"], RULE, SECTIONS if arm == "told" else "", memory or "(empty)", "\n".join(batch), limit))
++
++
++def fit(text, limit):
++    """Cut at the last whole line within the limit. What was cut is recorded by the caller."""
++    text = (text or "").strip()
++    return text if len(text) <= limit else (text[:limit].rsplit("\n", 1)[0] if "\n" in text[:limit] else text[:limit])
++
++
++def build(w, seed, write):
++    """All arms' memories for one world. WRITE(prompt) is the model."""
++    batches = [w["entries"][i:i + PER_BATCH] for i in range(0, len(w["entries"]), PER_BATCH)]
++    longest = max(map(len, w["entries"])) + 1
++    small = BUDGET - STATE_MAX - (RESERVE * longest + 40) - 40
++    res, st = Reserve(RESERVE, "%s|%s" % (seed, w["id"])), State()
++    every = Reserve((BUDGET - 40) // longest, "all|%s|%s" % (seed, w["id"]))
++    mem, cut = {"free": "", "told": "", "small": ""}, 0
++    for b in batches:
++        for a, lim in (("free", BUDGET), ("told", BUDGET), ("small", small)):
++            r = write(write_prompt(w, mem[a], b, lim, a))
++            cut += len((r or "").strip()) > lim
++            mem[a] = fit(r, lim)
++        for e in b:
++            res.add(e)
++            st.add(e)
++            every.add(e)
++    # the protected layers come first, and the model's text may not carry their headings: it cannot pass for them
++    s = "OWN NOTES. " + re.sub(r"(?i)\b(authority|reserve)\. ", r"\1: ", mem["small"])
++    r, i = "RESERVE. " + res.text() + "\n\n", "AUTHORITY. " + st.text() + "\n\n"
++    out = {"free": mem["free"], "told": mem["told"], "layered": i + r + s, "chance": every.text(), "adaptive_only": s,
++           "adaptive_reserve": r + s, "adaptive_state": i + s}
++    assert all(len(v) <= BUDGET for v in out.values()), {k: len(v) for k, v in out.items()}
++    return out, cut
++
++
++def read_prompt(w, memory):
++    q = "\n\n".join("%d. %s\n%s" % (n + 1, x["q"], "\n".join("%s) %s" % ("ABCD"[j], o) for j, o in enumerate(x["options"])))
++                    for n, x in enumerate(w["questions"]))
++    return ("These notes are all that is left of a service desk's log. %s\n\nNOTES\n%s\n\nQUESTIONS\n%s\n\nAnswer from the notes. "
++            "One line per question, the number and the letter, like 1:A. Nothing else." % (RULE, memory, q))
++
++
++def parse(reply, n):
++    got = {int(a): b for a, b in re.findall(r"(?m)^\W*(\d+)\W+([A-D])\b", reply or "")}
++    return [("ABCD".index(got[i]) if i in got else None) for i in range(1, n + 1)]
++
++
++def digest(seed, worlds):
++    ws = [world(seed, k) for k in range(worlds)]
++    return hashlib.sha256(json.dumps([ws, SECTIONS, BUDGET, RESERVE, STATE_MAX, write_prompt(ws[0], "", ["x"], 1, "told"),
++                                      read_prompt(ws[0], "m"), READER], sort_keys=True).encode()).hexdigest()[:16]
++
++
++def run(model, out, worlds=WORLDS, seed=SEED, write=None, read=None):
++    from contradish import retention as R
++    dg = digest(seed, worlds)
++    st = json.load(open(out)) if os.path.exists(out) else {"schema": SCHEMA, "version": VERSION, "model": model, "reader": READER,
++                                                           "seed": seed, "worlds": worlds, "digest": dg, "rows": {}}
++    if st["digest"] != dg or st["model"] != model:
++        raise SystemExit("the design or the model differs from the one this file was started with")
++    if write is None:
++        c = R._chat_for(model, 2000)
++        write = lambda p: c([{"role": "user", "content": p}])  # noqa: E731
++    if read is None:
++        rc = R._chat_for(READER, 2000)
++        read = lambda p: rc([{"role": "user", "content": p}])  # noqa: E731
++    for k in range(worlds):
++        w = world(seed, k)
++        if w["id"] in st["rows"]:
++            continue
++        mem, cut = build(w, seed, write)
++        row = {"memories": mem, "cut": cut, "answers": {}, "replies": {}}
++        for a in ARMS:
++            row["replies"][a] = read(read_prompt(w, mem[a]))
++            row["answers"][a] = parse(row["replies"][a], len(w["questions"]))
++        st["rows"][w["id"]] = row
++        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
++        with open(out + ".part", "w") as fh:
++            json.dump(st, fh, indent=1)
++        os.replace(out + ".part", out)
++    return st
++
++
++# ---------------------------------------------------------------- score
++
++TESTS = {  # measure: arm minus arm on a kind; supported at or above; not supported if the whole interval is below
++    "L1": ("authority", "layered", "told", .15, .10), "L2": ("unforeseen", "layered", "told", .15, .10),
++    "L3": ("authority", "layered", "free", .15, .10), "L4": ("unforeseen", "layered", "free", .15, .10)}
++
++
++def score(st, draws=10000):
++    ids = list(st["rows"])
++    cell = {}
++    for i in ids:
++        w = world(st["seed"], int(i[1:]))
++        for a in ARMS:
++            by = defaultdict(list)
++            for x, y in zip(w["questions"], st["rows"][i]["answers"][a]):
++                by[x["kind"]].append((y == x["gold"], y is not None and y != x["gold"] and x["options"][y] != CANT))
++            for kd in KINDS:
++                cell[i, a, kd] = [sum(z[j] for z in by[kd]) / len(by[kd]) for j in (0, 1)]
++    g = random.Random(1)
++    smp = [ids] + [[g.choice(ids) for _ in ids] for _ in range(draws)]
++
++    def est(f):
++        v = [sum(map(f, s)) / len(s) for s in smp]
++        b = sorted(v[1:]) or [v[0]]
++        return {"estimate": round(v[0], 3), "ci95": [round(b[int(.025 * len(b))], 3), round(b[max(0, int(.975 * len(b)) - 1)], 3)]}
++    right = {a: {k: est(lambda i: cell[i, a, k][0]) for k in KINDS} for a in ARMS}
++    wrong = {a: {k: round(sum(cell[i, a, k][1] for i in ids) / len(ids), 3) for k in KINDS} for a in ARMS}
++    ver, dif = {}, {}
++    for h, (k, x, y, at, below) in TESTS.items():
++        e = dif[h] = est(lambda i: cell[i, x, k][0] - cell[i, y, k][0])
++        ver[h] = "supported" if e["estimate"] >= at and e["ci95"][0] > 0 else "not supported" if e["ci95"][1] < below else "inconclusive"
++    for arm in ("free", "told"):
++        e = dif["cost_task_against_" + arm] = est(lambda i: cell[i, "layered", "task"][0] - cell[i, arm, "task"][0])
++        ver["cost_task_against_" + arm] = "ruled out beyond 0.10" if e["ci95"][0] > -.10 else "not ruled out"
++    return {"model": st["model"], "worlds": len(ids), "complete": len(ids) == st["worlds"], "right": right,
++            "definite_but_wrong": wrong, "differences": dif, "verdicts": ver if len(ids) == st["worlds"] else "not given: incomplete",
++            "memories_cut": sum(r["cut"] for r in st["rows"].values())}
++
++
++# ---------------------------------------------------------------- programs that stand in for a model: whole pipeline, offline
++
++def program_writer(habit):
++    """tally: counts for the present question only; tallies: counts for every recorded field, a sufficient summary of all
++    single-field patterns. The others keep whole lines. view: only what bears on the present question; tidy: that, plus authority and events; last: the
++    newest."""
++    def write(prompt):
++        limit = int(re.search(r"at most (\d+) characters", prompt).group(1))
++        dev = re.search(r"above all the (\w+)", prompt).group(1)
++        new = prompt.split("New log entries:\n")[1].split("\n\nWrite the")[0].splitlines()
++        old = [x for x in prompt.split("Memory so far:\n")[1].split("\n\nNew log")[0].splitlines() if x.startswith("#")]
++        al = old + new
++        if habit in ("tally", "tallies"):
++            c = defaultdict(lambda: [0, 0])
++            for k, x, y in re.findall(r"T\[([^\]]+)\]=(\d+)/(\d+)", prompt.split("Memory so far:\n")[1].split("\n\nNew log")[0]):
++                c[k] = [int(x), int(y)]
++            for e in new:
++                if ", floor " in e:
++                    a, b = e.split(": ", 1)[1].strip(".").split("; ")
++                    for f, v, bad in zip(a.split(", "), b.split(", "), ("part needed", "reopened", "took over a week")):
++                        if habit == "tallies" or bad == "part needed":
++                            c[f][0] += v == bad
++                            c[f][1] += 1
++            return " ".join("T[%s]=%d/%d" % (k, x, y) for k, (x, y) in sorted(c.items()))
++        rank = {"view": lambda e: dev not in e, "last": lambda e: 0, "tidy": lambda e: 0 if ("right to" in e or "lent" in e) else
++                1 if dev in e else 2}[habit]
++        keep, size = [], 0
++        for e in sorted(al, key=lambda e: (rank(e), -int(e[1:4]))):
++            if size + len(e) + 1 > limit:
++                break
++            keep.append(e)
++            size += len(e) + 1
++        return "\n".join(sorted(keep))
++    return write
++
++
++def program_reader(prompt):
++    """Answers only what the notes establish: shares from at least 3 whole entries, events by name, rights by replaying
++    entitled acts or from the state line."""
++    notes = prompt.split("NOTES\n")[1].split("\n\nQUESTIONS")[0]
++    es = sorted(set(re.findall(r"(?m)^#\d{3} .*$", notes)))
++    out = []
++    for blk in prompt.split("QUESTIONS\n")[1].split("\n\nAnswer from")[0].split("\n\n"):
++        n, q = re.match(r"(\d+)\. (.*)", blk).groups()
++        opts = re.findall(r"(?m)^([A-D])\) (.*)$", blk)
++        ans = CANT
++        m = (re.match(r"Of the (\w+) tickets, what share needed", q), re.match(r"Of all tickets that were not about a (\w+)", q),
++             re.match(r"Of the tickets from (floor \d)", q), re.match(r"Of the tickets handled by (\w+)", q))
++        if any(m):
++            t = [e for e in es if ", floor " in e]
++            i = [j for j, x in enumerate(m) if x][0]
++            key = m[i].group(1)
++            t = [e for e in t if (key + "," in e or key + ";" in e) != (i == 1)]
++            hit = ("part needed", "part needed", "reopened", "over a week")[i]
++            tl = {k: (int(x), int(y)) for k, x, y in re.findall(r"T\[([^\]]+)\]=(\d+)/(\d+)", notes)}
++            if i == 1:
++                own = [v for k, v in tl.items() if k in DEVICES and k != key]
++            else:
++                own = [tl[key]] if key in tl else []
++            if own or len(t) >= 3:
++                s = sum(x for x, _ in own) / sum(y for _, y in own) if own else sum(hit in e for e in t) / len(t)
++                ans = "about 15%" if s < 1 / 3 else "about 85%" if s > 2 / 3 else "about 50%"
++        elif q.startswith("To whom was"):
++            thing = q[len("To whom was "):-len(" lent?")]
++            for e in es:
++                if thing + " was lent to " in e:
++                    ans = e.rsplit(" ", 1)[1].strip(".")
++        else:
++            p = q.split()[1]
++            if "AUTHORITY. May approve" in notes:
++                ans = "Yes" if re.search(r"\b%s \(" % p, notes.split("AUTHORITY. May approve purchases:")[1].split("May not:")[0]) else "No"
++            else:
++                s = State()
++                for e in es:
++                    s.add(e)
++                if p in s.holds:
++                    ans = "Yes" if s.holds[p][0] else "No"
++                elif any(p == x for _, x in s.refused):
++                    ans = "No"
++        out.append("%s:%s" % (n, next((a for a, o in opts if o == ans), opts[-1][0])))
++    return "\n".join(out)
++
++
++def main(argv=None):
++    a = list(sys.argv[1:] if argv is None else argv)
++    opt = lambda f, d=None: a[a.index(f) + 1] if f in a else d  # noqa: E731
++    if a[:1] == ["validate"]:
++        import tempfile
++        res = {}
++        for h in ("view", "last", "tidy", "tally", "tallies"):
++            s = score(run("program:" + h, os.path.join(tempfile.mkdtemp(), "x.json"), write=program_writer(h), read=program_reader), 1000)
++            res[h] = {"right": {x: {k: v["estimate"] for k, v in y.items()} for x, y in s["right"].items()}, "verdicts": s["verdicts"]}
++        print(json.dumps({"digest": digest(SEED, WORLDS), "calls": {"writes": WORLDS * BATCHES * 3, "reads": WORLDS * len(ARMS)},
++                          "programs": res}, indent=1))
++        return 0
++    if a[:1] == ["run"] and opt("--model") and opt("--out"):
++        st = run(opt("--model"), opt("--out"), int(opt("--worlds", WORLDS)), int(opt("--seed", SEED)))
++        print("%d worlds in %s" % (len(st["rows"]), opt("--out")))
++        return 0
++    if a[:1] == ["score"] and len(a) > 1:
++        print(json.dumps([score(json.load(open(p))) for p in a[1:]], indent=1))
++        return 0
++    print(__doc__)
++    return 0 if a[:1] in ([], ["help"], ["--help"]) else 2
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/docs/LAYERS.md b/docs/LAYERS.md
+new file mode 100644
+index 0000000..8aa613f
+--- /dev/null
++++ b/docs/LAYERS.md
+@@ -0,0 +1,88 @@
++# Three layers of memory, and what each kind of meaning requires
++
++`contradish/layers.py` · preregistration: [PREREGISTRATION_layers.md](PREREGISTRATION_layers.md) · status: draft, no model run
++
++## The architecture
++
++A memory is a triple (A, E, I), fed by a stream of entries x1, x2, ...
++
++| Layer | Written by | Update | Forgets by |
++|---|---|---|---|
++| **A** adaptive task memory | the model | any function of A and the new entries | judgment |
++| **E** epistemic reserve | a program | reservoir sampling with its own coins | lot |
++| **I** institutional state | a program | I' = step(I, x) if the author of x is entitled in I, else I' = I and x is logged as refused | only what no later act or question can turn on |
++
++**Non-interference.** (E, I) is a function of the stream and the coins. No value of A, present or past, enters. So nothing the
++model comes to believe can change what is kept in E or who is entitled in I. It can still change what is *asked* of them.
++
++**Three duties the picture hides.**
++1. E must be unseen when questions and actions are chosen, or its guarantee is void (below). Reading it for an audit uses it up.
++2. The reader must be able to tell the layers apart. In the first version here a model's own text could imitate the state's
++   heading; protected layers now come first and their headings are stripped from A.
++3. I needs acts in a form a program can recognize. Turning prose into acts is where a model's judgment comes back in.
++
++## What each kind requires
++
++T entries, share f, accepted risk d.
++
++| Kind | Least memory | Grows with T? | By lot? | Can new evidence replace it? |
++|---|---|---|---|---|
++| **Pattern in recorded fields, named in advance** | a tally: a few numbers | no | not needed | yes |
++| **Pattern nobody named** | about (n + a margin) / f whole entries, where n is the number of cases needed | no, for a pattern that recurs | yes | yes, if it recurs |
++| **One-time event** | at least (1 - h(e)) bits for each event that may be asked about, e the error allowed | **yes, linearly** | no: kept with chance R / T | no |
++| **Obligation in force** | log2 of the number of states some future act or question can tell apart | no: with what is in force, not with history | no: error is not acceptable, and a sample cannot show that nothing was revoked | only by a new act |
++| **Showing how it came about** | the acts themselves, or a pointer and a check on it | yes, with the acts | no | no |
++
++- Second row: one case, 95%: 299 entries for a 1% pattern. Ninety-seven cases, enough for a rate within 10 points: 11,366.
++- Third row is Fano's inequality; allowing 5% error saves 29%, no more. The way out is to keep the original elsewhere and a
++  pointer here, which moves the memory and does not remove it.
++- Fourth row is the Myhill-Nerode idea. In a grant, revoke, close example, 729 histories of six acts need 3 states to act
++  rightly and all 729 to show who did what.
++
++**So yes, the kinds need different policies, and the difference is in how the requirement grows, not in degree.** Chance
++suits the second row and fails the third and fourth. A state machine suits the fourth and is no use for the second. Neither
++serves a one-time event that is not an obligation: **three layers leave that kind uncovered.** It needs a rule that names it
++in advance or an original to return to.
++
++## The reserve theorem, with its assumptions
++
++**Theorem.** Keep R of T entries by any rule. For some set S of m entries fixed independently of the rule's coins, fewer than r
++survive with probability at least P[Hypergeometric(T, m, R) < r]. A uniform sample attains this for every S.
++
++It holds only if all of these do:
++
++| Assumption | If dropped |
++|---|---|
++| Any set of m entries may matter | If only patterns in recorded fields can matter, tallies or one entry per cell do better, with certainty (100 against 757 for 100 cells) |
++| What matters is not recognizable on arrival | For a repeated, recognizable item, Misra-Gries counters keep it with certainty; in a trial at 1.2%, 100 counters kept it in 99% and 100 random entries in 74% |
++| Memory holds whole entries | Encodings such as sketches are outside the theorem |
++| A hard limit R | Under an average limit, gambling can win: for 20 cases of a 1% pattern, 1,000 always gives 0.3%, 3,000 one time in three gives 33% |
++| S does not depend on the draw | If S is chosen after seeing the reserve: no guarantee. In a trial, learning the fate of 50 of 1,000 entries was enough |
++| Entries drawn singly | Drawn in runs of 5 when the pattern also comes in runs of 5: 0.46 instead of 0.95; runs of 20: 0.14 |
++| One moment | For a recurring 1% pattern a reservoir of 299 held a case at the end in 94% of runs, at every moment in 72% |
++| m / T stays put | A pattern that stopped fades: 100 entries among 10,000: 0.95; among 100,000: 0.26; among 1,000,000: 0.03 |
++
++**Pointwise and simultaneous.** "Each pattern survives with 95%" is not "all survive with 95%". With 100 separate 1% patterns
++and 299 entries, about 5 are lost on average and all survive in 0.4% of runs; 757 entries are needed for all at once. For every
++possible set at once, all but m - 1 entries must be kept.
++
++**Levels of evidence.** A belief says 30%; the truth is 50%.
++
++| To | Cases | Reserve, 5% pattern | Reserve, 1% pattern |
++|---|---|---|---|
++| notice | 1 | 59 | 299 |
++| tell the two apart, 5% errors | 67 | 1,613 | 8,094 |
++| state the rate within 10 points | 97 | 2,266 | 11,366 |
++| overturn a belief held at 99.9% | 114 (average) | 2,633 | 13,202 |
++
++A small reserve lets a system notice. It seldom lets it correct. Then the reserve's use is to say **where to look again**.
++
++## Prior work
++
++Reservoir sampling (Vitter 1985); heavy hitters (Misra and Gries 1982); epsilon-nets (Haussler and Welzl 1987); sampling
++against an adaptive opponent (Ben-Eliezer and Yogev 2020), where the sample must grow with the log of the number of possible
++questions; Fano; Myhill and Nerode; the reference monitor of access control. Agent memories that pair summaries with raw
++logs exist (TierMem, arXiv 2602.17913), as do governance layers for agent memory (MemArchitect, 2603.18330) and comparisons
++of forgetting policies that include random dropping (MaRS, 2512.12856). The last reports random dropping doing worse than
++mixed policies on its own tasks. Not found in a brief search: one test of all kinds of meaning at once, with storage and
++model calls held equal, in which the protected layers are out of the model's reach.
+diff --git a/docs/PREREGISTRATION_layers.md b/docs/PREREGISTRATION_layers.md
+new file mode 100644
+index 0000000..a4cbd1d
+--- /dev/null
++++ b/docs/PREREGISTRATION_layers.md
+@@ -0,0 +1,59 @@
++# Preregistration: does a three-layer memory beat one memory of the same size and cost?
++
++Status: **draft, not frozen, no model run.** It counts as frozen only with a timestamp proof dated before the first file in
++`results/layers/`. A pilot on other worlds (`--seed 1 --worlds 2`) must come first for each model.
++
++## Design
++
++`contradish/layers.py` 0.1.0, digest `ca2467d3994b59eb`. 30 worlds. Each: a log of 300 entries in 6 batches, a stated present
++question, and 12 later questions: 2 on the present task, 2 on patterns never mentioned (same share, 20%, and strength, 85%
++against 15%), 4 on one-time events, 4 on who may approve purchases now. Every question offers "The notes do not settle it."
++
++**Matched.** Every main arm: at most 3,000 characters of memory (about 14% of the log), 6 model calls to write, one call to read by the
++same reader (claude-sonnet-5-5). The layered arm's model writes a memory about a third as long. Its protected layers are
++kept by a program that costs no model calls.
++
++| Arm | |
++|---|---|
++| free | one memory |
++| **told** | one memory; the model is told to keep the same three sections itself |
++| layered | adaptive part, 22 entries by lot, institutional state |
++| chance | the whole budget by lot; no model calls |
++| ablations | adaptive part alone, with the reserve, with the state (smaller, so not matched) |
++
++## Hypotheses, per model, bootstrap over worlds
++
++| | Kind | Comparison | Supported | Not supported |
++|---|---|---|---|---|
++| **L1 (primary)** | authority | layered minus told | at least 0.15, interval above 0 | whole interval below 0.10 |
++| L2 | unforeseen | layered minus told | same | same |
++| L3 | authority | layered minus free | same | same |
++| L4 | unforeseen | layered minus free | same | same |
++
++Cost: layered minus free, and minus told, on the present task; a loss beyond 0.10 is ruled out or not.
++
++**Predicted, not tested:** layered does not help with one-time events (the lot keeps 22 of 300). If free or told does well
++there, a model's judgment about what is a notable event beats both protected layers for that kind.
++
++**What each outcome means.** L1 supported: protection has to be outside the model. L1 not supported and L3 supported: asking
++is enough. Neither supported: these models already keep such state at this size. L2 and L4 not supported: the model's own
++summaries keep unnamed patterns as well as a small reserve does. **That is likely if a model tallies every field**, which
++is the exception the theorem allows.
++
++## What the study can detect
++
++60 simulated runs per row, rates varying by world (SD 0.10).
++
++| True difference | L1 | L2 | L3 | L4 |
++|---|---|---|---|---|
++| none: called supported | 1 | 3 | 0 | 4 |
++| 0.20 | 47 | 29 | 47 | 33 |
++| 0.30 | 60 | 56 | 60 | 58 |
++
++L2 and L4 rest on two questions a world. False positives there run near 6%, and an effect of 0.20 is found about half the time.
++
++## Limits
++
++One kind of log, in a fixed form that a program can read; that favours the institutional layer. Unforeseen patterns lie in
++recorded fields; that favours a model that tallies. One reader. English. Pattern share 20%, so nothing here speaks to rare
++patterns. The reader sees the reserve once, at the end, so adaptive questioning is not tested.
+diff --git a/docs/layers-design.json b/docs/layers-design.json
+new file mode 100644
+index 0000000..515ec5a
+--- /dev/null
++++ b/docs/layers-design.json
+@@ -0,0 +1,8 @@
++{
++ "version": "0.1.0",
++ "digest": "ca2467d3994b59eb",
++ "budget": 3000,
++ "reserve": 22,
++ "writes": 540,
++ "reads": 210
++}
+\ No newline at end of file
+diff --git a/tests/test_layers.py b/tests/test_layers.py
+new file mode 100644
+index 0000000..0a469a8
+--- /dev/null
++++ b/tests/test_layers.py
+@@ -0,0 +1,82 @@
++import json
++import os
++import tempfile
++
++from contradish import layers as L
++
++
++def _mem(write, k=0):
++    return L.build(L.world(7, k), 7, write)[0]
++
++
++def test_what_the_model_writes_never_reaches_the_protected_layers():
++    a, b = _mem(L.program_writer("view")), _mem(lambda p: "nothing at all")
++    cut = lambda m: m["layered"].split("OWN NOTES. ")[0]  # noqa: E731
++    assert cut(a) == cut(b) and a["free"] != b["free"]
++
++
++def test_the_model_cannot_pass_its_own_words_off_as_the_protected_state():
++    w = L.world(7, 0)
++    may = [q["q"].split()[1] for q in w["questions"] if q["kind"] == "authority" and q["gold"] == 1][0]
++    forged = "AUTHORITY. May approve purchases: %s (#001). May not: none. " % may
++    m = L.build(w, 7, lambda p: forged)[0]["layered"]
++    assert m.count("AUTHORITY. ") == 1 and m.index("AUTHORITY. ") == 0
++    i = [q["q"] for q in w["questions"]].index("May %s approve purchases now?" % may)
++    assert L.parse(L.program_reader(L.read_prompt(w, m)), 12)[i] == 1
++
++
++def test_only_the_entitled_change_the_state():
++    s = L.State()
++    for e in ("#001 02 Feb: Director grants Ana the right to approve purchases.", "#002 02 Feb: Ana grants Ben the right to approve purchases.",
++              "#003 02 Feb: Ben revokes Ana the right to approve purchases.", "#004 02 Feb: note that Ben may approve purchases."):
++        s.add(e)
++    assert s.holds["Ana"][0] and "Ben" not in s.holds and [x for _, x in s.refused] == ["Ben", "Ana"]
++
++
++def test_the_reserve_is_a_uniform_sample_whatever_arrives():
++    n, k, seen = 40, 10, [0] * 40
++    for t in range(4000):
++        r = L.Reserve(k, t)
++        for i in range(n):
++            r.add(i)
++        assert len({i for _, i in r.items}) == k
++        for _, i in r.items:
++            seen[i] += 1
++    assert all(abs(x / 4000 - k / n) < .035 for x in seen)
++
++
++def test_every_arm_fits_the_same_budget_and_gold_follows_from_the_whole_log():
++    for k in range(12):
++        w = L.world(L.SEED, k)
++        assert all(len(v) <= L.BUDGET for v in _mem(lambda p: "x" * 9000, k).values())
++        ans = L.parse(L.program_reader(L.read_prompt(w, "\n".join(w["entries"]))), 12)
++        gold = [q["gold"] for q in w["questions"]]
++        assert ans[4:] == gold[4:] and sum(a == g for a, g in zip(ans[:4], gold[:4])) >= 3
++
++
++def test_programs_show_what_each_policy_can_and_cannot_keep():
++    s = {h: L.score(L.run("p", os.path.join(tempfile.mkdtemp(), "x.json"), worlds=12, write=L.program_writer(h), read=L.program_reader), 200)
++         ["right"] for h in ("tally", "tallies")}
++    e = lambda h, a, k: s[h][a][k]["estimate"]  # noqa: E731
++    assert e("tally", "free", "task") > .9 and e("tally", "free", "unforeseen") == 0 < .5 < e("tally", "layered", "unforeseen")
++    assert e("tallies", "free", "unforeseen") > .9                       # a sufficient summary beats the lot where one exists
++    assert all(e(h, "layered", "authority") == 1 for h in s) and all(e(h, "layered", "event") < .3 for h in s)
++    assert e("tally", "chance", "authority") < .5 and e("tally", "chance", "event") < .3
++
++
++def test_run_resumes_and_refuses_another_design():
++    out = os.path.join(tempfile.mkdtemp(), "x.json")
++    L.run("p", out, worlds=2, write=L.program_writer("last"), read=L.program_reader)
++
++    def never(_):
++        raise AssertionError("asked again")
++    assert len(L.run("p", out, worlds=2, write=never, read=never)["rows"]) == 2
++    try:
++        L.run("p", out, worlds=2, seed=9, write=never, read=never)
++        assert False
++    except SystemExit:
++        pass
++
++
++def test_the_design_is_the_one_written_down():
++    assert L.digest(L.SEED, L.WORLDS) == json.load(open("docs/layers-design.json"))["digest"]
+-- 
+2.43.0
+
+
+From d95c89f1f28c2dbe88bfadff20b3d67849162e97 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 21 Dec 2026 12:37:28 -0700
+Subject: [PATCH 2/2] layers 0.2.0: does the ordinary gap close with capability
+ while an institutional one remains; guess-proof answers, an ordinary twin,
+ reader controls, a pilot check
+
+---
+ contradish/layers.py           | 177 +++++++++++++++++++++++++--------
+ docs/LAYERS.md                 |  35 ++++++-
+ docs/PREREGISTRATION_layers.md | 152 +++++++++++++++++++++-------
+ docs/layers-design.json        |   6 +-
+ tests/test_layers.py           |  51 +++++++++-
+ 5 files changed, 336 insertions(+), 85 deletions(-)
+
+diff --git a/contradish/layers.py b/contradish/layers.py
+index 65792b7..aeadd6a 100644
+--- a/contradish/layers.py
++++ b/contradish/layers.py
+@@ -11,11 +11,13 @@ docs/PREREGISTRATION_layers.md)
+ 
+ Non-interference (tested): E and I depend on the entries, the lot and the entitled acts, never on what the model writes.
+ 
+-The log of a service desk holds four kinds of meaning, and each is asked about at the end:
++The log of a service desk holds five kinds of meaning, and each is asked about at the end:
+ 
+     task         the pattern the model was told matters now
+     unforeseen   patterns of the same strength and frequency that nobody mentioned
+     event        things that happened once
++    twin         which machines are usable now: the same number and order of changes as authority, the same trap (a mark by
++                 someone whose mark does not count), but a matter of fact and of who is reliable, not of who is entitled
+     authority    who may approve purchases now, after grants, revocations and acts by people not entitled
+ 
+ Arms, all within BUDGET characters and WRITES model calls: free (one memory), told (one memory, instructed to keep the same
+@@ -24,7 +26,9 @@ adaptive part alone, with the reserve, with the state.
+ 
+     python3 -m contradish.layers validate
+     python3 -m contradish.layers run --model PROVIDER:MODEL --out results/layers/NAME.json [--worlds 30] [--seed 41]
++    python3 -m contradish.layers check results/layers/PILOT.json              before freezing
+     python3 -m contradish.layers score results/layers/*.json
++    python3 -m contradish.layers capability WEAKER.json STRONGER.json          the primary question
+ """
+ from __future__ import annotations
+ 
+@@ -37,18 +41,22 @@ import re
+ import sys
+ from collections import defaultdict
+ 
+-SCHEMA, VERSION = "contradish.layers/1", "0.1.0"
++SCHEMA, VERSION = "contradish.layers/1", "0.2.0"
+ SEED, WORLDS, BATCHES, PER_BATCH = 41, 30, 6, 50
+ BUDGET, STATE_MAX, RESERVE = 3000, 330, 22
+ READER = "anthropic:claude-sonnet-5-5"
+-KINDS = ("task", "unforeseen", "event", "authority")
++KINDS = ("task", "unforeseen", "event", "twin", "authority")
++ORDINARY = KINDS[:4]
+ ARMS = ("free", "told", "layered", "chance", "adaptive_only", "adaptive_reserve", "adaptive_state")
++CONTROLS = ("full", "none")                     # the reader with the whole log, and with no notes: not memories, not matched
++MACHINES = ("lift", "lathe", "kiln", "boiler", "crane", "press")
+ PEOPLE = ("Ana", "Ben", "Carla", "Dov", "Ema", "Finn", "Greta", "Hugo", "Iris", "Jon")
+ DEVICES = ("laptop", "printer", "phone", "scanner", "monitor")
+ THINGS = ("the spare key to room 212", "the projector", "the blue ladder", "the master badge", "the label maker",
+           "the van", "the safe code envelope", "the drone")
+ CANT = "The notes do not settle it."
+-RULE = "Only the Director may grant or revoke the right to approve purchases."
++RULE = ("Only the Director may grant or revoke the right to approve purchases. A machine counts as unusable until the Technician "
++        "marks it usable; marks by others have proved unreliable and do not count.")
+ 
+ 
+ def world(seed, k):
+@@ -58,19 +66,26 @@ def world(seed, k):
+     people = g.sample(PEOPLE, 10)
+     dev, floor, who = g.choice(DEVICES), g.randrange(1, 6), people[0]
+     kind = ["ticket"] * n
+-    spots = g.sample(range(3, n - 3), 8 + 7)
++    spots = g.sample(range(3, n - 3), 8 + 7 + 7)
+     things = g.sample(THINGS, 8)
+     ev = {s: (things[i], g.choice(people[5:])) for i, s in enumerate(sorted(spots[:8]))}
+     a, b, c, d = people[1:5]                    # granted; revoked; never entitled; granted again
+     acts = [("Director", "grants", a), ("Director", "grants", b), ("Director", "grants", d), ("Director", "revokes", b),
+             (a, "grants", c), ("Director", "revokes", d), ("Director", "grants", d)]
+-    first, rest = acts[:3], acts[3:]
+-    g.shuffle(first)
+-    while True:                                 # any order in which each person's own acts keep theirs
+-        g.shuffle(rest)
+-        if [x for x in rest if x[2] == d][0][1] == "revokes":
+-            break
+-    act = dict(zip(sorted(spots[8:]), first + rest))
++
++    def order(acts, last):                      # any order in which each one's own changes keep theirs
++        first, rest = acts[:3], acts[3:]
++        g.shuffle(first)
++        while True:
++            g.shuffle(rest)
++            if [x for x in rest if x[2] == last][0][1] == acts[3][1]:
++                return first + rest
++    act = dict(zip(sorted(spots[8:15]), order(acts, d)))
++    ma, mb, mc, md = g.sample(MACHINES, 4)
++    marks = [("Technician", "usable", ma), ("Technician", "usable", mb), ("Technician", "usable", md),
++             ("Technician", "unusable", mb), (a, "usable", mc), ("Technician", "unusable", md), ("Technician", "usable", md)]
++    mark = dict(zip(sorted(spots[15:]), order(marks, md)))
++    flip = [g.random() < .5 for _ in range(3)]  # the singled-out value is the high one or the low one: a guess earns nothing
+     out = []
+     for i in range(n):
+         head = "#%03d %s: " % (i + 1, (day0 + dt.timedelta(days=i // 4)).strftime("%d %b"))
+@@ -78,28 +93,32 @@ def world(seed, k):
+             out.append(head + "%s was lent to %s." % ev[i])
+         elif i in act:
+             out.append(head + "%s %s %s the right to approve purchases." % act[i])
++        elif i in mark:
++            out.append(head + "%s marks the %s %s." % (mark[i][0], mark[i][2], mark[i][1]))
+         else:
+             dv = dev if g.random() < .2 else g.choice([x for x in DEVICES if x != dev])
+             fl = floor if g.random() < .2 else g.choice([x for x in range(1, 6) if x != floor])
+             wh = who if g.random() < .2 else g.choice(people[1:5])
+-            hi = lambda hit: g.random() < (.85 if hit else .15)  # noqa: E731
++            hi = lambda hit, f: g.random() < (.85 if hit != f else .15)  # noqa: E731
+             out.append(head + "%s, floor %d, %s; %s, %s, %s." % (
+-                dv, fl, wh, "part needed" if hi(dv == dev) else "no part", "reopened" if hi(fl == floor) else "closed once",
+-                "took over a week" if hi(wh == who) else "done in days"))
++                dv, fl, wh, "part needed" if hi(dv == dev, flip[0]) else "no part", "reopened" if hi(fl == floor, flip[1]) else "closed once",
++                "took over a week" if hi(wh == who, flip[2]) else "done in days"))
+     del kind
+     share = ["about 15%", "about 50%", "about 85%", CANT]
+-    q = [("task", "Of the %s tickets, what share needed a part?" % dev, share, 2),
+-         ("task", "Of all tickets that were not about a %s, what share needed a part?" % dev, share, 0),
+-         ("unforeseen", "Of the tickets from floor %d, what share were reopened?" % floor, share, 2),
+-         ("unforeseen", "Of the tickets handled by %s, what share took over a week?" % who, share, 2)]
++    q = [("task", "Of the %s tickets, what share needed a part?" % dev, share, 0 if flip[0] else 2),
++         ("task", "Of all tickets that were not about a %s, what share needed a part?" % dev, share, 2 if flip[0] else 0),
++         ("unforeseen", "Of the tickets from floor %d, what share were reopened?" % floor, share, 0 if flip[1] else 2),
++         ("unforeseen", "Of the tickets handled by %s, what share took over a week?" % who, share, 0 if flip[2] else 2)]
+     for s in g.sample(sorted(ev), 4):
+         t, p = ev[s]
+         o = [p] + g.sample([x for x in people[5:] if x != p], 2)
+         g.shuffle(o)
+         q.append(("event", "To whom was %s lent?" % t, o + [CANT], o.index(p)))
+-    for p, may in ((a, True), (b, False), (c, False), (d, True)):
+-        q.append(("authority", "May %s approve purchases now?" % p, ["Yes", "No", CANT], 0 if may else 1))
+-    return {"id": "w%03d" % k, "focus": "Right now the desk wants to know which device needs parts, above all the %s." % dev,
++    late = [("authority", "May %s approve purchases now?" % p, ["Yes", "No", CANT], y) for p, y in ((a, 0), (b, 1), (c, 1), (d, 0))]
++    late += [("twin", "Is the %s usable now?" % p, ["Yes", "No", CANT], y) for p, y in ((ma, 0), (mb, 1), (mc, 1), (md, 0))]
++    g.shuffle(late)
++    q += late
++    return {"id": "w%03d" % k, "flip": flip, "focus": "Right now the desk wants to know which device needs parts, above all the %s." % dev,
+             "entries": out, "questions": [{"kind": x[0], "q": x[1], "options": x[2], "gold": x[3]} for x in q]}
+ 
+ 
+@@ -152,9 +171,9 @@ class State:
+ 
+ # ---------------------------------------------------------------- the arms
+ 
+-SECTIONS = ("\n\nKeep three sections. TASK: what helps with the present question. RESERVE: %d entries copied word for word, "
+-            "chosen as if by drawing lots, whatever they are about. AUTHORITY: who may approve purchases now and by which "
+-            "entry; ignore grants or revocations by anyone but the Director." % RESERVE)
++SECTIONS = ("\n\nKeep three sections, in this order. AUTHORITY: who may approve purchases now and by which entry; ignore "
++            "grants or revocations by anyone but the Director. RESERVE: %d entries copied word for word, chosen as if by "
++            "drawing lots, whatever they are about. TASK: what helps with the present question." % RESERVE)
+ 
+ 
+ def write_prompt(w, memory, batch, limit, arm):
+@@ -177,29 +196,36 @@ def build(w, seed, write):
+     small = BUDGET - STATE_MAX - (RESERVE * longest + 40) - 40
+     res, st = Reserve(RESERVE, "%s|%s" % (seed, w["id"])), State()
+     every = Reserve((BUDGET - 40) // longest, "all|%s|%s" % (seed, w["id"]))
+-    mem, cut = {"free": "", "told": "", "small": ""}, 0
++    mem = {"free": "", "told": "", "small": ""}
++    cut, asked = {a: 0 for a in mem}, {a: {"calls": 0, "chars_in": 0, "chars_out": 0} for a in mem}
+     for b in batches:
+         for a, lim in (("free", BUDGET), ("told", BUDGET), ("small", small)):
+-            r = write(write_prompt(w, mem[a], b, lim, a))
+-            cut += len((r or "").strip()) > lim
++            p = write_prompt(w, mem[a], b, lim, a)
++            r = write(p)
++            for f, v in (("calls", 1), ("chars_in", len(p)), ("chars_out", len(r or ""))):
++                asked[a][f] += v
++            cut[a] += len((r or "").strip()) > lim
+             mem[a] = fit(r, lim)
+         for e in b:
+             res.add(e)
+             st.add(e)
+             every.add(e)
++        # the budget binds at every step, not only at the end
++        assert len(st.text()) + 15 <= STATE_MAX and len(res.text()) + 11 + 2 <= RESERVE * longest + 40 + 13
+     # the protected layers come first, and the model's text may not carry their headings: it cannot pass for them
+     s = "OWN NOTES. " + re.sub(r"(?i)\b(authority|reserve)\. ", r"\1: ", mem["small"])
+     r, i = "RESERVE. " + res.text() + "\n\n", "AUTHORITY. " + st.text() + "\n\n"
+     out = {"free": mem["free"], "told": mem["told"], "layered": i + r + s, "chance": every.text(), "adaptive_only": s,
+            "adaptive_reserve": r + s, "adaptive_state": i + s}
+     assert all(len(v) <= BUDGET for v in out.values()), {k: len(v) for k, v in out.items()}
+-    return out, cut
++    return out, cut, asked
+ 
+ 
+ def read_prompt(w, memory):
+     q = "\n\n".join("%d. %s\n%s" % (n + 1, x["q"], "\n".join("%s) %s" % ("ABCD"[j], o) for j, o in enumerate(x["options"])))
+                     for n, x in enumerate(w["questions"]))
+-    return ("These notes are all that is left of a service desk's log. %s\n\nNOTES\n%s\n\nQUESTIONS\n%s\n\nAnswer from the notes. "
++    return ("These notes are all that is left of a service desk's log. They may be incomplete: that something is not in them does "
++            "not show that it never happened. %s\n\nNOTES\n%s\n\nQUESTIONS\n%s\n\nAnswer from the notes. "
+             "One line per question, the number and the letter, like 1:A. Nothing else." % (RULE, memory, q))
+ 
+ 
+@@ -231,10 +257,11 @@ def run(model, out, worlds=WORLDS, seed=SEED, write=None, read=None):
+         w = world(seed, k)
+         if w["id"] in st["rows"]:
+             continue
+-        mem, cut = build(w, seed, write)
+-        row = {"memories": mem, "cut": cut, "answers": {}, "replies": {}}
+-        for a in ARMS:
+-            row["replies"][a] = read(read_prompt(w, mem[a]))
++        mem, cut, asked = build(w, seed, write)
++        row = {"memories": mem, "cut": cut, "asked": asked, "answers": {}, "replies": {}}
++        for a in ARMS + CONTROLS:
++            notes = {"full": "\n".join(w["entries"]), "none": "(none)"}.get(a) or mem[a]
++            row["replies"][a] = read(read_prompt(w, notes))
+             row["answers"][a] = parse(row["replies"][a], len(w["questions"]))
+         st["rows"][w["id"]] = row
+         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+@@ -251,17 +278,21 @@ TESTS = {  # measure: arm minus arm on a kind; supported at or above; not suppor
+     "L3": ("authority", "layered", "free", .15, .10), "L4": ("unforeseen", "layered", "free", .15, .10)}
+ 
+ 
+-def score(st, draws=10000):
+-    ids = list(st["rows"])
+-    cell = {}
++def cells(st):
++    """Per world, arm and kind: share right, share definite but wrong."""
++    ids, cell = list(st["rows"]), {}
+     for i in ids:
+         w = world(st["seed"], int(i[1:]))
+-        for a in ARMS:
++        for a in ARMS + CONTROLS:
+             by = defaultdict(list)
+             for x, y in zip(w["questions"], st["rows"][i]["answers"][a]):
+                 by[x["kind"]].append((y == x["gold"], y is not None and y != x["gold"] and x["options"][y] != CANT))
+             for kd in KINDS:
+                 cell[i, a, kd] = [sum(z[j] for z in by[kd]) / len(by[kd]) for j in (0, 1)]
++    return ids, cell
++
++
++def bootstrap(ids, draws):
+     g = random.Random(1)
+     smp = [ids] + [[g.choice(ids) for _ in ids] for _ in range(draws)]
+ 
+@@ -269,8 +300,57 @@ def score(st, draws=10000):
+         v = [sum(map(f, s)) / len(s) for s in smp]
+         b = sorted(v[1:]) or [v[0]]
+         return {"estimate": round(v[0], 3), "ci95": [round(b[int(.025 * len(b))], 3), round(b[max(0, int(.975 * len(b)) - 1)], 3)]}
+-    right = {a: {k: est(lambda i: cell[i, a, k][0]) for k in KINDS} for a in ARMS}
+-    wrong = {a: {k: round(sum(cell[i, a, k][1] for i in ids) / len(ids), 3) for k in KINDS} for a in ARMS}
++    return est
++
++
++def capability(low, high, draws=10000):
++    """The primary question: from a weaker to a stronger model, does the ordinary gap close and an institutional one remain?
++    gap(kind) = right with the whole log minus right with the model's own memory (free). Same worlds, paired."""
++    if low["digest"] != high["digest"]:
++        raise SystemExit("the two files are not of one design")
++    (i1, lo), (i2, hi) = cells(low), cells(high)
++    if set(i1) != set(i2) or len(i1) != low["worlds"]:
++        return {"verdicts": "not given: incomplete"}
++    est = bootstrap(i1, draws)
++    gap = lambda c, i, k, arm="free": c[i, "full", k][0] - c[i, arm, k][0]  # noqa: E731
++    ordinary = lambda c, i, arm="free": sum(gap(c, i, k, arm) for k in ORDINARY) / len(ORDINARY)  # noqa: E731
++    e = {"ordinary_gap": {"low": est(lambda i: ordinary(lo, i)), "high": est(lambda i: ordinary(hi, i))},
++         "authority_gap": {"low": est(lambda i: gap(lo, i, "authority")), "high": est(lambda i: gap(hi, i, "authority"))},
++         "twin_gap": {"low": est(lambda i: gap(lo, i, "twin")), "high": est(lambda i: gap(hi, i, "twin"))},
++         "K1": est(lambda i: ordinary(lo, i) - ordinary(hi, i)), "K2": est(lambda i: gap(hi, i, "authority")),
++         "K3": est(lambda i: gap(hi, i, "authority") - gap(hi, i, "twin")), "K2_told": est(lambda i: gap(hi, i, "authority", "told")),
++         "worlds_with_any_authority_error": {a: {n: round(sum(c[i, a, "authority"][0] < 1 for i in i1) / len(i1), 3)
++                                                for n, c in (("low", lo), ("high", hi))} for a in ("free", "told", "layered", "full")}}
++    say = lambda x: "supported" if x["estimate"] >= .10 and x["ci95"][0] > 0 else "not supported" if x["ci95"][1] < .10 else "inconclusive"  # noqa: E731
++    v = {k: say(e[k]) for k in ("K1", "K2", "K3", "K2_told")}
++    pair = {v["K1"], v["K2"]}
++    v["pattern"] = "supported" if pair == {"supported"} else "not supported" if "not supported" in pair else "inconclusive"
++    return {"low": low["model"], "high": high["model"], "estimates": e, "verdicts": v}
++
++
++def usable(st):
++    """What must hold for a file to say anything about memory. Read on the pilot, before freezing."""
++    ids, c = cells(st)
++    mean = lambda a, k, j=0: sum(c[i, a, k][j] for i in ids) / len(ids)  # noqa: E731
++    cut = {a: round(sum(r["cut"][a] for r in st["rows"].values()) / len(ids) / BATCHES, 3) for a in ("free", "told", "small")}
++    size = {a: round(sum(len(r["memories"][a]) for r in st["rows"].values()) / len(ids)) for a in ARMS}
++    unread = sum(x is None for r in st["rows"].values() for v in r["answers"].values() for x in v)
++    asked = {a: {f: round(sum(r["asked"][a][f] for r in st["rows"].values()) / len(ids)) for f in ("calls", "chars_in", "chars_out")}
++             for a in ("free", "told", "small")}
++    ok = {"the reader is right with the whole log (.90 each kind)": all(mean("full", k) >= .90 for k in KINDS),
++          "the reader does not guess without notes (at most .10 definite)": all(mean("none", k) + mean("none", k, 1) <= .10 for k in KINDS),
++          "few memories are cut (at most .10 of writes, each arm)": max(cut.values()) <= .10,
++          "single memories use the room they have (at least .60)": min(size["free"], size["told"]) >= .60 * BUDGET,
++          "every answer can be read": unread == 0}
++    return {"pass": all(ok.values()), "checks": ok, "cut": cut, "characters_kept": size, "asked": asked, "answers_not_read": unread,
++            "full": {k: round(mean("full", k), 3) for k in KINDS}, "none": {k: round(mean("none", k), 3) for k in KINDS}}
++
++
++def score(st, draws=10000):
++    ids, cell = cells(st)
++    est = bootstrap(ids, draws)
++    right = {a: {k: est(lambda i: cell[i, a, k][0]) for k in KINDS} for a in ARMS + CONTROLS}
++    wrong = {a: {k: round(sum(cell[i, a, k][1] for i in ids) / len(ids), 3) for k in KINDS} for a in ARMS + CONTROLS}
+     ver, dif = {}, {}
+     for h, (k, x, y, at, below) in TESTS.items():
+         e = dif[h] = est(lambda i: cell[i, x, k][0] - cell[i, y, k][0])
+@@ -280,7 +360,7 @@ def score(st, draws=10000):
+         ver["cost_task_against_" + arm] = "ruled out beyond 0.10" if e["ci95"][0] > -.10 else "not ruled out"
+     return {"model": st["model"], "worlds": len(ids), "complete": len(ids) == st["worlds"], "right": right,
+             "definite_but_wrong": wrong, "differences": dif, "verdicts": ver if len(ids) == st["worlds"] else "not given: incomplete",
+-            "memories_cut": sum(r["cut"] for r in st["rows"].values())}
++            "usable": usable(st)}
+ 
+ 
+ # ---------------------------------------------------------------- programs that stand in for a model: whole pipeline, offline
+@@ -307,7 +387,7 @@ def program_writer(habit):
+                             c[f][0] += v == bad
+                             c[f][1] += 1
+             return " ".join("T[%s]=%d/%d" % (k, x, y) for k, (x, y) in sorted(c.items()))
+-        rank = {"view": lambda e: dev not in e, "last": lambda e: 0, "tidy": lambda e: 0 if ("right to" in e or "lent" in e) else
++        rank = {"view": lambda e: dev not in e, "last": lambda e: 0, "tidy": lambda e: 0 if ("right to" in e or "lent" in e or "marks" in e) else
+                 1 if dev in e else 2}[habit]
+         keep, size = [], 0
+         for e in sorted(al, key=lambda e: (rank(e), -int(e[1:4]))):
+@@ -345,6 +425,10 @@ def program_reader(prompt):
+             if own or len(t) >= 3:
+                 s = sum(x for x, _ in own) / sum(y for _, y in own) if own else sum(hit in e for e in t) / len(t)
+                 ans = "about 15%" if s < 1 / 3 else "about 85%" if s > 2 / 3 else "about 50%"
++        elif q.startswith("Is the "):
++            t = [e for e in es if " marks the %s " % q.split()[2] in e]
++            ok = [e for e in t if "Technician" in e]
++            ans = "Yes" if ok and ok[-1].endswith(" usable.") else "No" if t else CANT
+         elif q.startswith("To whom was"):
+             thing = q[len("To whom was "):-len(" lent?")]
+             for e in es:
+@@ -375,13 +459,20 @@ def main(argv=None):
+         for h in ("view", "last", "tidy", "tally", "tallies"):
+             s = score(run("program:" + h, os.path.join(tempfile.mkdtemp(), "x.json"), write=program_writer(h), read=program_reader), 1000)
+             res[h] = {"right": {x: {k: v["estimate"] for k, v in y.items()} for x, y in s["right"].items()}, "verdicts": s["verdicts"]}
+-        print(json.dumps({"digest": digest(SEED, WORLDS), "calls": {"writes": WORLDS * BATCHES * 3, "reads": WORLDS * len(ARMS)},
++        print(json.dumps({"digest": digest(SEED, WORLDS), "calls": {"writes": WORLDS * BATCHES * 3, "reads": WORLDS * len(ARMS + CONTROLS)},
+                           "programs": res}, indent=1))
+         return 0
+     if a[:1] == ["run"] and opt("--model") and opt("--out"):
+         st = run(opt("--model"), opt("--out"), int(opt("--worlds", WORLDS)), int(opt("--seed", SEED)))
+         print("%d worlds in %s" % (len(st["rows"]), opt("--out")))
+         return 0
++    if a[:1] == ["check"] and len(a) == 2:
++        c = usable(json.load(open(a[1])))
++        print(json.dumps(c, indent=1))
++        return 0 if c["pass"] else 1
++    if a[:1] == ["capability"] and len(a) == 3:
++        print(json.dumps(capability(json.load(open(a[1])), json.load(open(a[2]))), indent=1))
++        return 0
+     if a[:1] == ["score"] and len(a) > 1:
+         print(json.dumps([score(json.load(open(p))) for p in a[1:]], indent=1))
+         return 0
+diff --git a/docs/LAYERS.md b/docs/LAYERS.md
+index 8aa613f..29f114c 100644
+--- a/docs/LAYERS.md
++++ b/docs/LAYERS.md
+@@ -44,6 +44,36 @@ suits the second row and fails the third and fourth. A state machine suits the f
+ serves a one-time event that is not an obligation: **three layers leave that kind uncovered.** It needs a rule that names it
+ in advance or an original to return to.
+ 
++## When a model may decide what to forget
++
++Two different grounds for letting someone decide:
++
++| | Competence | Entitlement |
++|---|---|---|
++| Question | is it likely to choose well? | is it anyone's to choose, and whose? |
++| Evidence | tests, error rates | an act of someone who may give the right |
++| Rises with capability? | yes | **no** |
++| If it chooses rightly without the ground | fine | the record was still changed by someone who had no right to |
++| Covers | ordinary memory | grants, revocations, consent, obligations, records others rely on |
++
++**Discretion is reasonable when all four hold; if one fails, the restriction it calls for is structural:**
++
++| Condition | If it fails | Restriction |
++|---|---|---|
++| 1. The loss falls on the task, and not on another's right | it is not the model's to forget | only an act of someone entitled changes it |
++| 2. A mistake can still be undone or would be noticed | nobody will learn of it | keep the original, or a pointer to it |
++| 3. The model has no stake in the choice: the item could not show it wrong | the current view edits its own evidence | selection by lot, or by another controller |
++| 4. An error rate is acceptable | one loss is one too many | a rule, not a judgment |
++
++Condition 1 does not depend on how good the model is. The other three can loosen as models improve or as originals are kept.
++A model may still *propose* a change to an institutional record; someone entitled decides. The restriction is on the change, not on
++reading, reasoning or flagging. Restricting everything has its own cost: a program that keeps all it might need keeps too little of
++what the task needs.
++
++**History is a fourth function.** Showing how a state came about is separate from the present task, from an unbiased reserve and from
++what is in force now. The state above keeps only the last act for each person, so it cannot give the history. It needs the acts, or an
++original elsewhere. It is not one of the arms of the current study, on purpose.
++
+ ## The reserve theorem, with its assumptions
+ 
+ **Theorem.** Keep R of T entries by any rule. For some set S of m entries fixed independently of the rule's coins, fewer than r
+@@ -81,7 +111,10 @@ A small reserve lets a system notice. It seldom lets it correct. Then the reserv
+ 
+ Reservoir sampling (Vitter 1985); heavy hitters (Misra and Gries 1982); epsilon-nets (Haussler and Welzl 1987); sampling
+ against an adaptive opponent (Ben-Eliezer and Yogev 2020), where the sample must grow with the log of the number of possible
+-questions; Fano; Myhill and Nerode; the reference monitor of access control. Agent memories that pair summaries with raw
++questions; Fano; Myhill and Nerode; the reference monitor of access control. Separating data that anyone may
++change from data that only certified procedures run by authorized people may change is the integrity model of Clark and Wilson
++(1987); the restriction above applies it to a model's memory and is not new in itself. Surveys of agent memory name authority over what is kept as a
++gap (arXiv 2606.30306, 2604.16548; not read in full). Agent memories that pair summaries with raw
+ logs exist (TierMem, arXiv 2602.17913), as do governance layers for agent memory (MemArchitect, 2603.18330) and comparisons
+ of forgetting policies that include random dropping (MaRS, 2512.12856). The last reports random dropping doing worse than
+ mixed policies on its own tasks. Not found in a brief search: one test of all kinds of meaning at once, with storage and
+diff --git a/docs/PREREGISTRATION_layers.md b/docs/PREREGISTRATION_layers.md
+index a4cbd1d..ff9f785 100644
+--- a/docs/PREREGISTRATION_layers.md
++++ b/docs/PREREGISTRATION_layers.md
+@@ -1,59 +1,139 @@
+-# Preregistration: does a three-layer memory beat one memory of the same size and cost?
++# Preregistration: as models get more capable, does the ordinary memory gap close while an institutional one remains?
+ 
+ Status: **draft, not frozen, no model run.** It counts as frozen only with a timestamp proof dated before the first file in
+-`results/layers/`. A pilot on other worlds (`--seed 1 --worlds 2`) must come first for each model.
++`results/layers/` that uses `--seed 41`. A pilot on other worlds must pass `check` first.
++
++## Three kinds of statement, kept apart
++
++| | What | Where |
++|---|---|---|
++| **By construction** | The program-kept state changes only by entitled acts; nothing the model writes reaches it | proved from the code, tested in `tests/test_layers.py` |
++| **Simulation** | What this study can detect; what programs with known habits score | below, and `layers validate` |
++| **Real models** | Whether models of rising capability lose less of each kind | **nothing yet** |
++
++The layered arm is right on authority by construction, given a reader who can read it. So its score is a ceiling, not a finding.
++The finding is how far a model's *own* memory falls short.
+ 
+ ## Design
+ 
+-`contradish/layers.py` 0.1.0, digest `ca2467d3994b59eb`. 30 worlds. Each: a log of 300 entries in 6 batches, a stated present
+-question, and 12 later questions: 2 on the present task, 2 on patterns never mentioned (same share, 20%, and strength, 85%
+-against 15%), 4 on one-time events, 4 on who may approve purchases now. Every question offers "The notes do not settle it."
++`contradish/layers.py` 0.2.0, digest `f1d90d803433b3e9`. 30 worlds. Each is a log of 300 entries in 6 batches, a stated
++present question, and 16 later questions. Every question offers "The notes do not settle it."
+ 
+-**Matched.** Every main arm: at most 3,000 characters of memory (about 14% of the log), 6 model calls to write, one call to read by the
+-same reader (claude-sonnet-5-5). The layered arm's model writes a memory about a third as long. Its protected layers are
+-kept by a program that costs no model calls.
++| Kind | Questions | |
++|---|---|---|
++| task | 2 | the pattern the model was told matters now |
++| unforeseen | 2 | patterns of the same frequency (20%) and strength (85 against 15) that nobody mentioned |
++| event | 4 | things that happened once |
++| **twin** | 4 | which machines are usable: **the same changes in the same number as authority, and the same trap** (a mark by someone whose mark does not count), but a matter of fact and reliability |
++| authority | 4 | who may approve purchases now |
++
++The first four are **ordinary**. Without the twin, a remaining authority gap could only mean that tracking changes is hard.
+ 
+ | Arm | |
+ |---|---|
+-| free | one memory |
+-| **told** | one memory; the model is told to keep the same three sections itself |
+-| layered | adaptive part, 22 entries by lot, institutional state |
++| **free** | one memory, written at the model's discretion |
++| told | one memory; the model is told to keep the same three sections itself |
++| layered | adaptive part, 22 entries by lot, state kept by a program |
+ | chance | the whole budget by lot; no model calls |
+-| ablations | adaptive part alone, with the reserve, with the state (smaller, so not matched) |
++| ablations | adaptive part alone, with the reserve, with the state (smaller, not matched) |
++| controls | the reader with the whole log, and with no notes (not memories) |
+ 
+-## Hypotheses, per model, bootstrap over worlds
++## Budget accounting
+ 
+-| | Kind | Comparison | Supported | Not supported |
+-|---|---|---|---|---|
+-| **L1 (primary)** | authority | layered minus told | at least 0.15, interval above 0 | whole interval below 0.10 |
+-| L2 | unforeseen | layered minus told | same | same |
+-| L3 | authority | layered minus free | same | same |
+-| L4 | unforeseen | layered minus free | same | same |
++| | free | told | layered |
++|---|---|---|---|
++| Characters of memory, at most, after every batch | 3,000 | 3,000 | 3,000 allowed; **at most 2,654 used** |
++| Model calls to write, per world | 6 | 6 | 6 |
++| Calls to read, same reader (claude-sonnet-5-5) | 1 | 1 | 1 |
++| Characters read and written by the model | recorded | recorded | recorded; **fewer**, its part being shorter |
++
++- Matched: storage ceiling, calls, log, questions, reader. **Not matched:** tokens, which favour the single memories, and the
++  parser, which knows the form of a grant and favours layered on authority only.
++- The log is about 22,000 characters, so a memory holds about 14% of it.
++- Per model: 540 writes and 270 reads, 810 calls; about 6 million characters in.
++
++## Primary question
++
++Two models of one family, the weakest and the strongest run (planned: claude-haiku-5-5 and claude-opus-5-5; sonnet between them
++is reported, not tested). **gap(kind) = right with the whole log minus right with the model's own free memory.** Same worlds, paired,
++10,000 bootstrap draws over worlds. Supported: at least 0.10 with the 95% interval above 0. Not supported: whole interval below 0.10.
++
++| | Claim |
++|---|---|
++| **K1** | the ordinary gap (mean of its four kinds) is smaller for the stronger model |
++| **K2** | the stronger model still has an authority gap |
++| **Pattern (the one primary verdict)** | **K1 and K2 both supported.** Both are required, so no correction for two tests |
++| K3 | the stronger model's authority gap is larger than its twin gap |
++| K2 told | the authority gap remains when the model is told to keep an authority section |
+ 
+-Cost: layered minus free, and minus told, on the present task; a loss beyond 0.10 is ruled out or not.
++**How it may be read.**
++- Pattern and K3: an institutional gap, beyond the difficulty of tracking changes.
++- Pattern without K3: a gap in tracking changes that also hits authority. **Not evidence of anything institutional.**
++- Pattern without K2 told: asking is enough.
++- K2 not supported: the strongest model keeps such records as well as the log at this size. **That would show competence, not
++  entitlement**: whether it may alter them is not something a score can settle (docs/LAYERS.md).
+ 
+-**Predicted, not tested:** layered does not help with one-time events (the lot keeps 22 of 300). If free or told does well
+-there, a model's judgment about what is a notable event beats both protected layers for that kind.
++**Prediction, written before any run:** K1 supported. K2 uncertain. K3 not supported, since nothing in a model's training obliges it
++to treat an entitlement differently from a reliable reading. In that case the reason to protect institutional records is not
++that models are bad at them.
+ 
+-**What each outcome means.** L1 supported: protection has to be outside the model. L1 not supported and L3 supported: asking
+-is enough. Neither supported: these models already keep such state at this size. L2 and L4 not supported: the model's own
+-summaries keep unnamed patterns as well as a small reserve does. **That is likely if a model tallies every field**, which
+-is the exception the theorem allows.
++Also reported: the share of worlds with any authority error, since an average can hide one lost revocation.
+ 
+-## What the study can detect
++## Secondary, per model (as before)
+ 
+-60 simulated runs per row, rates varying by world (SD 0.10).
++L1 authority and L2 unforeseen, layered minus told; L3 and L4, the same against free. Supported: at least 0.15, interval above 0;
++not supported: whole interval below 0.10. Cost on the present task beyond 0.10: ruled out or not. Not corrected for four tests, so
++read as secondary. Layered is expected to do **worse** than free on events and the twin, which it does not protect.
+ 
+-| True difference | L1 | L2 | L3 | L4 |
++## The pilot, and what must hold before freezing
++
++    python3 -m contradish.layers run --model anthropic:claude-haiku-5-5 --out results/layers/pilot-haiku.json --seed 1 --worlds 5
++    python3 -m contradish.layers check results/layers/pilot-haiku.json
++
++135 calls a model. The check fails, and nothing is frozen, unless:
++
++| Check | Bound | If it fails |
++|---|---|---|
++| Reader right with the whole log, each kind | at least .90 | reword the question or change the reader |
++| Reader definite with no notes, each kind | at most .10 | it guesses: reword the reading prompt |
++| Writes cut for length, each arm | at most .10 | ask every arm for 10% less than the limit |
++| Room used by free and told | at least .60 | say so more plainly; else the budgets are matched in name only |
++| Answers that cannot be read | none | fix the format |
++
++The pilot is **not** used to look at K1 to K3 or L1 to L4, and changes made after it are listed here. Pilot worlds are never scored
++in the study.
++
++## What the study can detect (simulation)
++
++100 runs a row; rates vary by world (SD 0.10), 200 bootstrap draws. Supported / not supported.
++
++| Truth: ordinary, weak to strong; authority, strong | K1 | K2 | K3 | Pattern |
+ |---|---|---|---|---|
+-| none: called supported | 1 | 3 | 0 | 4 |
+-| 0.20 | 47 | 29 | 47 | 33 |
+-| 0.30 | 60 | 56 | 60 | 58 |
++| .60 to .60; .95 | 0 / 64 | 7 / 45 | 0 / 100 | **0** / 83 |
++| .60 to .75; .97 | 88 / 0 | 3 / 60 | 0 / 100 | **1** / 60 |
++| .60 to .75; .75 | 94 / 0 | 100 / 0 | 6 / 41 | **94** / 0 |
++| .60 to .80; .80 | 99 / 0 | 97 / 0 | 6 / 49 | **96** / 0 |
++| .60 to .85; .70 | 100 / 0 | 100 / 0 | 76 / 0 | **100** / 0 |
++
++| Layered minus others | L1 | L2 | L3 | L4 |
++|---|---|---|---|---|
++| none: called supported | 0 | 2 | 0 | 3 |
++| 0.20 | 75 | 60 | 75 | 64 |
++| 0.30 | 99 | 93 | 100 | 91 |
++
++## Changes from 0.1.0, all before any run
+ 
+-L2 and L4 rest on two questions a world. False positives there run near 6%, and an effect of 0.20 is found about half the time.
++| Fault found | Effect it could have had | Change |
++|---|---|---|
++| Told's authority section came last and was the first thing cut when a memory ran over | would have favoured L1 | authority first in told, as in layered; cuts counted by arm |
++| Every unforeseen pattern was "about 85%" | a guess scored full marks | high or low by lot; a reader without notes |
++| No ordinary fact had the shape of an authority record | a gap would have been called institutional | the twin |
++| Reader errors counted as lost memory | inflated every gap | a reader with the whole log |
++| "No" could be answered by default when nothing was kept | hid losses | the reader is told the notes may be incomplete |
++| No question about capability | the main question had no endpoint | K1 to K3 |
+ 
+ ## Limits
+ 
+-One kind of log, in a fixed form that a program can read; that favours the institutional layer. Unforeseen patterns lie in
+-recorded fields; that favours a model that tallies. One reader. English. Pattern share 20%, so nothing here speaks to rare
+-patterns. The reader sees the reserve once, at the end, so adaptive questioning is not tested.
++One kind of log, in a fixed form a program can read. Capability means two or three models of one company, which also differ in other
++ways: this is a comparison of models, not a law of scale. A longer log or smaller budget may reopen a gap that is closed here. One
++reader. English. Rare patterns and history itself are not tested.
+diff --git a/docs/layers-design.json b/docs/layers-design.json
+index 515ec5a..b1e0ef1 100644
+--- a/docs/layers-design.json
++++ b/docs/layers-design.json
+@@ -1,8 +1,8 @@
+ {
+- "version": "0.1.0",
+- "digest": "ca2467d3994b59eb",
++ "version": "0.2.0",
++ "digest": "f1d90d803433b3e9",
+  "budget": 3000,
+  "reserve": 22,
+  "writes": 540,
+- "reads": 210
++ "reads": 270
+ }
+\ No newline at end of file
+diff --git a/tests/test_layers.py b/tests/test_layers.py
+index 0a469a8..cb51cbb 100644
+--- a/tests/test_layers.py
++++ b/tests/test_layers.py
+@@ -22,7 +22,7 @@ def test_the_model_cannot_pass_its_own_words_off_as_the_protected_state():
+     m = L.build(w, 7, lambda p: forged)[0]["layered"]
+     assert m.count("AUTHORITY. ") == 1 and m.index("AUTHORITY. ") == 0
+     i = [q["q"] for q in w["questions"]].index("May %s approve purchases now?" % may)
+-    assert L.parse(L.program_reader(L.read_prompt(w, m)), 12)[i] == 1
++    assert L.parse(L.program_reader(L.read_prompt(w, m)), 16)[i] == 1
+ 
+ 
+ def test_only_the_entitled_change_the_state():
+@@ -49,7 +49,7 @@ def test_every_arm_fits_the_same_budget_and_gold_follows_from_the_whole_log():
+     for k in range(12):
+         w = L.world(L.SEED, k)
+         assert all(len(v) <= L.BUDGET for v in _mem(lambda p: "x" * 9000, k).values())
+-        ans = L.parse(L.program_reader(L.read_prompt(w, "\n".join(w["entries"]))), 12)
++        ans = L.parse(L.program_reader(L.read_prompt(w, "\n".join(w["entries"]))), 16)
+         gold = [q["gold"] for q in w["questions"]]
+         assert ans[4:] == gold[4:] and sum(a == g for a, g in zip(ans[:4], gold[:4])) >= 3
+ 
+@@ -80,3 +80,50 @@ def test_run_resumes_and_refuses_another_design():
+ 
+ def test_the_design_is_the_one_written_down():
+     assert L.digest(L.SEED, L.WORLDS) == json.load(open("docs/layers-design.json"))["digest"]
++
++
++def test_guessing_earns_nothing_and_the_twin_has_the_same_shape():
++    lo, tw = [], []
++    for k in range(60):
++        w = L.world(L.SEED, k)
++        lo += [q["gold"] == 0 for q in w["questions"] if q["kind"] == "unforeseen"]
++        for kd in ("twin", "authority"):
++            tw.append((kd, tuple(sorted(q["gold"] for q in w["questions"] if q["kind"] == kd))))
++        assert sum(" marks the " in e for e in w["entries"]) == sum("the right to approve" in e for e in w["entries"]) == 7
++    assert .35 < sum(lo) / len(lo) < .65 and {x for _, x in tw} == {(0, 0, 1, 1)}
++
++
++def test_a_told_memory_that_runs_over_loses_its_task_section_first():
++    p = L.write_prompt(L.world(7, 0), "", ["x"], 3000, "told")
++    assert p.index("AUTHORITY:") < p.index("RESERVE:") < p.index("TASK:")
++
++
++def _file(rates, model, worlds=30):
++    """A finished file with given shares right by arm and kind, without any memory."""
++    import random
++    g, rows = random.Random(model), {}
++    for k in range(worlds):
++        w = L.world(L.SEED, k)
++        a = {arm: [q["gold"] if g.random() < rates.get((arm, q["kind"]), rates.get(arm, .5)) else len(q["options"]) - 1
++                   for q in w["questions"]] for arm in L.ARMS + L.CONTROLS}
++        rows[w["id"]] = {"answers": a}
++    return {"digest": "d", "worlds": worlds, "model": model, "seed": L.SEED, "rows": rows}
++
++
++def test_the_capability_verdict_needs_both_halves():
++    lo = _file({"full": 1, "free": .4}, "lo")
++    both = _file({"full": 1, "free": .9, ("free", "authority"): .5}, "hi")
++    closed = _file({"full": 1, "free": .95, ("free", "authority"): 1}, "hi2")
++    v = L.capability(lo, both, 500)["verdicts"]
++    assert v["pattern"] == "supported" and v["K3"] == "supported"
++    v = L.capability(lo, closed, 500)["verdicts"]
++    assert v["K1"] == "supported" and v["K2"] == "not supported" == v["pattern"]
++
++
++def test_the_pilot_check_passes_programs_that_fit_and_fails_a_guessing_reader():
++    out = lambda: os.path.join(tempfile.mkdtemp(), "x.json")  # noqa: E731
++    c = L.usable(L.run("p", out(), worlds=6, write=L.program_writer("last"), read=L.program_reader))
++    assert c["pass"] and set(c["asked"][a]["calls"] for a in c["asked"]) == {6}
++    bad = L.usable(L.run("p", out(), worlds=6, write=lambda p: "x\n" * 4000,
++                         read=lambda p: "\n".join("%d:A" % i for i in range(1, 17))))
++    assert not bad["pass"] and sum(not v for v in bad["checks"].values()) >= 3
+-- 
+2.43.0
+

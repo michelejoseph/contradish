@@ -1,0 +1,379 @@
+{
+ "instances (unsat)": 36,
+ "rows": [
+  {
+   "n": 20,
+   "system_conflicts": 9,
+   "system_seconds": 0.0001,
+   "proof_lines": 9,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 7201,
+   "challenger_dpll_nodes_without_certificate": 104
+  },
+  {
+   "n": 20,
+   "system_conflicts": 16,
+   "system_seconds": 0.0001,
+   "proof_lines": 16,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 10286,
+   "challenger_dpll_nodes_without_certificate": 91
+  },
+  {
+   "n": 20,
+   "system_conflicts": 11,
+   "system_seconds": 0.0001,
+   "proof_lines": 11,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 8278,
+   "challenger_dpll_nodes_without_certificate": 89
+  },
+  {
+   "n": 20,
+   "system_conflicts": 8,
+   "system_seconds": 0.0001,
+   "proof_lines": 8,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 5656,
+   "challenger_dpll_nodes_without_certificate": 120
+  },
+  {
+   "n": 20,
+   "system_conflicts": 8,
+   "system_seconds": 0.0001,
+   "proof_lines": 8,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 7650,
+   "challenger_dpll_nodes_without_certificate": 108
+  },
+  {
+   "n": 20,
+   "system_conflicts": 8,
+   "system_seconds": 0.0001,
+   "proof_lines": 8,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 5588,
+   "challenger_dpll_nodes_without_certificate": 91
+  },
+  {
+   "n": 30,
+   "system_conflicts": 8,
+   "system_seconds": 0.0001,
+   "proof_lines": 8,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 8483,
+   "challenger_dpll_nodes_without_certificate": 104
+  },
+  {
+   "n": 30,
+   "system_conflicts": 8,
+   "system_seconds": 0.0001,
+   "proof_lines": 8,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 10645,
+   "challenger_dpll_nodes_without_certificate": 180
+  },
+  {
+   "n": 30,
+   "system_conflicts": 12,
+   "system_seconds": 0.0001,
+   "proof_lines": 12,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 14414,
+   "challenger_dpll_nodes_without_certificate": 311
+  },
+  {
+   "n": 30,
+   "system_conflicts": 17,
+   "system_seconds": 0.0001,
+   "proof_lines": 17,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 18721,
+   "challenger_dpll_nodes_without_certificate": 218
+  },
+  {
+   "n": 30,
+   "system_conflicts": 21,
+   "system_seconds": 0.0001,
+   "proof_lines": 21,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 26304,
+   "challenger_dpll_nodes_without_certificate": 266
+  },
+  {
+   "n": 30,
+   "system_conflicts": 14,
+   "system_seconds": 0.0001,
+   "proof_lines": 14,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 18557,
+   "challenger_dpll_nodes_without_certificate": 181
+  },
+  {
+   "n": 40,
+   "system_conflicts": 15,
+   "system_seconds": 0.0001,
+   "proof_lines": 15,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 32510,
+   "challenger_dpll_nodes_without_certificate": 723
+  },
+  {
+   "n": 40,
+   "system_conflicts": 22,
+   "system_seconds": 0.0001,
+   "proof_lines": 22,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 38892,
+   "challenger_dpll_nodes_without_certificate": 196
+  },
+  {
+   "n": 40,
+   "system_conflicts": 29,
+   "system_seconds": 0.0002,
+   "proof_lines": 29,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 54734,
+   "challenger_dpll_nodes_without_certificate": 468
+  },
+  {
+   "n": 40,
+   "system_conflicts": 31,
+   "system_seconds": 0.0001,
+   "proof_lines": 31,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 53151,
+   "challenger_dpll_nodes_without_certificate": 352
+  },
+  {
+   "n": 40,
+   "system_conflicts": 21,
+   "system_seconds": 0.0001,
+   "proof_lines": 21,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 39575,
+   "challenger_dpll_nodes_without_certificate": 420
+  },
+  {
+   "n": 40,
+   "system_conflicts": 13,
+   "system_seconds": 0.0001,
+   "proof_lines": 13,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 28873,
+   "challenger_dpll_nodes_without_certificate": 281
+  },
+  {
+   "n": 50,
+   "system_conflicts": 32,
+   "system_seconds": 0.0001,
+   "proof_lines": 32,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 75692,
+   "challenger_dpll_nodes_without_certificate": 557
+  },
+  {
+   "n": 50,
+   "system_conflicts": 26,
+   "system_seconds": 0.0001,
+   "proof_lines": 26,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 63827,
+   "challenger_dpll_nodes_without_certificate": 613
+  },
+  {
+   "n": 50,
+   "system_conflicts": 32,
+   "system_seconds": 0.0002,
+   "proof_lines": 32,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 72246,
+   "challenger_dpll_nodes_without_certificate": 388
+  },
+  {
+   "n": 50,
+   "system_conflicts": 25,
+   "system_seconds": 0.0001,
+   "proof_lines": 25,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 66779,
+   "challenger_dpll_nodes_without_certificate": 1211
+  },
+  {
+   "n": 50,
+   "system_conflicts": 37,
+   "system_seconds": 0.0002,
+   "proof_lines": 37,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 82144,
+   "challenger_dpll_nodes_without_certificate": 674
+  },
+  {
+   "n": 50,
+   "system_conflicts": 35,
+   "system_seconds": 0.0002,
+   "proof_lines": 35,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 94188,
+   "challenger_dpll_nodes_without_certificate": 1165
+  },
+  {
+   "n": 60,
+   "system_conflicts": 56,
+   "system_seconds": 0.0002,
+   "proof_lines": 56,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 165307,
+   "challenger_dpll_nodes_without_certificate": 1540
+  },
+  {
+   "n": 60,
+   "system_conflicts": 42,
+   "system_seconds": 0.0003,
+   "proof_lines": 42,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 122918,
+   "challenger_dpll_nodes_without_certificate": 2569
+  },
+  {
+   "n": 60,
+   "system_conflicts": 72,
+   "system_seconds": 0.0003,
+   "proof_lines": 72,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 233761,
+   "challenger_dpll_nodes_without_certificate": 911
+  },
+  {
+   "n": 60,
+   "system_conflicts": 47,
+   "system_seconds": 0.0002,
+   "proof_lines": 47,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 140568,
+   "challenger_dpll_nodes_without_certificate": 2662
+  },
+  {
+   "n": 60,
+   "system_conflicts": 38,
+   "system_seconds": 0.0002,
+   "proof_lines": 38,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 113148,
+   "challenger_dpll_nodes_without_certificate": 1964
+  },
+  {
+   "n": 60,
+   "system_conflicts": 42,
+   "system_seconds": 0.0002,
+   "proof_lines": 42,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 144314,
+   "challenger_dpll_nodes_without_certificate": 3703
+  },
+  {
+   "n": 70,
+   "system_conflicts": 46,
+   "system_seconds": 0.0002,
+   "proof_lines": 46,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 182993,
+   "challenger_dpll_nodes_without_certificate": 3080
+  },
+  {
+   "n": 70,
+   "system_conflicts": 50,
+   "system_seconds": 0.0002,
+   "proof_lines": 50,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 193131,
+   "challenger_dpll_nodes_without_certificate": 1809
+  },
+  {
+   "n": 70,
+   "system_conflicts": 102,
+   "system_seconds": 0.0005,
+   "proof_lines": 202,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 416696,
+   "challenger_dpll_nodes_without_certificate": 4985
+  },
+  {
+   "n": 70,
+   "system_conflicts": 91,
+   "system_seconds": 0.0005,
+   "proof_lines": 212,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 369506,
+   "challenger_dpll_nodes_without_certificate": 1557
+  },
+  {
+   "n": 70,
+   "system_conflicts": 78,
+   "system_seconds": 0.0003,
+   "proof_lines": 78,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 322705,
+   "challenger_dpll_nodes_without_certificate": 2740
+  },
+  {
+   "n": 70,
+   "system_conflicts": 54,
+   "system_seconds": 0.0002,
+   "proof_lines": 54,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 227410,
+   "challenger_dpll_nodes_without_certificate": 1414
+  }
+ ],
+ "summary": {
+  "20": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 9,
+   "challenger checking the certificate, steps (median)": 7650,
+   "challenger without certificate, DPLL nodes (median)": 104,
+   "challenger runs over 5M nodes": 0
+  },
+  "30": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 14,
+   "challenger checking the certificate, steps (median)": 18557,
+   "challenger without certificate, DPLL nodes (median)": 218,
+   "challenger runs over 5M nodes": 0
+  },
+  "40": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 22,
+   "challenger checking the certificate, steps (median)": 39575,
+   "challenger without certificate, DPLL nodes (median)": 420,
+   "challenger runs over 5M nodes": 0
+  },
+  "50": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 32,
+   "challenger checking the certificate, steps (median)": 75692,
+   "challenger without certificate, DPLL nodes (median)": 674,
+   "challenger runs over 5M nodes": 0
+  },
+  "60": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 47,
+   "challenger checking the certificate, steps (median)": 144314,
+   "challenger without certificate, DPLL nodes (median)": 2569,
+   "challenger runs over 5M nodes": 0
+  },
+  "70": {
+   "unsat instances": 6,
+   "certificates that check": 6,
+   "system conflicts (median)": 78,
+   "challenger checking the certificate, steps (median)": 322705,
+   "challenger without certificate, DPLL nodes (median)": 2740,
+   "challenger runs over 5M nodes": 0
+  }
+ }
+}

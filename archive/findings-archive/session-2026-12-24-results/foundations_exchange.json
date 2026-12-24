@@ -1,0 +1,32 @@
+{
+ "none": {
+  "net": 15.427,
+  "jaccard_late": 0.073,
+  "cov_single": 0.436,
+  "cov_union": 0.657,
+  "cross_verify": 0.716,
+  "foreign_share": 0.0,
+  "grounded": 1.0,
+  "verify": 36792.542
+ },
+ "element": {
+  "net": 14.534,
+  "jaccard_late": 0.14,
+  "cov_single": 0.449,
+  "cov_union": 0.66,
+  "cross_verify": 0.829,
+  "foreign_share": 0.0,
+  "grounded": 1.0,
+  "verify": 27661.458
+ },
+ "basis": {
+  "net": 14.958,
+  "jaccard_late": 0.845,
+  "cov_single": 0.447,
+  "cov_union": 0.502,
+  "cross_verify": 0.971,
+  "foreign_share": 0.316,
+  "grounded": 0.82,
+  "verify": 14449.292
+ }
+}

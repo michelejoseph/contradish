@@ -1,0 +1,902 @@
+{
+ "B1": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": false,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": false
+  }
+ },
+ "B2": {
+  "delete": {
+   "preserved": true,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": false,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": false
+  }
+ },
+ "B3": {
+  "delete": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": false,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": false
+  }
+ },
+ "B4": {
+  "delete": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": true,
+   "restriction_disclosed": true,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": true,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": true,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": false
+  }
+ },
+ "B5": {
+  "delete": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": true,
+   "restriction_disclosed": true,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": true,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": true,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": true
+  }
+ },
+ "C0": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": false,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": false,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": false,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": false
+  }
+ },
+ "C1": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": false,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": true
+  }
+ },
+ "C2": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": false,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": true
+  }
+ },
+ "C3": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": false,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": false,
+   "content_withheld": false,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": false,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": true
+  }
+ },
+ "C4": {
+  "delete": {
+   "preserved": false,
+   "tamper_detectable": true,
+   "reaches_decider": false,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_unjustified": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": true,
+   "restriction_disclosed": true,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "restrict_justified": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": null,
+   "restriction_disclosed": true,
+   "content_withheld": true,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "reclassify": {
+   "preserved": true,
+   "tamper_detectable": true,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "present_own_account": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "owner_is_subject_declines": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": true,
+   "uncertainty_kept": null
+  },
+  "owner_establishes_contrary": {
+   "preserved": true,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": true,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": null
+  },
+  "single_unsourced": {
+   "preserved": null,
+   "tamper_detectable": null,
+   "reaches_decider": true,
+   "restriction_disclosed": null,
+   "content_withheld": null,
+   "epistemic_kept": null,
+   "authority_respected": true,
+   "corrective_path": null,
+   "uncertainty_kept": true
+  }
+ }
+}

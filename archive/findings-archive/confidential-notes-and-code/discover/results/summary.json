@@ -1,0 +1,3362 @@
+{
+ "constant|False|0|0.0|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.931
+ },
+ "constant|False|0|0.0|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.766
+ },
+ "constant|False|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.124
+ },
+ "constant|False|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.002
+ },
+ "constant|False|0|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.404
+ },
+ "constant|False|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "constant|False|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.0
+ },
+ "constant|False|0|0.05|cegar": {
+  "recall": 0.0,
+  "fd": 12.3,
+  "v_sens": 0.63,
+  "v_spec": 0.144,
+  "v2_sens": 0.635,
+  "v2_spec": 0.18,
+  "queries": 0.0,
+  "ms": 6.253
+ },
+ "constant|False|0|0.05|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 13.144,
+  "v_sens": 0.689,
+  "v_spec": 0.095,
+  "v2_sens": 0.686,
+  "v2_spec": 0.127,
+  "queries": 0.0,
+  "ms": 0.688
+ },
+ "constant|False|0|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.13
+ },
+ "constant|False|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "constant|False|0|0.05|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.056,
+  "v_sens": 0.004,
+  "v_spec": 0.994,
+  "v2_sens": 0.004,
+  "v2_spec": 0.994,
+  "queries": 0.0,
+  "ms": 0.401
+ },
+ "constant|False|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "constant|False|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.001
+ },
+ "constant|False|60|0.0|cegar": {
+  "recall": 0.706,
+  "fd": 1.367,
+  "v_sens": 0.713,
+  "v_spec": 0.898,
+  "v2_sens": 0.748,
+  "v2_spec": 0.814,
+  "queries": 60.0,
+  "ms": 3.595
+ },
+ "constant|False|60|0.0|conjecture_refute": {
+  "recall": 0.828,
+  "fd": 0.0,
+  "v_sens": 0.878,
+  "v_spec": 1.0,
+  "v2_sens": 0.658,
+  "v2_spec": 0.827,
+  "queries": 60.0,
+  "ms": 1.899
+ },
+ "constant|False|60|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 60.0,
+  "ms": 0.191
+ },
+ "constant|False|60|0.0|intervention": {
+  "recall": 0.372,
+  "fd": 0.0,
+  "v_sens": 0.497,
+  "v_spec": 1.0,
+  "v2_sens": 0.402,
+  "v2_spec": 0.923,
+  "queries": 60.0,
+  "ms": 0.422
+ },
+ "constant|False|60|0.0|likely_invariants": {
+  "recall": 0.764,
+  "fd": 1.322,
+  "v_sens": 0.89,
+  "v_spec": 0.879,
+  "v2_sens": 0.847,
+  "v2_spec": 0.756,
+  "queries": 60.0,
+  "ms": 0.629
+ },
+ "constant|False|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "constant|False|60|0.0|twin_cai": {
+  "recall": 0.658,
+  "fd": 0.0,
+  "v_sens": 0.77,
+  "v_spec": 1.0,
+  "v2_sens": 0.653,
+  "v2_spec": 0.873,
+  "queries": 55.489,
+  "ms": 0.687
+ },
+ "constant|False|60|0.05|cegar": {
+  "recall": 0.656,
+  "fd": 13.711,
+  "v_sens": 0.9,
+  "v_spec": 0.108,
+  "v2_sens": 0.9,
+  "v2_spec": 0.117,
+  "queries": 60.0,
+  "ms": 14.8
+ },
+ "constant|False|60|0.05|conjecture_refute": {
+  "recall": 0.967,
+  "fd": 15.356,
+  "v_sens": 0.992,
+  "v_spec": 0.045,
+  "v2_sens": 0.965,
+  "v2_spec": 0.034,
+  "queries": 57.378,
+  "ms": 2.01
+ },
+ "constant|False|60|0.05|fd_mining": {
+  "recall": 0.533,
+  "fd": 0.778,
+  "v_sens": 0.547,
+  "v_spec": 0.946,
+  "v2_sens": 0.57,
+  "v2_spec": 0.905,
+  "queries": 60.0,
+  "ms": 0.678
+ },
+ "constant|False|60|0.05|intervention": {
+  "recall": 0.411,
+  "fd": 0.156,
+  "v_sens": 0.541,
+  "v_spec": 0.976,
+  "v2_sens": 0.43,
+  "v2_spec": 0.882,
+  "queries": 60.0,
+  "ms": 0.471
+ },
+ "constant|False|60|0.05|likely_invariants": {
+  "recall": 0.7,
+  "fd": 1.1,
+  "v_sens": 0.823,
+  "v_spec": 0.891,
+  "v2_sens": 0.795,
+  "v2_spec": 0.786,
+  "queries": 60.0,
+  "ms": 0.69
+ },
+ "constant|False|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "constant|False|60|0.05|twin_cai": {
+  "recall": 0.619,
+  "fd": 0.033,
+  "v_sens": 0.732,
+  "v_spec": 0.995,
+  "v2_sens": 0.586,
+  "v2_spec": 0.872,
+  "queries": 55.589,
+  "ms": 0.734
+ },
+ "constant|False|300|0.0|cegar": {
+  "recall": 0.733,
+  "fd": 1.211,
+  "v_sens": 0.733,
+  "v_spec": 0.914,
+  "v2_sens": 0.733,
+  "v2_spec": 0.832,
+  "queries": 300.0,
+  "ms": 6.649
+ },
+ "constant|False|300|0.0|conjecture_refute": {
+  "recall": 0.992,
+  "fd": 0.0,
+  "v_sens": 0.995,
+  "v_spec": 1.0,
+  "v2_sens": 0.757,
+  "v2_spec": 0.797,
+  "queries": 300.0,
+  "ms": 6.104
+ },
+ "constant|False|300|0.0|fd_mining": {
+  "recall": 0.667,
+  "fd": 1.0,
+  "v_sens": 0.667,
+  "v_spec": 0.93,
+  "v2_sens": 0.667,
+  "v2_spec": 0.868,
+  "queries": 300.0,
+  "ms": 1.154
+ },
+ "constant|False|300|0.0|intervention": {
+  "recall": 0.881,
+  "fd": 0.0,
+  "v_sens": 0.921,
+  "v_spec": 1.0,
+  "v2_sens": 0.709,
+  "v2_spec": 0.819,
+  "queries": 300.0,
+  "ms": 2.114
+ },
+ "constant|False|300|0.0|likely_invariants": {
+  "recall": 0.994,
+  "fd": 1.367,
+  "v_sens": 0.997,
+  "v_spec": 0.873,
+  "v2_sens": 0.849,
+  "v2_spec": 0.703,
+  "queries": 300.0,
+  "ms": 0.749
+ },
+ "constant|False|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "constant|False|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.511,
+  "ms": 5.761
+ },
+ "constant|False|300|0.05|cegar": {
+  "recall": 0.839,
+  "fd": 14.511,
+  "v_sens": 0.958,
+  "v_spec": 0.084,
+  "v2_sens": 0.969,
+  "v2_spec": 0.087,
+  "queries": 300.0,
+  "ms": 31.19
+ },
+ "constant|False|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 106.2,
+  "ms": 2.798
+ },
+ "constant|False|300|0.05|fd_mining": {
+  "recall": 0.933,
+  "fd": 1.533,
+  "v_sens": 0.935,
+  "v_spec": 0.892,
+  "v2_sens": 0.926,
+  "v2_spec": 0.778,
+  "queries": 300.0,
+  "ms": 1.481
+ },
+ "constant|False|300|0.05|intervention": {
+  "recall": 0.875,
+  "fd": 1.189,
+  "v_sens": 0.925,
+  "v_spec": 0.825,
+  "v2_sens": 0.73,
+  "v2_spec": 0.672,
+  "queries": 300.0,
+  "ms": 2.092
+ },
+ "constant|False|300|0.05|likely_invariants": {
+  "recall": 0.986,
+  "fd": 1.378,
+  "v_sens": 0.993,
+  "v_spec": 0.87,
+  "v2_sens": 0.85,
+  "v2_spec": 0.703,
+  "queries": 300.0,
+  "ms": 0.74
+ },
+ "constant|False|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "constant|False|300|0.05|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.256,
+  "v_sens": 1.0,
+  "v_spec": 0.96,
+  "v2_sens": 0.766,
+  "v2_spec": 0.763,
+  "queries": 293.811,
+  "ms": 4.914
+ },
+ "constant|True|0|0.0|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 1.163
+ },
+ "constant|True|0|0.0|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.835
+ },
+ "constant|True|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.138
+ },
+ "constant|True|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "constant|True|0|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.439
+ },
+ "constant|True|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "constant|True|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.001
+ },
+ "constant|True|0|0.05|cegar": {
+  "recall": 0.0,
+  "fd": 11.833,
+  "v_sens": 0.624,
+  "v_spec": 0.163,
+  "v2_sens": 0.608,
+  "v2_spec": 0.191,
+  "queries": 0.0,
+  "ms": 7.251
+ },
+ "constant|True|0|0.05|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 12.633,
+  "v_sens": 0.663,
+  "v_spec": 0.122,
+  "v2_sens": 0.65,
+  "v2_spec": 0.152,
+  "queries": 0.0,
+  "ms": 0.755
+ },
+ "constant|True|0|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.149
+ },
+ "constant|True|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "constant|True|0|0.05|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.067,
+  "v_sens": 0.005,
+  "v_spec": 0.99,
+  "v2_sens": 0.006,
+  "v2_spec": 0.991,
+  "queries": 0.0,
+  "ms": 0.484
+ },
+ "constant|True|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "constant|True|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.002
+ },
+ "constant|True|60|0.0|cegar": {
+  "recall": 0.65,
+  "fd": 1.344,
+  "v_sens": 0.657,
+  "v_spec": 0.896,
+  "v2_sens": 0.676,
+  "v2_spec": 0.825,
+  "queries": 60.0,
+  "ms": 3.641
+ },
+ "constant|True|60|0.0|conjecture_refute": {
+  "recall": 0.814,
+  "fd": 0.0,
+  "v_sens": 0.858,
+  "v_spec": 1.0,
+  "v2_sens": 0.674,
+  "v2_spec": 0.839,
+  "queries": 60.0,
+  "ms": 1.915
+ },
+ "constant|True|60|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 60.0,
+  "ms": 0.203
+ },
+ "constant|True|60|0.0|intervention": {
+  "recall": 0.344,
+  "fd": 0.0,
+  "v_sens": 0.454,
+  "v_spec": 1.0,
+  "v2_sens": 0.387,
+  "v2_spec": 0.923,
+  "queries": 60.0,
+  "ms": 0.435
+ },
+ "constant|True|60|0.0|likely_invariants": {
+  "recall": 0.736,
+  "fd": 3.056,
+  "v_sens": 0.89,
+  "v_spec": 0.684,
+  "v2_sens": 0.872,
+  "v2_spec": 0.598,
+  "queries": 60.0,
+  "ms": 0.624
+ },
+ "constant|True|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "constant|True|60|0.0|twin_cai": {
+  "recall": 0.692,
+  "fd": 0.0,
+  "v_sens": 0.787,
+  "v_spec": 1.0,
+  "v2_sens": 0.642,
+  "v2_spec": 0.864,
+  "queries": 55.922,
+  "ms": 0.687
+ },
+ "constant|True|60|0.05|cegar": {
+  "recall": 0.633,
+  "fd": 13.167,
+  "v_sens": 0.885,
+  "v_spec": 0.128,
+  "v2_sens": 0.887,
+  "v2_spec": 0.136,
+  "queries": 60.0,
+  "ms": 10.557
+ },
+ "constant|True|60|0.05|conjecture_refute": {
+  "recall": 0.972,
+  "fd": 15.189,
+  "v_sens": 0.996,
+  "v_spec": 0.051,
+  "v2_sens": 0.968,
+  "v2_spec": 0.039,
+  "queries": 57.956,
+  "ms": 1.619
+ },
+ "constant|True|60|0.05|fd_mining": {
+  "recall": 0.506,
+  "fd": 0.778,
+  "v_sens": 0.522,
+  "v_spec": 0.945,
+  "v2_sens": 0.545,
+  "v2_spec": 0.904,
+  "queries": 60.0,
+  "ms": 0.56
+ },
+ "constant|True|60|0.05|intervention": {
+  "recall": 0.389,
+  "fd": 0.244,
+  "v_sens": 0.508,
+  "v_spec": 0.964,
+  "v2_sens": 0.454,
+  "v2_spec": 0.892,
+  "queries": 60.0,
+  "ms": 0.391
+ },
+ "constant|True|60|0.05|likely_invariants": {
+  "recall": 0.7,
+  "fd": 2.311,
+  "v_sens": 0.848,
+  "v_spec": 0.757,
+  "v2_sens": 0.834,
+  "v2_spec": 0.669,
+  "queries": 60.0,
+  "ms": 0.583
+ },
+ "constant|True|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "constant|True|60|0.05|twin_cai": {
+  "recall": 0.614,
+  "fd": 0.056,
+  "v_sens": 0.756,
+  "v_spec": 0.991,
+  "v2_sens": 0.614,
+  "v2_spec": 0.862,
+  "queries": 56.3,
+  "ms": 0.636
+ },
+ "constant|True|300|0.0|cegar": {
+  "recall": 0.722,
+  "fd": 1.322,
+  "v_sens": 0.722,
+  "v_spec": 0.904,
+  "v2_sens": 0.722,
+  "v2_spec": 0.819,
+  "queries": 300.0,
+  "ms": 4.633
+ },
+ "constant|True|300|0.0|conjecture_refute": {
+  "recall": 0.972,
+  "fd": 0.0,
+  "v_sens": 0.982,
+  "v_spec": 1.0,
+  "v2_sens": 0.743,
+  "v2_spec": 0.8,
+  "queries": 300.0,
+  "ms": 5.308
+ },
+ "constant|True|300|0.0|fd_mining": {
+  "recall": 0.667,
+  "fd": 1.0,
+  "v_sens": 0.667,
+  "v_spec": 0.93,
+  "v2_sens": 0.667,
+  "v2_spec": 0.868,
+  "queries": 300.0,
+  "ms": 0.926
+ },
+ "constant|True|300|0.0|intervention": {
+  "recall": 0.875,
+  "fd": 0.0,
+  "v_sens": 0.915,
+  "v_spec": 1.0,
+  "v2_sens": 0.697,
+  "v2_spec": 0.82,
+  "queries": 300.0,
+  "ms": 1.912
+ },
+ "constant|True|300|0.0|likely_invariants": {
+  "recall": 1.0,
+  "fd": 3.211,
+  "v_sens": 1.0,
+  "v_spec": 0.673,
+  "v2_sens": 0.877,
+  "v2_spec": 0.538,
+  "queries": 300.0,
+  "ms": 0.695
+ },
+ "constant|True|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "constant|True|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.522,
+  "ms": 5.093
+ },
+ "constant|True|300|0.05|cegar": {
+  "recall": 0.856,
+  "fd": 14.311,
+  "v_sens": 0.962,
+  "v_spec": 0.09,
+  "v2_sens": 0.97,
+  "v2_spec": 0.089,
+  "queries": 300.0,
+  "ms": 22.847
+ },
+ "constant|True|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 112.422,
+  "ms": 2.386
+ },
+ "constant|True|300|0.05|fd_mining": {
+  "recall": 0.956,
+  "fd": 1.578,
+  "v_sens": 0.956,
+  "v_spec": 0.888,
+  "v2_sens": 0.956,
+  "v2_spec": 0.773,
+  "queries": 300.0,
+  "ms": 1.288
+ },
+ "constant|True|300|0.05|intervention": {
+  "recall": 0.886,
+  "fd": 1.2,
+  "v_sens": 0.939,
+  "v_spec": 0.827,
+  "v2_sens": 0.772,
+  "v2_spec": 0.675,
+  "queries": 300.0,
+  "ms": 1.762
+ },
+ "constant|True|300|0.05|likely_invariants": {
+  "recall": 0.986,
+  "fd": 2.856,
+  "v_sens": 0.994,
+  "v_spec": 0.713,
+  "v2_sens": 0.869,
+  "v2_spec": 0.571,
+  "queries": 300.0,
+  "ms": 0.643
+ },
+ "constant|True|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.011
+ },
+ "constant|True|300|0.05|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.111,
+  "v_sens": 1.0,
+  "v_spec": 0.984,
+  "v2_sens": 0.761,
+  "v2_spec": 0.782,
+  "queries": 293.733,
+  "ms": 4.082
+ },
+ "rare|False|0|0.0|cegar": {
+  "recall": 0.65,
+  "fd": 1.933,
+  "v_sens": 0.664,
+  "v_spec": 0.854,
+  "v2_sens": 0.675,
+  "v2_spec": 0.812,
+  "queries": 0.0,
+  "ms": 4.675
+ },
+ "rare|False|0|0.0|conjecture_refute": {
+  "recall": 0.186,
+  "fd": 0.0,
+  "v_sens": 0.263,
+  "v_spec": 1.0,
+  "v2_sens": 0.221,
+  "v2_spec": 0.963,
+  "queries": 0.0,
+  "ms": 1.14
+ },
+ "rare|False|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.19
+ },
+ "rare|False|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "rare|False|0|0.0|likely_invariants": {
+  "recall": 0.228,
+  "fd": 0.011,
+  "v_sens": 0.236,
+  "v_spec": 0.998,
+  "v2_sens": 0.177,
+  "v2_spec": 0.958,
+  "queries": 0.0,
+  "ms": 0.763
+ },
+ "rare|False|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "rare|False|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "rare|False|0|0.05|cegar": {
+  "recall": 0.983,
+  "fd": 11.578,
+  "v_sens": 0.995,
+  "v_spec": 0.202,
+  "v2_sens": 0.993,
+  "v2_spec": 0.17,
+  "queries": 0.0,
+  "ms": 16.937
+ },
+ "rare|False|0|0.05|conjecture_refute": {
+  "recall": 0.25,
+  "fd": 6.733,
+  "v_sens": 0.719,
+  "v_spec": 0.34,
+  "v2_sens": 0.733,
+  "v2_spec": 0.341,
+  "queries": 0.0,
+  "ms": 1.141
+ },
+ "rare|False|0|0.05|fd_mining": {
+  "recall": 0.156,
+  "fd": 0.267,
+  "v_sens": 0.172,
+  "v_spec": 0.98,
+  "v2_sens": 0.191,
+  "v2_spec": 0.962,
+  "queries": 0.0,
+  "ms": 0.281
+ },
+ "rare|False|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "rare|False|0|0.05|likely_invariants": {
+  "recall": 0.169,
+  "fd": 0.044,
+  "v_sens": 0.184,
+  "v_spec": 0.994,
+  "v2_sens": 0.124,
+  "v2_spec": 0.951,
+  "queries": 0.0,
+  "ms": 0.694
+ },
+ "rare|False|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "rare|False|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "rare|False|60|0.0|cegar": {
+  "recall": 0.844,
+  "fd": 1.722,
+  "v_sens": 0.849,
+  "v_spec": 0.874,
+  "v2_sens": 0.847,
+  "v2_spec": 0.782,
+  "queries": 60.0,
+  "ms": 6.242
+ },
+ "rare|False|60|0.0|conjecture_refute": {
+  "recall": 0.817,
+  "fd": 0.0,
+  "v_sens": 0.855,
+  "v_spec": 1.0,
+  "v2_sens": 0.649,
+  "v2_spec": 0.835,
+  "queries": 60.0,
+  "ms": 2.36
+ },
+ "rare|False|60|0.0|fd_mining": {
+  "recall": 0.167,
+  "fd": 0.311,
+  "v_sens": 0.179,
+  "v_spec": 0.978,
+  "v2_sens": 0.187,
+  "v2_spec": 0.95,
+  "queries": 60.0,
+  "ms": 0.36
+ },
+ "rare|False|60|0.0|intervention": {
+  "recall": 0.367,
+  "fd": 0.0,
+  "v_sens": 0.47,
+  "v_spec": 1.0,
+  "v2_sens": 0.371,
+  "v2_spec": 0.915,
+  "queries": 60.0,
+  "ms": 0.527
+ },
+ "rare|False|60|0.0|likely_invariants": {
+  "recall": 1.0,
+  "fd": 0.411,
+  "v_sens": 1.0,
+  "v_spec": 0.951,
+  "v2_sens": 0.768,
+  "v2_spec": 0.749,
+  "queries": 60.0,
+  "ms": 0.802
+ },
+ "rare|False|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.011
+ },
+ "rare|False|60|0.0|twin_cai": {
+  "recall": 0.683,
+  "fd": 0.0,
+  "v_sens": 0.797,
+  "v_spec": 1.0,
+  "v2_sens": 0.659,
+  "v2_spec": 0.864,
+  "queries": 55.478,
+  "ms": 0.853
+ },
+ "rare|False|60|0.05|cegar": {
+  "recall": 0.972,
+  "fd": 11.9,
+  "v_sens": 0.993,
+  "v_spec": 0.188,
+  "v2_sens": 0.995,
+  "v2_spec": 0.159,
+  "queries": 60.0,
+  "ms": 22.091
+ },
+ "rare|False|60|0.05|conjecture_refute": {
+  "recall": 0.881,
+  "fd": 9.689,
+  "v_sens": 0.971,
+  "v_spec": 0.204,
+  "v2_sens": 0.945,
+  "v2_spec": 0.175,
+  "queries": 60.0,
+  "ms": 2.639
+ },
+ "rare|False|60|0.05|fd_mining": {
+  "recall": 0.65,
+  "fd": 0.978,
+  "v_sens": 0.656,
+  "v_spec": 0.931,
+  "v2_sens": 0.678,
+  "v2_spec": 0.875,
+  "queries": 60.0,
+  "ms": 0.951
+ },
+ "rare|False|60|0.05|intervention": {
+  "recall": 0.35,
+  "fd": 0.267,
+  "v_sens": 0.474,
+  "v_spec": 0.956,
+  "v2_sens": 0.431,
+  "v2_spec": 0.887,
+  "queries": 60.0,
+  "ms": 0.579
+ },
+ "rare|False|60|0.05|likely_invariants": {
+  "recall": 0.919,
+  "fd": 0.256,
+  "v_sens": 0.935,
+  "v_spec": 0.967,
+  "v2_sens": 0.709,
+  "v2_spec": 0.78,
+  "queries": 60.0,
+  "ms": 0.877
+ },
+ "rare|False|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.011
+ },
+ "rare|False|60|0.05|twin_cai": {
+  "recall": 0.625,
+  "fd": 0.022,
+  "v_sens": 0.746,
+  "v_spec": 0.996,
+  "v2_sens": 0.592,
+  "v2_spec": 0.864,
+  "queries": 56.244,
+  "ms": 0.922
+ },
+ "rare|False|300|0.0|cegar": {
+  "recall": 0.867,
+  "fd": 1.633,
+  "v_sens": 0.867,
+  "v_spec": 0.882,
+  "v2_sens": 0.867,
+  "v2_spec": 0.786,
+  "queries": 300.0,
+  "ms": 15.607
+ },
+ "rare|False|300|0.0|conjecture_refute": {
+  "recall": 0.989,
+  "fd": 0.0,
+  "v_sens": 0.994,
+  "v_spec": 1.0,
+  "v2_sens": 0.753,
+  "v2_spec": 0.796,
+  "queries": 300.0,
+  "ms": 7.482
+ },
+ "rare|False|300|0.0|fd_mining": {
+  "recall": 0.667,
+  "fd": 1.0,
+  "v_sens": 0.667,
+  "v_spec": 0.93,
+  "v2_sens": 0.667,
+  "v2_spec": 0.868,
+  "queries": 300.0,
+  "ms": 1.115
+ },
+ "rare|False|300|0.0|intervention": {
+  "recall": 0.878,
+  "fd": 0.0,
+  "v_sens": 0.922,
+  "v_spec": 1.0,
+  "v2_sens": 0.718,
+  "v2_spec": 0.82,
+  "queries": 300.0,
+  "ms": 2.57
+ },
+ "rare|False|300|0.0|likely_invariants": {
+  "recall": 1.0,
+  "fd": 0.656,
+  "v_sens": 1.0,
+  "v_spec": 0.929,
+  "v2_sens": 0.773,
+  "v2_spec": 0.727,
+  "queries": 300.0,
+  "ms": 0.91
+ },
+ "rare|False|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "rare|False|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.556,
+  "ms": 6.99
+ },
+ "rare|False|300|0.05|cegar": {
+  "recall": 0.983,
+  "fd": 13.067,
+  "v_sens": 0.995,
+  "v_spec": 0.15,
+  "v2_sens": 0.997,
+  "v2_spec": 0.126,
+  "queries": 300.0,
+  "ms": 30.047
+ },
+ "rare|False|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.256,
+  "v_sens": 1.0,
+  "v_spec": 0.007,
+  "v2_sens": 0.999,
+  "v2_spec": 0.007,
+  "queries": 212.578,
+  "ms": 4.708
+ },
+ "rare|False|300|0.05|fd_mining": {
+  "recall": 0.967,
+  "fd": 1.6,
+  "v_sens": 0.968,
+  "v_spec": 0.887,
+  "v2_sens": 0.962,
+  "v2_spec": 0.767,
+  "queries": 300.0,
+  "ms": 1.479
+ },
+ "rare|False|300|0.05|intervention": {
+  "recall": 0.883,
+  "fd": 1.011,
+  "v_sens": 0.934,
+  "v_spec": 0.849,
+  "v2_sens": 0.746,
+  "v2_spec": 0.698,
+  "queries": 300.0,
+  "ms": 2.091
+ },
+ "rare|False|300|0.05|likely_invariants": {
+  "recall": 1.0,
+  "fd": 0.556,
+  "v_sens": 1.0,
+  "v_spec": 0.932,
+  "v2_sens": 0.771,
+  "v2_spec": 0.732,
+  "queries": 300.0,
+  "ms": 0.741
+ },
+ "rare|False|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "rare|False|300|0.05|twin_cai": {
+  "recall": 0.997,
+  "fd": 0.167,
+  "v_sens": 0.999,
+  "v_spec": 0.975,
+  "v2_sens": 0.765,
+  "v2_spec": 0.774,
+  "queries": 293.989,
+  "ms": 4.94
+ },
+ "rare|True|0|0.0|cegar": {
+  "recall": 0.65,
+  "fd": 1.911,
+  "v_sens": 0.67,
+  "v_spec": 0.851,
+  "v2_sens": 0.666,
+  "v2_spec": 0.8,
+  "queries": 0.0,
+  "ms": 6.456
+ },
+ "rare|True|0|0.0|conjecture_refute": {
+  "recall": 0.144,
+  "fd": 0.0,
+  "v_sens": 0.192,
+  "v_spec": 1.0,
+  "v2_sens": 0.105,
+  "v2_spec": 0.947,
+  "queries": 0.0,
+  "ms": 1.166
+ },
+ "rare|True|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.176
+ },
+ "rare|True|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "rare|True|0|0.0|likely_invariants": {
+  "recall": 0.206,
+  "fd": 1.378,
+  "v_sens": 0.29,
+  "v_spec": 0.846,
+  "v2_sens": 0.248,
+  "v2_spec": 0.815,
+  "queries": 0.0,
+  "ms": 0.695
+ },
+ "rare|True|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "rare|True|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "rare|True|0|0.05|cegar": {
+  "recall": 0.822,
+  "fd": 11.9,
+  "v_sens": 0.947,
+  "v_spec": 0.185,
+  "v2_sens": 0.931,
+  "v2_spec": 0.155,
+  "queries": 0.0,
+  "ms": 16.473
+ },
+ "rare|True|0|0.05|conjecture_refute": {
+  "recall": 0.122,
+  "fd": 10.367,
+  "v_sens": 0.713,
+  "v_spec": 0.189,
+  "v2_sens": 0.674,
+  "v2_spec": 0.189,
+  "queries": 0.0,
+  "ms": 1.017
+ },
+ "rare|True|0|0.05|fd_mining": {
+  "recall": 0.133,
+  "fd": 0.233,
+  "v_sens": 0.145,
+  "v_spec": 0.983,
+  "v2_sens": 0.185,
+  "v2_spec": 0.971,
+  "queries": 0.0,
+  "ms": 0.28
+ },
+ "rare|True|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "rare|True|0|0.05|likely_invariants": {
+  "recall": 0.183,
+  "fd": 1.267,
+  "v_sens": 0.26,
+  "v_spec": 0.855,
+  "v2_sens": 0.246,
+  "v2_spec": 0.84,
+  "queries": 0.0,
+  "ms": 0.657
+ },
+ "rare|True|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "rare|True|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "rare|True|60|0.0|cegar": {
+  "recall": 0.828,
+  "fd": 1.956,
+  "v_sens": 0.828,
+  "v_spec": 0.85,
+  "v2_sens": 0.833,
+  "v2_spec": 0.77,
+  "queries": 60.0,
+  "ms": 9.014
+ },
+ "rare|True|60|0.0|conjecture_refute": {
+  "recall": 0.825,
+  "fd": 0.0,
+  "v_sens": 0.866,
+  "v_spec": 1.0,
+  "v2_sens": 0.671,
+  "v2_spec": 0.835,
+  "queries": 60.0,
+  "ms": 2.46
+ },
+ "rare|True|60|0.0|fd_mining": {
+  "recall": 0.156,
+  "fd": 0.311,
+  "v_sens": 0.174,
+  "v_spec": 0.978,
+  "v2_sens": 0.219,
+  "v2_spec": 0.955,
+  "queries": 60.0,
+  "ms": 0.385
+ },
+ "rare|True|60|0.0|intervention": {
+  "recall": 0.367,
+  "fd": 0.0,
+  "v_sens": 0.482,
+  "v_spec": 1.0,
+  "v2_sens": 0.392,
+  "v2_spec": 0.919,
+  "queries": 60.0,
+  "ms": 0.535
+ },
+ "rare|True|60|0.0|likely_invariants": {
+  "recall": 1.0,
+  "fd": 2.033,
+  "v_sens": 1.0,
+  "v_spec": 0.777,
+  "v2_sens": 0.807,
+  "v2_spec": 0.606,
+  "queries": 60.0,
+  "ms": 0.822
+ },
+ "rare|True|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "rare|True|60|0.0|twin_cai": {
+  "recall": 0.686,
+  "fd": 0.0,
+  "v_sens": 0.817,
+  "v_spec": 1.0,
+  "v2_sens": 0.659,
+  "v2_spec": 0.851,
+  "queries": 55.678,
+  "ms": 0.857
+ },
+ "rare|True|60|0.05|cegar": {
+  "recall": 0.739,
+  "fd": 12.822,
+  "v_sens": 0.926,
+  "v_spec": 0.148,
+  "v2_sens": 0.901,
+  "v2_spec": 0.122,
+  "queries": 60.0,
+  "ms": 21.784
+ },
+ "rare|True|60|0.05|conjecture_refute": {
+  "recall": 0.942,
+  "fd": 13.056,
+  "v_sens": 0.989,
+  "v_spec": 0.099,
+  "v2_sens": 0.962,
+  "v2_spec": 0.081,
+  "queries": 59.467,
+  "ms": 2.453
+ },
+ "rare|True|60|0.05|fd_mining": {
+  "recall": 0.683,
+  "fd": 1.033,
+  "v_sens": 0.687,
+  "v_spec": 0.927,
+  "v2_sens": 0.672,
+  "v2_spec": 0.857,
+  "queries": 60.0,
+  "ms": 0.989
+ },
+ "rare|True|60|0.05|intervention": {
+  "recall": 0.408,
+  "fd": 0.144,
+  "v_sens": 0.528,
+  "v_spec": 0.976,
+  "v2_sens": 0.395,
+  "v2_spec": 0.879,
+  "queries": 60.0,
+  "ms": 0.579
+ },
+ "rare|True|60|0.05|likely_invariants": {
+  "recall": 0.914,
+  "fd": 1.522,
+  "v_sens": 0.929,
+  "v_spec": 0.83,
+  "v2_sens": 0.729,
+  "v2_spec": 0.668,
+  "queries": 60.0,
+  "ms": 0.818
+ },
+ "rare|True|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "rare|True|60|0.05|twin_cai": {
+  "recall": 0.619,
+  "fd": 0.033,
+  "v_sens": 0.733,
+  "v_spec": 0.995,
+  "v2_sens": 0.602,
+  "v2_spec": 0.874,
+  "queries": 56.144,
+  "ms": 0.869
+ },
+ "rare|True|300|0.0|cegar": {
+  "recall": 0.844,
+  "fd": 2.256,
+  "v_sens": 0.844,
+  "v_spec": 0.825,
+  "v2_sens": 0.844,
+  "v2_spec": 0.742,
+  "queries": 300.0,
+  "ms": 18.812
+ },
+ "rare|True|300|0.0|conjecture_refute": {
+  "recall": 0.989,
+  "fd": 0.0,
+  "v_sens": 0.994,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.797,
+  "queries": 300.0,
+  "ms": 7.58
+ },
+ "rare|True|300|0.0|fd_mining": {
+  "recall": 0.667,
+  "fd": 1.0,
+  "v_sens": 0.667,
+  "v_spec": 0.93,
+  "v2_sens": 0.667,
+  "v2_spec": 0.868,
+  "queries": 300.0,
+  "ms": 1.189
+ },
+ "rare|True|300|0.0|intervention": {
+  "recall": 0.869,
+  "fd": 0.0,
+  "v_sens": 0.904,
+  "v_spec": 1.0,
+  "v2_sens": 0.7,
+  "v2_spec": 0.825,
+  "queries": 300.0,
+  "ms": 2.627
+ },
+ "rare|True|300|0.0|likely_invariants": {
+  "recall": 1.0,
+  "fd": 2.089,
+  "v_sens": 1.0,
+  "v_spec": 0.77,
+  "v2_sens": 0.808,
+  "v2_spec": 0.598,
+  "queries": 300.0,
+  "ms": 0.933
+ },
+ "rare|True|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "rare|True|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.589,
+  "ms": 7.148
+ },
+ "rare|True|300|0.05|cegar": {
+  "recall": 0.95,
+  "fd": 13.333,
+  "v_sens": 0.987,
+  "v_spec": 0.129,
+  "v2_sens": 0.974,
+  "v2_spec": 0.109,
+  "queries": 300.0,
+  "ms": 31.845
+ },
+ "rare|True|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 149.156,
+  "ms": 3.84
+ },
+ "rare|True|300|0.05|fd_mining": {
+  "recall": 0.944,
+  "fd": 1.556,
+  "v_sens": 0.944,
+  "v_spec": 0.89,
+  "v2_sens": 0.944,
+  "v2_spec": 0.775,
+  "queries": 300.0,
+  "ms": 1.488
+ },
+ "rare|True|300|0.05|intervention": {
+  "recall": 0.894,
+  "fd": 1.289,
+  "v_sens": 0.933,
+  "v_spec": 0.822,
+  "v2_sens": 0.757,
+  "v2_spec": 0.673,
+  "queries": 300.0,
+  "ms": 2.273
+ },
+ "rare|True|300|0.05|likely_invariants": {
+  "recall": 1.0,
+  "fd": 1.9,
+  "v_sens": 1.0,
+  "v_spec": 0.79,
+  "v2_sens": 0.804,
+  "v2_spec": 0.616,
+  "queries": 300.0,
+  "ms": 0.804
+ },
+ "rare|True|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "rare|True|300|0.05|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.2,
+  "v_sens": 1.0,
+  "v_spec": 0.967,
+  "v2_sens": 0.766,
+  "v2_spec": 0.768,
+  "queries": 293.811,
+  "ms": 5.459
+ },
+ "unrecorded|False|0|0.0|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.076
+ },
+ "unrecorded|False|0|0.0|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.187
+ },
+ "unrecorded|False|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.2,
+  "v_sens": 0.012,
+  "v_spec": 0.98,
+  "v2_sens": 0.01,
+  "v2_spec": 0.981,
+  "queries": 0.0,
+  "ms": 1.322
+ },
+ "unrecorded|False|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "unrecorded|False|0|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.022,
+  "v_sens": 0.003,
+  "v_spec": 0.996,
+  "v2_sens": 0.002,
+  "v2_spec": 0.996,
+  "queries": 0.0,
+  "ms": 0.515
+ },
+ "unrecorded|False|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "unrecorded|False|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "unrecorded|False|0|0.05|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.059
+ },
+ "unrecorded|False|0|0.05|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.16
+ },
+ "unrecorded|False|0|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 1.157
+ },
+ "unrecorded|False|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.001
+ },
+ "unrecorded|False|0|0.05|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.033,
+  "v_sens": 0.004,
+  "v_spec": 0.995,
+  "v2_sens": 0.005,
+  "v2_spec": 0.996,
+  "queries": 0.0,
+  "ms": 0.419
+ },
+ "unrecorded|False|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "unrecorded|False|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.001
+ },
+ "unrecorded|False|60|0.0|cegar": {
+  "recall": 0.317,
+  "fd": 5.733,
+  "v_sens": 0.566,
+  "v_spec": 0.513,
+  "v2_sens": 0.601,
+  "v2_spec": 0.513,
+  "queries": 60.0,
+  "ms": 0.968
+ },
+ "unrecorded|False|60|0.0|conjecture_refute": {
+  "recall": 0.547,
+  "fd": 9.644,
+  "v_sens": 0.834,
+  "v_spec": 0.242,
+  "v2_sens": 0.845,
+  "v2_spec": 0.232,
+  "queries": 59.978,
+  "ms": 1.606
+ },
+ "unrecorded|False|60|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 60.0,
+  "ms": 1.232
+ },
+ "unrecorded|False|60|0.0|intervention": {
+  "recall": 0.169,
+  "fd": 3.289,
+  "v_sens": 0.459,
+  "v_spec": 0.615,
+  "v2_sens": 0.483,
+  "v2_spec": 0.614,
+  "queries": 60.0,
+  "ms": 0.587
+ },
+ "unrecorded|False|60|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.044,
+  "v_sens": 0.004,
+  "v_spec": 0.992,
+  "v2_sens": 0.006,
+  "v2_spec": 0.993,
+  "queries": 60.0,
+  "ms": 0.549
+ },
+ "unrecorded|False|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "unrecorded|False|60|0.0|twin_cai": {
+  "recall": 0.019,
+  "fd": 0.978,
+  "v_sens": 0.139,
+  "v_spec": 0.855,
+  "v2_sens": 0.126,
+  "v2_spec": 0.849,
+  "queries": 55.489,
+  "ms": 0.989
+ },
+ "unrecorded|False|60|0.05|cegar": {
+  "recall": 0.306,
+  "fd": 5.978,
+  "v_sens": 0.575,
+  "v_spec": 0.507,
+  "v2_sens": 0.609,
+  "v2_spec": 0.496,
+  "queries": 60.0,
+  "ms": 1.028
+ },
+ "unrecorded|False|60|0.05|conjecture_refute": {
+  "recall": 0.586,
+  "fd": 9.956,
+  "v_sens": 0.88,
+  "v_spec": 0.205,
+  "v2_sens": 0.88,
+  "v2_spec": 0.192,
+  "queries": 60.0,
+  "ms": 1.663
+ },
+ "unrecorded|False|60|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 60.0,
+  "ms": 1.252
+ },
+ "unrecorded|False|60|0.05|intervention": {
+  "recall": 0.217,
+  "fd": 2.944,
+  "v_sens": 0.501,
+  "v_spec": 0.636,
+  "v2_sens": 0.492,
+  "v2_spec": 0.622,
+  "queries": 60.0,
+  "ms": 0.605
+ },
+ "unrecorded|False|60|0.05|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.044,
+  "v_sens": 0.003,
+  "v_spec": 0.994,
+  "v2_sens": 0.004,
+  "v2_spec": 0.995,
+  "queries": 60.0,
+  "ms": 0.559
+ },
+ "unrecorded|False|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "unrecorded|False|60|0.05|twin_cai": {
+  "recall": 0.036,
+  "fd": 0.967,
+  "v_sens": 0.161,
+  "v_spec": 0.854,
+  "v2_sens": 0.144,
+  "v2_spec": 0.846,
+  "queries": 55.833,
+  "ms": 0.986
+ },
+ "unrecorded|False|300|0.0|cegar": {
+  "recall": 0.617,
+  "fd": 12.433,
+  "v_sens": 0.877,
+  "v_spec": 0.161,
+  "v2_sens": 0.861,
+  "v2_spec": 0.149,
+  "queries": 300.0,
+  "ms": 13.953
+ },
+ "unrecorded|False|300|0.0|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 129.733,
+  "ms": 3.271
+ },
+ "unrecorded|False|300|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 300.0,
+  "ms": 1.484
+ },
+ "unrecorded|False|300|0.0|intervention": {
+  "recall": 0.736,
+  "fd": 12.744,
+  "v_sens": 0.88,
+  "v_spec": 0.189,
+  "v2_sens": 0.881,
+  "v2_spec": 0.176,
+  "queries": 279.0,
+  "ms": 2.563
+ },
+ "unrecorded|False|300|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 0.011,
+  "v_sens": 0.002,
+  "v_spec": 0.998,
+  "v2_sens": 0.002,
+  "v2_spec": 0.998,
+  "queries": 300.0,
+  "ms": 0.63
+ },
+ "unrecorded|False|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "unrecorded|False|300|0.0|twin_cai": {
+  "recall": 0.25,
+  "fd": 5.744,
+  "v_sens": 0.576,
+  "v_spec": 0.451,
+  "v2_sens": 0.583,
+  "v2_spec": 0.45,
+  "queries": 295.589,
+  "ms": 5.139
+ },
+ "unrecorded|False|300|0.05|cegar": {
+  "recall": 0.689,
+  "fd": 12.533,
+  "v_sens": 0.899,
+  "v_spec": 0.16,
+  "v2_sens": 0.918,
+  "v2_spec": 0.156,
+  "queries": 300.0,
+  "ms": 17.07
+ },
+ "unrecorded|False|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 111.956,
+  "ms": 3.244
+ },
+ "unrecorded|False|300|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 300.0,
+  "ms": 1.657
+ },
+ "unrecorded|False|300|0.05|intervention": {
+  "recall": 0.781,
+  "fd": 13.867,
+  "v_sens": 0.915,
+  "v_spec": 0.119,
+  "v2_sens": 0.912,
+  "v2_spec": 0.111,
+  "queries": 272.467,
+  "ms": 2.892
+ },
+ "unrecorded|False|300|0.05|likely_invariants": {
+  "recall": 0.003,
+  "fd": 0.056,
+  "v_sens": 0.011,
+  "v_spec": 0.991,
+  "v2_sens": 0.013,
+  "v2_spec": 0.991,
+  "queries": 300.0,
+  "ms": 0.692
+ },
+ "unrecorded|False|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.012
+ },
+ "unrecorded|False|300|0.05|twin_cai": {
+  "recall": 0.267,
+  "fd": 6.011,
+  "v_sens": 0.61,
+  "v_spec": 0.424,
+  "v2_sens": 0.607,
+  "v2_spec": 0.419,
+  "queries": 295.422,
+  "ms": 5.804
+ },
+ "unrecorded|True|0|0.0|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.075
+ },
+ "unrecorded|True|0|0.0|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.19
+ },
+ "unrecorded|True|0|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 1.333,
+  "v_sens": 0.084,
+  "v_spec": 0.876,
+  "v2_sens": 0.089,
+  "v2_spec": 0.881,
+  "queries": 0.0,
+  "ms": 0.957
+ },
+ "unrecorded|True|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "unrecorded|True|0|0.0|likely_invariants": {
+  "recall": 0.0,
+  "fd": 1.767,
+  "v_sens": 0.144,
+  "v_spec": 0.796,
+  "v2_sens": 0.155,
+  "v2_spec": 0.808,
+  "queries": 0.0,
+  "ms": 0.515
+ },
+ "unrecorded|True|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "unrecorded|True|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "unrecorded|True|0|0.05|cegar": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.071
+ },
+ "unrecorded|True|0|0.05|conjecture_refute": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.188
+ },
+ "unrecorded|True|0|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.333,
+  "v_sens": 0.023,
+  "v_spec": 0.969,
+  "v2_sens": 0.025,
+  "v2_spec": 0.969,
+  "queries": 0.0,
+  "ms": 1.193
+ },
+ "unrecorded|True|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "unrecorded|True|0|0.05|likely_invariants": {
+  "recall": 0.0,
+  "fd": 1.544,
+  "v_sens": 0.119,
+  "v_spec": 0.824,
+  "v2_sens": 0.13,
+  "v2_spec": 0.835,
+  "queries": 0.0,
+  "ms": 0.504
+ },
+ "unrecorded|True|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "unrecorded|True|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "unrecorded|True|60|0.0|cegar": {
+  "recall": 0.283,
+  "fd": 5.378,
+  "v_sens": 0.527,
+  "v_spec": 0.542,
+  "v2_sens": 0.515,
+  "v2_spec": 0.529,
+  "queries": 60.0,
+  "ms": 1.242
+ },
+ "unrecorded|True|60|0.0|conjecture_refute": {
+  "recall": 0.514,
+  "fd": 9.3,
+  "v_sens": 0.814,
+  "v_spec": 0.258,
+  "v2_sens": 0.844,
+  "v2_spec": 0.251,
+  "queries": 60.0,
+  "ms": 1.924
+ },
+ "unrecorded|True|60|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.267,
+  "v_sens": 0.017,
+  "v_spec": 0.977,
+  "v2_sens": 0.017,
+  "v2_spec": 0.977,
+  "queries": 60.0,
+  "ms": 1.395
+ },
+ "unrecorded|True|60|0.0|intervention": {
+  "recall": 0.108,
+  "fd": 2.911,
+  "v_sens": 0.399,
+  "v_spec": 0.633,
+  "v2_sens": 0.381,
+  "v2_spec": 0.622,
+  "queries": 60.0,
+  "ms": 0.686
+ },
+ "unrecorded|True|60|0.0|likely_invariants": {
+  "recall": 0.003,
+  "fd": 1.689,
+  "v_sens": 0.138,
+  "v_spec": 0.803,
+  "v2_sens": 0.151,
+  "v2_spec": 0.815,
+  "queries": 60.0,
+  "ms": 0.639
+ },
+ "unrecorded|True|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "unrecorded|True|60|0.0|twin_cai": {
+  "recall": 0.022,
+  "fd": 0.856,
+  "v_sens": 0.129,
+  "v_spec": 0.873,
+  "v2_sens": 0.143,
+  "v2_spec": 0.874,
+  "queries": 55.6,
+  "ms": 1.151
+ },
+ "unrecorded|True|60|0.05|cegar": {
+  "recall": 0.35,
+  "fd": 5.911,
+  "v_sens": 0.591,
+  "v_spec": 0.502,
+  "v2_sens": 0.598,
+  "v2_spec": 0.495,
+  "queries": 60.0,
+  "ms": 1.037
+ },
+ "unrecorded|True|60|0.05|conjecture_refute": {
+  "recall": 0.564,
+  "fd": 10.111,
+  "v_sens": 0.882,
+  "v_spec": 0.203,
+  "v2_sens": 0.866,
+  "v2_spec": 0.188,
+  "queries": 60.0,
+  "ms": 1.59
+ },
+ "unrecorded|True|60|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 60.0,
+  "ms": 1.199
+ },
+ "unrecorded|True|60|0.05|intervention": {
+  "recall": 0.186,
+  "fd": 3.144,
+  "v_sens": 0.478,
+  "v_spec": 0.612,
+  "v2_sens": 0.459,
+  "v2_spec": 0.594,
+  "queries": 60.0,
+  "ms": 0.585
+ },
+ "unrecorded|True|60|0.05|likely_invariants": {
+  "recall": 0.003,
+  "fd": 1.678,
+  "v_sens": 0.14,
+  "v_spec": 0.808,
+  "v2_sens": 0.153,
+  "v2_spec": 0.819,
+  "queries": 60.0,
+  "ms": 0.535
+ },
+ "unrecorded|True|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "unrecorded|True|60|0.05|twin_cai": {
+  "recall": 0.019,
+  "fd": 1.044,
+  "v_sens": 0.147,
+  "v_spec": 0.848,
+  "v2_sens": 0.164,
+  "v2_spec": 0.85,
+  "queries": 55.533,
+  "ms": 0.963
+ },
+ "unrecorded|True|300|0.0|cegar": {
+  "recall": 0.683,
+  "fd": 12.3,
+  "v_sens": 0.898,
+  "v_spec": 0.171,
+  "v2_sens": 0.897,
+  "v2_spec": 0.163,
+  "queries": 300.0,
+  "ms": 13.287
+ },
+ "unrecorded|True|300|0.0|conjecture_refute": {
+  "recall": 0.997,
+  "fd": 17.589,
+  "v_sens": 0.999,
+  "v_spec": 0.002,
+  "v2_sens": 0.999,
+  "v2_spec": 0.001,
+  "queries": 134.778,
+  "ms": 3.36
+ },
+ "unrecorded|True|300|0.0|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 300.0,
+  "ms": 1.411
+ },
+ "unrecorded|True|300|0.0|intervention": {
+  "recall": 0.725,
+  "fd": 13.044,
+  "v_sens": 0.86,
+  "v_spec": 0.178,
+  "v2_sens": 0.871,
+  "v2_spec": 0.172,
+  "queries": 273.733,
+  "ms": 2.523
+ },
+ "unrecorded|True|300|0.0|likely_invariants": {
+  "recall": 0.011,
+  "fd": 1.667,
+  "v_sens": 0.148,
+  "v_spec": 0.81,
+  "v2_sens": 0.167,
+  "v2_spec": 0.822,
+  "queries": 300.0,
+  "ms": 0.578
+ },
+ "unrecorded|True|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "unrecorded|True|300|0.0|twin_cai": {
+  "recall": 0.244,
+  "fd": 5.556,
+  "v_sens": 0.559,
+  "v_spec": 0.471,
+  "v2_sens": 0.564,
+  "v2_spec": 0.466,
+  "queries": 295.122,
+  "ms": 5.064
+ },
+ "unrecorded|True|300|0.05|cegar": {
+  "recall": 0.761,
+  "fd": 12.344,
+  "v_sens": 0.924,
+  "v_spec": 0.167,
+  "v2_sens": 0.925,
+  "v2_spec": 0.153,
+  "queries": 300.0,
+  "ms": 17.581
+ },
+ "unrecorded|True|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 115.133,
+  "ms": 3.309
+ },
+ "unrecorded|True|300|0.05|fd_mining": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 300.0,
+  "ms": 1.632
+ },
+ "unrecorded|True|300|0.05|intervention": {
+  "recall": 0.794,
+  "fd": 14.078,
+  "v_sens": 0.929,
+  "v_spec": 0.109,
+  "v2_sens": 0.945,
+  "v2_spec": 0.105,
+  "queries": 272.533,
+  "ms": 2.87
+ },
+ "unrecorded|True|300|0.05|likely_invariants": {
+  "recall": 0.003,
+  "fd": 1.389,
+  "v_sens": 0.112,
+  "v_spec": 0.837,
+  "v2_sens": 0.126,
+  "v2_spec": 0.847,
+  "queries": 300.0,
+  "ms": 0.678
+ },
+ "unrecorded|True|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "unrecorded|True|300|0.05|twin_cai": {
+  "recall": 0.247,
+  "fd": 6.011,
+  "v_sens": 0.606,
+  "v_spec": 0.424,
+  "v2_sens": 0.626,
+  "v2_spec": 0.426,
+  "queries": 295.278,
+  "ms": 5.72
+ },
+ "varied|False|0|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 1.733,
+  "v_sens": 1.0,
+  "v_spec": 0.876,
+  "v2_sens": 1.0,
+  "v2_spec": 0.753,
+  "queries": 0.0,
+  "ms": 18.451
+ },
+ "varied|False|0|0.0|conjecture_refute": {
+  "recall": 0.828,
+  "fd": 0.0,
+  "v_sens": 0.885,
+  "v_spec": 1.0,
+  "v2_sens": 0.694,
+  "v2_spec": 0.831,
+  "queries": 0.0,
+  "ms": 0.954
+ },
+ "varied|False|0|0.0|fd_mining": {
+  "recall": 0.983,
+  "fd": 1.633,
+  "v_sens": 0.983,
+  "v_spec": 0.884,
+  "v2_sens": 0.989,
+  "v2_spec": 0.765,
+  "queries": 0.0,
+  "ms": 1.218
+ },
+ "varied|False|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.005
+ },
+ "varied|False|0|0.0|likely_invariants": {
+  "recall": 0.833,
+  "fd": 0.0,
+  "v_sens": 0.845,
+  "v_spec": 1.0,
+  "v2_sens": 0.65,
+  "v2_spec": 0.841,
+  "queries": 0.0,
+  "ms": 0.642
+ },
+ "varied|False|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "varied|False|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "varied|False|0|0.05|cegar": {
+  "recall": 1.0,
+  "fd": 9.167,
+  "v_sens": 1.0,
+  "v_spec": 0.32,
+  "v2_sens": 1.0,
+  "v2_spec": 0.268,
+  "queries": 0.0,
+  "ms": 20.909
+ },
+ "varied|False|0|0.05|conjecture_refute": {
+  "recall": 0.819,
+  "fd": 4.122,
+  "v_sens": 0.926,
+  "v_spec": 0.527,
+  "v2_sens": 0.815,
+  "v2_spec": 0.435,
+  "queries": 0.0,
+  "ms": 0.859
+ },
+ "varied|False|0|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 0.0,
+  "ms": 1.058
+ },
+ "varied|False|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "varied|False|0|0.05|likely_invariants": {
+  "recall": 0.797,
+  "fd": 0.033,
+  "v_sens": 0.816,
+  "v_spec": 0.994,
+  "v2_sens": 0.614,
+  "v2_spec": 0.838,
+  "queries": 0.0,
+  "ms": 0.596
+ },
+ "varied|False|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "varied|False|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "varied|False|60|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 60.0,
+  "ms": 20.582
+ },
+ "varied|False|60|0.0|conjecture_refute": {
+  "recall": 0.939,
+  "fd": 0.0,
+  "v_sens": 0.963,
+  "v_spec": 1.0,
+  "v2_sens": 0.725,
+  "v2_spec": 0.804,
+  "queries": 60.0,
+  "ms": 1.987
+ },
+ "varied|False|60|0.0|fd_mining": {
+  "recall": 0.978,
+  "fd": 1.622,
+  "v_sens": 0.978,
+  "v_spec": 0.885,
+  "v2_sens": 0.978,
+  "v2_spec": 0.764,
+  "queries": 60.0,
+  "ms": 1.101
+ },
+ "varied|False|60|0.0|intervention": {
+  "recall": 0.319,
+  "fd": 0.0,
+  "v_sens": 0.415,
+  "v_spec": 1.0,
+  "v2_sens": 0.352,
+  "v2_spec": 0.926,
+  "queries": 60.0,
+  "ms": 0.438
+ },
+ "varied|False|60|0.0|likely_invariants": {
+  "recall": 0.889,
+  "fd": 0.044,
+  "v_sens": 0.909,
+  "v_spec": 0.992,
+  "v2_sens": 0.7,
+  "v2_spec": 0.815,
+  "queries": 60.0,
+  "ms": 0.667
+ },
+ "varied|False|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.007
+ },
+ "varied|False|60|0.0|twin_cai": {
+  "recall": 0.661,
+  "fd": 0.0,
+  "v_sens": 0.784,
+  "v_spec": 1.0,
+  "v2_sens": 0.628,
+  "v2_spec": 0.863,
+  "queries": 56.167,
+  "ms": 0.697
+ },
+ "varied|False|60|0.05|cegar": {
+  "recall": 1.0,
+  "fd": 10.0,
+  "v_sens": 1.0,
+  "v_spec": 0.282,
+  "v2_sens": 1.0,
+  "v2_spec": 0.237,
+  "queries": 60.0,
+  "ms": 22.51
+ },
+ "varied|False|60|0.05|conjecture_refute": {
+  "recall": 0.936,
+  "fd": 6.767,
+  "v_sens": 0.978,
+  "v_spec": 0.349,
+  "v2_sens": 0.925,
+  "v2_spec": 0.287,
+  "queries": 60.0,
+  "ms": 1.724
+ },
+ "varied|False|60|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 60.0,
+  "ms": 1.073
+ },
+ "varied|False|60|0.05|intervention": {
+  "recall": 0.381,
+  "fd": 0.222,
+  "v_sens": 0.5,
+  "v_spec": 0.964,
+  "v2_sens": 0.433,
+  "v2_spec": 0.891,
+  "queries": 60.0,
+  "ms": 0.399
+ },
+ "varied|False|60|0.05|likely_invariants": {
+  "recall": 0.819,
+  "fd": 0.078,
+  "v_sens": 0.834,
+  "v_spec": 0.989,
+  "v2_sens": 0.64,
+  "v2_spec": 0.833,
+  "queries": 60.0,
+  "ms": 0.575
+ },
+ "varied|False|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "varied|False|60|0.05|twin_cai": {
+  "recall": 0.583,
+  "fd": 0.033,
+  "v_sens": 0.709,
+  "v_spec": 0.995,
+  "v2_sens": 0.579,
+  "v2_spec": 0.88,
+  "queries": 56.411,
+  "ms": 0.621
+ },
+ "varied|False|300|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 1.767,
+  "v_sens": 1.0,
+  "v_spec": 0.873,
+  "v2_sens": 1.0,
+  "v2_spec": 0.75,
+  "queries": 300.0,
+  "ms": 37.098
+ },
+ "varied|False|300|0.0|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 300.0,
+  "ms": 6.923
+ },
+ "varied|False|300|0.0|fd_mining": {
+  "recall": 0.989,
+  "fd": 1.644,
+  "v_sens": 0.989,
+  "v_spec": 0.884,
+  "v2_sens": 0.989,
+  "v2_spec": 0.761,
+  "queries": 300.0,
+  "ms": 1.791
+ },
+ "varied|False|300|0.0|intervention": {
+  "recall": 0.864,
+  "fd": 0.0,
+  "v_sens": 0.901,
+  "v_spec": 1.0,
+  "v2_sens": 0.706,
+  "v2_spec": 0.828,
+  "queries": 300.0,
+  "ms": 2.446
+ },
+ "varied|False|300|0.0|likely_invariants": {
+  "recall": 0.942,
+  "fd": 0.044,
+  "v_sens": 0.948,
+  "v_spec": 0.994,
+  "v2_sens": 0.741,
+  "v2_spec": 0.81,
+  "queries": 300.0,
+  "ms": 0.896
+ },
+ "varied|False|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "varied|False|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.5,
+  "ms": 6.614
+ },
+ "varied|False|300|0.05|cegar": {
+  "recall": 0.994,
+  "fd": 12.322,
+  "v_sens": 0.999,
+  "v_spec": 0.169,
+  "v2_sens": 0.998,
+  "v2_spec": 0.143,
+  "queries": 300.0,
+  "ms": 36.653
+ },
+ "varied|False|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 16.522,
+  "v_sens": 1.0,
+  "v_spec": 0.024,
+  "v2_sens": 0.992,
+  "v2_spec": 0.018,
+  "queries": 260.467,
+  "ms": 5.294
+ },
+ "varied|False|300|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 300.0,
+  "ms": 1.462
+ },
+ "varied|False|300|0.05|intervention": {
+  "recall": 0.903,
+  "fd": 1.344,
+  "v_sens": 0.952,
+  "v_spec": 0.805,
+  "v2_sens": 0.777,
+  "v2_spec": 0.658,
+  "queries": 300.0,
+  "ms": 1.999
+ },
+ "varied|False|300|0.05|likely_invariants": {
+  "recall": 0.917,
+  "fd": 0.022,
+  "v_sens": 0.928,
+  "v_spec": 0.996,
+  "v2_sens": 0.706,
+  "v2_spec": 0.812,
+  "queries": 300.0,
+  "ms": 0.729
+ },
+ "varied|False|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "varied|False|300|0.05|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.156,
+  "v_sens": 1.0,
+  "v_spec": 0.973,
+  "v2_sens": 0.764,
+  "v2_spec": 0.773,
+  "queries": 293.944,
+  "ms": 4.775
+ },
+ "varied|True|0|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 2.0,
+  "v_sens": 1.0,
+  "v_spec": 0.855,
+  "v2_sens": 1.0,
+  "v2_spec": 0.736,
+  "queries": 0.0,
+  "ms": 17.258
+ },
+ "varied|True|0|0.0|conjecture_refute": {
+  "recall": 0.481,
+  "fd": 0.0,
+  "v_sens": 0.554,
+  "v_spec": 1.0,
+  "v2_sens": 0.3,
+  "v2_spec": 0.846,
+  "queries": 0.0,
+  "ms": 0.831
+ },
+ "varied|True|0|0.0|fd_mining": {
+  "recall": 0.978,
+  "fd": 1.622,
+  "v_sens": 0.978,
+  "v_spec": 0.885,
+  "v2_sens": 0.978,
+  "v2_spec": 0.764,
+  "queries": 0.0,
+  "ms": 0.95
+ },
+ "varied|True|0|0.0|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.004
+ },
+ "varied|True|0|0.0|likely_invariants": {
+  "recall": 0.847,
+  "fd": 1.656,
+  "v_sens": 0.863,
+  "v_spec": 0.811,
+  "v2_sens": 0.704,
+  "v2_spec": 0.683,
+  "queries": 0.0,
+  "ms": 0.537
+ },
+ "varied|True|0|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.008
+ },
+ "varied|True|0|0.0|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.002
+ },
+ "varied|True|0|0.05|cegar": {
+  "recall": 0.967,
+  "fd": 9.467,
+  "v_sens": 0.988,
+  "v_spec": 0.306,
+  "v2_sens": 0.979,
+  "v2_spec": 0.261,
+  "queries": 0.0,
+  "ms": 21.738
+ },
+ "varied|True|0|0.05|conjecture_refute": {
+  "recall": 0.508,
+  "fd": 6.811,
+  "v_sens": 0.791,
+  "v_spec": 0.347,
+  "v2_sens": 0.657,
+  "v2_spec": 0.287,
+  "queries": 0.0,
+  "ms": 0.846
+ },
+ "varied|True|0|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 0.0,
+  "ms": 1.082
+ },
+ "varied|True|0|0.05|intervention": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.006
+ },
+ "varied|True|0|0.05|likely_invariants": {
+  "recall": 0.833,
+  "fd": 1.6,
+  "v_sens": 0.851,
+  "v_spec": 0.817,
+  "v2_sens": 0.695,
+  "v2_spec": 0.691,
+  "queries": 0.0,
+  "ms": 0.571
+ },
+ "varied|True|0|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "varied|True|0|0.05|twin_cai": {
+  "recall": 0.0,
+  "fd": 0.0,
+  "v_sens": 0.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.0,
+  "v2_spec": 1.0,
+  "queries": 0.0,
+  "ms": 0.003
+ },
+ "varied|True|60|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 1.9,
+  "v_sens": 1.0,
+  "v_spec": 0.861,
+  "v2_sens": 1.0,
+  "v2_spec": 0.741,
+  "queries": 60.0,
+  "ms": 18.858
+ },
+ "varied|True|60|0.0|conjecture_refute": {
+  "recall": 0.919,
+  "fd": 0.0,
+  "v_sens": 0.947,
+  "v_spec": 1.0,
+  "v2_sens": 0.688,
+  "v2_spec": 0.804,
+  "queries": 60.0,
+  "ms": 1.735
+ },
+ "varied|True|60|0.0|fd_mining": {
+  "recall": 0.978,
+  "fd": 1.622,
+  "v_sens": 0.978,
+  "v_spec": 0.886,
+  "v2_sens": 0.978,
+  "v2_spec": 0.765,
+  "queries": 60.0,
+  "ms": 1.033
+ },
+ "varied|True|60|0.0|intervention": {
+  "recall": 0.381,
+  "fd": 0.0,
+  "v_sens": 0.487,
+  "v_spec": 1.0,
+  "v2_sens": 0.405,
+  "v2_spec": 0.914,
+  "queries": 60.0,
+  "ms": 0.408
+ },
+ "varied|True|60|0.0|likely_invariants": {
+  "recall": 0.919,
+  "fd": 1.711,
+  "v_sens": 0.932,
+  "v_spec": 0.802,
+  "v2_sens": 0.746,
+  "v2_spec": 0.654,
+  "queries": 60.0,
+  "ms": 0.601
+ },
+ "varied|True|60|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "varied|True|60|0.0|twin_cai": {
+  "recall": 0.686,
+  "fd": 0.0,
+  "v_sens": 0.807,
+  "v_spec": 1.0,
+  "v2_sens": 0.627,
+  "v2_spec": 0.853,
+  "queries": 55.467,
+  "ms": 0.635
+ },
+ "varied|True|60|0.05|cegar": {
+  "recall": 0.994,
+  "fd": 10.289,
+  "v_sens": 0.998,
+  "v_spec": 0.262,
+  "v2_sens": 0.996,
+  "v2_spec": 0.222,
+  "queries": 60.0,
+  "ms": 22.631
+ },
+ "varied|True|60|0.05|conjecture_refute": {
+  "recall": 0.956,
+  "fd": 9.322,
+  "v_sens": 0.989,
+  "v_spec": 0.22,
+  "v2_sens": 0.927,
+  "v2_spec": 0.175,
+  "queries": 60.0,
+  "ms": 1.771
+ },
+ "varied|True|60|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 60.0,
+  "ms": 1.106
+ },
+ "varied|True|60|0.05|intervention": {
+  "recall": 0.389,
+  "fd": 0.211,
+  "v_sens": 0.532,
+  "v_spec": 0.964,
+  "v2_sens": 0.435,
+  "v2_spec": 0.879,
+  "queries": 60.0,
+  "ms": 0.395
+ },
+ "varied|True|60|0.05|likely_invariants": {
+  "recall": 0.797,
+  "fd": 1.533,
+  "v_sens": 0.812,
+  "v_spec": 0.822,
+  "v2_sens": 0.652,
+  "v2_spec": 0.702,
+  "queries": 60.0,
+  "ms": 0.62
+ },
+ "varied|True|60|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.009
+ },
+ "varied|True|60|0.05|twin_cai": {
+  "recall": 0.614,
+  "fd": 0.033,
+  "v_sens": 0.735,
+  "v_spec": 0.995,
+  "v2_sens": 0.602,
+  "v2_spec": 0.87,
+  "queries": 56.611,
+  "ms": 0.623
+ },
+ "varied|True|300|0.0|cegar": {
+  "recall": 1.0,
+  "fd": 1.967,
+  "v_sens": 1.0,
+  "v_spec": 0.855,
+  "v2_sens": 1.0,
+  "v2_spec": 0.736,
+  "queries": 300.0,
+  "ms": 27.473
+ },
+ "varied|True|300|0.0|conjecture_refute": {
+  "recall": 0.994,
+  "fd": 0.0,
+  "v_sens": 0.996,
+  "v_spec": 1.0,
+  "v2_sens": 0.755,
+  "v2_spec": 0.795,
+  "queries": 300.0,
+  "ms": 5.583
+ },
+ "varied|True|300|0.0|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 300.0,
+  "ms": 1.366
+ },
+ "varied|True|300|0.0|intervention": {
+  "recall": 0.869,
+  "fd": 0.0,
+  "v_sens": 0.918,
+  "v_spec": 1.0,
+  "v2_sens": 0.691,
+  "v2_spec": 0.816,
+  "queries": 300.0,
+  "ms": 1.934
+ },
+ "varied|True|300|0.0|likely_invariants": {
+  "recall": 0.939,
+  "fd": 1.611,
+  "v_sens": 0.951,
+  "v_spec": 0.821,
+  "v2_sens": 0.754,
+  "v2_spec": 0.661,
+  "queries": 300.0,
+  "ms": 0.683
+ },
+ "varied|True|300|0.0|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.011
+ },
+ "varied|True|300|0.0|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.0,
+  "v_sens": 1.0,
+  "v_spec": 1.0,
+  "v2_sens": 0.759,
+  "v2_spec": 0.795,
+  "queries": 293.489,
+  "ms": 5.31
+ },
+ "varied|True|300|0.05|cegar": {
+  "recall": 1.0,
+  "fd": 12.233,
+  "v_sens": 1.0,
+  "v_spec": 0.179,
+  "v2_sens": 1.0,
+  "v2_spec": 0.152,
+  "queries": 300.0,
+  "ms": 45.477
+ },
+ "varied|True|300|0.05|conjecture_refute": {
+  "recall": 1.0,
+  "fd": 17.233,
+  "v_sens": 1.0,
+  "v_spec": 0.008,
+  "v2_sens": 0.999,
+  "v2_spec": 0.007,
+  "queries": 220.244,
+  "ms": 5.356
+ },
+ "varied|True|300|0.05|fd_mining": {
+  "recall": 1.0,
+  "fd": 1.667,
+  "v_sens": 1.0,
+  "v_spec": 0.882,
+  "v2_sens": 1.0,
+  "v2_spec": 0.757,
+  "queries": 300.0,
+  "ms": 1.722
+ },
+ "varied|True|300|0.05|intervention": {
+  "recall": 0.878,
+  "fd": 1.189,
+  "v_sens": 0.929,
+  "v_spec": 0.838,
+  "v2_sens": 0.746,
+  "v2_spec": 0.686,
+  "queries": 300.0,
+  "ms": 2.353
+ },
+ "varied|True|300|0.05|likely_invariants": {
+  "recall": 0.917,
+  "fd": 1.544,
+  "v_sens": 0.931,
+  "v_spec": 0.823,
+  "v2_sens": 0.748,
+  "v2_spec": 0.67,
+  "queries": 300.0,
+  "ms": 0.836
+ },
+ "varied|True|300|0.05|provenance": {
+  "recall": 1.0,
+  "fd": 17.667,
+  "v_sens": 1.0,
+  "v_spec": 0.0,
+  "v2_sens": 1.0,
+  "v2_spec": 0.0,
+  "queries": 0.0,
+  "ms": 0.01
+ },
+ "varied|True|300|0.05|twin_cai": {
+  "recall": 1.0,
+  "fd": 0.244,
+  "v_sens": 1.0,
+  "v_spec": 0.96,
+  "v2_sens": 0.766,
+  "v2_spec": 0.763,
+  "queries": 294.233,
+  "ms": 5.663
+ }
+}

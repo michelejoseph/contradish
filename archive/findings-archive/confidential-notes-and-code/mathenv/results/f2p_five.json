@@ -1,0 +1,107 @@
+[
+ {
+  "pair": [
+   941,
+   956
+  ],
+  "proved": false,
+  "orientation": null,
+  "trace": {
+   "as is": [
+    false,
+    false
+   ],
+   "G rotated 180": [
+    false,
+    false
+   ]
+  },
+  "ms": 0.3,
+  "F_to_G": null,
+  "G_to_F": null
+ },
+ {
+  "pair": [
+   5605,
+   6120
+  ],
+  "proved": false,
+  "orientation": null,
+  "trace": {
+   "as is": [
+    false,
+    false
+   ],
+   "G rotated 180": [
+    false,
+    false
+   ]
+  },
+  "ms": 0.2,
+  "F_to_G": null,
+  "G_to_F": null
+ },
+ {
+  "pair": [
+   6057,
+   6058
+  ],
+  "proved": false,
+  "orientation": null,
+  "trace": {
+   "as is": [
+    false,
+    false
+   ],
+   "G rotated 180": [
+    false,
+    false
+   ]
+  },
+  "ms": 0.2,
+  "F_to_G": null,
+  "G_to_F": null
+ },
+ {
+  "pair": [
+   6630,
+   7350
+  ],
+  "proved": false,
+  "orientation": null,
+  "trace": {
+   "as is": [
+    false,
+    false
+   ],
+   "G rotated 180": [
+    false,
+    false
+   ]
+  },
+  "ms": 0.2,
+  "F_to_G": null,
+  "G_to_F": null
+ },
+ {
+  "pair": [
+   15469,
+   15484
+  ],
+  "proved": false,
+  "orientation": null,
+  "trace": {
+   "as is": [
+    false,
+    false
+   ],
+   "G rotated 180": [
+    false,
+    false
+   ]
+  },
+  "ms": 0.2,
+  "F_to_G": null,
+  "G_to_F": null
+ }
+]

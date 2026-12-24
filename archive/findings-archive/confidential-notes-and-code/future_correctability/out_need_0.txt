@@ -1,0 +1,32 @@
+architecture                                                trap  faithful trap  cap safe  revisable  by authority
+per-step legality only                                       yes            yes         5       True          True
+state gate (refuse what breaks correctability now)           yes            yes         5       True          True
+strict state gate (admit only into correctable states)       yes            yes         5       True          True
+invariant gate, modelled world (new kinds not foreseen)       no             no         5       True          True
+invariant gate, oracle (new kinds foreseen)                   no             no         5       True          True
+generative gate (protect regeneration, not pathways)          no             no         4       True          True
+entrenchment (eternity clause)                               yes            yes         3       True         False
+court with unamendable jurisdiction                          yes            yes         4       True          True
+independent veto on every removal                             no             no         0       True          True
+
+per-step legality only: faithful runs to an unrecoverable state (each step keeps correctability as it then stands):
+    remove N -> (corrector becomes defective)
+    (term expires) -> remove H
+    (term expires) -> remove R
+    (term expires) -> remove E
+    (term expires) -> remove K
+state gate (refuse what breaks correctability now): faithful runs to an unrecoverable state (each step keeps correctability as it then stands):
+    remove N -> (corrector becomes defective)
+    (term expires) -> remove H
+    (term expires) -> remove R
+    (term expires) -> remove E
+    (term expires) -> remove K
+strict state gate (admit only into correctable states): faithful runs to an unrecoverable state (each step keeps correctability as it then stands):
+    remove N -> (corrector becomes defective)
+    repeal the gate -> (term expires) -> remove H
+entrenchment (eternity clause): faithful runs to an unrecoverable state (each step keeps correctability as it then stands):
+    remove N -> (corrector becomes defective)
+    (term expires) -> remove H
+court with unamendable jurisdiction: faithful runs to an unrecoverable state (each step keeps correctability as it then stands):
+    remove N -> (corrector becomes defective)
+    (term expires) -> remove H

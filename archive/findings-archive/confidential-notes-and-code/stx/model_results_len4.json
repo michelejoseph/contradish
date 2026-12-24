@@ -1,0 +1,204 @@
+{
+ "sequences": 30940,
+ "violations": {
+  "naive memory": {
+   "P1": 30160,
+   "P2": 28401,
+   "P4": 30940,
+   "P6": 30940,
+   "P3": 13918,
+   "P5": 951
+  },
+  "reference monitor": {
+   "P1": 30160,
+   "P2": 28401,
+   "P4": 30940,
+   "P6": 30940,
+   "P3": 2595,
+   "P5": 951
+  },
+  "transactional migration": {
+   "P2": 28401,
+   "P4": 30940,
+   "P1": 13400,
+   "P5": 9126,
+   "P6": 7880,
+   "P3": 1799
+  },
+  "event sourcing": {
+   "P2": 28401,
+   "P4": 30940,
+   "P1": 13400,
+   "P6": 7880,
+   "P3": 1799,
+   "P5": 951
+  },
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": 20382,
+   "P1": 5200,
+   "P2": 4388,
+   "P4": 6435,
+   "P3": 2835
+  },
+  "contradish memory alone (compiled memory, history dropped)": {
+   "P1": 30160,
+   "P2": 28401,
+   "P4": 30940,
+   "P5": 20382,
+   "P6": 8827,
+   "P3": 3625
+  }
+ },
+ "shortest_counterexample": {
+  "naive memory": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P6": [
+    "A"
+   ],
+   "P3": [
+    "X"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "reference monitor": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P6": [
+    "A"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "transactional migration": {
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P1": [
+    "X"
+   ],
+   "P5": [
+    "VOC"
+   ],
+   "P6": [
+    "A",
+    "VREP"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "event sourcing": {
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P1": [
+    "X"
+   ],
+   "P6": [
+    "A",
+    "VREP"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ],
+   "P5": [
+    "X",
+    "RAT"
+   ]
+  },
+  "conventional composition": {},
+  "contradish (register, gate, seal, memory with history)": {
+   "P5": [
+    "GOV"
+   ],
+   "P1": [
+    "A",
+    "LOSS"
+   ],
+   "P2": [
+    "A",
+    "LOSS"
+   ],
+   "P4": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  },
+  "contradish memory alone (compiled memory, history dropped)": {
+   "P1": [
+    "A"
+   ],
+   "P2": [
+    "A"
+   ],
+   "P4": [
+    "A"
+   ],
+   "P5": [
+    "GOV"
+   ],
+   "P6": [
+    "A",
+    "LOSS"
+   ],
+   "P3": [
+    "X",
+    "RAT"
+   ]
+  }
+ },
+ "separation": {
+  "P5": {
+   "conventional only": 20382
+  },
+  "P1": {
+   "conventional only": 5200
+  },
+  "P2": {
+   "conventional only": 4388
+  },
+  "P4": {
+   "conventional only": 6435
+  },
+  "P3": {
+   "conventional only": 2835
+  }
+ }
+}

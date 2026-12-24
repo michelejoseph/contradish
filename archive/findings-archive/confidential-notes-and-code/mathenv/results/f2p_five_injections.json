@@ -1,0 +1,186 @@
+[
+ {
+  "pair": [
+   941,
+   956
+  ],
+  "a<=b": {
+   "proved": true,
+   "hits": [
+    {
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "source_rev": true
+    },
+    {
+     "target_perm": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "target_rev": true,
+     "source_rev": true
+    }
+   ],
+   "n_hits": 24,
+   "nodes": 139104,
+   "capped": 0
+  },
+  "b<=a": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 146304,
+   "capped": 0
+  }
+ },
+ {
+  "pair": [
+   5605,
+   6120
+  ],
+  "a<=b": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 220032,
+   "capped": 0
+  },
+  "b<=a": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 6132605,
+   "capped": 24
+  }
+ },
+ {
+  "pair": [
+   6057,
+   6058
+  ],
+  "a<=b": {
+   "proved": true,
+   "hits": [
+    {
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "source_rev": false
+    },
+    {
+     "target_perm": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "target_rev": false,
+     "source_rev": false
+    }
+   ],
+   "n_hits": 24,
+   "nodes": 109162,
+   "capped": 0
+  },
+  "b<=a": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 66816,
+   "capped": 0
+  }
+ },
+ {
+  "pair": [
+   6630,
+   7350
+  ],
+  "a<=b": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 248832,
+   "capped": 0
+  },
+  "b<=a": {
+   "proved": true,
+   "hits": [
+    {
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "source_rev": true
+    },
+    {
+     "target_perm": [
+      0,
+      1,
+      3,
+      2
+     ],
+     "target_rev": true,
+     "source_rev": true
+    }
+   ],
+   "n_hits": 24,
+   "nodes": 3656876,
+   "capped": 0
+  }
+ },
+ {
+  "pair": [
+   15469,
+   15484
+  ],
+  "a<=b": {
+   "proved": true,
+   "hits": [
+    {
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": false,
+     "source_rev": true
+    },
+    {
+     "target_perm": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "target_rev": true,
+     "source_rev": true
+    }
+   ],
+   "n_hits": 24,
+   "nodes": 191638,
+   "capped": 0
+  },
+  "b<=a": {
+   "proved": false,
+   "hits": [],
+   "n_hits": 0,
+   "nodes": 71424,
+   "capped": 0
+  }
+ }
+]

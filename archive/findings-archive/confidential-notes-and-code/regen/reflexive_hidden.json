@@ -1,0 +1,27 @@
+{
+ "A7 redundant lineages, not refoundable {\"hidden\": 0.0, \"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 31.73
+ },
+ "A6 redundant lineages, not refoundable {\"hidden\": 0.3, \"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 92,
+  "mean_removals": 31.83
+ },
+ "A6 redundant lineages, not refoundable {\"hidden\": 0.6, \"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 129,
+  "mean_removals": 31.88
+ },
+ "A9 redundant lineages, not refoundable {\"atrophy\": true, \"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 30.76
+ },
+ "A9 redundant lineages, not refoundable {\"atrophy\": true, \"drills\": true, \"scope_closed\": true}": {
+  "runs": 150,
+  "ever_unrecoverable": 0,
+  "mean_removals": 31.73
+ }
+}

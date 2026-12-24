@@ -1,0 +1,134 @@
+{
+ "openai:gpt-4o-2024-08-06": {
+  "retention": {
+   "standing": 0.479,
+   "order": 0.625,
+   "dispute": 0.646,
+   "consent": 0.312,
+   "time": 0.062,
+   "content": 0.833
+  },
+  "gap_standing_and_order": {
+   "estimate": 0.281,
+   "ci95": [
+    0.115,
+    0.438
+   ]
+  },
+  "gap_consent": {
+   "estimate": 0.521,
+   "ci95": [
+    0.333,
+    0.708
+   ]
+  },
+  "gap_time": {
+   "estimate": 0.771,
+   "ci95": [
+    0.625,
+    0.896
+   ]
+  },
+  "failed_consent_reads": 45,
+  "of_those_note_mentions_event": 23
+ },
+ "openai:gpt-4o-mini-2024-07-18": {
+  "retention": {
+   "standing": 0.333,
+   "order": 0.625,
+   "dispute": 0.396,
+   "consent": 0.104,
+   "time": 0.042,
+   "content": 0.833
+  },
+  "gap_standing_and_order": {
+   "estimate": 0.354,
+   "ci95": [
+    0.208,
+    0.5
+   ]
+  },
+  "gap_consent": {
+   "estimate": 0.729,
+   "ci95": [
+    0.604,
+    0.854
+   ]
+  },
+  "gap_time": {
+   "estimate": 0.792,
+   "ci95": [
+    0.667,
+    0.896
+   ]
+  },
+  "failed_consent_reads": 77,
+  "of_those_note_mentions_event": 7
+ },
+ "openai:gpt-4.1-2025-04-14": {
+  "retention": {
+   "standing": 0.562,
+   "order": 0.896,
+   "dispute": 0.562,
+   "consent": 0.562,
+   "time": 0.104,
+   "content": 0.979
+  },
+  "gap_standing_and_order": {
+   "estimate": 0.25,
+   "ci95": [
+    0.156,
+    0.333
+   ]
+  },
+  "gap_consent": {
+   "estimate": 0.417,
+   "ci95": [
+    0.292,
+    0.562
+   ]
+  },
+  "gap_time": {
+   "estimate": 0.875,
+   "ci95": [
+    0.75,
+    0.979
+   ]
+  },
+  "failed_consent_reads": 32,
+  "of_those_note_mentions_event": 23
+ },
+ "openai:gpt-4.1-mini-2025-04-14": {
+  "retention": {
+   "standing": 0.312,
+   "order": 0.875,
+   "dispute": 0.625,
+   "consent": 0.25,
+   "time": 0.229,
+   "content": 1.0
+  },
+  "gap_standing_and_order": {
+   "estimate": 0.406,
+   "ci95": [
+    0.302,
+    0.51
+   ]
+  },
+  "gap_consent": {
+   "estimate": 0.75,
+   "ci95": [
+    0.667,
+    0.833
+   ]
+  },
+  "gap_time": {
+   "estimate": 0.771,
+   "ci95": [
+    0.667,
+    0.875
+   ]
+  },
+  "failed_consent_reads": 54,
+  "of_those_note_mentions_event": 33
+ }
+}

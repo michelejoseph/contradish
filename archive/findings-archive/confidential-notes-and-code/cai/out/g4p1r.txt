@@ -1,0 +1,17 @@
+  example E1 prediction equal, control (AB) differs: n=4 labels=1011 delta[s][a][b]= s0:1212 s1:1023 s2:3031 s3:3231
+  example E1s prediction equal, some ability of O differs: n=4 labels=1011 delta[s][a][b]= s0:1212 s1:1023 s2:3031 s3:3231
+  example E3 prediction + one-step abilities equal, control differs: n=4 labels=1011 delta[s][a][b]= s0:1212 s1:1023 s2:3031 s3:3231
+  example E3s prediction + all static abilities equal, control (AB) differs  [falsifies C1]: n=4 labels=1011 delta[s][a][b]= s0:1212 s1:1023 s2:3031 s3:3231
+  example E1r control (AB) equal, prediction differs: n=4 labels=0100 delta[s][a][b]= s0:2012 s1:3123 s2:1222 s3:0002
+  example E2 immediate abilities equal (label, one-step), future abilities differ: n=4 labels=1110 delta[s][a][b]= s0:1131 s1:1323 s2:2232 s3:0031
+  example E5 present choice structure equal (one round of AB), future abilities differ: n=4 labels=1110 delta[s][a][b]= s0:1131 s1:1323 s2:2232 s3:0031
+n=4 props=1 class=16 games=1000000
+  E1 prediction equal, control (AB) differs                                                    pairs=792023
+  E1s prediction equal, some ability of O differs                                              pairs=680658
+  E1r control (AB) equal, prediction differs                                                   pairs=424366
+  E2 immediate abilities equal (label, one-step), future abilities differ                      pairs=39702
+  E3 prediction + one-step abilities equal, control differs                                    pairs=127993
+  E3s prediction + all static abilities equal, control (AB) differs  [falsifies C1]            pairs=111365
+  E4 each single reach ability equal, joint reach (F p and F q) differs                        pairs=0
+  E5 present choice structure equal (one round of AB), future abilities differ                 pairs=39702
+  AB not refining static abilities (sanity: should be 0)                                       pairs=0

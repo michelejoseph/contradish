@@ -1,0 +1,13 @@
+{
+ "N": 20000,
+ "seed": 1222,
+ "results": {
+  "originals kept, w captured": 0.07392969080961252,
+  "only per-band summaries kept (means)": 0.0,
+  "originals kept, w never captured": 0.0,
+  "anomalies plus an equal sample of the rest kept": 0.15837476878717321,
+  "share of records kept in that case": 0.2393,
+  "Z recovered from w (accuracy), where w survives": 0.90055
+ },
+ "model": "Z~Bern(.15); w=Z w.p. .9; y~Bern(.05+.45Z); today's criterion: category x band"
+}

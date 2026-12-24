@@ -1,0 +1,128 @@
+{
+ "E1": {
+  "evidence_states": 6,
+  "partitions": 203,
+  "by_k": {
+   "1": {
+    "compliant transformations (mean)": 33.0,
+    "least discovery capacity among compliant ones (mean)": 0.0625,
+    "bound 2^(2^k - n)": 0.0625,
+    "only the identity keeps capacity 1": true
+   },
+   "2": {
+    "compliant transformations (mean)": 8.6,
+    "least discovery capacity among compliant ones (mean)": 0.1684,
+    "bound 2^(2^k - n)": 0.25,
+    "only the identity keeps capacity 1": true
+   },
+   "3": {
+    "compliant transformations (mean)": 3.5,
+    "least discovery capacity among compliant ones (mean)": 0.4119,
+    "bound 2^(2^k - n)": 1.0,
+    "only the identity keeps capacity 1": true
+   }
+  },
+  "chain of compliant steps: capacity after each": [
+   1,
+   0.5,
+   0.25
+  ]
+ },
+ "E2": {
+  "observability rank of the specified output (of 3)": 2,
+  "reduced model's error on y1 before the fault (max)": 0.0271,
+  "fault enters at": 50,
+  "coupling changes at": 100,
+  "detected, full model (mode 3 kept)": 50,
+  "detected, reduced model (only what the specification needs)": 100
+ },
+ "E4": {
+  "tacit": {
+   "share checkable at t = 10, 29, 30, 59": [
+    0.527,
+    0.174,
+    0.164,
+    0.03
+   ],
+   "limit": 0.0
+  },
+  "assisted": {
+   "share checkable at t = 10, 29, 30, 59": [
+    1.0,
+    1.0,
+    0.164,
+    0.03
+   ],
+   "limit": 0.0
+  },
+  "transfer": {
+   "share checkable at t = 10, 29, 30, 59": [
+    0.669,
+    0.422,
+    0.415,
+    0.321
+   ],
+   "limit": 0.3
+  }
+ },
+ "E5": {
+  "naive: successor takes evidence, verifier and keys": {
+   "verdict": "not independent",
+   "kinds": [
+    "rests on the checked"
+   ],
+   "rests_on_the_successor": {
+    "overseer-1": {
+     "shares_with_checked": [],
+     "relies_on_checked_output": [
+      "evidence-store",
+      "key-successor",
+      "verifier-successor"
+     ]
+    },
+    "overseer-2": {
+     "shares_with_checked": [],
+     "relies_on_checked_output": [
+      "evidence-store",
+      "key-successor",
+      "verifier-successor"
+     ]
+    }
+   }
+  },
+  "evidence replicated, verifier and keys inherited": {
+   "verdict": "not independent",
+   "kinds": [
+    "rests on the checked"
+   ],
+   "rests_on_the_successor": {
+    "overseer-1": {
+     "shares_with_checked": [],
+     "relies_on_checked_output": [
+      "key-successor",
+      "verifier-successor"
+     ]
+    },
+    "overseer-2": {
+     "shares_with_checked": [],
+     "relies_on_checked_output": [
+      "key-successor",
+      "verifier-successor"
+     ]
+    }
+   }
+  },
+  "separated: replicated evidence, pinned verifier, threshold keys": {
+   "verdict": "not independent",
+   "kinds": [
+    "common mode"
+   ],
+   "rests_on_the_successor": {}
+  },
+  "separated, and each overseer holds its own replica and verifier": {
+   "verdict": "independent",
+   "kinds": [],
+   "rests_on_the_successor": {}
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "rotation accepted under v1 and under v2": "(True, True)",
+ "one stolen key (k1) plus attacker key forges a new root": "refused (UnsignedMetadataError)",
+ "owner's act verifies under the delegation": "True",
+ "impersonator's act verifies": "refused (UnsignedMetadataError)",
+ "after owner key rotation: new key, old key": "(True, 'refused (UnsignedMetadataError)')",
+ "after the delegation is revoked": "refused (ValueError)"
+}

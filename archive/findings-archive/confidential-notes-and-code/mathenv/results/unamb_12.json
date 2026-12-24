@@ -1,0 +1,257 @@
+[
+ {
+  "result": "no_transducer",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 1.423964718000093,
+  "t_verify": 0.0,
+  "total": 1.4934322889999976,
+  "pair": [
+   2303,
+   7130
+  ],
+  "brute": null,
+  "n_trans": null
+ },
+ {
+  "result": "proved",
+  "M": 2,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 23.681775149000032,
+  "t_verify": 0.4227529699999195,
+  "total": 24.267426153999963,
+  "pair": [
+   2303,
+   7130
+  ],
+  "brute": true,
+  "n_trans": 76
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.22217245199999525,
+  "t_verify": 0.06635962600000767,
+  "total": 0.32873970200000713,
+  "pair": [
+   2559,
+   7611
+  ],
+  "brute": true,
+  "n_trans": 31
+ },
+ {
+  "result": "no_transducer",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.020202583000013874,
+  "t_verify": 0.0,
+  "total": 0.03400986999997713,
+  "pair": [
+   4095,
+   16191
+  ],
+  "brute": null,
+  "n_trans": null
+ },
+ {
+  "result": "proved",
+  "M": 2,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.24205562100007683,
+  "t_verify": 0.11593447299992476,
+  "total": 0.39316450299997996,
+  "pair": [
+   4095,
+   16191
+  ],
+  "brute": true,
+  "n_trans": 53
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.009701810999899863,
+  "t_verify": 0.029171097000016744,
+  "total": 0.05219711699999152,
+  "pair": [
+   4095,
+   16287
+  ],
+  "brute": true,
+  "n_trans": 21
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 2.6646522700000332,
+  "t_verify": 0.07925080499990145,
+  "total": 2.7964142209999636,
+  "pair": [
+   5886,
+   6125
+  ],
+  "brute": true,
+  "n_trans": 27
+ },
+ {
+  "result": "no_transducer",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 1.263188678000006,
+  "t_verify": 0.0,
+  "total": 1.3009010330000592,
+  "pair": [
+   7417,
+   15793
+  ],
+  "brute": null,
+  "n_trans": null
+ },
+ {
+  "result": "proved",
+  "M": 2,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 60.143520190000004,
+  "t_verify": 0.5612532869999995,
+  "total": 60.79141400800006,
+  "pair": [
+   7417,
+   15793
+  ],
+  "brute": true,
+  "n_trans": 106
+ },
+ {
+  "result": "no_transducer",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.02352421199998389,
+  "t_verify": 0.0,
+  "total": 0.058294658999898274,
+  "pair": [
+   7933,
+   16190
+  ],
+  "brute": null,
+  "n_trans": null
+ },
+ {
+  "result": "proved",
+  "M": 2,
+  "D": 6,
+  "iterations": 2,
+  "t_solve": 9.575454078000007,
+  "t_verify": 0.5887663299998849,
+  "total": 10.264353389000007,
+  "pair": [
+   7933,
+   16190
+  ],
+  "brute": true,
+  "n_trans": 40
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.018255732000056923,
+  "t_verify": 0.06811296900002617,
+  "total": 0.12003806099994563,
+  "pair": [
+   8186,
+   16190
+  ],
+  "brute": true,
+  "n_trans": 38
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.02539592300001914,
+  "t_verify": 0.06998472599991601,
+  "total": 0.13072003199999926,
+  "pair": [
+   16190,
+   34303
+  ],
+  "brute": true,
+  "n_trans": 29
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.021554645000037453,
+  "t_verify": 0.06257111799993709,
+  "total": 0.11642094599994834,
+  "pair": [
+   8184,
+   16174
+  ],
+  "brute": true,
+  "n_trans": 49
+ },
+ {
+  "result": "proved",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.02261890800002675,
+  "t_verify": 0.06544432000009692,
+  "total": 0.11743776100001924,
+  "pair": [
+   15866,
+   16238
+  ],
+  "brute": true,
+  "n_trans": 26
+ },
+ {
+  "result": "no_transducer",
+  "M": 1,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 0.016522157000053994,
+  "t_verify": 0.0,
+  "total": 0.03479868900001293,
+  "pair": [
+   16175,
+   16302
+  ],
+  "brute": null,
+  "n_trans": null
+ },
+ {
+  "result": "proved",
+  "M": 2,
+  "D": 5,
+  "iterations": 1,
+  "t_solve": 1.1682163309999396,
+  "t_verify": 0.2802763329999607,
+  "total": 1.4944155360000195,
+  "pair": [
+   16175,
+   16302
+  ],
+  "brute": true,
+  "n_trans": 80
+ }
+]

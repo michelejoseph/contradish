@@ -1,0 +1,2484 @@
+[
+ {
+  "pair": [
+   95,
+   399
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 274.9
+ },
+ {
+  "pair": [
+   127,
+   367
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 273.1
+ },
+ {
+  "pair": [
+   255,
+   495
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 273.0
+ },
+ {
+  "pair": [
+   350,
+   4430
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 273.4
+ },
+ {
+  "pair": [
+   351,
+   4431
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.3
+ },
+ {
+  "pair": [
+   447,
+   4463
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 279.5
+ },
+ {
+  "pair": [
+   511,
+   4591
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.8
+ },
+ {
+  "pair": [
+   813,
+   4457
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.9
+ },
+ {
+  "pair": [
+   815,
+   4473
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 269.5
+ },
+ {
+  "pair": [
+   828,
+   4458
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.9
+ },
+ {
+  "pair": [
+   829,
+   4459
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 273.6
+ },
+ {
+  "pair": [
+   830,
+   4474
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.0
+ },
+ {
+  "pair": [
+   831,
+   4475
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.1
+ },
+ {
+  "pair": [
+   975,
+   4815
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.7
+ },
+ {
+  "pair": [
+   990,
+   4830
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.1
+ },
+ {
+  "pair": [
+   991,
+   4831
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 268.3
+ },
+ {
+  "pair": [
+   1007,
+   4847
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.9
+ },
+ {
+  "pair": [
+   1023,
+   4863
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 269.7
+ },
+ {
+  "pair": [
+   1215,
+   5295
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 268.5
+ },
+ {
+  "pair": [
+   1279,
+   5359
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.2
+ },
+ {
+  "pair": [
+   1471,
+   5551
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 266.2
+ },
+ {
+  "pair": [
+   1530,
+   1935
+  ],
+  "found": true,
+  "S": [
+   0,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 270.4
+ },
+ {
+  "pair": [
+   1935,
+   1980
+  ],
+  "found": true,
+  "S": [
+   0,
+   1
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.3
+ },
+ {
+  "pair": [
+   1535,
+   2031
+  ],
+  "found": false,
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "tried": 6,
+  "reasons": [
+   [
+    "in",
+    [
+     0,
+     1
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     3
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     2,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ]
+  ],
+  "ms": 0.4
+ },
+ {
+  "pair": [
+   1535,
+   5615
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.5
+ },
+ {
+  "pair": [
+   5791,
+   6031
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 268.0
+ },
+ {
+  "pair": [
+   2303,
+   2543
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 270.4
+ },
+ {
+  "pair": [
+   2555,
+   6831
+  ],
+  "found": true,
+  "S": [
+   0,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 266.8
+ },
+ {
+  "pair": [
+   2559,
+   6895
+  ],
+  "found": true,
+  "S": [
+   0,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 269.4
+ },
+ {
+  "pair": [
+   3007,
+   7087
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.7
+ },
+ {
+  "pair": [
+   3071,
+   7151
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 266.6
+ },
+ {
+  "pair": [
+   3567,
+   7407
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 263.3
+ },
+ {
+  "pair": [
+   3583,
+   7423
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.1
+ },
+ {
+  "pair": [
+   3583,
+   7919
+  ],
+  "found": true,
+  "S": [
+   0,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 134.9
+ },
+ {
+  "pair": [
+   4095,
+   7935
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.9
+ },
+ {
+  "pair": [
+   4095,
+   15615
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 4,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 4,
+  "ms": 134.1
+ },
+ {
+  "pair": [
+   7935,
+   15855
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 132.9
+ },
+ {
+  "pair": [
+   8190,
+   15870
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.0
+ },
+ {
+  "pair": [
+   16191,
+   16239
+  ],
+  "found": true,
+  "S": [
+   0,
+   2
+  ],
+  "side": "in",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 1,
+  "ms": 264.9
+ },
+ {
+  "pair": [
+   16287,
+   16335
+  ],
+  "found": true,
+  "S": [
+   0,
+   2
+  ],
+  "side": "in",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 1,
+  "ms": 265.8
+ },
+ {
+  "pair": [
+   5886,
+   6126
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.9
+ },
+ {
+  "pair": [
+   5887,
+   6127
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.2
+ },
+ {
+  "pair": [
+   6391,
+   6631
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.4
+ },
+ {
+  "pair": [
+   6399,
+   6639
+  ],
+  "found": true,
+  "S": [
+   1,
+   2
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    0
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.5
+ },
+ {
+  "pair": [
+   7921,
+   15407
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.3
+ },
+ {
+  "pair": [
+   7921,
+   15779
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    1,
+    2,
+    0,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 133.1
+ },
+ {
+  "pair": [
+   7923,
+   15423
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.6
+ },
+ {
+  "pair": [
+   15423,
+   15483
+  ],
+  "found": true,
+  "S": [
+   0,
+   1
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    2
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.2
+ },
+ {
+  "pair": [
+   7925,
+   15843
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 266.1
+ },
+ {
+  "pair": [
+   7930,
+   13806
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": true,
+   "perm": [
+    3,
+    1,
+    2,
+    0
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.4
+ },
+ {
+  "pair": [
+   7931,
+   15853
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 268.9
+ },
+ {
+  "pair": [
+   7934,
+   15583
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.9
+ },
+ {
+  "pair": [
+   7934,
+   15854
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 132.8
+ },
+ {
+  "pair": [
+   15805,
+   15853
+  ],
+  "found": true,
+  "S": [
+   0,
+   2
+  ],
+  "side": "in",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 1,
+  "ms": 263.7
+ },
+ {
+  "pair": [
+   7932,
+   15567
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 265.4
+ },
+ {
+  "pair": [
+   7933,
+   15599
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.3
+ },
+ {
+  "pair": [
+   8186,
+   15868
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 266.4
+ },
+ {
+  "pair": [
+   34303,
+   34799
+  ],
+  "found": false,
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "tried": 6,
+  "reasons": [
+   [
+    "in",
+    [
+     0,
+     1
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     3
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     2,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ]
+  ],
+  "ms": 0.4
+ },
+ {
+  "pair": [
+   8177,
+   15857
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 264.5
+ },
+ {
+  "pair": [
+   8179,
+   15859
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 271.1
+ },
+ {
+  "pair": [
+   8187,
+   15869
+  ],
+  "found": true,
+  "S": [
+   1,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    2,
+    1,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    2
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "tried": 7,
+  "ms": 267.6
+ },
+ {
+  "pair": [
+   8191,
+   15871
+  ],
+  "found": true,
+  "S": [
+   2,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 276.8
+ },
+ {
+  "pair": [
+   16319,
+   16367
+  ],
+  "found": true,
+  "S": [
+   0,
+   2
+  ],
+  "side": "in",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    2
+   ]
+  ],
+  "tried": 1,
+  "ms": 270.0
+ },
+ {
+  "pair": [
+   34175,
+   34683
+  ],
+  "found": false,
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "tried": 6,
+  "reasons": [
+   [
+    "in",
+    [
+     1,
+     2
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     1,
+     2,
+     3
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     2,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ]
+  ],
+  "ms": 0.4
+ },
+ {
+  "pair": [
+   38591,
+   38887
+  ],
+  "found": true,
+  "S": [
+   0,
+   3
+  ],
+  "side": "out",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    1,
+    0,
+    3,
+    2
+   ]
+  },
+  "diff": [
+   [
+    0,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 7,
+  "ms": 270.8
+ },
+ {
+  "pair": [
+   40447,
+   40703
+  ],
+  "found": true,
+  "S": [
+   0,
+   1
+  ],
+  "side": "in",
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "tried": 1,
+  "ms": 272.5
+ },
+ {
+  "pair": [
+   40959,
+   49135
+  ],
+  "found": false,
+  "align": {
+   "distance": 2,
+   "reversed": false,
+   "perm": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "diff": [
+   [
+    1,
+    0
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "tried": 6,
+  "reasons": [
+   [
+    "in",
+    [
+     0,
+     1
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     2
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "in",
+    [
+     0,
+     1,
+     3
+    ],
+    "S letters are not twins on the successor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     0,
+     1,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ],
+   [
+    "out",
+    [
+     1,
+     2,
+     3
+    ],
+    "S letters are not twins on the predecessor side"
+   ]
+  ],
+  "ms": 0.4
+ }
+]

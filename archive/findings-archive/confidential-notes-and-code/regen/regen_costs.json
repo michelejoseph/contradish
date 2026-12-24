@@ -1,0 +1,77 @@
+{
+ "cost_breakdown": {
+  "full eps0.0": {
+   "search": 1664781.2,
+   "maint": 85576.7,
+   "learn": 0.0,
+   "evalc": 695975.7,
+   "switch": 1341.7,
+   "solved": 385.8,
+   "closure": 39.3,
+   "doc_symbols": 111.5
+  },
+  "full eps0.02": {
+   "search": 1576090.7,
+   "maint": 109186.7,
+   "learn": 0.0,
+   "evalc": 755290.7,
+   "switch": 1358.3,
+   "solved": 385.8,
+   "closure": 46.7,
+   "doc_symbols": 142.3
+  },
+  "reground eps0.0": {
+   "search": 1647268.2,
+   "maint": 358566.7,
+   "learn": 0.0,
+   "evalc": 769158.8,
+   "switch": 93303.0,
+   "solved": 383.8,
+   "closure": 44.0,
+   "doc_symbols": 464.0
+  },
+  "reground eps0.02": {
+   "search": 1667793.2,
+   "maint": 234493.3,
+   "learn": 0.0,
+   "evalc": 749443.2,
+   "switch": 109156.0,
+   "solved": 385.7,
+   "closure": 25.2,
+   "doc_symbols": 263.8
+  }
+ },
+ "breakeven": {
+  "full eps0.02 none vs maintained, recovery=docs_only": {
+   "steady_cost": 1.151,
+   "window_gain": 4.484,
+   "breakeven_loss_per_period": 0.0128
+  },
+  "full eps0.02 none vs maintained, recovery=docs_then_search": {
+   "steady_cost": 1.151,
+   "window_gain": 0.815,
+   "breakeven_loss_per_period": 0.0706
+  },
+  "full eps0.01 none vs maintained, recovery=docs_only": {
+   "steady_cost": 0.992,
+   "window_gain": 4.226,
+   "breakeven_loss_per_period": 0.0117
+  },
+  "full eps0.01 none vs maintained, recovery=docs_then_search": {
+   "steady_cost": 0.992,
+   "window_gain": 2.514,
+   "breakeven_loss_per_period": 0.0197
+  },
+  "reground eps0.02 none vs maintained, recovery=docs_only": {
+   "steady_cost": 0.334,
+   "window_gain": 0.454,
+   "breakeven_loss_per_period": 0.0368
+  },
+  "reground eps0.02 none vs maintained, recovery=docs_then_search": {
+   "steady_cost": 0.334,
+   "window_gain": 0.408,
+   "breakeven_loss_per_period": 0.0409
+  }
+ },
+ "periods_per_generation": 40
+}

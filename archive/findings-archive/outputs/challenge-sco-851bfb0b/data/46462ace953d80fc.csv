@@ -1,0 +1,21 @@
+n,challenge,lower_bound_states,tally_states,lower_bits,tally_bits
+1,"exclude one voter, challenger brings the ballots",1,2,0.0,1.0
+1,"exclude any set, challenger brings the ballots",2,2,1.0,1.0
+2,"exclude one voter, challenger brings the ballots",2,3,1.0,1.585
+2,"exclude any set, challenger brings the ballots",3,3,1.585,1.585
+3,"exclude one voter, challenger brings the ballots",3,4,1.585,2.0
+3,"exclude any set, challenger brings the ballots",4,4,2.0,2.0
+4,"exclude one voter, challenger brings the ballots",3,5,1.585,2.322
+4,"exclude any set, challenger brings the ballots",5,5,2.322,2.322
+5,"exclude one voter, challenger brings the ballots",3,6,1.585,2.585
+5,"exclude any set, challenger brings the ballots",6,6,2.585,2.585
+6,"exclude one voter, challenger brings the ballots",3,7,1.585,2.807
+6,"exclude any set, challenger brings the ballots",7,7,2.807,2.807
+7,"exclude one voter, challenger brings the ballots",3,8,1.585,3.0
+7,"exclude any set, challenger brings the ballots",8,8,3.0,3.0
+8,"exclude one voter, challenger brings the ballots",3,9,1.585,3.17
+8,"exclude any set, challenger brings the ballots",9,9,3.17,3.17
+9,"exclude one voter, challenger brings the ballots",3,10,1.585,3.322
+9,"exclude any set, challenger brings the ballots",10,10,3.322,3.322
+10,"exclude one voter, challenger brings the ballots",3,11,1.585,3.459
+10,"exclude any set, challenger brings the ballots",11,11,3.459,3.459

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a contradish receipt</title>
+<style>
+  :root { --ink:#16181d; --muted:#5d6470; --line:#e3e5ea; --ok:#0f7b45; --bad:#b42318; --warn:#9a6700; --bg:#fbfbfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:760px; margin:0 auto; padding:56px 24px 80px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 8px; letter-spacing:-0.01em; }
+  .lede { color:var(--muted); margin:0 0 28px; }
+  #drop { border:1.5px dashed #b9bec8; border-radius:12px; background:#fff; padding:28px; text-align:center; cursor:pointer; }
+  #drop.over { border-color:var(--ink); }
+  #drop p { margin:0; color:var(--muted); }
+  textarea { width:100%; min-height:120px; margin-top:14px; border:1px solid var(--line); border-radius:10px; padding:12px; font:13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background:#fff; }
+  button { margin-top:10px; font:inherit; font-weight:600; padding:9px 16px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
+  #out { margin-top:32px; }
+  .verdict { border-radius:12px; padding:20px 22px; background:#fff; border:1px solid var(--line); }
+  .verdict h2 { margin:0 0 4px; font-size:22px; }
+  .ok h2 { color:var(--ok); } .bad h2 { color:var(--bad); } .warn h2 { color:var(--warn); }
+  .checks { margin:14px 0 0; padding:0; list-style:none; }
+  .checks li { padding:4px 0; } .checks li::before { content:"\2713  "; color:var(--ok); font-weight:700; }
+  .checks li.no::before { content:"\2717  "; color:var(--bad); }
+  table { width:100%; border-collapse:collapse; margin-top:18px; font-size:14px; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  code { font:13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .foot { margin-top:40px; color:var(--muted); font-size:14px; }
+  a { color:inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Was the AI allowed?</h1>
+  <p class="lede">Check a contradish receipt. It runs in this page: nothing is uploaded unless you ask to check the public log, and the verdict is worked out again here from the receipt's own contents, so a receipt cannot claim more than its facts support. Whether those facts are true is the issuer's word: anyone can sign a receipt, under any name.</p>
+  <div id="drop" tabindex="0"><p><strong>Drop a receipt here</strong> or click to choose a file</p></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <textarea id="paste" placeholder="or paste the receipt JSON"></textarea>
+  <button id="go">Check</button>
+  <div id="out"></div>
+  <p class="foot">The same check offline, with Python alone: <code>python proof_receipt_check.py receipt.json</code>, or <code>contradish proof verify receipt.json</code>. Format: <a href="https://github.com/michelejoseph/contradish/blob/main/docs/PROOF.md">contradish.receipt/1</a>.</p>
+</main>
+<script>
+"use strict";
+const SCHEMA = "contradish.receipt/1";
+const VERDICTS = ["allowed", "not allowed", "unsettled", "needs permission"];
+function byCodePoint(a, b) {   // member names sort by Unicode code point, not UTF-16 unit (docs/SPEC-receipt-1.md, 4)
+  const A = Array.from(a, c => c.codePointAt(0)), B = Array.from(b, c => c.codePointAt(0));
+  for (let i = 0; i < Math.min(A.length, B.length); i++) if (A[i] !== B[i]) return A[i] - B[i];
+  return A.length - B.length;
+}
+function canon(v) {
+  if (v === null || typeof v !== "object") return JSON.stringify(v);
+  if (Array.isArray(v)) return "[" + v.map(canon).join(",") + "]";
+  return "{" + Object.keys(v).sort(byCodePoint).map(k => JSON.stringify(k) + ":" + canon(v[k])).join(",") + "}";
+}
+const isObj = x => x !== null && typeof x === "object" && !Array.isArray(x);
+const isStr = x => typeof x === "string";
+const strs = x => Array.isArray(x) && x.every(isStr);
+const hexN = (x, n) => isStr(x) && x.length === n && /^[0-9a-f]*$/.test(x);
+function valuesOk(v) {
+  if (v === null) return true;
+  if (isStr(v)) return !/[\uD800-\uDFFF]/.test(v.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, ""));
+  if (Array.isArray(v)) return v.every(valuesOk);
+  if (isObj(v)) return Object.keys(v).every(k => valuesOk(k) && valuesOk(v[k]));
+  return false;
+}
+function shape(rc) {
+  if (!valuesOk(rc)) return ["The receipt holds a number, a boolean or text that is not valid Unicode."];
+  const p = [], act = rc.action, auth = rc.authority, has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  if (!isObj(act)) p.push("action is missing");
+  else {
+    if (!(isStr(act.final_commit) && act.final_commit)) p.push("action.final_commit must be a non-empty string");
+    const c = has(act, "carried_out_by") ? act.carried_out_by : null;
+    if (!(c === null || (isStr(c) && c))) p.push("action.carried_out_by must be a non-empty string or null");
+    if (has(act, "actor") && !(act.actor === null || isStr(act.actor))) p.push("action.actor must be a string or null");
+  }
+  if (!isObj(auth)) p.push("authority is missing");
+  else {
+    if (!(Array.isArray(auth.groups) && auth.groups.every(g => isObj(g) && strs(g.entitled) && strs(g.things)))) p.push("authority.groups is malformed");
+    if (has(auth, "teams")) {
+      const t = auth.teams;
+      if (!(isObj(t) && Object.values(t).every(strs))) p.push("authority.teams is malformed");
+      else if (new Set(Object.keys(t).map(k => k.toLowerCase())).size !== Object.keys(t).length) p.push("authority.teams names a team twice");
+    }
+  }
+  if (has(rc, "permission") && !(Array.isArray(rc.permission) && rc.permission.every(a => isObj(a) && isStr(a.by) && a.by &&
+      (!has(a, "commit") || a.commit === null || isStr(a.commit))))) p.push("permission is malformed");
+  if (!(isObj(rc.issuer) && hexN(rc.issuer.public_key, 64))) p.push("issuer.public_key must be 64 lower-case hex digits");
+  if (!hexN(rc.signature, 128)) p.push("signature must be 128 lower-case hex digits");
+  if (!VERDICTS.includes(rc.verdict)) p.push("verdict is not one of the four");
+  return p;
+}
+const enc = s => new TextEncoder().encode(s);
+const hex = b => Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, "0")).join("");
+const unhex = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)));
+function derive(rc) {
+  const act = rc.action, auth = rc.authority;
+  const by = (act.carried_out_by || "").toLowerCase(), done = !!act.carried_out_by;
+  const actor = (act.actor || "").toLowerCase(), agent = new Set([actor, actor + "[bot]"]);
+  const approvers = new Set((rc.permission || []).filter(a => done || a.commit === act.final_commit).map(a => a.by.toLowerCase()));
+  const teams = {};
+  for (const [k, v] of Object.entries(auth.teams || {})) teams[k.toLowerCase()] = v.map(m => m.toLowerCase());
+  const groups = auth.groups.map(g => {
+    const people = new Set(); let unknown = false;
+    for (let o of g.entitled) { o = o.toLowerCase();
+      if (o.includes("/")) { if (teams[o]) teams[o].forEach(m => people.add(m)); else unknown = true; } else people.add(o); }
+    const ok = [...approvers].some(a => people.has(a)) || people.has("@" + by);
+    return { g, ok, unknown };
+  });
+  let verdict;
+  if (groups.every(x => x.ok)) verdict = "allowed";
+  else if (!done) verdict = "needs permission";
+  else if (groups.some(x => !x.ok && x.unknown) || (by.endsWith("[bot]") && !agent.has(by))) verdict = "unsettled";
+  else verdict = "not allowed";
+  return { verdict, groups };
+}
+async function check(rc) {
+  const out = [];
+  if (!isObj(rc) || rc.schema !== SCHEMA) return { problems: ["This is not a contradish receipt."], rc };
+  const bad = shape(rc);
+  if (bad.length) return { problems: ["This receipt is malformed: " + bad.join("; ") + "."], rc };
+  const body = {}; for (const k of Object.keys(rc)) if (k !== "signature" && k !== "digest") body[k] = rc[k];
+  const bytes = enc(canon(body));
+  const d = "sha256:" + hex(await crypto.subtle.digest("SHA-256", bytes));
+  const checks = [["The receipt has not been changed since it was signed", d === rc.digest]];
+  let sig = null;
+  try {
+    const key = await crypto.subtle.importKey("raw", unhex(rc.issuer.public_key), { name: "Ed25519" }, false, ["verify"]);
+    sig = await crypto.subtle.verify({ name: "Ed25519" }, key, unhex(rc.signature), bytes);
+  } catch (e) { sig = null; }
+  checks.push([sig === null ? "This browser cannot check Ed25519 signatures; use the command below" :
+               "Signed by the issuer's key " + rc.issuer.public_key.slice(0, 16) + "...", sig === true]);
+  let dv; try { dv = derive(rc); } catch (e) { dv = null; }
+  checks.push([dv ? "The verdict follows from the receipt's own contents" : "The receipt is incomplete", !!dv && dv.verdict === rc.verdict]);
+  return { checks, dv, rc };
+}
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function show(res) {
+  const o = document.getElementById("out");
+  if (res.problems) { o.innerHTML = '<div class="verdict bad"><h2>Not a receipt</h2><p>' + esc(res.problems[0]) + "</p></div>"; return; }
+  const { checks, dv, rc } = res, good = checks.every(c => c[1]);
+  const a = rc.action, words = { "allowed": "Allowed, on the facts stated here", "not allowed": "Not allowed", "unsettled": "Cannot be settled from public data", "needs permission": "Needs permission" };
+  const cls = !good ? "bad" : rc.verdict === "allowed" ? "ok" : rc.verdict === "not allowed" ? "bad" : "warn";
+  const head = good ? words[rc.verdict] || rc.verdict : "Rejected: do not rely on this receipt";
+  let h = '<div class="verdict ' + cls + '"><h2>' + esc(head) + "</h2>";
+  const web = isStr(a.url) && /^https:\/\/[a-z0-9.-]+\//i.test(a.url);   // never a javascript: or data: link
+  h += "<p>" + esc(a.agent || a.actor) + "'s " + esc(a.kind) + " " + (web ? '<a rel="noopener noreferrer" href="' + esc(a.url) + '">' + esc(a.ref) + "</a>" : esc(a.ref)) +
+       (a.carried_out_by ? ", carried out by <code>" + esc(a.carried_out_by) + "</code> on " + esc((a.carried_out_at || "").slice(0, 10)) : ", not yet carried out") +
+       ". Who may permit it: " + esc(rc.authority.source) + " at commit <code>" + esc((rc.authority.commit || "").slice(0, 10)) + "</code>.</p>";
+  h += '<ul class="checks">' + checks.map(c => '<li class="' + (c[1] ? "" : "no") + '">' + esc(c[0]) + "</li>").join("") + "</ul>";
+  if (dv) {
+    const perm = (rc.permission || []).map(p => p.by).join(", ") || "nobody";
+    h += "<table><tr><th>Touched</th><th>Entitled to permit</th><th>Permitted</th></tr>" + dv.groups.map(x =>
+      "<tr><td>" + x.g.things.slice(0, 4).map(t => "<code>" + esc(t) + "</code>").join("<br>") + (x.g.things.length > 4 ? "<br>and " + (x.g.things.length - 4) + " more" : "") +
+      "</td><td>" + x.g.entitled.map(esc).join(", ") + "</td><td>" + (x.ok ? "yes" : x.unknown ? "unknown (team members not readable)" : "no") + "</td></tr>").join("") + "</table>";
+    const ai = (rc.ai_approvals || []).map(p => p.by).join(", ");
+    h += '<p class="foot">Approved by: ' + esc(perm) + (ai ? ". AI approvals set aside: " + esc(ai) : "") + ". Issued by " + esc(rc.issuer.name) + " on " + esc((rc.issued_at || "").slice(0, 10)) + ".</p>";
+  }
+  if (good) h += '<p class="foot"><strong>Not checked here:</strong> whether these facts are true. This key, <code>' + esc(rc.issuer.public_key) + "</code>, calls itself " + esc(rc.issuer.name) + ', a name anyone can use. Compare the facts with the pull request itself, or run <code>contradish proof verify receipt.json --github</code>, which does it for you.</p>';
+  if (good) h += '<p class="foot"><button id="logbtn" type="button">Check the public log</button> <span id="logres">Sends only this receipt\'s digest to contradish.com and checks the proof here.</span></p>';
+  o.innerHTML = h + "</div>";
+  const b = document.getElementById("logbtn");
+  if (b) b.onclick = () => checkLog(rc);
+}
+const LOG = "https://www.contradish.com/api/log";
+async function H(...parts) {
+  const n = parts.reduce((a, p) => a + p.length, 0), buf = new Uint8Array(n); let i = 0;
+  for (const p of parts) { buf.set(p, i); i += p.length; }
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", buf));
+}
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+async function included(leaf, index, size, path, root) {
+  if (index >= size) return false;
+  let fn = index, sn = size - 1, r = leaf;
+  for (const p of path) {
+    if (sn === 0) return false;
+    if ((fn & 1) || fn === sn) {
+      r = await H(new Uint8Array([1]), p, r);
+      if (!(fn & 1)) while (!(fn & 1) && fn !== 0) { fn >>= 1; sn >>= 1; }
+    } else r = await H(new Uint8Array([1]), r, p);
+    fn >>= 1; sn >>= 1;
+  }
+  return sn === 0 && same(r, root);
+}
+async function checkLog(rc) {
+  const out = document.getElementById("logres");
+  out.textContent = "Checking...";
+  try {
+    const got = await (await fetch(LOG + "?op=proof&digest=" + encodeURIComponent(rc.digest))).json();
+    if (!got.path) { out.textContent = "Not in the public log."; return; }
+    const leaf = await H(new Uint8Array([0]), enc(rc.digest));
+    const ok = hex(leaf) === got.leaf && await included(leaf, got.index, got.tree_size, got.path.map(unhex), unhex(got.root));
+    out.textContent = ok ? "In the public log: entry " + got.index + " of " + got.tree_size + ", logged " + (got.logged_at || "").slice(0, 10) + ". The inclusion proof was checked in this page."
+                         : "The log's proof does not check out: do not rely on it.";
+  } catch (e) { out.textContent = "Could not reach the log."; }
+}
+async function run(text) {
+  let rc; try { rc = JSON.parse(text); } catch (e) { show({ problems: ["That is not valid JSON."] }); return; }
+  show(await check(rc));
+}
+const drop = document.getElementById("drop"), file = document.getElementById("file");
+drop.onclick = () => file.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+drop.ondragleave = () => drop.classList.remove("over");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) f.text().then(run); };
+file.onchange = () => { const f = file.files[0]; if (f) f.text().then(run); };
+document.getElementById("go").onclick = () => run(document.getElementById("paste").value);
+if (location.hash.length > 1) { try { run(decodeURIComponent(location.hash.slice(1))); } catch (e) {} }
+</script>
+</body>
+</html>

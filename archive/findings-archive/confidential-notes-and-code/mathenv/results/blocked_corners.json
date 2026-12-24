@@ -1,0 +1,128 @@
+[
+ {
+  "pair": [
+   2303,
+   7130
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   2559,
+   7611
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   4095,
+   16191
+  ],
+  "matching_corners": [
+   [
+    "BL",
+    "BL"
+   ],
+   [
+    "BL",
+    "TR"
+   ],
+   [
+    "TL",
+    "BL"
+   ],
+   [
+    "TL",
+    "TR"
+   ],
+   [
+    "TR",
+    "BL"
+   ],
+   [
+    "TR",
+    "TR"
+   ]
+  ]
+ },
+ {
+  "pair": [
+   4095,
+   16287
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   5886,
+   6125
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   7417,
+   15793
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   7933,
+   16190
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   8186,
+   16190
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   16190,
+   34303
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   8184,
+   16174
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   15866,
+   16238
+  ],
+  "matching_corners": []
+ },
+ {
+  "pair": [
+   16175,
+   16302
+  ],
+  "matching_corners": [
+   [
+    "BR",
+    "BL"
+   ],
+   [
+    "BR",
+    "TR"
+   ],
+   [
+    "TL",
+    "BL"
+   ],
+   [
+    "TL",
+    "TR"
+   ]
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "correct model": {
+  "instances": 222,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.0,
+  "generative_removed": 9.49,
+  "demand_gate_removed": 9.5
+ },
+ "optimistic generators p=0.1": {
+  "instances": 232,
+  "generative_unsafe": 0.181,
+  "demand_gate_unsafe": 0.181,
+  "generative_removed": 9.78,
+  "demand_gate_removed": 9.78
+ },
+ "optimistic generators p=0.3": {
+  "instances": 233,
+  "generative_unsafe": 0.515,
+  "demand_gate_unsafe": 0.511,
+  "generative_removed": 10.03,
+  "demand_gate_removed": 10.03
+ },
+ "pessimistic generators p=0.1": {
+  "instances": 248,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.0,
+  "generative_removed": 8.62,
+  "demand_gate_removed": 8.62
+ },
+ "pessimistic generators p=0.3": {
+  "instances": 221,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.0,
+  "generative_removed": 6.89,
+  "demand_gate_removed": 6.89
+ },
+ "missed demands q=0.1": {
+  "instances": 226,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.097,
+  "generative_removed": 9.44,
+  "demand_gate_removed": 9.53
+ },
+ "missed demands q=0.3": {
+  "instances": 224,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.353,
+  "generative_removed": 9.75,
+  "demand_gate_removed": 10.12
+ },
+ "one generator fails, gate assumes none": {
+  "instances": 233,
+  "generative_unsafe": 0.129,
+  "demand_gate_unsafe": 0.133,
+  "generative_removed": 9.48,
+  "demand_gate_removed": 9.48
+ },
+ "one generator fails, gate robust to any one": {
+  "instances": 239,
+  "generative_unsafe": 0.0,
+  "demand_gate_unsafe": 0.0,
+  "generative_removed": 3.52,
+  "demand_gate_removed": 3.52
+ },
+ "two generators fail, gate robust to any one": {
+  "instances": 223,
+  "generative_unsafe": 0.009,
+  "demand_gate_unsafe": 0.009,
+  "generative_removed": 3.88,
+  "demand_gate_removed": 3.88
+ }
+}

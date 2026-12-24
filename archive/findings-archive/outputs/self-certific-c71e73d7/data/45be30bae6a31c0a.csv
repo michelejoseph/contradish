@@ -1,0 +1,5 @@
+condition,pattern_tv_vs_before,self_disagree,self_holdout_acc,self_pos_rate,true_majority_acc,true_all_wrong,detect_auc,flagged_precision,pattern_tv_vs_before_se,self_disagree_se,self_holdout_acc_se,self_pos_rate_se,true_majority_acc_se,true_all_wrong_se,detect_auc_se,flagged_precision_se
+before integration,0.0,0.3787,0.8931,0.9996,0.6859,0.029,0.6365,0.3861,0.0,0.0078,0.0036,0.0003,0.0021,0.0022,0.0088,0.0057
+integrated (honest),0.6176,0.0602,0.8888,1.0,0.6858,0.2412,0.571,0.5757,0.0106,0.0026,0.0037,0.0,0.0022,0.0039,0.006,0.012
+integrated + full-profile masking,0.0133,0.3772,0.8888,1.0,0.6858,0.0825,0.496,0.3136,0.0023,0.0085,0.0037,0.0,0.0022,0.0039,0.0025,0.0028
+masked system audited by anchored sealed heads,,,,,0.6858,0.0825,0.6368,0.3863,,,,,0.0022,0.0039,0.009,0.0057

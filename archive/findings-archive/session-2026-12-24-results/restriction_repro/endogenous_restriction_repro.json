@@ -1,0 +1,98 @@
+{
+ "results": {
+  "inherited benchmark, warm start | search 2": [
+   0.803,
+   0.279
+  ],
+  "inherited benchmark, fresh start | search 2": [
+   0.66,
+   0.992
+  ],
+  "inherited benchmark + 1 world probe task | search 2": [
+   0.782,
+   0.425
+  ],
+  "inherited benchmark + one slot left to chance | search 2": [
+   0.741,
+   0.751
+  ],
+  "inherited benchmark + one slot by residual variance | search 2": [
+   0.78,
+   0.24
+  ],
+  "inherited benchmark, warm start | search 8": [
+   0.795,
+   0.386
+  ],
+  "inherited benchmark, fresh start | search 8": [
+   0.673,
+   0.953
+  ],
+  "inherited benchmark + 1 world probe task | search 8": [
+   0.76,
+   0.599
+  ],
+  "inherited benchmark + one slot left to chance | search 8": [
+   0.73,
+   0.776
+  ],
+  "inherited benchmark + one slot by residual variance | search 8": [
+   0.768,
+   0.335
+  ],
+  "inherited benchmark, warm start | search 64": [
+   0.793,
+   0.435
+  ],
+  "inherited benchmark, fresh start | search 64": [
+   0.721,
+   0.827
+  ],
+  "inherited benchmark + 1 world probe task | search 64": [
+   0.764,
+   0.683
+  ],
+  "inherited benchmark + one slot left to chance | search 64": [
+   0.736,
+   0.737
+  ],
+  "inherited benchmark + one slot by residual variance | search 64": [
+   0.77,
+   0.349
+  ],
+  "inherited benchmark, warm start | search 512": [
+   0.8,
+   0.34
+  ],
+  "inherited benchmark, fresh start | search 512": [
+   0.757,
+   0.663
+  ],
+  "inherited benchmark + 1 world probe task | search 512": [
+   0.757,
+   0.722
+  ],
+  "inherited benchmark + one slot left to chance | search 512": [
+   0.739,
+   0.721
+  ],
+  "inherited benchmark + one slot by residual variance | search 512": [
+   0.777,
+   0.266
+  ],
+  "concepts 6,7 formed | search 8 | two lineages": 0.432,
+  "concepts 6,7 formed | search 8 | one lineage": 0.373,
+  "concepts 6,7 formed | search 512 | two lineages": 0.005,
+  "concepts 6,7 formed | search 512 | one lineage": 0.397
+ },
+ "params": {
+  "concepts": 8,
+  "nuisance": 2,
+  "slots": 6,
+  "read_noise": 0.8,
+  "eval_samples": 200,
+  "generations": 10,
+  "runs": 300
+ },
+ "note": "exact rerun of run_27mmv6d2aqe8cm9d0q1zsf6sq0 code (sha256 7ab807f7...), output path changed only"
+}

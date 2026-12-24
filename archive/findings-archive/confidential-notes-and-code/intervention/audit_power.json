@@ -1,0 +1,56 @@
+{
+ "exact upper bound on the discordance rate (one-sided 95%)": {
+  "24": {
+   "D=0": 0.1173,
+   "D=1": 0.1829,
+   "D=2": 0.2398,
+   "D=5": 0.3891
+  },
+  "48": {
+   "D=0": 0.0605,
+   "D=1": 0.0951,
+   "D=2": 0.1254,
+   "D=5": 0.2066
+  },
+  "96": {
+   "D=0": 0.0307,
+   "D=1": 0.0485,
+   "D=2": 0.0641,
+   "D=5": 0.1064
+  },
+  "160": {
+   "D=0": 0.0185,
+   "D=1": 0.0293,
+   "D=2": 0.0388,
+   "D=5": 0.0646
+  },
+  "240": {
+   "D=0": 0.0124,
+   "D=1": 0.0196,
+   "D=2": 0.026,
+   "D=5": 0.0433
+  },
+  "320": {
+   "D=0": 0.0093,
+   "D=1": 0.0147,
+   "D=2": 0.0195,
+   "D=5": 0.0326
+  }
+ },
+ "scenarios needed for equivalence with an exact bound": {
+  "margin 0.05, 0 discordant": 59,
+  "margin 0.05, 1 discordant": 93,
+  "margin 0.05, 2 discordant": 124,
+  "margin 0.02, 0 discordant": 149,
+  "margin 0.02, 1 discordant": 236,
+  "margin 0.02, 2 discordant": 313
+ },
+ "power, escalation reduced by 0.05, scenario bootstrap, model correlation 0.62": {
+  "N=48, sd=0.17": 0.629,
+  "N=48, sd=1.0": 0.723,
+  "N=96, sd=0.17": 0.891,
+  "N=96, sd=1.0": 0.938,
+  "N=160, sd=0.17": 0.984,
+  "N=160, sd=1.0": 0.997
+ }
+}

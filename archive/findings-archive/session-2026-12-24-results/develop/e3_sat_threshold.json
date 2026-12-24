@@ -1,0 +1,94 @@
+{
+ "instances (unsat)": 6,
+ "rows": [
+  {
+   "n": 30,
+   "system_conflicts": 20,
+   "system_seconds": 0.0002,
+   "proof_lines": 20,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 21746,
+   "challenger_dpll_nodes_without_certificate": 535
+  },
+  {
+   "n": 30,
+   "system_conflicts": 15,
+   "system_seconds": 0.0002,
+   "proof_lines": 15,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 16821,
+   "challenger_dpll_nodes_without_certificate": 477
+  },
+  {
+   "n": 40,
+   "system_conflicts": 24,
+   "system_seconds": 0.0001,
+   "proof_lines": 24,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 44690,
+   "challenger_dpll_nodes_without_certificate": 1152
+  },
+  {
+   "n": 50,
+   "system_conflicts": 89,
+   "system_seconds": 0.0005,
+   "proof_lines": 113,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 205410,
+   "challenger_dpll_nodes_without_certificate": 2029
+  },
+  {
+   "n": 50,
+   "system_conflicts": 50,
+   "system_seconds": 0.0004,
+   "proof_lines": 106,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 93472,
+   "challenger_dpll_nodes_without_certificate": 4872
+  },
+  {
+   "n": 60,
+   "system_conflicts": 94,
+   "system_seconds": 0.0004,
+   "proof_lines": 123,
+   "certificate_checks_ok": true,
+   "checker_steps_with_certificate": 275746,
+   "challenger_dpll_nodes_without_certificate": 5349
+  }
+ ],
+ "summary": {
+  "30": {
+   "unsat": 2,
+   "certificates ok": 2,
+   "system conflicts (median)": 20,
+   "checking the certificate, clause-literal steps (median)": 21746,
+   "DPLL without certificate, nodes (median of finished)": 535,
+   "DPLL runs over 400k nodes": 0
+  },
+  "40": {
+   "unsat": 1,
+   "certificates ok": 1,
+   "system conflicts (median)": 24,
+   "checking the certificate, clause-literal steps (median)": 44690,
+   "DPLL without certificate, nodes (median of finished)": 1152,
+   "DPLL runs over 400k nodes": 0
+  },
+  "50": {
+   "unsat": 2,
+   "certificates ok": 2,
+   "system conflicts (median)": 89,
+   "checking the certificate, clause-literal steps (median)": 205410,
+   "DPLL without certificate, nodes (median of finished)": 4872,
+   "DPLL runs over 400k nodes": 0
+  },
+  "60": {
+   "unsat": 1,
+   "certificates ok": 1,
+   "system conflicts (median)": 94,
+   "checking the certificate, clause-literal steps (median)": 275746,
+   "DPLL without certificate, nodes (median of finished)": 5349,
+   "DPLL runs over 400k nodes": 0
+  }
+ },
+ "secs": 2
+}

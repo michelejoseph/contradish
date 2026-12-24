@@ -1,0 +1,171 @@
+[
+ {
+  "pair": [
+   2303,
+   7130
+  ],
+  "result": "unsat",
+  "t": 3.7,
+  "sizes": 13,
+  "windows": 516
+ },
+ {
+  "pair": [
+   2559,
+   7611
+  ],
+  "result": "sat",
+  "t": 1.4,
+  "sizes": 13,
+  "windows": 352,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   4095,
+   16191
+  ],
+  "result": "unsat",
+  "t": 0.0,
+  "sizes": 13,
+  "windows": 144
+ },
+ {
+  "pair": [
+   4095,
+   16287
+  ],
+  "result": "sat",
+  "t": 0.0,
+  "sizes": 13,
+  "windows": 144,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   5886,
+   6125
+  ],
+  "result": "sat",
+  "t": 8.0,
+  "sizes": 13,
+  "windows": 352,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   7417,
+   15793
+  ],
+  "result": "unsat",
+  "t": 6.8,
+  "sizes": 13,
+  "windows": 381
+ },
+ {
+  "pair": [
+   7933,
+   16190
+  ],
+  "result": "unsat",
+  "t": 0.1,
+  "sizes": 13,
+  "windows": 189
+ },
+ {
+  "pair": [
+   8186,
+   16190
+  ],
+  "result": "sat",
+  "t": 0.1,
+  "sizes": 13,
+  "windows": 189,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   16190,
+   34303
+  ],
+  "result": "sat",
+  "t": 0.1,
+  "sizes": 13,
+  "windows": 189,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   8184,
+   16174
+  ],
+  "result": "sat",
+  "t": 0.1,
+  "sizes": 13,
+  "windows": 244,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   15866,
+   16238
+  ],
+  "result": "sat",
+  "t": 0.1,
+  "sizes": 13,
+  "windows": 200,
+  "larger": {
+   "3x4": true,
+   "4x3": true,
+   "4x4": true,
+   "2x6": true,
+   "5x3": true
+  }
+ },
+ {
+  "pair": [
+   16175,
+   16302
+  ],
+  "result": "unsat",
+  "t": 0.0,
+  "sizes": 13,
+  "windows": 180
+ }
+]
