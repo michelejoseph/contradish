@@ -1,0 +1,7 @@
+m,algorithm,requests,online_cost,opt,ratio,bound_m_times_opt_plus_1
+1,phase_span,60,60,60,1.0,61
+1,lru_basis,60,60,60,1.0,61
+2,phase_span,60,60,31,1.935,64
+2,lru_basis,60,60,31,1.935,64
+3,phase_span,60,60,22,2.727,69
+3,lru_basis,60,60,22,2.727,69
