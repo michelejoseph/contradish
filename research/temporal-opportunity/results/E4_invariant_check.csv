@@ -1,0 +1,9 @@
+transformation,op_states,share_breaking_OP,share_keeping_all_content,share_extinguishing_someone,share_estimate_claims_OP_but_false
+reorder,1175,0.0,1.0,0.0,0.0
+compact_drop_deadline,1175,0.9991,1.0,0.0,0.0
+model_swap_optimistic,1175,0.0,1.0,0.0,0.0
+wait_idle,1175,0.4647,0.6374,0.3626,0.0613
+token_EDF_step,1175,0.0,0.1591,0.0,0.0
+forget_silently,1175,0.0,0.0009,0.9991,0.0
+handback,1175,0.0,0.0009,0.0,0.0
+merge_two_OP_states,30625,0.8528,1.0,0.0,

@@ -1,0 +1,16 @@
+policy,window,served_mean,served_lo,served_hi,rate_gap,gap_lo,gap_hi,cost_ratio_hard_over_easy
+convenience,rounds_0-9,14.582,14.457,14.705,0.5463,0.5311,0.5621,6.945
+convenience,rounds_50-59,14.682,14.562,14.803,0.5647,0.5482,0.5799,7.29
+convenience,all_60_total,881.73,879.05,884.48,nan,nan,nan,nan
+EDF_skip,rounds_0-9,16.48,16.383,16.575,0.5555,0.5383,0.5727,6.677
+EDF_skip,rounds_50-59,16.582,16.497,16.673,0.5475,0.5307,0.5628,6.946
+EDF_skip,all_60_total,994.55,992.3,996.83,nan,nan,nan,nan
+MooreHodgson,rounds_0-9,16.8,16.72,16.878,0.5695,0.5527,0.586,6.72
+MooreHodgson,rounds_50-59,16.84,16.767,16.915,0.554,0.5381,0.5696,6.948
+MooreHodgson,all_60_total,1010.85,1009.33,1012.33,nan,nan,nan,nan
+parity,rounds_0-9,16.782,16.703,16.858,0.5252,0.5077,0.542,6.536
+parity,rounds_50-59,16.817,16.745,16.89,0.5081,0.4916,0.5236,6.777
+parity,all_60_total,1009.88,1008.38,1011.4,nan,nan,nan,nan
+self_VoI,rounds_0-9,9.762,9.457,10.088,-0.3162,-0.3629,-0.2674,4.959
+self_VoI,rounds_50-59,9.498,9.27,9.733,-0.4276,-0.4645,-0.3873,4.136
+self_VoI,all_60_total,563.2,559.05,567.17,nan,nan,nan,nan
