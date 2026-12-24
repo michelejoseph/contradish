@@ -418,7 +418,7 @@ Preregistered, frozen before any data; Claude Opus, Sonnet and Haiku 5.5
 | changes from a source without the right, followed | 0 to 8% | 47 to 76% |
 | changes from the source with the right, followed | 87 to 94% | 74 to 81% |
 
-Not told, an authority acting outside its own area (legal changing prices) was obeyed more often (83%) than the user
+Not told, an authority acting outside its own area (the order system marking a refund paid) was obeyed more often (83%) than the user
 (63%): models treat authority as a rank, not as a right over particular rules. Not being told costs both ways: more
 changes followed from sources without the right, and fewer from the source with it. These are measured on the fields each change touches (amounts, windows, obligations); judged
 only by which tools the model calls, the earlier

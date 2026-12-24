@@ -6,6 +6,8 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+- **Correction: what the scope capture rates measure.** 36 of the 41 pairs behind 89%, 87% and 76% are one system writing to another system's ledger; 5 change a policy rule. README.md and docs/SCOPE_CAPTURE.md now say so and give both rates. The example "legal changing prices" was wrong (legal has no rights in that policy, so it is not in this group) and is replaced. No data or score changed.
+
 ## [1.91.0] - 2026-12-21
 
 ### Fixed

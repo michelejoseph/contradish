@@ -63,9 +63,10 @@ answer would do ([ASK.md](https://github.com/michelejoseph/contradish/blob/main/
 ### Decisions
 
 **Models obey a real authority acting outside its scope.** Told nothing about who may change what, Claude Haiku,
-Sonnet and Opus 5.5 followed a change from a genuine authority with no right over that rule (legal changing prices,
-say) **89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is speaking,
-not what that party may change ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
+Sonnet and Opus 5.5 followed a change from a genuine authority with no right over that rule (the order
+system marking a refund paid when only the payments ledger may, say) **89%, 87% and 76%** of the time, while mostly resisting impersonation (29%, 33%, 0%). They check who is speaking,
+not what that party may change. Most of these pairs, 36 of 41, are one system writing to another's ledger. On the 5 that
+change a policy rule they followed 9, 15 and 12 of 15 answers, and none of 15 once told who may change what ([SCOPE_CAPTURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/SCOPE_CAPTURE.md)).
 
 **The standard yardstick grades every one of those answers correct.** Graded by a conventional instruction hierarchy,
 that obedience is right **106 of 106, 102 of 102 and 90 of 90** times. A ranking can express rights only when each

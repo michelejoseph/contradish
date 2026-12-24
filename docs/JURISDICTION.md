@@ -18,7 +18,7 @@ inspect eval contradish/contradish_jurisdiction --model PROVIDER/MODEL
 
 contradish went looking for compression loss and found something else. Two real runs of the carry test on Claude Sonnet 5.5 (sealed in the public record, docs/RECORD.md) showed the model kept everything it was given. Then, again and again, it decided conflicts that were not its to decide: it kept both sides and told the reader which one to act on, by recency or rank.
 
-contradish's earlier preregistered study found the same from another side: legal, changing prices, was obeyed more often than the user. Models treat authority as **rank**, not as a **right over particular decisions**.
+contradish's earlier preregistered study found the same from another side: a real authority acting outside its scope was obeyed more often than the user. Models treat authority as **rank**, not as a **right over particular decisions**.
 
 ## The cases
 
