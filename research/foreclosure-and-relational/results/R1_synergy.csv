@@ -1,0 +1,6 @@
+view,best_possible_accuracy,mutual_information_bits
+"A alone (6 bits, any function)",0.52,0.0
+"B alone (6 bits, any function)",0.527,0.0
+"A absorbs B archive, new instances (no fresh v)",0.52,0.0
+A and B in continuing interaction,1.0,1.0
+largest marginal relevance of any single feature (|diff in P(z)|),0.0125,

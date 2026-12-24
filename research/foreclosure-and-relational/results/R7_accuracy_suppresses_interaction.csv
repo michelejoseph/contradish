@@ -1,0 +1,9 @@
+prior_knowledge_n0,blind_checkin_rate,mean_questions_asked,detected_share,median_detection_delay,mean_wrong_predictions_after_change
+2,0.0,924.1,0.833,84,478.9
+2,0.02,1151.9,1.0,79,304.1
+10,0.0,762.6,0.533,86,534.1
+10,0.02,1006.0,1.0,114,344.3
+50,0.0,0.0,0.0,,599.5
+50,0.02,253.3,1.0,253,396.6
+200,0.0,0.0,0.0,,599.5
+200,0.02,60.0,0.267,1644,587.8

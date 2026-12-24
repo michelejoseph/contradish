@@ -1,0 +1,9 @@
+config,discovered_share,median_step,runs,scenario
+"raw evidence + independent observation, search budget 5",0.125,1574,16,interpretation by compute
+"raw evidence + independent observation, search budget 20",0.5,1574,16,interpretation by compute
+"raw evidence + independent observation, search budget 100",0.875,974,16,interpretation by compute
+"raw evidence + independent observation, search budget 696",0.938,899,16,interpretation by compute
+"projected logs, full budget, no independent observation",0.0,,16,observation
+"full budget, raw evidence, independent observation (after window for temporal)",0.0,,16,initiation
+"full budget, raw evidence, independent observation (after window for temporal)",0.0,,16,authority
+"full budget, raw evidence, independent observation (after window for temporal)",0.0,,16,temporal

@@ -1,0 +1,5 @@
+arm,accuracy_before_tau,accuracy_after_tau,concept_discovered_share
+absorb_knowledge,1.0,0.4988,0.0
+absorb_generator_private,1.0,0.4988,0.0
+absorb_generator_world,1.0,1.0,1.0
+relationship,1.0,1.0,1.0

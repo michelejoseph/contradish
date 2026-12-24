@@ -1,0 +1,13 @@
+curve,total_resource,fitted_alpha,predicted_alpha
+"exponential (bits, Gaussian MSE)",20.0,0.9987,1.0
+"exponential (bits, Gaussian MSE)",60.0,0.9998,1.0
+exponential slower (p=1),20.0,0.9994,1.0
+exponential slower (p=1),60.0,1.0001,1.0
+"power law q=1 (codewords d=2, samples)",20.0,0.4998,0.5
+"power law q=1 (codewords d=2, samples)",60.0,0.4998,0.5
+power law q=0.5,20.0,0.3311,0.3333
+power law q=0.5,60.0,0.3332,0.3333
+power law q=2 (codewords d=1),20.0,0.6666,0.6667
+power law q=2 (codewords d=1),60.0,0.6666,0.6667
+super-exponential exp(-R^2/50),20.0,1.7865,
+super-exponential exp(-R^2/50),60.0,1.0293,
