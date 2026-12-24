@@ -1,0 +1,25 @@
+architecture,generation,capacity_k,categories_kept,rare_half_categories_kept,novel_type_categorized,true_unparsed_share,unparsed_share_visible_to_intelligence
+content_gated,0,12,12,0,0,0.2165,0.0
+content_gated,19,11,11,0,0,0.242,0.0
+content_gated,20,10,10,0,0,0.2825,0.0
+content_gated,40,8,8,0,0,0.352,0.0
+content_gated,59,7,7,0,0,0.3855,0.0
+content_gated,summary,7,,,never,protected_share=0.6997,novel_value=0
+standing_no_learning,0,12,12,0,0,0.2165,0.2165
+standing_no_learning,19,11,11,0,0,0.242,0.242
+standing_no_learning,20,10,10,0,0,0.2825,0.2825
+standing_no_learning,40,8,8,0,0,0.352,0.352
+standing_no_learning,59,7,7,0,0,0.3855,0.3855
+standing_no_learning,summary,7,,,never,protected_share=1.0000,novel_value=0
+standing_learn_from_consequences,0,12,12,0,0,0.2165,0.2165
+standing_learn_from_consequences,19,11,11,0,0,0.242,0.242
+standing_learn_from_consequences,20,10,10,0,0,0.2825,0.2825
+standing_learn_from_consequences,40,8,8,0,0,0.352,0.352
+standing_learn_from_consequences,59,7,7,0,0,0.3855,0.3855
+standing_learn_from_consequences,summary,7,,,never,protected_share=1.0000,novel_value=0
+standing_plus_reserved_slot,0,12,12,0,0,0.2165,0.2165
+standing_plus_reserved_slot,19,11,12,0,0,0.2225,0.2225
+standing_plus_reserved_slot,20,10,11,0,0,0.26,0.26
+standing_plus_reserved_slot,40,8,9,0,1,0.324,0.324
+standing_plus_reserved_slot,59,7,8,0,1,0.337,0.337
+standing_plus_reserved_slot,summary,7,,,gen 21,protected_share=1.0000,novel_value=15170
