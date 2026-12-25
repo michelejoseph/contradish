@@ -2,6 +2,11 @@
 
 Starting point (not a novelty claim): for hyperplanes of a modular geometry, the common retained flat has codimension equal to the rank of the accumulated normals. Oscillating between two directions and sweeping through independent ones therefore cost the same per move but retain very different structure.
 
+**Erratum (2026-12-24, second pass; details in COMPOSITION2.md).**
+- **Compounding.** The statements below that losses never compound multiplicatively hold for **rank** losses only. **Inferential accessibility**, the share of queries that can still be answered, compounds multiplicatively whenever queries combine components or revisions are transversal. For independent components with combined queries, the retained share is exactly q^{−Σ d_i}.
+- **Splitting into components.** Additive leverage under splitting holds only for queries confined to single components.
+- **Large q.** H_m^{(q)} tends to m from below. It is the advantage of randomization that vanishes, not the ratio.
+
 **Summary.** Every composition law found here is one of four known laws:
 - the modular law;
 - the q-integer identity [a + b] = [a] + q^a[b];
@@ -131,7 +136,7 @@ The relationship therefore spans the free matroid and every projective geometry.
 - **Leverage compounds:** by the factor q^{(new independent rank)} under joins, and only for independent rank.
 - **Costs add:** verification is the size of a basis, and revision is a rank change.
 - **Fragility does not dilute:** a(r) ≥ (q − 1)/q at every size. This is a consequence of the five facts above and not separately classical, as far as I know.
-- **The ratio adds over ranks,** Σ a(j). As q → ∞, a(j) → 1 and H_m^{(q)} → m, the deterministic ratio. *In geometries with high leverage, randomized hedging gains nothing, because almost all derived structure depends on any revision.*
+- **The ratio adds over ranks,** Σ a(j). As q → ∞, a(j) → 1 and H_m^{(q)} → m **from below**; m is the deterministic ratio. *(Corrected, see COMPOSITION2.md §3.)* What vanishes in high-leverage geometries is the *advantage* of randomization, m − H_m^{(q)} = Σ_{j≥2} [j−1]_q/[j]_q, which is about (m − 1)/q.
 
 **Proposition 4.6 (survival of nested derivations under the symmetric hedge; chain rule in the quotient).** Under the clock-race hedge, which is uniform over the hyperplanes containing U, a support S survives a move with probability
 
@@ -174,14 +179,14 @@ At rate 1/2, s* = √2 − 1 ≈ 0.414 for q = 2, and ≈ 0.366 for q = 3. This 
 So some stored element has at least λ = |F|/r dependents, where λ is the leverage per stored element. In PG, every basis element has q^{r−1} = λ · r · a(r) of them.
 
 **Proposition 6.2 (elementary).** e ∈ supp_B(f) only if e and f lie in the same connected component of M|F, because the fundamental circuit lies in one component.
-- **Direct sums isolate dependence** and make leverage additive, Σ_b [r_b]_q.
+- **Direct sums isolate dependence** and make leverage additive, Σ_b [r_b]_q, **but only for queries confined to single components** (matroid direct sum). *(Corrected, see COMPOSITION2.md §1.)* If queries may combine components (vector-space direct sum), leverage is q^{Σ r_b}, which is multiplicative, and accessibility losses multiply too.
 - **A connected projective block compounds leverage** and makes dependence a constant fraction.
 
 **Corollary 6.3 (dependence on earlier abstractions grows with what is built on them).** If G ⊇ F in PG, every basis element of F extends to a basis of G and supports q^{r(G)−1} points of G. This is a fraction a(r(G)) ≥ (q − 1)/q of everything built later.
 
 **Answer.** With irredundant storage, no architecture achieves leverage λ without some element having at least λ dependents (Proposition 6.1). There are exactly two ways out, and each has an exact price:
 - **Redundancy,** with leverage times robustness at most q^{r−1} (Proposition 5.2).
-- **Decomposition into components,** which turns compounding leverage into additive leverage (Proposition 6.2).
+- **Decomposition into components,** which turns compounding leverage into additive leverage **for queries confined to single components** (Proposition 6.2). For combined queries it does not; see COMPOSITION2.md §1.
 
 "Without accumulating proportionate dependence" is therefore achievable only by giving up proportionate leverage.
 
