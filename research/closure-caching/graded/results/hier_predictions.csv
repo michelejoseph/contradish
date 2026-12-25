@@ -1,0 +1,6 @@
+space,ranks,instances,violations_of_OPT_i_plus_4eta
+GF(2)^4,"(2, 3)",150,0
+GF(3)^3,"(1, 2)",150,0
+GF(2)^5,"(2, 3, 4)",150,0
+GF(3)^4,"(2, 3)",150,0
+largest (FTP_i - OPT_i)/eta,,,3.0

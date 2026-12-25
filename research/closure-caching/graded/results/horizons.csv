@@ -1,0 +1,16 @@
+t,reconstruction horizons,min_storage
+1,"W1 from W1, W2 from W2",6
+1,"W1 from W1, W2 from W3",5
+1,"W1 from W2, W2 from W2",5
+1,"W1 from W2, W2 from W3",5
+1,"W1 from W3, W2 from W3",4
+2,"W1 from W1, W2 from W2",9
+2,"W1 from W1, W2 from W3",8
+2,"W1 from W2, W2 from W2",8
+2,"W1 from W2, W2 from W3",7
+2,"W1 from W3, W2 from W3",6
+3,"W1 from W1, W2 from W2",12
+3,"W1 from W1, W2 from W3",10
+3,"W1 from W2, W2 from W2",10
+3,"W1 from W2, W2 from W3",9
+3,"W1 from W3, W2 from W3",7

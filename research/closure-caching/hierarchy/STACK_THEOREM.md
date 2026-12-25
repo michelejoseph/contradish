@@ -222,3 +222,29 @@ These test the construction itself against the exact solver, not just the equali
 3. **(Single layer, non-modular.)** In non-modular matroids, Lemma A can fail and the rule is undefined. Is there a single-layer offline optimum with a Belady-type description?
 4. **(Online.)** The coupling question of `HIERARCHY.md` §5 for the optimal hedges is unchanged by this theorem, which is offline.
 5. **(Derived operations.)** `HIERARCHY.md` §8 is unchanged. Wherever derived objects keep the closure system modular, Theorem E now applies.
+
+## 11. Addendum: the prediction bound for hierarchies
+
+`PROOFS.md` §5 proved, for one layer, that following the predicted optimum costs at most OPT(actual) + 4η, where η is the number of mispredicted requests. The stack theorem extends this to hierarchies, layer by layer.
+
+**Nested follow-the-prediction (nested FTP).**
+- Compute the rule's nested schedule S_1, S_2, ... on the predicted sequence p.
+- At step t, move to S_t.
+- If the actual request x_t is not in S_t's bottom layer, apply one step of the rule for x_t with any basis order, called a nested repair.
+
+**Lemma R (nested repair).** In a modular lattice, for any nested chain and request x, one step of the rule with any common order gives a nested chain containing x. It costs a_i ≤ 1 in each layer. This is Lemmas B and C, which use the future order only to choose among bases.
+
+**Theorem P.** If p differs from the actual sequence a in η positions, nested FTP costs at most OPT_i(a) + 4η in every layer i. Hence its total is at most nested OPT(a) + 4η Σ c_i, by Theorem E.
+
+*Proof.*
+1. **FTP against the predicted optimum.** A repair at step t costs at most 1 per layer. Returning to S_{t+1} from the repaired chain costs at most 1 more than d(S_t, S_{t+1}), by the triangle inequality, since d is a metric in modular lattices (§1). So FTP_i ≤ (layer-i cost of the schedule) + 2η = OPT_i(p) + 2η, because the rule's schedule is layer-optimal for p (Theorem D).
+2. **The predicted optimum against the actual one.** Take a layer-i optimal schedule for a. At each mismatched position t:
+   - repair it to a flat containing p_t, at cost at most 1. Some rank-k_i flat containing p_t lies within distance 1 of any rank-k_i flat;
+   - return at the next step, at cost at most 1 more.
+   The result is feasible for p, so OPT_i(p) ≤ OPT_i(a) + 2η. ∎
+
+**Check** (`../graded/results/hier_predictions.csv`, against exact per-layer optima):
+- GF(2)^4 with ranks (2,3), GF(3)^3 with (1,2), GF(2)^5 with (2,3,4) and GF(3)^4 with (2,3); 150 random instances each, η ≤ 4.
+- No violation in 600 instances. The largest observed (FTP_i − OPT_i)/η was 3.
+
+**Not extended.** The robust combination of `PROOFS.md` (doubling against FIFO-basis) would need a nested online algorithm with a proven ratio. The coupled random replacement of `HIERARCHY.md` Proposition 5 is the candidate, but I have not written out the combination.

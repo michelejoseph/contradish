@@ -2,6 +2,8 @@
 
 Michele's objection to `COMPOSITION.md` is correct. That note said losses never compound multiplicatively, which is true of *rank* losses and false of the *inferential* losses they cause. Corrections to `COMPOSITION.md` are listed in §8, and that file now carries them.
 
+> **Erratum (2026-12-24, later the same day).** Additive note; the text below is unchanged. Theorem 6.1's minimum Σ_j n_q(Δ_j, d) holds for the *local* requirement, where each level is rebuilt from stored elements lying inside it. If any surviving element may be used (cross-level reconstruction), the minimum is n_q(k_L, d): 7, not 12, for the binary flag (1,2,3) at d = 4 (Michele's correction). The "shared optimum" column of the §6 table is the local optimum, and the graded-redundancy rule of §7 holds for the local architecture only. See `../graded/GRADED_REDUNDANCY.md`.
+
 **None of the individual laws below is claimed as new.** Each is classical: the modular law, generating functions, supermodular orderings, FKG and Topkis, the Griesmer and Plotkin bounds, and priority encoding. §7 asks whether their interaction gives an optimization principle that is not already known.
 
 The checks are in `results/composition2_checks.csv` and `results/reach_vs_retention.csv`.
