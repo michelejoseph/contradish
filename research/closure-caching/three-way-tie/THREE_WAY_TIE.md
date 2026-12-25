@@ -1,6 +1,9 @@
 # The three-way tie inequality: a proof of the cross condition, and with it Conjecture 8.1 (confidential, 2026-12-24)
 
-**Status: proof written and then re-checked line by line (§5), with exact-rational checks by an independent solver.** Both passes were made by the same author, so a reader who did not write it is still needed before the manuscript is changed. `MANUSCRIPT.md` is unchanged.
+**Status.**
+- **The proof** was written, then re-checked line by line by its author (§5).
+- **An independent referee** then checked it: a separate agent that saw only the manuscript and this note, and wrote its own exact checks. The report is `REFEREE_REPORT.md`, summarized in §6. Its verdict: Lemma T is correct, and Theorem X is correct with wording fixes only. Those fixes are applied below.
+- **Still needed:** a human expert, before the manuscript is changed. `MANUSCRIPT.md` is unchanged.
 
 **Scope of the resulting theorem, if it stands** (§5.4 gives the full statement):
 - **Where it holds:** every modular matroid of rank m + 1 with cache rank m, three or more blocks, and the manuscript's cost model. Together with Corollary 8.5 for two blocks and PAPER.md for one, this gives R(N) = 1 + g for every modular N of rank m + 1.
@@ -46,7 +49,14 @@ So no bound on the pair differences alone can prove (X). The proof below adds on
 
 ## 3. The cross condition
 
-**Theorem X.** For every modular matroid and every transition, (X) holds. Hence condition (O) holds, and with Theorem 8.4(1), the monotonicity hypothesis of Theorem 6.4(2) holds. So Conjecture 8.1 is true and R(N) = 1 + g.
+**Theorem X.** Let N be modular with n ≥ 3 blocks; then m ≥ 2. At every state with Σx ≥ 3, a third active block, x_j ≥ 1 and x_b ≥ 1, (X) holds. (Wording fixed after the referee's report.)
+
+The other transitions Theorem 6.4(2) needs are covered as follows:
+- **x_b = 0:** w^h_b = 0 on both sides, so (O) is trivial.
+- **Only j and b active:** see the proof.
+- **The last step of a segment** (Σx = 2): this has zero excess automatically, because only one hyperplane survives.
+
+The conclusion below is for all of these together. Hence condition (O) holds, and with Theorem 8.4(1), the monotonicity hypothesis of Theorem 6.4(2) holds. So Conjecture 8.1 is true and R(N) = 1 + g.
 
 *Proof.* Fix a state x, the requested block j (x_j ≥ 1) and another block b (x_b ≥ 1).
 - **If no third block is active,** only j and b are active. Then w^h_b = 1 − w^h_j, and (O) for b is the aggregate statement of Theorem 8.4(2). (Corrected in §5: an earlier version appealed to A_{jb} ≥ 0 here, which is not the right expression in this case.)
@@ -80,6 +90,8 @@ Let M = max(0, max over active c of (h_c − h_b)), and let δ = h_j − h_b. By
 5. **Case M < δ.** Then M < 1, since δ ≤ 1. Write the integrand as (1 − M)(f_j − δ'' f'_j) with δ'' = (δ − M)/(1 − M) ∈ (0, 1]. The weight w = f_b H satisfies w e^t non-decreasing. So ∫ w (f_j − δ'' f'_j) ≥ 0 by the argument the manuscript uses for A_{jb} ≥ 0. That is the stage form f − δ'' f' = β_r[(1 + δ''β_r)p_r − δ''β_{r−1}p_{r−1}], with Lemma 8.3(3), valid for every δ'' ≤ 1. ∎
 
 **What the proof uses.** It uses only:
+- Proposition 8.6(1);
+- Theorem 8.4(1) and (2);
 - Theorem 6.3, parts (1), (2) and (3);
 - Lemma 8.3(3);
 - the rate-1 stage property;
@@ -194,3 +206,38 @@ The values of max(2h_c − h_j − h_b) agree with the floating-point implementa
 - **Theorem 8.8's uniqueness** concerns span-respecting policies only. It is unchanged.
 
 **Still needed:** a reader other than the author.
+
+## 6. Independent referee (2026-12-24)
+
+A separate agent checked the proof. It saw only `MANUSCRIPT.md`, `PAPER.md` and §§1 to 4 of this note, formed its verdict before reading §5, and wrote its own exact checks. The report is `REFEREE_REPORT.md`.
+
+**Verdict.** Lemma T is correct. Theorem X is correct, with wording fixes only, all applied above:
+- state m ≥ 2;
+- restrict (X) to states with a third active block;
+- add the trivial case x_b = 0;
+- note that the transitions needed have Σx ≥ 3, the last step of a segment having zero excess automatically;
+- list Proposition 8.6(1) and Theorem 8.4 among the results used.
+
+**Proposition 8.6(3).** The referee re-derived it independently and found the same single boundary term, −δ f_j(0) f_b(0) H(0). Its reading:
+- the term vanishes whenever a third block is active;
+- in the two-active case, it is nonzero only at x = e_j + e_b, where Σx = 2 and the cross statement is not needed;
+- so the identity holds at every needed state, and the manuscript's exclusion clause is ambiguous rather than wrong.
+
+Theorems 8.4(1) and (2), Lemmas 8.3(1), (2) and (3), Lemma 6.3a to 6.3c and Theorem 6.3 were re-derived and found correct.
+
+**The referee's own exact checks** cover 60 non-isomorphic configurations with 3 to 5 blocks and 7,584 transitions:
+- **The hedge** is a probability vector everywhere.
+- **The pair identity and Proposition 8.6(1)** hold with equality.
+- **No (S) or (O) violation.**
+- **Lemma T** has minimum slack 0.2069. Its maximum of 2h_c − h_j − h_b is 0.686396, for two points ⊕ PG(4,7), matching §5.3.
+- **Floating point.** Proposition 8.6(3) matches the exact cross difference to 3e-13.
+
+**Tightness.** On the face where j and b are both points, A + tie changes sign exactly at M = 1/2. So Lemma T is tight there.
+
+**Still for a human expert** (the referee's list):
+- the transport and constant bookkeeping in Theorem 6.4(2);
+- Theorems 4.1 and 6.2;
+- the structure theorem for modular matroids, and Lemma 3.1 for non-Desarguesian planes;
+- a novelty check against the paging and metrical-service-system literature, now that the result would be unconditional.
+
+**For when this is merged.** The manuscript's abstract, status lines and Section 8 must be updated together. That is not done here.
