@@ -52,7 +52,7 @@
 | Theorem D, proof of the lower bound | **Corrected (gap).** It used the linear W_h as the value of the free game with terminal values h, which requires that no state be clipped. That had only been checked numerically. | Theorem 6.2 gives a direct proof with an equalizing adversary that needs no relative values. Theorem 6.3 also proves that no state is clipped. |
 | Theorem E | Valid; its hypothesis is halved, since non-negativity is now a theorem | Theorems 6.3 and 6.4(2) |
 | §5, R = 1 + g for 339 configurations | Valid (computer-assisted) | Appendix A |
-| §6 open problem 1 | Narrowed to monotonicity alone | Conjecture 8.1 |
+| §6 open problem 1 | Proved for two blocks. In general, the requested block's condition and the aggregate condition are proved. What remains is one inequality on three-way tie densities, for three or more blocks. | Theorem 8.4, Corollary 8.5, Proposition 8.6 |
 | §8, citation "Gan and Sun 2026" | **Corrected:** the authors are Gan, Sun and Umboh | Section 9 |
 | §8, "read Achlioptas, Chrobak and Noga" | Done, through an automatic summary of its full text. It treats uniform paging only and uses no clock race. | Section 9 |
 
@@ -74,6 +74,8 @@
 - the forced-start long-run theory;
 - the equalizing adversary;
 - the non-negativity theorem;
+- the tie-Laplacian form of the hedge;
+- the two-block theorem;
 - exact rational ratios.
 
 **Classical:**
@@ -83,6 +85,6 @@
 - Poisson equations.
 
 **Open:**
-- Conjecture 8.1;
+- Conjecture 8.1 for three or more blocks, now reduced to the inequality of Proposition 8.6(3);
 - hypermodular non-modular matroids;
 - ambient rank above m + 1.

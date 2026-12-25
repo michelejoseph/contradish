@@ -42,3 +42,7 @@ This folder holds a theory of what a reasoner can and cannot accumulate when dis
 ## Regional certificates: investigation closed (2026-12-24)
 
 `CERTIFICATE_CLOSURE.md`: the regional completeness certificate (L4) is rank-nullity on a matroid quotient; localization is monotone-predicate minimization (group testing, QuickXplain); no provable advantage over designed queries with the same prior; certifying a region outside the binary framework needs C(s, r) queries (Robinson and Welsh 1980). Closed; no experiment run.
+
+## Reusing work after its assumptions are rejected: closed (2026-12-24)
+
+`WORK_REUSE_CLOSURE.md`: maps derivations that avoid the rejected assumption to truth-maintenance labels, derivations that use it to weakest-premise extraction (explanation-based generalization, interpolation), reuse across frameworks to theory interpretations and proof repair, computational reuse to self-adjusting computation, and work done before any assumption is chosen to knowledge compilation; distinguishes stable-meaning observations from framework-laden ones. No precise unresolved problem found; closed, no experiment.

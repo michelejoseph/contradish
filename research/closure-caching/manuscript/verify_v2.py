@@ -118,3 +118,29 @@ for bl in fams:
 D = pd.DataFrame(rows); D.to_csv(f'{OUT}/conjecture81_float_search.csv', index=False)
 print('Conjecture 8.1 search: configs', len(D), '| min hedge', D.min_hedge.min(), '| min relative monotone margin', D.min_rel_margin.min(),
       '| max h spread', round(D.h_spread.max(), 6), '| violations', int((D.min_rel_margin < -1e-9).sum()))
+
+# 4. Proposition 8.6(3): the cross-condition decomposition against direct computation (needs scipy)
+from scipy.integrate import quad
+def fl_hedge(bl):
+    nb = len(bl); k = tuple(b[0] for b in bl)
+    bet = lambda r, q: sum(q ** -i for i in range(r)) if r >= 1 else 0.0
+    kk, g, hh, wh = fl_tools(bl)
+    return hh, wh, bet
+def hypo(rates):
+    co = [np.prod([l / (l - lj) for l in rates if l != lj]) for lj in rates]
+    f = lambda t: sum(c * lj * np.exp(-lj * t) for c, lj in zip(co, rates))
+    df = lambda t: sum(-c * lj * lj * np.exp(-lj * t) for c, lj in zip(co, rates))
+    G = lambda t: 1 - sum(c * np.exp(-lj * t) for c, lj in zip(co, rates))
+    return f, df, G
+for bl, x, j, b in [([(3, 2), (2, 3), (2, 999)], (3, 2, 2), 0, 1), ([(3, 2), (2, 3), (2, 999)], (2, 2, 1), 1, 0),
+                    ([(4, 2), (1, 1), (3, 5), (2, 2)], (3, 1, 2, 2), 2, 3), ([(2, 7), (3, 2), (1, 1)], (2, 3, 1), 0, 1)]:
+    hh, wh, bet = fl_hedge(bl); nb = len(bl)
+    y = list(x); y[b] -= 1; y = tuple(y)
+    direct = wh(y)[j] - wh(x)[j]
+    D = {c: hypo([bet(r, bl[c][1]) for r in range(1, x[c] + 1)]) for c in range(nb) if x[c] >= 1}
+    others = [d for d in D if d not in (j, b)]
+    fj, dfj, _ = D[j]; fb = D[b][0]; dl = hh[j] - hh[b]
+    A = quad(lambda t: fb(t) * (fj(t) - dl * dfj(t)) * np.prod([D[d][2](t) for d in others]), 0, np.inf, limit=400)[0]
+    Tt = sum((hh[b] - hh[c]) * quad(lambda t, c=c: fj(t) * fb(t) * D[c][0](t) * np.prod([D[d][2](t) for d in others if d != c]), 0, np.inf, limit=400)[0] for c in others)
+    print('Proposition 8.6:', bl, x, 'j', j, 'b', b, '| direct', round(direct, 10), '| formula', round((A + Tt) / bet(x[b], bl[b][1]), 10),
+          '| A', round(A, 6), '| three-way tie term', round(Tt, 6))

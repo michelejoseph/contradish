@@ -6,6 +6,7 @@
 - **This document consolidates and supersedes** the modular theory of `../modular/MODULAR.md` and the parts of `../structure/STRUCTURE.md` that concern modular matroids.
 - **The single-block case** is `../exact-ratio/PAPER.md`, which stays unchanged and is consistent with everything here.
 - **Superseded and corrected claims** are listed in `CONSOLIDATION.md`.
+- **Section 8 is now a set of theorems,** with one remaining conjecture.
 - **Computer-assisted statements** are marked as such and reproduced by `verify_v2.py` and `../modular/modular_reproduce.py`.
 
 ## Abstract
@@ -22,8 +23,11 @@
    - **Lower bound:** R ≥ 1 + g, where g is the stationary mean of V along a Markov chain on blocks.
    - **Upper bound:** R ≤ 1 + μ, a maximum cycle mean.
    - **Equality for isomorphic blocks:** R = 1 + V(k − e_1). This covers PG(m, q), where R is the q-harmonic number H_m^{(q)}, Boolean matroids (paging with k + 1 pages, where R = H_m), and t copies of one geometry.
-3. **The long-run optimal hedge is always a probability distribution.** This is proved analytically, using an invariant on the relative values of the block chain. It halves the remaining conjecture.
-4. **The exact ratio.** R = 1 + g holds whenever this hedge is also monotone. That is proved in exact arithmetic for 339 configurations, and it is conjectured in general.
+3. **The long-run optimal hedge is always a probability distribution.** This is proved analytically, using an invariant on the relative values of the block chain.
+4. **The exact ratio, R = 1 + g, holds whenever this hedge is also monotone.**
+   - **Proved analytically for two blocks.** For every modular matroid with two blocks, R = 1 + g in closed form.
+   - **Proved in general for two of the three conditions:** the requested block's own condition, and the aggregate condition on the other blocks.
+   - **Remaining for three or more blocks:** one inequality involving three-way tie densities. It is verified in exact arithmetic for 339 configurations.
    - **Smallest heterogeneous example, PG(2,2) ⊕ point:** R = 554/273 ≈ 2.0293.
    - **This refutes the earlier conjecture.** That conjecture predicted 47/21 ≈ 2.2381, and the unconditional upper bound already gives at most 883/420 ≈ 2.1024.
 
@@ -309,26 +313,105 @@ The proof rests on three lemmas. Let 𝓗 = {h ∈ ℝ^n : h_c − h_b ≤ u_b f
 | U_{2,3} ⊕ U_{2,3} | 59/30 = 1.966667 | 59/30 | 59/30 |
 | PG(3,2) | 47/21 = 2.238095 | 47/21 | 47/21 |
 
-## 8. Open problems
+## 8. Long-run monotonicity: what is proved and what remains
 
 **Conjecture 8.1 (long-run monotonicity).** For every modular N, the long-run hedge w^h satisfies the monotonicity hypothesis of Theorem 6.4(2). Consequently R(N) = 1 + g.
 
-**What is known.**
-- **Non-negativity is proved** (Theorem 6.3), so only monotonicity remains.
-- **Exact verification.** In exact rationals, monotonicity holds on all 217,816 transitions of the 339 configurations in `../modular/results/dps_exact_verification.csv`. So R = 1 + g is a computer-assisted theorem for each of them.
-- **No counterexample in floating point.** The search covered 516 further configurations, built to stress the invariant of Theorem 6.3: ranks up to 26, q up to 1000, up to five blocks. The relative values reached a spread of 0.999, against the proved bound of u ≤ 1, and every margin stayed positive.
+The hypothesis has two parts, for a request in block j at state x:
+- **(S) the requested block:** p^h_j(x − e_j) ≥ p^h_j(x) when x_j ≥ 2;
+- **(O) every other block b:** w^h_b(x − e_j) ≥ w^h_b(x).
 
-**Reduction for two blocks.** With two blocks, w^h_b = 1 − w^h_c. Both monotonicity conditions then concern only the requested block c:
+This section proves (S) in general, proves (O) in aggregate in general, and proves (O) in full for two blocks. That establishes the conjecture for every modular matroid with two blocks, and reduces the general case to one explicit inequality.
 
-  [x_c − 1]_q / [x_c]_q ≤ w^h_c(x − e_c) / w^h_c(x) ≤ 1.
+**Notation for one block.** Fix a block i at residual rank r. Run its stages in the order β_1 = 1, β_2, ..., β_r; by exchangeability this does not change the law of its finishing time.
+- **p_j(t):** the probability that this stage chain is in stage j at time t. So p_1' = −p_1 and p_j' = β_{j−1}p_{j−1} − β_j p_j.
+- **Survival and density:** the survival function of F_i^{(r)} is s_r = Σ_{j ≤ r} p_j, and its density is f_i = β_r p_r.
+- **The other blocks:** let M = max_{c ≠ i} F_c and C = argmax_{c ≠ i} F_c. These are independent of block i and are unchanged by a request in block i.
 
-- **Rewriting the hedge.** Write δ = h_c − h_b, Y = F_b (independent of block c) and s_r = P(F^{(r)}_c > Y). Lemma 6.3a gives w^h_c = s_r + β_c(r) δ (s_r − s_{r−1}).
-- **Why a pointwise proof fails.** For V the analogous inequalities hold pointwise in the value of Y (Theorem 5.2). With δ ≠ 0 they fail pointwise near Y = 0, where s_r − s_{r−1} vanishes to higher order than s_{r−1} − s_{r−2}. So any proof must use the law of Y, that is, the competing block.
-- **More blocks.** With three or more blocks, the identity of the last-finishing rival can also change under a request. This breaks the pathwise coupling used for V.
+**Proposition 8.2 (two representations).**
+1. **The value is an expected maximum:** V(x) = E[max_b F_b(x)] − 1. After S(x), the block holding the last unit finishes after an independent rate-1 time.
+2. **The long-run hedge is a tie Laplacian:** w^h_i(x) = E[s_r(M) + (h_i − h_C) f_i(M)], and equivalently
+
+   w^h_b(x) = P_b(x) + Σ_{c ≠ b} κ_{bc}(x)(h_b − h_c),  κ_{bc} = ∫_0^∞ f_b(t) f_c(t) Π_{d ≠ b, c} G_d(t) dt,
+
+   where f_d and G_d are the density and distribution function of F_d(x). The weights κ_{bc} = κ_{cb} are the densities of a tie between b and c for the lead.
+
+*Proof.*
+- **(1).** The holding time at residual 1 is exponential of rate β(1) = 1 and starts after S(x). So E[max F] = E[S] + 1.
+- **(2).** In Lemma 6.3a, π_{bc}(x) = P(F'_b < M < F'_b + τ, C = c) = E[p_{x_b}(M); C = c], and β_b(x_b) p_{x_b} = f_b. ∎
+
+**Lemma 8.3 (stage-chain inequalities).** For a block of order q ≥ 2 and every t ≥ 0:
+1. **Consecutive stages:** p_j(t) ≤ q p_{j−1}(t) for j ≥ 2.
+2. **The single-segment inequality:** p_r(t) ≤ (q/β_{r−1}) s_{r−1}(t) for r ≥ 2. This is Theorem 5.2's inequality S_r ≤ ([r]/[r−1]) S_{r−1}.
+3. **A weighted inequality:** let w ≥ 0 be a weight such that w(t)e^t is non-decreasing. Then ∫ p_r w ≥ (β_{r−1}/(1 + β_r)) ∫ p_{r−1} w for r ≥ 2.
+
+*Proof.*
+1. **Consecutive stages.** Let ψ_j = p_j/p_{j−1}, with ψ_j(0+) = 0.
+   - **The equation:** ψ_j' = β_{j−1} − ψ_j(β_j − β_{j−1}) − ψ_j β_{j−2}/ψ_{j−1}, where the last term is absent for j = 2.
+   - **Induction:** by induction ψ_{j−1} ≤ q. Since β_j − β_{j−1} + β_{j−2}/q = β_j − 1 = β_{j−1}/q, this gives ψ_j' ≤ β_{j−1}(1 − ψ_j/q). Hence ψ_j ≤ q.
+2. **The single-segment inequality** is Theorem 5.2, since S_r = s_{r−1} + p_r.
+3. **The weighted inequality.**
+   - **Write p_r as a convolution:** p_r(t) = β_{r−1} ∫_0^t e^{−β_r(t−s)} p_{r−1}(s) ds.
+   - **Use the weight's condition:** w(t) ≥ w(s) e^{−(t−s)} for t ≥ s.
+   - **Integrate:** ∫ p_r w = β_{r−1} ∫ p_{r−1}(s) ∫_s^∞ e^{−β_r(t−s)} w(t) dt ds ≥ β_{r−1} ∫ p_{r−1}(s) w(s) ds / (1 + β_r). ∎
+
+**The weights that arise satisfy the condition of Lemma 8.3(3).** Every block's finishing time contains a rate-1 stage, so f_c(t) = ∫_0^t e^{−(t−u)} dμ(u) for a measure μ, and f_c(t)e^t is non-decreasing. Products with distribution functions G_d keep this property.
+
+**Theorem 8.4 (the requested block's conditions hold for every modular matroid).** For every request x → x − e_i:
+1. **(S) holds:** p^h_i(x − e_i) ≥ p^h_i(x) when x_i ≥ 2.
+2. **(O) holds in aggregate:** w^h_i(x − e_i) ≤ w^h_i(x). Equivalently, the total mass on the other blocks does not decrease.
+
+*Proof.* Condition on (M, C) = (t, c) and write δ = h_i − h_c. By the invariant of Theorem 6.3, δ ≥ −u_i ≥ −1/β_r and δ ≤ u_c ≤ 1. By Proposition 8.2, the conditional contribution to w^h_i at residual r is s_r(t) + β_r δ p_r(t).
+
+1. **(S).**
+   - **Reduce to one inequality.** Using [r] = q^{r−1}β_r and qβ_r = q + β_{r−1}, the inequality [r] w^h_i(x − e_i) ≥ [r − 1] w^h_i(x) follows from
+
+     s_{r−1}(t) + β_r β_{r−1} δ p_{r−1}(t) ≥ (β_{r−1}/q)(1 + β_r δ) p_r(t)
+
+     for every t.
+   - **It is affine in δ, and non-decreasing.** The coefficient of δ is β_r β_{r−1}(p_{r−1} − p_r/q) ≥ 0, by Lemma 8.3(1). So it suffices to check δ = −1/β_r.
+   - **The endpoint.** There the inequality reduces to s_{r−1} ≥ β_{r−1} p_{r−1}, that is, p_{r−1} ≤ (q/β_{r−2}) s_{r−2}. This is Lemma 8.3(2) at level r − 1, and it holds trivially for r = 2.
+2. **(O) in aggregate.**
+   - **For r = 1,** w^h_i(x − e_i) = 0.
+   - **For r ≥ 2,** w^h_i(x) − w^h_i(x − e_i) = Σ_c ∫ [(1 + β_r δ_c) p_r − β_{r−1} δ_c p_{r−1}] w_c dt, with weight w_c = f_c Π_{d ≠ c, i} G_d.
+   - **When δ_c ≤ 0,** the integrand is non-negative.
+   - **When 0 < δ_c ≤ 1,** Lemma 8.3(3) gives (1 + β_r δ_c) ∫ p_r w_c ≥ δ_c(1 + β_r) ∫ p_r w_c ≥ δ_c β_{r−1} ∫ p_{r−1} w_c. ∎
+
+**Corollary 8.5 (two blocks).** For every modular matroid with exactly two blocks, Conjecture 8.1 holds. Hence
+
+  R(N) = 1 + (p' r_1 + p r_2)/(p + p'),  with p = P(1, 2) and p' = P(2, 1).
+
+This covers, for example, every PG(k − 1, q) ⊕ point and every line ⊕ projective plane. Example 7.1 is now a complete analytic proof that R(PG(2,2) ⊕ point) = 554/273.
+
+*Proof.* With two blocks, w^h_b = 1 − w^h_i, so (O) for block b is the aggregate statement of Theorem 8.4(2). Then apply Theorem 6.4(2) and Proposition 6.6. ∎
+
+**Proposition 8.6 (the remaining condition, three or more blocks).** For a request in block j and another block b, (O) is equivalent to each of the following.
+1. **A cross statement:** w^h_j(x − e_b) ≥ w^h_j(x). This holds because w^h_b(x − e_j) − w^h_b(x) = (β_b(x_b)/β_j(x_j))(w^h_j(x − e_b) − w^h_j(x)).
+2. **Submodularity of W_h:** W_h(x) + W_h(x − e_j − e_b) ≤ W_h(x − e_j) + W_h(x − e_b).
+3. **An explicit inequality** (excluding the trivial case in which the request leaves j as the only active block):
+
+   A_{jb} + Σ_{c ≠ j, b} (h_b − h_c) T_{jbc} ≥ 0, where:
+   - A_{jb} = ∫ f_b (f_j − δ f_j') Π_{d ≠ b, j} G_d dt, with δ = h_j − h_b;
+   - T_{jbc} = ∫ f_j f_b f_c Π_{d ≠ j, b, c} G_d dt, the density of a three-way tie.
+
+**What is known about the explicit inequality.**
+- **The first term is non-negative.** A_{jb} ≥ 0 always, by the argument of Theorem 8.4(2): f_j − δ f_j' = β_r[(1 + δβ_r)p_r − δβ_{r−1}p_{r−1}], and the weight f_b Π G_d satisfies the condition of Lemma 8.3(3).
+- **The obstruction is the three-way tie term.** It vanishes whenever the relative values of all blocks other than j are equal, for example when all blocks other than j are isomorphic.
+
+*Proof of 3.* Removing block b's top stage replaces G_b by G_b + f_b/β_b and f_b by f_b + f_b'/β_b. Insert this into Proposition 8.2(2) for w^h_j, then integrate the f_b' term by parts, using H_c = s + (h_j − h_c) f_j and H_c − H_b = (h_b − h_c) f_j. ∎
+
+**Status of Conjecture 8.1.**
+- **Proved:** for two blocks, and for (S) and aggregate (O) in general.
+- **Open:** the cross condition 8.6(3) for three or more blocks, in configurations whose relative values differ among the non-requested blocks.
+
+**Evidence for the open part.**
+- **Exact rationals:** all 217,816 transitions of the 339 configurations of `../modular/results/dps_exact_verification.csv` satisfy it.
+- **Floating point:** so do 516 extreme configurations (`verify_v2.py`).
+- **The decomposition itself** was checked against direct computation to ten digits (`verify_v2.py`, part 4). There the three-way tie term took both signs and was dominated by A_{jb}.
 
 **Other open problems.**
-- **Problem 8.2.** Hypermodular but non-modular matroids of rank m + 1. Theorem 4.1 and Proposition 2.3 hold there; the block reduction does not.
-- **Problem 8.3.** Ambient rank above m + 1, where hyperplanes no longer form a uniform metric.
+- **Problem 8.7.** Hypermodular but non-modular matroids of rank m + 1. Theorem 4.1 and Proposition 2.3 hold there; the block reduction does not.
+- **Problem 8.8.** Ambient rank above m + 1, where hyperplanes no longer form a uniform metric.
 
 ## 9. What follows from existing theory, and what does not
 
@@ -336,6 +419,12 @@ The proof rests on three lemmas. Let 𝓗 = {h ∈ ℝ^n : h_c − h_b ≤ u_b f
 
 **What follows from existing theory, up to translation:**
 - **Generic uniform bounds.** On the uniform metric with n_H states, randomized metrical task systems have ratio between H_{n_H} and about 2H_{n_H} ([Borodin, Linial and Saks 1992](https://doi.org/10.1145/146585.146588) (not read in full)). This gives R = O(log n_H) = O(m log q_max). It is the right order for PG(m, q) with fixed q, but not the constant.
+- **Different problems with similar names.**
+  - *Matroid caching* ([Buchbinder, Chen and Naor 2014](https://doi.org/10.1007/978-3-662-44777-2_18) (not read in full)): the cache must be independent in a matroid, and a request needs the requested item itself. Here the cache is a flat and a request is served by its closure.
+  - *Multistage matroid bases* ([Gupta, Talwar and Wieder 2014](https://doi.org/10.1007/978-3-662-43948-7_47) (not read in full)).
+  - *Paging with request sets* (Epstein, van Stee and Tamir, SWAT, not read in full).
+  - *Paging with heterogeneous cache slots* ([Chrobak et al. 2024](https://doi.org/10.1007/s00453-024-01270-z) (read in part)). Its only exact randomized ratios are the classical paging values H_k and H_{N−1}, which it cites rather than proves.
+  - None of these treats closure-served requests or gives the exact ratios here.
 - **Parametrized MSS.** On uniform metrics the randomized ratio is Θ(m'), where m' is the number of distinct request types ([Bubeck and Rabani 2020](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.54), arXiv 1904.03874 (not read in full); [Gan, Sun and Umboh 2026](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.11) (not read in full)). Here m' is the number of elements, so that bound is far weaker.
 - **The Boolean case is classical.** All-points N, which is paging with k = m and k + 1 pages, has ratio exactly H_m:
   - the lower bound is from [Fiat et al. 1991](https://doi.org/10.1016/0196-6774%2891%2990041-V) (not read in full);
@@ -354,7 +443,7 @@ The proof rests on three lemmas. Let 𝓗 = {h ∈ ℝ^n : h_c − h_b ≤ u_b f
 3. **The monotonicity of the single-segment hedge** for heterogeneous blocks (Theorem 5.2). It is what makes the free game exact.
 4. **The forced-start phenomenon.** The ratio of a heterogeneous direct sum is a long-run average over a block chain, strictly below the best single-segment value in general (Theorem 6.2, Example 7.1).
 5. **The equalizing adversary** of Theorem 6.2, which makes every hyperplane equally likely to miss and so cannot steer the chain.
-6. **The invariant and the non-negativity** of the long-run hedge (Theorem 6.3).
+6. **The invariant and the non-negativity** of the long-run hedge (Theorem 6.3), the tie-Laplacian form of the hedge (Proposition 8.2), and the two-block theorem (Corollary 8.5).
 7. **The bracket** 1 + g ≤ R ≤ 1 + μ, and the exact rational ratios.
 
 **The extent of the search.** The novelty search used OpenAlex and web queries on metrical service systems, uniform metrics, nested requests, subspace and matroid caching, and q-analogues in competitive analysis. It is not exhaustive.
@@ -372,4 +461,5 @@ Before submission, an expert in online algorithms should check items 2 and 5 aga
 | Pair identity of Theorem 6.3 and its invariant, on 327 multi-block configurations: identity error 0, minimum slack 0.1679 | Check of a proved theorem | `verify_v2.py` |
 | Example 7.1 | Check of a hand computation | `verify_v2.py` |
 | No violation of Conjecture 8.1 in 516 extreme configurations | Floating-point evidence only | `verify_v2.py` |
+| The decomposition of Proposition 8.6(3) against direct computation, in four states | Check of a proved identity | `verify_v2.py` (part 4) |
 | V agrees with every exact history-tree value of STRUCTURE.md, to the recorded precision | Consistency check | `../modular/modular_reproduce.py` |
