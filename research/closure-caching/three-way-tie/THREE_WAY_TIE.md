@@ -1,6 +1,10 @@
 # The three-way tie inequality: a proof of the cross condition, and with it Conjecture 8.1 (confidential, 2026-12-24)
 
-**Status: a proof candidate written today. It has not had an independent check.** If it holds, Conjecture 8.1 of `../manuscript/MANUSCRIPT.md` is a theorem, and so R(N) = 1 + g for every modular matroid. `MANUSCRIPT.md` is unchanged. Integrate this only after someone other than its author has checked the proof.
+**Status: proof written and then re-checked line by line (§5), with exact-rational checks by an independent solver.** Both passes were made by the same author, so a reader who did not write it is still needed before the manuscript is changed. `MANUSCRIPT.md` is unchanged.
+
+**Scope of the resulting theorem, if it stands** (§5.4 gives the full statement):
+- **Where it holds:** every modular matroid of rank m + 1 with cache rank m, three or more blocks, and the manuscript's cost model. Together with Corollary 8.5 for two blocks and PAPER.md for one, this gives R(N) = 1 + g for every modular N of rank m + 1.
+- **What it does not touch:** Problem 8.10 stays open, and so do Problems 8.11 and 8.12.
 
 Notation and numbering follow `MANUSCRIPT.md` §§6 and 8.
 
@@ -45,7 +49,7 @@ So no bound on the pair differences alone can prove (X). The proof below adds on
 **Theorem X.** For every modular matroid and every transition, (X) holds. Hence condition (O) holds, and with Theorem 8.4(1), the monotonicity hypothesis of Theorem 6.4(2) holds. So Conjecture 8.1 is true and R(N) = 1 + g.
 
 *Proof.* Fix a state x, the requested block j (x_j ≥ 1) and another block b (x_b ≥ 1).
-- **If no third block is active,** the tie sum is empty and A_{jb} ≥ 0 by §8 of the manuscript.
+- **If no third block is active,** only j and b are active. Then w^h_b = 1 − w^h_j, and (O) for b is the aggregate statement of Theorem 8.4(2). (Corrected in §5: an earlier version appealed to A_{jb} ≥ 0 here, which is not the right expression in this case.)
 - **Otherwise,** let H = Π_{d ≠ j,b} G_d. Then H(0) = 0, H is non-decreasing, and H' = Σ_c f_c Π_{d ≠ j,b,c} G_d.
 
 Let M = max(0, max over active c of (h_c − h_b)), and let δ = h_j − h_b. By Theorem 6.3(2), δ ∈ [−u_j, u_b] ⊆ [−1, 1].
@@ -104,3 +108,89 @@ It uses no new structural fact about modular matroids beyond the manuscript.
 - an independent reading of the proof;
 - an exact-rational check of Lemma T on the 339 exact configurations, which `dps.py` can do;
 - a check that Lemma 8.3(3)'s argument for A_{jb} ≥ 0 indeed covers every δ'' ≤ 1 at residual 1 and at residuals of 2 or more. I believe it does, as in Theorem 8.4(2).
+
+(The first two items are now done, in §5. The third is done analytically in §5.2, step 7.)
+
+## 5. Verification pass (2026-12-24)
+
+Every inequality, boundary term and quantifier was re-derived from the definitions. Proposition 8.6 was re-derived rather than cited. Then the facts the proof uses were checked in exact rational arithmetic with `../modular/dps.py`. That solver computes the hedge by the discrete water-filling recursion and shares no code with the integral formulas.
+
+### 5.1 Proposition 8.6, re-derived
+
+**Setup.** Write H = Π_{d ≠ j,b} G_d and K_c = f_c Π_{d ≠ j,b,c} G_d, so that H' = Σ_c K_c. Removing block b's top stage changes two curves:
+- G_b becomes G_b + f_b/β, with β = β_b(x_b);
+- f_b becomes f_b + f'_b/β.
+
+Both follow from F_b(x_b) = F_b(x_b − 1) + τ with τ ~ Exp(β), which gives f'_r = β(f_{r−1} − f_r).
+
+**The difference.** Substituting into Proposition 8.2(2) gives
+
+  β Δ = ∫ f_j f_b H + δ ∫ f_j f'_b H + Σ_c (h_j − h_c) ∫ f_j f_b K_c,
+
+where Δ = w^h_j(x − e_b) − w^h_j(x).
+
+**Integration by parts:**
+
+  ∫ f_j f'_b H = −f_j(0) f_b(0) H(0) − ∫ f'_j f_b H − ∫ f_j f_b H'.
+
+**Correction found in this pass.** The boundary term −δ f_j(0) f_b(0) H(0) vanishes exactly when H(0) = 0, that is, when at least one third block is active.
+- **With a third block active,** βΔ = A_{jb} + Σ_c (h_b − h_c) T_{jbc}, as Proposition 8.6(3) states.
+- **With only j and b active,** H ≡ 1. An extra term −δ f_j(0) f_b(0) appears. It is nonzero only when x_j = x_b = 1.
+- **Effect.** Proposition 8.6(3) and §3 above must be read with "at least one third block active". The two-block case goes through Theorem 8.4(2) instead (§3, corrected). Nothing else changes.
+- **The manuscript's exclusion clause.** Its clause excluding "the trivial case in which the request leaves j as the only active block" does not describe this case. A reviewer should look at that wording.
+
+**Prop 8.6(1).** The ratio β_b(x_b)/β_j(x_j) follows directly from w^h_i = β_i(W_h(x) − W_h(x − e_i)). Both cross differences equal the same second difference of W_h, times β_b or β_j.
+
+### 5.2 The proof, step by step
+
+1. **Lemma T: correct.**
+   - It needs Theorem 6.3(1) and (3) at the states k − e_c, where Σ = m.
+   - It needs m ≥ 2, which holds automatically: n ≥ 3 blocks give rank m + 1 ≥ 3.
+   - It needs u ≤ 1.
+   - The dropped terms −u_c w^h_c(·) are at most 0, since w^h ≥ 0 and u_c > 0.
+2. **Step 1: correct.** T_{jbc} ≥ 0, and h_b − h_c ≥ −M for every active c. Inactive blocks contribute nothing, since f_c ≡ 0 for them.
+3. **Step 2: correct when a third block is active.**
+   - **Boundary terms.** H(0) = 0. At infinity, f_j, f_b and H stay bounded and the densities decay exponentially.
+   - **The inequality f'_b ≥ −f_b.** Every block's stage chain contains the rate-1 stage, so f_b = Exp(1) * μ and f_b e^t = ∫_0^t e^s dμ(s) is non-decreasing. This holds at residual 1 too, where f_b e^t = 1.
+4. **Step 3: correct.** It uses M ≥ 0.
+5. **Step 4 (M ≥ δ): correct.**
+   - The bound uses M − δ ≥ 0 and f'_j ≥ −f_j, and needs no sign condition on 1 − M.
+   - **The subcase M = 0:** 1 + δ ≥ 0, from h_b − h_j ≤ u_j ≤ 1.
+   - **The subcase M > 0:** M = h_{c*} − h_b for an active c* ∉ {j, b}. Lemma T applies to the distinct triple (j, b, c*).
+6. **Step 5 (M < δ): correct.**
+   - δ ≤ u_b ≤ 1 gives M < 1 and δ'' ∈ (0, 1].
+   - The weight w = f_b H is non-negative, and w e^t is non-decreasing as a product of non-negative non-decreasing functions.
+7. **Positivity of ∫ w (f_j − δ'' f'_j) for 0 < δ'' ≤ 1: re-proved.**
+   - **Residual 1:** the integrand is (1 + δ'') e^{−t} w.
+   - **Residual r ≥ 2.** Order the stages 1, β_2, ..., β_r, so that f_j = β_r p_r and p'_r = β_{r−1} p_{r−1} − β_r p_r. Then f_j − δ'' f'_j = β_r[(1 + δ''β_r) p_r − δ''β_{r−1} p_{r−1}].
+   - **Lemma 8.3(3), re-proved.** From p_r(t) = β_{r−1} ∫_0^t e^{−β_r(t−s)} p_{r−1}(s) ds and w(t) ≥ w(s) e^{−(t−s)}, it follows that ∫ p_r w ≥ β_{r−1}/(1 + β_r) · ∫ p_{r−1} w.
+   - **Conclusion.** The bracket integrates to at least (1 − δ'') ∫ p_r w ≥ 0. Replacing δ''β_{r−1}∫p_{r−1}w by its upper bound δ''(1 + β_r)∫p_r w uses δ'' ≥ 0.
+8. **Quantifiers.**
+   - The statement is for every state x with x_j ≥ 1, x_b ≥ 1 and some third block active, for every ordered pair j ≠ b.
+   - x_b = 0 is trivial.
+   - The two-active case is covered by Theorem 8.4(2).
+   - Condition (S) is Theorem 8.4(1). It is used as proved in the manuscript and was not re-derived in this pass, but it was checked exactly (§5.3).
+
+### 5.3 Exact checks with the independent solver (`results/exact_checks.csv`)
+
+These cover 27 configurations with 2 to 5 blocks, orders 2 to 7 and block ranks up to 6, all in exact rationals. In every configuration:
+- **The pair identity** of Theorem 6.3(1) holds with equality.
+- **The hedge** is a probability vector at every state with Σx ≥ 2.
+- **Lemma T holds.** The largest value of 2h_c − h_j − h_b is 0.686, for two points ⊕ PG(4,7).
+- **Monotonicity, both (S) and (O), has no violation** over 2,349 transitions.
+
+The values of max(2h_c − h_j − h_b) agree with the floating-point implementation of `tie_checks.py` to the printed digits, for example 0.1846, 0.2357, 0.4809 and 0.6864. So the two solvers, which share no code, agree on h.
+
+### 5.4 Statement of the resulting theorem, and its limits
+
+**Theorem (if the proof stands).**
+- **Hypotheses.** N is modular of rank m + 1, that is, a direct sum of PG(k_b − 1, q_b) blocks and points as in the manuscript. The cache rank is m, and the cost model is the manuscript's: move cost is the rank acquired, against an oblivious adversary.
+- **Conclusion.** The randomized competitive ratio is R(N) = 1 + g.
+- **The lower bound** is Theorem 6.2, valid for every online algorithm. **The upper bound** is attained by the span-respecting clock-race algorithm, through Theorem 6.4(2).
+
+**Not covered:**
+- **Problem 8.10** (must an optimal hyperplane algorithm be span-respecting, up to o(OPT)?) remains open. The theorem settles the value R(N) for all algorithms, because the lower bound is universal. It says nothing about whether every optimal algorithm is span-respecting. The "if and only if" offered as the motivation for 8.10 becomes vacuous, since both sides now hold.
+- **Problems 8.11 and 8.12** (hypermodular matroids, and ambient rank above m + 1) are untouched.
+- **Theorem 8.8's uniqueness** concerns span-respecting policies only. It is unchanged.
+
+**Still needed:** a reader other than the author.
