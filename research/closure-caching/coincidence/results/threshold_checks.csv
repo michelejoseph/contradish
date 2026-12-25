@@ -1,0 +1,11 @@
+setting,search,largest gap,worst sequence
+"Boolean 6, convex phi(s) = s^2 both layers, ranks (2,3)",random 1500 x length 10,0.0
+"GF(2)^5, convex phi(s) = s^2 both layers, ranks (2,3)",random 600 x length 9,0.0
+"Boolean 6, bottom phi(2) = 1.5, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.5,"(2, 3, 4, 5, 0, 1)"
+"Boolean 6, bottom phi(2) = 1.6, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.39999999999999947,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 1.667, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.3330000000000002,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 1.7, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.2999999999999998,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 1.75, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.25,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 1.8, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.20000000000000018,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 1.9, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.10000000000000053,"(3, 4, 2, 5, 0, 2)"
+"Boolean 6, bottom phi(2) = 2.0, top linear, ranks (2,3)","exhaustive length <= 6, fixed start",0.0,

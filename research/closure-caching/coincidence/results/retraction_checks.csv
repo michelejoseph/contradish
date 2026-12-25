@@ -1,0 +1,85 @@
+part,setting,measure,value,measure 2,value 2
+A,"Boolean 5, ranks (2,3), lower s, upper 8-2^(3-s); requests 4,3,2,0,1,0,4",5.0,12.0,18.0,1.0
+B,"GF(2)^4 ranks (1, 2), linear, request dim 1, 60 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (2, 3), linear, request dim 1, 60 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (1, 2), rewrite q=2, request dim 1, 60 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (2, 3), rewrite q=2, request dim 1, 60 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (2, 3), lower linear, upper 4,6,7, request dim 1, 60 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^5 ranks (2, 3), rewrite q=2, request dim 1, 25 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^5 ranks (2, 3), lower linear, upper 4,6,7, request dim 1, 25 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (2, 3), rewrite q=2, request dim 2, 40 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+B,"GF(2)^4 ranks (1, 3), concave 1,1.5,1.75, request dim 1, 40 instances","max |geom - paging| over OPT1, OPT2, nested",0.0,instances with a gap,0
+C,"distributive: two chains 3+3, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (2, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (1, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: two chains 3+3, ranks (2, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (2, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (1, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: crown, ranks (2, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (2, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (1, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"distributive: seven elements, ranks (2, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ2xZ2, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ2xZ2, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ2xZ2, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ2xZ2, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z8xZ2, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z8xZ2, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z8xZ2, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z8xZ2, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z9xZ3, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (2, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (1, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"abelian Z4xZ4xZ2, ranks (2, 3, 4), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"GF(2)^4, ranks (1, 2), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"GF(2)^4, ranks (2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"GF(2)^4, ranks (1, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+C,"GF(2)^4, ranks (1, 2, 3), arbitrary element requests, 150 instances",max |realized nested schedule - sum of weighted layer optima|,0.0,,
+D,"paging n=6 k=3, cost linear: dominating cache never costs more",violations / pairs checked,0 / 12948,largest excess,0.0
+D,"paging n=6 k=3, cost concave 1,1.5,1.75: dominating cache never costs more",violations / pairs checked,0 / 12824,largest excess,0.0
+D,"paging n=6 k=3, cost concave 1,1,1: dominating cache never costs more",violations / pairs checked,0 / 12828,largest excess,0.0
+D,"paging n=6 k=3, cost convex 1,4,9: dominating cache never costs more",violations / pairs checked,0 / 13012,largest excess,0.0
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 1.5)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 1.75)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 2.0)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 2.25)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 2.5)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 2.75)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.25, 3.0)","exhaustive length <= 7, fixed start",0.75,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 1.5)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 1.75)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 2.0)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 2.25)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 2.5)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 2.75)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.5, 3.0)","exhaustive length <= 7, fixed start",0.5,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 1.75)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 2.0)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 2.25)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 2.5)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 2.75)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 1.75, 3.0)","exhaustive length <= 7, fixed start",0.25,worst sequence,"(3, 4, 2, 0, 1, 0, 3)"
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 2.0, 2.0)","exhaustive length <= 7, fixed start",0.0,worst sequence,
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 2.0, 2.25)","exhaustive length <= 7, fixed start",0.0,worst sequence,
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 2.0, 2.5)","exhaustive length <= 7, fixed start",0.0,worst sequence,
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 2.0, 2.75)","exhaustive length <= 7, fixed start",0.0,worst sequence,
+E,"Boolean 5 ranks (2,3), lower linear, upper (1, 2.0, 3.0)","exhaustive length <= 7, fixed start",0.0,worst sequence,

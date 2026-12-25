@@ -1,0 +1,41 @@
+lattice,ranks,costs or sequence,largest gap
+distributive: two chains 3+3,"(1, 2)",height,0.0
+distributive: two chains 3+3,"(1, 3)",height,0.0
+distributive: two chains 3+3,"(2, 3)",height,0.0
+distributive: two chains 3+3,"(2, 4)",height,0.0
+distributive: two chains 3+3,"(3, 4)",height,0.0
+distributive: V plus chain,"(1, 2)",height,0.0
+distributive: V plus chain,"(1, 3)",height,0.0
+distributive: V plus chain,"(2, 3)",height,0.0
+distributive: V plus chain,"(2, 4)",height,0.0
+distributive: V plus chain,"(3, 4)",height,0.0
+distributive: crown,"(1, 2)",height,0.0
+distributive: crown,"(1, 3)",height,0.0
+distributive: crown,"(2, 3)",height,0.0
+distributive: crown,"(2, 4)",height,0.0
+distributive: crown,"(3, 4)",height,0.0
+distributive: seven elements,"(1, 2)",height,0.0
+distributive: seven elements,"(1, 3)",height,0.0
+distributive: seven elements,"(2, 3)",height,0.0
+distributive: seven elements,"(2, 4)",height,0.0
+distributive: seven elements,"(3, 4)",height,0.0
+"abelian group Z(4, 4) (15 subgroups)","(1, 2)",height,0.0
+"abelian group Z(4, 4) (15 subgroups)","(1, 3)",height,0.0
+"abelian group Z(4, 4) (15 subgroups)","(2, 3)",height,0.0
+"abelian group Z(4, 2, 2) (27 subgroups)","(1, 2)",height,0.0
+"abelian group Z(4, 2, 2) (27 subgroups)","(1, 3)",height,0.0
+"abelian group Z(4, 2, 2) (27 subgroups)","(2, 3)",height,0.0
+"abelian group Z(8, 2) (11 subgroups)","(1, 2)",height,0.0
+"abelian group Z(8, 2) (11 subgroups)","(1, 3)",height,0.0
+"abelian group Z(8, 2) (11 subgroups)","(2, 3)",height,0.0
+"abelian group Z(9, 3) (10 subgroups)","(1, 2)",height,0.0
+"abelian group Z(4, 4, 2) (54 subgroups)","(1, 2)",height,0.0
+"abelian group Z(4, 4, 2) (54 subgroups)","(1, 3)",height,0.0
+"abelian group Z(4, 4, 2) (54 subgroups)","(2, 3)",height,0.0
+"Boolean 4, weighted valuation w = (1,2,3,4)","(2, 3)","requests 3,2,0,1,2",1.0
+"Boolean 6, bottom cost phi(2) = 1.0","(2, 3)","requests 2,3,4,5,0,1",1.0
+"Boolean 6, bottom cost phi(2) = 1.25","(2, 3)","requests 2,3,4,5,0,1",1.0
+"Boolean 6, bottom cost phi(2) = 1.5","(2, 3)","requests 2,3,4,5,0,1",0.5
+"Boolean 6, bottom cost phi(2) = 1.75","(2, 3)","requests 2,3,4,5,0,1",0.0
+"Boolean 6, bottom cost phi(2) = 2.0","(2, 3)","requests 2,3,4,5,0,1",0.0
+"GF(2)^5, top cost phi(2) = 1.5","(2, 3)","random, 600 sequences",0.5
