@@ -1,0 +1,4 @@
+matroid,initial W1,initial W2,sequence,cost,nested,OPT_2,OPT_3,gap
+"U(3,5)+p","{1,3}","{0,1,2,3,4}",p 0 2 3 0 p 1 1 4 0 3,acquisition,11,7,3,1
+"U(3,5)+p","{1,3}","{0,1,2,3,4}",p 0 2 3 0 p 1 4 0 3,acquisition,11,7,3,1
+"U(3,5)+p","{1,3}","{0,1,2,3,4}",p 0 2 3 0 p 1 4 0 3,replacement,11,8,3,0

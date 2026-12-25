@@ -1,5 +1,11 @@
 # Hierarchical closure caching: composition across nested layers (confidential, 2026-12-24)
 
+> **Status update (2026-12-24, later the same day).** Additive notes; the text below is unchanged.
+> - **Conjecture H is proved for every modular matroid,** at every depth, with any positive weights and any nested initial chain. The proof is Michele's; `STACK_THEOREM.md` verifies it step by step. It awaits an independent referee and a human expert.
+> - **Correction to the model section.** The cost actually computed throughout this note, and in every counterexample, is the replacement cost k_i − r(W_i ∩ W_i'). The phrase "the number of newly acquired independent dimensions" describes the acquisition cost r(W_i ∨ W_i') − r(W_i). The two agree only on modular pairs.
+> - **The counterexamples of §2 hold for the replacement cost only.** Under acquisition cost, both recorded instances have gap 0 (`STACK_THEOREM.md` §8).
+> - **Modularity is not necessary** for the universal stack property: every matroid of rank at most 3 has it (`STACK_THEOREM.md` §10).
+
 This note treats a problem posed directly (not a reopening of earlier investigations). The solver is `hier_solver.py`, and the tables are in `results/`. ChatGPT's earlier random check over GF(2)^4 with ranks 2 and 3 is consistent with everything here.
 
 ## Model
