@@ -9,6 +9,11 @@
 - **Section 8 is now a set of theorems,** with one remaining conjecture.
 - **Computer-assisted statements** are marked as such and reproduced by `verify_v2.py` and `../modular/modular_reproduce.py`.
 
+**How to read the results** (`REVIEW_GUIDE.md` gives the full classification):
+- **Proved analytically:** everything labelled Theorem, Lemma, Proposition or Corollary in Sections 2 to 8. This includes the two-block theorem (Corollary 8.5) and the necessity theorem (Theorem 8.8, within span-respecting algorithms).
+- **Computer-assisted:** R = 1 + g for the 249 checked configurations with three or more non-isomorphic blocks, by an exact rational verification of the hypothesis of Theorem 6.4(2).
+- **Conjectured or open:** Conjecture 8.1 for three or more blocks, and Problems 8.10 to 8.12.
+
 ## Abstract
 
 **The problem.** In closure caching with cache rank m, the cache is a flat of rank at most m in a matroid N. A request is free when it lies in the cache, and changing the cache costs the rank acquired. When N is modular of rank m + 1, it is a direct sum of blocks, each a projective geometry PG(k − 1, q) or a point. On such N, the randomized problem is a metrical service system on the uniform metric of hyperplanes.
