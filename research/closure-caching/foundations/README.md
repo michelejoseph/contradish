@@ -38,3 +38,7 @@ This folder holds a theory of what a reasoner can and cannot accumulate when dis
 - **L5:** the evidence cost of each further discovery does not fall.
 - **L6:** deliberate designed questions are 2 to 11 times cheaper than learning from one's own computations.
 - **L7:** under a wrong prior, composition produces false omniscience (68% wrong answers). Checking 2% of its own inferences refutes the prior after about 100 requests and 12 errors, and keeps every circuit already found.
+
+## Regional certificates: investigation closed (2026-12-24)
+
+`CERTIFICATE_CLOSURE.md`: the regional completeness certificate (L4) is rank-nullity on a matroid quotient; localization is monotone-predicate minimization (group testing, QuickXplain); no provable advantage over designed queries with the same prior; certifying a region outside the binary framework needs C(s, r) queries (Robinson and Welsh 1980). Closed; no experiment run.
