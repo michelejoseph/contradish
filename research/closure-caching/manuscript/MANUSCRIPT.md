@@ -28,6 +28,7 @@
    - **Proved analytically for two blocks.** For every modular matroid with two blocks, R = 1 + g in closed form.
    - **Proved in general for two of the three conditions:** the requested block's own condition, and the aggregate condition on the other blocks.
    - **Remaining for three or more blocks:** one inequality involving three-way tie densities. It is verified in exact arithmetic for 339 configurations.
+5. **Monotonicity is necessary, not just sufficient.** Among algorithms that hold hyperplanes through the current span, the clock-race hedge is the unique optimal policy. So the remaining case is equivalent to the existence of a potential function, of a monotone optimal policy, and of a dual certificate built from the equalizing adversary (Theorem 8.8).
    - **Smallest heterogeneous example, PG(2,2) ⊕ point:** R = 554/273 ≈ 2.0293.
    - **This refutes the earlier conjecture.** That conjecture predicted 47/21 ≈ 2.2381, and the unconditional upper bound already gives at most 883/420 ≈ 2.1024.
 
@@ -400,7 +401,7 @@ This covers, for example, every PG(k − 1, q) ⊕ point and every line ⊕ proj
 
 *Proof of 3.* Removing block b's top stage replaces G_b by G_b + f_b/β_b and f_b by f_b + f_b'/β_b. Insert this into Proposition 8.2(2) for w^h_j, then integrate the f_b' term by parts, using H_c = s + (h_j − h_c) f_j and H_c − H_b = (h_b − h_c) f_j. ∎
 
-**Status of Conjecture 8.1.**
+**Status of Conjecture 8.1** (see also §8.1 on necessity).
 - **Proved:** for two blocks, and for (S) and aggregate (O) in general.
 - **Open:** the cross condition 8.6(3) for three or more blocks, in configurations whose relative values differ among the non-requested blocks.
 
@@ -409,9 +410,74 @@ This covers, for example, every PG(k − 1, q) ⊕ point and every line ⊕ proj
 - **Floating point:** so do 516 extreme configurations (`verify_v2.py`).
 - **The decomposition itself** was checked against direct computation to ten digits (`verify_v2.py`, part 4). There the three-way tie term took both signs and was dominated by A_{jb}.
 
+### 8.1 Is monotonicity necessary? Uniqueness of the optimal policy and three equivalent formulations
+
+**Span-respecting algorithms.** An online algorithm is **span-respecting** if, at every time, it holds a hyperplane containing the closure U of the current segment's requests. The clock-race algorithms of Sections 5 and 6 are span-respecting. For such an algorithm:
+- **Only marginals matter.** Its cost is determined by its marginal distribution y_ν over hyperplanes ⊇ U_ν at each node ν of the history tree of new elements.
+- **Movement cost.** Moving from y to y' costs at least the total variation distance TV(y, y') = Σ_H (y(H) − y'(H))^+, and an optimal coupling achieves it.
+- **Excess.** When y' is supported on hyperplanes containing the requested element e, TV(y, y') ≥ y(H ∌ e), the miss mass. Equality holds exactly when y' ≥ y on every surviving hyperplane. Call the difference the **excess** of the step.
+
+**The segment game with transport.** Let W*_h(x_0) be the value of the segment game played by span-respecting algorithms with exact transport and terminal values h. The online minimizes the expected total movement plus h_L; the oblivious adversary maximizes it. The game tree is finite, and the online's set of marginal plans is compact and convex with a convex payoff. So the infimum is attained, and by Sion's minimax theorem the adversary has an optimal mixed strategy.
+
+**Lemma 8.7 (any optimal policy is the clock-race policy).**
+1. **A lower bound:** W*_h(x) ≥ W_h(x) for every state x.
+2. **The equality case:** if a span-respecting plan attains W_h(x_0) from x_0, then at every node ν reachable from x_0:
+   - its marginal is u^h(x_ν), the clock-race hedge with block masses w^h(x_ν), spread uniformly over each block's hyperplanes;
+   - every step has zero excess.
+
+*Proof.*
+1. **Lower bound.** Against the equalizing adversary 𝒜 of Theorem 6.2, every hyperplane through U misses with probability 1/B(x), whatever the online holds. So the expected miss mass along the segment is V(x_0), and E[h_L] = Σ_b P_b(x_0) h_b is fixed by 𝒜. The online's expected payoff is therefore W_h(x_0) + E[total excess] ≥ W_h(x_0).
+2. **Equality forces zero excess and C(ν) = W_h(x_ν).** Suppose a plan attains W_h(x_0). Let C(ν) be its worst-case continuation value from ν, and E^ν its expected continuation against 𝒜, so C(ν) ≥ E^ν ≥ W_h(x_ν).
+   - 𝒜 reaches every node with positive probability p_ν.
+   - An adversary that follows 𝒜 and switches to a best response on reaching ν obtains E^{root} + p_ν (C(ν) − E^ν) ≤ C(root) = W_h(x_0) ≤ E^{root}.
+   - Hence C(ν) = E^ν, every step has zero excess, and C(ν) = W_h(x_ν).
+3. **The marginal is optimal in the stage game.** At ν, for every element e of a block i with x_i ≥ 1: y_ν(H ∌ e) + W_h(x_ν − e_i) ≤ C(ν) = W_h(x_ν). In other words, y_ν(H ∌ e) ≤ w^h_i a_i.
+4. **The block masses are forced.** Averaging over the elements of E_i − U_i gives y_ν(block i) a_i ≤ w^h_i a_i. Both vectors sum to 1, so y_ν(block i) = w^h_i, and every e then attains equality.
+5. **The distribution inside a block is forced.** Inside block i, the mass on hyperplanes through each point of the contraction N_i / U_i is the same constant. The point-hyperplane incidence matrix of a finite projective geometry of rank at least 2 is nonsingular; this includes non-Desarguesian planes, where AAᵀ = qI + J. So the mass is uniform over the block's hyperplanes. ∎
+
+**Theorem 8.8 (necessity and three equivalent formulations).** Let N be modular with n ≥ 2 blocks and relative values h. The following are equivalent.
+1. **(a) Monotonicity:** the clock-race hedge u^h is monotone at every transition (Conjecture 8.1 for N).
+2. **(b) Optimal ratio:** some span-respecting online algorithm has competitive ratio 1 + g.
+3. **(c) A potential function:** there exist a span-respecting algorithm and a bounded potential Φ on its states such that, for every request,
+
+   E[movement cost] + E[Φ(next)] − Φ(current) ≤ (1 + g) · 1{the request starts a new segment}.
+
+4. **(d) Value of the segment game:** W*_h(k − e_j) = W_h(k − e_j) = g + h_j for every block j.
+5. **(e) A dual certificate:** in the linear program of (d), the equalizing adversary is an optimal dual solution, and a primal solution exists that satisfies complementary slackness with it. Because the equalizing adversary uses every edge of the history tree, complementary slackness means zero excess on every edge.
+
+When these hold, u^h is the only span-respecting policy that attains W_h at every node. So no alternative optimal hedge exists to be found.
+
+*Proof.*
+- **(a) ⇒ (c).** Take Φ = W_h. Within a segment, a step costs exactly W_h(x) − W_h(x − e_i). At a boundary, 1 + Φ(k − e_L) − Φ(e_L) = 1 + g + h_L − h_L = 1 + g. By Theorem 6.3, |Φ| is bounded.
+- **(c) ⇒ (b).** Sum over requests and use Proposition 2.3.
+- **(d) ⇔ (a).** Lemma 8.7, together with Theorem 6.4(2) for the converse.
+- **(d) ⇔ (e).** This is linear programming duality and complementary slackness.
+- **(b) ⇒ (d), by contraposition.**
+  1. **The gap.** Suppose W*_h(k − e_{j_0}) = g + h_{j_0} + γ with γ > 0. Let σ be an optimal adversary for the segment game from k − e_{j_0}.
+  2. **The composite adversary.** It plays σ in segments that start in block j_0 and 𝒜 in all other segments.
+  3. **The guarantee per segment.** A span-respecting algorithm holds the completed hyperplane deterministically at each boundary. So, conditional on the past, each segment from block j costs it at least 1 + g + h_j − E[h_{next}] + γ · 1{j = j_0}.
+  4. **The starting blocks form a Markov chain.** From j ≠ j_0 it moves by P(j, ·), with P(j, j_0) > 0. From j_0 it moves by the fixed distribution that σ induces. So j_0 has positive long-run frequency φ.
+  5. **Conclusion.** Telescoping, and using Proposition 2.3 and Theorem 6.3(2), the ratio is at least 1 + g + γφ > 1 + g, for every span-respecting algorithm. ∎
+
+**What this answers.**
+1. **Necessary as well as sufficient.** Within span-respecting algorithms, monotonicity of the clock-race hedge is necessary for ratio 1 + g, not merely sufficient.
+2. **Not alternative routes.** A potential-function proof, an alternative optimal hedge and a primal-dual certificate are each equivalent to Conjecture 8.1, not substitutes for it. The optimal hedge is unique, so the conjecture can be settled only by proving or refuting monotonicity of u^h itself.
+
+**Lemma 8.9 (hyperplanes suffice).** Every online algorithm A can be simulated by an algorithm A' that always holds a hyperplane, with cost(A') ≤ cost(A) + m on every request sequence.
+
+*Proof.* A' holds a hyperplane H_t ⊇ F_t, where F_t is A's flat.
+- **When A moves from F to F'.** If F' ⊆ H, A' stays put. Otherwise A' moves to a hyperplane containing F', at cost 1 (Lemma 2.2). In that case F' ⊄ F, so A's own move cost r(F') − r(F ∩ F') is at least 1.
+- **Requests.** Every request A serves lies in F_t ⊆ H_t, so A' serves it too.
+- **Initialization** costs at most m. ∎
+
+**Problem 8.10.** Must an optimal hyperplane algorithm be span-respecting, up to o(OPT)?
+- **What is known.** Theorem 4.1 shows that holding a hyperplane that omits an already-requested element is punished against insertion cycles, as far as misses are concerned.
+- **What a yes would give.** A positive answer would make Theorem 8.8 an equivalence for all algorithms: R(N) = 1 + g if and only if Conjecture 8.1 holds for N.
+
+
 **Other open problems.**
-- **Problem 8.7.** Hypermodular but non-modular matroids of rank m + 1. Theorem 4.1 and Proposition 2.3 hold there; the block reduction does not.
-- **Problem 8.8.** Ambient rank above m + 1, where hyperplanes no longer form a uniform metric.
+- **Problem 8.11.** Hypermodular but non-modular matroids of rank m + 1. Theorem 4.1 and Proposition 2.3 hold there; the block reduction does not.
+- **Problem 8.12.** Ambient rank above m + 1, where hyperplanes no longer form a uniform metric.
 
 ## 9. What follows from existing theory, and what does not
 
@@ -423,11 +489,14 @@ This covers, for example, every PG(k − 1, q) ⊕ point and every line ⊕ proj
   - *Matroid caching* ([Buchbinder, Chen and Naor 2014](https://doi.org/10.1007/978-3-662-44777-2_18) (not read in full)): the cache must be independent in a matroid, and a request needs the requested item itself. Here the cache is a flat and a request is served by its closure.
   - *Multistage matroid bases* ([Gupta, Talwar and Wieder 2014](https://doi.org/10.1007/978-3-662-43948-7_47) (not read in full)).
   - *Paging with request sets* (Epstein, van Stee and Tamir, SWAT, not read in full).
-  - *Paging with heterogeneous cache slots* ([Chrobak et al. 2024](https://doi.org/10.1007/s00453-024-01270-z) (read in part)). Its only exact randomized ratios are the classical paging values H_k and H_{N−1}, which it cites rather than proves.
+  - *Paging with heterogeneous cache slots* ([Chrobak et al. 2024](https://doi.org/10.1007/s00453-024-01270-z), arXiv 2206.05579; the full text was searched for matroids, subspaces and closure, and its laminar-family definitions were read). It treats laminar slot and page families. Its only exact randomized ratios are the classical paging values H_k and H_{N−1}, which it cites.
   - None of these treats closure-served requests or gives the exact ratios here.
-- **Parametrized MSS.** On uniform metrics the randomized ratio is Θ(m'), where m' is the number of distinct request types ([Bubeck and Rabani 2020](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.54), arXiv 1904.03874 (not read in full); [Gan, Sun and Umboh 2026](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.11) (not read in full)). Here m' is the number of elements, so that bound is far weaker.
+- **Parametrized MSS.**
+  - **Bubeck and Rabani** ([Bubeck and Rabani 2020](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.54), arXiv 1904.03874; theorem statements read directly). Their Theorem 6: for metrical service systems on a uniform metric with m request types, the deterministic ratio is min{m, n} and the randomized ratio is Θ(min{m, log n}).
+  - **Gan, Sun and Umboh** ([Gan, Sun and Umboh 2026](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.11), arXiv 2607.07098; theorem statements read directly) treat weighted stars and HSTs.
+  - **Why they are weaker here.** Both bounds are asymptotic and depend only on the number of request types, which here is the number of elements. Neither paper mentions matroids, subspaces or q-analogues.
 - **The Boolean case is classical.** All-points N, which is paging with k = m and k + 1 pages, has ratio exactly H_m:
-  - the lower bound is from [Fiat et al. 1991](https://doi.org/10.1016/0196-6774%2891%2990041-V) (not read in full);
+  - the lower bound is from [Fiat et al. 1991](https://doi.org/10.1016/0196-6774%2891%2990041-V) (arXiv cs/0205038; Sections 1 and 5 read directly). Its Theorem 4 uses a nemesis sequence against an algorithm that may re-place its distribution for free. That is the device behind our free re-placement game and Theorem 4.1. Our Theorem 6.2 replaces the nemesis with a fixed random adversary that equalizes every hyperplane;
   - H_k-competitive algorithms are in [McGeoch and Sleator 1991](https://doi.org/10.1007/BF01759073) (not read in full) and [Achlioptas, Chrobak and Noga 2000](https://doi.org/10.1016/S0304-3975%2898%2900116-9).
   - Corollary 6.5 recovers it.
 - **What Achlioptas, Chrobak and Noga do.** They treat uniform paging with general n and prove that EQUITABLE is H_k-competitive, using work functions and lazy adversaries. They use no exponential clocks or continuous-time processes, and they do not treat structured or matroidal request families.
@@ -447,8 +516,8 @@ This covers, for example, every PG(k − 1, q) ⊕ point and every line ⊕ proj
 7. **The bracket** 1 + g ≤ R ≤ 1 + μ, and the exact rational ratios.
 
 **The extent of the search.** The novelty search used OpenAlex and web queries on metrical service systems, uniform metrics, nested requests, subspace and matroid caching, and q-analogues in competitive analysis. It is not exhaustive.
-- **Read through a summary of its full text:** Achlioptas, Chrobak and Noga.
-- **Read in part only:** Gan, Sun and Umboh, its theorems and related-work section from the conference page.
+- **Original text read directly:** Fiat et al. (Sections 1 and 5); the theorem statements of Bubeck and Rabani and of Gan, Sun and Umboh; the relevant parts of Chrobak et al.
+- **Known only through an automated summary of its full text:** Achlioptas, Chrobak and Noga. Its host was not reachable from the computing environment, so its arguments still need to be read in the original.
 - **Read only in abstract:** the others.
 
 Before submission, an expert in online algorithms should check items 2 and 5 against the randomized paging and MSS literature. Those two are the most likely to have unrecorded precedents.

@@ -76,6 +76,7 @@
 - the non-negativity theorem;
 - the tie-Laplacian form of the hedge;
 - the two-block theorem;
+- uniqueness of the optimal policy and the necessity of monotonicity within span-respecting algorithms;
 - exact rational ratios.
 
 **Classical:**
@@ -85,6 +86,7 @@
 - Poisson equations.
 
 **Open:**
-- Conjecture 8.1 for three or more blocks, now reduced to the inequality of Proposition 8.6(3);
+- Conjecture 8.1 for three or more blocks, now reduced to the inequality of Proposition 8.6(3). Within span-respecting algorithms it is equivalent to R = 1 + g, and to the existence of a potential, of a monotone optimal policy and of a dual certificate (Theorem 8.8);
+- Problem 8.10: whether optimal hyperplane algorithms may be taken span-respecting;
 - hypermodular non-modular matroids;
 - ambient rank above m + 1.
