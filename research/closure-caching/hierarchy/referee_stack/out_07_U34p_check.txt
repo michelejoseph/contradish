@@ -1,0 +1,13 @@
+U(3,4)+p cost=meet relaxed=False: fixed W1={3,p} W2={2,3,p}, seq 2 p 0 1 p 3 p 0: nested=8.0 OPT=[np.float64(5.0), np.float64(2.0)] gap=1.0; free start same seq: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+U(3,4)+p cost=meet relaxed=True: fixed W1={3,p} W2={2,3,p}, seq 2 p 0 1 p 3 p 0: nested=8.0 OPT=[np.float64(5.0), np.float64(2.0)] gap=1.0; free start same seq: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+U(3,4)+p cost=join relaxed=False: fixed W1={3,p} W2={2,3,p}, seq 2 p 0 1 p 3 p 0: nested=7.0 OPT=[np.float64(5.0), np.float64(2.0)] gap=0.0; free start same seq: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+U(3,4)+p cost=join relaxed=True: fixed W1={3,p} W2={2,3,p}, seq 2 p 0 1 p 3 p 0: nested=7.0 OPT=[np.float64(5.0), np.float64(2.0)] gap=0.0; free start same seq: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+single deletions keeping a gap: []
+U(3,4)+p replacement, FIXED start, length 1: 24 chains x 5 seqs = 120 instances, with gap 0, max gap 0 (0s)
+U(3,4)+p replacement, FIXED start, length 2: 24 chains x 25 seqs = 600 instances, with gap 0, max gap 0 (0s)
+U(3,4)+p replacement, FIXED start, length 3: 24 chains x 125 seqs = 3000 instances, with gap 0, max gap 0 (0s)
+U(3,4)+p replacement, FIXED start, length 4: 24 chains x 625 seqs = 15000 instances, with gap 0, max gap 0 (0s)
+U(3,4)+p replacement, FIXED start, length 5: 24 chains x 3125 seqs = 75000 instances, with gap 0, max gap 0 (1s)
+U(3,4)+p replacement, FIXED start, length 6: 24 chains x 15625 seqs = 375000 instances, with gap 288, max gap 1 (6s)
+U(3,4)+p replacement, FIXED start, length 7: 24 chains x 78125 seqs = 1875000 instances, with gap 2976, max gap 1 (31s)
+U(3,4)+p replacement, FIXED start, length 8: 24 chains x 390625 seqs = 9375000 instances, with gap 19392, max gap 1 (265s)

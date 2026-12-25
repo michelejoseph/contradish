@@ -248,3 +248,34 @@ These test the construction itself against the exact solver, not just the equali
 - No violation in 600 instances. The largest observed (FTP_i − OPT_i)/η was 3.
 
 **Not extended.** The robust combination of `PROOFS.md` (doubling against FIFO-basis) would need a nested online algorithm with a proven ratio. The coupled random replacement of `HIERARCHY.md` Proposition 5 is the candidate, but I have not written out the combination.
+
+## 12. Independent adversarial review, and corrections (2026-12-25)
+
+Additive section; §§1 to 11 are unchanged.
+
+**The review.** An independent referee wrote its own solvers and tried to break the proof. Its report and code are in `referee_stack/` (`REFEREE_STACK.md`).
+
+**Verdict: correct with fixes.** The referee found no error in Theorem E or its proof: Lemmas A, B and C, Theorem D steps 2 to 4, the free-start corollary and Theorem P.
+- **Rule against exact solver.** 3,220 random instances across 8 modular lattices, at depths 2 to 4. These include F_7 ⊕ PG(2,3) and a non-Desarguesian nearfield plane of order 9, which no division ring coordinatizes. Mismatches: 0.
+- **Exhaustive runs** on small modular matroids found no gap.
+- **The checks can fail.** Sabotaged rules fail, and every non-modular gap of §8 is reproduced.
+
+**Fixes adopted:**
+1. **§2, "the implicit step".**
+   - *What it should have said.* The grid's final set is adapted to the two chains whatever their tops. What the application needs is that the F chain reaches the top, so that B ∩ U_i spans U_i and every element has an entry index.
+   - *Where (Sub) runs.* Inside U_L, or with the U chain also topped.
+   - *The code.* `stack_greedy.py` appends the top to F only. This is harmless for the reason above.
+2. **§§1 and 3.** A loop request is served free and skipped; X = cl(x) is an atom only for non-loops. Also state k_1 ≥ 1.
+3. **§10, Proposition N1.** Multi-step moves cannot break the decoupling in rank ≤ 3. The only non-trivial layer has rank 2, where d takes values in {0, 1, 2} and is therefore a metric.
+4. **§11.** The bound 4η is attained: the referee's runs reached (FTP_i − OPT_i)/η = 4.0. So the constant cannot be improved by this analysis.
+
+**Substantive correction to §10.**
+- **U(3,4) ⊕ p is not a candidate.** Under replacement cost from fixed starts, the shortest gap has length 6: W_1 = {0, p}, W_2 = {0, 1, p}, requests 2 1 3 p 0 3, nested 7 against 6. A length-8 instance is in `../defect/results/U34p_gap_verified.csv`.
+- **The sentence about non-modular pairs is withdrawn.** It said that a single non-modular pair of rank-k_2 flats with join of rank k_2 + 1 does not force a gap; it rested on U(3,4) ⊕ p.
+- **No gap there under the other models.** None was found under acquisition cost up to length 7, or from a free start up to length 9.
+
+**The solver caveat.** The nested solver of `hier_solver.py` and `stack_greedy.exact_fixed_start` closes each layer's cost before forming chain costs.
+- In non-modular matroids, where a layer's cost need not be a metric, that is a relaxation. Its "no gap" counts there are lower bounds on the true gap counts; at U(4,6) ⊕ p ranks (3,4), the exact count is 131 against 92.
+- Gaps it reports are real, and modular results are unaffected. `../defect/defect_solver.py` is exact.
+
+**A positive replacement for the §10 candidates.** `../defect/DEFECT.md` Theorem 4: every truncation of a modular matroid has the universal stack property for replacement cost. This includes every uniform matroid, which is non-modular for 3 ≤ r ≤ n − 2. So modularity is sufficient but not necessary in every rank. M(K4) ⊕ p, which is not such a truncation, remains open. The referee's exhaustive search to length 6 over 3.76 million instances found no gap there.

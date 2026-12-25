@@ -1,0 +1,2 @@
+space,ranks,cost,W1 (nonzero vectors),W2 (nonzero vectors),requests,nested,OPT_2,OPT_3,gap
+GF(2)^5,"(2,3)","rewrites, all points stored",01001 10110 11111,00110 01001 01111 10000 10110 11001 11111,11100 10101 01111 11001 01000 10010 11101 00101 10110,29,12,16,1

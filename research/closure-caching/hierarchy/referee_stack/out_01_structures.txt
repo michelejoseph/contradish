@@ -1,0 +1,57 @@
+nearfield plane of order 9: axioms verified (91 points, 91 lines, 10 per line, any 2 points on exactly 1 line); right nearfield axioms verified; left distributivity fails (not a field)
+Desargues counterexample found (so the plane is non-Desarguesian, not coordinatized by any division ring): True (62, 3, 49, 55, 41, 84, 58)
+PG(2,2)+PG(1,3): elements=11 rank=5 flats=96 nonmodular pairs=0
+F7+PG(2,3): elements=20 rank=6 flats=448 nonmodular pairs=0
+NFPlane9+coloop: elements=92 rank=4 flats=368 nonmodular pairs=0
+NFPlane9+U(2,3): elements=94 rank=5 flats=920 nonmodular pairs=0
+U(2,3)+U(2,3): elements=6 rank=4 flats=25 nonmodular pairs=0
+PG(2,2)+coloop: elements=8 rank=4 flats=32 nonmodular pairs=0
+PG(3,3): elements=40 rank=4 flats=212 nonmodular pairs=0
+PG(4,2): elements=31 rank=5 flats=374 nonmodular pairs=0
+U(3,5)+coloop: elements=6 rank=4 flats=34 nonmodular pairs=60
+U(3,4)+coloop: elements=5 rank=4 flats=24 nonmodular pairs=12
+U(3,6)+coloop: elements=7 rank=4 flats=46 nonmodular pairs=180
+U(4,6)+coloop: elements=7 rank=5 flats=86 nonmodular pairs=640
+  PG(2,2)+PG(1,3) rank 1: 11 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+PG(1,3) rank 2: 36 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+PG(1,3) rank 3: 36 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+PG(1,3) rank 4: 11 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  F7+PG(2,3) rank 1: 20 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  F7+PG(2,3) rank 2: 111 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  F7+PG(2,3) rank 3: 184 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  F7+PG(2,3) rank 4: 111 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  F7+PG(2,3) rank 5: 20 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+coloop rank 1: 92 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+coloop rank 2: 182 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+coloop rank 3: 92 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+U(2,3) rank 1: 94 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+U(2,3) rank 2: 365 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+U(2,3) rank 3: 365 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  NFPlane9+U(2,3) rank 4: 94 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(2,3)+U(2,3) rank 1: 6 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(2,3)+U(2,3) rank 2: 11 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(2,3)+U(2,3) rank 3: 6 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+coloop rank 1: 8 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+coloop rank 2: 14 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(2,2)+coloop rank 3: 8 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(3,3) rank 1: 40 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(3,3) rank 2: 130 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(3,3) rank 3: 40 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(4,2) rank 1: 31 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(4,2) rank 2: 155 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(4,2) rank 3: 155 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  PG(4,2) rank 4: 31 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(3,5)+coloop rank 1: 6 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(3,5)+coloop rank 2: 15 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(3,5)+coloop rank 3: 11 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(3,4)+coloop rank 1: 5 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(3,4)+coloop rank 2: 10 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(3,4)+coloop rank 3: 7 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(3,6)+coloop rank 1: 7 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(3,6)+coloop rank 2: 21 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(3,6)+coloop rank 3: 16 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(4,6)+coloop rank 1: 7 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(4,6)+coloop rank 2: 21 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=True
+  U(4,6)+coloop rank 3: 35 flats, replacement metric=True, acquisition triangle-closed=True, costs equal=False
+  U(4,6)+coloop rank 4: 21 flats, replacement metric=False, acquisition triangle-closed=True, costs equal=False
+time 13.2

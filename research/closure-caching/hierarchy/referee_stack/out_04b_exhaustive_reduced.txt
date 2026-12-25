@@ -1,0 +1,10 @@
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FIXED start: length 1, 357 chains x 11 seqs = 3927 instances, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FIXED start: length 2, 357 chains x 121 seqs = 43197 instances, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FREE start: length 2, 22 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FREE start: length 3, 242 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FREE start: length 4, 2662 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3, 4) FREE start: length 5, 29282 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FREE start: length 2, 22 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FREE start: length 3, 242 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FREE start: length 4, 2662 seqs, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FREE start: length 5, 29282 seqs, nonzero gap 0

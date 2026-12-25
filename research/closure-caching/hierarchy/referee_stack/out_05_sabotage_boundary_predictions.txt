@@ -1,0 +1,20 @@
+(a/b) PG(2,2)+PG(1,3) ranks (2, 3, 4), order=latest, per-layer basis=False: 150 instances, some layer suboptimal 147, nesting violated at some step 0
+(a/b) PG(2,2)+PG(1,3) ranks (2, 3, 4), order=noentry, per-layer basis=False: 150 instances, some layer suboptimal 120, nesting violated at some step 0
+(a/b) PG(2,2)+PG(1,3) ranks (2, 3, 4), order=entry, per-layer basis=True: 150 instances, some layer suboptimal 0, nesting violated at some step 57
+(a/b) F7+PG(2,3) ranks (2, 3), order=latest, per-layer basis=False: 150 instances, some layer suboptimal 147, nesting violated at some step 0
+(a/b) F7+PG(2,3) ranks (2, 3), order=noentry, per-layer basis=False: 150 instances, some layer suboptimal 118, nesting violated at some step 0
+(a/b) F7+PG(2,3) ranks (2, 3), order=entry, per-layer basis=True: 150 instances, some layer suboptimal 0, nesting violated at some step 44
+(a/b) NFPlane9+coloop ranks (2, 3), order=latest, per-layer basis=False: 150 instances, some layer suboptimal 148, nesting violated at some step 0
+(a/b) NFPlane9+coloop ranks (2, 3), order=noentry, per-layer basis=False: 150 instances, some layer suboptimal 123, nesting violated at some step 0
+(a/b) NFPlane9+coloop ranks (2, 3), order=entry, per-layer basis=True: 150 instances, some layer suboptimal 0, nesting violated at some step 7
+(c) PG(2,2)+coloop ranks (1, 2) (k_1 = 1): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) PG(2,2)+coloop ranks (2, 4) (top layer full rank): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) PG(2,2)+coloop ranks (3, 3) (equal ranks): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) PG(2,2)+coloop ranks (1, 1, 4) (equal ranks, k=1, full): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) U(2,3)+U(2,3) ranks (2, 2, 3, 3) (two pairs of equal ranks): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) PG(2,2)+PG(1,3) ranks (1, 2, 3, 4, 5) (all ranks incl. full): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(c) NFPlane9+coloop ranks (1, 2, 3, 4) (all ranks incl. full): 100 instances incl. 3 of length 0 and 5 of length 1: rule != OPT_i in 0, Lemma B / cost / nesting flag failures 0
+(d) Theorem P on F7+PG(2,3) ranks (2, 3): 150 instances, eta in 1..4; layer violations of FTP_i <= OPT_i(a)+4eta: 0; violations of either proof step (FTP_i <= OPT_i(p)+2eta, OPT_i(p) <= OPT_i(a)+2eta): 0; max (FTP_i - OPT_i(a))/eta = 3.500; repairs - eta max = 0
+(d) Theorem P on NFPlane9+coloop ranks (2, 3): 150 instances, eta in 1..4; layer violations of FTP_i <= OPT_i(a)+4eta: 0; violations of either proof step (FTP_i <= OPT_i(p)+2eta, OPT_i(p) <= OPT_i(a)+2eta): 0; max (FTP_i - OPT_i(a))/eta = 4.000; repairs - eta max = 0
+(d) Theorem P on PG(2,2)+PG(1,3) ranks (2, 3, 4): 150 instances, eta in 1..4; layer violations of FTP_i <= OPT_i(a)+4eta: 0; violations of either proof step (FTP_i <= OPT_i(p)+2eta, OPT_i(p) <= OPT_i(a)+2eta): 0; max (FTP_i - OPT_i(a))/eta = 4.000; repairs - eta max = 0
+(d) Theorem P on F7+PG(2,3) ranks (2, 3, 5): 150 instances, eta in 1..4; layer violations of FTP_i <= OPT_i(a)+4eta: 0; violations of either proof step (FTP_i <= OPT_i(p)+2eta, OPT_i(p) <= OPT_i(a)+2eta): 0; max (FTP_i - OPT_i(a))/eta = 4.000; repairs - eta max = 0
