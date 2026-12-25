@@ -1,0 +1,375 @@
+# Randomized closure caching on modular matroids: a race of clocks, forced starts, and the long-run ratio
+
+**Manuscript for independent expert review. Confidential, 2026-12-24.** Michele Joseph.
+
+**Status.**
+- **This document consolidates and supersedes** the modular theory of `../modular/MODULAR.md` and the parts of `../structure/STRUCTURE.md` that concern modular matroids.
+- **The single-block case** is `../exact-ratio/PAPER.md`, which stays unchanged and is consistent with everything here.
+- **Superseded and corrected claims** are listed in `CONSOLIDATION.md`.
+- **Computer-assisted statements** are marked as such and reproduced by `verify_v2.py` and `../modular/modular_reproduce.py`.
+
+## Abstract
+
+**The problem.** In closure caching with cache rank m, the cache is a flat of rank at most m in a matroid N. A request is free when it lies in the cache, and changing the cache costs the rank acquired. When N is modular of rank m + 1, it is a direct sum of blocks, each a projective geometry PG(k − 1, q) or a point. On such N, the randomized problem is a metrical service system on the uniform metric of hyperplanes.
+
+**Results.** All are exact; only the last is partly computational.
+
+1. **The single-segment game is solved.**
+   - **Its value V** is the expected time, in a race of independent clocks, until one unit of rank remains. A block at residual rank r loses a unit at rate [r]_q / q^{r−1}.
+   - **The optimal hedge** puts on each block the probability that it holds the last unit.
+   - **The hedge is monotone,** so transport costs nothing beyond the misses.
+2. **The competitive ratio is not 1 + max V.** Each new segment must start in the block that the previous segment left deficient, so the ratio is a long-run average. For every modular N:
+   - **Lower bound:** R ≥ 1 + g, where g is the stationary mean of V along a Markov chain on blocks.
+   - **Upper bound:** R ≤ 1 + μ, a maximum cycle mean.
+   - **Equality for isomorphic blocks:** R = 1 + V(k − e_1). This covers PG(m, q), where R is the q-harmonic number H_m^{(q)}, Boolean matroids (paging with k + 1 pages, where R = H_m), and t copies of one geometry.
+3. **The long-run optimal hedge is always a probability distribution.** This is proved analytically, using an invariant on the relative values of the block chain. It halves the remaining conjecture.
+4. **The exact ratio.** R = 1 + g holds whenever this hedge is also monotone. That is proved in exact arithmetic for 339 configurations, and it is conjectured in general.
+   - **Smallest heterogeneous example, PG(2,2) ⊕ point:** R = 554/273 ≈ 2.0293.
+   - **This refutes the earlier conjecture.** That conjecture predicted 47/21 ≈ 2.2381, and the unconditional upper bound already gives at most 883/420 ≈ 2.1024.
+
+## 1. Introduction
+
+**Closure caching** generalizes paging. In paging the cache holds a set of at most m pages. Here it holds a flat of rank at most m of a matroid, and a request is served when it lies in the flat. Paging is the free matroid.
+
+**Earlier results** (`../exact-ratio/PAPER.md`):
+- **Deterministic:** the ratio is exactly m in every matroid of rank greater than m.
+- **Randomized on the projective geometry PG(m, q):** the ratio is exactly the q-harmonic number H_m^{(q)} = Σ_{j=1}^{m} q^{j−1}/[j]_q, where [j]_q = 1 + q + ... + q^{j−1}.
+
+**This paper** treats every modular matroid of rank m + 1, that is, every direct sum of projective geometries and points. Two phenomena appear that are absent from PG(m, q) and from paging.
+- **The single-segment value has a closed form** as the expected duration of a race of independent exponential clocks. The optimal hedge is the probability of finishing last (Section 5).
+- **Segments are not renewals.** The block in which a segment ends determines the block in which the next one starts. So the competitive ratio is an average over a Markov chain on blocks, not a maximum over starting blocks (Section 6). Overlooking this produced the incorrect Conjecture 3.3 of `../structure/STRUCTURE.md`.
+
+Section 9 states exactly which ingredients follow from existing theory of metrical service systems and which do not.
+
+## 2. Model and offline structure
+
+**Definitions.**
+- N is a matroid on a finite set E, with rank r and closure cl.
+- A **state** is a flat F with r(F) ≤ m.
+- A **request** is an element e. It is served at no cost if e ∈ F.
+- **Moving** from F to F' costs r(F') − r(F ∩ F'). Every algorithm starts at cl(∅).
+- A randomized online algorithm A is **c-competitive** against an oblivious adversary if E[A(σ)] ≤ c · OPT(σ) + b for every request sequence σ, with b independent of σ. The **ratio** R(N) is the infimum of such c.
+
+**Fact 2.1.** If e ∉ F, then serving e from F costs at least 1. Any F' ∋ e satisfies F' ⊄ F, so r(F') > r(F ∩ F').
+
+**Greedy segments.** Partition σ into maximal consecutive segments whose closure has rank at most m. Write S_t for the closure of segment t and s(σ) for the number of segments.
+
+From here on, N is **modular** of rank m + 1 with m ≥ 2. Then N is a direct sum N = ⊕_{b=1}^{n} N_b of connected modular matroids ([Oxley 2011](https://doi.org/10.1093/acprof:oso/9780198566946.001.0001), Chapter 6 (not read in full)). Each block N_b is a point (rank 1) or a projective geometry of rank k_b ≥ 2 and order q_b. A line with ℓ points has k = 2 and q = ℓ − 1, and non-Desarguesian planes are allowed. For a point we set q_b = 1. We write k = (k_1, ..., k_n), so Σ_b k_b = m + 1.
+
+**Lemma 2.2 (hyperplanes form a uniform metric).** Distinct hyperplanes H ≠ H' of N satisfy r(H ∩ H') = m − 1. So moving between them costs exactly 1.
+
+*Proof.* Modularity gives r(H) + r(H') = r(H ∪ H') + r(H ∩ H') = (m + 1) + r(H ∩ H'). ∎
+
+**Proposition 2.3 (offline cost).** s(σ) − 1 ≤ OPT(σ) ≤ s(σ) − 1 + m.
+
+*Proof.*
+- **Upper bound.** Each S_t has rank at most m, so it lies in some hyperplane H_t. Acquiring H_1 costs at most m. By Lemma 2.2, each change from H_t to H_{t+1} costs at most 1.
+- **Lower bound.** For t < s, take the window from the second request of segment t to the first request of segment t + 1. At the start of the window, OPT's flat contains segment t's first request. The window together with that request has rank m + 1, so OPT acquires at least once inside the window (Fact 2.1). The windows are disjoint. ∎
+
+So, up to an additive constant, the offline optimum pays exactly 1 per segment.
+
+## 3. Reduction to residual ranks
+
+**Within a segment.**
+- **The span.** Let U be the closure of the segment's requests so far, with block components U_b = U ∩ E_b. The residual rank of block b is x_b = k_b − r(U_b).
+- **The state.** Call x = (x_b) the state. While the segment lasts, Σ_b x_b ≥ 1. A segment ends at a state with Σ x = 1.
+- **Hyperplanes through U.** These are the sets (E − E_b) ∪ H_b with H_b a hyperplane of N_b containing U_b. Write "deficient in block b" for these. There are [x_b]_{q_b} of them for block b, with [x]_1 = x for points, so [1]_q = 1.
+
+**Lemma 3.1 (counting).** Let e ∈ E_i − U_i.
+- **Membership.** e lies in every hyperplane through U deficient in a block b ≠ i, and in exactly [x_i − 1]_{q_i} of those deficient in block i.
+- **The miss fraction.** A uniform element of E_i − U_i lies outside a given hyperplane H ⊇ U deficient in block i with probability
+
+  a_i(x_i) = q_i^{x_i − 1} / [x_i]_{q_i}.
+
+- **The new state.** After the request it is x − e_i.
+
+*Proof.*
+- **The hyperplanes of N_i containing U_i** correspond to the hyperplanes of the contraction N_i / U_i, a projective geometry of rank x_i and order q_i. There are [x_i] of them.
+- **Those also containing e** correspond to the hyperplanes of N_i / cl(U_i + e), of rank x_i − 1. There are [x_i − 1] of them.
+- **The second claim** follows by counting points. Each point of N_i / U_i corresponds to the same number, q^{k_i − x_i}, of elements of E_i − U_i, and a hyperplane of a rank-x geometry of order q misses q^{x−1} of its [x] points.
+- **No transitivity is needed.** Only these incidence counts are used, so automorphisms play no part. ∎
+
+**The free re-placement game.** At each state the online chooses a distribution y on hyperplanes through U and pays its miss probability. The adversary chooses the next element, and the online may re-place y freely afterwards.
+- **Block masses.** Let w_b = y(hyperplanes deficient in b).
+- **Uniform spreading.** By Lemma 3.1 the online may spread each block's mass uniformly without loss: then a request in block i misses exactly w_i a_i(x_i).
+- **Uniform adversary.** Symmetrically, the adversary may choose a block and then a uniform element in it.
+- **Terminal values.** For terminal values h = (h_b) we write W_h for the game value. At a terminal state, W_h(e_b) = h_b.
+
+**Lemma 3.2 (minimax recursion).** For Σx ≥ 2, write β_i = 1 / a_i(x_i) and v_i = W_h(x − e_i), over the blocks with x_i ≥ 1. Then
+
+  W_h(x) = min_{w ∈ Δ} max_i [w_i a_i(x_i) + v_i],
+
+and W_h(x) is the smallest λ ≥ max_i v_i with Σ_i β_i (λ − v_i) ≥ 1.
+
+When the solution λ of Σ_i β_i (λ − v_i) = 1 satisfies λ ≥ max_i v_i, it is attained by the **equalizing hedge** w_i = β_i (λ − v_i), which is then a probability vector. Otherwise the state is **clipped**.
+
+*Proof.* This is the minimax theorem for the stage game, which is a finite zero-sum game. An online holding λ must keep w_i ≥ β_i(λ − v_i)^+ with Σ w_i = 1. ∎
+
+## 4. A lower bound valid against every online algorithm
+
+The free game lets the online re-place for free. The next theorem shows that its stage values still bound every real online algorithm, including those that hold flats other than hyperplanes.
+
+**Theorem 4.1 (transfer of stage bounds).** Fix an adversary for the free game that, at each state x, chooses its next element from a distribution D_x on E_i − U_i, over blocks i. Modify it as follows: before each new element, request once each element of a fixed basis of the current span U.
+- **OPT is unchanged.** These insertions do not change the segments, and OPT pays nothing for them.
+- **The bound.** Every online algorithm, on the insertion cycle together with the new element, pays at least min_{H ⊇ U} P_{e ∼ D_x}(e ∉ H) in expectation.
+- **At segment boundaries,** the first element of each new segment costs it at least 1.
+
+*Proof.*
+1. **The flat contains U at the cycle's start.** Let F be the online's flat at the start of the cycle. If the online pays nothing during the cycle, then every flat it holds is reached by zero-cost moves, which only shrink it, and each basis element is in the flat when requested. So F ⊇ U.
+2. **F lies in a hyperplane through U.** F has rank at most m, so it lies in a hyperplane H ⊇ U, which is determined before e is drawn.
+3. **The new element.** The flat after the cycle is contained in F ⊆ H. So the new element e costs at least 1 whenever e ∉ H (Fact 2.1).
+4. **Combining the cases.** The expected cost of cycle plus element is at least P(pay in the cycle) + P(no pay) · P(e ∉ H) ≥ min_{H ⊇ U} P(e ∉ H), since that minimum is at most 1.
+5. **At a boundary,** U is itself a hyperplane. So F = U, and the first element of the next segment lies outside it. ∎
+
+## 5. The single segment: a race of independent clocks
+
+For a block b and r ≥ 1 let
+
+  β_b(r) = 1 / a_b(r) = [r]_{q_b} / q_b^{r−1} = 1 + q_b^{−1} + ... + q_b^{−(r−1)},  with β_b(0) = 0,
+
+and let B(x) = Σ_b β_b(x_b). Note that β_b(1) = 1 for every block, and that β_b(r) is increasing in r.
+
+**The race.** Give each block an independent clock. Block b at residual rank r ≥ 1 waits an exponential time of rate β_b(r) and then drops to r − 1.
+- **F_b(x)** is the time at which block b reaches 0.
+- **S(x)** is the first time at which Σ x = 1.
+- **L(x)** = argmax_b F_b(x), almost surely unique, is the block holding the last unit at time S(x).
+- **P_b(x)** = P(L(x) = b).
+- **The embedded jump chain** moves from x to x − e_i with probability β_i(x_i) / B(x), and the holding time at x has mean 1 / B(x).
+
+**Theorem 5.1 (value and hedge).** Let V = W_0, the value with zero terminal values. For every state x with Σx ≥ 2:
+1. **The value is an expected time:** V(x) = E[S(x)]. Equivalently V(x) = (1 + Σ_i β_i(x_i) V(x − e_i)) / B(x).
+2. **Monotonicity:** V(x) ≥ V(x − e_b) whenever x_b ≥ 1.
+3. **The hedge:** no state is clipped, and the equalizing hedge is w_b(x) = β_b(x_b)(V(x) − V(x − e_b)) = P_b(x).
+4. **Equalization:** along every request path from x_0 to the end of the segment, the online that plays this hedge has total miss probability exactly V(x_0).
+
+*Proof.*
+1. **The expected time satisfies the linear recursion.** Conditioning on the first jump of the race shows that E[S] satisfies the recursion, with E[S] = 0 at Σx = 1. Call this function V*.
+2. **Monotonicity, by coupling.** Couple x with x − e_b by giving block b an extra independent first holding time τ of rate β_b(x_b). Every block's residual under x then dominates its residual under x − e_b at all times, so S(x) ≥ S(x − e_b) pathwise. Hence V*(x) ≥ V*(x − e_b).
+3. **V* is the value.** Induct on Σx. If V = V* on the states x − e_i, then by step 2 the numbers β_i(V*(x) − V*(x − e_i)) are non-negative, and by the recursion they sum to 1. So λ = V*(x) solves Σ β_i(λ − v_i) = 1 with λ ≥ max v_i. By Lemma 3.2, V(x) = V*(x) and the state is not clipped. This proves (1) and (2).
+4. **The hedge satisfies the recursion for P_b.** Let D_b(x) = V(x) − V(x − e_b) and y = x − e_b. Subtracting the recursion at y from the recursion at x gives
+
+   B(x) D_b(x) = Σ_{i ≠ b} β_i(x_i) D_b(x − e_i) + β_b(x_b − 1) D_b(x − e_b).
+
+   Multiply by β_b(x_b), and note that (x − e_i)_b = x_b for i ≠ b. Then w_b(x) = Σ_i (β_i(x_i) / B(x)) w_b(x − e_i), with w_b = 0 when x_b = 0. This is the recursion obeyed by P_b under the jump chain, valid for Σx ≥ 3.
+5. **The two agree on the boundary Σx = 2.**
+   - **x = 2e_c:** V(x) = 1/β_c(2) and V(e_c) = 0, so w_c = 1 = P_c.
+   - **x = e_c + e_d:** V(x) = 1/2 because β(1) = 1 for both blocks, so w_c = w_d = 1/2 = P_c = P_d. This proves (3).
+6. **Equalization.** A request in block i costs w_i a_i(x_i) = V(x) − V(x − e_i). These telescope to V(x_0) − 0. ∎
+
+**Theorem 5.2 (the single-segment hedge is monotone).** Let p_b(x) = w_b(x) / [x_b]_{q_b} be the mass on each hyperplane deficient in block b. For every request x → x − e_i and every hyperplane that survives, p does not decrease:
+- p_b(x − e_i) ≥ p_b(x) for b ≠ i;
+- p_i(x − e_i) ≥ p_i(x) when x_i ≥ 2.
+
+Hence the online can follow the hedge by moving only on a miss, and its transport cost equals its miss probability.
+
+*Proof.*
+- **Another block (b ≠ i).** Removing block i's first holding time lowers F_i pathwise. So P(F_b > max_{c ≠ b} F_c) does not decrease, and [x_b] is unchanged.
+- **The requested block (b = i, r = x_i ≥ 2).** Let M = max_{c ≠ i} F_c, which is independent of block i. Write F^{(r)} = τ + F^{(r−1)} for block i's finishing time from residual r, with τ of rate β = β_i(r), and S_r for its survival function. The claim is P(F^{(r)} > M) ≤ c P(F^{(r−1)} > M) with c = [r]/[r − 1]. It suffices to prove S_r(t) ≤ c S_{r−1}(t) for all t.
+  1. **The ratio.** Write S_r = S_{r−1}(1 + ρ), with ρ(t) = ∫_0^t f(u) e^{−β(t−u)} du / S_{r−1}(t), where f is the density of F^{(r−1)}.
+  2. **Its differential equation.** Differentiating gives ρ' = z(1 + ρ) − βρ with ρ(0) = 0, where z = f / S_{r−1}.
+  3. **The hazard is at most 1.** F^{(r−1)} = E_1 + G, with E_1 the rate-1 last level and G ≥ 0 independent of it. Then f(t) = E[e^{−(t−G)}; G ≤ t] ≤ P(G > t) + E[e^{−(t−G)}; G ≤ t] = S_{r−1}(t). So z ≤ 1.
+  4. **Grönwall.** Hence ρ' ≤ 1 − (β − 1)ρ, and Grönwall's inequality gives ρ < 1/(β − 1).
+  5. **The constant.** Since β(r) − 1 = β(r − 1)/q, we have 1/(β − 1) = q/β(r − 1) = [r]/[r − 1] − 1 = c − 1. ∎
+
+**Corollary 5.3 (exact single-segment value).** The single-segment game with exact transport has value V(x_0) from every starting state x_0. This is the "history-tree LP" value of `../structure/STRUCTURE.md` §3.
+- **Upper bound:** Theorems 5.1(4) and 5.2.
+- **Lower bound:** Theorem 4.1, applied to the equalizing adversary of Theorem 6.2 within one segment.
+
+For a single block, V(r) = Σ_{j=2}^{r} q^{j−1}/[j]_q. For points only, V(x) = H_{Σx} − 1.
+
+## 6. The long run: forced starts and the block chain
+
+**Lemma 6.1 (forced starts).** Suppose a segment ends at state e_L, with span a hyperplane deficient in block L. The next segment's first element lies outside that hyperplane, so it lies in E_L. The next segment therefore starts at k − e_L.
+
+**The block chain.** For blocks j and b let
+
+  r_j = V(k − e_j),  P(j, b) = P_b(k − e_j),  u_b = 1/β_b(k_b) = q_b^{k_b − 1}/[k_b]_{q_b} ∈ (1/2, 1].
+
+From k − e_j, every block b ≠ j has positive probability of finishing last. So with n ≥ 2 blocks the chain P is irreducible. Let π be its stationary distribution, and define
+
+  g = Σ_j π_j r_j.
+
+**Relative values.** Let h solve the Poisson equation g + h_j = r_j + Σ_b P(j, b) h_b. It is unique up to an additive constant.
+
+**Long-run values and hedges.** Define W_h(x) = V(x) + Σ_b P_b(x) h_b. This equals E[S(x) + h_{L(x)}] and satisfies the linear recursion of Theorem 5.1 with terminal values h. Note W_h(k − e_j) = g + h_j. Define w^h_b(x) = β_b(x_b)(W_h(x) − W_h(x − e_b)). By the recursion, Σ_b w^h_b(x) = 1.
+
+**Theorem 6.2 (lower bound).** R(N) ≥ 1 + g for every modular N of rank m + 1.
+
+*Proof.*
+1. **The adversary.** At state x it chooses block i with probability β_i(x_i)/B(x) and then a uniform element of E_i − U_i. It also makes the insertions of Theorem 4.1.
+2. **Every hyperplane misses equally.** By Lemma 3.1, a hyperplane through U deficient in block i misses with probability (β_i/B) · a_i = 1/B(x). This is the same for every hyperplane. So by Theorem 4.1, every online algorithm pays at least 1/B(x) at each new element.
+3. **Cost per segment.** Under this adversary the state follows the jump chain of the race. So every online algorithm pays at least 1 + E[Σ_t 1/B(x_t)] = 1 + V(x_0) per segment, by Theorems 4.1 and 5.1(1).
+4. **The adversary does not steer.** Segments end in block b with probability P_b(x_0), whatever the online does. So by Lemma 6.1, the sequence J_1, J_2, ... of starting blocks is a Markov chain with transition matrix P.
+5. **Averaging.** Over s segments, every online algorithm pays at least Σ_{t ≤ s}(1 + E r_{J_t}) = s(1 + g) − O(1), while OPT ≤ s − 1 + m (Proposition 2.3).
+6. **Yao's principle** ([Yao 1977](https://doi.org/10.1109/SFCS.1977.24) (not read in full)), with s → ∞, gives the bound. ∎
+
+**Remark.** For paging with n = k + 1 (all blocks points), this adversary is the classical i.i.d. uniform one. The weights β_i/B are what make every hyperplane equally likely to miss in the general case.
+
+**Theorem 6.3 (the long-run hedge is a probability distribution).** Let n ≥ 2 and m ≥ 2, and let h solve the Poisson equation. Then:
+1. **Pair identity:** for all blocks b ≠ c,
+
+   h_c − h_b = u_b w^h_b(k − e_c) − u_c w^h_c(k − e_b);
+
+2. **Bounded relative values:** h_c − h_b ≤ u_b ≤ 1 for all b, c. In particular max h − min h ≤ 1.
+3. **No clipping:** for every state x with Σx ≥ 2, w^h(x) is a probability vector. Equivalently, the minimax value of the segment game with terminal values h is the linear function W_h.
+
+The proof rests on three lemmas. Let 𝓗 = {h ∈ ℝ^n : h_c − h_b ≤ u_b for all b ≠ c}, a closed convex set invariant under adding constants.
+
+**Lemma 6.3a (switching formula).** Couple the races from x and x − e_b as in Theorem 5.1, by adding to block b an independent first holding time of rate β_b(x_b). Let π_{bc}(x) = P(L(x − e_b) = c, L(x) = b) for c ≠ b. Then
+
+  w^h_b(x) = w_b(x) + β_b(x_b) Σ_{c ≠ b} (h_b − h_c) π_{bc}(x),  and  Σ_{c ≠ b} π_{bc}(x) ≤ w_b(x).
+
+*Proof.*
+- **Only block b's finishing time changes.** The coupling raises F_b and leaves every other F_c unchanged. So L can change only by becoming b.
+- **The last-block probabilities.** For c ≠ b, P_c(x) − P_c(x − e_b) = −π_{bc}(x), and P_b(x) − P_b(x − e_b) = Σ_{c ≠ b} π_{bc}(x).
+- **Assembling.** Insert these, together with β_b(V(x) − V(x − e_b)) = w_b(x) (Theorem 5.1), into the definition of w^h_b. The bound holds because every switch ends with L(x) = b. ∎
+
+**Lemma 6.3b.** If h ∈ 𝓗, then w^h(x) ≥ 0 at every state with Σx ≥ 2.
+
+*Proof.* By Lemma 6.3a and h ∈ 𝓗,
+- w^h_b(x) ≥ w_b(x) − β_b(x_b) max_c (h_c − h_b)^+ w_b(x);
+- this is at least w_b(x)(1 − β_b(x_b) u_b);
+- and that is ≥ 0, because x_b ≤ k_b and β_b is increasing. ∎
+
+**Lemma 6.3c.** Let T(h) = r + Ph. If h ∈ 𝓗, then T(h) ∈ 𝓗.
+
+*Proof.*
+- **Rewrite T.** T(h)_j = W_h(k − e_j).
+- **Two increments.** For b ≠ c, let z = k − e_b − e_c, which has Σz = m − 1 ≥ 1. Then:
+  - W_h(k − e_c) − W_h(z) = w^h_b(k − e_c)/β_b(k_b);
+  - W_h(k − e_b) − W_h(z) = w^h_c(k − e_b)/β_c(k_c).
+- **Subtract.** T(h)_c − T(h)_b = u_b w^h_b(k − e_c) − u_c w^h_c(k − e_b).
+- **Bound.** By Lemma 6.3b both hedges are probability vectors, so this is at most u_b. ∎
+
+*Proof of Theorem 6.3.*
+1. **Damped iteration.** Fix α ∈ (0, 1) and iterate T_α(h) = (1 − α)h + αT(h) from h = 0 ∈ 𝓗, subtracting a constant at each step.
+2. **Convergence.** (1 − α)I + αP is irreducible and aperiodic. So the iterates converge to a solution of the Poisson equation, which is unique up to constants.
+3. **The limit lies in 𝓗.** By Lemma 6.3c and convexity, T_α maps 𝓗 into 𝓗. So every iterate lies in 𝓗, and since 𝓗 is closed, so does the limit. This proves (2), since u_b ≤ 1.
+4. **The rest.** (3) follows from Lemma 6.3b. The computation in Lemma 6.3c, at the fixed point where T(h) = g + h, is (1). ∎
+
+**Theorem 6.4 (upper bounds).**
+1. **Unconditional:** R(N) ≤ 1 + μ, where μ is the maximum cycle mean of r on the digraph with an edge j → b whenever (k − e_j)_b ≥ 1.
+2. **Conditional:** suppose the long-run hedge is monotone in the sense of Theorem 5.2:
+   - p^h_b(x − e_i) ≥ p^h_b(x) for b ≠ i;
+   - p^h_i(x − e_i) ≥ p^h_i(x) for x_i ≥ 2;
+
+   where p^h_b = w^h_b / [x_b]. Then R(N) ≤ 1 + g, and hence R(N) = 1 + g.
+
+*Proof.*
+1. **The unconditional bound.**
+   - Play the hedge of Theorems 5.1 and 5.2 in each segment. Each segment then costs exactly 1 + V(x_0) on every request sequence: the boundary move, plus the equalized misses.
+   - The successive starting blocks J_t form a walk in the digraph, and Σ_{t ≤ s} r_{J_t} ≤ sμ + O(1).
+   - Proposition 2.3 completes the proof.
+2. **The conditional bound.**
+   - By Theorem 6.3 the hedge w^h is a probability vector. By the assumption it can be followed with transport equal to misses.
+   - A request in block i costs W_h(x) − W_h(x − e_i). So a segment from k − e_j ending in block L costs 1 + W_h(k − e_j) − h_L = 1 + g + h_j − h_L.
+   - These telescope over segments, giving s(1 + g) + (max h − min h) + m.
+   - Theorem 6.3(2) bounds the middle term by 1. ∎
+
+**Corollary 6.5 (isomorphic blocks).** If all blocks are isomorphic, then R(N) = 1 + V(k − e_1). This covers:
+- PG(m, q), where R = H_m^{(q)} (PAPER.md Theorem 4);
+- Boolean matroids, where R = H_m (paging with n = k + 1);
+- t copies of PG(k − 1, q).
+
+*Proof.* All r_j are equal, so g = μ. ∎
+
+**Proposition 6.6 (closed forms).**
+1. **A pair identity for r:** for blocks j ≠ l, r_j − r_l = u_l P(j, l) − u_j P(l, j).
+2. **Two blocks.** With p = P(1, 2) and p' = P(2, 1):
+   - g = (p' r_1 + p r_2)/(p + p');
+   - h_1 − h_2 = (u_2 p − u_1 p')/(p + p').
+
+*Proof.*
+- **(1).** With z = k − e_j − e_l, V(k − e_j) − V(z) = w_l(k − e_j)/β_l(k_l) and V(k − e_l) − V(z) = w_j(k − e_l)/β_j(k_j). Then use Theorem 5.1(3).
+- **(2).** The two-state chain has π_1 = p'/(p + p'), and h_1 − h_2 = (r_1 − r_2)/(p + p'). Apply (1). ∎
+
+## 7. Examples
+
+**Example 7.1: PG(2,2) ⊕ point, computed by hand.** Let A be the Fano plane (k = 3, q = 2) and B the point.
+- **The rates.** β_A(3) = 7/4, β_A(2) = 3/2, β_A(1) = β_B(1) = 1. So u_A = 4/7 and u_B = 1.
+- **From k − e_B = (3, 0).** Only A remains, so P(B, A) = 1. And r_B = V(3, 0) = 1/β_A(3) + 1/β_A(2) = 4/7 + 2/3 = 26/21.
+- **From k − e_A = (2, 1).** B finishes last if its rate-1 clock outlasts A's two stages, so P(A, B) = E[e^{−F_A}] = (3/2)/(5/2) · 1/2 = 3/10.
+- **r_A from the pair identity.** r_A − r_B = u_B P(A, B) − u_A P(B, A) = 3/10 − 4/7 = −19/70, so r_A = 29/30.
+- **The stationary average.** π = (10/13, 3/13), so g = (10/13)(29/30) + (3/13)(26/21) = 281/273.
+- **The bracket.**
+  - Lower bound (Theorem 6.2): R ≥ 554/273 ≈ 2.0293.
+  - Upper bound (Theorem 6.4(1)): the cycles are A → A, with mean 29/30, and A → B → A, with mean 463/420. So R ≤ 883/420 ≈ 2.1024.
+  - Exact value: the monotonicity check of Theorem 6.4(2) holds here (Appendix A), so R = 554/273.
+- **The old conjecture.** 1 + max_j r_j = 47/21 ≈ 2.2381 exceeds the proved upper bound. This refutes Conjecture 3.3 of STRUCTURE.md with no computer assistance.
+
+`verify_v2.py` recomputes every number in this example in exact arithmetic.
+
+**Table 7.2 (selected exact values).**
+
+| N | R = 1 + g | Unconditional upper bound 1 + μ | 1 + max_j V(k − e_j) |
+|---|---|---|---|
+| PG(2,2) ⊕ point | 554/273 = 2.029304 | 883/420 = 2.102381 | 47/21 = 2.238095 |
+| U_{2,3} ⊕ point | 14/9 = 1.555556 | 1.583333 | 1.666667 |
+| U_{2,6} ⊕ PG(2,2) | 70977/29326 = 2.420276 | 2.429004 | 2.429004 |
+| U_{2,3} ⊕ U_{2,3} | 59/30 = 1.966667 | 59/30 | 59/30 |
+| PG(3,2) | 47/21 = 2.238095 | 47/21 | 47/21 |
+
+## 8. Open problems
+
+**Conjecture 8.1 (long-run monotonicity).** For every modular N, the long-run hedge w^h satisfies the monotonicity hypothesis of Theorem 6.4(2). Consequently R(N) = 1 + g.
+
+**What is known.**
+- **Non-negativity is proved** (Theorem 6.3), so only monotonicity remains.
+- **Exact verification.** In exact rationals, monotonicity holds on all 217,816 transitions of the 339 configurations in `../modular/results/dps_exact_verification.csv`. So R = 1 + g is a computer-assisted theorem for each of them.
+- **No counterexample in floating point.** The search covered 516 further configurations, built to stress the invariant of Theorem 6.3: ranks up to 26, q up to 1000, up to five blocks. The relative values reached a spread of 0.999, against the proved bound of u ≤ 1, and every margin stayed positive.
+
+**Reduction for two blocks.** With two blocks, w^h_b = 1 − w^h_c. Both monotonicity conditions then concern only the requested block c:
+
+  [x_c − 1]_q / [x_c]_q ≤ w^h_c(x − e_c) / w^h_c(x) ≤ 1.
+
+- **Rewriting the hedge.** Write δ = h_c − h_b, Y = F_b (independent of block c) and s_r = P(F^{(r)}_c > Y). Lemma 6.3a gives w^h_c = s_r + β_c(r) δ (s_r − s_{r−1}).
+- **Why a pointwise proof fails.** For V the analogous inequalities hold pointwise in the value of Y (Theorem 5.2). With δ ≠ 0 they fail pointwise near Y = 0, where s_r − s_{r−1} vanishes to higher order than s_{r−1} − s_{r−2}. So any proof must use the law of Y, that is, the competing block.
+- **More blocks.** With three or more blocks, the identity of the last-finishing rival can also change under a request. This breaks the pathwise coupling used for V.
+
+**Other open problems.**
+- **Problem 8.2.** Hypermodular but non-modular matroids of rank m + 1. Theorem 4.1 and Proposition 2.3 hold there; the block reduction does not.
+- **Problem 8.3.** Ambient rank above m + 1, where hyperplanes no longer form a uniform metric.
+
+## 9. What follows from existing theory, and what does not
+
+**The framing.** On a modular N of rank m + 1, the online problem restricted to hyperplanes is a **metrical service system** (MSS, also called set chasing) on the uniform metric over the hyperplanes. The request for e is the set of hyperplanes containing e. Within a segment these request sets are nested.
+
+**What follows from existing theory, up to translation:**
+- **Generic uniform bounds.** On the uniform metric with n_H states, randomized metrical task systems have ratio between H_{n_H} and about 2H_{n_H} ([Borodin, Linial and Saks 1992](https://doi.org/10.1145/146585.146588) (not read in full)). This gives R = O(log n_H) = O(m log q_max). It is the right order for PG(m, q) with fixed q, but not the constant.
+- **Parametrized MSS.** On uniform metrics the randomized ratio is Θ(m'), where m' is the number of distinct request types ([Bubeck and Rabani 2020](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2020.54), arXiv 1904.03874 (not read in full); [Gan, Sun and Umboh 2026](https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.11) (not read in full)). Here m' is the number of elements, so that bound is far weaker.
+- **The Boolean case is classical.** All-points N, which is paging with k = m and k + 1 pages, has ratio exactly H_m:
+  - the lower bound is from [Fiat et al. 1991](https://doi.org/10.1016/0196-6774%2891%2990041-V) (not read in full);
+  - H_k-competitive algorithms are in [McGeoch and Sleator 1991](https://doi.org/10.1007/BF01759073) (not read in full) and [Achlioptas, Chrobak and Noga 2000](https://doi.org/10.1016/S0304-3975%2898%2900116-9).
+  - Corollary 6.5 recovers it.
+- **What Achlioptas, Chrobak and Noga do.** They treat uniform paging with general n and prove that EQUITABLE is H_k-competitive, using work functions and lazy adversaries. They use no exponential clocks or continuous-time processes, and they do not treat structured or matroidal request families.
+- **Standard tools used:**
+  - Yao's principle;
+  - i.i.d. adversaries;
+  - average-cost optimality and Poisson equations for finite Markov chains ([Puterman 1994](https://doi.org/10.1002/9780470316887) (not read in full));
+  - the work-function view of the offline optimum ([Koutsoupias and Papadimitriou 1995](https://doi.org/10.1145/210118.210128) (not read in full)).
+
+**What does not follow, as far as we found:**
+1. **The exact ratio H_m^{(q)}** on PG(m, q), and the reduction by incidence counting that covers non-Desarguesian planes (PAPER.md; Lemma 3.1).
+2. **The closed form of the single-segment value** as a q-weighted race of clocks, and of its optimal hedge as a last-finisher probability (Theorem 5.1). For points only this is the classical "last page standing" argument. The q-weighted rates and the heterogeneous blocks are not in the papers above.
+3. **The monotonicity of the single-segment hedge** for heterogeneous blocks (Theorem 5.2). It is what makes the free game exact.
+4. **The forced-start phenomenon.** The ratio of a heterogeneous direct sum is a long-run average over a block chain, strictly below the best single-segment value in general (Theorem 6.2, Example 7.1).
+5. **The equalizing adversary** of Theorem 6.2, which makes every hyperplane equally likely to miss and so cannot steer the chain.
+6. **The invariant and the non-negativity** of the long-run hedge (Theorem 6.3).
+7. **The bracket** 1 + g ≤ R ≤ 1 + μ, and the exact rational ratios.
+
+**The extent of the search.** The novelty search used OpenAlex and web queries on metrical service systems, uniform metrics, nested requests, subspace and matroid caching, and q-analogues in competitive analysis. It is not exhaustive.
+- **Read through a summary of its full text:** Achlioptas, Chrobak and Noga.
+- **Read in part only:** Gan, Sun and Umboh, its theorems and related-work section from the conference page.
+- **Read only in abstract:** the others.
+
+Before submission, an expert in online algorithms should check items 2 and 5 against the randomized paging and MSS literature. Those two are the most likely to have unrecorded precedents.
+
+## Appendix A. Computational certificates
+
+| Statement | Kind | Reproduced by |
+|---|---|---|
+| R = 1 + g for 339 configurations: monotone long-run hedge, exact rationals, 64,245 states, 217,816 transitions | Computer-assisted proof (Theorem 6.4(2)) | `../modular/modular_reproduce.py` |
+| Pair identity of Theorem 6.3 and its invariant, on 327 multi-block configurations: identity error 0, minimum slack 0.1679 | Check of a proved theorem | `verify_v2.py` |
+| Example 7.1 | Check of a hand computation | `verify_v2.py` |
+| No violation of Conjecture 8.1 in 516 extreme configurations | Floating-point evidence only | `verify_v2.py` |
+| V agrees with every exact history-tree value of STRUCTURE.md, to the recorded precision | Consistency check | `../modular/modular_reproduce.py` |

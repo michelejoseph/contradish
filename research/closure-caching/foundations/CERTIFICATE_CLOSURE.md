@@ -150,3 +150,7 @@ This is the argument of [Robinson and Welsh 1980](https://doi.org/10.1017/S03050
 - **Priority returns to the closure-caching paper** (`../modular/MODULAR.md`, commit c7dab9c). Its open items are:
   1. Prove that the long-run hedge W_h is monotone for every modular matroid. That would make R = 1 + g a theorem; it is now verified exactly on 339 configurations.
   2. Read in full [Achlioptas, Chrobak and Noga 2000](https://doi.org/10.1016/s0304-3975(98)00116-9) (not read in full) and [Bubeck, Coester and Rabani 2023](https://doi.org/10.1145/3564246.3585132) (not read in full). The first is the paper most likely to contain the all-points case of the clock race. No open copy was reached this session.
+
+## Correction after review (2026-12-24)
+
+Q4 said that a symmetry which makes discovery cheaper "is a prior, not something the reasoner learned". That is too strong. A reasoner can infer a candidate symmetry from evidence and then test it; the honest accounting is the description length of the space of candidate symmetries plus the queries needed to certify the one chosen. The no-compounding bound P4 holds for any fixed hypothesis space, including the larger space that contains the candidate symmetries. No precise unresolved problem was identified, so this was not pursued.
