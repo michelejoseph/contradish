@@ -241,3 +241,29 @@ Theorems 8.4(1) and (2), Lemmas 8.3(1), (2) and (3), Lemma 6.3a to 6.3c and Theo
 - a novelty check against the paging and metrical-service-system literature, now that the result would be unconditional.
 
 **For when this is merged.** The manuscript's abstract, status lines and Section 8 must be updated together. That is not done here.
+
+## 7. Second, adversarial referee (2026-12-24)
+
+A second separate agent was asked to break the proof and its conclusion. It read §§1 to 4 first, read no other referee report before reaching its verdict, and wrote all of its code anew in exact rationals. Its report and code are in `referee2/`.
+
+**Verdict.** The proof is correct, and R(N) = 1 + g holds for every modular N of rank m + 1 with m ≥ 2. It found no gap of substance.
+
+**Cosmetic fixes it requested:**
+- **(a) Theorem 6.4(2)'s telescoped total.** It should read ≤ (s − 1) + s·g + m + (max h − min h) + (g + 1). The boundary move is paid s − 1 times, and the last term covers a partial final segment.
+- **(b) Σx ≥ 3.** Transitions that end a segment (Σx = 2) are trivially monotone and lie outside the formulas. So Theorem X and Proposition 8.6(3) should be stated for Σx ≥ 3, as §3 now does.
+- **(c) A single active block.** If only block j is active, (S) is trivial.
+- **(d) Lemma 3.1's element count** assumes N is simple. With parallel elements, the adversary should first pick a uniform point. The upper bound is unaffected.
+
+**On §5.1.** Its two-block "correction" is unnecessary but harmless. With only j and b active and Σx ≥ 3, β_b Δ = A_jb holds exactly; the referee checked all 92 such transitions. The case §5.1 flags has Σx = 2.
+
+**Its own checks:**
+- **The bookkeeping of Theorem 6.4(2),** on concrete direct sums over GF(p): 7 configurations and 42,000 requests.
+  - Transport equals misses, which equals the W_h difference, on all 10,224 new-element requests.
+  - Hits cost 0.
+  - All 3,172 segments cost exactly 1 + g + h_J − h_L.
+- **Every analytic step in exact rationals,** using closed-form sums of exponentials: 2,880 transitions in 22 configurations.
+- **An adversarial exact search** over 2,555 configurations (2,510 realizable) with 3 to 6 blocks: 1,906,447 transitions, 5,320,938 (O) checks, 1,159,701 (S) checks and 33,261 Lemma T triples. No violation of any kind.
+
+**Lemma T is nearly tight.** The ratio (2h_c − h_j − h_b)/max(u_j, u_b) reaches 0.9812 for PG(8,13) ⊕ PG(1,2) ⊕ point, and 0.9900 for PG(9,13) ⊕ PG(1,2) ⊕ point. The smallest relative slack of (O) is 0.00376, for PG(8,101) ⊕ 3 points.
+
+**Two independent agent referees now agree.** A human expert is still needed before the manuscript is changed, chiefly for novelty against the paging and metrical-service-system literature (neither referee addressed it).

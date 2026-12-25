@@ -1,0 +1,8 @@
+quantity,worst,config
+min_O_rel,0.0037563915979198,"PG(8,101) + pt + pt + pt"
+min_O_abs,7.370143174451777e-05,"PG(8,101) + pt + pt + pt"
+min_S_rel,0.1302869428252991,"PG(8,13) + PG(1,2) + pt"
+min_S_abs,8.9356644006517e-15,"PG(8,101) + pt + pt + pt"
+min_LemmaT_slack,0.0173857636257137,"PG(8,13) + PG(1,2) + pt"
+max_LemmaT_ratio,0.9811654227405862,"PG(8,13) + PG(1,2) + pt"
+min_hedge,0.0038602921543663,"PG(8,101) + pt + pt + pt"

@@ -147,6 +147,26 @@ Over all of M(K5) (ranks 2 and 3), 120 of 1,940 cost-1 upper moves are of this k
 | GF(3)^4 | (2,3) | 520 | 6 runs of 100 steps each, length 14 | 0 |
 | GF(2)^5 | (2,3,4) | 3,255 | 3 runs of 40 steps each, length 12 | 0 |
 
+### 4.1 Exhaustive search up to symmetry (second pass)
+
+**Method.** Every request sequence was enumerated up to the action of GL(n, q). A sequence is normalized by sending its first independent requests to e_1, e_2, ..., and every other request is a point of the current span. Each orbit then has exactly one normalized sequence. Immediately repeated requests change nothing and were skipped. In each orbit, the nested optimum was compared with the sum of the layer optima (exact ranks, weights 1). Results are in `results/exhaustive_linear.csv`.
+
+| Space | Ranks | Lengths searched exhaustively | Orbits at the longest length | Largest gap |
+|---|---|---|---|---|
+| GF(2)^4 | (2,3) | 2 to 9 | 1,159,392 | 0 |
+| GF(2)^5 | (2,3) | 2 to 7 | 9,248 | 0 |
+| GF(2)^5 | (3,4) | 2 to 7 | 9,248 | 0 |
+| GF(2)^5 | (2,4) | 2 to 7 | 9,248 | 0 |
+| GF(3)^4 | (2,3) | 2 to 7 | 119,664 | 0 |
+| GF(2)^5 | (2,3,4) | 2 to 6 | 748 | 0 |
+
+**What this shows.** The smallest non-modular counterexample, U(3,5) ⊕ point, needs 7 requests. Every linear case searched composes exactly at every length up to the bound in the table:
+- up to 9 in GF(2)^4;
+- up to 7 in GF(2)^5 (two layers) and GF(3)^4;
+- up to 6 at depth 3.
+
+This is exhaustive, not sampled, up to symmetry. It is still not a proof.
+
 **Conjecture H.** In every modular geometric lattice, that is, a vector space or a direct sum of projective geometries and points, every request sequence has a nested solution that is optimal in every layer. So nested OPT = Σ c_i OPT_i at every depth.
 
 **Status: open.**
