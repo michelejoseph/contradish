@@ -1,0 +1,13 @@
+seed,policy,sub_size,calls_first_half,successes_first_half,calls_second_half_continuing,calls_second_half_fresh,successes_second_half_continuing,successes_fresh,errors
+0,memo of answers,15,576,105,3848,4385,174,230,0
+0,rules + lifted exclusions,15,500,35,3301,3813,101,133,0
+0,linear + lifted exclusions,15,430,11,2887,3292,15,26,0
+0,linear + lifted + region certificates,15,156,11,554,818,15,26,0
+1,memo of answers,15,576,105,3856,4382,184,237,0
+1,rules + lifted exclusions,15,478,35,3294,3806,102,131,0
+1,linear + lifted exclusions,15,434,11,2909,3315,15,26,0
+1,linear + lifted + region certificates,15,206,11,579,896,15,26,0
+2,memo of answers,15,576,105,3875,4395,183,242,0
+2,rules + lifted exclusions,15,498,35,3305,3796,107,140,0
+2,linear + lifted exclusions,15,438,11,2921,3325,15,26,0
+2,linear + lifted + region certificates,15,217,11,496,763,15,26,0

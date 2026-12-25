@@ -20,3 +20,21 @@ This folder holds a theory of what a reasoner can and cannot accumulate when dis
 - The dynamic packing value moves against realized value (Spearman −0.65) and picks the best next discovery in 3.9% of states.
 
 **Not claimed:** novelty for amortization, memoization, rule learning or structure learning (precedents are in §7 of `FOUNDATIONS.md`), or anything about intelligence beyond this model.
+
+## Learning the geometry of one's own knowledge (`LEARNING_GEOMETRY.md`)
+
+**Setup.** A closure-caching reasoner is given no dependencies. It builds its geometry only from its own checks: successes become circuits, failures become exclusions.
+- **Code and tables:** `geo_learn.py`, `geo_runs.py`, and `geo_reproduce.py` (about 15 minutes); tables in `results/G1` to `G6`.
+
+**Positive results**
+- **L1:** with checking, the reasoner's acquisitions equal those of a reasoner given the true geometry, from the first request.
+- **L2 to L4:** learned geometry drives verification to zero through three mechanisms:
+  - successes compose by span: at most ν discoveries, against one per line under chaining;
+  - failures are lifted by later successes;
+  - a one-call regional certificate gives an exact count of what is still missing.
+- **L8:** learned geometry transfers exactly between sub-geometry and whole.
+
+**Limits**
+- **L5:** the evidence cost of each further discovery does not fall.
+- **L6:** deliberate designed questions are 2 to 11 times cheaper than learning from one's own computations.
+- **L7:** under a wrong prior, composition produces false omniscience (68% wrong answers). Checking 2% of its own inferences refutes the prior after about 100 requests and 12 errors, and keeps every circuit already found.
