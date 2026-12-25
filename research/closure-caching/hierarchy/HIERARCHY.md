@@ -16,7 +16,9 @@ This note treats a problem posed directly (not a reopening of earlier investigat
 
 1. **Offline composition is not exact in general.**
    - **The lower bound** nested OPT ≥ Σ c_i OPT_i always holds (Proposition 1).
-   - **Equality fails in the non-modular graphic matroid M(K5)** with ranks (2, 3). There is a sequence of 10 requests with a gap of 1, and none of length 8 or less exists (exhaustive search).
+   - **Equality fails without modularity.** The smallest counterexample found is U(3,5) ⊕ point, with 6 elements and rank 4. With ranks (2, 3), the 7-request sequence 0, p, 1, 2, 3, 4, p has a gap of 1. No sequence of length 6 or less has a gap there (exhaustive), and U(3,4) ⊕ point has none up to length 9 (exhaustive).
+   - **The cause is a single non-modular meet:** two rank-3 flats through the point p meet only in p (§2).
+   - **The graphic matroid M(K5)** also fails, at length 9 or 10.
    - **With separating segments, the gap grows linearly** with the number of blocks. So the excess is a constant factor, not a constant.
    - **In every linear space tested, no gap appeared:** GF(2)^4, GF(2)^5 and GF(3)^4, with depths 2 and 3.
    - I state the stack property for modular geometries as a **conjecture**. It is not proved here.
@@ -46,7 +48,37 @@ This note treats a problem posed directly (not a reopening of earlier investigat
 
 *Proof.* A nested solution with layer costs a_i ≥ OPT_i has Σ c_i a_i = Σ c_i OPT_i, with c > 0, only if a_i = OPT_i for every i. ∎ This is the "stack property" for that sequence. The computations confirm it: gaps were the same under weights (1,1), (1,2), (1,8), (2,1) and (8,1).
 
-## 2. The non-modular counterexample
+## 2. The non-modular counterexamples
+
+### 2.1 The smallest: U(3,5) ⊕ point
+
+**The instance.** The elements are 0, ..., 4, forming U(3,5), and a coloop p. The ranks are (2, 3), the weights (1, 1), and the requests are
+
+  0, p, 1, 2, 3, 4, p.
+
+**Costs.**
+- OPT_2 = 6, with 3 optimal paths.
+- OPT_3 = 5, with 75 optimal paths.
+- The nested optimum is 12.
+- Brute-force enumeration of all optimal paths confirms that no rank-2 optimal path is nested inside any rank-3 optimal path.
+
+**Exhaustive checks** (`results/small_nonmodular.csv`):
+- every sequence of length 6 or less in this matroid has gap 0;
+- every sequence of length 9 or less in U(3,4) ⊕ point has gap 0;
+- every sequence of length 7 or less in M(K4) ⊕ point has gap 0.
+
+U(3,6) ⊕ point fails with the analogous sequence.
+
+**Mechanism.**
+- **The rank-2 layer** must keep p, because p returns at the end. Its only optimal paths hold the lines {a, p}, one per new a, at cost 1 each.
+- **The rank-3 layer** must also serve 1, 2, 3, 4 cheaply. There are two candidate routes:
+  - **planes through p, {1,2,p} then {3,4,p}.** In this matroid these two flats meet only in {p}, rank 1, so the second move costs 2;
+  - **the flat {0,1,2,3,4} of rank 3.** It contains every middle request, so those requests cost nothing, but it excludes p.
+- **Every rank-3 optimal path uses the second route**, and that route cannot contain the rank-2 layer's {a, p}.
+- **The modular comparison.** In PG(3, q), with 0, ..., 4 five points in general position in one plane and p off it, the planes ⟨p,1,2⟩ and ⟨p,3,4⟩ meet in a line. There the route through planes containing p costs 1 per move and is nested with the lines ⟨a,p⟩.
+- **So the counterexample is exactly one failure of the modular law,** r(F ∧ G) = 1 < 3 + 3 − 4.
+
+### 2.2 The graphic matroid M(K5)
 
 **The instance.** M(K5), with ranks (2, 3) and weights (1, 1). Requests (edges of K5):
 
@@ -161,7 +193,21 @@ Over all of M(K5) (ranks 2 and 3), 120 of 1,940 cost-1 upper moves are of this k
 
 ## 7. Smaller non-modular matroids
 
-These are U(3,4) ⊕ point, U(3,5) ⊕ point, U(3,6) ⊕ point and M(K4) ⊕ point, all of rank 4 with ranks (2, 3). Results are in `results/small_nonmodular.csv`; see the closing summary of this note for what they show.
+All are of rank 4 with ranks (2, 3). Results are in `results/small_nonmodular.csv`.
+
+| Matroid | Elements | Chain states | Exhaustive up to length | Gap |
+|---|---|---|---|---|
+| U(3,4) ⊕ point | 5 | 24 | 9 | none |
+| U(3,5) ⊕ point | 6 | 40 | 7 | first at length 7: 0, p, 1, 2, 3, 4, p |
+| U(3,6) ⊕ point | 7 | 60 | 7 | first at length 7, the analogous sequence |
+| M(K4) ⊕ point | 7 | 32 | 7 | none |
+
+**What these show.**
+- **U(3,4) ⊕ point is non-modular, yet no gap appeared.** Its two rank-3 flats through p, {a, b, p} and {c, d, p}, also meet only in p.
+  - **Why no gap here.** With only four points, the route through flats containing p and the route through {0,1,2,3} cost the same in the analogous sequence 0, p, 1, 2, 3, p. Each costs 2 after the initial 3, so some rank-3 optimal path is compatible with the rank-2 layer.
+  - **What the fifth point changes.** It adds one more request that is free on the route avoiding p. That makes that route strictly cheaper, and the gap appears.
+  - **So non-modularity is necessary for a gap but not sufficient.** The defect must be exploited by enough requests to change which route is optimal.
+- **I have not shown that U(3,5) ⊕ point is the smallest failing matroid overall.** It is the smallest among those tested.
 
 ## 8. Derived operations as inputs to later layers
 

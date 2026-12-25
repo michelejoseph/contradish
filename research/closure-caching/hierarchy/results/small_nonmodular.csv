@@ -1,0 +1,5 @@
+matroid,chains,exhaustive_max_length,first_gap_sequence,hill_max_gap
+"U(3,4)+pt",24,9,None,0.0
+"U(3,5)+pt",40,7,"[0, 5, 1, 2, 3, 4, 5]",1.0
+"U(3,6)+pt",60,7,"[0, 6, 1, 2, 3, 4, 6]",1.0
+M(K4)+pt,32,7,None,0.0
