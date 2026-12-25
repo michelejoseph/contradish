@@ -488,7 +488,7 @@ When these hold, u^h is the only span-respecting policy that attains W_h at ever
 - **Different problems with similar names.**
   - *Matroid caching* ([Buchbinder, Chen and Naor 2014](https://doi.org/10.1007/978-3-662-44777-2_18) (not read in full)): the cache must be independent in a matroid, and a request needs the requested item itself. Here the cache is a flat and a request is served by its closure.
   - *Multistage matroid bases* ([Gupta, Talwar and Wieder 2014](https://doi.org/10.1007/978-3-662-43948-7_47) (not read in full)).
-  - *Paging with request sets* (Epstein, van Stee and Tamir, SWAT, not read in full).
+  - *Paging with request sets* ([Epstein, van Stee and Tamir 2007](https://doi.org/10.1007/s00224-007-9029-2) (not read in full)).
   - *Paging with heterogeneous cache slots* ([Chrobak et al. 2024](https://doi.org/10.1007/s00453-024-01270-z), arXiv 2206.05579; the full text was searched for matroids, subspaces and closure, and its laminar-family definitions were read). It treats laminar slot and page families. Its only exact randomized ratios are the classical paging values H_k and H_{N−1}, which it cites.
   - None of these treats closure-served requests or gives the exact ratios here.
 - **Parametrized MSS.**
@@ -521,6 +521,34 @@ When these hold, u^h is the only span-respecting policy that attains W_h at ever
 - **Read only in abstract:** the others.
 
 Before submission, an expert in online algorithms should check items 2 and 5 against the randomized paging and MSS literature. Those two are the most likely to have unrecorded precedents.
+
+### 9.1 The general tools behind the proofs, and their sources
+
+None of the following is claimed as new; each places a step of the proofs in known mathematics. `GENERALITY.md` gives the assessment that led to this section.
+
+1. **The exponential Stein identity.** Let F be a vector of independent finishing times, each a sum of independent exponential stages, and let Δ_b remove block b's top stage, of rate β_b. Then for every φ absolutely continuous in coordinate b,
+
+   β_b Δ_b E[φ(F)] = E[∂_b φ(F)].
+
+   *Proof.* Write F = F' + τ e_b and integrate by parts in τ. ∎
+
+   With φ = max, this gives Theorem 5.1(3). The coupling form of the same identity underlies Lemma 6.3a and Proposition 8.2.
+2. **The Williams-Daly-Zachary theorem.** With G_x(θ) = E[max_c(F_c(x) + θ_c)], the gradient ∇G_x is the vector of argmax probabilities, and the Hessian ∇²G_x is the Laplacian of the two-way tie densities κ_{bc} ([Williams 1977](https://doi.org/10.1068/a090285); [Sørensen and Fosgerau 2022](https://doi.org/10.1016/j.jmateco.2021.102629); not read in full). Proposition 8.2 therefore reads:
+   - W_h(x) = G_x(0) − 1 + ⟨h, ∇G_x(0)⟩;
+   - w^h(x) = ∇G_x(0) + ∇²G_x(0) h.
+
+   The long-run hedge is the first-order expansion, in h, of the shifted choice probabilities.
+3. **Submodularity of the maximum.** max is submodular on ℝⁿ. So V(x) + 1 = E[max F(x)] has the cross property under stage removals pathwise, which gives the other-block half of Theorem 5.2.
+   - **What breaks for W_h.** Proposition 8.6's three-way tie term is the failure of the same property for the label term E[h_{argmax F}].
+   - **When it vanishes.** It vanishes when h is constant on the non-requested blocks.
+4. **Linear programs over histories.** Formulating randomized online algorithms as linear programs over request histories, and reading lower bounds from the dual, follows Lund and Reingold (SODA 1994; not read). Our segment LP (Section 8.1) is an instance of that approach.
+5. **The scope of the proofs.** Sections 3 to 6 use only the following structure:
+   - **Product structure:** alive states split into components, with n_b(r) alive states at residual r and n_b(0) = 0.
+   - **Uniform kills:** each request in component i kills exactly n_i(r) − n_i(r − 1) of them and none elsewhere.
+   - **Segments:** OPT pays one per segment, and the metric is uniform. Theorem 6.3 also needs kill fractions that do not increase.
+
+   Section 8 uses the q-structure of projective geometries. We know of no uniform-kill families beyond points and projective geometries, and we claim no results beyond modular matroids.
+
 
 ## Appendix A. Computational certificates
 
