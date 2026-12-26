@@ -93,7 +93,8 @@ is between present and future *exact repertoire*. It is D2 (∃ vs ∀) and D3 (
 | Persistence vs recoverability | the context dimension C (future transformations and evidence), together with who supplies the evidence | **No, and it splits in two:** contexts (the exponential separation) and parties (confidentiality needs another party's profile) |
 | Quantity vs structure | a *theorem* about I: costs are computed from the incidence structure | **Not a primitive.** Its operational part is the valuation (every case vs on average), which is primitive |
 
-**The irreducible components, each shown necessary by a separation with the others fixed:**
+**The components that cannot be dropped.** Removing any one of them collapses a proved separation, shown with the
+others held fixed. Five separation witnesses do not prove axiomatic minimality, and none is claimed:
 1. **Partial knowledge** (supports). Silent loss, and warrant ≠ truth.
 2. **A warrant relation between worlds and actions.** The r-world example: 1 state against r.
 3. **Contexts** (future transformations and evidence). The exponential example: 1 state against 2^r.
@@ -143,6 +144,34 @@ precise.
 actions, and worst-case guarantees. Under averages, the costs are divergences instead of counts. Under probabilistic
 warrant, posterior types replace supports.
 
+### 0.5 Prohibition versus unresolved permission (ChatGPT; audited: correct, classical)
+
+For a support A and an acceptance set T there are three statuses: **authorized** (A ⊆ T), **prohibited** (A ⊆ Ω ∖ T)
+and **unresolved** (neither).
+
+**The separation (checked for r = 1…6).** Take r binary coordinates, with action i admissible iff coordinate i is 1,
+and product supports.
+- Positive warrant has 2^r profiles; complete status has 3^r.
+- On supports where nothing is certainly authorized, positive warrant needs 1 state and complete status 2^r. That is
+  r bits, with no change and no other parties.
+
+**It is not a new primitive.**
+- *Statically,* it is positive warrant with the complements Ω ∖ T added as tests.
+- *Dynamically,* it is contextual positive warrant with observation contexts and their feasibility. "Prohibited"
+  means no feasible observation can make the action warranted; "unresolved" means one can. My check: contextual
+  positive warrant over {identity, observe coordinate i}, with feasibility, gives exactly the 3^r status classes for
+  r = 1…6. Without feasibility it gives only 2^r.
+- So **denial vs uncertainty is the future-evidence component (contexts) plus observation feasibility**, which the
+  refined principle already covers. This is the three-valued semantics of rough sets and of modal
+  necessity/possibility. Not original.
+
+**Quantitative baselines for twin experiments (classical; checked).**
+- For equal-prior twins with memory distributions P₀ and P₁, the best discrimination accuracy is (1 + TV(P₀, P₁))/2.
+  Checked on 2,000 random pairs, agreement to 2·10⁻¹⁶.
+- For r independent uniform authority bits and one random coordinate asked afterwards with average error ε ≤ 1/2,
+  I(Y; M) ≥ r·(1 − h₂(ε)). This follows from subadditivity, Fano and concavity. A noisy-copy check found no
+  violations in 500 cases.
+
 ---
 
 ## 1. Four primitive objects
@@ -166,9 +195,10 @@ with the parties' partitions.
 - **Closure (ChatGPT's future-warrant closure).** Let 𝒯_P^h be the acceptance sets of P together with their
   pullbacks under every word of M of length up to h. Then cl_P^h(A) is the intersection of every member of 𝒯_P^h
   containing A. This is a Moore closure, and its closed sets are the distinctions that matter within h.
-- **Compatibility** x ≈ y: some acceptance set, or pullback of one, contains both. Ω counts only if some action is
-  admissible everywhere, such as abstaining. It is reflexive on worlds that admit some action and symmetric, but not
-  transitive (a tolerance relation).
+- **Compatibility** x ≈ y: in *every* reachable context, some action is admissible at both. Statically, this means
+  some acceptance set contains both. Ω counts only if some action is admissible everywhere, such as abstaining.
+  (Correction, ChatGPT: dynamic compatibility needs a common action *separately in each context*, not one test
+  containing both.) It is symmetric and reflexive on worlds that admit an action, but not transitive.
 - **Contextual equivalence** x ≡ y: every test contains both or neither. It is an equivalence relation.
 
 **Lemma.** If every world admits some action, then ≡ ⊆ ≈.
@@ -184,13 +214,18 @@ with the parties' partitions.
 | Competence (some admissible action exists) | every cell lies inside a closed test | covering number of the ≈-hypergraph |
 | Authority over actions 𝒜 (know exactly which are admissible) | every cell lies inside one ≡_𝒜 class | number of ≡_𝒜 classes, a partition |
 | Correctability for party Q | authority over Q's correcting actions | Q's ≡ classes, in Q's coordinate |
-| Confidentiality against observer O | the public part is coarser than O's components C (join of O's partition and what O already knows) | private part = the authority partition beyond C: H(Y \| C) at the endpoint |
+| Confidentiality against observer O | the public part is coarser than O's components C (join of O's partition and what O already knows) | private part = the authority partition beyond C. This is an information cost, H(Y \| C), at the endpoint and under the stated access assumptions, not a worst-case bit count. Knowing the confidentiality rule is not the same as keeping the distinction confidential: the constraint is on what observers can actually distinguish |
 | Future versions of any of these | replace tests by their pullback closure, phase by phase | the phased covering laws, the cliff, the graph horizons |
 | Obtaining instead of holding | refine a cell by another party's partition, paying divergence on its coordinate | the rectangle laws of `LAW.md` §6.6 |
 
 **Two consequences, proved here and checked on 300 random instances (n ≤ 6 worlds):**
 1. If every world admits some action, **authority implies competence**, and competence states ≤ authority states.
-   Equality holds iff ≈ = ≡ on Ω. My check found 0 violations.
+   Equality holds iff ≈ = ≡ on Ω.
+   - *Proof of "only if".* If x ≈ y but x ≢ y, the acceptance set containing both also contains their whole classes.
+     Covering those two classes with one set gives at most (#classes − 1).
+   - Equal costs are possible when worlds admit several actions, as long as those worlds share all of them (the
+     exact case), which is ChatGPT's correction.
+   - In 1,238 random static instances with equal costs, compatibility always equalled equivalence.
 2. In the example (r worlds, abstention everywhere, one action authorized per world), competence needs **1 state**
    and authority needs **r**. Checked at r = 7: 1 and 7.
 
