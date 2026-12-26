@@ -1,7 +1,15 @@
-# What must intelligence preserve when it transforms information? (confidential, 2026-12-26)
+# What must intelligence preserve when it transforms information? (2026-12-26, open)
 
-Local only. Nothing pushed, no paid calls. A literature map, a precise formulation, and the one part that looks
-open: **a theory of silent loss.**
+A literature map, a precise formulation, and the one part that looks open: **a theory of silent loss.**
+
+> **Superseded in part by `research/warrant/WARRANT.md`.** Four claims below were overstated and are corrected there
+> (section 2):
+> 1. silent loss does not need a well-formed alternative record, because per-attribute defaults suffice;
+> 2. awareness of the transformation is necessary but not sufficient for sound reading;
+> 3. output-only auditing fails pointwise but can still rank risk statistically;
+> 4. the marker bound assumes the memory knows exactly what it dropped. Theorems B–C there give the general cost.
+>
+> This note is kept as first written, for the record.
 
 ## 1. The answer in one paragraph
 
