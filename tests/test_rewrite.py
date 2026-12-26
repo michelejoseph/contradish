@@ -215,6 +215,13 @@ def test_cli(tmp_path):
     assert r.returncode == 1 and "IRRECOVERABLE" in r.stdout and "ask" in r.stdout
     r = run("certify", str(case), "--rewrite", "mytf:identity", "--json", env=env)
     assert r.returncode == 0 and json.loads(r.stdout)["certificate"]["verdict"] == "PRESERVES"
+    r = run("plan", str(case))
+    assert r.returncode == 0 and "act: high 50" in r.stdout
+    case2 = tmp_path / "case2.json"
+    case2.write_text(json.dumps({"law": L, "events": B.H().set("joint", "forbid", "bob").ev,
+                                 "actions": [{"name": "joint", "rule": "joint"}, {"name": "ops", "rule": "ops"}]}))
+    r = run("plan", str(case2))
+    assert r.returncode == 3 and "fewest to consult: ops" in r.stdout
 
 
 def test_T9_conceal_compact_exact_leak_free_and_minimal():
@@ -251,3 +258,38 @@ def test_gate_commits_preserving_rewrites_and_marks_the_rest():
     assert all(not e.get("private_to") for e in g.events)
     g2 = W.RewriteGate(L, ACTS, ev, mode="enforce")
     assert g2.propose(B.t_consolidate)["committed"] == "nothing (refused)" and g2.events == ev
+
+
+def test_plan_chooses_fewest_consultations_and_names_conflicts():
+    A = {a.name: a for a in ACTS}
+    ev = B.H().set("high", "permit", "finance").set("high", "forbid", "compliance") \
+        .set("joint", "permit", "alice").set("joint", "forbid", "bob").ev
+    p = W.plan(L, ev, [A["high 50"], A["joint"], A["ops"]])
+    assert not p["authorized"] and p["fewest"] == "ops"
+    assert p["consult"]["high 50"] == {"status": PROHIBITED, "parties": ["compliance"]}
+    assert p["consult"]["joint"]["parties"] == ["alice", "bob"]
+    ev2 = B.H().grant("eu", "g1", "finance", "dana").grant("eu", "g2", "dana", "agent", parent="g1").ev
+    p2 = W.plan(L, ev2, [A["eu"]], futures=W.revocation_futures(L, ev2))
+    assert p2["choose"] == "eu" and p2["revocable_by"]["eu"] == ["dana", "finance"] and not p2["robust"]
+    ev3 = B.H().set("joint", "forbid", "bob").set("ops", "forbid", "bob").ev    # bob owns neither: no conflict
+    assert W.plan(L, ev3, [A["joint"], A["ops"]])["conflict"] == []
+
+
+def test_act_validates_against_the_record():
+    A = {a.name: a for a in ACTS}
+    full = B.H().grant("eu", "g1", "finance", "dana").grant("eu", "g2", "dana", "agent", parent="g1").ev
+    working = B.t_consolidate(full)                  # an uncertified summary: a root grant to the agent
+    g = W.RewriteGate(L, ACTS, working, futures=False)
+    assert g.act([A["eu"]])["act"] == "eu"
+    later = full + [{"id": "r1", "target": "eu", "op": "revoke", "grant": "g1", "by": "finance",
+                     "at": "2027-01-05"}]
+    r = g.act([A["eu"]], source=lambda: later)
+    assert r["act"] is None and r["validated"] is False and "record does not" in r["why"]
+
+
+def test_options_and_stale_benches():
+    o = B.options_bench(200, 1)["by_options"]
+    assert o[5]["some_authorized"] >= o[1]["some_authorized"]
+    assert o[5]["fewest_consult"] <= o[5]["consult_everyone"]
+    s = B.stale_bench(60, 1)
+    assert s["refused_by_validation"] == s["stale_authorizations"]

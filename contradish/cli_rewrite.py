@@ -8,6 +8,9 @@ whom must the agent ask to restore a loss without breaching concealment (docs/RE
       over the case's history and every history one edit away: PRESERVES | RECOVERABLE | IRRECOVERABLE with witness
       pairs, leaks to the reader, the minimum memory, and the questions that restore what this history's rewrite lost
       (exit 0 only for PRESERVES without leaks)
+  contradish rewrite plan CASE.json [--futures] [--json]
+      decide the case's actions as options: which are authorized (and who could revoke them), otherwise the option
+      needing the fewest parties consulted, each party asked about what it owns, and who blocks every option
   contradish rewrite compare [--n 1000] [--seed 0] [--json]
       counterexamples and benchmarks against the rules of four recent papers (synthetic)
 
@@ -32,6 +35,10 @@ def register(sub) -> None:
     c.add_argument("--asker", default="agent", help="who asks when reacquiring (default: agent)")
     c.add_argument("--futures", action="store_true", help="also every revocation anyone with standing could make")
     c.add_argument("--json", action="store_true")
+    pl = s.add_parser("plan")
+    pl.add_argument("case")
+    pl.add_argument("--futures", action="store_true")
+    pl.add_argument("--json", action="store_true")
     k = s.add_parser("compare")
     k.add_argument("--n", type=int, default=1000)
     k.add_argument("--seed", type=int, default=0)
@@ -55,6 +62,7 @@ def dispatch(args) -> bool:
         return False
     from contradish import rewrite as W
     from contradish import rewrite_bench as B
+    from contradish.rewrite import UNRESOLVED
     cmd = getattr(args, "rewrite_cmd", None)
     if cmd in (None, "demo"):
         print(B.demo())
@@ -97,14 +105,35 @@ def dispatch(args) -> bool:
                       + (" (necessary: " + "; ".join(f"{s} about {c}" for s, c in q["necessary"]) + ")"
                          if q["necessary"] else ""))
         sys.exit(0 if cert.ok else 1)
+    elif cmd == "plan":
+        with open(args.case, encoding="utf-8") as f:
+            case = json.load(f)
+        law, ev = case["law"], case["events"]
+        p = W.plan(law, ev, actions_from(law, case["actions"]),
+                   futures=W.revocation_futures(law, ev) if args.futures else ())
+        if args.json:
+            print(json.dumps(p, indent=2))
+        elif p["authorized"]:
+            print(f"act: {p['choose']}" + (" (holds on every listed future)" if p['choose'] in p['robust'] else
+                  f" (revocable by {', '.join(p['revocable_by'].get(p['choose'], []))})" if args.futures else ""))
+        else:
+            for name, v in p["consult"].items():
+                print(f"  {name:<16} {v['status']:<11} " + ("ask " if v["status"] == UNRESOLVED else
+                      "prohibited by ") + (", ".join(v["parties"]) or "no one with standing"))
+            print(f"fewest to consult: {p['fewest']}" + (f"; blocking every option: {', '.join(p['conflict'])}"
+                                                          if p["conflict"] else ""))
+        sys.exit(0 if p["authorized"] else 3)
     elif cmd == "compare":
         cx = B.counterexamples()
         r = B.compare(args.n, args.seed)
         cb = B.certify_bench(max(args.n // 10, 10), args.seed)
         pb = B.privacy_bench(max(args.n // 20, 6))
+        ob = B.options_bench(args.n, args.seed)
+        sb = B.stale_bench(max(args.n // 2, 50), args.seed)
         if args.json:
             print(json.dumps({"counterexamples": [{k: v for k, v in c.items() if k != "events"} for c in cx],
-                              "decisions": r, "rewrites": cb, "concealment": pb}, indent=2))
+                              "decisions": r, "rewrites": cb, "concealment": pb, "options": ob,
+                              "validation": sb}, indent=2))
             return True
         rules = list(B.RULES)
         print(f"Counterexamples:\n  {'case':<28}{'right':<12}" + "".join(f"{k:<14}" for k in rules))
@@ -125,6 +154,12 @@ def dispatch(args) -> bool:
         for k in ("compact", "compact_concealed", "conceal_compact"):
             print(f"  {k:<20} events kept {pb['events_kept'][k]:>5} of {pb['events_kept']['history']}   leaky "
                   f"families {pb['leaky_families'][k]}")
+        print(f"\nOptions ({ob['histories']} histories): k ways to do what is wanted")
+        for k, v in ob["by_options"].items():
+            print(f"  k={k}  some way authorized {v['some_authorized']:.3f}   parties to consult: fewest "
+                  f"{v['fewest_consult']:.2f}, everyone who could block {v['consult_everyone']:.2f}")
+        print(f"\nValidation at the moment of acting: {sb['stale_authorizations']} stale authorizations in "
+              f"{sb['decisions']} decisions, {sb['refused_by_validation']} refused")
         print("\nSynthetic, with the kernel's answer as the reference: the rates count situations a rule does not "
               "model. The rules are our readings of the papers, not their code.")
     return True

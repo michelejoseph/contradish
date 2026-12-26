@@ -535,3 +535,92 @@ class RewriteGate:
         a = next(x for x in self.actions if x.name == name)
         k = profile(self.law, self.events, [a], marks=self.marks)[0]
         return k[0] if k[0] != UNRESOLVED else (UNRESOLVED, list(k[1]))
+
+
+# ---------------------------------------------------------------------------------------------------- options
+
+def _sources(law, events, a: Action) -> List[str]:
+    comps = set(a.needs or law["components"])
+    return sorted({e["by"] for e in events if e.get("target") in comps and e.get("by")})
+
+
+def blockers(law, events, a: Action) -> List[str]:
+    """The parties whose positions an answer rests on: removing all of a party's events about what the action reads
+    changes the answer. For a PROHIBITED answer these are the parties who forbade it (and any party above them)."""
+    base = profile(law, events, [a])[0]
+    return [s for s in _sources(law, events, a)
+            if profile(law, [e for e in events if not (e.get("by") == s and e.get("target") in
+                                                       set(a.needs or law["components"]))], [a])[0] != base]
+
+
+def plan(law, events, options: Sequence[Action], futures=(), marks=None) -> dict:
+    """Several ways to do what is wanted, decided together, without dropping anyone's position.
+
+        authorized   options AUTHORIZED now; `robust` are those still authorized on every listed future, and for the
+                     others `revocable_by` names who could take the authorization away
+        consult      when none is authorized: for each option, the parties whose answer it waits on (UNRESOLVED:
+                     the parties with standing to decide; PROHIBITED: the parties whose prohibition would have to be
+                     withdrawn); `fewest` is an option needing the fewest of them, preferring one that waits on an
+                     open question over one that needs a prohibition reversed
+        conflict     the parties whose positions block every option: the constraints that are jointly incompatible
+                     with everything on the table, named, none dropped
+
+    Questions go to each party separately, about what each owns: differentiated questions resolve with about as many
+    answers as there are constraints, where a single aggregate "is this acceptable?" needs exponentially many tries
+    (research note DIFFERENTIATION.md, section 1). More genuinely different options make some option authorized
+    more often (section 4)."""
+    cur = profile(law, events, options, marks=marks)
+    out = {"options": {}, "authorized": [], "robust": [], "revocable_by": {}}
+    for i, a in enumerate(options):
+        st, ask = cur[i]
+        out["options"][a.name] = {"status": st, "ask": list(ask)}
+        if st == AUTHORIZED:
+            out["authorized"].append(a.name)
+            flips = []
+            for f in futures:
+                if profile(law, list(events) + list(f), [a], marks=marks)[0][0] != AUTHORIZED:
+                    flips += sorted({e["by"] for e in f})
+            if flips:
+                out["revocable_by"][a.name] = sorted(set(flips))
+            else:
+                out["robust"].append(a.name)
+    if out["authorized"]:
+        out["choose"] = (out["robust"] or out["authorized"])[0]
+        return out
+    need = {}
+    for a in options:
+        st, ask = out["options"][a.name]["status"], out["options"][a.name]["ask"]
+        who = ask if st == UNRESOLVED else blockers(law, events, a)
+        need[a.name] = {"status": st, "parties": sorted(who)}
+    order = sorted(need, key=lambda k: (need[k]["status"] == PROHIBITED, len(need[k]["parties"]), k))
+    out["consult"] = need
+    out["fewest"] = order[0] if order else None
+    blocked_all = set.intersection(*[set(v["parties"]) for v in need.values()]) if len(need) > 1 else set()
+    out["conflict"] = sorted(blocked_all)
+    return out
+
+
+def _gate_act(self, options, source: Optional[Callable[[], List[dict]]] = None) -> dict:
+    """Act through the gate: choose among `options` on the working state, then VALIDATE the choice against the
+    record (refreshed from `source` if given: the system of record, which others write to) before acting. A working
+    state can be stale, however carefully it was certified: an authorization it shows that the record no longer
+    gives is refused, with the plan from the record."""
+    if source is not None:
+        fresh = list(source())
+        new = [e for e in fresh if K.canon(e) not in {K.canon(x) for x in self.full}]
+        self.full = fresh
+        self.events = self.events + [e for e in view(new, self.reader)]
+    fut = self._fut()
+    work = plan(self.law, self.events, options, marks=self.marks)
+    rec = plan(self.law, self.full, options, futures=fut)
+    choice = work.get("choose")
+    if choice is not None and choice not in rec["authorized"]:
+        return {"act": None, "validated": False, "why": f"the working state authorizes {choice}; the record does not",
+                "plan": rec}
+    if choice is None:
+        return {"act": None, "validated": True, "why": "nothing is authorized", "plan": rec}
+    return {"act": choice, "validated": True, "robust": choice in rec["robust"],
+            "revocable_by": rec["revocable_by"].get(choice, []), "plan": rec}
+
+
+RewriteGate.act = _gate_act

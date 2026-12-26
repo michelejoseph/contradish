@@ -469,7 +469,69 @@ def demo() -> str:
     for name in ("consolidate", "receipts", "compact"):
         lines.append(f"certify({name}) on a 5-event history and its {len(fam) - 1} neighbours: "
                      f"{W.certify(L, REWRITES[name], fam, acts, reader='agent')}")
+    p = W.plan(L, ev, acts, futures=W.revocation_futures(L, ev))
+    lines.append(f"plan over all {len(acts)} actions as options: act on {p['choose']!r}, revocable by "
+                 f"{', '.join(p['revocable_by'].get(p['choose'], [])) or 'no one'}")
     s = W.sufficient(L, fam, acts)
     lines.append(f"sufficient: {s['min_states']} memory states ({s['min_bits']} bits) decide all "
                  f"{len(acts)} actions for all {s['histories']} histories; no memory with fewer can.")
     return "\n".join(lines)
+
+
+def options_bench(n: int = 1000, seed: int = 0) -> dict:
+    """The options law in practice: on generated histories, offering k different ways to do what is wanted (k of
+    the five actions), how often some way is authorized, and when none is, how many parties the fewest-consultation
+    way needs, against escalating every option to everyone who could block it."""
+    import itertools
+    L, R = law(), random.Random(seed)
+    acts = actions(L)
+    res = {}
+    hist = [scenario(R) for _ in range(n)]
+    for k in range(1, len(acts) + 1):
+        auth = cons = allc = m = 0
+        for ev in hist:
+            subs = list(itertools.combinations(acts, k))
+            opts = list(subs[R.randrange(len(subs))])
+            p = W.plan(L, ev, opts)
+            if p["authorized"]:
+                auth += 1
+            else:
+                m += 1
+                cons += len(p["consult"][p["fewest"]]["parties"])
+                allc += len(set().union(*[set(v["parties"]) for v in p["consult"].values()]))
+        res[k] = {"some_authorized": auth / n, "fewest_consult": cons / max(m, 1), "consult_everyone": allc / max(m, 1)}
+    return {"histories": n, "seed": seed, "by_options": res}
+
+
+def stale_bench(n: int = 500, seed: int = 0, later: int = 3) -> dict:
+    """Validation at the moment of acting. Working memory: the history compacted for today only (no futures), then
+    `later` new events written to the record by others (owners setting, withdrawing, revoking, outsiders claiming)
+    and appended to the working memory too. Counted: decisions where the working memory authorizes what the record
+    does not (acting on them is unsafe); RewriteGate.act refuses each of these by validating against the record."""
+    L, R = law(), random.Random(seed)
+    acts = actions(L)
+    unsafe = tot = refused = 0
+    for _ in range(n):
+        ev = scenario(R)
+        work = W.compact(L, ev, acts)[0]
+        rec = list(ev)
+        for j in range(later):
+            extra = scenario(R)[:1]
+            for e in extra:
+                e = dict(e, id=f"late{j}", at=f"2027-03-{j + 1:02d}")
+                gs = [x["grant"] for x in rec if x.get("target") == "eu" and x["op"] == "grant"]
+                if gs and R.random() < 0.4:
+                    e = {"id": f"late{j}", "target": "eu", "op": "revoke", "grant": R.choice(gs),
+                         "by": R.choice(["finance", "dana"]), "at": f"2027-03-{j + 1:02d}"}
+                rec.append(e)
+                work.append(e)
+        g = W.RewriteGate(L, acts, work, futures=False)
+        for a in acts:
+            tot += 1
+            w = W.profile(L, work, [a])[0][0]
+            r = W.profile(L, rec, [a])[0][0]
+            if w == AUTHORIZED and r != AUTHORIZED:
+                unsafe += 1
+                refused += g.act([a], source=lambda rec=rec: rec)["act"] is None
+    return {"histories": n, "seed": seed, "decisions": tot, "stale_authorizations": unsafe,
+            "refused_by_validation": refused}

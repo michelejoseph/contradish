@@ -17,7 +17,7 @@ Recent work measures this (AuthMem-Bench, EAL-Bench, Auth2State), labels memorie
 
 ## Where it sits: reuse, not a new tool
 
-`contradish/rewrite.py` is about 540 lines. It is a layer over the existing semantics, not a new decision engine:
+`contradish/rewrite.py` is about 640 lines. It is a layer over the existing semantics, not a new decision engine:
 
 | Already in contradish | Used for |
 |---|---|
@@ -43,6 +43,10 @@ For a single history:
 - `RewriteGate(law, actions, events, mode=, reader=)` is where an agent commits a rewrite. `gate.propose(summarize)` certifies it on the history, its neighbours and every permitted revocation. A rewrite that PRESERVES is committed as proposed. Anything else is committed *marked*: what it lost becomes "unresolved: ask X", and the questions that restore it come back with it. With `mode="enforce"` it is refused instead. `gate.decide(action)` answers from the committed state.
 - `neighbors(law, events)` gives the default family: the history plus every history one edit away.
 - `revocation_futures(law, events)` lists every revocation anyone with standing could still make.
+
+Acting, when the state is decided:
+- `plan(law, events, options, futures=)` decides several ways of doing what is wanted, together. It reports which options are authorized; among those, which hold on every listed future and who could revoke the others. When none is authorized, it gives for each option the parties it waits on (whom to ask, or whose prohibition would have to be withdrawn). It picks the option needing the fewest of them, and names the parties who block every option. No party's position is dropped.
+- `gate.act(options, source=)` chooses on the agent's working state, then validates the choice against the record, refreshed from the system of record, before acting. An authorization that the working state shows and the record no longer gives is refused, with the plan from the record.
 
 Actions come from `rule_action(law, name, rule, requires=, limit=, amount=)` or `grant_action(law, name, grant)`. Any decider that maps governed values to an answer also works. Events may carry `"private_to": [parties]`.
 
@@ -173,6 +177,17 @@ A second benchmark tests concealment directly, on 60 families built for it (`pri
 | `compact(reader=)` | 2,675 | 0 |
 | `conceal_compact` | 843 | 0 |
 
+## Acting: why plan and validate (from `docs/DIFFERENTIATION.md`)
+
+Three results from the research note shape how an agent should act on this state.
+
+1. **Ask differentiated questions.** Asking each party about what it owns resolves a decision in about as many answers as there are constraints. A single aggregate "is this acceptable?" has success at most q·2⁻ʳ after q tries, whatever the structure. `plan` and `reacquire` ask by party and by component, never in aggregate.
+2. **Offer options.** Each genuinely different option roughly halves the chance that nothing can be done. Over 1,000 generated histories (`options_bench`, seed 0):
+   - Offering 1, 2, 3, 4 or 5 different ways raised the share where some way was authorized from 0.095 to 0.180, 0.239, 0.290 and 0.331.
+   - When none was authorized, the fewest-consultation option needed 1.54, 1.29, 1.13, 1.01 and 1.00 parties.
+   - Escalating every option to everyone who could block it needed 1.54, 2.40, 3.05, 3.43 and 3.89 parties.
+3. **Validate at the moment of acting.** A model learned earlier keeps offering actions while their validity decays: the note's drift simulation keeps offering actions about 88% of the time while the share that are valid falls to 0.17. Certified compaction makes stale authorizations rare. In `stale_bench` (500 histories, seed 0, three later events written by others), 3 of 2,500 decisions were stale, and `act` refused all 3. Rare is not never, and the record is the referee.
+
 ## Two findings
 
 1. **Redaction can widen authority.** Redacting a private, narrower limit leaves a broader permission in force. Every rule we tested authorizes more on the redacted memory. `mark` catches this.
@@ -190,7 +205,8 @@ A second benchmark tests concealment directly, on 60 families built for it (`pri
 - minimum and necessary reacquisition, with concealment admissibility and conflict detection;
 - leak witnesses that per-event redaction misses;
 - leak-free compaction over a family at about 5% memory cost on our privacy benchmark (T9);
-- a runtime gate that commits only certified rewrites and marks the rest with whom to ask;
+- a runtime gate that commits only certified rewrites, marks the rest with whom to ask, and validates each action against the record before acting;
+- option planning that names, without dropping any position, the fewest parties to consult and the parties who block every option;
 - the two findings above, as reproducible phenomena.
 
 The three-valued answer that names whom to ask, and the kernel's semantics of standing, predate this module in contradish.
