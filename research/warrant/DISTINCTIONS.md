@@ -1,6 +1,7 @@
 # The distinctions underneath: what preservation is not one quantity of
 
-contradish research note, 26 December 2026. Open. A companion to `SYNTHESIS.md`. Every separation cited here is
+contradish research note, 26 December 2026. Open. A companion to `SYNTHESIS.md`. `FOUNDATION.md` reduces these
+eleven to five independent distinctions. Every separation cited here is
 proved or computed in `LAW.md` or `WARRANT.md`; this note only organizes them.
 
 ## The thesis

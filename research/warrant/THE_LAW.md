@@ -1,7 +1,8 @@
 # The law of warranted competence (proposed)
 
 contradish research note, 26 December 2026. Open. This note integrates `DISTINCTIONS.md`, `SYNTHESIS.md`, `LAW.md`
-and `WARRANT.md` into one statement.
+and `WARRANT.md` into one statement. The objects underneath it (four primitives and one closure) are in
+`FOUNDATION.md`.
 
 **Status, stated first.** Each part of the law is a theorem in stated finite models; the sources are cited below. The
 claim that it is a law of *intelligence* is a hypothesis: real learning systems, under real compression and change,
