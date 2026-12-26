@@ -28,7 +28,8 @@ happened). It acts through a set of admissible responses (its tolerance).
 >
 > **III. Price.** The least cost of competence is the least divergence, paid coordinate by coordinate, that makes
 > the remaining possibilities fit inside one admissible response. That price is set by the arrangement of the
-> possibilities relative to the admissible responses, never by any total.
+> possibilities relative to the admissible responses. No familiar scalar total (entropy, bits, volume, item count,
+> low-order statistics) determines it alone.
 
 In one line: **intelligence must preserve the ability to make one admissible response serve everything it cannot
 rule out. It can buy that ability only on the coordinate where the ambiguity lives, and only at a price set by the

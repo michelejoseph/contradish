@@ -1,4 +1,4 @@
-# The distinctions underneath: what preservation is not one quantity of
+# The distinctions underneath: why familiar scalar measures do not determine preservation
 
 contradish research note, 26 December 2026. Open. A companion to `SYNTHESIS.md`. `FOUNDATION.md` reduces these
 eleven to five independent distinctions. Every separation cited here is
@@ -6,7 +6,13 @@ proved or computed in `LAW.md` or `WARRANT.md`; this note only organizes them.
 
 ## The thesis
 
-**There is no single number that measures what must be preserved.**
+**Familiar scalar information measures do not individually determine operational preservation cost.** Among them:
+entropy, mutual information, bits retained, volume, the number of tracked items, and low-order statistics of the
+change.
+
+(Correction, 26 December 2026: an earlier version said that no scalar measures preservation. That was too strong. The
+exact costs in `LAW.md` are themselves scalars: covering numbers and optimized divergences. They are computed from
+the structure, not read off any familiar total.)
 
 The work produced dozens of results and refuted more than a dozen simpler laws. Underneath them sits a short list
 of distinctions. Each one is a pair of things that look like the same quantity, and a theorem shows that they come
@@ -130,7 +136,8 @@ What is learned against what is transmitted, and how it is transmitted.
 
 ### 11. Totals vs arrangement
 
-How much against how it is arranged. Any scalar summary underdetermines the cost: bits, volume, cardinality,
+How much against how it is arranged. Each familiar scalar summary, taken alone, underdetermines the cost: bits,
+volume, cardinality,
 marginals, pairwise statistics, the number of items.
 - **The reason is simultaneity.** One tolerated response must serve several possibilities at once, so joint
   structure matters.
@@ -156,7 +163,7 @@ Some distinctions are always real. Others vanish under a symmetry, an independen
 | Local vs global change | infinite horizon | closure under generators equals closure under the group (Theorem C1) |
 | Holding vs obtaining | never under independence; collapses with dependence | the Z₃ shift example |
 | Deterministic vs stochastic compression | at the full-state endpoint | the same criterion: keep the posterior type |
-| For all vs on average | never at the boundary of fixed precision | log₂ log₂ n against 1 bit |
+| For all vs on average | in general, never | log₂ log₂ n worst-case bits against 1 bit of information. The query grows and L/n → 1, so this is not a fixed-precision theorem |
 
 ## Every refuted law was a conflation
 

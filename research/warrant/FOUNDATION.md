@@ -22,6 +22,129 @@ contradish research note, 26 December 2026. Open. Goes beneath `THE_LAW.md` and 
 
 ---
 
+## 0. Revision: the single object underneath
+
+A further reduction followed ChatGPT's contextual warrant profile. Sections 1–7 below stay as first written; this
+section supersedes their count of primitives.
+
+### 0.1 The object: a monotone relation between possible reality and contextual permission
+
+- Let C be the permitted contexts: words of transformations and observations, each acting on supports by a
+  relational image R_c.
+- Let U be the actions, with acceptance sets T_u.
+- The **contextual warrant relation** is I ⊆ Ω × (C × U), with ω I (c, u) iff R_c({ω}) ⊆ T_u: "in world ω, after
+  context c, action u is warranted".
+- For a support A, the **contextual warrant profile** is W(A) = {(c, u) : R_c(A) ⊆ T_u}.
+
+**Theorem (meet law; checked).** When every R_c distributes over unions (relational contexts),
+W(A ∪ B) = W(A) ∩ W(B). Hence W(A) = ∩_{ω∈A} W({ω}).
+- *Proof.* R_c(A ∪ B) = R_c(A) ∪ R_c(B).
+- *Check.* 373,436 random comparisons, no failure.
+
+**Consequences.**
+- The pair (W, its adjoint) is a **Galois connection** between supports and sets of contextual permissions. Its closed
+  supports are exactly ChatGPT's future-warrant closure: in 300 random models the Galois closure equals the
+  pullback-test closure in every case.
+- The structure is a *formal context* in the sense of formal concept analysis, with worlds as objects and contextual
+  permissions as attributes. The warrant closure is its concept lattice.
+- This is classical:
+  - formal concept analysis (Ganter and Wille);
+  - abstract interpretation and its completeness theory (Giacobazzi, Ranzato, Scozzari);
+  - epistemic logic, with knowledge as supports;
+  - Myhill–Nerode, when the requirement is exact.
+
+  The machinery is not new.
+
+**Every requirement is a question about I:**
+
+| Requirement | What must stay answerable from memory |
+|---|---|
+| Competence (∃) | for every context c that can occur, W(cell) contains some (c, u) |
+| Exact warranted repertoire (authority) | W(cell) = W({ω}) for every ω in the cell: cells lie inside classes of equal profile |
+| Correction for party Q | the same, for Q's corrective actions |
+| Confidentiality against observer O | public cells must not enlarge O's warrant profile on O's prohibited inferences beyond what O's own knowledge gives |
+
+So competence, authority, correction and confidentiality are four questions about one relation. Three ask for parts
+of W to be preserved; confidentiality asks that a part of W not grow. Authority over an action set implies competence
+whenever every world admits some action, and the converse fails.
+
+### 0.2 Audit: future warrant needs exponentially more than present warrant (ChatGPT; correct)
+
+- *Setting.* Ω = {a, z, b₁…b_r}; information states A_X = {a, z} ∪ {b_i : i ∈ X}; the action is authorized only in a.
+- *Present.* No A_X warrants the action, since z ∈ A_X, so one memory state reproduces present warrant.
+- *Future.* After observing E_i = {a, b_i}, the action is warranted iff i ∉ X. Every X has a different future profile,
+  so exact future-warrant preservation needs 2^r states (r bits).
+- *Consistency.* Each E_i is consistent with the actual world a in every state.
+- *Checked* for r = 1, 3, 6, 10: 1 present profile; 2, 8, 64 and 1,024 future profiles; every observation consistent.
+
+**What it shows.** The distinctions that must be kept are distinctions between *epistemic states*: which
+possibilities had already been excluded. They are not distinctions between worlds. Exclusions that are irrelevant
+today decide how tomorrow's evidence must be read.
+
+**Scope.** Existential competence still needs one state here, because abstaining is always warranted. The separation
+is between present and future *exact repertoire*. It is D2 (∃ vs ∀) and D3 (contexts) acting together.
+
+### 0.3 Reducing the four proposed axes
+
+| Proposed axis | What it is in the object | Eliminable? |
+|---|---|---|
+| Reality vs representation | world ω vs support A: partial knowledge | **No.** Without it, warrant equals truth and every cost is zero |
+| Possibility vs permissibility | the two sides of I: Ω against U | **No.** Without it, nothing distinguishes worlds operationally |
+| Persistence vs recoverability | the context dimension C (future transformations and evidence), together with who supplies the evidence | **No, and it splits in two:** contexts (the exponential separation) and parties (confidentiality needs another party's profile) |
+| Quantity vs structure | a *theorem* about I: costs are computed from the incidence structure | **Not a primitive.** Its operational part is the valuation (every case vs on average), which is primitive |
+
+**The irreducible components, each shown necessary by a separation with the others fixed:**
+1. **Partial knowledge** (supports). Silent loss, and warrant ≠ truth.
+2. **A warrant relation between worlds and actions.** The r-world example: 1 state against r.
+3. **Contexts** (future transformations and evidence). The exponential example: 1 state against 2^r.
+4. **Parties**, with their own actions and knowledge. Correction for another costs n·c(n, L); confidentiality
+   imposes an upper bound; and memory and evidence do not substitute.
+5. **A valuation** (count or measure). 1 bit of information against log₂ log₂ n worst-case bits.
+
+**Domain condition** (not a component): **readings are monotone**, so contexts act by relational images.
+- Drop it and the meet law fails. With threshold warrant on posteriors, A has posterior 0.96 and warrants, B has 0.85
+  and does not, and their equal mixture has 0.905 and warrants. So merging creates warrant that one part lacked.
+- Silent loss is the everyday instance: absence read as a default is a non-monotone reading.
+- Under probabilistic warrant the support algebra is replaced by posterior types (§6.7 of `LAW.md`; Blackwell
+  sufficiency).
+
+### 0.4 The candidate principle: refuted as stated, refined, and its domain
+
+> *"Intelligence preserves the distinctions through which future evidence can change warranted action."*
+
+**Where it is right.** In the monotone, worst-case, single-party setting, the distinctions through which some
+permitted context changes the warranted repertoire are exactly the inequivalences of contextual warrant profile. The
+minimum memory for **exact** repertoire preservation is the number of profile classes. This is the principle, made
+precise.
+
+**Where it fails as stated:**
+1. **Too strong for competence.** Mere competence needs only that some admissible action survive in every context: 1
+   state in both examples, against r and 2^r.
+2. **Too weak about recoverability.** Distinctions that the future evidence itself will reveal need not be kept.
+   Revealing the change can reveal the item (the Z₃ shift). What must be kept is what evidence can make decisive *but
+   cannot itself recover*.
+3. **Silent about other parties.** Correction requires keeping distinctions that matter only to someone else's
+   actions. Confidentiality requires *not* exposing some distinctions publicly.
+4. **Silent about marking.** If the reader treats absence as a default, preserving distinctions is not enough; the
+   discarded ones must be marked.
+5. **Valuation.** Under an average criterion, distinctions that matter only in rare contexts can be paid for in
+   proportion to their probability rather than kept outright.
+6. **Domain.** Under non-monotone or probabilistic warrant, "distinctions" must be replaced by posterior types.
+
+**Refined principle (holds in the stated domain).**
+
+> **An intelligent system must keep, or be able to obtain before it acts, every distinction between its possible
+> epistemic states through which some permitted future context changes what it, or any party with standing, is
+> warranted to do, and which that context does not itself reveal. It may discard the rest if it marks what it
+> discards. It must not make public the distinctions that a confidentiality constraint forbids. For mere competence
+> it needs only enough that some admissible action stays warranted in every permitted context.**
+
+**Domain:** finite worlds, contexts acting by relational images (monotone readings), a stated set of parties and
+actions, and worst-case guarantees. Under averages, the costs are divergences instead of counts. Under probabilistic
+warrant, posterior types replace supports.
+
+---
+
 ## 1. Four primitive objects
 
 1. **Worlds** Ω, with a prior μ when averages are wanted.
