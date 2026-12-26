@@ -48,7 +48,8 @@ response serves the possibilities for s under change law ν.
 - *Memory* restricts π to unions of retained fibres: the relevance coordinate can be coarsened, never refined.
 - *Observation* gives the system part of the change coordinate for free.
 - *Interaction* determines which mixtures are reachable.
-  - Uniform groups: every mixture after one relevance message (`LAW.md` §6.6, items 5, 6, 10).
+  - Uniform groups: every mixture after one relevance message, for information cost (`LAW.md` §6.6, items 5, 6,
+    10). Under a hard bit budget, interleaving can reach mixtures that query first cannot (item 14).
   - Arbitrary joint priors: the alternating marginal-preserving convexification (§6.6, item 13).
 - *Zero error* replaces the divergence with log-cardinality and σ with a 0–1 cover (item 5).
 - *Worst case* replaces divergence with cover numbers (item 11).
@@ -86,7 +87,7 @@ parameter matters.
 | III. Price: divergence until fit, set by arrangement | totals vs arrangement (11); slack vs criticality (8); content vs carrier (10) |
 | Dynamics: the possibility set moves before action | now vs after change (9) |
 
-**The 15 refuted simpler laws** (`DISTINCTIONS.md`) each set one coordinate to a default. Each fails exactly where
+**The 17 refuted simpler laws** (`DISTINCTIONS.md`) each set one coordinate to a default. Each fails exactly where
 that coordinate matters. The law with all its coordinates free is the formulation that none of the counterexamples
 refutes.
 

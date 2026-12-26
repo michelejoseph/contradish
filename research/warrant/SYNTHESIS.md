@@ -145,7 +145,9 @@ This now holds with charged initial memory, a hard feedback budget of a bits, se
 zero error (`LAW.md` §6.6, retained-memory section, item 10).
 
 Three qualifications:
-- the bound is on information cost and expected bits, not on worst-case bits;
+- the bound is on information cost and expected bits, not on worst-case bits. **Under a hard forward-bit budget, query
+  first can lose even inside a uniform group:** at 2 bits, two Z₉ queries need disclosure 1 bit query-first but
+  5/9 bit with interaction (`LAW.md` §6.6, item 14);
 - the relevance side speaks first;
 - groups are essential.
 
@@ -203,6 +205,8 @@ Its consequences, each a proved theorem:
 | Ambiguity bits measure competence | false: support, not entropy |
 | A distinction is discardable if some feasible group holds both worlds | false: the four-world example |
 | A naive chain multiplies set sizes under hidden change | false: aligned forgetting |
+| Group symmetry makes query first optimal under a hard bit budget | false: two Z₉ queries, 1 bit against 5/9 |
+| A locally feasible pair can be forgotten by some optimal memory | false: acceptance sets {0,1}, {0,2}, {1,3} |
 
 **Not claimed:**
 - a universal law of intelligence;
@@ -260,8 +264,8 @@ theorems motivate. They are not consequences of them, and each needs its own exp
    recursion.
 2. Several tracked items with error under joint limits on memory, feedback and disclosure, beyond uniform independent
    groups. For uniform independent groups the information cost is solved (`LAW.md` §6.6, item 10).
-3. Exact worst-case (fixed-length) costs with positive disclosure. The zero-disclosure case is solved:
-   ⌈log₂ C⌉.
+3. Closed forms for worst-case (fixed-length) costs with positive disclosure. The zero-disclosure case is solved
+   (⌈log₂ C⌉), and exact finite recursions exist for query first and for any interaction (`LAW.md` §6.6, item 15).
 4. Which finite feedback alphabets reach the disclosure curve.
 5. Memory that must stay bounded during communication, not only at retention.
 6. The equality fractions for general N, and the quorum thresholds for k ≥ 3.

@@ -150,7 +150,7 @@ Some distinctions are always real. Others vanish under a symmetry, an independen
 
 | Distinction | Collapses when | Result |
 |---|---|---|
-| Order of disclosure (1 vs 2 interleaved) | change is uniform on a group, independent of relevance | one relevance message, then one reply, is optimal, with charged memory, bounded feedback, several items and error |
+| Order of disclosure (1 vs 2 interleaved) | change is uniform on a group, independent of relevance, **for information cost** | one relevance message, then one reply, is optimal, with charged memory, bounded feedback, several items and error. Not under a hard bit budget: two Z₉ queries need 1 bit query-first against 5/9 with interaction |
 | Interaction vs one-way | zero disclosure, independent priors | one-way attains h_Q(supp P) |
 | Local vs global change | infinite horizon | closure under generators equals closure under the group (Theorem C1) |
 | Holding vs obtaining | never under independence; collapses with dependence | the Z₃ shift example |
@@ -176,6 +176,8 @@ Some distinctions are always real. Others vanish under a symmetry, an independen
 | Volume decides local recovery | volume with geometry | 11 |
 | Expected and worst-case costs coincide | average with guarantee | 6 |
 | Keeping answers keeps capabilities | now with after change | 9 |
+| Group symmetry gives query-first optimality under hard budgets | expected (information) with guaranteed (worst-case) cost | 6 |
+| A locally feasible pair can be forgotten by some optimal memory | pairwise with joint (the global cover) | 11 |
 
 **This is the strongest evidence that the list is right.** Every failure of a simpler formulation came from
 collapsing one of these pairs. The list is still not proved complete: the next refutation might add a twelfth.

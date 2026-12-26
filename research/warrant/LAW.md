@@ -77,9 +77,14 @@ With no recovery, there is a single family closed into itself. Without a supplie
 before the next recovery, contains both w and w′, then every competent memory must preserve the distinction between
 them. These are the consequential distinctions that cannot be recovered in time.
 
-The converse does not hold globally. That some reachable feasible set contains both worlds makes the distinction
-discardable **individually**: some optimal memory forgets it. It does not make it discardable **together with other
-such distinctions**.
+The converse does not hold globally.
+- **Correction, 26 Dec 2026 (ChatGPT; checked).** An earlier version said that if some reachable feasible set
+  contains both worlds, some optimal memory forgets the distinction. **That is false even for one distinction.**
+  - Take four worlds and one static query, with maximal acceptance sets {0,1}, {0,2} and {1,3}. The unique optimal
+    two-state cover is {{0,2},{1,3}}. So worlds 0 and 1 share a feasible set, but no optimal memory merges them;
+    merging them needs three states.
+  - Checked by exhaustive enumeration.
+- Local compatibility is only necessary for discardability. It is not sufficient, individually or jointly.
 - **Counterexample (four worlds; computed):** one omitted item among 4 positions, L = 2. The optimum is 2 states.
   Some optimal memory forgets 0 versus 1, and some optimal memory forgets 0 versus 2, but forgetting both costs 3
   states.
@@ -98,6 +103,9 @@ recovery, and both cost 21 with no recovery.
 For a requirement, a change model and a horizon:
 - **retained** R = log₂ N bits;
 - **discardable** D = log₂ |Ω₀| − log₂ N bits.
+  - This is a state-capacity difference, not a Shannon measure of discarded information.
+  - It can be negative: under observed change one initial world can branch into many operationally distinct
+    worlds.
 
 D is the most information about the state of the world at recovery that any competent memory can discard. It is the
 quantitative form of "constrained by what it can afford to forget".
@@ -280,8 +288,9 @@ for every k: N₁ ~ (ln(1/α)/k)^k·(n/ln n)^k (`WARRANT.md` §6.5, amendment).
 1. **Arbitrary hidden subgroups (proved; 367 checks).** The union grows by g_j(m) = the sum of the m largest point-orbit
    sizes of H_j. Competence holds iff g_h ∘ … ∘ g₁(k) ≤ L at every step. The multiplicative law is the special case
    of uniform orbits with enough of them. In general k·∏ω_max is only an upper bound.
-2. **Hidden semigroups (non-invertible change).** The same recursion holds with g_j(m) = the largest image of an
-   m-set under the hidden maps. It can be **smaller than m**: hidden merging contracts ambiguity. In the computed
+2. **Hidden semigroups (non-invertible change).** The same recursion holds with g_j(m) = the size of the **union**
+   of the possible images of an m-set under the hidden maps. (Correction: an earlier version said the largest single
+   image.) It can be **smaller than m**: hidden merging contracts ambiguity. In the computed
    example, a block shuffle gives a union of 3, and a hidden block merge then leaves 1. The budget is therefore a sum
    of signed log expansion factors, and contraction gives budget back.
 3. **The observed part must keep re-exposing uncertainty.** The size-only recursion needs σ to range over everything,
@@ -299,7 +308,8 @@ for every k: N₁ ~ (ln(1/α)/k)^k·(n/ln n)^k (`WARRANT.md` §6.5, amendment).
 
    **U ≥ k·B·2^(−β/k).**
 
-   Combined with Theorem 5, competence requires, at every phase j,
+   Combined with Theorem 5, competence requires the following at every phase j. This assumes product-structured
+   ambiguity and no saturation, and it does not cover arbitrarily interleaved evidence.
 
    **Σ_{i≤j} log₂ b_i − β_{≤j}/k ≤ log₂(L/k).**
 
@@ -621,6 +631,36 @@ Success means one list of at most L positions holds the whole image.
       protocols is given by alternating marginal-preserving convexifications of ψ = ρ(1 − f) − H(G | S) − η·H(S | G).
     - This is the marginal-perturbation method of Ma and Ishwar (arXiv:0908.3512, arXiv:0801.0756). **Not new;** only
       its application here is.
+
+14. **Hard deadlines can make interaction necessary even inside a uniform group (ChatGPT,
+    `CAI_hard_deadline_proof.txt`; audited: correct).**
+    - *Model.* Two 9-position orbits share one uniform Z₉ shift. One of two queries is equally likely:
+      S_j = −(Z₉ ∖ B_j), with B₀ = {1,3,6,8} and B₁ = {0,3,4,8}. Lists have size L = 8, error is zero, and at most
+      2 forward bits are allowed on every path.
+    - *Compatible families.* A shift family is compatible with query j iff it lies in a translate of B_j, so it has
+      at most 4 shifts. Jointly compatible families have at most 2.
+    - *Results:*
+      - **query first:** least disclosure 1 bit, since a reply cannot cover 9 shifts with 4 cells of size 2;
+      - **any interaction:** least disclosure **5/9 bit**;
+      - with full disclosure, 1 forward bit is impossible.
+    - *The interactive protocol.* The source first splits the shifts into {0,1,3,4} and {2,5,6,7,8}. On the first
+      part a jointly compatible cell finishes with no disclosure; on the second the tracker reveals its query.
+    - *Lower bound.* A branch with more than 4 shifts forces disclosure before the last bit, and branches with at most
+      4 shifts have probability at most 4/9. This holds under any randomization.
+    - *Checked independently:*
+      - largest compatible families 4, 4 and 2;
+      - cover numbers 3, 3 and 5;
+      - the protocol valid on all 18 inputs;
+      - the best deterministic first-bit partition leaves at most 4/9 undisclosed.
+    - **So group symmetry gives query-first sufficiency for information cost (item 10), but not under a hard bit
+      budget.** The information optimum log₂(9/2) − λ is unaffected.
+15. **Hard-budget characterizations (checked; classical method).** For independent finite priors with the query
+    retained:
+    - *Query first:* least disclosure = min I(S; A), subject to S ∈ A and C(A; supp Q) ≤ 2^b. Here C(A; F) is the
+      least number of transformation sets, each serving every query in A, that cover F.
+    - *Any interaction:* least disclosure = H(P) − K_b(P, Q). K_b alternates tracker splits of P with binary source
+      splits of Q, with terminal value H(P) if supp Q serves every query, else −∞.
+    - These are posterior-splitting recursions (Ma and Ishwar; information complexity). Not new as method.
 
 ### Extensions
 
