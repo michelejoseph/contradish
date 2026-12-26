@@ -106,8 +106,9 @@ no joint solution exists: P(none) < 2^(r-n-1).
 
 ## 5. Noise and change
 
-**Noise.** With any per-bit noise rate eps > 0, zero-error certification is impossible, because every transcript
-is possible under every environment. Certification becomes probabilistic.
+**Noise.** With full-support noise (every transcript possible under every environment), zero-error certification is
+impossible. (Corrected after review: a positive noise rate alone does not suffice if the noise is bounded or
+detectable.) Certification becomes probabilistic.
 - With chosen queries, majority decoding recovers F (n = 10, r = 8). The exact-recovery rate depends on the
   number of repeats k per coordinate:
 
@@ -154,3 +155,42 @@ Possibly new here, and not established:
 - the options law, read as constructive integration.
 
 A literature search beyond the two searches made here is needed before any priority claim.
+
+
+## 7. Private integration: direct feedback versus output disclosure (audited)
+
+This section audits a derivation by ChatGPT (`cai_private_integration`). The setup is the same affine model, with
+exact certification and abstention allowed. Disclosure is measured as the mutual information between the unknown map
+and what a party receives.
+
+- **Direct feedback.** The transcript reveals exactly r bits per affinely independent query.
+  - Lower bound: E[innovations] >= rp - (1/2 - 2^(-r)).
+  - So leakage >= r^2 p - r/2 + r*2^(-r).
+  - Attempt-until-certified, mixed with abstention, achieves pr^2 + O(r) when n >= r + log2 r + O(1).
+  - The leading coefficient p is sharp.
+- **Output only.** A trusted mechanism outputs a zero or abstains.
+  - Bounds: rp <= I <= rp + 1.
+  - Exact frontier: D(p) = h2(p) - E[h2(q(Z)) + q(Z) log2 Z], where q(z) = lambda*z / (1 + lambda*z).
+  - This is a hard-distortion rate-distortion problem.
+- **The separation.** Direct feedback discloses about p*r^2 bits; output alone about p*r bits. That is a factor of
+  about r. For example, at r = 64 and p = 0.95: 60.8 bits of output, against at least 3,859 bits of transcript.
+  - Output-only meets the disclosure floor 2^(L-r) of section 2.
+
+**Checks.**
+- The attached check.py ran unchanged (exit 0). Its output was identical to the attached results.txt: 18 exact
+  enumerations and 2,316 bounds.
+- Independently, Blahut-Arimoto over all certified mechanisms (any channel that outputs only true zeros or
+  abstains) matched the closed-form D(p). The largest difference was 3e-14, at 22 points, for (n, r) in
+  {(1,1), (2,1), (2,2), (3,2), (3,3)}.
+- So the claimed exact frontier is the true optimum in these cases, not only the optimum of the symmetrized family.
+
+**Limits** (the note's own).
+- These are two interfaces, not a secure protocol.
+- Timing, logs, metadata and collusion are outside the model.
+- An untrusted receiver cannot infer certification from an asserted answer.
+- A mandatory action can itself reveal protected information.
+
+**For contradish.** The gate keeps the record and returns decisions. That is the output-only interface: an agent
+handed decisions learns about rp bits per decision, where one handed the record learns all of it. plan() also
+returns whom to ask and who could revoke, which discloses more than the action alone. Its leakage has not been
+measured.
