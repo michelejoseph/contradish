@@ -451,9 +451,10 @@ expected and hence for worst-case cost.
      - This is the large-deviations form of rate–distortion for list reconstruction. Its ingredients (Bernoulli
        relative entropy, Brégman–Minc, random covering) are classical. The specific operational theorem was not found
        in a targeted search; priority is not settled.
-   - **Disclosure and item-level error together (ChatGPT, 26 Dec; converse audited, achievability not received).**
-     For one uniform item, a uniform permutation, L/n → α, success probability p and disclosure λ, ChatGPT states
-     that the optimal rate is
+   - **Disclosure and item-level error together (ChatGPT, 26 Dec; proof received as `CAI_joint_error_proof.txt`;
+     audited: correct).** For one uniform item, a uniform permutation, L/n → α, success probability p for every
+     input pair, disclosure λ fixed before n → ∞, and unbounded feedback, the optimal rate is
+     **lim b_opt/n = V_α(p, λ)**. This holds for worst-case fixed-length and for expected forward cost, where
 
        **V_α(p, λ) = inf E[D₂(Z ‖ α)]  over  W ≥ 0, α ≤ Z ≤ 1, E W = 1, E[W log₂ W] ≤ λ, E[W Z] ≥ p.**
 
@@ -470,17 +471,49 @@ expected and hence for worst-case cost.
         E[WZ] = success ≥ p.
 
      So b ≥ n·V_{q_n}(p, λ), and q_n → α.
+
+     ChatGPT's converse is the same in substance. Instead of averaging over coins, it bounds the true decoder by the
+     best list for each row. Passing from q_n to α is done by uniform integrability: E[W·1(W > M)] ≤
+     (λ + 1/(e ln 2))/log₂ M. Weak limits keep E W = 1 and E WZ ≥ p, and lower semicontinuity keeps E W log₂ W ≤ λ.
+     I checked these steps.
      - *Formulation.* V is a linear program over the joint law of (W, Z), so it is convex in (p, λ), and a solution
        with at most four atoms exists.
      - *Endpoints, checked:* V(p, 0) = D₂(p ‖ α); V(1, λ) = 2^{−λ}·log₂(1/α).
-     - *Achievability:* ChatGPT reports a cyclic-shift posterior channel with one feedback message and a weighted
-       random covering. The proof text did not arrive, so **achievability is not verified here.**
+     - *Achievability (ChatGPT's; read and checked step by step).*
+       1. **Posterior channel.** Take a finite law (θ_j, w_j, z_j). Split rows into groups of sizes n_j ≈ θ_j·n, with
+          row weights w′ summing to n. The tracker sends a cyclic shift t with P(t | I = i) = w′_{i−t}/n.
+          - Rows sum to 1 and t is uniform.
+          - The posterior on i is w′_{i−t}/n.
+          - So the leakage is exactly (1/n)·Σ w′ log₂ w′ → E W log₂ W.
+
+          This costs ⌈log₂ n⌉ feedback bits.
+       2. **Weighted list covering.** Use a random matrix of independent uniform L-lists, and ask for at least
+          ⌈n_j z_j⌉ hits in each group.
+          - For each fixed π the probability is 2^{−n·Σ θ_j D₂(z_j ‖ α) − o(n)}.
+          - A union bound over the n! permutations gives a deterministic codebook whose index costs
+            n·E D₂(Z ‖ α) + o(n) bits.
+          - One base codebook serves every shift by relabelling rows.
+
+          Posterior-weighted success is at least Σ_j n_j w′_j z_j/n → E WZ. The reply is a function of (π, t), so it
+          adds no leakage.
+       3. **Per-input guarantee.** Public uniform relabelling of rows and positions makes (σ(i), τπσ⁻¹) uniform and
+          independent for every fixed (i, π). So the average guarantee holds for each input, and leakage is unchanged.
+       4. **General laws.** Mix in a little of (W, Z) = (1, 1) to create slack, truncate the integrable tails, and
+          quantize. The endpoints λ = 0, p = 1 and p ≤ α are handled separately.
+
+       **The joint theorem is therefore verified in both directions.** It is a theorem for unbounded feedback and
+       fixed λ. It is not a theorem for limited feedback or memory, or for λ growing with n.
+     - *Eliminating W.* For a law ν of Z, the least disclosure that reaches mean success p is the entropy projection
+       sup_{s≥0} (s·p − log₂ E_ν 2^{sZ}). This is classical.
 
      **The exponent depends on the tolerated error (proved here in both directions for V).** Let f = (p − α)/(1 − α).
      Then lim_{λ→∞} −log₂ V_α(p, λ)/λ = 1/f.
      - *Upper bound on V.* Put posterior mass f on a set of prior mass q with D₂(f ‖ q) = λ, and Z = 1 there. Then
        V ≤ q·log₂(1/α) = 2^{−λ/f + o(λ)}.
-     - *Lower bound on V.* Write ν for the posterior measure. Items with Z − α ≥ δ(1 − α) must carry posterior mass
+     - *Lower bound on V, ChatGPT's shorter proof (checked).* Let A = {Z ≥ α + η}, q = P(A) and θ = E[W·1_A].
+       Then θ ≥ (p − α − η)/(1 − α − η). Data processing of D(W dP ‖ dP) onto 1_A gives
+       λ ≥ D₂(θ ‖ q) ≥ θ·log₂(1/q) − 1. So V ≥ q·D₂(α + η ‖ α) ≥ 2^{−(λ+1)/θ}·D₂(α + η ‖ α).
+     - *Lower bound on V, my version.* Write ν for the posterior measure. Items with Z − α ≥ δ(1 − α) must carry posterior mass
        at least f − δ. Their prior mass is ∫ W⁻¹ dν. Jensen on the convex 2^{−u}, with ∫ log₂ W dν ≤ λ + log₂e/e,
        gives prior mass ≥ (f − δ)·2^{−(λ + log₂e/e)/(f − δ)}. Each such item costs at least D₂(α + δ(1 − α) ‖ α). Let
        δ → 0.
@@ -491,8 +524,8 @@ expected and hence for worst-case cost.
        - The tracker succeeds surely inside its block, and with probability α otherwise, so success ≥ p.
        - Disclosure is at most D₂(f ‖ q) + o(1).
 
-       So the communication exponent 1/f is attained in the iterated limit (n first, then λ) without the unreceived
-       construction. Only the exact constant V is left unverified.
+       So the communication exponent 1/f is attained in the iterated limit (n first, then λ) by this simple protocol
+       too, independently of the general construction.
      - *Numerical check, α = 0.5, p = 0.75 (f = 1/2, predicted exponent 2).* Best 4-atom feasible point (upper bound)
        against the Lagrange dual (lower bound):
 
@@ -560,6 +593,15 @@ Then **b ≥ c(n, L)·F_Q(λ)**, for any interaction.
 For uniform S and a fixed group size, the relaxation is tight exactly when uniform laws over largest-load groups mix
 to the uniform query law. That is a fractional balancing condition, not an integral covering number.
 
+**When the bound is attained (ChatGPT; checked against the covering lemma).** The bound is attained, with unbounded
+feedback and in expected forward bits, when near-optimal channels use groups whose sizes all diverge and are all
+o(n):
+- the tracker sends U;
+- the source returns a covering list for π(U), at (1 + o(1))·|U|·log₂(1/α) bits.
+
+The covering lemma's error terms depend only on |U| and |U|/n, so they are uniform. This is not a matching claim for
+bounded groups, bounded feedback or worst-case cost.
+
 **F_Q is a rate–distortion function (my observation).** For a fixed query law, I(S; U) is convex in the channel
 P_{U|S} and E|U| is linear in it. So F_Q is the distortion–rate function for the distortion d(s, u) = |u| when s ⊆ u
 and ∞ otherwise; it is convex and nonincreasing in λ. **For k = 1 this is exactly the single-server weakly-private
@@ -577,6 +619,9 @@ private coins.
 - *Converse.* Write ρ_u for the probability that S is a matching edge given U = u; E ρ_U = 1/2. Then
   H(S | U = u) ≤ 1 + ρ_u·log₂(|u|/2) + (1 − ρ_u)·log₂ t. Requiring H(S | U) ≥ log₂ t and applying Jensen to the
   ρ-weighted logarithm gives E[ρ_U·|U|] ≥ t/4. So **F_Q(1) ≥ t/4 = r(r − 1)/8**.
+- *General λ (ChatGPT's chain-rule proof; checked).* Let Z mark a matching edge. Since I(S; U) ≥ ½·I(S; U | Z = 1),
+  we have I(S; U | Z = 1) ≤ 2λ, and so **F_Q(λ) ≥ t·2^{−2λ}**. At fixed λ the evidence needed is Θ(n), while the
+  profile proves only Θ(√n).
 - *Construction.* Use the clique for clique edges, and a single block holding all t matching edges for the rest. This
   gives F_Q(1) ≤ t + r/2, so F_Q(1) = Θ(r²) while Φ_Q⁻¹ ≤ r.
 - **The geometric relaxation can underestimate the required evidence by an unbounded factor.** The reason is that
