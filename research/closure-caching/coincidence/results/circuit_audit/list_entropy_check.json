@@ -1,0 +1,123 @@
+{
+ "rows": [
+  {
+   "N": 3,
+   "s": 1,
+   "C": 1.26186,
+   "uniform_slope": 1.26186,
+   "max_violation_found": -6.217248937900877e-15,
+   "best_slope_found": 1.26186
+  },
+  {
+   "N": 3,
+   "s": 2,
+   "C": 2.0,
+   "uniform_slope": 1.709511,
+   "max_violation_found": 1.7841782368730537e-16,
+   "best_slope_found": 1.971823
+  },
+  {
+   "N": 4,
+   "s": 2,
+   "C": 2.26186,
+   "uniform_slope": 2.0,
+   "max_violation_found": 2.0714050790210317e-16,
+   "best_slope_found": 2.067675
+  },
+  {
+   "N": 5,
+   "s": 2,
+   "C": 2.5,
+   "uniform_slope": 2.269412,
+   "max_violation_found": 1.8194219461801723e-16,
+   "best_slope_found": 2.325981
+  },
+  {
+   "N": 6,
+   "s": 3,
+   "C": 3.5,
+   "uniform_slope": 3.0,
+   "max_violation_found": -3.6284404365224037e-16,
+   "best_slope_found": 3.151962
+  },
+  {
+   "N": 8,
+   "s": 2,
+   "C": 3.137243,
+   "uniform_slope": 3.0,
+   "max_violation_found": -3.2565579237011165e-16,
+   "best_slope_found": 3.0
+  },
+  {
+   "N": 8,
+   "s": 4,
+   "C": 4.722706,
+   "uniform_slope": 4.0,
+   "max_violation_found": -2.5755271606119823e-14,
+   "best_slope_found": 4.241569
+  },
+  {
+   "N": 10,
+   "s": 3,
+   "C": 4.333333,
+   "uniform_slope": 4.030016,
+   "max_violation_found": -1.4651399312651526e-15,
+   "best_slope_found": 4.060543
+  },
+  {
+   "N": 12,
+   "s": 4,
+   "C": 5.523719,
+   "uniform_slope": 5.047438,
+   "max_violation_found": -1.724207655550835e-14,
+   "best_slope_found": 5.129986
+  },
+  {
+   "N": 16,
+   "s": 4,
+   "C": 6.274486,
+   "uniform_slope": 6.0,
+   "max_violation_found": -6.369434744893531e-13,
+   "best_slope_found": 6.00774
+  },
+  {
+   "N": 16,
+   "s": 8,
+   "C": 9.523719,
+   "uniform_slope": 8.0,
+   "max_violation_found": -1.5876282630244173e-13,
+   "best_slope_found": 8.605009
+  },
+  {
+   "N": 24,
+   "s": 6,
+   "C": 9.41854,
+   "uniform_slope": 9.0,
+   "max_violation_found": -3.056143295664787e-11,
+   "best_slope_found": 9.010459
+  },
+  {
+   "N": 32,
+   "s": 8,
+   "C": 12.571157,
+   "uniform_slope": 12.0,
+   "max_violation_found": -9.83477199178019e-11,
+   "best_slope_found": 12.0
+  },
+  {
+   "N": 64,
+   "s": 8,
+   "C": 18.666667,
+   "uniform_slope": 18.666667,
+   "max_violation_found": -1.1139831852071954e-08,
+   "best_slope_found": 18.534789
+  }
+ ],
+ "witness": {
+  "F_C": 1.7971632499495893,
+  "R2": 0.45,
+  "ratio": 1.771473888776865,
+  "uniform_slope": 1.7095112913514547,
+  "C32": 2.0
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "private_per_path": 4,
+ "public_per_path": 1,
+ "leaves_checked": 24,
+ "leakage_float": 0.2857142857142865,
+ "leakage_exact": "2/7",
+ "control_6_2_leakage": "3/7",
+ "matches_2_7": true,
+ "control_matches_3_7": true
+}

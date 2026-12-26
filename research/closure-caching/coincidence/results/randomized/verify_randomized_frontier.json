@@ -1,0 +1,337 @@
+{
+ "circuit": {
+  "0": {
+   "choices_per_input": 7,
+   "executions": 448,
+   "transcripts_tile": 224,
+   "posterior_support_sizes": [
+    2
+   ],
+   "all_uniform": true,
+   "leakage_exact": "6/7",
+   "leakage_float": 0.8571428571428594,
+   "target": "6/7",
+   "private_per_path": [
+    0,
+    0
+   ],
+   "public_per_path": [
+    5
+   ],
+   "depth": [
+    5
+   ],
+   "zero_error": true,
+   "coin_entropy_bits": 2.807354922057604,
+   "coin_entropy_given_x_and_transcript_bits": 0.0
+  },
+  "1": {
+   "choices_per_input": 42,
+   "executions": 2688,
+   "transcripts_tile": 448,
+   "posterior_support_sizes": [
+    3
+   ],
+   "all_uniform": true,
+   "leakage_exact": "5/7",
+   "leakage_float": 0.7142857142857136,
+   "target": "5/7",
+   "private_per_path": [
+    1,
+    1
+   ],
+   "public_per_path": [
+    4
+   ],
+   "depth": [
+    5
+   ],
+   "zero_error": true,
+   "coin_entropy_bits": 5.392317422778761,
+   "coin_entropy_given_x_and_transcript_bits": 1.0000000000000338
+  },
+  "2": {
+   "choices_per_input": 21,
+   "executions": 1344,
+   "transcripts_tile": 112,
+   "posterior_support_sizes": [
+    4
+   ],
+   "all_uniform": true,
+   "leakage_exact": "4/7",
+   "leakage_float": 0.5714285714285701,
+   "target": "4/7",
+   "private_per_path": [
+    2,
+    2
+   ],
+   "public_per_path": [
+    3
+   ],
+   "depth": [
+    5
+   ],
+   "zero_error": true,
+   "coin_entropy_bits": 4.392317422778761,
+   "coin_entropy_given_x_and_transcript_bits": 1.584962500721148
+  },
+  "3": {
+   "choices_per_input": 140,
+   "executions": 8960,
+   "transcripts_tile": 448,
+   "posterior_support_sizes": [
+    5
+   ],
+   "all_uniform": true,
+   "leakage_exact": "3/7",
+   "leakage_float": 0.4285714285714297,
+   "target": "3/7",
+   "private_per_path": [
+    3,
+    3
+   ],
+   "public_per_path": [
+    2
+   ],
+   "depth": [
+    5
+   ],
+   "zero_error": true,
+   "coin_entropy_bits": 7.129283016944966,
+   "coin_entropy_given_x_and_transcript_bits": 2.0000000000001172
+  },
+  "4": {
+   "choices_per_input": 105,
+   "executions": 6720,
+   "transcripts_tile": 224,
+   "posterior_support_sizes": [
+    6
+   ],
+   "all_uniform": true,
+   "leakage_exact": "2/7",
+   "leakage_float": 0.2857142857142848,
+   "target": "2/7",
+   "private_per_path": [
+    4,
+    4
+   ],
+   "public_per_path": [
+    1
+   ],
+   "depth": [
+    5
+   ],
+   "zero_error": true,
+   "coin_entropy_bits": 6.714245517666122,
+   "coin_entropy_given_x_and_transcript_bits": 2.32192809488736
+  }
+ },
+ "family_d4": {
+  "instance": {
+   "sum_zero": true,
+   "every_15_affinely_independent": true,
+   "pi_bijective_on_A": true
+  },
+  "k": {
+   "1": {
+    "samples": [
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 1,
+      "depth": 13,
+      "support": 3,
+      "uniform": true,
+      "x_in_support": true
+     }
+    ],
+    "all_ok": true,
+    "predicted_leakage": "13/15"
+   },
+   "3": {
+    "samples": [
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 3,
+      "depth": 13,
+      "support": 5,
+      "uniform": true,
+      "x_in_support": true
+     }
+    ],
+    "all_ok": true,
+    "predicted_leakage": "11/15"
+   },
+   "6": {
+    "samples": [
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     },
+     {
+      "private": 6,
+      "depth": 13,
+      "support": 8,
+      "uniform": true,
+      "x_in_support": true
+     }
+    ],
+    "all_ok": true,
+    "predicted_leakage": "8/15"
+   },
+   "12": {
+    "samples": [
+     {
+      "private": 12,
+      "depth": 13,
+      "support": 14,
+      "uniform": true,
+      "x_in_support": true
+     }
+    ],
+    "all_ok": true,
+    "predicted_leakage": "2/15"
+   }
+  }
+ }
+}

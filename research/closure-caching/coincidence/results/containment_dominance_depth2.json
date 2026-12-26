@@ -1,0 +1,38 @@
+{
+ "rectangles": 2635,
+ "mixed_outer": 60312,
+ "covered": 59832,
+ "mixed_inner": 720,
+ "nodes_all_outer_covered": 2123,
+ "nodes_with_outer_mixed": 2411,
+ "depth": 2,
+ "uncovered_examples": [
+  {
+   "outer_size": 36,
+   "plus": 12,
+   "minus": 24,
+   "inner": [
+    4,
+    2
+   ]
+  },
+  {
+   "outer_size": 36,
+   "plus": 12,
+   "minus": 24,
+   "inner": [
+    4,
+    2
+   ]
+  },
+  {
+   "outer_size": 36,
+   "plus": 12,
+   "minus": 24,
+   "inner": [
+    4,
+    2
+   ]
+  }
+ ]
+}

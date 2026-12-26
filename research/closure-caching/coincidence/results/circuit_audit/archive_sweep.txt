@@ -1,0 +1,25 @@
+cai_composition | exit 0 | 0s | stdout identical to results.txt | last: 33 [(0, 2), (19, 50), (20, 21), (28, 62)] [(0, 20), (2, 28), (19, 50), (21, 62)]
+cai_correctability | exit 0 | 0s | no archived reference | last: 
+cai_distinctions | exit 0 | 0s | stdout identical to results.txt | last: Private-key restoration: 3 independent uniform bits suffice.
+cai_fixed_memory | exit 0 | 2s | no archived reference | last: {2: (5, 1500, 863), 3: (16, 1500, 897), 4: (67, 300, 169)}
+cai_foresight | exit 0 | 0s | stdout identical to results.txt | last: 4 3 15 15 32767
+cai_frontier | exit 0 | 1s | stdout identical to results.txt | last: Rook graph exact eigenvalues 14,6,-2; complete graph 63,-1; both attain spectral frontier with 8-clique partitions.
+cai_group_recovery | exit 0 | 1s | stdout identical to results.txt | last: cross-block filtration comparisons: 4200
+cai_isolated | exit 0 | 0s | stdout identical to results.txt | last: copies 20 coverage 42391158275216203514294433201/7609583501588058567047119140625 advice lower bound 8
+cai_joint_futures | exit 0 | 0s | results.csv identical | last: partitions: 4157 parameter triples: 20
+cai_multistage | exit 0 | 1s | results.csv identical | last: Passed 807
+cai_nested_adversary | exit 0 | 5s | results.csv identical | last: cells 200 budget comparisons 1030 exact matches 200 rectangular states 168978 exact states 371333 seconds 4.888886690139
+cai_nonlinear_witness | exit 0 | 0s | no archived reference | last: three encoder cover [[0, 1, 2, 3, 20, 21, 22, 23], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 16, 17, 18, 19]]
+cai_pareto | exit 0 | 1s | results.csv identical | last: {'q': 2, 'n': 7, 'b': 6, 'k': 3, 'd': 4, 'upper_num': 697030, 'den': 1511808, 'greedy_num': 696988, 'hull': 72, 'attaine
+cai_pareto_exact | exit 0 | 0s | results.csv identical | last: passed 152 cases; field counts {2: 126, 3: 15, 4: 5, 5: 5, 7: 1}
+cai_private | exit 0 | 1s | stdout identical to results.txt | last: balanced forms on A 35
+cai_private_general | exit 0 | 0s | stdout identical to results.txt | last: fractional encoder entropy H(T)= 4.501629167387823 ; H(T|X)= 1.5016291673878228
+cai_projection_refinement | exit 0 | 4s | stdout identical to results.txt | last: near-affine sets 6420 kernel/allowance comparisons 1290420
+cai_proof_certificates | exit 0 | 2s | no archived reference | last: OBDD pairs=800, safe=336, unsafe=464, exhaustive assignment grid size=51000; corrupted certificate tests=336; SAT reduct
+cai_reconfiguration | exit 0 | 0s | results.csv identical | last: functions 676 union_checks 2192656 path_width_checks 72985 nontrivial_tight_union_cases 72172
+cai_rotation | exit 0 | 1s | results.csv identical | last: [(1, 2, 2, 4), (2, 4, 4, 32), (4, 8, 16, 512), (8, 16, 256, 32768), (16, 32, 65536, 0)]
+cai_sdd_barriers | exit 0 | 2s | no archived reference | last: interval_sdd [[3, 40, 640, 227, 153], [4, 40, 1280, 425, 265], [5, 40, 2560, 697, 470], [6, 40, 5120, 938, 668], [7, 40,
+cai_switch | exit 0 | 1s | results.csv identical | last: 4155 64 all match
+cai_symmetry_criterion | exit 0 | 0s | stdout identical to results.txt | last: ambient total: 32768
+cai_tensorization | exit 0 | 4s | stdout identical to results.txt | last: m 256 k 218 fallback 1 / 2000 estimated bits/block (flag + fixed-length branches) 0.85554296875
+cai_three_resources | exit 0 | 1s | no archived reference | last: cases 15 sets 21257 strict single-fiber improvements 0

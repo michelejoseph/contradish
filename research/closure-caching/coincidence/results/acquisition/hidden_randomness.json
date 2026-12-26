@@ -1,0 +1,32 @@
+{
+ "by_j": [
+  {
+   "j_private_before": 1,
+   "kernels_with_valid_completion": 63,
+   "best_leakage": 0.40429677446162293,
+   "design": "('optimized', [0, 1, 2, 3], 32)"
+  },
+  {
+   "j_private_before": 2,
+   "kernels_with_valid_completion": 259,
+   "best_leakage": 0.2857193448259273,
+   "design": "('optimized', [0, 3, 5, 6], 16)"
+  },
+  {
+   "j_private_before": 3,
+   "kernels_with_valid_completion": 49,
+   "best_leakage": 0.5714288309304492,
+   "design": "('optimized', [0, 3, 20, 23], 8)"
+  },
+  {
+   "j_private_before": 4,
+   "kernels_with_valid_completion": 0,
+   "best_leakage": 9,
+   "design": "None"
+  }
+ ],
+ "best_overall": 0.2857193448259273,
+ "deterministic_frontier": 0.42857142857142855,
+ "randomized_lower_bound": 0.2857142857142857,
+ "beats_deterministic": true
+}

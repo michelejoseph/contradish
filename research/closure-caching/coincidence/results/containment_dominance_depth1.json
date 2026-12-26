@@ -1,0 +1,10 @@
+{
+ "rectangles": 105,
+ "mixed_outer": 3216,
+ "covered": 3216,
+ "mixed_inner": 16,
+ "nodes_all_outer_covered": 105,
+ "nodes_with_outer_mixed": 105,
+ "depth": 1,
+ "uncovered_examples": []
+}

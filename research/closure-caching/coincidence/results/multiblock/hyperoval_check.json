@@ -1,0 +1,15 @@
+{
+ "F8": {
+  "length": 10,
+  "triples": 120,
+  "all_triples_independent": true,
+  "unrestricted_bound_q_plus_r_minus_1": 10
+ },
+ "F16": {
+  "length": 18,
+  "triples": 816,
+  "all_triples_independent": true,
+  "unrestricted_bound_q_plus_r_minus_1": 18,
+  "sampled_triples_jointly_injective_over_F2": true
+ }
+}
