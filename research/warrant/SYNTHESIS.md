@@ -1,7 +1,7 @@
 # What must be preserved: one framework for memory, change, evidence and relevance
 
 > The distinctions underneath every result here, and the conflation behind every refuted law, are collected in
-> `DISTINCTIONS.md`.
+> `DISTINCTIONS.md`. Their integration into one proposed law, with its status and tests, is `THE_LAW.md`.
 
 contradish research note, 26 December 2026. Open. This note integrates `WARRANT.md` and `LAW.md`, which hold the
 proofs, the audits and the checks. Nothing here is proved for the first time; every result cites its section there.
