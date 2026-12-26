@@ -343,6 +343,19 @@ real but asymptotic.
 - **Upper/lower gap for k ≥ 2:** a factor of k^k / k! (about e^k). It closes, giving
   N₁ ~ (n ln(1/α)/(k ln n))^k, if coverings of k-sets by blocks of size Θ(log n) are asymptotically optimal. The
   greedy bound loses a ln ln n factor, and Rödl's theorem is stated for fixed block size. **Open.**
+- **Amendment, 26 December 2026: the gap is closed (ChatGPT, `cai_local_recovery/NOTE.md`; audited: correct).**
+  The required covering lemma holds: for fixed k, u → ∞ and u = o(n), C(n, u, k) ~ (n/u)^k.
+  - *Proof.* Group the points into m = ⌈n/⌊u/b⌋⌉ groups of size at most ⌊u/b⌋, for a fixed b ≥ k. Cover the k-sets
+    of group labels by b-sets, using Rödl's theorem at fixed b. Lift each b-set to the union of its groups. This
+    gives lim sup C(n, u, k)/(n/u)^k ≤ b^k/(b)_k, which tends to 1 as b → ∞.
+  - *Consequence.* With u₀ = ⌊(k ln n − (k + 3) ln ln n)/ln(1/α)⌋, phase 0 costs (1 + o(1))·(n/u₀)^k. The random
+    covering bound makes phase 1 O(n^k/(ln n)^{k+1}). The lower bound above is unchanged. So, for every fixed k,
+
+    **N₁ ~ (ln(1/α)/k)^k · (n/ln n)^k.**
+
+    I checked each step, including the bound on the optimizing u and the negligibility of phase 1.
+  - *Robustness.* With equal hidden blocks of size b = o(ln n) before the update (`LAW.md` §6.5), the same constant
+    holds (ChatGPT, `cai_partial_observation/NOTE.md` §4; same argument with block labels).
 
 ## 6.6 The CAI hypothesis: consequences and where it breaks
 

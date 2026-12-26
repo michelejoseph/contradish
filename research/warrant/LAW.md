@@ -215,9 +215,32 @@ one.
 ## 6.5 Partially observed change: the ambiguity budget
 
 This extension of the law to partially observed change is Michele Joseph's. The audit, the corrections and the
-generalizations below are reconstructed independently. The author's package did not arrive, so its proof, its 198
-checks and its four-world example were not read. All claims below are verified by `ambiguity_law.py` (1,285 checks, 0
-failures).
+generalizations below were first reconstructed independently, because the author's package had not arrived. All
+claims below are verified by `ambiguity_law.py` (1,285 checks, 0 failures).
+
+**Amendment, 26 December 2026: the package has now been read** (`cai_partial_observation/NOTE.md`,
+`cai_aligned_evidence/NOTE.md`, with their checkers).
+- **The author's own formula was already aligned.** Its exact state count, a min–max over block counts a_j of
+  C(m_j, a_j, min(b_{j−1}·a_{j−1}, m_j)) and C(n, L, b_h·a_h), is the aligned formula below, with w_j = b_j·a_j.
+  (The final term C(n, L, w_h) equals my min over u_h of C(n, u_h, w_h).) The "naive chain" corrected below came
+  from the relayed summary, not from the author. My independent derivation and the author's agree.
+- **The values agree.** The author's checker reproduces its recorded results: 78 exhaustive cases, 72 MILP cases and
+  48 varying schedules. Its sequences match my exact solver's values quoted below:
+  - 3 states where the naive chain gives 6;
+  - 5 states where it gives 15;
+  - 4 states where it gives 6.
+- **The four-world counterexample** to "a distinction is discardable when some feasible group holds both worlds"
+  is the author's (accepted answers {1,3}, {2,4}, {1,2}). It is the same as the one below.
+- **Exact evidence repayment (author's `cai_aligned_evidence`; audited: correct).** With targeted final evidence,
+  the exact number of messages is the least number of boxes E₁ × … × E_k covering [r]^k with Σ|E_i| ≤ L, where
+  r = ∏ b_j.
+  - *Lower bound.* Visible repositioning can keep every possible position of every item in distinct blocks. The
+    reachable tuples then form a full product, so evidence cells are boxes.
+  - *Upper bound.* Each item's individual possible set has at most r positions; inject each into [r] and send a
+    covering box.
+
+  This sharpens item 5 below, where I had assumed box cells, into a theorem. Its checker reproduces all 29 recorded
+  lines.
 
 **Setting.**
 - n positions, k omitted items, sound annotations of size at most L < n.
@@ -247,7 +270,8 @@ Exact minimum, with clock:
 The exact solver and this formula agree in **34 of 34** cases. The naive chain overcounts: (6, 2, 1, 4, 1) needs 3
 states against the naive 6, (6, 2, 1, 5, 2) needs 5 against 15, and (6, 3, 1, 5, 1) needs 4 against 6. The asymptotic
 one-update constant (`WARRANT.md` §6.5) carries over with w in place of u₀ while b = o(log n). Larger blocks force
-w ≥ bk and break it. This agrees with the author's claim but was not checked separately.
+w ≥ bk and break it. The author's §4 proves the carry-over; I checked the proof. The constant is now known exactly
+for every k: N₁ ~ (ln(1/α)/k)^k·(n/ln n)^k (`WARRANT.md` §6.5, amendment).
 
 ### Generalizations: what survives
 
@@ -410,6 +434,36 @@ expected and hence for worst-case cost.
   communication (Chor, Goldreich, Kushilevitz and Sudan).
 - **What is specific here:** the exact constant c(n, L) for set-valued tracking under permutations, by Brégman–Minc;
   the exact factor 2^λ rather than 2^{O(λ)} in the zero-error case; and the deterministic achievability.
+
+### Targeted versus broadcast evidence (ChatGPT, `cai_evidence_bandwidth/NOTE.md`; audited)
+
+Track a k-set A under one arbitrary permutation, with zero error and fixed-length messages.
+- **Targeted** (the source sees A): the exact message count is C(n, L, k), which is bounded for fixed k and α.
+- **Broadcast** (the source does not see A): an admissible message cell is a bipartite graph in which every k rows
+  have at most L neighbours in total. With M the largest permanent of such a graph,
+  n!/M ≤ B ≤ (n!/M)(1 + ln n!). For k = 1 with L dividing n, B = n!/(L!)^{n/L} exactly.
+- **The k-item broadcast rate:** lim (1/n)·log₂ B = −G_k(α)/ln 2. Here G_k is the least concave majorant of
+  g_k(x) = ln(1 − (1 − x)^{1/k}). It has a closed form: the curve up to x_k = 1 − (1 − t_k)^k, then the tangent line
+  through (1, 0), where 1 − t_k = −k·t_k·ln t_k.
+
+**Audit.**
+- *Converse.* Brégman–Minc by columns gives ln per ≤ Σ_j ln(d_j!)/d_j. Averaging the neighbourhood cap over a random
+  k-set gives Σ_j f_k(d_j/n) ≤ L. Jensen is applied to the concave majorant. I checked these steps.
+- *Attainment.* Columns choose random subsets of the stated degrees. Conditioning on a fixed permutation being a
+  matching cannot raise the probability that a column meets A. Hoeffding and a union bound then give an admissible
+  graph with permanent ≥ (1 − o(1))·n!·∏(d_j/n). I checked this argument.
+- *Closed form.* My own numerical concave hull agrees with the closed form to 1.3·10⁻⁹ for k = 1…8 and
+  α = 0.05…0.95.
+- *Checker.* ChatGPT's checker reproduces all 16 recorded lines.
+
+**What this corrects in this section.**
+- Theorem 7's zero-error converse at λ = 0 gives only b ≥ n·c(n, L) → n·log₂(1/α), whatever k is. **For k ≥ 2 the
+  true broadcast rate is larger:** at α = 1/2 it is 1.771, 2.228 and 2.531 bits per item for k = 2, 3 and 4. The
+  reason is that the k images must share one list of size L, which Theorem 7's row-by-row bound does not see.
+- **The constant depends on the regime.** The joint law b_opt ~ log₂(1/α)·n·J^{−1/k} holds as J → ∞, because the
+  disclosed blocks then have o(n) items, and the source covers their image with lists of fraction α. At J = 1 (no
+  disclosure) the block is everything, and the constant becomes −G_k(α)/ln 2.
+- **How the cost passes between the two ends, at fixed finite J, is open.**
 
 ### Extensions
 
@@ -587,6 +641,96 @@ expected and hence for worst-case cost.
          last is optimizer round-off.
      - **Zero error gives exponent 1; error p < 1 gives 1/f > 1.** Even for one freely varying item, tolerating error
        makes disclosure exponentially more valuable. **The naive product 2^{−λ}·D₂(p ‖ α) is not optimal.**
+     - **The optimum is unique (ChatGPT; checked).** Every optimum attains equality in the pointwise inequality for
+       one fixed supporting hyperplane. So every optimum lives on the same at most two minimizers of g, and E W = 1
+       fixes their weights.
+   - **Bounded feedback with item-level error (ChatGPT, 26 Dec; audited: correct).** The tracker keeps its item and
+     sends at most a bits of feedback on every path; let J = 2^a. Forward cost is charged in expectation, and
+     interaction is arbitrary.
+     - *Design.* A design is a law μ over (u, z), where u is a row's message distribution on J symbols and z ∈ [α, 1]^J
+       its success targets. Write q = E u. A design has
+       - disclosure e = H(q) − E H(u);
+       - success s = E Σ_j u_j z_j;
+       - cost c = Σ_j q_j·E D₂(z_j ‖ α).
+     - *Theorem.* The exact asymptotic expected forward rate is V_{α,J}(p, λ) = min{c : (e, s, c) in the convex hull of
+       designs, e ≤ λ, s ≥ p}.
+
+     *Converse (checked).*
+     1. Fix the source's input and coins y and the public coins. The source's moves are then functions of the
+        transcript, and the tracker's prefix-free bit strings have length at most a, so at most J leaves are
+        possible.
+     2. Put u_ij = P(T = t_j | I = i, y). Rectangle independence makes the source's posterior at leaf t_j equal to
+        u_ij/(n·q_j), whatever y is.
+     3. So disclosure, success and the heterogeneous-permanent cost bound become exactly e, s and c of the empirical
+        row design.
+     4. Averaging over y is a time-sharing mixture of designs.
+
+     *Achievability (checked).*
+     - Give rows types; the tracker sends j with its type's u.
+     - For each message j, the random-codebook argument of the joint theorem demands success z_j within each type,
+       at cost n·E D₂(z_j ‖ α) + o(n).
+     - Message j occurs with probability q_j, so the expected cost is c.
+     - Public relabelling makes the guarantee hold per input.
+
+     **So arbitrary interaction gains nothing asymptotically over one feedback message and one reply.**
+   - **Feedback capacity is not disclosure (ChatGPT; audited: correct).**
+     - *Weak inequality.* Each design induces a feasible (W, Z) for the unrestricted problem: W = u_j/q_j, with the
+       column drawn with probability q_j and the row uniform. The moments match exactly, so V_{α,J} ≥ V_α.
+     - *Strict at λ = a = log₂ J.* Equality would make the induced law the unique two-class optimum, with disclosure
+       exactly a. But every design has e ≤ log₂ J, so every active design would need uniform q and deterministic
+       rows. Then W takes only the values 0 and J, while the two-class optimum has w₋ > 0. So
+       **V_{α,2^a}(p, a) > V_α(p, a)**: being able to send a bits is strictly worse than being allowed to disclose a
+       bits.
+     - *Alphabet condition (necessary, checked).* In an exactly optimal design each row's high-weight columns carry
+       total probability q*, and each active column has both high and low rows. So every q_j ≤ min(q*, 1 − q*), and
+       J ≥ ⌈1/min(q*, 1 − q*)⌉. At α = 0.5, p = 0.75, λ = 1 we have q* = 0.0451463, so J ≥ 23: at least 5 feedback
+       bits to reach the unrestricted optimum while disclosing 1 bit.
+     - *Certified bracket for one feedback bit (mine):* **0.09415 ≤ V_{0.5,2}(0.75, 1) ≤ 0.094361**.
+       - *Lower bound.* The Lagrange dual, with every grid cell bounded rigorously up to floating-point rounding: the
+         inner minimum over z is closed-form, concave in u and monotone in q.
+       - *Upper bound.* The best two-message design found, which equals the naive split 2^{−1}·D₂(0.75 ‖ 0.5) =
+         0.0943609 to six digits.
+       - The optimal disclosure multiplier is 0: with one feedback bit the 1-bit disclosure limit does not bind.
+       - So **one feedback bit costs about 79% more than the unrestricted optimum 0.0528192 at the same disclosure**.
+         Within this bracket, the obvious protocol (say which half the item is in) is optimal.
+   - **Finite memory and bounded feedback (ChatGPT, 26 Dec; audited: correct).** Now the tracker keeps only N labels
+     of its item, chosen by any stochastic encoder, and never sees the item again.
+     - **Hard ceiling (checked):** p_max = min(1, N·L/n). Given G, success is (1/n)·Σ_{i,m} P(M = m | I = i)·
+       P(G(i) ∈ A_m) ≤ (1/n)·Σ_m |A_m|. It is attained by N groups of at most L items. **No amount of evidence about
+       G repays lost memory of I.**
+     - **Exact rate with N labels and J = 2^a feedback messages, α < p < min(1, Nα) (checked).**
+       - *Design.* An N × J feedback matrix B, and row types (e, P₁, …, P_J), where e is the encoder law and P_j is a
+         law of membership patterns in {0,1}^N. Every list fraction must satisfy v_j(A_m = 1) ≤ α.
+       - *Rate:* min Σ_j q_j·[H(v_j) − E H(P_j)] subject to disclosure H(q) − E H(u) ≤ λ and success ≥ p, over
+         time-sharing.
+       - *Converse.* Rectangle independence. Each position's membership pattern under a uniform G is uniform on a
+         type class, so the cost is at least log multinomial − Σ H(P_i), within 2^N·log(n + 1). The source's
+         input is then fixed to obtain at most J leaves, and the average over rows of P_i equals the positions'
+         pattern law v.
+       - *Achievability.* Random arrangements with prescribed joint type, by the method of types, plus a union
+         bound.
+
+       I checked each of these steps.
+     - **No feedback (checked):** the rate is min I(M; A) over joint laws of a label M and a pattern A, with
+       P(A_m = 1) ≤ α and P(A_M = 1) ≥ p. This is a rate–distortion problem; Markov M – X – A gives I(X; A) ≥ I(M; A),
+       and deterministic encoders attain it.
+     - **Two labels, exact (checked):** with s = 2·min(α, 1 − α),
+       **R₂(p, α) = s·[1 − h₂(1/2 + (p − α)/s)]**.
+       - *Proof steps checked:* raise both marginals to α; singletons have mass t ≤ s; apply Fano on the singleton
+         event; the perspective is monotone in t; the stated law attains equality.
+       - At α = 0.4, p = 0.6 it gives 0.150978, against the unlimited-memory 0.116993.
+     - **When finite memory costs nothing (checked):** D₂(p ‖ α) is attainable with N labels iff α is the value of a
+       binary zero-sum game with at most N rows.
+       - *Proof steps checked:* data-processing equality forces likelihood ratios that depend only on the label's own
+         membership; summing gives B·v = α·1 and wᵀB = α·1ᵀ.
+       - The admissible α form a finite set of rationals for each N.
+       - *My enumeration* (an LP over every set of supported patterns) reproduces ChatGPT's sets:
+         - N = 2: {1/2};
+         - N = 3: {1/3, 1/2, 2/3};
+         - N = 4: {1/4, 1/3, 2/5, 1/2, 3/5, 2/3, 3/4}.
+       - *Two-label formula against direct minimization* of I(M; A) (200 random starts), at
+         (α, p) = (0.4, 0.6), (0.3, 0.5), (0.5, 0.8), (0.7, 0.9): agreement to 8 digits. At α = 1/2 the two-label rate
+         equals D₂(p ‖ α), as the game criterion predicts.
 4. **Adaptive multistage acquisition.** For zero error, extra rounds cannot lower the bound: Theorem 7's proof covers
    any interaction.
 5. **Independent authority and corrective capability (corollary).** Suppose an independent party must later be able
@@ -724,6 +868,66 @@ Not yet joined to it:
 - Its probabilistic form is rate–distortion with list reconstruction.
 - What is new is the combination of these, and the identification of Φ_Q and κ_Q as the quantities that decide the
   answer.
+
+## 6.7 Task-sufficient compression can be privacy-insufficient (ChatGPT; audited)
+
+Sources: `cai_nonlinear_preservation/NOTE.md` and `cai_stochastic_preservation/NOTE.md`, 26 Dec 2026. Both
+checkers reproduce their recorded results (9 of 9 and 12 of 12 lines).
+
+**Setting.**
+- A finite state X and a required future output Y = f(X).
+- Observers see Z_i = g_i(X). Perfect confidentiality means I(X; M | Z_i) = 0 for every observer i.
+- Memory is a public part M and a private part K, with H(Y | M, K) = 0. Public storage is free; the cost is
+  h = min H(K | M).
+- C labels the connected components of the graph that joins states sharing any observer's value.
+
+**Results checked.**
+1. **Exact cost without compression:** h(X) = H(Y | C), attained by M = C, K = Y.
+   - Privacy for every observer forces P(M | x) to be constant on components, so Y – C – M.
+2. **After a deterministic compression R (with Y a function of R):** h(R) = H(Y | D_R).
+   - D_R labels the components of the bipartite support graph between C and R, the Gács–Körner common part.
+   - The penalty is h(R) − h(X) = E D(P(Y | C) ‖ P(Y | D_R)). It only grows under further deterministic processing.
+3. **When compression is free.** Let T = P(Y | C), the posterior type. Then h(R) = h(X) iff T is determined by R.
+   - The least extra retention above the task-sufficient state is H(R | Y) = H(T | Y), attained by R = (Y, T).
+   - **This holds for stochastic R too**: an optimal private M must reveal T exactly, because the gap is
+     E KL(t(C) ‖ P(Y | M)).
+4. **Unbounded gap (selector).** A and B are uniform d-bit labels, S is a fair bit, Y = A if S = 0 and B otherwise,
+   and the observer sees (A, B).
+   - Full-state cost: 1 − 2^{−d}.
+   - Cost after compressing to Y alone: d.
+   - Preserving the option to reach the full-state cost needs exactly H(T | Y) = d extra bits.
+   - The key step is a basis-averaging chain-rule inequality, which I checked.
+5. **The deterministic formula fails for stochastic compression (counterexample; verified by hand).**
+   - *Setting.* C is a fair bit, P(Y = 1 | C) = 1/4 or 3/4, and R = (Y, B) with P(B = 1 | C, Y) = 1/4, 1/2, 1/2, 3/4.
+   - *Admissible public columns:* (a, b, (5a − b)/4, (a + 3b)/4), with rays (4,0,5,1) and (1,5,0,4) and unique
+     weights 1/5.
+   - *Result:* h(R) = h₂(9/20) = 0.99277, strictly between h(X) = h₂(1/4) = 0.81128 and the support-graph prediction
+     of 1.
+   - *Additivity over independent copies* (checked) makes the absolute gap unbounded.
+6. **Stochastic retention can beat deterministic retention at the same entropy budget.** An erasure channel achieves
+   h ≤ 0.99705 at budget 0.12879 bits, where every deterministic representation below 0.81128 bits has h = 1.
+7. **Selector lower bound for any stochastic R:** b ≥ (d − h) + (2/ln 2)·((2^{d−h} − 1)/2^d)². I checked it:
+   - the identity I(C; M | Y) = I(Y; M) + I(A; B | M) after symmetrizing;
+   - Pinsker on the diagonal event;
+   - log-Rényi for I(Y; M).
+
+**What it adds to the law.**
+- Compression that preserves every task answer (R ⊇ Y) can still destroy the ability to protect others'
+  distinctions efficiently. The quantity that must also be kept is the **posterior type** T: how the task output
+  depends on what the observers already know.
+- This joins §6.6, extension 5 (independent authority) and `WARRANT.md`'s "others' distinctions": what must be
+  preserved depends on who else must remain ignorant or able to correct, not only on what the system must answer.
+
+**Prior art.** Not new as technique:
+- perfect-privacy channel optimization by linear programming (Rassouli and Gündüz, arXiv:1712.08500);
+- the privacy funnel and the information bottleneck;
+- Gács–Körner common information and minimal sufficient statistics.
+
+Specific to these notes: the conditional-observer model, the exact precompression penalty, the endpoint theorem
+for stochastic compression, and the two counterexamples.
+
+**Scope.** These are finite, exact information-theoretic statements, with no acquisition cost and no enforcement.
+For stochastic compression only the endpoint (item 3) is exact; the partial-privacy frontier there is open.
 
 ## 7. Where the law stops
 
