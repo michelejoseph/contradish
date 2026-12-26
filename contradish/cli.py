@@ -3411,6 +3411,8 @@ examples:
     _cli_rewrite.register(sub)
     from contradish import cli_integrate as _cli_integrate
     _cli_integrate.register(sub)
+    from contradish import cli_control_love as _cli_control_love
+    _cli_control_love.register(sub)
     from contradish import cli_rules as _cli_rules
     _cli_rules.register(sub)
     from contradish import cli_exchange as _cli_exchange
@@ -4604,6 +4606,9 @@ examples:
         return
     from contradish import cli_integrate as _cli_integrate
     if _cli_integrate.dispatch(args):
+        return
+    from contradish import cli_control_love as _cli_control_love
+    if _cli_control_love.dispatch(args):
         return
     from contradish import cli_state as _cli_state
     if _cli_state.dispatch(args):
