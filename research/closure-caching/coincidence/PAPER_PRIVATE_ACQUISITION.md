@@ -1,8 +1,9 @@
 # Private Acquisition Through Parity Queries: Exact Leakage Frontiers and Randomness Complexity
 
-Working manuscript, 25 December 2026; second revision of sections 6.4, 8 and 9, with the audit in
-RANDOMNESS_STORAGE_AUDIT.md. Michele Joseph, with results developed jointly with two AI assistants (ChatGPT and
-Claude); attribution is given result by result in section 1.3. Every computational statement is reproducible from the
+Working manuscript, 25 December 2026; revised three times since the first draft, with audits in
+RANDOMNESS_STORAGE_AUDIT.md, ENTROPY_DISCLOSURE_AUDIT.md and ENTROPY_GROUP_AUDIT.md. Theorems are numbered in the order
+in which they were established, not in the order of the sections. Michele Joseph, with results developed jointly with two
+AI assistants (ChatGPT and Claude); attribution is given result by result in section 1.3. Every computational statement is reproducible from the
 scripts in `research/closure-caching/coincidence/` (Appendix A). Status: draft for expert review. No priority
 claim is made until the review in section 9 has been completed by someone outside this project.
 
@@ -18,13 +19,17 @@ N = 2^d points (n = N - 2), we determine the exact least leakage as a function o
 
 Hidden coins strictly help at three of the five nontrivial budgets for N = 8. We then study the randomness this
 requires: the least number of seeds and the least seed entropy. These are exact on an infinite family of budgets
-(log2(N/B - 1) bits at k = N - B - 2) and at k = 1 for the number of seeds, with bounds elsewhere. We also show:
+(log2(N/B - 1) bits at k = N - B - 2) and at k = 1 for the number of seeds, with bounds elsewhere. With b fair coins
+the frontier is missed by a margin of order 4^(-b) whenever k + 2 has an odd factor, and with one fair coin at k = 1 the
+least leakage is exact. We also show:
 - the frontiers depend on the query interface and on what the observer knows, not on the static data alone;
 - cross-block parity acquisition gives no gain against an observer who knows the other blocks;
 - zero leakage against observers who know t other blocks, at the minimal private cost, is possible exactly up to the
   length of an additive MDS code, which gives exact thresholds for t = 1 and t = 2;
 - randomness adds up across blocks against an observer who knows the other blocks, but a single shared seed suffices
-  against one who sees only transcripts.
+  against one who sees only transcripts; in between, against an observer who knows t other inputs, the least
+  randomness is exactly (t + 1) log2(N/B - 1) bits iff a corresponding orthogonal array exists, and the number of
+  equally likely seeds must be divisible by (N/B - 1)^(t+1).
 
 The setting is a worked case of private computation with additional information; the general principles involved are
 established, and our contribution is the specific exact results.
@@ -57,10 +62,13 @@ observer.
    - Every seed has probability at most (N - r)/r, r = k + 2 (Theorem 4). At k = N - B - 2 with B = 2^b,
      1 <= b <= d - 2, the least number of seeds, least min-entropy and least entropy are all log2(N/B - 1), attained
      only by uniform laws (Theorem 5). This includes k = 4 at N = 8 (three seeds) and k = N - 4 (N/2 - 1 seeds).
-   - k = 1 (all N): exactly 6 seeds; entropy between 9/4 and log2 6, with every law whose probabilities are
-     multiples of 1/16 or 1/24 and whose entropy is below log2 6 ruled out by computation.
+   - k = 1 (all N): exactly 6 seeds, and six seeds must be equally likely; seed entropy between 2.48 and
+     log2 6 ≈ 2.585. Every law within total variation 1/32 of six equal seeds has entropy at least log2 6. No law with
+     seven atoms, entropy below log2 6 and denominator at most 160 is feasible in the per-tile model.
    - k = 3 (N = 8): at most 8 seeds; equal seeds must number a multiple of 10 (10 suffice); entropy at most 2.922.
-   - No fixed number of fair coin flips attains the frontier at k = 1, 3, 4.
+   - No fixed number of fair coin flips attains the frontier at k = 1, 3, 4. With b fair coins the excess leakage is
+     of exact order 4^(-b) for every fixed instance in which k + 2 has an odd factor (Theorem 10). With one fair coin
+     at k = 1 the least leakage is exactly 1 - (1 + 3 h2(1/3))/(2(N - 1)) (Theorem 11).
 5. **Interface and observer dependence (section 7).** One instance has two frontiers depending on whether coins are
    visible. Coordinate queries need depth 6 instead of 5. Arbitrary binary queries give zero leakage at k = 0.
 6. **Multiblock (section 8).**
@@ -69,6 +77,11 @@ observer.
    - Randomness composition: against an observer who knows the other blocks' inputs and transcripts, optimal blocks
      need their seed entropies added (Theorem 8). Against an observer who sees every transcript but not the other
      inputs, one shared seed is optimal for every block: whether randomness amortizes depends on the observer.
+     Against an observer who knows t other inputs, the least randomness is exactly (t + 1) log2(N/B - 1) bits iff an
+     index-one orthogonal array OA((N/B - 1)^(t+1), m, N/B - 1, t + 1) exists (Theorem 9). At N = 8 the threshold is
+     m <= 4 for t = 1 and m <= t + 2 for every t >= 2. Equally likely seeds must number a multiple of
+     (N/B - 1)^(t+1) (Theorem 12); so at N = 8 the least numbers of equally likely seeds are 18 for t = 1,
+     5 <= m <= 7, and 54 for t = 2, m = 5.
    - Zero leakage against an observer who knows any t other blocks, at the minimal 4(t + 1) private queries, is
      possible iff an F_2-linear MDS code of length m and dimension t + 1 over F_16 exists. So the thresholds are
      m <= 17 at t = 1 and m <= 18 at t = 2.
@@ -87,6 +100,14 @@ observer.
 | Theorem 4 (likelihood bound), Theorem 5 (the N/B - 1 family), Theorem 8 (randomness composition) | ChatGPT; audited and independently verified by Claude |
 | Observer dependence of amortization (shared seed optimal against the transcript-only observer) | Claude |
 | Storage: orthogonal-array extraction with overlapping supports, m <= 10 at t = 2, entropy bounds near saturation | ChatGPT; audited by Claude |
+| k = 1 entropy bound 19/8 (obstructions for j = 4, 5, merging lemma, polytope certificate) | ChatGPT; audited and reproduced by Claude |
+| Triple-merging lemma and the k = 1 bound 2 + (1/4) log2 3 (superseded) | Claude |
+| k = 1 entropy bounds 2.42769, 39/16 and 49/20 (top-three counting, merging and largest-atom obstructions; triangle-group relaxation; global transcript constraint) | ChatGPT; audited and independently reproduced by Claude |
+| Group relaxation on all tracked atoms, exclusion of (4,4,3,2,2,1)/16, automatic merging lemma, the bound 2.45914 | Claude |
+| Six-seed rigidity, the two forbidden neighbourhoods, the integer-incidence characterization, attained rational minimum of the per-tile polytope, local optimality of six equal seeds, the seven-atom search to denominator 80 | ChatGPT; audited and reproduced by Claude |
+| Robust exclusion lemma decided for all N = 2^d, the denominator bound 576 for seven-atom vertices, the seven-atom search to denominator 160, the bound 2.48 | Claude |
+| Theorem 9 (partial disclosure, orthogonal-array criterion, heavy-seed bounds) | ChatGPT; audited by Claude, who added the t = 2 threshold at N = 8 |
+| Theorems 10, 11 (finite fair coins, one fair coin at k = 1), Theorem 12 (divisibility), the 18- and 54-seed results, ternary thresholds for t >= 2 | ChatGPT; audited and checked by Claude |
 | Cross-block theorem, coin reuse, bit-query computation | Claude |
 | Marginal-observer frontiers, partial-disclosure lower bounds, t = 1 thresholds | ChatGPT; audited by Claude |
 | Additive-MDS characterization, t = 2 parity threshold | Claude |
@@ -242,9 +263,96 @@ The following is ChatGPT's argument; we checked each step.
    (`seeds_verify.py`): 384 executions, 64 transcript-tile cells, every posterior on 3 points, every history covered
    by exactly 2 seed occurrences, leakage 5/7.
 
-**Seed entropy at k = 1.** ChatGPT's bound 9/4 <= H(U) <= log2 6 is correct. We checked the majorization step: the
-top four masses sum to at most 7/8, each mass is at most 1/4, so (1/4, 1/4, 1/4, 1/8, 1/8) majorizes every feasible
-law, and Schur concavity gives H >= 9/4. A per-tile relaxation (section 6.5) rules out further specific laws.
+**Seed entropy at k = 1.** The lower bound has been raised several times. As bounds, steps 1 to 7 are superseded by
+step 8, but their lemmas are used there and are kept for the record.
+1. **9/4 (ChatGPT; checked).** The top four masses sum to at most 7/8 and each is at most 1/4, so (1/4, 1/4, 1/4,
+   1/8, 1/8) majorizes every feasible law.
+2. **19/8 (ChatGPT; audited and reproduced).** Write δ_j for the mass outside the j largest seeds.
+   - *Obstruction for j = 4, 5.* If p_j > δ_j, every triangle holding a top-j seed holds one in each edge group, and
+     some group holds only one, so w <= min(1/3, p_1 + δ_j). If two top-j seeds outweigh that bound, every such
+     triangle holds exactly three top-j occurrences, against jN/2 not being divisible by 3.
+   - *Merging lemma.* Under four stated inequalities the 4th and 5th seeds always share an edge. Merged, they break
+     the top-four bound, which holds in the per-tile relaxation by the same counting.
+   - *Certificate.* Four rational polytopes (with 23, 18, 10 and 10 vertices) have every vertex at least 19/8. We
+     reproduced the vertex counts and the exact integer comparisons independently.
+3. **2 + (1/4) log2 3 ≈ 2.39624 (Claude; superseded).** A triple-merging lemma (seeds 4, 5 and 6 always share an
+   edge under six stated inequalities) excludes the extremal vector of step 2. Its own extremal vector,
+   (1/4, 1/4, 1/4, 1/12, 1/12, 1/12), violates the top-three bound of step 4.
+4. **2.42769 (ChatGPT; audited and reproduced).**
+   - *Top-three counting.* p_1 + p_2 + 2p_3 + p_4 <= 1. Otherwise every triangle holding one of the three largest
+     seeds holds two or three of them in separate groups, and a two-large triangle has seed 4 in its third group.
+     Counting large-seed occurrences at each vertex forces exactly one "side" incidence per vertex, N/2 two-large
+     triangles with distinct centres, and a partition of the other N/2 vertices into triangles: 3 would divide N/2.
+   - *Merging obstruction.* Under six stated inequalities, seeds 4 and 5 always share an edge.
+   - *Largest-atom obstruction.* Five stated inequalities contradict the structure of a triangle holding seed 1.
+   - Certificate: minimum 2.4276943 at (1/4, 1/4, 1/6, 1/6, 1/8, 1/24), reproduced in our own formulation.
+5. **39/16 and 49/20 (ChatGPT; audited and reproduced).**
+   - *Triangle-group relaxation.* For a triangle holding a given seed, assign the other tracked seeds to its three
+     edge groups or to "unused". With A_g the tracked mass of group g and d the untracked mass, A_g <= 1/3 and
+     3A_g - (A_0 + A_1 + A_2) <= d.
+   - *Global transcript constraint.* If a seed of probability p has a pair in a triangle, the third vertex has
+     likelihood 2w there and at least 2p in another transcript, so w + p <= 1/2.
+   - *Top four.* p_1 + p_2 + p_3 + p_4 <= 5/6, a linear consequence of step 4 and p_1, p_2 <= 1/4.
+6. **2.45914 (Claude).**
+   - Applying the group relaxation to each of the six largest seeds, with all six tracked, certifies 2.45281. The
+     relaxation's minimum is then attained at (4, 4, 3, 2, 2, 1)/16, with entropy 11/4 - (3/16) log2 3 ≈ 2.4528195.
+   - That law is infeasible, by an argument that uses the global constraint:
+     1. Every triangle holding seed 1 or seed 2 has w = 1/4.
+     2. No triangle can avoid both, because {3, 2, 2, 1}/16 has no split into three groups of equal weight.
+     3. So every triangle is made of three of the blocks {1}, {2}, {3, 6}, {4, 5}.
+     4. Merging seeds 3 and 6, and seeds 4 and 5, then gives four seeds of weight 1/4, which the divisibility count
+        excludes.
+   - *Automatic merging lemma.* For a partition of the tracked seeds, suppose every triangle type that splits a
+     block violates its linear constraints. Then each block always shares an edge, and the merged law must satisfy
+     p <= 1/4 and the top-four bound.
+   - With all 202 partitions of the six tracked seeds, the certificate reaches 2.45914, in 29 seconds. The
+     relaxation's minimum is then 5/3 + (1/2) log2 3 ≈ 2.4591479, at (1/4, 1/4, 1/6, 1/6, 1/12, 1/12). The remaining
+     gap is log2 6 - 2.45914 ≈ 0.1258 bits.
+   - That law is also infeasible, by a counting argument that uses integrality:
+     1. Every triangle holds seed 1 or seed 2. The only other possible triangle type, ({3}, {4}, {5, 6}) with
+        w = 1/6, leaves some vertex unable to place its remaining seeds.
+     2. Counting the pair occurrences of seeds 1 to 4 over the three remaining triangle types forces N/6 triangles of
+        one type.
+
+     The 0/1 program of 6.5 had also excluded this law. A counting version of the merging lemma, with integrality,
+     is the next step.
+7. **Six-seed rigidity and local optimality (ChatGPT; audited).**
+   - *Rigidity.* Six positive seed weights must be equal. If not, let p > 1/6 be the largest, with multiplicity a.
+     No triangle uses all six seeds (w = 1/3 would break w + p <= 1/2), so every triangle has a singleton group, and
+     a triangle holding a largest seed has w = p. Each a from 1 to 5 is then excluded: by a leftover atom heavier than
+     p (a = 1), by divisibility of largest-seed occurrences by 3 (a = 4, 5, with a merge for a = 4), by the side-
+     incidence count of step 4 (a = 3), and for a = 2 by counting the triangle types with and without smaller-only
+     triangles, which ends at (1/4, 1/4, 1/6, 1/6, 1/12, 1/12) and a medium-small imbalance at one vertex.
+   - *Forbidden neighbourhoods.* If q has masses in (1/D)Z with D even and TV(p, q) < 1/(2D), every triangle holding
+     a tracked seed projects onto a valid triangle pattern of q, because unequal reference sums differ by at least
+     1/D. This excludes total variation below 1/32 around (4,4,3,2,2,1)/16 and below 1/24 around
+     (3,3,2,2,1,1)/12, for every tail.
+   - *Local optimality.* If TV(p, u) <= 1/32, u six equal seeds, then H(p) >= log2 6, with equality only at u. Each
+     tracked triangle has two of the six largest seeds in every group or one in every group; the global constraint
+     bounds the first case, and in the second the co-occurrence graph of the six seeds is connected with diameter at
+     most 3, so their weights differ by at most 3δ, δ the mass beyond the sixth. A chi-square bound and the head-tail
+     decomposition give H(p) - log2 6 >= (δ/ln 2)(ln(1/(6δ)) + 1 - δ - 81δ/(1 - δ)) > 0.
+   - *Finite reduction.* At a fixed N the per-tile polytope of 6.5 has its entropy minimum at a vertex: a rational
+     law with at most 1 + 2·C(N, 3) atoms (113 at N = 8).
+8. **2.48 (Claude).**
+   - *Robust exclusion lemma.* The projection argument works for any six-atom reference q: if q's integer-incidence
+     system, built from its valid patterns only, has no solution with sum b = N, then no feasible law lies within
+     1/(2D) of q. Its solutions are the integer points of a rational cone, so the attainable N form a semigroup
+     whose group is G Z, with G computable exactly; G with an odd factor excludes every N = 2^d at once. This
+     reproduces both neighbourhoods above (G = 6 for each).
+   - With the three exclusions, the certificate reaches 2.4692; its surviving point (4,4,3,3,2,1)/17 has no valid
+     vertex partition, so the lemma excludes a ball of radius 1/68 around it, and the certificate then reaches
+     2.48 (`k1_iterate.py`).
+   - *Seven atoms.* A seven-atom vertex of the polytope is the cofactor vector of a 7 × 7 matrix with entries in
+     {-1, 0, 1} and a first row of ones, so its denominator is at most 576, the largest determinant of a 7 × 7 sign
+     matrix, and each numerator at most 160. An exact search (integer incidence decided by z3) finds no feasible
+     seven-atom law below log2 6 with denominator at most 160; every law rejected by integrality is decided for all
+     N = 2^d at once by the lemma above (G = 6 in each of 7,175 cases). ChatGPT's search to 80 is reproduced with the
+     same candidate counts. A complete seven-atom theorem needs the range 161 to 576.
+   - All the bounds in steps 1 to 8 hold for every N = 2^d. Certificates use exact vertex enumeration and 60-digit
+     logarithms with a guard band, and exact integer comparison inside it (`k1_group_certificate.py`).
+
+These bounds concern the entropy of a complete seed; see 6.4 for coins drawn during a run.
 
 ### 6.3 Equal seeds and fair coins
 
@@ -265,9 +373,16 @@ This is ChatGPT's observation; we checked it.
   Verified exactly: 640 executions, 48 cells, every posterior uniform on 5 points, leakage 3/7. So 10 is the least
   number of equal seeds.
 - **A lower-entropy law at k = 3.** Coupling each direction's per-pair choices optimally gives 8 seeds with
-  probabilities (1/5, 1/5, 1/10 × 6) and H(U) = 2.922 bits. (In terms of the coins drawn during a run, conditioned on
-  the input, the same design uses 2.422 bits; the two measures differ because coins can be drawn adaptively.)
-  Whether 2.922 is least is open.
+  probabilities (1/5, 1/5, 1/10 × 6) and H(U) = 2.922 bits. Whether 2.922 is least is open.
+- **Two entropy measures.** Let U be a complete seed and C(x) the coins actually drawn on input x. Then
+  H(T | X) <= H(C | X) <= H(U).
+  - The design above draws its direction (1.522 bits) and then a 5-set that depends on the input pair, for
+    E_x H(C | X = x) = 2.422 bits. Its least complete-seed entropy is 2.922 bits. Both numbers are correct; they
+    measure different things.
+  - The seed counts and the k = 1 entropy bounds (6.2) concern H(U). Theorem 4 below bounds transcripts, so it also
+    bounds H(C | X).
+  - At k = 1 Theorem 4 gives nothing (r = 3 < N/2), and the least H(C | X) is open (the six-seed design draws
+    log2 6 bits).
 - **k = 3: every seed has probability at most 1/2.** A seed's classes need at least two posterior supports (5 < 8),
   any two 5-sets of an 8-point tile share at least 2 points, and such a point has likelihood at least p from each
   support, so 2p <= 1. Theorem 4 gives only 3/5 here. This yields only H(U) >= 1; it is used in 6.5 to settle cases.
@@ -348,9 +463,11 @@ cut out by the triangle equalities, and H(U) is at least the entropy of that law
 - P has vertices with an atom of 1/4, for example the law (1/4, 1/4, 1/12 × 6), checked exactly, with entropy 2.792
   (above log2 6). Whether any algorithm realizes such a law is unknown.
 
-So the gap 9/4 <= H(U) <= log2 6 at k = 1 is not closed. What is now known: any law below log2 6 must use
-probabilities outside (1/16)Z and (1/24)Z. We conjecture that log2 6 is the answer. Closing the gap needs either a
-bound on the top-t masses of P for t = 5, 6 or an argument that uses more than one tile.
+So this polytope alone cannot close the k = 1 gap (now 2.48 <= H(U) <= log2 6, section 6.2), although its entropy
+minimum over the polytope is attained at a rational vertex with at most 113 atoms at N = 8 (6.2, step 7). What the 0/1
+program adds: any law below log2 6 must use probabilities outside (1/16)Z and (1/24)Z. It had already proved
+infeasible the extremal vectors of steps 3 and 6 of section 6.2, (6, 6, 6, 2, 2, 2)/24 and (4, 4, 3, 2, 2, 1)/16, before
+any lemma did. We conjecture that log2 6 is the answer.
 
 **k = 4.** Every law with probabilities in (1/8)Z or (1/12)Z and entropy below log2 3 (27 laws) is infeasible. This
 agrees with Theorem 4, which settles the case for all laws.
@@ -363,6 +480,41 @@ denominator with at most 7 atoms), we ran 15 before stopping for time:
 - the other 23 (three with a seed of 1/2, twenty with every seed at most 4/10) were not run.
 
 So the questions of 6.4 at k = 3 (fewer than 8 seeds, entropy below 2.922) stay open.
+
+### 6.6 Finitely many fair coins (ChatGPT; audited)
+
+Write r = k + 2. A protocol driven by M equally likely seeds has integer likelihood counts c_i (out of M) on each
+posterior support, padded to length r.
+
+**Theorem 10 (finite fair coins).**
+1. The excess leakage over the frontier is
+   Δ = (1/(NM(N - 1))) Σ_τ Σ_{i<j} (c_i + c_j)(1 - h2(c_i/(c_i + c_j))),
+   and Δ >= d(r - d)/(4 ln 2 · N(N - 1) M^2), where d = NM mod r. This holds on every tile, for every zero-error
+   protocol with these seeds.
+2. Rounding an exact L-seed protocol to M seeds gives Δ <= (r - 1)η^2/((N - 1)(1 - η) ln 2), η = L/M.
+3. So with M = 2^b and r having an odd factor, the least leakage with b fair coins exceeds the frontier by
+   Θ(4^(-b)) for each fixed instance (constants not sharp).
+
+*Proof.*
+- (1) The identity Σ_{i<j}(c_i + c_j) = (r - 1)C_τ turns the leakage gap into the displayed sum. Pinsker's
+  inequality bounds each term below by (c_i - c_j)^2/(2 ln 2 (c_i + c_j)), and c_i + c_j <= 2M.
+- (1, continued) An integer vector of length r and total C has Σ_{i<j}(c_i - c_j)^2 >= j(r - j), where j = C mod r.
+  Since j(r - j) is subadditive modulo r, the bound passes to the tile total NM.
+- (2) The χ² bound on divergence, with every likelihood perturbed by a factor in [1 - η, 1 + η]. ∎
+
+Checked exactly at N = 8, k = 4 for M = 3..64 and M = 2^2..2^12 (`finite_randomness_check.py`): the formula matches
+the direct leakage, both bounds hold, and the excess vanishes iff 3 divides M.
+
+**Theorem 11 (one fair coin at k = 1).** Every k = 1 protocol with at most two seeds has leakage at least
+1 - F*/(N - 1), where F* = (1 + 3 h2(1/3))/2 ≈ 1.877444, and this is attained.
+
+*Proof.*
+- A three-point posterior needs two seeds contributing distinct leaf pairs. These meet in one point, giving
+  (1/2, p/2, (1 - p)/2).
+- F is concave and symmetric in p, so it is largest at p = 1/2.
+- Attainment: P = span(1, 2), the two directions v = 2 and v = 3, and the smallest remaining point as the third
+  vertex. Verified exactly at N = 8: every posterior is (1/2, 1/4, 1/4), and the leakage is 0.7317937 (the frontier
+  is 5/7 ≈ 0.7143). ∎
 
 ## 7. Interface and observer dependence (negative results)
 
@@ -430,6 +582,64 @@ every transcript but not the other inputs, and Theorem 8's additivity is a prope
 Precedent: Kushilevitz, Ostrovsky and Rosén studied re-using random bits across repeated private XOR computations,
 and a lower bound linear in the number of instances is attributed to them (section 9).
 
+**Theorem 9 (randomness under partial disclosure; ChatGPT, audited).** Use the family of Theorem 5 on m blocks with block-separable
+protocols and a shared tape U, and let q = N/B - 1 and s = t + 1 <= m. The observer of block i sees every block's
+public transcript and tile label and knows any t other inputs. Require optimal leakage for every block and every
+choice of known inputs. Then:
+1. every seed has probability at most q^(-s), so H(U) >= s log2 q;
+2. H(U) = s log2 q is attainable iff an index-one OA(q^s, m, q, s) exists;
+3. above saturation, if B_0 bounds the size of a q-ary code of length m whose words pairwise agree in fewer than s
+   places, the seed law is majorized by B_0 atoms of q^(-s), atoms of c = q/((q + 1) q^s), and a remainder below c.
+
+*Proof.*
+- (1) Given X_{J\i} and the other transcripts, the tape is still independent of X_i, so each conditional protocol is
+  optimal and Theorem 4 bounds its transcript atoms by 1/q. The chain rule over any s-set J gives
+  P(T_J = a | X_J) <= q^(-s).
+- (2) At equality there are q^s equal seeds and each T_i takes q equal values. For a fixed input, the seeds' words
+  never agree on s coordinates, so they form the array. Conversely, map array symbols to the q local seeds:
+  unknown blocks' transcripts are independent of the tape, and known inputs reveal only their seeds, which strength s
+  leaves uninformative about the rest.
+- (3) A heavy seed's transcript value has probability at least q^(s-1) p > 1/(q + 1), so at most q values per
+  coordinate carry heavy seeds, and heavy seeds form such a code. ∎
+
+At N = 8 (q = 3):
+- **t = 0:** one shared ternary seed, log2 3 bits for any m.
+- **t = 1:** 2 log2 3 bits iff m <= 4 (Rao; the array (a, b, a+b, a+2b)). For 5 <= m <= 13, 3 log2 3 bits suffice
+  (13 projective functionals on F_3^3), and Plotkin gives H(U) >= 3.3083 bits for every m >= 5.
+- **t >= 2:** (t + 1) log2 3 bits iff m <= t + 2. The array is s = t + 1 free coordinates and their sum. The bound is
+  Bush's, since the alphabet size 3 does not exceed the strength s; ChatGPT gave a second route through the Delsarte
+  bound A_3(5, 3) <= 18. Exhaustive search also finds no OA(27, 5, 3, 3).
+- **Above saturation, s >= 3, m >= s + 2:** H(U) >= s log2 3 + (1/3) log2(4/3) (ChatGPT). Heavy seeds number at most
+  18 · 3^(s-3), so a majorization argument applies.
+
+`partial_disclosure_check.py` computes block 1's leakage exactly by brute force for these constructions (m = 3 and 4,
+t = 0, 1, 2); every posterior is uniform on 6 points. Negative controls (a shared seed with t = 1; a strength-2
+array with t = 2) fail as they should. Orthogonal arrays and the Rao, Bush and Plotkin bounds are classical. What is
+specific here is their necessity in every optimal block-separable protocol. The theorem does not cover mixed-block
+queries or approximate leakage.
+
+**Theorem 12 (seed-count divisibility; ChatGPT, audited).** In the setting of Theorem 9, with R the optimal support
+size and D = R/gcd(R, N), a tape of M equally likely seeds that attains the optimum for every block and every choice
+of t known inputs has D^(t+1) dividing M. For the family of Theorem 5, D = N/B - 1.
+
+*Proof.*
+1. For s = 1: every local posterior is uniform on R points, and counting the input-seed pairs of a tile gives
+   NM = R Σ_a n_a.
+2. Inductive step: condition on one block's input and transcript. This leaves the tape uniform on n_a seeds and
+   independent of the other inputs, and the other blocks must be optimal against t - 1 further known inputs.
+3. So D^t divides each n_a, hence NM/R, and N/gcd(N, R) is coprime to D. ∎
+
+Consequences at N = 8 (`finite_randomness_check.py`):
+- *t = 1, 5 <= m <= 7.* Nine seeds are impossible and M must be a multiple of 9. The three-level columns of the
+  classical L18 array form an OA(18, 7, 3, 2), whose 18 seeds give leakage exactly 2/7 for every block against every
+  single known input.
+- *t = 2, m = 5.* M must be a multiple of 27, and 27 is impossible. An OA(54, 5, 3, 3), found by integer programming,
+  gives 2/7 in all 30 cases.
+- These are the least numbers of equally likely seeds. Whether non-uniform tapes do better in Shannon entropy is
+  open.
+- A robust form (ChatGPT): if D^(t+1) does not divide M, the mean excess leakage is at least
+  (R - 1)/(4 ln 2 · s N^s (N - 1) M^2).
+
 ### 8.1 The storage analogue (ChatGPT; audited)
 
 In the companion storage problem (public memory M, private label K, each block's posterior support feasible for the
@@ -465,25 +675,29 @@ the extraction from arbitrary representations and the entropy bounds near satura
 | Classification of small MDS codes (Kokkala and Östergård 2016) | Exhaustive classifications over small alphabets | Does not reach F_16, so it does not settle section 8 at t >= 3 |
 | Randomness complexity of private computation (Kushilevitz and Rosén 1994; Kushilevitz and Mansour 1996; Kushilevitz, Ostrovsky and Rosén 1998/2003; Blundo, De Santis, Persiano and Vaccaro 1999; Kushilevitz, Ostrovsky, Prouff, Rosén, Thillard and Vergnaud 2019; Goyal, Ishai and Song 2022; Couteau and Rosén; Dittmer and Ostrovsky, ICALP 2026) | Random bits needed by perfect multiparty private protocols; trade-offs with rounds; amortization over repeated computations; exact small counts (2 bits with helper parties for any circuit; 5 bits for n-party AND) | The question of section 6 is theirs. Our setting differs (one agent, a public and a private channel, a partial-leakage optimum), and the exact counts are ours. Theorem 8 is a direct-sum statement of the kind they study for XOR; the observer dependence of amortization (section 8) is specific to our observers |
 | Plotkin's bound; orthogonal arrays from ovoids (Bose 1947) | Code-size bounds; strength-3 arrays from elliptic quadrics | Used as stated in section 8.1 |
+| Delsarte's linear-programming bound (1973); the L18 array and small strength-3 arrays (Hedayat, Sloane and Stufken 1999; Brouwer, Cohen and Nguyen 2006); Pinsker's inequality | Code bounds; existence tables for small orthogonal arrays; divergence bounds | Used as stated in sections 6.6 and 8; the reductions to them are ours |
 
-Searches so far (OpenAlex, arXiv and the web, December 2026) found none of Theorems 1-8 or the seed
+Searches so far (OpenAlex, arXiv and the web, December 2026) found none of Theorems 1-12 or the seed
 counts of section 6 stated for this setting (Theorem 4 is a standard min-entropy argument; only its use here is
-ours). The questions themselves are established: least leakage is the private-computation question with additional information, and least randomness is the randomness-complexity question
-of private computation (row above). A search for exact randomness counts in single-agent parity protocols found
+ours). The questions themselves are established: least leakage is the private-computation question with additional
+information, and least randomness is the randomness-complexity question of private computation (row above). A search for exact randomness counts in single-agent parity protocols found
 nothing, but that literature is large and was only sampled. These searches were made by the authors' assistants;
 an expert in private computation and in coding theory should repeat them before submission.
 
 ## 10. Open problems
 
-1. The least seed entropy at k = 1 (between 9/4 and log2 6; section 6.5 rules out every law with probabilities in
-   (1/16)Z or (1/24)Z below log2 6) and at k = 3 (at most 2.922). Conjecture: log2 6 at k = 1.
+1. The least seed entropy at k = 1 (between 2.48 and log2 6; six atoms must be equal, and a law near six equal
+   seeds cannot do better; the seven-atom case is open for denominators 161 to 576) and at k = 3 (at most 2.922). Conjecture: log2 6 at k = 1. Also the least entropy of drawn coins, H(C | X), at k = 1 and k = 3.
 2. Least seed support at k = 3 (at most 8).
 3. Whether Theorem 4 is attained at budgets with r > N/2 outside the family of Theorem 5; randomness composition
    with cross-block adaptive queries (Theorem 8 assumes block-separable protocols).
 4. Deterministic attainment of Theorem 1 for N > 8.
 5. The marginal (no disclosure) observer in cross-block acquisition; the least private storage entropy beyond
-   saturation (between 9.0016 and 12 bits for 11 <= m <= 65 at t = 2, section 8.1).
+   saturation (between 9.0016 and 12 bits for 11 <= m <= 65 at t = 2, section 8.1); the least tape entropy beyond
+   saturation in Theorem 9 (at N = 8, t = 1: between 3.3083 and 4.7549 bits for 5 <= m <= 13).
 6. Interfaces between parity queries and arbitrary queries (coordinate queries, subspace membership).
+7. Sharp constants in Theorem 10 (the k = 1 and k = 3 rounding experiments use larger designs than the six- and
+   ten-seed ones); the least leakage with exactly b fair coins for small b > 1.
 
 ## Appendix A. Reproducibility
 
@@ -502,6 +716,13 @@ All scripts are in `research/closure-caching/coincidence/`; outputs in `results/
 | Coin reuse; coordinate queries | `randomness_reuse_interface.py` | `results/randomized/randomness_reuse_interface.json` |
 | Theorem 5 family (N = 8 to 64) | `verify_B_family.py` | `results/seeds/verify_B_family.json` |
 | Shared seed against three observers | `amortization_check.py` | `results/seeds/amortization_check.json` |
+| k = 1 entropy: ChatGPT's four polytopes reproduced; triple-merging system | `k1_entropy_certificate.py` | `results/seeds/k1_entropy_certificate.json` |
+| Theorem 9: structure, arrays, nonexistence, exact leakage, heavy-seed bounds | `partial_disclosure_check.py` | `results/seeds/partial_disclosure_check.json` |
+| k = 1 entropy: branch-and-bound certificates (lemmas, group relaxation, global constraint, automatic merging) | `k1_group_certificate.py` | `results/seeds/k1_group_certificate_*.json` |
+| k = 1: integer-incidence feasibility, six-atom check to 120, seven-atom search to 160 | `seven_atom_search.py` | `results/seeds/seven_atom_search.json` |
+| k = 1: local theorem checks (diameter lemma, constants) | `local_theorem_checks.py` | `results/seeds/local_theorem_checks.json` |
+| k = 1: robust exclusion balls; certificate with balls (2.48) | `robust_balls.py`, `k1_iterate.py`, `k1_group_certificate.py` (flags tv, balls) | `results/seeds/robust_balls.json`, `results/seeds/k1_iterate_*.json` |
+| Theorems 10-12: fair-coin bounds, one-coin construction, L18 and OA(54,5,3,3), Krawtchouk certificate | `finite_randomness_check.py` | `results/seeds/finite_randomness_check.json` |
 | Storage extraction, supports, entropy bounds, ovoid and hyperoval codes | `storage_oa_audit.py` | `results/storage/storage_oa_audit.json` |
 | Multiblock frontiers, t = 1 thresholds, incidence ranks | `multiblock_audit.py` | `results/multiblock/multiblock_audit.json` |
 | Hyperoval codes (t = 2) | `hyperoval_check.py` | `results/multiblock/hyperoval_check.json` |
@@ -513,15 +734,18 @@ All scripts are in `research/closure-caching/coincidence/`; outputs in `results/
 - Besselman, T., Göös, M., Guo, S., Maystre, G., Yuan, W. Direct sums for parity decision trees. CCC 2025. doi:10.4230/LIPIcs.CCC.2025.16
 - Blundo, C., De Santis, A., Persiano, G., Vaccaro, U. Randomness complexity of private computation. Comput. Complex. 8 (1999) 145-168. doi:10.1007/s000370050025
 - Bose, R. C. Mathematical theory of the symmetrical factorial design. Sankhyā 8 (1947) 107-166.
+- Brouwer, A. E., Cohen, A. M., Nguyen, M. V. M. Orthogonal arrays of strength 3 and small run sizes. J. Statist. Plann. Inference 136 (2006) 3268-3280. (ChatGPT's draft named the third author as van Dam; corrected.)
 - Bush, K. A. Orthogonal arrays of index unity. Ann. Math. Statist. 23 (1952) 426-434. doi:10.1214/aoms/1177729387
 - Canetti, R., Karchmer, A. Covert learning: how to learn with an untrusted intermediary. TCC 2021; IACR ePrint 2021/764.
 - Couteau, G., Rosén, A. Random sources in private computation. IACR ePrint 2023/074.
+- Delsarte, P. An algebraic approach to the association schemes of coding theory. Philips Res. Rep. Suppl. 10 (1973).
 - Dittmer, S., Ostrovsky, R. On randomness complexity of 1-private protocols. ICALP 2026, LIPIcs 374, 79:1-79:23. doi:10.4230/LIPIcs.ICALP.2026.79
 - Feigenbaum, J., Jaggard, A. D., Schapira, M. Approximate privacy: foundations and quantification. ACM Trans. Algorithms 10 (2014). doi:10.1145/2601067
 - Gargano, L., Körner, J., Vaccaro, U. Capacities: from information theory to extremal set theory. J. Combin. Theory Ser. A 68 (1994) 296-316. doi:10.1016/0097-3165(94)90108-2
 - Gavinsky, D. Unambiguous parity-query complexity. arXiv:2401.11274 (2024).
 - Goyal, V., Ishai, Y., Song, Y. Tight bounds on the randomness complexity of secure multiparty computation. CRYPTO 2022.
 - Haupt, A., Hitzig, Z. Contextually private mechanisms. arXiv:2112.10812.
+- Hedayat, A. S., Sloane, N. J. A., Stufken, J. Orthogonal Arrays: Theory and Applications. Springer, 1999.
 - Jakoby, A., Liśkiewicz, M. Revealing additional information in two-party computations. ASIACRYPT 2005. doi:10.1007/11593447_7
 - Kokkala, J. I., Östergård, P. R. J. Further results on the classification of MDS codes. Adv. Math. Commun. 10 (2016) 489-498. doi:10.3934/amc.2016020
 - Kushilevitz, E., Mansour, Y. Randomness in private computations. PODC 1996, 181-190.

@@ -1,0 +1,18 @@
+[
+ {
+  "q": [
+   4,
+   4,
+   3,
+   3,
+   2,
+   1
+  ],
+  "D": 34,
+  "radius": "1/68",
+  "patterns": 3,
+  "vertex_types": 0,
+  "all_powers_of_two_excluded": true,
+  "why": "no pattern or vertex type"
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "nodes": 23,
+ "certified_leaves": 15,
+ "empty_leaves": 0,
+ "vertices_checked": 707,
+ "branchings": {
+  "J5": 6,
+  "LARGEST": 1
+ },
+ "survivors": [
+  {
+   "point": [
+    "1/4",
+    "1/4",
+    "1/6",
+    "1/6",
+    "1/8",
+    "1/24",
+    "0"
+   ],
+   "region": 0,
+   "objective": "2.4276942711037669"
+  }
+ ],
+ "seconds": 0.5,
+ "certified": false,
+ "min_objective_among_leaf_vertices": "2.2924812503605780",
+ "argmin_leaf_vertex": [
+  "1/4",
+  "1/4",
+  "1/6",
+  "1/6",
+  "1/6",
+  "0",
+  "0"
+ ],
+ "argmin_region": 0,
+ "target": "24277/10000",
+ "flags": [
+  "nogroup"
+ ]
+}
