@@ -1,0 +1,402 @@
+{
+ "n_labelled": 136080,
+ "orbits": 12,
+ "results": [
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     0
+    ]
+   ],
+   "lp_max": 0.12500000000000017,
+   "exact": {
+    "primal_value": "1/8",
+    "primal_ok": false,
+    "dual_bound": "1/8",
+    "dual_ok": true,
+    "support": 77
+   },
+   "seconds": 3.4
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     1
+    ]
+   ],
+   "lp_max": 0.16666666666666669,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 63
+   },
+   "seconds": 3.4
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     2
+    ]
+   ],
+   "lp_max": 0.16666666666666735,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 48
+   },
+   "seconds": 3.5
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     3
+    ]
+   ],
+   "lp_max": 0.16666666666666663,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 69
+   },
+   "seconds": 2.7
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     4
+    ]
+   ],
+   "lp_max": 0.16666666666666674,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 73
+   },
+   "seconds": 3.0
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     1
+    ],
+    [
+     6,
+     7,
+     1
+    ]
+   ],
+   "lp_max": 0.16666666666666669,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 69
+   },
+   "seconds": 3.0
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     1
+    ],
+    [
+     6,
+     7,
+     3
+    ]
+   ],
+   "lp_max": 0.25,
+   "exact": {
+    "primal_value": "1/4",
+    "primal_ok": true,
+    "dual_bound": "1/4",
+    "dual_ok": true,
+    "support": 10
+   },
+   "seconds": 3.1
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     1
+    ],
+    [
+     6,
+     7,
+     4
+    ]
+   ],
+   "lp_max": 0.25000000000000006,
+   "exact": {
+    "primal_value": "1/4",
+    "primal_ok": true,
+    "dual_bound": "1/4",
+    "dual_ok": true,
+    "support": 10
+   },
+   "seconds": 3.2
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     0
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     6,
+     7,
+     4
+    ]
+   ],
+   "lp_max": 0.25,
+   "exact": {
+    "primal_value": "1/4",
+    "primal_ok": true,
+    "dual_bound": "1/4",
+    "dual_ok": true,
+    "support": 11
+   },
+   "seconds": 3.4
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     0
+    ]
+   ],
+   "lp_max": 0.16666666666666663,
+   "exact": {
+    "primal_value": "1/6",
+    "primal_ok": false,
+    "dual_bound": "1/6",
+    "dual_ok": true,
+    "support": 69
+   },
+   "seconds": 3.2
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     4,
+     5,
+     0
+    ],
+    [
+     6,
+     7,
+     1
+    ]
+   ],
+   "lp_max": 0.24999999999999994,
+   "exact": {
+    "primal_value": "1/4",
+    "primal_ok": true,
+    "dual_bound": "1/4",
+    "dual_ok": true,
+    "support": 10
+   },
+   "seconds": 3.8
+  },
+  {
+   "rep": [
+    [
+     0,
+     1,
+     2
+    ],
+    [
+     2,
+     3,
+     4
+    ],
+    [
+     4,
+     5,
+     6
+    ],
+    [
+     6,
+     7,
+     0
+    ]
+   ],
+   "lp_max": 0.24999999999999972,
+   "exact": {
+    "primal_value": "1/4",
+    "primal_ok": true,
+    "dual_bound": "1/4",
+    "dual_ok": true,
+    "support": 8
+   },
+   "seconds": 3.4
+  }
+ ]
+}

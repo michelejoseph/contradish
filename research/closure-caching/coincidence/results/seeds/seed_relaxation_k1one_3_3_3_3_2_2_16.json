@@ -1,0 +1,27 @@
+{
+ "k1": [
+  {
+   "p": [
+    "3/16",
+    "3/16",
+    "3/16",
+    "3/16",
+    "2/16",
+    "2/16"
+   ],
+   "H": 2.561278124459133,
+   "status": "infeasible",
+   "seconds": 478.8,
+   "time_limit": 3600.0
+  }
+ ],
+ "k4": [],
+ "k3": [],
+ "sanity": {
+  "k1_one_seed": "infeasible",
+  "k4_one_seed": "infeasible",
+  "k1_six_equal": "feasible",
+  "k4_three_equal": "feasible"
+ },
+ "cap": false
+}

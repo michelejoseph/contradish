@@ -1,0 +1,56 @@
+{
+ "translates_meet_C_once": true,
+ "n_kernels": 105,
+ "kernel_dims_3": true,
+ "count_in_D": [
+  15
+ ],
+ "count_not_in_D": [
+  9
+ ],
+ "n_8cliques": 64,
+ "cliques_are_translates": true,
+ "translates_feasible": true,
+ "no_feasible_9_extension": true,
+ "feasible_sets_containing_0_by_size": {
+  "1": 1,
+  "2": 63,
+  "3": 1953,
+  "4": 39711,
+  "5": 280,
+  "6": 168,
+  "7": 56,
+  "8": 8
+ },
+ "enum_seconds": 3.5,
+ "eight_sets_containing_0_are_translates": true,
+ "plotkin_bound_len10_d9": "36",
+ "entropy_bounds": {
+  "2": {
+   "L": 64,
+   "B": 36,
+   "c": "127/8192",
+   "delta": "7/2048",
+   "sum_is_one": true,
+   "delta_le_c": true,
+   "H_lower": "6.01240616650641",
+   "gap_above_3r": "0.0124061665"
+  },
+  "3": {
+   "L": 512,
+   "B": 288,
+   "c": "1023/524288",
+   "delta": "7/16384",
+   "sum_is_one": true,
+   "delta_le_c": true,
+   "H_lower": "9.00155288379756",
+   "gap_above_3r": "0.0015528837"
+  }
+ },
+ "Q_anisotropic": true,
+ "ovoid_columns": 65,
+ "ovoid_triples": 43680,
+ "ovoid_all_triples_independent": true,
+ "hyperoval_triples": 120,
+ "hyperoval_all_triples_independent": true
+}
