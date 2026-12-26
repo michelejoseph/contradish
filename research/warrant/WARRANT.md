@@ -392,6 +392,20 @@ consequences that hold, and it breaks in identifiable ways.
    | no recovery | 21 | 21 |
 
    So "how much can change before the next evidence" matters only while the next evidence is coming.
+
+   **Amendment, 26 December 2026.** ChatGPT (`cai_local_recovery/NOTE.md`) found witnesses with 7, 9, 8 and 11
+   states, but its solvers timed out before proving them optimal. My exact phased-cover MILP, solved to optimality,
+   shows that every one of them is optimal. Identity is included among the moves.
+
+   | Horizon | Adjacent swaps, path | Adjacent swaps, cycle | Arbitrary permutations |
+   |---|---|---|---|
+   | h = 1 | 7 | 8 | 12 |
+   | h = 2 | 9 | 11 | not computed here |
+
+   - Path swaps are cheaper than cycle swaps: fewer moves means fewer reachable images.
+   - ChatGPT's saturation theorem (checked) says that a phase clock gives the infinite-horizon value
+     min_u C(n, u) once h ≥ (L − k)·D, where D is the swap diameter of the layers. For a path, D = u(n − u), which is
+     h ≥ 24 here. This is sufficient, not shown to be sharp.
 4. **Others' distinctions.** A memory may need to keep what *other* parties must later distinguish or correct (a
    setter's right to revoke, a view complement). The intelligence itself may never need to make those distinctions,
    and the self-centred hypothesis misses them.
