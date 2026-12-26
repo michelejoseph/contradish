@@ -418,6 +418,33 @@ consequences that hold, and it breaks in identifiable ways.
      - *Sufficiency.* Contiguous intervals attain the bound.
      - *Checked:* the proof line by line, and my brute force over 288 cases (n ≤ 8, k ≤ 2, h ≤ 2, both graphs)
        with no mismatch.
+   - **Any graph: a transversal law (ChatGPT; audited: correct).** Unobserved edge swaps and identity on a graph H run
+     for h updates. With d = n − L, the least memory is the least N for which some d-sets D₁…D_N satisfy
+     **τ({H_h(D₁), …, H_h(D_N)}) > k**, where τ is the hitting-set number.
+     - *Why.* The reachable positions of a query S are exactly H_h(S). The label with annotation V ∖ D serves S iff
+       S ∩ H_h(D) = ∅. A k-set hitting every expanded set is a query nobody serves.
+     - *For directed or non-invertible moves,* use the set of positions that can reach D.
+     - *My check:* the transversal law against literal swap simulation plus exact cover agrees in 1,260 cases on 60
+       random graphs (n ≤ 6, k ≤ 2, h ≤ 2), with no mismatch.
+     - *Other checks:* the Petersen diameter fact. The hypercube formula, exhaustively at m = 4 and at m = 5 with
+       d = 1, and by Harper balls at m = 5, 6.
+   - **Critical memory is a packing problem (checked).** At N = k + 1 the condition is τ = N, which holds iff the
+     expanded sets are disjoint, that is, **pairwise distance between the D_i > 2h**. This recovers the path and cycle
+     formulas above.
+   - **Volume is not enough; expansion caps the horizon (checked).**
+     - N·min_{|D|=d}|H_h(D)| ≤ n is necessary but not sufficient.
+     - *Counterexample:* the Petersen graph, with N = 2, d = 1, h = 1. Balls have 4 vertices and 8 ≤ 10, but the
+       diameter is 2, so any two balls meet.
+     - For N = 2 the exact condition is I_{2h}(d) ≤ n − d.
+     - With vertex expansion (1 + ε) on sets of size at most n/2, (1 + ε)^h·d ≤ n/N. So expanders allow only an O(1)
+       horizon at fixed d/n.
+     - At d = 1, h = 1 the question is the 2-packing problem, which is NP-complete (classical).
+   - **Hypercube horizon (checked; Harper's theorem is classical).** Take N = 2, k = 1 and d the volume of a Hamming
+     ball of radius r. Then h_max = ⌊(m − 2r − 1)/2⌋, attained by opposite balls. For d/n → 1 − α this gives
+     h_max ~ (Φ⁻¹(α)/2)·√(log₂ n), with coefficient 0.337245 at α = 0.75.
+     - **So the same memory and precision allow a Θ(n) horizon on paths and cycles, Θ(√log n) on hypercubes and O(1) on
+       expanders. How long a memory survives unobserved local change is set by the isoperimetry of the change
+       graph.**
    - **Locality does not move the interior threshold (ChatGPT; checked).** If L/n → α > α*(N, k) (`LAW.md` §6.6,
      the quorum-load threshold) and h = o(n), then N labels still suffice under unobserved local swaps.
      - Lay out each membership pattern as one contiguous interval. Neighbourhoods then add at most 2h·2^N = o(n)

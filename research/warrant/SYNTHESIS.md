@@ -1,5 +1,8 @@
 # What must be preserved: one framework for memory, change, evidence and relevance
 
+> The distinctions underneath every result here, and the conflation behind every refuted law, are collected in
+> `DISTINCTIONS.md`.
+
 contradish research note, 26 December 2026. Open. This note integrates `WARRANT.md` and `LAW.md`, which hold the
 proofs, the audits and the checks. Nothing here is proved for the first time; every result cites its section there.
 
@@ -31,12 +34,18 @@ trade?**
 
 Every result below rests on one structural fact, used in every converse in §6.6 of `LAW.md`.
 
-> **At every point of any interaction, what the evidence source believes about relevance and what the system
-> believes about change are independent posteriors, π over S and ν over G.**
+> **When relevance and change are independent to begin with, at every point of any interaction what the evidence
+> source believes about relevance and what the system believes about change are independent posteriors, π over S
+> and ν over G.**
 
-This is the rectangle property of communication protocols (classical). From it, three things follow:
+This is the rectangle property of communication protocols (classical).
+- For an arbitrary joint prior μ₀ the posterior is instead μ_t(s, g) ∝ μ₀(s, g)·a_t(s)·b_t(g). It is
+  rectangle-shaped but not a product (`LAW.md` §6.6, item 13).
 
-1. **Every cost is a divergence on one side.**
+From the independent case, three things follow:
+
+1. **Every information cost is a divergence on one side.** These are directional information costs, not every
+   physical or computational resource. Worst-case bits and computation are separate (section 5).
    - Disclosure = E D(π ‖ prior on S).
    - Evidence = E D(ν ‖ prior on G).
    - Retained memory is a coarsening of the relevance side that can never be refined later.
@@ -62,7 +71,11 @@ M_G(A; B) = the largest set of transformations that one answer per label in A ca
 
   **V(λ) = min E log₂(|G| / M_G(A; B))  subject to  M ∈ A,  I(S; A) ≤ λ.**
 
-**Every earlier result is a special case of these two:**
+**How the results line up.**
+- The first rows are special cases of the two forms above.
+- The dynamic results are proved separately in the same framework and are not consequences of the static group
+  theorems: memory under change without evidence, partial observation, and local recovery.
+- So are the confidentiality results (§6.7).
 
 | Special case | Exact answer | Where |
 |---|---|---|
@@ -85,14 +98,16 @@ The resources trade against each other, and **the exchange rates are set by geom
 
 - **Disclosure buys evidence**, at a rate set by the geometry of what might matter.
   - For a full k-set family the rate is 2^{−λ/k}. With anchors the exponent is 1/d, not 1/k.
-  - For general families the exact rate is F_Q, a rate–distortion function, so a clique plus a matching can make
+  - For general families the exact lower bound is c·F_Q, with F_Q a rate–distortion function. It is attained only
+    under the stated conditions (diverging, o(n) groups). A clique plus a matching can make
     the simple profile bound wrong by an unbounded factor.
 - **Tolerance buys evidence**, at a rate set by how errors may concentrate.
   - With zero error, disclosure halves the evidence per bit (exponent 1).
   - With item-level error p, the exponent is 1/f, f = (p − α)/(1 − α). Error makes disclosure exponentially more
     valuable.
-  - The optimal disclosure always uses exactly two relevance classes.
-- **Memory cannot be bought back with evidence.**
+  - In the single-item permutation problem (interior case) the optimal disclosure uses exactly two relevance classes.
+    That is a theorem there, not a claim about AI systems in general.
+- **Memory cannot be bought back with evidence, when change is independent of what matters.**
   - Success is capped at |∪ C(B_m, k)|/C(n, k), or NL/n for one item, whatever the source sends.
   - Zero error with N labels needs α above a quorum load (k = 2: Naor and Wool), and N ≥ k + 1.
   - At the critical boundary a memory that forgot *which* item mattered must recover a whole block: n·log₂ N instead
@@ -111,7 +126,11 @@ The resources trade against each other, and **the exchange rates are set by geom
   statistic.
 - **Locality and horizon.**
   - Local change is free in the interior of the memory threshold and costly on its boundary.
-  - With N = k + 1 labels, unobserved local swaps fit exactly when N(n − L) + 2N·h ≤ n.
+  - With N = k + 1 labels, unobserved local swaps fit exactly when N(n − L) + 2N·h ≤ n (cycle).
+  - On any graph, the least memory is a hitting-set condition on expanded missing sets. At critical memory it is a
+    packing of regions more than 2h apart (`WARRANT.md`).
+  - The horizon a memory survives is set by isoperimetry: Θ(n) on paths, Θ(√log n) on hypercubes, O(1) on
+    expanders. Volume alone does not decide it (the Petersen graph).
   - Recovery shows a cliff: Θ(1), then Θ((n/log n)^k), then C(n, k).
 
 ## 5. When the order of disclosure matters
@@ -119,7 +138,8 @@ The resources trade against each other, and **the exchange rates are set by geom
 **Inside groups, order does not matter.** For a transformation uniform on a group and independent of what matters,
 **one relevance message followed by one evidence reply attains the optimal information cost over all interactions**.
 The reason: any ν can be produced in one shot by a random left-translate. This is exact as information cost, with
-expected bits within a constant.
+expected bits within a constant at zero error, and within a logarithmic term under error (channel simulation).
+Group symmetry is sufficient for this; whether it is necessary is not known.
 
 This now holds with charged initial memory, a hard feedback budget of a bits, several tracked items, and error or
 zero error (`LAW.md` §6.6, retained-memory section, item 10).
@@ -137,7 +157,9 @@ Three qualifications:
 
 **Outside groups, order matters without bound.** When the change is one of several unequal kinds (the block-shuffle
 family), the source should first say *what kind of change happened*. The system then says *what matters there*. That
-costs 2 bits for d = 2. Every protocol in which the system speaks first needs about √m bits at the same disclosure.
+costs 2 bits for d = 2. Every two-message protocol in which the system speaks first needs about √m bits at the
+same disclosure. The theorem compares those two-message protocols; it does not bound every protocol that merely
+opens with the system.
 
 For arbitrary joint priors the exact answer is an alternating convexification of the two posteriors (Ma and Ishwar's
 method).
@@ -154,7 +176,10 @@ Its consequences, each a proved theorem:
    - Its value depends on foresight, which change can collapse (`LAW.md` §5, Theorems 2–3).
    - Today's answers do not certify tomorrow's capability (`WARRANT.md` §7).
 2. **Forget along the grain of coming change.** Aligned forgetting is free (§6.5).
-3. **Some losses are irreversible.** No evidence repays lost memory, and no memory repays unobserved change.
+3. **Some losses are irreversible, under independence.** When change is independent of what matters, no evidence
+   repays lost memory, and no memory repays unobserved change.
+   - With dependence the first fails. Take an item i uniform in Z₃ and let the change be the shift by i. One memory
+     label is enough, because revealing the shift reveals the item: the answer is 2i mod 3.
 4. **Others' distinctions count.**
    - Protecting someone's right to correct, without learning what they will correct, costs as much as keeping
      everything (§6.6, extension 5).
@@ -217,7 +242,8 @@ Its consequences, each a proved theorem:
 
 ## 8. What would test it
 
-The theory makes predictions about real systems, not only about permutations.
+**The theorems are mathematics about stated models. What follows are hypotheses about real AI systems that the
+theorems motivate. They are not consequences of them, and each needs its own experiment.**
 1. **Qualifier loss.** Summaries that drop marked, default-bearing qualifiers cause silent errors, and marking them
    costs a constant per distinction. This is tested by `contradish audit` and `foresee`, and preregistered in
    `docs/PREREGISTRATION_warrant.md`.
@@ -232,13 +258,16 @@ The theory makes predictions about real systems, not only about permutations.
 
 1. A general law for transformations that are neither uniform on a group nor independent of the query, beyond the
    recursion.
-2. Several tracked items with item-level error under joint limits on memory, feedback and disclosure.
+2. Several tracked items with error under joint limits on memory, feedback and disclosure, beyond uniform independent
+   groups. For uniform independent groups the information cost is solved (`LAW.md` §6.6, item 10).
 3. Exact worst-case (fixed-length) costs with positive disclosure. The zero-disclosure case is solved:
    ⌈log₂ C⌉.
 4. Which finite feedback alphabets reach the disclosure curve.
 5. Memory that must stay bounded during communication, not only at retention.
 6. The equality fractions for general N, and the quorum thresholds for k ≥ 3.
-7. A graph-isoperimetric law for local change on general graphs.
+7. Local change on general graphs is now characterized exactly, as a transversal or packing condition, with
+   isoperimetric horizon bounds. Still open: closed forms beyond paths, cycles and hypercubes, and the case
+   N > k + 1 in usable form.
 8. Noisy observation of change, and computational cost.
 
 Sources for every statement: `LAW.md` (§§2–6.7) and `WARRANT.md` (§§2–6.6), with their reference solvers
