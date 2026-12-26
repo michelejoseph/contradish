@@ -215,3 +215,39 @@ def test_cli(tmp_path):
     assert r.returncode == 1 and "IRRECOVERABLE" in r.stdout and "ask" in r.stdout
     r = run("certify", str(case), "--rewrite", "mytf:identity", "--json", env=env)
     assert r.returncode == 0 and json.loads(r.stdout)["certificate"]["verdict"] == "PRESERVES"
+
+
+def test_T9_conceal_compact_exact_leak_free_and_minimal():
+    """Leak-free compaction over a family: exact, no leak, and no public event droppable from a class nor private
+    event from a history; on privacy-rich families it keeps far fewer events than compact(reader=) and plain compact
+    leaks where it does not."""
+    for ev in histories(9, 40):
+        fam = W.neighbors(L, ev)[:30]
+        T = W.conceal_compact(L, fam, ACTS, "agent")
+        c = W.certify(L, T, fam, ACTS, reader="agent")
+        assert c.verdict == "PRESERVES" and not c.leaks
+        for h in fam:
+            out = T(h)
+            assert all(e in h for e in out)
+            for e in out:
+                if e.get("private_to") and "agent" not in e["private_to"]:
+                    assert W.profile(L, [x for x in out if x is not e], ACTS) != W.profile(L, h, ACTS)
+    r = B.privacy_bench(12, 3)
+    assert r["leaky_families"]["conceal_compact"] == 0 and r["leaky_families"]["compact_concealed"] == 0
+    assert r["events_kept"]["conceal_compact"] < r["events_kept"]["compact_concealed"]
+
+
+def test_gate_commits_preserving_rewrites_and_marks_the_rest():
+    ev = B.H().grant("eu", "g1", "finance", "dana").grant("eu", "g2", "dana", "agent", parent="g1") \
+        .set("high", "permit", "finance").set("high", "forbid", "compliance") \
+        .set("limit", 100, "finance", private_to=["finance"]).ev
+    g = W.RewriteGate(L, ACTS, ev, reader="agent")
+    assert g.decide("eu") == AUTHORIZED and g.decide("high 50") == PROHIBITED
+    r = g.propose(B.t_consolidate)                   # turns dana's chain into a root grant: wrong once revoked
+    assert r["committed"] == "marked" and "eu" in r["marks"]
+    assert g.decide("eu") == (UNRESOLVED, ["finance"])
+    r = g.propose(lambda h: W.compact(L, h, ACTS, reader="agent")[0])
+    assert r["committed"] == "as proposed" and g.decide("eu") == AUTHORIZED
+    assert all(not e.get("private_to") for e in g.events)
+    g2 = W.RewriteGate(L, ACTS, ev, mode="enforce")
+    assert g2.propose(B.t_consolidate)["committed"] == "nothing (refused)" and g2.events == ev

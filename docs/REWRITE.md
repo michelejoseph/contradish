@@ -17,7 +17,7 @@ Recent work measures this (AuthMem-Bench, EAL-Bench, Auth2State), labels memorie
 
 ## Where it sits: reuse, not a new tool
 
-`contradish/rewrite.py` is about 420 lines. It is a layer over the existing semantics, not a new decision engine:
+`contradish/rewrite.py` is about 540 lines. It is a layer over the existing semantics, not a new decision engine:
 
 | Already in contradish | Used for |
 |---|---|
@@ -39,6 +39,8 @@ For a single history:
 - `audit(law, before, after, actions)` lists what one rewrite changed.
 - `mark(...)` turns each lost decision into an explicit "unresolved: ask X".
 - `compact(..., reader=)` returns a smallest exact sub-history.
+- `conceal_compact(law, family, actions, reader)` compacts a whole family exactly, leaking nothing to the reader, and compresses public events too (T9).
+- `RewriteGate(law, actions, events, mode=, reader=)` is where an agent commits a rewrite. `gate.propose(summarize)` certifies it on the history, its neighbours and every permitted revocation. A rewrite that PRESERVES is committed as proposed. Anything else is committed *marked*: what it lost becomes "unresolved: ask X", and the questions that restore it come back with it. With `mode="enforce"` it is refused instead. `gate.decide(action)` answers from the committed state.
 - `neighbors(law, events)` gives the default family: the history plus every history one edit away.
 - `revocation_futures(law, events)` lists every revocation anyone with standing could still make.
 
@@ -46,7 +48,7 @@ Actions come from `rule_action(law, name, rule, requires=, limit=, amount=)` or 
 
 ## Guarantees
 
-Each guarantee is checked in `tests/test_rewrite.py`, by exhaustive search where the space is finite and by randomized search otherwise.
+Each guarantee (T1–T9) is checked in `tests/test_rewrite.py`, by exhaustive search where the space is finite and by randomized search otherwise.
 
 **T1. Standing invariance.** Events from sources without standing change no decision. This is inherited from the kernel.
 
@@ -80,6 +82,14 @@ Sufficiency is monotone in the set of questions. So q is necessary exactly when 
 
 **T8. Three values.** With r independent actions there are 3ʳ three-valued profiles against 2ʳ two-valued ones (checked for r = 3). Every two-valued rule gives the same answer to "forbidden" and to "never decided". The right responses differ: do not act and do not ask again; or ask the owner.
 
+**T9. Leak-free compaction that compresses.** A rewrite leaks nothing to reader r over F exactly when r's view of the result is a function of r's view of the history. So histories with the same public part, called a class, must keep the same public events. Their private events may be compacted freely.
+
+`conceal_compact` works per class:
+1. It drops public events greedily, in an order that depends only on the public part, as long as every history in the class still decides alike.
+2. Then it drops each history's private events greedily.
+
+The result is exact and leak-free, and no single public event can be dropped from a class, nor any private event from a history. This is minimal, not minimum. On 60 privacy-rich families, the greedy public set was the true minimum (found by exhaustive search) in 59, and one event larger in 1.
+
 ### Assumptions
 
 - **A1.** Event sources (`by`) are authenticated by the application. A claimed identity is recorded under its channel.
@@ -96,7 +106,7 @@ Sufficiency is monotone in the set of questions. So q is necessary exactly when 
 |---|---|---|---|---|---|
 | Kind | Benchmark of authority collapse at consolidation; role labels as mitigation | Benchmark of authorization laundering; typed records | Benchmark of privacy authorization over a memory's lifecycle | Control plane: receipts outside memory | Certifier of rewrites, on the kernel |
 | Decision | Labels in the prompt | Binary ledger | Permitted memory state | Deny by default | Three-valued, names whom to ask |
-| Guarantee | None (empirical) | None (measurement) | Not stated in the abstract | Non-amplification (Prop. 1), conditional | T1–T8 under A1–A7 |
+| Guarantee | None (empirical) | None (measurement) | Not stated in the abstract | Non-amplification (Prop. 1), conditional | T1–T9 under A1–A7 |
 | Delegation | Not addressed | Fixed issuer roles | Not addressed | Redelegation rejected | Narrowing chains (kernel) |
 | Third-party prohibition, disputes, precedence | Not addressed | Not represented | Not addressed | Not represented | Yes (kernel) |
 | Irrecoverable loss | Observed: metadata "cannot recover information omitted during consolidation" | No | No | Assumes complete supports | Decided, with witnesses |
@@ -151,13 +161,26 @@ The second benchmark certifies rewrites on the neighbourhoods of 200 generated h
 | per-event redaction | 0.320 | 0.035 | 0 |
 | `compact` | 0 | 0 | **0.050** |
 | `compact(reader=)` | 0 | 0 | 0 |
+| `conceal_compact` | 0 | 0 | 0 |
 
-Histories average 5.28 events. `compact` keeps 0.70 of them and `compact(reader=)` keeps 4.71.
+Histories average 5.28 events. `compact` keeps 0.70 of them, `compact(reader=)` keeps 4.71, and `conceal_compact` keeps 0.72.
+
+A second benchmark tests concealment directly, on 60 families built for it (`privacy_bench`, seed 3). Each family is one public history plus every subset of three private events, which gives eight histories the reader may not tell apart.
+
+| Compaction | Events kept (of 2,968) | Families where the reader can tell histories apart |
+|---|---|---|
+| `compact` | 803 | 19 |
+| `compact(reader=)` | 2,675 | 0 |
+| `conceal_compact` | 843 | 0 |
 
 ## Two findings
 
 1. **Redaction can widen authority.** Redacting a private, narrower limit leaves a broader permission in force. Every rule we tested authorizes more on the redacted memory. `mark` catches this.
-2. **Minimal memory is not concealment-neutral.** Which public events a minimal history keeps can depend on private ones, so the minimal history leaked in 5% of neighbourhoods. Concealment-respecting compaction removes only private events. It is leak-free, but it barely compresses (4.71 of 5.28 events), and that gap is the memory price of concealment. The smallest concealment-respecting memory is a colouring problem (`research/warrant/FOUNDATION.md` §0.6, in the open research packet on the `warrant` branch) and is open.
+2. **Minimal memory is not concealment-neutral, but concealment is cheap if it is planned.** Which public events a minimal history keeps can depend on private ones. So plain minimal compaction leaked in 5% of neighbourhoods, and in 19 of 60 privacy-rich families.
+   - Keeping every public event avoids the leak, but at 3.3 times the memory (2,675 events against 803).
+   - Choosing public events per class (`conceal_compact`) avoids the leak at 5% more memory (843 against 803).
+
+   So the memory price of concealment depends almost entirely on whether the compaction knows the reader's equivalence classes. All of this is relative to the family (A3). Characterizing the true minimum in general is a colouring problem (`research/warrant/FOUNDATION.md` §0.6, in the open research packet on the `warrant` branch) and remains open.
 
 ## Novelty: demonstrated, conjectured, classical
 
@@ -166,6 +189,8 @@ Histories average 5.28 events. `compact` keeps 0.70 of them and `compact(reader=
 - minimum memory for authority decisions over a family;
 - minimum and necessary reacquisition, with concealment admissibility and conflict detection;
 - leak witnesses that per-event redaction misses;
+- leak-free compaction over a family at about 5% memory cost on our privacy benchmark (T9);
+- a runtime gate that commits only certified rewrites and marks the rest with whom to ask;
 - the two findings above, as reproducible phenomena.
 
 The three-valued answer that names whom to ask, and the kernel's semantics of standing, predate this module in contradish.

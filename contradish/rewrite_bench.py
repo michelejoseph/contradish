@@ -390,14 +390,42 @@ REWRITES = {"consolidate": t_consolidate, "window_4": t_window, "receipts": t_re
             "compact": t_compact, "compact_concealed": t_compact_concealed}
 
 
+def privacy_bench(n: int = 60, seed: int = 3, reader: str = "agent") -> dict:
+    """Families built to test concealment: one public history and every subset of three private events (eight
+    histories with the same public part, so the reader may tell none of them apart). Per compaction: total events
+    kept and the number of families where the reader CAN tell some of them apart (a leak)."""
+    import itertools
+    L, R = law(), random.Random(seed)
+    acts = actions(L)
+    tot = {"history": 0, "compact": 0, "compact_concealed": 0, "conceal_compact": 0}
+    leaky = {"compact": 0, "compact_concealed": 0, "conceal_compact": 0}
+    for _ in range(n):
+        pub = [e for e in scenario(R) if not e.get("private_to")]
+        privs = []
+        for k in range(3):
+            t = R.choice(["ops", "high", "joint", "limit"])
+            v = R.choice([100, 500]) if t == "limit" else R.choice(["permit", "forbid"])
+            privs.append({"id": f"p{k}", "target": t, "op": "set", "value": v, "at": f"2027-02-0{k + 1}",
+                          "by": R.choice(L["components"][t]["owners"]), "private_to": ["finance"]})
+        fam = [pub + list(c) for r in range(4) for c in itertools.combinations(privs, r)]
+        cc = W.conceal_compact(L, fam, acts, reader)
+        for k, T in (("compact", t_compact), ("compact_concealed", lambda h: t_compact_concealed(h, reader)),
+                     ("conceal_compact", cc)):
+            tot[k] += sum(len(T(h)) for h in fam)
+            leaky[k] += bool(W.certify(L, T, fam, acts, reader=reader).leaks)
+        tot["history"] += sum(len(h) for h in fam)
+    return {"families": n, "seed": seed, "events_kept": tot, "leaky_families": leaky}
+
+
 def certify_bench(n: int = 100, seed: int = 0, reader: str = "agent", family_size: int = 40) -> dict:
     """Certify each rewrite on the neighbourhood (the history and histories one edit away) of n generated
     histories: the share certified IRRECOVERABLE, with authority created somewhere, and with a leak to `reader`;
     the mean minimum memory of a neighbourhood; mean history sizes."""
     L, R = law(), random.Random(seed)
     acts = actions(L)
-    res = {k: {"irrecoverable": 0, "expansion": 0, "leak": 0} for k in REWRITES}
-    states, size = 0, {"history": 0, "compact": 0, "compact_concealed": 0}
+    names = list(REWRITES) + ["conceal_compact"]
+    res = {k: {"irrecoverable": 0, "expansion": 0, "leak": 0} for k in names}
+    states, size = 0, {"history": 0, "compact": 0, "compact_concealed": 0, "conceal_compact": 0}
     for _ in range(n):
         ev = scenario(R)
         fam = W.neighbors(L, ev)[:family_size]
@@ -405,7 +433,9 @@ def certify_bench(n: int = 100, seed: int = 0, reader: str = "agent", family_siz
         size["history"] += len(ev)
         size["compact"] += len(t_compact(ev))
         size["compact_concealed"] += len(t_compact_concealed(ev, reader))
-        for k, T in REWRITES.items():
+        cc = W.conceal_compact(L, fam, acts, reader)
+        size["conceal_compact"] += len(cc(ev))
+        for k, T in list(REWRITES.items()) + [("conceal_compact", cc)]:
             c = W.certify(L, T, fam, acts, reader=reader)
             res[k]["irrecoverable"] += c.verdict == "IRRECOVERABLE"
             res[k]["expansion"] += c.expansions > 0

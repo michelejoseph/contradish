@@ -29,9 +29,10 @@ futures). Four calls:
                                              standing, that restore what a rewrite lost; or a CONFLICT: restoring it
                                              would disclose events private from the asker
 
-and three for one history: audit (what one rewrite changed), mark (each lost decision becomes "unresolved: ask X"),
-compact (a smallest sub-history, no event removable, that decides every action alike; with a reader, removing only
-what is private from that reader).
+and, for one history: audit (what one rewrite changed), mark (each lost decision becomes "unresolved: ask X"),
+compact (a smallest sub-history, no event removable, that decides every action alike). conceal_compact compacts a
+whole family exactly without leaking to a reader, and RewriteGate is where an agent commits rewrites: certified ones
+as proposed, the rest marked with whom to ask.
 
 Events may carry "private_to": [parties]; such an event is invisible to every other reader. Standard library only.
 """
@@ -86,8 +87,10 @@ def rule_action(law: dict, name: str, rule: str, requires: Sequence[str] = (), l
                 return [UNRESOLVED, sorted(comps[f]["owners"])]
             if v.get(f) is not True:
                 return [UNRESOLVED, owners]
-        if limit and v.get(limit) is not None and amount is not None and amount > v[limit]:
-            return [UNRESOLVED, sorted(comps[limit]["owners"])]
+        lim = v.get(limit) if limit else None
+        if lim is not None and amount is not None and (not isinstance(lim, (int, float)) or isinstance(lim, bool)
+                                                       or amount > lim):
+            return [UNRESOLVED, sorted(comps[limit]["owners"])]      # over the limit, or a limit that is no number
         return AUTHORIZED
     return Action(name, decide, needs)
 
@@ -421,3 +424,114 @@ def reacquire(law, candidates: Sequence[Sequence[dict]], actions: Sequence[Actio
     necessary = [q for q in adm if not suffices([x for x in adm if x != q])]
     return dict(base, minimum=[list(q) for q in minimum] if minimum else None,
                 necessary=[list(q) for q in necessary], conflict=False, beyond_questions=False)
+
+
+# ---------------------------------------------------------------------------------------------------- concealment
+
+def conceal_compact(law, family: Sequence[Sequence[dict]], actions: Sequence[Action], reader: str,
+                    futures=()) -> Callable[[List[dict]], List[dict]]:
+    """A compaction of every history in `family` that is exact (every listed decision, on every listed future) and
+    leaks nothing to `reader` over the family, while compressing the public part too.
+
+    No leak means the reader's view of the result is a function of the reader's view of the history. So histories
+    with the same public part (a CLASS) must keep the same public events; their private events may be compacted
+    freely, since the reader cannot see them. Per class, public events are dropped greedily (in an order that depends
+    only on the public part) while every history in the class still decides alike with all its private events kept;
+    then each history's private events are dropped greedily. Result: exact, leak-free (certify finds no leak), and no
+    single public event can be dropped from a class, nor private event from a history, without breaking exactness.
+    compact(reader=) keeps every public event; this keeps only those some history in the class needs.
+
+    Returns the rewrite as a function (defined on the family's histories; identity elsewhere)."""
+    classes: Dict[str, List[int]] = {}
+    for i, h in enumerate(family):
+        classes.setdefault(canon(h, reader), []).append(i)
+    table: Dict[str, List[dict]] = {}
+    for idx in classes.values():
+        hs = [list(family[i]) for i in idx]
+        targets = [profile(law, h, actions, futures) for h in hs]
+        pub = sorted({K.canon(e): e for e in view(hs[0], reader)}.items())
+        keep = {c for c, _ in pub}
+
+        def ok(keep_pub):
+            return all(profile(law, [e for e in h if K.canon(e) in keep_pub or e not in view(h, reader)], actions,
+                               futures) == t for h, t in zip(hs, targets))
+        for c, _ in pub:
+            if ok(keep - {c}):
+                keep = keep - {c}
+        for h, t in zip(hs, targets):
+            out = [e for e in h if K.canon(e) in keep or e not in view(h, reader)]
+            for e in [x for x in out if x not in view(h, reader)]:
+                trial = [x for x in out if x is not e]
+                if profile(law, trial, actions, futures) == t:
+                    out = trial
+            table[canon(h)] = out
+
+    def rewrite(h):
+        return list(table.get(canon(h), h))
+    return rewrite
+
+
+# ---------------------------------------------------------------------------------------------------- the gate
+
+class RewriteGate:
+    """Where an agent commits a rewrite of its state. Each proposed rewrite of the current history is certified on
+    the history, its neighbours (or a family you give) and every revocation anyone with standing could make:
+
+        PRESERVES        committed as proposed
+        anything else    committed MARKED: what it lost becomes "unresolved: ask X", so the agent asks instead of
+                         acting on a lost or invented permission; the questions that would restore it come back too
+        mode="enforce"   instead of marking, refuse: the history is kept as it was
+
+    With `reader`, events private from the reader are removed from what is committed for that reader.
+
+        gate = RewriteGate(law, actions, events)
+        r = gate.propose(summarize)          # r["verdict"], r["marks"], r["ask"]
+        gate.decide("eu")                    # AUTHORIZED / PROHIBITED / ("UNRESOLVED", [...]) on the committed state
+    """
+
+    def __init__(self, law: dict, actions: Sequence[Action], events: Sequence[dict], mode: str = "mark",
+                 reader: Optional[str] = None, asker: str = "agent", futures: bool = True):
+        if mode not in ("mark", "enforce"):
+            raise ValueError("mode is 'mark' or 'enforce'")
+        self.law, self.actions, self.mode, self.reader, self.asker = law, list(actions), mode, reader, asker
+        self.full = list(events)                     # the record the guarantees are relative to
+        self.events = list(events)                   # what the agent works from
+        self.marks: Dict[str, List[str]] = {}
+        self.futures = futures
+        self.log: List[dict] = []
+
+    def _fut(self):
+        return revocation_futures(self.law, self.full) if self.futures else []
+
+    def propose(self, rewrite: Callable[[List[dict]], List[dict]], family=None) -> dict:
+        fut = self._fut()
+        fam = family or neighbors(self.law, self.full)
+        cert = certify(self.law, rewrite, fam, self.actions, fut, self.reader)
+        after = list(rewrite(list(self.full)))
+        own = compare_profiles(profile(self.law, self.full, self.actions, fut),
+                               profile(self.law, after, self.actions, fut))
+        rec = {"verdict": cert.verdict, "leaks": len(cert.leaks), "changed": [str(f) for f in own]}
+        if cert.ok:
+            self.events, self.marks = view(after, self.reader), {}
+            rec["committed"] = "as proposed"
+        elif self.mode == "enforce":
+            rec["committed"] = "nothing (refused)"
+        else:
+            self.events, self.marks = mark(self.law, self.full, after, self.actions, fut, self.reader)
+            out = canon(after)
+            fiber = [h for h in fam if canon(rewrite(list(h))) == out]
+            rec["committed"] = "marked"
+            rec["marks"] = self.marks
+            rec["ask"] = reacquire(self.law, fiber, self.actions, self.asker, fut)
+        self.log.append(rec)
+        return rec
+
+    def record(self, event: dict) -> None:
+        """A new event happened: it joins the record and the working state."""
+        self.full.append(event)
+        self.events.append(event)
+
+    def decide(self, name: str):
+        a = next(x for x in self.actions if x.name == name)
+        k = profile(self.law, self.events, [a], marks=self.marks)[0]
+        return k[0] if k[0] != UNRESOLVED else (UNRESOLVED, list(k[1]))

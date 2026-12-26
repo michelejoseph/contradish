@@ -101,9 +101,10 @@ def dispatch(args) -> bool:
         cx = B.counterexamples()
         r = B.compare(args.n, args.seed)
         cb = B.certify_bench(max(args.n // 10, 10), args.seed)
+        pb = B.privacy_bench(max(args.n // 20, 6))
         if args.json:
             print(json.dumps({"counterexamples": [{k: v for k, v in c.items() if k != "events"} for c in cx],
-                              "decisions": r, "rewrites": cb}, indent=2))
+                              "decisions": r, "rewrites": cb, "concealment": pb}, indent=2))
             return True
         rules = list(B.RULES)
         print(f"Counterexamples:\n  {'case':<28}{'right':<12}" + "".join(f"{k:<14}" for k in rules))
@@ -120,6 +121,10 @@ def dispatch(args) -> bool:
         print(f"  {'rewrite':<20}{'irrecoverable':>14}{'expansion':>11}{'leak':>7}")
         for k, v in cb["rates"].items():
             print(f"  {k:<20}{v['irrecoverable']:>14.3f}{v['expansion']:>11.3f}{v['leak']:>7.3f}")
+        print(f"\nConcealment ({pb['families']} families of eight histories with one public part):")
+        for k in ("compact", "compact_concealed", "conceal_compact"):
+            print(f"  {k:<20} events kept {pb['events_kept'][k]:>5} of {pb['events_kept']['history']}   leaky "
+                  f"families {pb['leaky_families'][k]}")
         print("\nSynthetic, with the kernel's answer as the reference: the rates count situations a rule does not "
               "model. The rules are our readings of the papers, not their code.")
     return True
