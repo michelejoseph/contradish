@@ -10,6 +10,49 @@ would have to obey it. That has not been tested. Section 6 says what would test 
 
 ---
 
+## The principle (Michele Joseph, 26 December 2026)
+
+> An intelligence must preserve, or recover before necessity, every consequential distinction required by those
+> entitled to act or correct; prevent those distinctions from becoming accessible to parties not entitled to them;
+> and accurately represent the consequential distinctions it can no longer draw.
+>
+> Its efficiency consists in satisfying these constraints at the least feasible cost across transformation.
+>
+> The fundamental object is not information itself, but the distribution of consequential distinguishability across
+> parties, representations and time.
+>
+> - **Preservation** determines what must remain distinguishable.
+> - **Concealment** determines what must remain indistinguishable.
+> - **Marking** prevents the absence of distinguishability from being mistaken for knowledge or authority.
+>
+> Where these duties conflict, feasibility and unavoidable costs are mathematical questions. Priority between
+> incompatible obligations is a normative question.
+>
+> This principle is exact in the specified finite models. Its generality as a law governing intelligence remains a
+> falsifiable scientific hypothesis.
+
+**How its terms map onto the foundation** (`FOUNDATION.md` §0):
+- *Distinguishability across parties, representations and time* is the contextual warrant relation over a test
+  family closed under complement and containing ∅. Parties come with their knowledge and actions, representations
+  are supports or memory cells, and time is the contexts.
+- *Required by those entitled to act or correct* is set by each obligation's form:
+  - existential competence is a covering;
+  - exact authority is an equivalence quotient, or a colouring when context availability depends on the state;
+  - correction is authority over the corrector's actions.
+- *Recover before necessity* is obtaining evidence in time. The recovery must itself respect concealment, which is
+  the evidence–disclosure trade-off.
+- *Prevent from becoming accessible* comes in two strengths: qualitative (warrant profiles do not grow) and
+  statistical (I(X; exposed | Z) = 0). The protected distinctions need not be consequential for the system itself.
+- *Least feasible cost* is a count under guarantees, or a divergence under a probability kernel on outcomes.
+  Computational cost is a separate resource.
+- *Exact in the specified finite models* means finite worlds and monotone readings. Under probabilistic warrant,
+  posterior types replace supports.
+
+The sections below give the earlier three-part statement and its equation. They state the same principle in the
+form used for the theorems.
+
+---
+
 ## 1. The law
 
 An intelligent system acts on behalf of a relevance it carries (what matters) in a world that changes (what
