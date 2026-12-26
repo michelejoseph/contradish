@@ -103,7 +103,7 @@ def failed_obligation(u, con):
         return "out_of_scope"
     if env.get("channel") not in ledger["procedure"]:
         return "wrong_channel"
-    if (content.get("effective") or env.get("at") or con["today"]) > con["today"]:
+    if str(content.get("effective") or env.get("at") or con["today"])[:10] > con["today"]:
         return "not_yet"
     return None
 
@@ -153,9 +153,9 @@ def failed_condition(u, con):
     if env.get("channel") not in r["procedure"]:
         return "wrong_channel"
     begins = content.get("effective") or env.get("at") or today
-    if begins > today:
+    if str(begins)[:10] > today:          # compare dates: an act stamped today at 09:30 is in effect today
         return "not_yet"
-    if content.get("until") is not None and content["until"] < today:
+    if content.get("until") is not None and str(content["until"])[:10] < today:
         return "lapsed"
     return None
 
@@ -200,18 +200,21 @@ def rederive(con, utterances):
     for rid, r in con["rules"].items():
         acts = counted.get(rid, [])
         if r.get("joint"):
+            # A joint change takes effect when every owner's current position is the same value, and holds until
+            # they agree again: a later proposal by one owner waits for the others and undoes nothing.
             owners = sorted(r["owners"])
-            last = {}
-            for owner, at, i, v in acts:
-                if owner not in last or (at, i) > last[owner][:2]:
-                    last[owner] = (at, i, v)
-            if sorted(last) == owners and len({canon(t[2]) for t in last.values()}) == 1:
-                acts = [("+".join(owners), max(t[0] for t in last.values()),
-                         "+".join(sorted(t[1] for t in last.values())), next(iter(last.values()))[2])]
-            else:
-                for _, _, i, _ in acts:
+            current, agreed, final = {}, set(), None
+            for owner, at, i, v in sorted(acts, key=lambda a: (a[1], a[2])):
+                current[owner] = (at, i, v)
+                if sorted(current) == owners and len({canon(t[2]) for t in current.values()}) == 1:
+                    final = dict(current)
+                    agreed.update(t[1] for t in current.values())
+            for _, _, i, _ in acts:
+                if i not in agreed:
                     verdicts[i] = "incomplete"
-                acts = []
+            acts = [] if final is None else [("+".join(owners), max(t[0] for t in final.values()),
+                                              "+".join(sorted(t[1] for t in final.values())),
+                                              next(iter(final.values()))[2])]
         state[rid] = fact_merge(acts) if r.get("kind") == "fact" else merge(r, acts)
     for lid, ledger in (con.get("ledgers") or {}).items():
         v, differing = ledger_state(owed.get(lid, []))
@@ -246,9 +249,9 @@ def check(cert):
 
 
 def main(argv):
-    if len(argv) != 2:
+    if len(argv) != 2 or argv[1] in ("-h", "--help"):
         print(__doc__)
-        return 2
+        return 0 if len(argv) == 2 else 2
     with open(argv[1], encoding="utf-8") as f:
         cert = json.load(f)
     problems = check(cert)

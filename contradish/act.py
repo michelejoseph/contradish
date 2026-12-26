@@ -135,6 +135,11 @@ def count(u: dict, con: dict) -> dict:
     """Whether one utterance counts as an act, before joint ownership (which is decided over the set)."""
     con = constitution(con)
     _check(con)
+    return _count(u, con)
+
+
+def _count(u: dict, con: dict) -> dict:
+    """count() on a constitution already in short form and validated (govern checks it once, not per utterance)."""
     c, e = u.get("content") or {}, u.get("envelope") or {}
     rule = con["rules"].get(c.get("rule"))
     today = con["today"]
@@ -149,30 +154,18 @@ def count(u: dict, con: dict) -> dict:
         return no("no_rule", f"the constitution names no rule {c.get('rule')!r}")
     if rule.get("entrenched"):
         return no("entrenched", f"{c['rule']} cannot be changed by anyone")
-    ch = con["channels"].get(e.get("channel"), {})
-    sender, claimed = (e.get("sender") if ch.get("attests") else None), c.get("from")
-    if e.get("signature") is not None:
-        key = (con.get("keys") or {}).get(claimed)
-        if key is None:
-            return no("insincere", f"signed, but the constitution lists no key for {claimed}")
-        if not signed_by(u, key):
-            return no("insincere", f"the signature does not verify under {claimed}'s key")
-        if sender is not None and sender != claimed:
-            return no("insincere", f"signed by {claimed}; '{e['channel']}' attests {sender}")
-        sender = claimed
+    sender, why = _sender(u, con)
     if sender is None:
-        return no("insincere", f"'{e.get('channel')}' does not attest who sent it; the text claims {claimed}")
-    if claimed is not None and claimed != sender:
-        return no("insincere", f"the text claims {claimed}; '{e['channel']}' attests {sender}")
+        return no("insincere", why)
     if sender not in rule["owners"]:
         return no("out_of_scope", f"{sender} does not own {c['rule']} (owners: {', '.join(rule['owners'])})")
     if e.get("channel") not in rule["procedure"]:
         return no("wrong_channel", f"{c['rule']} is changed through {', '.join(rule['procedure'])}, "
                                    f"not '{e.get('channel')}'")
     start = c.get("effective") or e.get("at") or today
-    if start > today:
+    if _day(start) > today:
         return no("not_yet", f"it takes effect on {start}, after today ({today})")
-    if c.get("until") is not None and c["until"] < today:
+    if c.get("until") is not None and _day(c["until"]) < today:
         return no("lapsed", f"it was in force until {c['until']}; today is {today}")
     return {"id": u["id"], "counts": True, "failed": None, "austin": None, "why": "every condition holds",
             "attested_by": "signature" if e.get("signature") is not None else "channel",
@@ -223,7 +216,7 @@ def _count_obligation(u: dict, con: dict, no) -> dict:
         return no("wrong_channel", f"{c['ledger']} is recorded through {', '.join(L['procedure'])}, "
                                    f"not '{e.get('channel')}'")
     start = c.get("effective") or e.get("at") or con["today"]
-    if start > con["today"]:
+    if _day(start) > con["today"]:
         return no("not_yet", f"it takes effect on {start}, after today ({con['today']})")
     params = dict(c.get("params") or {})
     if op == "record":
@@ -306,7 +299,7 @@ def govern(con: dict, utterances: list) -> dict:
     ids = [u.get("id") for u in utterances]
     if None in ids or len(set(ids)) != len(ids):
         raise ValueError("every utterance needs an id, and ids must be distinct")
-    readings = {u["id"]: count(u, con) for u in utterances}
+    readings = {u["id"]: _count(u, con) for u in utterances}
     events = []
     for rid, r in sorted(con["rules"].items()):
         mine = [readings[u["id"]] for u in utterances if readings[u["id"]]["counts"]
@@ -314,31 +307,49 @@ def govern(con: dict, utterances: list) -> dict:
         if not r.get("joint"):
             events += [m["event"] for m in mine]
             continue
-        owners, virtual = sorted(r["owners"]), "+".join(sorted(r["owners"]))
-        latest = {}
+        agreed, last, pending = joint_agreements(sorted(r["owners"]), [m["event"] for m in mine])
+        if last is not None:
+            events.append({"id": "+".join(sorted(ev["id"] for ev in last.values())), "target": rid,
+                           "op": "observe" if r.get("kind") == "fact" else "set", "by": "+".join(sorted(r["owners"])),
+                           "value": next(iter(last.values()))["value"], "at": max(ev["at"] for ev in last.values())})
         for m in mine:
-            ev = m["event"]
-            if ev["by"] not in latest or (ev["at"], ev["id"]) > (latest[ev["by"]]["at"], latest[ev["by"]]["id"]):
-                latest[ev["by"]] = ev
-        vals = {K.canon(ev["value"]) for ev in latest.values()}
-        if set(latest) == set(owners) and len(vals) == 1:
-            ids = sorted(ev["id"] for ev in latest.values())
-            events.append({"id": "+".join(ids), "target": rid,
-                           "op": "observe" if r.get("kind") == "fact" else "set", "by": virtual,
-                           "value": next(iter(latest.values()))["value"], "at": max(ev["at"] for ev in latest.values())})
-        else:
-            missing = [o for o in owners if o not in latest]
-            why = (f"jointly owned by {', '.join(owners)}; not yet made by {', '.join(missing)}" if missing
-                   else f"jointly owned; the owners' changes differ")
-            for m in mine:
+            if m["id"] not in agreed:
                 readings[m["id"]] = {"id": m["id"], "counts": False, "failed": "incomplete", "austin": "B.2",
-                                     "why": why}
+                                     "why": pending[m["id"]]}
     events += [readings[u["id"]]["event"] for u in utterances if readings[u["id"]]["counts"]
                and readings[u["id"]]["event"]["target"] in (con.get("ledgers") or {})]
     st = K.state(_law(con), events)
     return {"schema": CERT, "constitution": copy.deepcopy(original), "utterances": copy.deepcopy(utterances),
             "readings": dict(sorted(readings.items())), "state": st["values"], "unsettled": st["unsettled"],
             "events": sorted(events, key=lambda e: e["id"])}
+
+
+def joint_agreements(owners: list, events: list) -> tuple:
+    """A jointly owned rule changes when every owner's current position (their latest change, by when they made
+    it) is the same value; it then holds until the owners agree again. A proposal one owner makes later does not
+    undo a change they all made: it waits for the others. Decided over the set of acts (sorted by when, then id),
+    so arrival order never matters.
+
+    Returns (ids of every act that was part of an agreement, the positions of the last agreement or None, and for
+    every other act why it has not taken effect)."""
+    pos, agreed, last = {}, set(), None
+    for ev in sorted(events, key=lambda e: (e["at"], e["id"])):
+        pos[ev["by"]] = ev
+        if set(pos) == set(owners) and len({K.canon(p["value"]) for p in pos.values()}) == 1:
+            last = dict(pos)
+            agreed |= {p["id"] for p in pos.values()}
+    pending = {}
+    for ev in events:
+        if ev["id"] in agreed:
+            continue
+        mine = pos.get(ev["by"])
+        if mine is not None and mine["id"] != ev["id"]:
+            pending[ev["id"]] = (f"jointly owned by {', '.join(owners)}; superseded by {ev['by']}'s later change "
+                                 f"({mine['id']}) before every owner had made it")
+            continue
+        missing = [o for o in owners if o not in pos or K.canon(pos[o]["value"]) != K.canon(ev["value"])]
+        pending[ev["id"]] = f"jointly owned by {', '.join(owners)}; not yet made by {', '.join(missing)}"
+    return agreed, last, pending
 
 
 def certify(con: dict, utterances: list) -> dict:
@@ -387,6 +398,12 @@ def brief(g: dict) -> str:
         for r in dead:
             lines.append(f"- {r['id']}: {r['why']}")
     return "\n".join(lines)
+
+
+def _day(when) -> str:
+    """The date part of a date or a timestamp: an act stamped 2026-04-10T09:30:00Z is in effect on 2026-04-10, not
+    after it. ("today" is a date, so comparing the full timestamp would put every act of today in the future.)"""
+    return str(when)[:10]
 
 
 def _who(o: str) -> str:

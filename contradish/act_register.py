@@ -20,10 +20,20 @@ contradish/act_register_check.py checks a register with the standard library and
 """
 from __future__ import annotations
 
+import contextlib
 import copy
 import datetime
 import json
 import os
+
+try:
+    import fcntl
+except ImportError:                                           # pragma: no cover (Windows)
+    fcntl = None
+try:
+    import msvcrt
+except ImportError:
+    msvcrt = None
 
 from contradish import act as A
 from contradish import ed25519
@@ -71,15 +81,43 @@ def load(d: str) -> list:
         return [json.loads(line) for line in f if line.strip()]
 
 
-def _append(d: str, body: dict, seed: bytes) -> dict:
-    es = load(d)
-    body = dict(body, schema=SCHEMA, seq=len(es), prev=entry_hash(es[-1]))
-    if ed25519.public_key(seed).hex() != es[0]["operator"]:
-        raise PermissionError("this key is not the register's operator")
-    e = _signed(body, seed)
-    with open(os.path.join(d, FILE), "a", encoding="utf-8") as f:
-        f.write(json.dumps(e, sort_keys=True) + "\n")
-    return e
+@contextlib.contextmanager
+def _locked(d: str):
+    """An exclusive lock on the register for one read-check-append. Without it, two writers (two webhook deliveries
+    to `contradish act serve`, two CI jobs) read the same head and both append entry n: the chain forks and verify()
+    rejects the register. POSIX flock, or msvcrt on Windows; the lock file holds nothing."""
+    fd = os.open(os.path.join(d, FILE + ".lock"), os.O_RDWR | os.O_CREAT, 0o600)
+    try:
+        if fcntl is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        elif msvcrt is not None:                              # pragma: no cover (Windows)
+            msvcrt.locking(fd, msvcrt.LK_LOCK, 1)
+        yield
+    finally:
+        try:
+            if fcntl is not None:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            elif msvcrt is not None:                          # pragma: no cover (Windows)
+                msvcrt.locking(fd, msvcrt.LK_UNLCK, 1)
+        finally:
+            os.close(fd)
+
+
+def _append(d: str, body: dict, seed: bytes, check=None) -> dict:
+    """Append one signed entry under the lock. CHECK(entries), if given, runs inside the lock and may refuse."""
+    with _locked(d):
+        es = load(d)
+        if check is not None:
+            check(es)
+        body = dict(body, schema=SCHEMA, seq=len(es), prev=entry_hash(es[-1]))
+        if ed25519.public_key(seed).hex() != es[0]["operator"]:
+            raise PermissionError("this key is not the register's operator")
+        e = _signed(body, seed)
+        with open(os.path.join(d, FILE), "a", encoding="utf-8") as f:
+            f.write(json.dumps(e, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        return e
 
 
 def _strip(con: dict) -> dict:
@@ -119,12 +157,14 @@ def utterances(d: str, entries: list = None) -> list:
 def submit(d: str, key_path: str, utterance: dict, recorded_at: str = None, today: str = None) -> dict:
     if not utterance.get("id"):
         raise ValueError("an utterance needs an id")
-    es = load(d)
-    if any(e["kind"] == "utterance" and e["utterance"]["id"] == utterance["id"] for e in es):
-        raise ValueError(f"an utterance with id {utterance['id']!r} is already recorded")
+
+    def fresh(es):
+        if any(e["kind"] == "utterance" and e["utterance"]["id"] == utterance["id"] for e in es):
+            raise ValueError(f"an utterance with id {utterance['id']!r} is already recorded")
     e = _append(d, {"kind": "utterance", "utterance": utterance, "recorded_at": recorded_at or _now()},
-                _seed(key_path))
-    es = es + [e]
+                _seed(key_path), check=fresh)
+    es = load(d)
+    es = es[:e["seq"] + 1]
     con = dict(constitution(d, es), today=today or e["recorded_at"][:10])
     return {"entry": e["seq"], "reading": A.govern(con, utterances(d, es))["readings"][utterance["id"]]}
 

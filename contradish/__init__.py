@@ -1,28 +1,25 @@
 """
-contradish: one certificate for every change to what an AI agent is told, remembers, or owes.
+contradish: who may change what an AI agent follows, checked outside the agent, with receipts anyone can verify.
 
-The question it answers, for each change:
+An agent cannot tell from a message whether the change it asks for took effect: that depends on who the channel
+attests sent it, who owns the rule, through which procedure, and when. contradish keeps those facts in a register
+outside the agent and gives the agent the result (docs/QUICKSTART.md):
 
-    Did everyone the change needed agree, and does it change exactly what they
-    agreed to, and nothing else, on every future?
+    from contradish.core import Register, rule, channel
 
-The public API is three names:
+    reg = Register.create("acts", key="operator.key",
+        channels={"policy system": channel(attests=True), "customer chat": channel(attests=False)},
+        rules={"return_window_days": rule(30, owners=["store_owner"], via=["policy system"])})
+    reg.record("return_window_days", 45, channel="policy system", sender="store_owner")    # counts
+    reg.record("return_window_days", 90, channel="customer chat", claims="store_owner")    # does not
+    reg.state()       # {"return_window_days": 45}
+    reg.brief()       # what to tell the agent instead of the messages
+    reg.verify()      # [] : chain, signatures, and state re-derived by an independent checker
 
-    from contradish import certify_change, verify, CHANGE_KINDS
-
-    cert = certify_change({"layer": "memory", "policy": "policy.json",
-                           "before": memory, "after": new_memory, "as_of": "2026-09-30"})
-    cert["verdict"]          # "CERTIFIED" or "REFUSED"
-    cert["findings"]         # each one of CHANGE_KINDS: no_standing, overreach, withheld,
-                             # altered, forgotten, fabricated, eroded
-    verify(cert)["verdict"]  # "VERIFIED" or "REJECTED", re-derived by a standard-library
-                             # checker that shares no code with certify_change
-
-From the shell: `contradish change demo` (a few seconds), `contradish change check REQUEST.json`,
-`contradish change verify CERT.json`. See docs/CHANGE.md.
-
-Everything else (the research instruments, CAI-Bench runners, the Guard, the memory compiler,
-...) lives in `contradish.lab`. Every name that used to import from `contradish` still does.
+`Register`, `Reading` and `verify_certificate` are also importable from `contradish` itself. The change certificate
+(certify_change, verify, CHANGE_KINDS; docs/CHANGE.md) checks changes to memory and policy. The research
+instruments, CAI-Bench runners and studies live in `contradish.research` (also reachable as `contradish.lab`).
+Every name that used to import from `contradish` still does.
 """
 
 import importlib as _importlib
@@ -312,6 +309,8 @@ from .versions import (
 from .charter import legitimacy_certificate, approve_pin, derive_effects
 
 __version__ = "1.91.0"
+# The front door: the standing record and the gate (contradish/core.py, docs/QUICKSTART.md).
+from contradish.core import Register, Reading, verify_certificate  # noqa: E402
 # The product surface: one call before an agent's tool calls run (see docs/INTEGRATE.md).
 from contradish.guard import Guard, Decision, calls_from, evidence_from  # noqa: E402
 from contradish.integrity import (compile_change, verify_change, IntegrityLedger, verify_ledger,  # noqa: E402
@@ -715,7 +714,7 @@ def verify(certificate, policy=None) -> dict:
                                None if policy is None else _json.loads(_json.dumps(policy)))
 
 
-__all__ = ["certify_change", "verify", "CHANGE_KINDS", "render_certificate", "__version__"]
+__all__ = ["Register", "Reading", "verify_certificate", "certify_change", "verify", "CHANGE_KINDS", "render_certificate", "__version__"]
 
 # ─────────────────────────────────────────────────────────────────────────
 # Experimental research cluster.
