@@ -60,9 +60,9 @@ W(A ∪ B) = W(A) ∩ W(B). Hence W(A) = ∩_{ω∈A} W({ω}).
 | Requirement | What must stay answerable from memory |
 |---|---|
 | Competence (∃) | for every context c that can occur, W(cell) contains some (c, u) |
-| Exact warranted repertoire (authority) | W(cell) = W({ω}) for every ω in the cell: cells lie inside classes of equal profile |
+| Exact warranted repertoire (authority) | no two states in a cell **conflict**: no context that can occur in both gives them different repertoires. With every context available in every state, this means cells of equal profile (an equivalence quotient). With state-dependent availability it is a **graph colouring** (§0.6) |
 | Correction for party Q | the same, for Q's corrective actions |
-| Confidentiality against observer O | public cells must not enlarge O's warrant profile on O's prohibited inferences beyond what O's own knowledge gives |
+| Confidentiality against observer O | *qualitative:* public cells must not enlarge O's warrant profile beyond what O's own knowledge gives. *Statistical* (strictly stronger): I(X; public \| Z_O) = 0 (§0.6) |
 
 So competence, authority, correction and confidentiality are four questions about one relation. Three ask for parts
 of W to be preserved; confidentiality asks that a part of W not grow. Authority over an action set implies competence
@@ -100,7 +100,8 @@ others held fixed. Five separation witnesses do not prove axiomatic minimality, 
 3. **Contexts** (future transformations and evidence). The exponential example: 1 state against 2^r.
 4. **Parties**, with their own actions and knowledge. Correction for another costs n·c(n, L); confidentiality
    imposes an upper bound; and memory and evidence do not substitute.
-5. **A valuation** (count or measure). 1 bit of information against log₂ log₂ n worst-case bits.
+5. **A valuation:** a count, or a probability kernel on worlds *and on the outcomes of contexts*. A prior on worlds
+   alone is not enough (§0.6). 1 bit of information against log₂ log₂ n worst-case bits.
 
 **Domain condition** (not a component): **readings are monotone**, so contexts act by relational images.
 - Drop it and the meet law fails. With threshold warrant on posteriors, A has posterior 0.96 and warrants, B has 0.85
@@ -171,6 +172,60 @@ and product supports.
 - For r independent uniform authority bits and one random coordinate asked afterwards with average error ε ≤ 1/2,
   I(Y; M) ≥ r·(1 − h₂(ε)). This follows from subadditivity, Fano and concavity. A noisy-copy check found no
   violations in 500 cases.
+
+### 0.6 Availability, side information and statistical confidentiality (ChatGPT; audited: correct)
+
+**The bare relation loses availability.** Universal warrant over an impossible context is vacuously true, so "c is
+possible and u is warranted" and "c cannot occur" look the same.
+- *ChatGPT's construction.* For every simple graph H on n states there is a model with the same binary relation
+  whose memory cost is χ(H). The cost runs from 1 label (empty graph) to n (complete graph), with the relation
+  unchanged.
+- *Checked* on 417 labelled graphs (n ≤ 5): the literal decoder optimum equals χ(H) every time. K₅ needs 5 labels; the
+  empty graph needs 1.
+
+**Repair, with no new primitive:** close the tests under complement and include the empty test T_⊥ = ∅.
+- The indicator for "⊥ is warranted after c" is true exactly when c cannot occur, so availability is recorded.
+- Complements give prohibition (§0.5).
+- The same fix covers both gaps: **one object, the warrant relation over a test family closed under complement and
+  containing ∅**.
+
+**Exact authority with side information is graph colouring.**
+- *Setting.* Memory is written before the context; the context is revealed afterwards; exact repertoire is required.
+- *Result.* The minimum memory is χ(H), where x and y conflict iff some context can occur in both and gives them
+  different repertoires. This is Witsenhausen's characteristic graph (1976) and Orlitsky–Roche functional compression
+  with side information (2001). Classical.
+- **Correction to §0.1:** equal-profile cells are sufficient but not necessary. When availability depends on the
+  state, authority is a colouring, not an equivalence quotient.
+- **Existential competence** with side information is a hypergraph cover: a set can share a label iff every context
+  meeting it leaves a common action for the states where it can occur. Pairwise compatibility is not enough.
+
+**Three regimes:**
+- exact total profiles, every context always available: an equivalence quotient;
+- exact authority with state-dependent availability and terminal reconstruction: colouring;
+- existential competence: covering.
+
+Online updating with bounded memory needs further closure conditions. It is not inferred from the terminal results.
+
+**Qualitative confidentiality is strictly weaker than statistical confidentiality.**
+- *Example.* A uniform secret X goes through an n-ary symmetric channel. Every posterior keeps full support, so every
+  support-based warrant profile is unchanged.
+- Yet I(X; Y) = log₂ n − h₂(ε) − ε·log₂(n − 1). *Checked:* 1.373 of 2 bits at n = 4, ε = 0.1; 7.981 of 8 at
+  n = 256, ε = 0.001.
+- So preserving the qualitative profile does not keep a secret. §6.7 of `LAW.md` uses the statistical criterion
+  I(X; M | Z) = 0. Support-based confidentiality remains a legitimate, weaker, policy-level objective.
+- For the same reason, average-case valuation needs a **probability kernel** on context outcomes, not just a prior on
+  worlds.
+
+**Not received:** the "affine warrant-rank theorem" for probabilistic warrant mentioned in ChatGPT's message did not
+arrive in any message. It is not audited.
+
+**Net effect on the foundation.**
+- Nothing is added.
+- The test family is closed under complement and contains ∅.
+- Authority minimization becomes colouring under state-dependent availability.
+- The valuation is a kernel, not a prior.
+- Confidentiality is stated in its two strengths.
+- As before, the five components are necessary in the sense of the separations, not proved axiomatically minimal.
 
 ---
 
