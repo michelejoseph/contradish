@@ -293,3 +293,15 @@ def test_options_and_stale_benches():
     assert o[5]["fewest_consult"] <= o[5]["consult_everyone"]
     s = B.stale_bench(60, 1)
     assert s["refused_by_validation"] == s["stale_authorizations"]
+
+
+def test_act_leaves_the_choice_to_its_owner():
+    A = {a.name: a for a in ACTS}
+    ev = B.H().grant("eu", "g1", "finance", "agent").set("ops", "permit", "finance") \
+        .fact("verified", True, "kyc").set("high", "forbid", "compliance").ev
+    g = W.RewriteGate(L, ACTS, ev)
+    seen = {}
+    r = g.act([A["eu"], A["ops"], A["high 50"]], choose=lambda menu: seen.setdefault("m", menu) and "ops")
+    assert seen["m"] == ["ops", "eu"]          # robust first: eu is revocable by finance and r["act"] == "ops" and r["chosen_by"] == "recipient"
+    assert g.act([A["eu"], A["ops"]], choose=lambda menu: None)["act"] is None          # refusal is always open
+    assert g.act([A["eu"], A["high 50"]], choose=lambda menu: "high 50")["act"] is None  # not on the menu

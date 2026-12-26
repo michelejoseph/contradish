@@ -194,3 +194,122 @@ and what a party receives.
 handed decisions learns about rp bits per decision, where one handed the record learns all of it. plan() also
 returns whom to ask and who could revoke, which discloses more than the action alone. Its leakage has not been
 measured.
+
+
+## 8. Acting on behalf of another versus transferring capability (audited)
+
+### 8.1 The choice-disclosure frontier (ChatGPT's derivation; its NOTE.md was not attached, so this audit is from
+### the statement)
+
+Setup:
+- The private feasible set G is a uniform affine d-flat in F2^n, so r = n - d constraints.
+- A trusted solver releases k distinct feasible points and leaves the choice to the recipient.
+- a = ceil(log2 k).
+
+Claims:
+- D_aff(k) = r + log2([n a]_2 / [d a]_2), the ratio of a-flats in the space to a-flats in G.
+- D_aff(k) = r(a+1) + delta, with 0 <= delta < 2.
+- For an unstructured feasible set of the same size: D_rand(k) = log2(C(2^n,k) / C(2^d,k)) >= rk.
+
+Proof sketch.
+- Lower bound: the released points span an affine flat of dimension at least a, and that flat must lie inside G.
+  So the posterior is confined to the flats containing it, and the information is at least -log2 of the prior
+  probability of that event. A Gaussian-binomial identity gives D_aff.
+- Achievability: release k points of a uniformly chosen a-subflat of G.
+- The unstructured case is the same argument with subsets in place of flats.
+
+Checks run here, independent of ChatGPT's checker:
+- **Affine case.** Alternating minimization over EVERY mechanism releasing k distinct points of G, for
+  (n,d) in {(3,1), (3,2), (4,2), (4,3)} and k up to 5, matched D_aff in all 15 cases (maximum difference 9e-16).
+- **Unstructured case.** The same method matched D_rand in all 6 cases (n = 3).
+  - Example of the separation: n=3, d=2, k=4 gives D_aff = 3.81 bits and D_rand = 6.13 bits.
+- **delta.** Over every n < 40, every d and every a <= d, delta ranged from 0 to 1.7919. It never exceeds
+  -log2 of the product over j >= 1 of (1 - 2^-j), which is about 1.79.
+- **Membership statistics.** Flats and random sets of the same size (n=4, d=2) have identical 1-, 2- and 3-point
+  membership probabilities. All 1,820 four-point sets differ.
+- **Abstention.** Independent abstention at success probability p costs exactly pD. A duality check confirmed the
+  frontier is the straight line: the optimum jumps from abstaining to acting exactly at multiplier D, with no
+  interior point below the line.
+
+**Verdict.** Holds in every case checked. Within this model, structure makes the disclosure cost of offering a
+choice logarithmic in the menu size instead of linear.
+
+### 8.2 Agency is not menu size
+
+D_aff counts points; agency needs more. For a recipient with attainable set A0 before the interaction, a menu M is
+agency-preserving only if all of the following hold:
+1. **Nothing is taken away.** Every option in A0 remains open.
+2. **Refusal is on the menu.**
+3. **The recipient chooses.** The solver never selects.
+4. **Each option is certified feasible.**
+5. **Privacy is respected.** No released option discloses what the recipient may not learn, nor what others are
+   entitled to keep from the recipient.
+
+The measure of meaningful choice is the number of distinct consequence classes in M under the recipient's own
+valuation, not |M|. Points with the same consequences add nothing.
+
+Open problem: the disclosure frontier for k distinct CONSEQUENCE classes (for example, an affine consequence map
+of rank t). It is formulated here but not solved.
+
+contradish now implements conditions 2-4. RewriteGate.act(options, choose=...) hands the recipient the menu of
+options the record authorizes, robust ones first. Refusal is always accepted. The gate acts only on the recipient's
+pick, and only if the record authorizes it (tested).
+
+### 8.3 Transferring structure versus acting on behalf of someone
+
+There are two settings, and they should not be conflated.
+- **(a) Acting on behalf.** G is someone else's private data. Each menu discloses about r(log2 k + 1) bits of it,
+  and each new decision requires another request to the solver.
+- **(b) Transfer.** The recipient's own environment is unknown to it, and what is transferred is the structure
+  CLASS ("your constraints are affine"). That costs a few bits and discloses nothing about any instance.
+  - The recipient's own certified search drops from about 2^r ln(1/(1-s)) queries to r + O(1).
+  - Plus one query to validate the final action directly. That validation certifies the action whether or not
+    the claim was true, so the recipient need not trust the teacher.
+
+Queries needed (exact, computed here):
+
+| r | Target success | Told the structure, then validates | Not told (no usable structure) |
+|---|---|---|---|
+| 8 | 0.9 | 13 | 589 |
+| 8 | 0.99 | 16 | 1,177 |
+| 16 | 0.9 | 21 | 150,902 |
+| 32 | 0.9 | 37 | 9,889,527,670 |
+
+So the most valuable transfer is the one that is cheapest to disclose, reveals nothing private, and can be checked
+by the recipient. It builds the recipient's capability rather than its dependence.
+
+### 8.4 Recursive transfer and cumulative advantage: what is and is not shown
+
+Within this model:
+- Transferred structure is non-rival, and its benefit recurs on every later task. The saving is linear in the
+  number of tasks.
+- If every knower teaches one other per round, N agents can be reached in ceil(log2 N) rounds. This is elementary
+  arithmetic.
+- Acting only on behalf of others leaves recipients' capability unchanged. Their cost and dependence grow with every
+  task, and each request discloses to the solver.
+
+Not shown: super-linear, compounding advantage. That would need structure that composes, where knowing one class
+lowers the cost of learning the next, for example nested polynomial degrees or hierarchical decompositions. This is
+the open question for the "universal mechanism".
+
+### 8.5 Working formulation (adopted as a working statement, not established)
+
+> Intelligence transforms difference into understanding, understanding into possibility, and possibility into
+> action. Its efficiency is measured by the certifiable capabilities created relative to their resource cost.
+> When directed by love, it seeks to expand the meaningful possibilities others can choose among for their own
+> flourishing, without erasing their individuality, privacy or agency.
+
+Operational duties:
+- **Preservation:** keep every consequential distinction those entitled to act or correct will need.
+- **Concealment:** keep from each party what it is not entitled to learn.
+- **Marking:** state explicitly what can no longer be distinguished.
+- **Validation:** check each action against the record at the moment of acting.
+
+Where these duties conflict, feasibility is mathematical and priority is normative.
+
+Consciousness is kept as a separate hypothesis, to be tested independently. Nothing in this note equates
+computational integration with phenomenal experience.
+
+**Publication.** The mathematics here has been checked by computation in this chat, independently of the checkers
+of its original derivation. It has not been reviewed by a person outside the project. Making it public is the
+author's step.

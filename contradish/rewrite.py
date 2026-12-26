@@ -600,11 +600,17 @@ def plan(law, events, options: Sequence[Action], futures=(), marks=None) -> dict
     return out
 
 
-def _gate_act(self, options, source: Optional[Callable[[], List[dict]]] = None) -> dict:
+def _gate_act(self, options, source: Optional[Callable[[], List[dict]]] = None,
+              choose: Optional[Callable[[List[str]], Optional[str]]] = None) -> dict:
     """Act through the gate: choose among `options` on the working state, then VALIDATE the choice against the
     record (refreshed from `source` if given: the system of record, which others write to) before acting. A working
     state can be stale, however carefully it was certified: an authorization it shows that the record no longer
-    gives is refused, with the plan from the record."""
+    gives is refused, with the plan from the record.
+
+    When the choice is someone else's to make, pass `choose`: it receives the menu (the options the record
+    authorizes, robust ones first) and returns one of them or None (refusal, always available). The gate never
+    chooses for them; it acts only on what they chose, and only if the record authorizes it. Without `choose`, the
+    agent's own first authorized option is taken."""
     if source is not None:
         fresh = list(source())
         new = [e for e in fresh if K.canon(e) not in {K.canon(x) for x in self.full}]
@@ -613,6 +619,17 @@ def _gate_act(self, options, source: Optional[Callable[[], List[dict]]] = None) 
     fut = self._fut()
     work = plan(self.law, self.events, options, marks=self.marks)
     rec = plan(self.law, self.full, options, futures=fut)
+    if choose is not None:
+        menu = rec["robust"] + [x for x in rec["authorized"] if x not in rec["robust"]]
+        picked = choose(list(menu))
+        if picked is None:
+            return {"act": None, "validated": True, "why": "refused by the one whose choice it is", "menu": menu,
+                    "plan": rec}
+        if picked not in menu:
+            return {"act": None, "validated": False, "why": f"{picked!r} is not among the authorized options",
+                    "menu": menu, "plan": rec}
+        return {"act": picked, "validated": True, "chosen_by": "recipient", "menu": menu,
+                "robust": picked in rec["robust"], "revocable_by": rec["revocable_by"].get(picked, []), "plan": rec}
     choice = work.get("choose")
     if choice is not None and choice not in rec["authorized"]:
         return {"act": None, "validated": False, "why": f"the working state authorizes {choice}; the record does not",
