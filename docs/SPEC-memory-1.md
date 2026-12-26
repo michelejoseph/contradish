@@ -1,6 +1,6 @@
 # Specification: verified memory transformations (contradish.memory/1, contradish.transform_verdict/1)
 
-Version 1.0, 2026-10-27. This document is normative where it says MUST. Reference implementation: `contradish/transform.py`. Reference verifier: `contradish/memory_check.py` (standard library only). Conformance vectors: `conformance/transform/`.
+Version 1.0, 2026-10-27. This document is normative where it says MUST. Reference implementation: `contradish/research/transform.py`. Reference verifier: `contradish/memory_check.py` (standard library only). Conformance vectors: `conformance/transform/`.
 
 ## 1. Purpose
 

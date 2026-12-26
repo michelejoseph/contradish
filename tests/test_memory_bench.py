@@ -1,4 +1,4 @@
-"""contradish's memory against existing memory update rules (contradish/memory_bench.py), and the compile cache."""
+"""contradish's memory against existing memory update rules (contradish/research/memory_bench.py), and the compile cache."""
 import json
 import time
 

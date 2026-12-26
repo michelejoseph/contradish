@@ -175,7 +175,7 @@ def test_blocks_are_looked_up_from_the_explorer(tmp_path):
 
 
 def test_verify_reports_the_time_proof_beside_a_receipt(tmp_path):
-    src = os.path.join(os.path.dirname(V.__file__), "..", "receipts")
+    src = os.path.join(os.path.dirname(__import__("contradish").__file__), "..", "receipts")
     names = sorted(n for n in os.listdir(src) if n.endswith(".json")) if os.path.isdir(src) else []
     receipt = next((n for n in names if "receipt" in n and "opening" not in n), None)
     if receipt is None:

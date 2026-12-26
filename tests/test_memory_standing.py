@@ -1,4 +1,4 @@
-"""Rules and preferences in memory, governed by who has the right to make them (contradish/memory_standing.py),
+"""Rules and preferences in memory, governed by who has the right to make them (contradish/research/memory_standing.py),
 re-derived by the independent checker (change_check.py)."""
 
 import copy

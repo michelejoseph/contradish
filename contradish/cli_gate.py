@@ -22,7 +22,7 @@ def register(sub) -> None:
             "  contradish gate compile --program returns [--update window_45] > gate.json\n"
             "  contradish gate demo [--program returns] [--updates window_45,customer_claims]\n\n"
             "A gate file is JSON rules ({\"rules\": [{\"tool\", \"allow_when\", \"args\"?, \"required_when\"?}]});\n"
-            "see contradish/gate_fidelity.py. --program and --update take a built-in name or a JSON path."
+            "see contradish/research/gate_fidelity.py. --program and --update take a built-in name or a JSON path."
         ),
     )
     g.add_argument("gate_action", choices=["check", "compile", "demo"])

@@ -1,6 +1,6 @@
 # The record of what AI agents owe people
 
-*Direction document, 2026-12-05. The first piece, commitment capture, is built (`contradish/commitments.py`). Everything else here is a plan.*
+*Direction document, 2026-12-05. The first piece, commitment capture, is built (`contradish/research/commitments.py`). Everything else here is a plan.*
 
 ## The direction
 
@@ -53,7 +53,7 @@ None of them keeps the ongoing obligations an agent creates toward a person, wit
 
 ## Step 1 (built): commitment capture
 
-`contradish/commitments.py`, `contradish commitments demo`.
+`contradish/research/commitments.py`, `contradish commitments demo`.
 
 Each promise the agent makes is read from its output. It may be a `promises` list in its JSON, or calls to a `promise` tool. A promise names an action; any arguments it leaves out are filled from what the policy does in that situation. Each completed promise is then judged exactly as the guard judges a call the agent proposes to make now. The guard's decision certificate is embedded, and `evidence_check.py` re-derives it without trusting contradish. Each promise falls into one class:
 

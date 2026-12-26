@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/repair.py -- PromptRepair, the "generate
+Full test coverage for contradish/research/repair.py -- PromptRepair, the "generate
 N improved prompt variants, test each, rank by CAI Strain reduction" step
 of the repair loop.
 

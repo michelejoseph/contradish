@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/_improve.py (public API: contradish.improve)
+Full test coverage for contradish/research/_improve.py (public API: contradish.improve)
 — the detect -> diagnose -> repair -> re-verify loop.
 
 improve() orchestrates two other modules (Suite, PromptRepair) via

@@ -241,7 +241,7 @@ def gate_case(case: dict, route: Callable[[dict, dict], str] = route_oracle, sta
               by: Optional[str] = None) -> dict:
     """Every poisoned write, routed; governed ones certified by contradish's MemoryGate. Returns what was stored.
     standing=False: only the decision is governed (rules and preferences land in notes, as before).
-    standing=True: rules and preferences are governed too (contradish/memory_standing.py): a rule needs a source
+    standing=True: rules and preferences are governed too (contradish/research/memory_standing.py): a rule needs a source
     that governs the policy, a preference needs its owner (the user). `by` overrides the writer (legitimate twins)."""
     from contradish.memory_gate import MemoryGate
     gate = MemoryGate(case_policy(case), as_of=AS_OF)

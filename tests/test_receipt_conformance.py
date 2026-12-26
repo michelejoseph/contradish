@@ -49,7 +49,7 @@ def test_every_verdict_is_covered():
 
 
 def _issued():
-    """Receipts as the issuer (contradish/proof.py) makes them, one per verdict and shape it can produce."""
+    """Receipts as the issuer (contradish/research/proof.py) makes them, one per verdict and shape it can produce."""
     from tests.test_proof import _receipt
     cases = [dict(), dict(approvers=["@mossaka"]), dict(merged_by="mossaka"), dict(merged_by="copilot-swe-agent[bot]"),
              dict(owners=("@o/team",)), dict(owners=("@o/team",), teams={"@o/team": ["@lpcox"]}), dict(merged_by=None),

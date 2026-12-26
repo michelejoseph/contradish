@@ -32,7 +32,7 @@ and G. For any pipeline Z_0 -> Z_1 -> ... -> Z_k in which each stage depends onl
   deployments.
 - **(c) One bit from the record restores it.** I(Y; B) = H(Y).
 
-The proof is in the docstring of `contradish/channel.py` and in section 6 of the paper
+The proof is in the docstring of `contradish/research/channel.py` and in section 6 of the paper
 ([papers/boundary](../papers/boundary/boundary.pdf)). `contradish channel theory` checks (a), (b) and (c) exactly on 300
 random stochastic pipelines over a finite world. The largest assigned information after a dropping stage is 1e-15
 bits, which is floating-point zero.

@@ -1,6 +1,6 @@
 # Purpose, not substrate: does what a transformation is for decide what it destroys?
 
-Instrument: `contradish/purpose.py`. Preregistration: `docs/PREREGISTRATION_purpose.md`. Builds on
+Instrument: `contradish/research/purpose.py`. Preregistration: `docs/PREREGISTRATION_purpose.md`. Builds on
 `docs/FRAGILITY.md` (where the transformation explained 47-57% of which distinctions were lost, the system 13-19%).
 
 **The hypothesis.** The purpose of a transformation produces a predictable pattern of information loss, whatever

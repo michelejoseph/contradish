@@ -420,7 +420,7 @@ def _policy_versions(ev, problems):
 
 
 def _standing_of_entries(st):
-    """Rules and preferences in memory, re-derived here (contradish/memory_standing.py is not imported).
+    """Rules and preferences in memory, re-derived here (contradish/research/memory_standing.py is not imported).
     A rule needs a writer whose source entry governs its clause or "*"; a preference needs its current owner (or,
     when new, its stated owner) or one of that owner's named delegates. Exact comparison of each entry."""
     who, src, dl = st.get("proposed_by"), st.get("sources") or {}, st.get("preference_delegates") or {}

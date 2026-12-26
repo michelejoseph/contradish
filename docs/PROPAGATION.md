@@ -1,6 +1,6 @@
 # How correctability survives or deteriorates across transformations
 
-Theory: `formal/propagation.py` (P1-P5, exact). Measured law: `contradish/propagation.py` (exploratory). Replication:
+Theory: `formal/propagation.py` (P1-P5, exact). Measured law: `contradish/research/propagation.py` (exploratory). Replication:
 `docs/PREREGISTRATION_propagation.md`. Builds on `docs/CORRECTION_INVARIANTS.md`, `docs/RECOVERABLE.md` and
 `docs/MINIMUM_COST.md`.
 

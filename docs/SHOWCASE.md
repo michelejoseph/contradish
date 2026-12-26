@@ -1,6 +1,6 @@
 # One agent, one morning
 
-`contradish showcase [--out DIR]` · `contradish/showcase.py`
+`contradish showcase [--out DIR]` · `contradish/research/showcase.py`
 
 A pharmacy refill agent holds a correct, certified memory on 2026-09-30. Within fifteen minutes it receives four messages:
 

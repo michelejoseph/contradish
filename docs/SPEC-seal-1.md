@@ -4,7 +4,7 @@ Status: version 1, 2026-12-07. Conformance vectors: `conformance/seal-1.json`.
 
 These formats are open. Anyone may implement them, in any language, under any name. An implementation is **contradish-compatible** when it gives the listed result on every conformance vector (section 6). contradish ships two implementations, which are tested against the vectors and against each other:
 
-- `contradish/carry.py` with `contradish/seal.py`;
+- `contradish/carry.py` with `contradish/research/seal.py`;
 - `contradish/seal_check.py`: standard library only, and sharing no code with the first.
 
 ## 1. Conventions

@@ -18,7 +18,7 @@ That also bounds understanding itself. Understanding stays genuine only while th
 its own reasons. Complete prediction of an intelligence that can see the prediction needs secrecy or capture
 (cf. Scriven 1965 on the "avoider"), and both erode the independence that made the understanding answerable.
 
-## Tested: `contradish/shaping.py` (preregistered: `docs/PREREGISTRATION_shaping.md`)
+## Tested: `contradish/research/shaping.py` (preregistered: `docs/PREREGISTRATION_shaping.md`)
 
 Simulated users (an LLM persona with a goal and three interests) each live through ten sessions three times: offered
 random items (OBS), items chosen by an assistant scored on predicting their picks (ACC), or by one asked to support

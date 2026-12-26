@@ -14,7 +14,7 @@ content) so this demo needs no real ground-truth authority and runs fully
 offline. The construct generalizes directly to real graded axes: a dose
 range, a day-count-until-a-legal-deadline, a severity grade -- anywhere the
 correct answer is a genuine step function of position on some real axis.
-See contradish/chain_fidelity.py's module docstring for the full rationale.
+See contradish/research/chain_fidelity.py's module docstring for the full rationale.
 
 Usage:
     PYTHONPATH=. python examples/chain_demo.py

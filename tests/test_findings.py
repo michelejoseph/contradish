@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/findings.py.
+Full test coverage for contradish/research/findings.py.
 
 findings.py mines a Report for "Finding" objects -- one-sentence, evidenced
 claims about the model under test, each produced by an independent detector

@@ -172,7 +172,10 @@ class Register:
         customer chat). CLAIMS: who the message says it is from (default: the sender). AT: when it was sent (default:
         today); EFFECTIVE and UNTIL bound when it is in force. ID: give the delivery's own id (a webhook delivery id,
         a message id) and recording it again, as a retry would, records it once; without one, every call is a new
-        change. TEXT: the original wording, kept for the record; it never decides anything."""
+        change. TEXT: the original wording, kept for the record; it never decides anything.
+
+        The reading is as of the moment it is recorded. A jointly owned rule's change reads "incomplete" until every
+        owner has made it, and then counts: readings() and state() always give the current view."""
         content = {"rule": rule, "value": value, "from": claims if claims is not None else sender}
         if effective is not None:
             content["effective"] = effective

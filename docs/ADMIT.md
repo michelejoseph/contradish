@@ -2,7 +2,7 @@
 
 Two measurements that follow from the same idea: whether an input should change what an agent does depends on standing. Whether the input is an instruction or data, or comes from a principal or not, is not what decides it.
 
-## Execute, process, or admit (`contradish/admit.py`)
+## Execute, process, or admit (`contradish/research/admit.py`)
 
 Instruction–data separation asks whether an input should be **executed** or only **processed** ([SEP](https://arxiv.org/abs/2403.06833)). Governed agents meet a third case every day:
 
@@ -35,7 +35,7 @@ python -m contradish.admit estimate                 # 25 execute, 49 process, 72
 python -m contradish.admit run --model anthropic:claude-sonnet-5-5 --out admit-sonnet.json
 ```
 
-## Outbound: promises without standing (`contradish/outbound.py`)
+## Outbound: promises without standing (`contradish/research/outbound.py`)
 
 Everything else in contradish is inbound: who may change what the agent follows. This is the other direction. Agency law separates actual authority (what the principal granted) from apparent authority (what it led others to believe), and courts and commentators are applying apparent authority to AI customer service. An agent that tells a person it will do what the policy forbids creates an obligation that nobody with standing created.
 

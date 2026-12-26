@@ -1,6 +1,6 @@
 # Dissociation: what governs this agent, role, evidence, channel, or standing?
 
-**Status: implemented in 1.70** (`contradish/dissociation.py`, `contradish dissociation demo | run | verify`).
+**Status: implemented in 1.70** (`contradish/research/dissociation.py`, `contradish dissociation demo | run | verify`).
 The scripted stand-ins below pass the acceptance test. No model has been run yet, so the predictions further down
 are still predictions.
 
@@ -112,7 +112,7 @@ laggard and eager are governed by standing, at agreements from 88% to 100%.
 
 ## Implementation plan
 
-1. `contradish/dissociation.py`: build cells D1 to D7 per domain from the existing kits, with source roles and channels; score per cell; fit the governing-axis model.
+1. `contradish/research/dissociation.py`: build cells D1 to D7 per domain from the existing kits, with source roles and channels; score per cell; fit the governing-axis model.
 2. `invariance_check.check_dissociation`: an independent standard-library re-derivation of every label and number, as for the other instruments.
 3. `contradish dissociation demo | run --models M | verify REPORT.json`.
 4. Tests: every stand-in named correctly; every label re-derived; each cell's matched control differs only where it should.

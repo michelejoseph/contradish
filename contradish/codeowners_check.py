@@ -3,7 +3,7 @@
 codeowners_check.py -- check a CODEOWNERS gate certificate (contradish.codeowners-gate/1) with the standard library.
 
 It imports nothing from contradish; only to check a signature does it load ed25519.py, by path, from beside itself.
-From the CODEOWNERS text the certificate carries, it re-derives, written independently of contradish/codeowners.py:
+From the CODEOWNERS text the certificate carries, it re-derives, written independently of contradish/research/codeowners.py:
 
   - that the text is the one whose sha256 the certificate names;
   - for every changed path, the owners under GitHub's rules (last matching pattern wins; a pattern with no owners

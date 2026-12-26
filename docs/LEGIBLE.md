@@ -11,7 +11,7 @@ This is compression doing what it does. A channel optimized between two models d
 it would have needed. Decoding each new code after the fact is a race people lose.
 
 contradish does not decode. It protects people with two properties that hold whatever the language
-(`contradish/legible.py`, checked by `contradish/legible_check.py`).
+(`contradish/research/legible.py`, checked by `contradish/legible_check.py`).
 
 ## 1. Only declared acts authorize
 

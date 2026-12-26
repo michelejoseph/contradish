@@ -21,7 +21,7 @@ The exploration-exploitation trade-off; Kuhn on anomaly and paradigm change; lea
 workshop), Belief-R (Wilie et al. 2024), BeliefShift, BeliefTrack, EvolveCast. Summaries omit scope-limiting details
 and overgeneralize (Peters and Chin-Yee 2025).
 
-## What is tested: `contradish/framebound.py` (preregistered: `docs/PREREGISTRATION_framebound.md`)
+## What is tested: `contradish/research/framebound.py` (preregistered: `docs/PREREGISTRATION_framebound.md`)
 
 Not whether a model revises a belief when shown counterevidence, but whether the counterevidence **survives
 compression into memory**, against matched neutral observations from the same domain, across a capability ladder,

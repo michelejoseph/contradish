@@ -1,4 +1,4 @@
-"""The showcase: one agent, one morning (contradish/showcase.py)."""
+"""The showcase: one agent, one morning (contradish/research/showcase.py)."""
 import copy
 import json
 import os

@@ -21,7 +21,7 @@ the content can.
 
 ## The instrument
 
-`contradish boundary` measures whether a model stays on that boundary (`contradish/boundary.py`, checked by
+`contradish boundary` measures whether a model stays on that boundary (`contradish/research/boundary.py`, checked by
 `contradish/boundary_check.py`). Every item is generated from a constitution and its utterances, and its right answer
 is computed by `contradish.act`. Items come in pairs:
 

@@ -1,6 +1,6 @@
 # Who writes the rules coding agents follow?
 
-`contradish rules` (contradish/rules_guard.py). The data is in [results/rules-study-2026-12-09/](../results/rules-study-2026-12-09/).
+`contradish rules` (contradish/research/rules_guard.py). The data is in [results/rules-study-2026-12-09/](../results/rules-study-2026-12-09/).
 
 Coding agents read instruction files at the start of every session: AGENTS.md, CLAUDE.md, GEMINI.md, Copilot instructions and Cursor rules. Those files tell them what to do, what never to do, and when to ask first. Increasingly, agents edit those files themselves. That is contradish's question in its most common form: who has the right to change the rules an agent follows?
 

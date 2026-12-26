@@ -1,5 +1,5 @@
 """
-Tests for contradish/transition.py -- the transition contract (the atomic
+Tests for contradish/research/transition.py -- the transition contract (the atomic
 object) and how faithfully a system moves through one. No API calls.
 """
 

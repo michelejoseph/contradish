@@ -13,7 +13,7 @@ from contradish import conservation as C
 from contradish import conservation_demo as D
 from contradish import execution as E
 
-_here = os.path.join(os.path.dirname(os.path.abspath(C.__file__)), "conservation_check.py")
+_here = os.path.join(os.path.dirname(os.path.abspath(__import__("contradish").__file__)), "conservation_check.py")
 _s = importlib.util.spec_from_file_location("_cc_test", _here)
 CC = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(CC)

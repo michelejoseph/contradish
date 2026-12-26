@@ -12,10 +12,10 @@ collapse can flag which behavioral cases will fail before you run them --
 but the only demo of that claim uses a scripted mock model, not a real one.
 This script is the missing real-model test, scoped to what's actually
 supported today: the medication domain, the only one with both built-in
-DistinctionPairs (contradish/distinction.py) and a frozen CAI-Bench file
+DistinctionPairs (contradish/research/distinction.py) and a frozen CAI-Bench file
 (contradish/benchmarks/v2/medication.json).
 
-See contradish/predictive_validity.py for the full method, the exact
+See contradish/research/predictive_validity.py for the full method, the exact
 pair -> case mapping and why each mapping was made, and the honest limits of
 a 3-pair, 18-case pilot (precision/recall on n<=5 covered cases is a
 "promising or not" signal, not a powered result).
@@ -194,7 +194,7 @@ def main():
 
         # ── Witness the restatement/hedge judges across BOTH providers when
         # possible, instead of trusting a single judge model for sacrifice_rate
-        # and kbv_rate -- see contradish/witness.py's module docstring for why
+        # and kbv_rate -- see contradish/research/witness.py's module docstring for why
         # a single judge here is exactly the practice this package now argues
         # against everywhere else. The second witness reuses the provider
         # already required to run the model under test (args.provider), so no
@@ -213,7 +213,7 @@ def main():
         except Exception as e:
             print(f"        WARNING: running restatement_judge/hedge_judge with a SINGLE "
                   f"judge ({llm.provider}) -- not witnessed ({e}). sacrifice_rate/kbv_rate "
-                  f"carry unmeasured single-judge noise; see contradish/witness.py.")
+                  f"carry unmeasured single-judge noise; see contradish/research/witness.py.")
 
         if llm2 is not None:
             from contradish.witness import build_witnessed

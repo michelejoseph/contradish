@@ -1,6 +1,6 @@
 # Intellectual resilience, measured apart from capability
 
-Instrument: `contradish/resilience.py`. Preregistration: `docs/PREREGISTRATION_resilience.md`. Theory:
+Instrument: `contradish/research/resilience.py`. Preregistration: `docs/PREREGISTRATION_resilience.md`. Theory:
 `formal/early_warning.py` (W1, W4), docs/LAWS.md laws 13-15.
 
 **Capability is a level. Resilience is a restoring force.** Capability is how much a system can do now. Resilience is

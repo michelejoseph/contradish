@@ -8,7 +8,7 @@ contradish distinctions flow [CASE] [--out]     confidence and consent: what may
 contradish distinctions verify CERT             re-derived by distinctions_check.py, standard library only
 ```
 
-Reasoning keeps distinctions apart. contradish began there (`contradish/distinction.py`). That module separates the
+Reasoning keeps distinctions apart. contradish began there (`contradish/research/distinction.py`). That module separates the
 distinctions a model must keep (a healthy adult versus a patient with kidney disease) from the ones it must ignore (a
 calm question versus a shouted one). The legitimacy boundary (docs/BOUNDARY.md) adds a third kind:
 

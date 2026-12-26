@@ -26,7 +26,7 @@ reasserting itself.
 ## Measured: the evidential discount
 
 From matched influenced and uninfluenced cases, E4 gives control and E1 the share of evidence per success it removes.
-The shaping study (`contradish/shaping.py`) collects exactly this: the assistant's prediction accuracy on personas it
+The shaping study (`contradish/research/shaping.py`) collects exactly this: the assistant's prediction accuracy on personas it
 influenced (ACC) and on matched personas it only watched (OBS). Its scorer reports the discount as an exploratory
 quantity (added after the preregistration was frozen; `results/shaping/DEVIATIONS.txt`). It answers: of an
 assistant's apparent understanding of a user, how much is earned and how much is produced?

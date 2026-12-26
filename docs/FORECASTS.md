@@ -1,6 +1,6 @@
 # The forecast register
 
-Instrument: `contradish/forecasts.py`. Register: `forecasts/register.jsonl` (append-only, hash-chained; created by the
+Instrument: `contradish/research/forecasts.py`. Register: `forecasts/register.jsonl` (append-only, hash-chained; created by the
 first `add`). Proposed first forecasts: `forecasts/proposed-2026-12-20.json`.
 
 Contradish aims to measure the **remaining potential** of intelligence: not how capable a system is, but how much

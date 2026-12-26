@@ -40,7 +40,7 @@ The primary measures and their rules are fixed by the original preregistration a
 Anything else is inconclusive. Report all three, with intervals, whatever they show.
 
 **Most valuable:** a replication that also derives its own predictions from another vendor's models (with
-`contradish/fragility.py` on that vendor's retention runs, frozen before people write), and tests them on a different
+`contradish/research/fragility.py` on that vendor's retention runs, frozen before people write), and tests them on a different
 population. That addresses the two main limits of the original: one model family and one human sample.
 
 ## Reporting

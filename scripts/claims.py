@@ -28,6 +28,13 @@ STATUSES = ("proved", "measured", "modeled", "argued", "protocol", "open")
 BEGIN, END = "<!-- register:begin -->", "<!-- register:end -->"
 
 
+def moved(path: str) -> str:
+    """Where a module recorded as contradish/X.py lives now: research modules moved to contradish/research/ and still
+    import as contradish.X (docs/LAYOUT.md). The register keeps the path as recorded."""
+    head, _, name = path.replace(os.sep, "/").rpartition("/")
+    return f"contradish/research/{name}" if head == "contradish" else path
+
+
 def load():
     return json.load(open(os.path.join(ROOT, "docs", "claims.json"), encoding="utf-8"))
 
@@ -46,7 +53,7 @@ def problems(claims):
         if not c.get("refuted_if", "").strip():
             out.append("%s: no refutation criterion" % c.get("id"))
         for e in c.get("evidence", []):
-            if not os.path.exists(os.path.join(ROOT, e)):
+            if not os.path.exists(os.path.join(ROOT, e)) and not os.path.exists(os.path.join(ROOT, moved(e))):
                 out.append("%s: evidence %s does not exist" % (c.get("id"), e))
     return out
 

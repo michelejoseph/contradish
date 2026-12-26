@@ -4,7 +4,7 @@
 **Conformance:** `conformance/receipt-1.json` (49 vectors), run by `conformance/run_receipt.py`.
 **Checkers:** `contradish/proof_receipt_check.py` (Python, standard library) and the verify page
 (`contradish/proof_page.html`, browser JavaScript and WebCrypto, served at https://contradish.com/verify). They
-share no code, and both pass every vector. **Issuer:** `contradish/proof.py`.
+share no code, and both pass every vector. **Issuer:** `contradish/research/proof.py`.
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119 and RFC 8174.
 

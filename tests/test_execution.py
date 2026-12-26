@@ -1,4 +1,4 @@
-"""Execution receipts (contradish/execution.py) and their independent checker (execution_check.py)."""
+"""Execution receipts (contradish/research/execution.py) and their independent checker (execution_check.py)."""
 import copy
 import json
 import os

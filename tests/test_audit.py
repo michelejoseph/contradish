@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/audit.py.
+Full test coverage for contradish/research/audit.py.
 
 audit.py has one public entry point, `to_audit_html(report, **kwargs)`, which
 renders a self-contained compliance/audit HTML document from a Report. It is

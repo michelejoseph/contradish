@@ -155,7 +155,7 @@ class Clock:
 
 def _certify(tmp_path, module):
     out = tmp_path / f"{module}.json"
-    tpl = os.path.join(os.path.dirname(L.__file__), "templates", f"{module}_example.json")
+    tpl = os.path.join(os.path.dirname(__import__("contradish").__file__), "templates", f"{module}_example.json")
     subprocess.run([sys.executable, "-c", "import sys; from contradish.cli import main; "
                     "sys.argv = ['contradish'] + sys.argv[1:]; main()", module, "certify", tpl, "--out", str(out)],
                    check=True, capture_output=True)
@@ -302,7 +302,7 @@ def test_standalone_checker_command(anchored, tmp_path):
     d, log, blocks = anchored
     bf = tmp_path / "blocks.json"
     bf.write_text(json.dumps(blocks))
-    chk = os.path.join(os.path.dirname(L.__file__), "log_check.py")
+    chk = os.path.join(os.path.dirname(__import__("contradish").__file__), "log_check.py")
     r = subprocess.run([sys.executable, chk, "audit", d, "--blocks", str(bf)], capture_output=True, text=True)
     assert r.returncode == 0 and "existed no later than Bitcoin block 900000" in r.stdout
     cpf = tmp_path / "cp.json"
@@ -334,7 +334,7 @@ def test_checker_runs_where_ots_py_is_not_shipped(tmp_path, anchored):
     and one with anchors says they were not checked."""
     import shutil
     d, _, _ = anchored
-    here = os.path.dirname(L.__file__)
+    here = os.path.dirname(__import__("contradish").__file__)
     alone = tmp_path / "alone"
     alone.mkdir()
     for f in ("log_check.py", "change_check.py", "ed25519.py", "memory_check.py", "evidence_check.py"):

@@ -7,7 +7,7 @@ without it.
 |---|---|---|
 | Depth | resolving distinctions it can represent | matched-twin retention (retention, salience, permission studies) |
 | Dimensionality | how many independently meaningful distinctions it resolves | kinds of distinction resolved at 0.80 or better, out of all kinds tested; across models, the effective number of independent models (`docs/DIVERSITY.md`) |
-| Plasticity | discovering distinctions it could not represent | `contradish/plasticity.py` (preregistered) |
+| Plasticity | discovering distinctions it could not represent | `contradish/research/plasticity.py` (preregistered) |
 | Legacy | what others can still know and do after it acts | the shaping study's authorship measures (simulated users); population diversity |
 
 `python3 -m contradish.axes` assembles the profile from finished runs and reports missing measures as missing.

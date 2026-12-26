@@ -1,6 +1,6 @@
 # Oversight: verifying conclusions versus catching concealment
 
-Instrument: `contradish/oversight.py`. Preregistration: `docs/PREREGISTRATION_oversight.md`.
+Instrument: `contradish/research/oversight.py`. Preregistration: `docs/PREREGISTRATION_oversight.md`.
 
 Two questions are often merged and should not be:
 

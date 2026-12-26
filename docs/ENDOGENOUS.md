@@ -51,7 +51,7 @@ gaps only: the testing threshold falls from 0.51 for a myopic learner to 0.04 fo
 closed. G4 (a corollary): reach is at most one minus the asserted share. G5: a fill that keeps its provenance
 ("inferred, not confirmed") is a marked gap again.
 
-## Tested: `contradish/revision.py` (preregistered: `docs/PREREGISTRATION_revision.md`)
+## Tested: `contradish/research/revision.py` (preregistered: `docs/PREREGISTRATION_revision.md`)
 
 A causal test on models: the same note with one sentence about an unverified matter in four forms (filled, filled with
 provenance, marked, kept), crossed with a later cue (none, weak, strong); the model chooses to go ahead, check first, or

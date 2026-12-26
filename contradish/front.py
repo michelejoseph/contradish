@@ -91,15 +91,15 @@ For agents:   claude mcp add contradish -- uvx contradish mcp     (then call sta
 Everything else (studies, instruments, research):   contradish lab
 """
 
-FRONT = """contradish: intelligence is optimization that preserves the possibility of its own refutation.
-An AI system may optimize almost everything, but not its referee, its evidence, its ledger or its veto (docs/REFUTATION.md).
+FRONT = """contradish: who may change what an AI agent follows, decided outside the agent, with proof.
 
-Its question: what must stay the same when an AI system changes itself?
+Start here (docs/QUICKSTART.md):
+  contradish act demo                                  the same text is a change in one channel and nothing in another
+  python examples/verify/00_register_quickstart.py     the standing record and the gate, end to end, self-checking
+  In Python:   from contradish import Register         declare who may change what, record, brief an agent, gate, verify
 
-Human authority over it, in three layers: over decisions, over the information they rest on, and over which
-questions stay open. An AI system rewrites itself constantly (memory, summaries, handoffs, a new model) and has
-standing over almost none of that, so contradish keeps one record outside the system, checks every change against
-it, from outside and from inside, and issues receipts anyone can check offline. No model, no API key, no dependencies.
+Its question: what must stay the same when an AI system changes itself? Human authority over it, kept in one record
+outside the system, every change checked against it, with receipts anyone can check offline (docs/RESEARCH.md).
 
 Declare it:
   contradish start POLICY                              from your policy (plain text is fine) to a checked declaration

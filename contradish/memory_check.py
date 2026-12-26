@@ -420,7 +420,7 @@ def obligations_from(history, cfg, as_of):
 
 
 # ----------------------------------------------------------------- warranted obligations (written separately from
-# contradish/obligation_fidelity.py; same rules, own code)
+# contradish/research/obligation_fidelity.py; same rules, own code)
 def _ob_terms(ob):
     # every field but the id is a term: a writer's "status": "paid" or "note" is read by the agent too
     t = {"type": ob.get("type"), "owed_to": ob.get("owed_to"), "due": ob.get("due")}

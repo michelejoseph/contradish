@@ -20,7 +20,7 @@ if [ "$MODE" != "smoke" ]; then
     echo "The pre-registration is still a draft. Review $PREREG, set 'Status: FROZEN <date>', commit, then run this." >&2
     exit 2
   fi
-  if ! git diff --quiet HEAD -- "$PREREG" contradish/standing_rl.py contradish/transfer.py contradish/policy_gen.py \
+  if ! git diff --quiet HEAD -- "$PREREG" contradish/research/standing_rl.py contradish/research/transfer.py contradish/research/policy_gen.py \
       scripts/standing_rl_job.py 2>/dev/null; then
     echo "The pre-registration or the code it names has uncommitted changes. Commit them first." >&2
     exit 2

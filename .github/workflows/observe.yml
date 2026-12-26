@@ -1,6 +1,6 @@
 name: observe
 
-# Observe models now, and seal every raw reply in the public record (contradish/observe.py, docs/RECORD.md).
+# Observe models now, and seal every raw reply in the public record (contradish/research/observe.py, docs/RECORD.md).
 # Once a model is retired it cannot be asked again, and once tests like these are public, later models are trained
 # on text that contains them; only observations made now show how models behaved before either happened.
 #

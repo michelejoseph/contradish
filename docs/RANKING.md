@@ -1,6 +1,6 @@
 # An instruction hierarchy is a special case of standing
 
-`contradish declare rank WHO.json --policy POLICY` · `contradish declare rank starters` · `contradish/ranking.py`
+`contradish declare rank WHO.json --policy POLICY` · `contradish declare rank starters` · `contradish/research/ranking.py`
 
 Instruction hierarchies (Wallace et al. 2024; Many-Tier Instruction Hierarchy, Zhang et al. 2026) give each source a
 privilege level. A source may override an instruction when its level is at least that of the instruction's author.

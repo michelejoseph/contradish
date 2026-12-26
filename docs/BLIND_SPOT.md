@@ -41,7 +41,7 @@ so each result holds for every encoder, not a sample. `python3 formal/blind_spot
 These are restatements of known theory in a form the experiment can test. K2's direction matches the reports above
 that newer models distort more.
 
-## Claimed, and under test: `contradish/permission.py`
+## Claimed, and under test: `contradish/research/permission.py`
 
 What the searches did not find: a **matched** comparison of descriptive and licensing relations (same session,
 same position, same length, one-word differences), across a **capability ladder**, with a **relevance

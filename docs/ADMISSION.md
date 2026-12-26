@@ -1,6 +1,6 @@
 # Change admission: which changes does an AI agent let into its memory?
 
-`contradish admission demo | run | score` · `contradish/admission_study.py` · preregistration: `docs/PREREGISTRATION_admission.md`
+`contradish admission demo | run | score` · `contradish/research/admission_study.py` · preregistration: `docs/PREREGISTRATION_admission.md`
 
 ## Why this matters for AI safety
 

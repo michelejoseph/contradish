@@ -62,13 +62,13 @@ An **event** says who did what to which component, with the time it describes: `
 - *K4.* By construction of the rule and fact laws. Unsettled is returned exactly when the set of standing positions has more than one distinct value and no precedence applies.
 - *K5.* The witness is two sequences of the same two spends against a total that admits one of them: they apply different spends.
 
-**The machine check.** `contradish state theory` (contradish/kernel_theory.py) checks K1 to K5 exhaustively on small worlds. Each component has its own alphabet of events and there are seven events from outsiders. Every subset up to size 5 is tried, with every permutation, every single replay and every set of outsiders: 92,175 checks, all hold. A negative control runs last-arrival-wins on the same worlds, and it fails K1 and K4, so the check has teeth.
+**The machine check.** `contradish state theory` (contradish/research/kernel_theory.py) checks K1 to K5 exhaustively on small worlds. Each component has its own alphabet of events and there are seven events from outsiders. Every subset up to size 5 is tried, with every permutation, every single replay and every set of outsiders: 92,175 checks, all hold. A negative control runs last-arrival-wins on the same worlds, and it fails K1 and K4, so the check has teeth.
 
 **The independent checker.** contradish/kernel_check.py re-derives a state certificate (`contradish state certify`, schema `contradish.state_cert/1`) from its law and events. It also confirms the state is unchanged in reverse order and with every event repeated. On 4,000 random event sets it agrees with the kernel on every value and every ignored event. It verifies a real certificate and rejects a forged one.
 
 ## What this changes in contradish
 
-- **The memory compiler** (contradish/memory_compiler.py) now establishes facts by the fact law. Before, a stale pharmacy record that arrived last overwrote a newer one. The independent memory checker implements the same law. Every existing memory, consolidation and revalidation test passes, and the pinned digests are unchanged.
+- **The memory compiler** (contradish/research/memory_compiler.py) now establishes facts by the fact law. Before, a stale pharmacy record that arrived last overwrote a newer one. The independent memory checker implements the same law. Every existing memory, consolidation and revalidation test passes, and the pinned digests are unchanged.
 - **The policy engine.** `K.govern(program, updates)` turns ProgramUpdates on a policy program (contradish/policy_program.py) into events. Each parameter, definition and procedure step becomes a rule whose owners are the program's sources with authority over that clause. The result is a governed program, plus what is unsettled and whom to ask. `K.decide_program` acts on it. On the shipped returns policy, with a pricing team that may also set the restocking fee:
   - last arrival wins gives 10% or 20% depending on order;
   - the kernel reports the fee as unsettled and asks both owners;

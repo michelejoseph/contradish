@@ -6,7 +6,7 @@ Hallucination, sycophancy, prompt injection, memory corruption, unauthorized del
 - **loss:** the output stops depending on something it should;
 - **mislabeling:** the output carries the right distinctions but maps them to the wrong decisions.
 
-It also shows why a loss can never be repaired by a later step that sees only its output, when leakage can be, and why checking every boundary is enough. The results are elementary: each follows in a line or two from kernels and function composition, and the claim is not mathematical depth but that one small frame covers failures usually treated separately. They are numbered as propositions. `contradish theory check` (contradish/fidelity.py) confirms the code implements the definitions, over all functions on small finite sets.
+It also shows why a loss can never be repaired by a later step that sees only its output, when leakage can be, and why checking every boundary is enough. The results are elementary: each follows in a line or two from kernels and function composition, and the claim is not mathematical depth but that one small frame covers failures usually treated separately. They are numbered as propositions. `contradish theory check` (contradish/research/fidelity.py) confirms the code implements the definitions, over all functions on small finite sets.
 
 This note generalizes the quantity contradish's specification calls Behavioral Update Fidelity (docs/BUF-SPEC.md): change exactly when, and only as far as, what governs the system changes.
 
@@ -169,6 +169,6 @@ What this note adds:
 contradish theory check           # Propositions 1-4 and the lemma, over every function on small finite sets
 ```
 
-`contradish/fidelity.py` holds the definitions as code: kernels, the three witnesses, and the composition conditions. `contradish theory check` confirms each statement:
+`contradish/research/fidelity.py` holds the definitions as code: kernels, the three witnesses, and the composition conditions. `contradish theory check` confirms each statement:
 - the lemma and Propositions 1 to 3 over every X → Y, G, D, π and later step g on sets of 3 and 2 elements (6,912 cases for Proposition 1 alone, each sorted into faithful, leakage, loss or mislabeling with a valid witness);
 - Proposition 4 over a random sample of pipelines on a larger space. An exhaustive check over small sets is not a proof for all sets; the proofs above are. It confirms that the code, the definitions and the proofs say the same thing.

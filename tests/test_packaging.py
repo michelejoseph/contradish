@@ -55,8 +55,10 @@ def test_all_exports_resolve():
 
 
 def test_public_api_is_small():
+    # The front door (contradish.core) adds three names; everything else lives in its own module.
     assert sorted(contradish.__all__) == sorted(["certify_change", "verify", "CHANGE_KINDS",
-                                                 "render_certificate", "__version__"])
+                                                 "render_certificate", "__version__",
+                                                 "Register", "Reading", "verify_certificate"])
 
 
 def test_new_loop_symbols_exported():

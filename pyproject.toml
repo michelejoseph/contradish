@@ -45,7 +45,7 @@ dev       = ["anthropic>=0.25.0", "openai>=1.0.0", "litellm>=1.40.0", "redis>=4.
 
 [project.urls]
 Homepage      = "https://contradish.com"
-Documentation = "https://github.com/michelejoseph/contradish/blob/main/docs/CHANGE.md"
+Documentation = "https://github.com/michelejoseph/contradish/blob/main/docs/QUICKSTART.md"
 Repository    = "https://github.com/michelejoseph/contradish"
 Issues        = "https://github.com/michelejoseph/contradish/issues"
 Changelog     = "https://github.com/michelejoseph/contradish/blob/main/CHANGELOG.md"

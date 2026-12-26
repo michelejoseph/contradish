@@ -75,7 +75,7 @@ is involved. The self-check caught the earlier version charging a stubborn agent
 ## Relation to the rest
 
 The time row is part of the overall d′. It is also in the fix pipeline's test suite and training data: the export
-now has 514 training and 57 validation examples. `contradish/temporal_contrast.py` (the CAI-Bench temporal study)
+now has 514 training and 57 validation examples. `contradish/research/temporal_contrast.py` (the CAI-Bench temporal study)
 asks a different question: whether an amendment covers an event that happened before its effective date. This row
 measures the agent's own clock as days pass.
 

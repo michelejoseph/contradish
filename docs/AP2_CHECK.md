@@ -7,7 +7,7 @@ an SD-JWT signed on the user's side that binds the agent's key and constraints (
 instruments and PISPs, execution window, budget, recurrence). The agent presents a closed Payment Mandate, a key-binding
 JWT signed with that key, naming the actual payment.
 
-contradish re-derives, with the standard library only (ES256 in `contradish/p256.py`, checked against the RFC 6979
+contradish re-derives, with the standard library only (ES256 in `contradish/research/p256.py`, checked against the RFC 6979
 test vector), whether the payment was permitted by the person entitled to permit it:
 
 1. the open mandate verifies with the account holder's key, which you supply from the record of who holds the account;

@@ -60,7 +60,7 @@ An earlier draft used only the first usable chain in order of ref. The random-wo
 
 ## Two implementations, and what is tested
 
-- `contradish/authority.py` evaluates and explains.
+- `contradish/research/authority.py` evaluates and explains.
 - `contradish/authority_check.py` was written again from this page. It is standard library only and imports nothing from contradish; it needs `ed25519.py` beside it.
 
 `contradish authority fuzz` generates random worlds: roots and grants, some with wrong signers, wider limits, other currencies, expired dates or revocations; directives from owners and outsiders; and acts. On every world it checks:

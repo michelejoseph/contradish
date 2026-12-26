@@ -1,4 +1,4 @@
-"""Authority from other protocols (contradish/interop.py): DRP delegation receipts and AP2 mandates."""
+"""Authority from other protocols (contradish/research/interop.py): DRP delegation receipts and AP2 mandates."""
 import pytest
 
 from contradish import authority as A

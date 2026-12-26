@@ -1,6 +1,6 @@
 # Transformation fragility profiles
 
-Instrument: `contradish/fragility.py`. Frozen predictions: `results/fragility/predictions.json`. Confirmation:
+Instrument: `contradish/research/fragility.py`. Frozen predictions: `results/fragility/predictions.json`. Confirmation:
 `docs/PREREGISTRATION_fragility.md`.
 
 Not only how much a transformation loses, but **which distinctions it destroys**. A **fragility profile** F(m, t, k)

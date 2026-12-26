@@ -14,7 +14,7 @@ from contradish import live_policy as LP
 from contradish import starters as S
 from contradish import watch as W
 
-HERE = os.path.dirname(os.path.abspath(W.__file__))
+HERE = os.path.dirname(os.path.abspath(__import__("contradish").__file__))
 
 
 def _checker():

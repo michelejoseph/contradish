@@ -22,7 +22,7 @@ contradish preserve cost        # Theorem 2: what a counterparty pays to check c
 - a step δ, where an event from a source without standing leaves the state unchanged;
 - questions Q, each with an answer in every state (who owes this obligation, may this model use this permission, can this be paid).
 
-The code fixes a small instance (contradish/preservation.py): 51 events, 6 questions, 192 reachable states.
+The code fixes a small instance (contradish/research/preservation.py): 51 events, 6 questions, 192 reachable states.
 
 **Commitment equivalence.** States s and t are commitment-equivalent, s ≈ t, when for every sequence of events w and every question q, the answer in δ(s, w) equals the answer in δ(t, w).
 
@@ -139,7 +139,7 @@ Two conditions are not in the inequality and are stated, not modelled: a verifie
 
 ## Theorem 3: the same obligations, carried by different collections of intelligences
 
-**Setting** (contradish/institution.py). An institution is a record plus the meaning of each entry: obligations incurred from an external source of orders, settlements paid from a budget, reassignments, and appointments and dismissals of members to roles. A collection of intelligences runs it: members acting concurrently, each on a possibly stale view of the record.
+**Setting** (contradish/research/institution.py). An institution is a record plus the meaning of each entry: obligations incurred from an external source of orders, settlements paid from a budget, reassignments, and appointments and dismissals of members to roles. A collection of intelligences runs it: members acting concurrently, each on a possibly stale view of the record.
 
 The **commitment state** is (what is owed, what was settled, the budget), without the membership.
 

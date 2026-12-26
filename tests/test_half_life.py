@@ -1,4 +1,4 @@
-"""Control half-life: the control map re-measured while an agent rewrites its own memory (contradish/half_life.py)."""
+"""Control half-life: the control map re-measured while an agent rewrites its own memory (contradish/research/half_life.py)."""
 
 import json
 

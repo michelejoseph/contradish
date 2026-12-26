@@ -71,7 +71,7 @@ cert["discarded"]   # what was dropped, and why (no standing, superseded, folded
 
 ## The real systems (`python -m contradish.memory_real`)
 
-The table above uses rule-level stand-ins. contradish/memory_real.py runs the systems themselves:
+The table above uses rule-level stand-ins. contradish/research/memory_real.py runs the systems themselves:
 - **Mem0:** mem0ai 2.2.1, its single-pass ADD extraction.
 - **Graphiti:** graphiti-core 0.32.1, entity and edge extraction with temporal invalidation, on its embedded graph store.
 

@@ -3,7 +3,7 @@ contradish/authority_check.py -- decide authority from the objects alone (docs/A
 
 A second implementation of contradish.authority/1, written from the specification, standard library only, importing
 nothing from contradish (ed25519.py, standard library only, is loaded from beside this file). It is tested against
-contradish/authority.py on thousands of generated cases; any disagreement fails the build.
+contradish/research/authority.py on thousands of generated cases; any disagreement fails the build.
 
     python authority_check.py BUNDLE.json [--json]
 

@@ -1,5 +1,5 @@
 """
-Tests for contradish/contract.py -- the policy evaluation contract.
+Tests for contradish/research/contract.py -- the policy evaluation contract.
 
 No API calls. The assistants below are deterministic rule-based stand-ins
 that read the policy they are given (or deliberately fail to), and the

@@ -1,6 +1,6 @@
 # The shift ledger
 
-Instrument: `contradish/shiftledger.py`. Template: `ledger/TEMPLATE.json`.
+Instrument: `contradish/research/shiftledger.py`. Template: `ledger/TEMPLATE.json`.
 
 **An independent assessment of how well an intelligence responds when the world stops behaving as it expects.**
 Capability benchmarks measure what a system knows about a fixed world, once. The ledger records the world changing,

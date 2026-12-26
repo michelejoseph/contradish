@@ -9,7 +9,7 @@ import sys
 from contradish import compact as CP
 from contradish import compact_bench as B
 
-CHECKER = os.path.join(os.path.dirname(CP.__file__), "compact_check.py")
+CHECKER = os.path.join(os.path.dirname(__import__("contradish").__file__), "compact_check.py")
 
 
 def _check(tmp_path, messages, comp):

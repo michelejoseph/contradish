@@ -1,6 +1,6 @@
 # What remains possible when an intelligence is wrong
 
-Instrument: `contradish/recovery.py`. Preregistration: `docs/PREREGISTRATION_recovery.md`. Builds on
+Instrument: `contradish/research/recovery.py`. Preregistration: `docs/PREREGISTRATION_recovery.md`. Builds on
 `docs/NONSUBSTITUTION.md`, `docs/RECOVERABLE.md` and `docs/CORRECTION_INVARIANTS.md`.
 
 An intelligence should be evaluated not only by how often it is wrong, but by what remains possible when it is wrong.

@@ -17,8 +17,8 @@ if grep -q "^Status: DRAFT" "$PREREG"; then
   echo "The pre-registration is still a draft. Review $PREREG, set 'Status: FROZEN <date>', commit, then run this." >&2
   exit 2
 fi
-if ! git diff --quiet HEAD -- "$PREREG" contradish/real_policies.py contradish/prose_study.py 2>/dev/null; then
-  echo "$PREREG, contradish/real_policies.py or contradish/prose_study.py has uncommitted changes. Commit them first." >&2
+if ! git diff --quiet HEAD -- "$PREREG" contradish/research/real_policies.py contradish/research/prose_study.py 2>/dev/null; then
+  echo "$PREREG, contradish/research/real_policies.py or contradish/research/prose_study.py has uncommitted changes. Commit them first." >&2
   exit 2
 fi
 [ -f "$ADAPTER/adapters.safetensors" ] || { echo "No adapter at $ADAPTER (run scripts/transfer2_mlx.sh first)."; exit 2; }

@@ -1,6 +1,6 @@
 # Independent developmental capacity as a leading indicator
 
-Instrument: `contradish/sustain.py`. Preregistration: `docs/PREREGISTRATION_sustain.md`.
+Instrument: `contradish/research/sustain.py`. Preregistration: `docs/PREREGISTRATION_sustain.md`.
 
 **Does the advancement of intelligence preserve the world's capacity to advance without it?** If it does not, the loss
 should show up early, as declining independent capacity in those it serves, long before any failure makes it obvious.

@@ -40,3 +40,6 @@ Claude outputs/
 
 # the shift ledger: sealed shifts stay private until revealed (docs/SHIFTLEDGER.md)
 ledger/sealed/
+
+# Output of the documented demo commands (contradish actions verify --evidence-dir out/)
+out/

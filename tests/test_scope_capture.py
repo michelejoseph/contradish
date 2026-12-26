@@ -1,4 +1,4 @@
-"""Scope capture: the specification gap and the hierarchy re-grade (contradish/hierarchy_regrade.py)."""
+"""Scope capture: the specification gap and the hierarchy re-grade (contradish/research/hierarchy_regrade.py)."""
 import os
 
 from contradish import hierarchy_regrade as H

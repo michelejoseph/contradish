@@ -25,7 +25,7 @@ lights, are the clearest remaining source that is undetermined, structured and r
 closed-loop result: a source derived from the current understanding is not independent of it). What is needed is
 diversity of origin.
 
-## Measured: three models from one vendor (`contradish/diversity.py`)
+## Measured: three models from one vendor (`contradish/research/diversity.py`)
 
 Error correlation across claude-haiku-5-5, claude-sonnet-5-5 and claude-opus-5-5 on identical items, from runs
 already recorded (`results/diversity_2026-12-19.json`). 95% intervals by bootstrap over cases.

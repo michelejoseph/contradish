@@ -1,6 +1,6 @@
 """
 contradish/lint_check.py -- re-check a lint report without the code that wrote it (standard library; the evaluator
-and the conflict rules come from contradish/change_check.py, which shares no code with contradish/lint.py).
+and the conflict rules come from contradish/change_check.py, which shares no code with contradish/research/lint.py).
 
     python contradish/lint_check.py LINT.json
 

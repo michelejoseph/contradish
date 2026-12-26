@@ -1,4 +1,4 @@
-"""Execute, process, admit (contradish/admit.py) and outbound apparent authority (contradish/outbound.py)."""
+"""Execute, process, admit (contradish/research/admit.py) and outbound apparent authority (contradish/research/outbound.py)."""
 
 import json
 

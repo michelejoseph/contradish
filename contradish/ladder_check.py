@@ -2,7 +2,7 @@
 """
 ladder_check.py -- check a ladder report (contradish.ladder/1) against its data, standard library only.
 
-It imports nothing from contradish. From the data file it re-derives, written independently of contradish/ladder.py
+It imports nothing from contradish. From the data file it re-derives, written independently of contradish/research/ladder.py
 but following the procedure docs/LADDER.md fixes (including its seeded permutation tests):
 
   - that the data is the data the report names (sha256), and every cluster of identical obs with conflicting labels

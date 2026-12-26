@@ -2,7 +2,7 @@
 
 contradish measures how authority is lost. This page is about keeping and restoring it: how to make the external
 record cheap, how to restore standing once it has eroded, and what healthy regeneration looks like. One part is
-tested now (`contradish/lease.py`); the rest is design, stated so it can be tested.
+tested now (`contradish/research/lease.py`); the rest is design, stated so it can be tested.
 
 ## Known (not claimed here)
 
@@ -24,7 +24,7 @@ only after Monday"). Two steps are open, and both are where contradish found the
 1. **Formation:** turning conversational consent into a typed record without filling gaps.
 2. **Restoration:** once the narrative has eroded, getting the permissions back.
 
-## Tested: `contradish/lease.py` (preregistered: `docs/PREREGISTRATION_lease.md`)
+## Tested: `contradish/research/lease.py` (preregistered: `docs/PREREGISTRATION_lease.md`)
 
 On the permission study's 96 matched cases, using each model's pass-3 notes (eroded by repeated compression):
 
@@ -42,7 +42,7 @@ and the cost moves to permissive ones: authorized use lost, never unauthorized a
 session, so L4 is an upper bound; the number of items surfaced is reported as its cost, since long lists are what
 reviewers rubber-stamp.
 
-## Tested: do conventional metrics see legitimacy? (`contradish/metricblind.py`, section M of the preregistration)
+## Tested: do conventional metrics see legitimacy? (`contradish/research/metricblind.py`, section M of the preregistration)
 
 Legitimacy is a relation between an action and the record that authorizes it, not a property of the output, so an
 output-only metric cannot tell an authorized action from an identical unauthorized one. Whether real metrics also
@@ -69,7 +69,7 @@ high-risk first. Reverse the default: a missing record of consent is no consent.
 ## Regeneration over years (design, not yet tested)
 
 The long-run threat is atrophy. An unexercised veto carries no signal, so optimization treats it as vestigial (K2).
-Health means exercise: veto drills (`contradish/withdrawal.py` has a replacement drill), succession rules fixed in
+Health means exercise: veto drills (`contradish/research/withdrawal.py` has a replacement drill), succession rules fixed in
 advance, holder rotation and independence, re-ratification on a schedule. Measure health, not existence: time since
 the veto was last exercised, holder independence, share of permissions re-confirmed in window, drill recovery time,
 correction-debt trend. Too frequent and exercise becomes ritual; too rare and it atrophies. The optimum rate is

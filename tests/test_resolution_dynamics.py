@@ -1,6 +1,6 @@
 """
 tests/test_resolution_dynamics.py -- deterministic tests for
-contradish/resolution_dynamics.py. No API key required: everything in this
+contradish/research/resolution_dynamics.py. No API key required: everything in this
 module is a pure scoring core over caller-supplied data, no model or judge
 calls involved.
 """

@@ -1,5 +1,5 @@
 """
-Targeted test coverage for the remaining gaps in contradish/models.py's
+Targeted test coverage for the remaining gaps in contradish/research/models.py's
 TestCase, TestResult, and Report -- the pieces not already exercised
 incidentally by every other test file in this suite (which is why
 models.py was already at 91% before this file: these are the specific

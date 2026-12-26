@@ -35,7 +35,7 @@ Known: the stability-plasticity dilemma (Grossberg); forgetting bounds in contin
 irreversibility (Arrow and Fisher; Henry, 1974). New here: the reversible/irreversible split, external pointers as
 what drives irreversible foreclosure toward zero, and the separate term for foreclosure by power.
 
-## Measured (exploratory): `contradish/foreclosure.py`
+## Measured (exploratory): `contradish/research/foreclosure.py`
 
 From the permission study's repeated compression (pass 1 to pass 3) and the ledger study (pass 3 plus the typed
 record written at the time), per twin read, excluding ambiguous kinds and items whose ceiling failed

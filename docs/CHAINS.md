@@ -1,6 +1,6 @@
 # Chains of purposes: selectivity, propagation and correctability together
 
-Instrument: `contradish/chains.py`. Frozen predictions: `results/chains/predictions.json`. Preregistration:
+Instrument: `contradish/research/chains.py`. Frozen predictions: `results/chains/predictions.json`. Preregistration:
 `docs/PREREGISTRATION_chains.md`.
 
 Three principles, each studied on its own so far:

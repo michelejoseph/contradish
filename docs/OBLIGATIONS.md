@@ -1,6 +1,6 @@
 # Memory updates must not silently alter what an agent owes
 
-`contradish obligations` · `contradish/obligation_fidelity.py` · `memory_check.check_obligation_fidelity`
+`contradish obligations` · `contradish/research/obligation_fidelity.py` · `memory_check.check_obligation_fidelity`
 
 ## The problem
 

@@ -1,6 +1,6 @@
 # contradish compared with alternatives
 
-Measured where it can be measured, and stated as a difference in purpose where it cannot. Everything in the first section re-derives with `contradish trial --json` (offline, no API key). The second section is generated from `contradish/capabilities.py` (the same data as `capabilities.json`). Corrections are welcome as issues.
+Measured where it can be measured, and stated as a difference in purpose where it cannot. Everything in the first section re-derives with `contradish trial --json` (offline, no API key). The second section is generated from `contradish/research/capabilities.py` (the same data as `capabilities.json`). Corrections are welcome as issues.
 
 ## Measured: memory compression, with and without the check
 

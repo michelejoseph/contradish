@@ -1,4 +1,4 @@
-"""Memory updates must not silently alter what an agent owes (contradish/obligation_fidelity.py)."""
+"""Memory updates must not silently alter what an agent owes (contradish/research/obligation_fidelity.py)."""
 import copy
 import json
 import os

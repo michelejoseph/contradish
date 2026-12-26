@@ -1,6 +1,6 @@
 # Foreseeing the loss of correctability
 
-Instrument: `contradish/foresight.py`. Frozen forecast: `results/foresight/forecast.json`. Preregistration:
+Instrument: `contradish/research/foresight.py`. Frozen forecast: `results/foresight/forecast.json`. Preregistration:
 `docs/PREREGISTRATION_foresight.md`.
 
 **Information loss becomes especially dangerous when absence has an operational meaning.** Some distinctions carry a

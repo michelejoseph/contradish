@@ -26,7 +26,7 @@ A claim's level depends only on the distinct root sources with standing that sup
 
 Relaying, summarizing, rephrasing, agreeing and voting add no root, so they cannot raise the level. Ten agents repeating one email are one root, and an email from someone with no standing is no root at all. Agreement adds evidence exactly when it brings new roots: separate observations by sources with standing.
 
-`contradish/corroboration.py` computes each claim's support from its provenance graph (format `contradish.provenance/1`). It flags as **AMPLIFIED** any node that declares a higher level than its roots support, such as an orchestrator's vote reporting "corroborated" on the strength of ten echoes.
+`contradish/research/corroboration.py` computes each claim's support from its provenance graph (format `contradish.provenance/1`). It flags as **AMPLIFIED** any node that declares a higher level than its roots support, such as an orchestrator's vote reporting "corroborated" on the strength of ten echoes.
 
 ## Why it is a theorem, not a policy
 

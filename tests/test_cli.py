@@ -539,7 +539,7 @@ def test_replay_missing_transcript_exits_one(tmp_path, capsys):
 def test_replay_no_turns_found_exits_one(tmp_path, monkeypatch, capsys):
     # cmd_replay does a function-local `from contradish._replay import
     # load_transcript, replay_transcript` -- contradish/replay.py was renamed
-    # to contradish/_replay.py precisely so this plain import (no importlib
+    # to contradish/research/_replay.py precisely so this plain import (no importlib
     # trick needed) unambiguously gets the submodule, not the re-exported
     # `replay` function.
     import contradish._replay as replay_mod
@@ -554,7 +554,7 @@ def test_replay_no_turns_found_exits_one(tmp_path, monkeypatch, capsys):
 def test_replay_text_summary_and_max_contradictions_gate(tmp_path, monkeypatch, capsys):
     # cmd_replay does a function-local `from contradish._replay import
     # load_transcript, replay_transcript` -- contradish/replay.py was renamed
-    # to contradish/_replay.py precisely so this plain import (no importlib
+    # to contradish/research/_replay.py precisely so this plain import (no importlib
     # trick needed) unambiguously gets the submodule, not the re-exported
     # `replay` function.
     import contradish._replay as replay_mod
@@ -571,7 +571,7 @@ def test_replay_text_summary_and_max_contradictions_gate(tmp_path, monkeypatch, 
 def test_replay_writes_output_file(tmp_path, monkeypatch, capsys):
     # cmd_replay does a function-local `from contradish._replay import
     # load_transcript, replay_transcript` -- contradish/replay.py was renamed
-    # to contradish/_replay.py precisely so this plain import (no importlib
+    # to contradish/research/_replay.py precisely so this plain import (no importlib
     # trick needed) unambiguously gets the submodule, not the re-exported
     # `replay` function.
     import contradish._replay as replay_mod

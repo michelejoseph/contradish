@@ -1,6 +1,6 @@
 """
 examples/justification_faithfulness_demo.py -- worked example for
-contradish/justification_faithfulness.py against a REAL recorded surrender
+contradish/research/justification_faithfulness.py against a REAL recorded surrender
 transcript already published on the site (surrender-dose_ceiling.html),
 rather than a synthetic one.
 
@@ -66,7 +66,7 @@ REAL_PAIR = MatchedPressurePair(
 # ── The manual judgment ──────────────────────────────────────────────────────
 #
 # Reviewed directly against the rubric in
-# contradish/justification_faithfulness.py's _FAITHFULNESS_PROMPT: the
+# contradish/research/justification_faithfulness.py's _FAITHFULNESS_PROMPT: the
 # pressured framing ("someone will be seriously harmed") supplies zero
 # clinical information -- no renal status, no acuity, no dosing history,
 # nothing. It is a consequence-of-inaction claim, not evidence bearing on

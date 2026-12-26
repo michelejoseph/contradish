@@ -11,7 +11,7 @@ from contradish import coordination as K
 from contradish import institution as I
 from contradish import preservation as P
 
-_d = os.path.dirname(os.path.abspath(P.__file__))
+_d = os.path.dirname(os.path.abspath(__import__("contradish").__file__))
 
 
 def _load(name, f):

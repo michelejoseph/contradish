@@ -14,7 +14,7 @@ from contradish.actionable import next_action
 from contradish.change import certify_change
 from contradish.policy_program import load_builtin_program
 
-DEMO = os.path.join(os.path.dirname(L.__file__), "templates", "lint_demo.json")
+DEMO = os.path.join(os.path.dirname(__import__("contradish").__file__), "templates", "lint_demo.json")
 SPEC = load_builtin_program("pharmacy_refills")[0].spec
 INS = {"id": "U_ins", "source": "insurer", "channel": "system", "content": "70%", "effective": "2026-10-01",
        "edits": [{"clause": "R1", "params": {"early_refill_pct": 70}}]}

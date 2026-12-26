@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/fingerprint.py.
+Full test coverage for contradish/research/fingerprint.py.
 
 fingerprint() clusters a Report's failed TestResults by an inferred
 root-cause pattern (keyword match against unstable_patterns, falling back

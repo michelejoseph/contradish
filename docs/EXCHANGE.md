@@ -1,6 +1,6 @@
 # The question exchange
 
-`contradish.exchange/1` (contradish/exchange.py). Independent checker: contradish/exchange_check.py (standard library only; it imports nothing from contradish).
+`contradish.exchange/1` (contradish/research/exchange.py). Independent checker: contradish/exchange_check.py (standard library only; it imports nothing from contradish).
 
 ## What it is
 

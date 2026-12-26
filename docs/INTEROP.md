@@ -4,7 +4,7 @@ Two protocols already carry signed authorization for AI agents:
 - **AP2** (the Agent Payments Protocol): signed mandates of a user's intent, a merchant's cart and a payment.
 - **DRP** (the Delegation Receipt Protocol, IETF draft-nelson-agent-delegation-receipts): a user-signed receipt of allowed and denied actions before an agent acts.
 
-They answer what a principal allowed an agent to do. contradish answers who has the right to change what the agent follows (docs/SPEC-standing-1.md), and enforces authority where actions happen (docs/EXECUTION.md). `contradish/interop.py` lets the first feed the second, so the protocols compose.
+They answer what a principal allowed an agent to do. contradish answers who has the right to change what the agent follows (docs/SPEC-standing-1.md), and enforces authority where actions happen (docs/EXECUTION.md). `contradish/research/interop.py` lets the first feed the second, so the protocols compose.
 
 ```
 contradish interop demo

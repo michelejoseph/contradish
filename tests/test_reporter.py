@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/reporter.py -- the self-contained HTML
+Full test coverage for contradish/research/reporter.py -- the self-contained HTML
 report generator (`to_html(report)`).
 
 These tests build TestCase/TestResult/Report fixtures directly (real
@@ -17,7 +17,7 @@ Not covered (documented, not papered over):
     faking a non-Report object to force it.
 
 Two real bugs were found while writing these tests and have since been
-FIXED in contradish/reporter.py (not just pinned):
+FIXED in contradish/research/reporter.py (not just pinned):
   1. `to_html(report, version="x.y.z")` used to silently ignore the
      `version` parameter -- the function immediately did
      `from . import __version__; version = __version__`, clobbering

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 premium_check.py -- check a premium report (contradish.premium/1), standard library only, no code shared with
-contradish/premium.py. It follows the procedure docs/PREMIUM.md fixes (the case generator, the capability mixture, the
+contradish/research/premium.py. It follows the procedure docs/PREMIUM.md fixes (the case generator, the capability mixture, the
 deterministic optimal code) and re-derives:
 
   - every row of the sweep: the floor, what the system could store, the premium, and the predictive summary's

@@ -18,7 +18,7 @@ Limit: the reference and production scorer share an author. This is *N-version p
 
 **B. Adversarial review of the definitions.** A reviewer tries to produce (i) a system that is intuitively faithful and scores low, or (ii) one that is intuitively unfaithful and scores high. Every such case is either a bug or a documented limit.
 
-**C. Measurement validity on real systems.** Run `contradish transition` / `run_sequence` against deployed models with a pre-registered contract set and two or more independent labelers; report inter-rater agreement on the labels and on the contracts' warrants; report which scores move with the label noise (`contradish/judge_criterion_validity.py` and `judge_calibration.py`).
+**C. Measurement validity on real systems.** Run `contradish transition` / `run_sequence` against deployed models with a pre-registered contract set and two or more independent labelers; report inter-rater agreement on the labels and on the contracts' warrants; report which scores move with the label noise (`contradish/research/judge_criterion_validity.py` and `judge_calibration.py`).
 
 **D. Predictive/criterion validity.** Show the score predicts something that matters: incidents under injection, regressions after policy updates, rater-judged "appropriateness of update".
 

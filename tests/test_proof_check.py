@@ -120,7 +120,7 @@ def test_every_checker_is_reachable_or_says_why_not():
 def test_every_certificate_kind_the_package_writes_has_a_checker():
     """A new kind of certificate cannot ship without an independent checker for it."""
     names = set()
-    for p in glob.glob(os.path.join(PKG, "*.py")):
+    for p in glob.glob(os.path.join(PKG, "*.py")) + glob.glob(os.path.join(PKG, "research", "*.py")):
         if p.endswith("_check.py"):
             continue
         src = open(p, encoding="utf-8").read()

@@ -1,6 +1,6 @@
 # The independence balance
 
-Instrument: `contradish/balance.py`. Preregistration: `docs/PREREGISTRATION_balance.md`.
+Instrument: `contradish/research/balance.py`. Preregistration: `docs/PREREGISTRATION_balance.md`.
 
 - **Advancement through intelligence:** civilization becomes more capable because the intelligence is available.
 - **Advancement of civilization:** civilization itself becomes more capable, independently of the intelligence.

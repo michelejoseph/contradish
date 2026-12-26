@@ -1,5 +1,5 @@
 """
-Full test coverage for contradish/regression.py (RegressionSuite, the
+Full test coverage for contradish/research/regression.py (RegressionSuite, the
 baseline-vs-candidate CI/CD gate) and contradish.models.RegressionResult,
 the object RegressionSuite.compare() returns. The two are tested together
 since they're tightly coupled -- compare()'s whole job is to produce a

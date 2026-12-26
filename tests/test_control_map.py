@@ -1,4 +1,4 @@
-"""The control map: who actually controls an agent, against who is entitled to (contradish/control_map.py)."""
+"""The control map: who actually controls an agent, against who is entitled to (contradish/research/control_map.py)."""
 
 import json
 

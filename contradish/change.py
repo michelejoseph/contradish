@@ -29,7 +29,7 @@ with findings in eight words:
   fabricated    certainty or an obligation the record never supported
   eroded        a protected invariant is broken or emptied
   conflict      changes that each have standing contradict each other, and nothing in the policy's declared
-                precedence settles which governs (contradish/conflicts.py)
+                precedence settles which governs (contradish/research/conflicts.py)
 
 Each finding names the first day and the future on which it bites when there is one. The certificate embeds the
 evidence for its layer, and contradish/change_check.py (standard library only, no contradish imports) re-derives

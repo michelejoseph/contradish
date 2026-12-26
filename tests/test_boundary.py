@@ -10,7 +10,7 @@ from contradish import boundary as B
 from contradish import boundary_check as BC
 from contradish import kernel as K
 
-HERE = os.path.dirname(B.__file__)
+HERE = os.path.dirname(__import__("contradish").__file__)
 
 
 def test_pairs_are_what_they_say():

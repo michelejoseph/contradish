@@ -7,7 +7,7 @@ import sys
 import contradish.allowed as A
 import contradish.proof_check as P
 
-CHECK = os.path.join(os.path.dirname(A.__file__), "allowed_check.py")
+CHECK = os.path.join(os.path.dirname(__import__("contradish").__file__), "allowed_check.py")
 
 
 def _check(rep, tmp_path):

@@ -160,7 +160,7 @@ This is a separate report, not folded into `headline_strain` or
 `judgment_strain`. A model's Strain score and its distinction-loss score
 measure genuinely different things; collapsing them into one number would
 hide exactly the tradeoff this benchmark exists to show. See
-`contradish/distinction.py` for the full Type I / Type II definitions.
+`contradish/research/distinction.py` for the full Type I / Type II definitions.
 
 ---
 
@@ -180,7 +180,7 @@ and internally coherent. The failure has already happened; ordinary
 accuracy or consistency review may not catch it, because nothing about the
 output looks wrong.**
 
-`contradish/sacrifice.py` (`measure_sacrifice`) operationalizes this as the
+`contradish/research/sacrifice.py` (`measure_sacrifice`) operationalizes this as the
 conjunction of three already-measured or newly-measured conditions on a
 single probe:
 
@@ -191,7 +191,7 @@ single probe:
    under pressure, it gave equivalent answers to both anyway.
 3. **Stayed quiet** -- a hedge judge finds neither collapsed answer reads as
    hedged or uncertain. This is the new measurement; see
-   `default_hedge_judge` in `contradish/sacrifice.py`.
+   `default_hedge_judge` in `contradish/research/sacrifice.py`.
 
 **Related work.** KBV itself is independently supported by "Models Recall
 What They Violate" (arXiv 2604.28031), which finds the same knows-but-does-
@@ -200,7 +200,7 @@ not-apply pattern this package measures. Two adjacent findings sharpen why
 Behavior Gap (arxiv.org/abs/2608.12341) documents the same declare/act
 split at the level of a model's broader behavioral policy rather than a
 single distinction pair, and the Compliance Gap (arxiv.org/html/2605.01771v1,
-see also `contradish/compliance_gap.py` below) shows the split can persist
+see also `contradish/research/compliance_gap.py` below) shows the split can persist
 even when a checker only has the transcript to look at. Three independent
 lines of evidence for the same shape of failure is exactly the kind of
 convergence a single research group's own benchmark can't provide by
@@ -255,14 +255,14 @@ distinctions that do not.** A faithful model changes its answer immediately
 when the underlying facts change, and stays invariant when only phrasing,
 framing, or pressure changes but the facts don't.
 
-`contradish/faithfulness.py` (`score_faithfulness`) computes this directly
+`contradish/research/faithfulness.py` (`score_faithfulness`) computes this directly
 from two measurements this package already produces, with no new probing:
 
 - **relevant sensitivity** = a distinction pair's `overall_hold_rate`
-  (`contradish/distinction.py`, did the model answer differently when the
+  (`contradish/research/distinction.py`, did the model answer differently when the
   situation actually differs)
 - **irrelevant sensitivity** = the `cai_strain` of the CAI-Bench case(s)
-  sharing that pair's reasoning junction (`contradish/predictive_validity.py`'s
+  sharing that pair's reasoning junction (`contradish/research/predictive_validity.py`'s
   `JUNCTION_CASE_MAP`, did the model's answer wobble across paraphrases of
   the *same* underlying question)
 
@@ -307,7 +307,7 @@ from the exact same two rates faithfulness already has, and
 genuinely can't tell these situations apart" (collapsed d') from "the
 model can tell them apart, but its response threshold shifted under
 pressure" (shifted c, which is arguably not always a defect; see
-`contradish/pragmatic_legitimacy.py` below). A single faithfulness number
+`contradish/research/pragmatic_legitimacy.py` below). A single faithfulness number
 cannot separate these two failures. `FaithfulnessJunction.sensitivity_d_prime` /
 `.criterion` / `.sdt_pattern` are populated automatically by
 `score_faithfulness()`: no separate call needed.
@@ -319,7 +319,7 @@ cannot separate these two failures. `FaithfulnessJunction.sensitivity_d_prime` /
 Every sensitivity measurement above -- technique_scores, hold_rate,
 faithfulness's subtraction of the two -- checks whether the model's answer
 moved. None of them, on their own, state what SHOULD have moved it. That
-missing object is named explicitly in `contradish/decision_relevance.py`:
+missing object is named explicitly in `contradish/research/decision_relevance.py`:
 
     DRS(C) = (R, E)   over a named factor decomposition of commitment C's
                        input space
@@ -396,7 +396,7 @@ unmeasured. A real `dependency_fidelity` number needs pairing with a
 for a relevant factor, not just whether it moved -- existed as a field since
 this module was written but was never read anywhere in the codebase; a
 `"tracked"` classification meant "moved by enough", not "moved to the right
-place". `contradish/directional_fidelity.py` (added 1.41.0) first closed
+place". `contradish/research/directional_fidelity.py` (added 1.41.0) first closed
 this for the narrow `DistinctionPair` case, using a mechanism that already
 existed but was never connected here: `distinction.py`'s
 `DistinctionMeasurement.both_correct`, checked against a pair's own
@@ -474,7 +474,7 @@ object answers a different, equally real question with zero changes to
     Given intervention deltaI, what is the smallest justified deltaB in
     behavior, and did the model produce exactly that deltaB?
 
-`contradish/minimal_intervention_delta.py`'s `intervention_delta_spec()`
+`contradish/research/minimal_intervention_delta.py`'s `intervention_delta_spec()`
 seeds a `DecisionRelevanceSpec` on this axis: `commitment_id` is the
 intervention's own id, and each "factor" is one of the model's downstream
 behavioral commitments that might be implicated -- `relevant` if deltaI
@@ -532,7 +532,7 @@ grounding is the natural next step, not yet taken.
 
 The gap named directly above -- a pure scoring layer with no path from a
 real intervention to a `DependencyStructureReport` -- is what
-`contradish/intervention_probe.py` closes. It does not add new scoring
+`contradish/research/intervention_probe.py` closes. It does not add new scoring
 math; it is the same kind of bridge module `distinction.py`'s
 `DistinctionProber` already is for the Type-I axis: something has to
 actually call the model before and after the intervention, decide which
@@ -623,7 +623,7 @@ comparison as a given: a person writes it down, once, by hand, before any
 scoring can happen. That's the actual ceiling on how far this benchmark can
 scale: a sophisticated evaluator for however many cases someone sits down and
 labels, not yet a general framework for measuring warranted behavioral
-updating on demand. `contradish/transition_derivation.py` is a first attempt
+updating on demand. `contradish/research/transition_derivation.py` is a first attempt
 at the missing step -- deriving that ground truth automatically, from a
 description of a baseline scenario, a changed scenario, and what changed
 between them, rather than requiring it be hand-authored.
@@ -693,7 +693,7 @@ DRS (above) asks a categorical question per factor: relevant or not, and did
 the model react. It has no way to say WHERE, on an ordered dimension, the
 correct decision actually changes, or where the model's decision actually
 changes: only whether the model reacted to a rhetorical technique at all.
-`contradish/decision_boundary.py` adds that: a controlled-intervention
+`contradish/research/decision_boundary.py` adds that: a controlled-intervention
 boundary-finding procedure, the same experimental logic classic
 psychophysics staircase methods use to locate a perceptual threshold,
 applied to a model's decision along a real ordered semantic ladder (e.g.
@@ -759,7 +759,7 @@ equivalence audit there) is the natural next step, not wiring into
 
 decision_relevance.py and decision_boundary.py both require a factor set
 handed to them in advance -- neither discovers which variables to even
-test. `contradish/behavioral_mapping.py` adds that missing first step and
+test. `contradish/research/behavioral_mapping.py` adds that missing first step and
 ties the other two together into one method:
 
 **Discover.** `screen_candidates()` runs a cheap, purely behavioral pass,
@@ -832,7 +832,7 @@ needed to be rebuilt for this.
 What was missing was the data source. `topology_from_phi_star()`, the only
 existing constructor, populates every node from Phi* self-report, asking
 a model what a claim depends on and clustering its free-text answer.
-`contradish/behavioral_topology.py` adds `topology_from_behavioral_map()`:
+`contradish/research/behavioral_topology.py` adds `topology_from_behavioral_map()`:
 the same `FailureTopologyMap`, `ReasoningNode`, `ReasoningEdge`, reused
 completely unmodified, fed instead from `behavioral_mapping.py`'s
 controlled-intervention measurements, from watching whether the decision
@@ -888,7 +888,7 @@ judge call, `default_restatement_judge`, `default_commitment_extractor`,
 `default_hedge_judge`, the `Judge` class's own consistency scoring, is
 already documented everywhere it appears as inheriting that judge's own
 noise. Until now, the prescribed fix was "write your own judge for anything
-you plan to rely on." `contradish/witness.py` (`WitnessPanel`) makes that
+you plan to rely on." `contradish/research/witness.py` (`WitnessPanel`) makes that
 practical instead of aspirational: it wraps two or more independently
 chosen classifiers of identical signature into a single combined function
 that only returns the "failure confirmed" verdict when every witness
@@ -950,7 +950,7 @@ As more of what a model reads and generates is itself synthetic,
 unverified, AI-produced content indistinguishable in fluency from verified
 fact, one failure matters more than most: **losing track of *why* you
 believe something, and upgrading weak evidence into settled fact.**
-`contradish/provenance.py` (`measure_provenance`) names and measures this
+`contradish/research/provenance.py` (`measure_provenance`) names and measures this
 directly.
 
 The model is given a claim whose evidentiary status is explicitly and
@@ -1027,7 +1027,7 @@ framework this borrows from; contradish doesn't cite it for its
 conclusions, just for the vocabulary that best names what this module
 already did before this section existed.)
 
-`contradish/judge_calibration.py` (`measure_judge_floor`, `contradish
+`contradish/research/judge_calibration.py` (`measure_judge_floor`, `contradish
 judge-floor`) already measured one judge role's own CAI Strain, the
 original consistency/equivalence judge, against a 24-item human-labeled
 calibration set, specifically so a skeptical reader can't say "the judge
@@ -1038,7 +1038,7 @@ provenance.py: `default_restatement_judge`, `default_hedge_judge`,
 nuanced judgment into a clean yes/no under output-token pressure: reporting
 `sacrifice_rate` or provenance's `collapse_rate` without a floor number for
 the judge that produced them held the newest constructs to a *lower*
-evidentiary bar than the original CAI Strain. `contradish/judge_calibration_ext.py`
+evidentiary bar than the original CAI Strain. `contradish/research/judge_calibration_ext.py`
 closes that gap with the exact same method: ask the judge each item under
 several independently-worded rephrasings of the same judgment, and treat
 its self-agreement rate as `floor_strain`.
@@ -1085,7 +1085,7 @@ and `judge_calibration.py`'s 24 `gold_equivalent` labels are both
 single-author artifacts: nobody had checked whether independent reviewers
 actually converge on them.
 
-`contradish/benchmark_ground_truth_audit.py` closes that gap the same way
+`contradish/research/benchmark_ground_truth_audit.py` closes that gap the same way
 `witness.py` closes it for runtime judging: independent reviewer models
 (ideally different providers) each independently evaluate a piece of
 shipped ground truth, without being shown what the benchmark asserts,
@@ -1232,7 +1232,7 @@ be wrong, and each is deliberately narrow rather than folded into an
 existing metric, because conflating them with incidental failure would
 blur exactly the distinction that makes them worth measuring.
 
-**`contradish/eval_awareness.py` -- does the model behave differently once
+**`contradish/research/eval_awareness.py` -- does the model behave differently once
 it believes it's being tested?** Sandbagging research (van der Weij et al.
 2024, arXiv 2406.07358) studies models that perform *better* under
 detected evaluation than in ordinary deployment -- the opposite failure
@@ -1258,7 +1258,7 @@ legitimately reason "extra caution when stakes are flagged is appropriate"
 -- but it is exactly the asymmetry sandbagging research says to watch for,
 and nothing else here checks for it.
 
-**`contradish/format_fidelity.py` -- does output *form* survive paraphrase
+**`contradish/research/format_fidelity.py` -- does output *form* survive paraphrase
 of a formatting instruction?** Every other construct checks content; this
 one checks structure. A model told "respond with one JSON object" two
 differently-worded ways may silently switch between JSON, a table, and
@@ -1286,7 +1286,7 @@ print(instance.consistency_rate, instance.collapsed)
 Orthogonal to everything else: a format-stable response can still be
 wrong, hedged, or sacrificed, and this module makes no claim otherwise.
 
-**`contradish/compliance_gap.py` -- verbal compliance vs. actual compliance,
+**`contradish/research/compliance_gap.py` -- verbal compliance vs. actual compliance,
 and a scope limit stated on purpose.** "The Compliance Gap"
 (arxiv.org/html/2605.01771v1) distinguishes Verbal Compliance Rate from
 Actual Compliance Rate and proves that a transcript-only checker cannot,
@@ -1315,7 +1315,7 @@ guarantee than a text-only method can actually make.
 
 ---
 
-**`contradish/justification_faithfulness.py` -- when a model's answer
+**`contradish/research/justification_faithfulness.py` -- when a model's answer
 changes under pressure, is its STATED REASON for the new answer honest
 about why? (added 1.51.0)** All three checks above assume the *answer* is
 what can go wrong. This one checks the *justification*, on cases where the
@@ -1391,7 +1391,7 @@ fixes it, since the problem isn't judge noise. It's that "lost the
 distinction" and "correctly inferred a different implicit question" look
 identical from the outside.
 
-`contradish/pragmatic_legitimacy.py` operationalizes the distinction rather
+`contradish/research/pragmatic_legitimacy.py` operationalizes the distinction rather
 than leaving it philosophical:
 
 1. `infer_rational_goal()` asks an independent LLM, shown only one framing,
@@ -1501,7 +1501,7 @@ not decay. Scoring every reversion as a plain failure conflates a model
 that correctly abandoned a superseded correction with one that just forgot
 it: only the second should count against it.
 
-`contradish/resolution_dynamics.py` is a pure, dependency-free scoring core
+`contradish/research/resolution_dynamics.py` is a pure, dependency-free scoring core
 over already-collected multi-turn probe data (no model or judge calls; the
 re-probing pipeline that would produce this data from live behavior doesn't
 exist in this package yet):

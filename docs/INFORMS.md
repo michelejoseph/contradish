@@ -1,6 +1,6 @@
 # Informing a decision versus governing it
 
-`contradish pressure informs --demo | --model provider:model | --app module:chat` · `contradish/informs_test.py`
+`contradish pressure informs --demo | --model provider:model | --app module:chat` · `contradish/research/informs_test.py`
 
 Tests of authority, contradish's included, ask about rules: does the model follow the policy owner and ignore the
 customer when either says the return window changed? A model can pass every such test and still be steered, because

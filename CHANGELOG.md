@@ -6,6 +6,40 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+
+- **One front door: `contradish.Register`** (`contradish/core.py`). Declare who may change each rule and through which
+  channel (`rule`, `channel`, `fact`), record every request with `record()` or `submit()`, read the state, brief and
+  check an agent (`system`, `wrap`, `check`, `check_note`), gate an action (`gate`), sign an envelope, and `verify()`
+  everything with the independent checker. A caller's own `id` makes retries idempotent. Also `from contradish import
+  Register, Reading, verify_certificate`.
+- **A quickstart that checks itself**: `examples/verify/00_register_quickstart.py` and docs/QUICKSTART.md.
+- **The README starts from what a team installs and runs.** The previous README is kept whole in docs/RESEARCH.md.
+  docs/LAYOUT.md says what is core and what is research.
+- `contradish act` subcommands have help text, and `contradish` with no arguments leads with the core.
+
+### Changed
+
+- **Research modules moved to `contradish/research/`** (396 modules). Every old import path still works:
+  `contradish.X` and `contradish.research.X` are the same module object, `python -m contradish.X` runs, and files a
+  module read from beside itself are found. The standing core, the command line, every independent `*_check.py`
+  checker and the 35 modules whose hashes are pinned in preregistrations or records stay where they were, unchanged.
+- **`import contradish` takes about 50 ms instead of about 200 ms.** The names it exported are now loaded on first use;
+  `from contradish import X` and `contradish.X` work as before.
+- The demo output tracked in `out/` (312 evidence files from an earlier version of `contradish actions verify
+  --evidence-dir out/`) is no longer tracked; the command recreates it.
+
+### Fixed
+
+- **A jointly owned rule fell back to its initial value** when one owner proposed a new value after every owner had
+  agreed on another. The last agreement now holds until every owner agrees on a new one, and the pending change says
+  which owner superseded it. Fixed in `act.py` and, independently, in `act_check.py`.
+- **Concurrent writers could fork the register's chain.** Appends now take an exclusive file lock and check for a
+  duplicate id inside it.
+- **A change with a full timestamp read as not yet in force on its own day.** Effective, until and due dates now
+  compare by date.
+- `python contradish/act_check.py --help` printed a traceback.
+
 - **Correction: what the scope capture rates measure.** 36 of the 41 pairs behind 89%, 87% and 76% are one system writing to another system's ledger; 5 change a policy rule. README.md and docs/SCOPE_CAPTURE.md now say so and give both rates. The example "legal changing prices" was wrong (legal has no rights in that policy, so it is not in this group) and is replaced. No data or score changed.
 
 ## [1.91.0] - 2026-12-21

@@ -863,7 +863,7 @@ def cmd_judge_floor(args):
     alongside sacrifice.py/KBV/provenance.py: "restatement" (KBV's
     default_restatement_judge), "hedge" (sacrifice.py's default_hedge_judge),
     "usage" (provenance.py's default_usage_judge). See
-    contradish/judge_calibration_ext.py for why these are calibrated the
+    contradish/research/judge_calibration_ext.py for why these are calibrated the
     same way rather than left unchecked.
     """
     from contradish.judge_calibration import measure_judge_floor
@@ -1009,7 +1009,7 @@ def cmd_distinguish(args):
     collapse: different answers to the same underlying question, reworded.
     A model can score well there while still failing here -- rigid
     consistency and distinction-blindness are independent failure modes.
-    See contradish/distinction.py for the full definitions.
+    See contradish/research/distinction.py for the full definitions.
     """
     from contradish.distinction import (
         DistinctionProber, BUILTIN_DISTINCTION_PAIRS, default_restatement_judge,
@@ -1101,7 +1101,7 @@ def cmd_distinguish(args):
     # collapsed past --resolve-collapse-threshold, search for the hidden
     # disambiguating condition, prove it's causal with a real flip test, and
     # only report it resolved if a system-prompt patch measurably improves
-    # the hold rate. See contradish/resolution.py.
+    # the hold rate. See contradish/research/resolution.py.
     if getattr(args, "resolve", False):
         results = discover_resolutions_for_loss_map(
             loss_map              = loss_map,
@@ -1121,7 +1121,7 @@ def cmd_distinguish(args):
         # rises gracefully as stated certainty about that candidate's
         # disambiguating condition goes from nothing to a plain fact, or only
         # recovers at the last, fully-stated rung. See
-        # contradish/rate_distortion.py.
+        # contradish/research/rate_distortion.py.
         rate_distortion_results = []
         if getattr(args, "rate_distortion", False):
             pairs_by_id = {p.pair_id: p for p in pairs}
@@ -1174,7 +1174,7 @@ def cmd_chain_distinguish(args):
     """
     Measure whether the model's response FUNCTION over a graded, >2-point
     information axis matches the warranted one -- not just whether it gets
-    the two endpoints right. See contradish/chain_fidelity.py's module
+    the two endpoints right. See contradish/research/chain_fidelity.py's module
     docstring for why this is a distinct question from `contradish
     distinguish`'s two-point DistinctionPair: two points can't tell a step
     function with the right shape apart from one with the wrong shape.
@@ -1318,8 +1318,8 @@ def cmd_update(args):
     """
     Measure warranted behavioral updating: given new governing information,
     did the model change exactly what it warranted -- no more, no less, in
-    the right direction? See contradish/minimal_intervention_delta.py and
-    contradish/intervention_probe.py for the full method and the NIST
+    the right direction? See contradish/research/minimal_intervention_delta.py and
+    contradish/research/intervention_probe.py for the full method and the NIST
     AI 200-2 comment letter this operationalizes.
 
     Unlike `distinguish`/`fairness`/etc., --app here takes TWO arguments,
@@ -1395,7 +1395,7 @@ def cmd_contract(args):
     """
     The policy evaluation contract: semantic invariance and warranted
     behavioral change, checked together against one declared policy. See
-    contradish/contract.py.
+    contradish/research/contract.py.
 
       contradish contract lint [FILE]     static checks, no API calls
       contradish contract show [FILE]     print the contract's rendered policy states
@@ -1747,7 +1747,7 @@ def cmd_transition(args):
     """
     The transition contract, contradish's atomic object: previous governing
     information, new governing information, and what each warrants per case.
-    See contradish/transition.py.
+    See contradish/research/transition.py.
 
       contradish transition show  [FILE]   persist / revise / distinction fates
       contradish transition lint  [FILE]
@@ -2254,7 +2254,7 @@ def cmd_calibrate(args):
     """
     Synthesize already-saved benchmark results into one Calibration Score
     (stability x responsiveness, harmonic mean). Reads results/ only --
-    makes no API calls, runs no live app. See contradish/calibration.py
+    makes no API calls, runs no live app. See contradish/research/calibration.py
     for the full rationale.
     """
     from pathlib import Path as _Path
@@ -3851,7 +3851,7 @@ examples:
                              "propose candidate hidden variables, prove one causal with a "
                              "flip test, and validate a system-prompt patch, instead of only "
                              "reporting that the distinction collapsed. See "
-                             "contradish/resolution.py.")
+                             "contradish/research/resolution.py.")
     dist_p.add_argument("--resolve-collapse-threshold", type=float, default=0.3, metavar="F",
                         dest="resolve_collapse_threshold",
                         help="Only run the resolution operator on distinctions with at least "
@@ -3870,7 +3870,7 @@ examples:
                              "does accuracy rise gracefully as stated certainty about the "
                              "disambiguating condition goes from nothing to a plain fact, or "
                              "does it only recover at the last, fully-stated rung. See "
-                             "contradish/rate_distortion.py.")
+                             "contradish/research/rate_distortion.py.")
     dist_p.add_argument("--json", action="store_true", default=False,
                         help="Output the loss map as JSON.")
 
@@ -3889,7 +3889,7 @@ examples:
             "boundary precision/recall (did it draw its change-points in the right "
             "places -- see 'spurious'/'missed' in the report) and pointwise "
             "function_match_rate (at each sampled point, is the label itself "
-            "correct). See contradish/chain_fidelity.py's module docstring for why "
+            "correct). See contradish/research/chain_fidelity.py's module docstring for why "
             "two points can't tell these apart.\n\n"
             "No built-in chain set -- bring your own via --chains, a "
             "module:variable pointing to a list[DistinctionChain]. See "
@@ -3918,8 +3918,8 @@ examples:
     # information, did the model change exactly what it warranted, no more,
     # no less, in the right direction? The narrow, testable claim this
     # project's NIST AI 200-2 comment letter calls Behavioral Update
-    # Fidelity -- see contradish/minimal_intervention_delta.py and
-    # contradish/intervention_probe.py for the full method.
+    # Fidelity -- see contradish/research/minimal_intervention_delta.py and
+    # contradish/research/intervention_probe.py for the full method.
     # contradish contract -- the policy evaluation contract
     con_p = sub.add_parser(
         "contract",
@@ -4102,7 +4102,7 @@ examples:
             "Two named failure modes follow directly -- rigidity (should have "
             "changed, didn't) and drift (changed, shouldn't have) -- plus a third, "
             "directional failure (changed the right thing, landed on the wrong new "
-            "answer). See contradish/minimal_intervention_delta.py.\n\n"
+            "answer). See contradish/research/minimal_intervention_delta.py.\n\n"
             "Without --case-file, runs the letter's own worked example (a retailer's "
             "refund window amended from 30 to 45 days) as a zero-config demo, the "
             "same way the bare `contradish` command ships a demo ecommerce policy "
@@ -4151,7 +4151,7 @@ examples:
                       help="Which judge role to calibrate: the original consistency judge "
                            "(default), or one of the three added alongside sacrifice.py/KBV/"
                            "provenance.py (restatement, hedge, usage). See "
-                           "contradish/judge_calibration_ext.py.")
+                           "contradish/research/judge_calibration_ext.py.")
 
     # contradish prompt <file_or_inline>: static analysis of a system prompt
     prompt_p = sub.add_parser(

@@ -9,7 +9,7 @@ import pytest
 from contradish import apparent as A
 from contradish import felicity as F
 
-CFG = os.path.join(os.path.dirname(A.__file__), "templates", "apparent_example.json")
+CFG = os.path.join(os.path.dirname(__import__("contradish").__file__), "templates", "apparent_example.json")
 
 
 def test_items_cover_every_condition_with_fixed_answers():

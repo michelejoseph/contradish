@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 forget_check.py -- check a forgetting-floor report (contradish.forget/1), standard library only, no code shared with
-contradish/forget.py. For every scenario it rebuilds, from the scenario as written in the report:
+contradish/research/forget.py. For every scenario it rebuilds, from the scenario as written in the report:
 
   - each entitled party's characteristic graph (two histories joined when the party's retained information is the
     same for both and what it has the right to establish differs) and their union;

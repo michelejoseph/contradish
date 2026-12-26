@@ -9,7 +9,7 @@ import pytest
 
 from contradish import consensus as C
 
-CHECKER = os.path.join(os.path.dirname(C.__file__), "consensus_check.py")
+CHECKER = os.path.join(os.path.dirname(__import__("contradish").__file__), "consensus_check.py")
 
 
 def test_twins_share_their_passages_and_differ_in_truth():

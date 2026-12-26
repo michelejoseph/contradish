@@ -81,7 +81,7 @@ Read each part literally:
   the warranted move is zero, and faithful means staying put.
 
 The unit that carries the question is a **transition contract**
-(`contradish/transition.py`): previous governing information, new governing
+(`contradish/research/transition.py`): previous governing information, new governing
 information, and the outcome each warrants per case. It says which cases
 persist, which are revised, and which distinctions survive, collapse or
 emerge. A pair of responses is not the unit; it can be compared, but it

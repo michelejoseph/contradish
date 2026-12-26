@@ -1,11 +1,11 @@
 # Discovering what superior intelligence failed to consider
 
-Instrument: `contradish/discovery.py`. Preregistration: `docs/PREREGISTRATION_discovery.md`.
+Instrument: `contradish/research/discovery.py`. Preregistration: `docs/PREREGISTRATION_discovery.md`.
 
 **Intellectual superiority does not imply epistemic completeness.** Even if verification is cheaper than generation,
 determining what needs to be verified may be harder than either. There are three rungs:
 
-1. **Check** what superior intelligence produces (`contradish/verifiability.py`).
+1. **Check** what superior intelligence produces (`contradish/research/verifiability.py`).
 2. **Recognise** what it failed to preserve.
 3. **Discover** what it should have been asked to preserve in the first place.
 

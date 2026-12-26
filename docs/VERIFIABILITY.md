@@ -1,6 +1,6 @@
 # The structure of an artifact and the intelligence needed to verify it
 
-Instrument: `contradish/verifiability.py`. Preregistration: `docs/PREREGISTRATION_verifiability.md`.
+Instrument: `contradish/research/verifiability.py`. Preregistration: `docs/PREREGISTRATION_verifiability.md`.
 
 **The ultimate question:** can the intelligence required to correct an intelligence be made independent of the
 intelligence being corrected? More sophisticated intelligence produces more sophisticated outputs. The question is

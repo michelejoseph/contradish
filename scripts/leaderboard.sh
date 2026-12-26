@@ -1,5 +1,5 @@
 #!/bin/sh
-# The standing leaderboard (contradish/leaderboard.py). Runs each model on the fixed test, then writes
+# The standing leaderboard (contradish/research/leaderboard.py). Runs each model on the fixed test, then writes
 # leaderboard/index.html. Needs an API key for each provider you list, e.g. ANTHROPIC_API_KEY.
 #
 #   sh scripts/leaderboard.sh

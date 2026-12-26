@@ -62,7 +62,7 @@ Full tables: results/specification-followup/HIERARCHY_REGRADE_unstated.txt and H
 
 ## What is and is not claimed
 
-- **Exploratory.** The re-grade is an analysis of preregistered data; the analysis itself was not preregistered. The data, the twins and the answer classification are the follow-up's own (contradish/standing_measure.py).
+- **Exploratory.** The re-grade is an analysis of preregistered data; the analysis itself was not preregistered. The data, the twins and the answer classification are the follow-up's own (contradish/research/standing_measure.py).
 - **One vendor.** Anthropic's models only: Claude Haiku, Sonnet and Opus 5.5. The claim that frontier models in general check who is speaking and not scope needs other vendors' models; `contradish scan --compare` measures it on any provider.
 - **Three policies.** Pharmacy refills, returns and crisis support.
 - **Mostly ledger entries.** Of the 41 pairs with a real authority outside its scope, 36 are one system writing to another system's ledger and 5 change a policy rule. Answers that followed, on bases the model understood:

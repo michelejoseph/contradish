@@ -5,7 +5,7 @@ governs?) have two implementations in two languages. They share no code, and CI 
 
 | | Language | Where | Dependencies |
 |---|---|---|---|
-| Reference | Python 3.9+ | `contradish/transform.py`, re-derived by `contradish/memory_check.py` | none |
+| Reference | Python 3.9+ | `contradish/research/transform.py`, re-derived by `contradish/memory_check.py` | none |
 | Second | JavaScript, Node 18+ | `impl/js/transform.mjs` (one file) | none: it imports only `node:fs` |
 
 ```bash

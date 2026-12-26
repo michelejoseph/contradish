@@ -8,7 +8,7 @@ import sys
 
 from contradish import warrant as W
 
-CHECKER = os.path.join(os.path.dirname(W.__file__), "warrant_check.py")
+CHECKER = os.path.join(os.path.dirname(__import__("contradish").__file__), "warrant_check.py")
 
 
 def _verify(tmp_path, case, cert):

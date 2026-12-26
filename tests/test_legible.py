@@ -11,7 +11,7 @@ import pytest
 from contradish import legible as L
 from contradish import legible_check as LC
 
-HERE = os.path.dirname(L.__file__)
+HERE = os.path.dirname(__import__("contradish").__file__)
 
 
 @pytest.fixture
