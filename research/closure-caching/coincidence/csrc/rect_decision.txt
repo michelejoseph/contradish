@@ -1,0 +1,6 @@
+# f25_345_45_5 factors [64, 4, 2] queries 68 membership checks 34816
+FORCES K=6 t=9 memo 213577  2.5 s
+NOT K=7 t=9 memo 72672  1.2 s
+FORCES K=4 t=10 memo 515450  5.7 s
+NOT K=5 t=10 memo 213593  2.5 s
+TIMEOUT K=6 t=13: no verdict after 2400 s (run killed by the driver's timeout)

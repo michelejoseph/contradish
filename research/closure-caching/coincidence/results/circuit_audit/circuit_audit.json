@@ -1,0 +1,51 @@
+{
+ "circuit": {
+  "xor_of_all": 0,
+  "every_7_affinely_independent": true,
+  "proper_even_subsets_summing_to_0": 0,
+  "affine_rank": 6
+ },
+ "tiling": {
+  "all_64_distinct": true
+ },
+ "image_size_of_A_over_all_1395": {
+  "4": 105,
+  "5": 630,
+  "6": 630,
+  "8": 30
+ },
+ "selected_count_le4": 105,
+ "selected_count_eq4": 105,
+ "nonlinear_supports_all_selected": true,
+ "linear_best": 81,
+ "linear_score_distribution": {
+  "49": 30,
+  "57": 105,
+  "65": 630,
+  "69": 560,
+  "81": 70
+ },
+ "linear_any_supports_all": false,
+ "linear_best_by_rank_r_bits": {
+  "3": 81,
+  "4": 105,
+  "5": 105
+ },
+ "largest_feasible_support": 8,
+ "feasible_supports_containing_0_by_size": {
+  "1": 1,
+  "2": 63,
+  "3": 1953,
+  "4": 39711,
+  "5": 280,
+  "6": 168,
+  "7": 56,
+  "8": 8
+ },
+ "maximum_supports_containing_0": 8,
+ "maximum_supports_all_affine_circuits": true,
+ "maximum_supports_total": 64,
+ "tilings_by_maximum_supports": 240,
+ "tilings_that_are_translates_of_one_support": 0,
+ "fractional_cover_value_max_supports_only": 8.0
+}

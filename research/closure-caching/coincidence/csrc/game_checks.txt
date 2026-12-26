@@ -1,0 +1,31 @@
+78368475664ceb7ce25663ade2c04b845f10d6d4f9ff7bd4d989f52b4713faea  /mnt/user-data/outputs/comp/csrc/reach.c
+# F_2^4 (2,4)>(4), known frontier 16,8,6,4,2,1
+YES K=8 t=1 nodes=1 hits=0
+NO K=7 t=1 nodes=0 hits=0
+YES K=6 t=2 nodes=3 hits=0
+NO K=5 t=2 nodes=2 hits=0
+YES K=4 t=3 nodes=5 hits=0
+NO K=3 t=3 nodes=14 hits=8
+YES K=2 t=4 nodes=7 hits=0
+NO K=1 t=4 nodes=2 hits=0
+YES K=1 t=5 nodes=15 hits=0
+# F_2^4 (3,4)>(4), known frontier 32,24,16,8,4,3,2,1
+YES K=8 t=3 nodes=3 hits=0
+NO K=7 t=3 nodes=21 hits=0
+YES K=4 t=4 nodes=7 hits=0
+NO K=3 t=4 nodes=13 hits=0
+YES K=3 t=5 nodes=15 hits=0
+NO K=2 t=5 nodes=54 hits=27
+YES K=2 t=6 nodes=23 hits=0
+NO K=1 t=6 nodes=54 hits=27
+YES K=1 t=7 nodes=31 hits=0
+# F_2^5 (3,4,5)>(4,5)>(5): F = ...,8,6,4,2,1 at t=8..12; all-no covering C = ...,8,4,3,2,1
+YES K=8 t=8 nodes=63 hits=0
+NO K=7 t=8 nodes=7910 hits=13339
+YES K=6 t=9 nodes=127 hits=0
+NO K=5 t=9 nodes=68909 hits=164569
+YES K=4 t=10 nodes=143 hits=0
+NO K=3 t=10 nodes=246228 hits=789892
+YES K=2 t=11 nodes=351 hits=0
+NO K=1 t=11 nodes=19994 hits=42251
+YES K=1 t=12 nodes=511 hits=0

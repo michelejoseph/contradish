@@ -1,0 +1,14 @@
+{
+ "tilings": 240,
+ "tilings_with_subspace_complement": 240,
+ "nonintegral_vertex_found_after": 32,
+ "nonintegral_vertex_weights": [
+  0.333333,
+  0.666667
+ ],
+ "nonintegral_vertex_support_size": 22,
+ "nonintegral_vertex_columns_independent": true,
+ "fractional_tiling_polytope_dimension_bound": 35,
+ "identity_max_abs_error": 6.261657858885883e-14,
+ "psd_min_eigenvalue_over_200_random_Gram_matrices": -2.082458576370712e-14
+}

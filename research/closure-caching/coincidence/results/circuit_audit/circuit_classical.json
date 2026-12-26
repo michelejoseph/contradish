@@ -1,0 +1,33 @@
+{
+ "affine_automorphisms_of_A": 40320,
+ "perfect_matchings": 105,
+ "matching_spans_distinct": 105,
+ "selected_equals_matching_spans": true,
+ "matching_span_dims": [
+  3
+ ],
+ "transversal_3_spaces": 30,
+ "transversal_contains_D_elements": [
+  [
+   0,
+   30
+  ]
+ ],
+ "walsh_spectrum_of_1_D": [
+  [
+   -8,
+   28
+  ],
+  [
+   8,
+   36
+  ]
+ ],
+ "algebraic_degree_of_1_D": 2,
+ "srg_lambda_values": [
+  12
+ ],
+ "srg_mu_values": [
+  12
+ ]
+}

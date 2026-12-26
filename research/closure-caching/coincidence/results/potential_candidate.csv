@@ -1,0 +1,3 @@
+potential,reachable rectangles (<= 3 answers),"Phi(root, 9)",one-step failures,example,L at the example,note
+Phi1,26299,6,8448,"A sizes (4,2,1), t=6: Phi=8; a query on the outer factor only gives responses with Phi 1 and 3","[8, 4, 3, 2, 1, 1, 1]",one-step counts from run run_wxznag88fvy0wmktkb4hetkjb1 (sha 661dd19e...); its sampled Phi vs L comparison was stopped for CPU
+Phi2,26299,6,8448,same rectangle and query,"[8, 4, 3, 2, 1, 1, 1]",one-step counts from run run_wxznag88fvy0wmktkb4hetkjb1 (sha 661dd19e...); its sampled Phi vs L comparison was stopped for CPU

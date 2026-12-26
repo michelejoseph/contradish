@@ -1,0 +1,20 @@
+FORCES K=6 t=9 searched=10942 memo=10942 certificate_nodes=10929
+certificate: 10929 nodes, 200796 refutation records, 72415 symmetry records
+exit 0 discovery wall 3.672781064 s
+certificate bytes 5025034
+NOT K=7 t=9 searched=43 memo=43 certificate_nodes=9
+exit 7 discovery wall .031687383 s
+FORCES K=4 t=10 searched=16709 memo=16709 certificate_nodes=16682
+certificate: 16682 nodes, 386554 refutation records, 98040 symmetry records
+exit 0 discovery wall 6.407594874 s
+certificate bytes 8856377
+NOT K=5 t=10 searched=34 memo=34 certificate_nodes=0
+exit 7 discovery wall .009055257 s
+VERIFIED: rectangular adversary forces >= 6 states after 9 queries; 10929 nodes, 200796 refutations, 72415 symmetry links; group checks 0.2 s, total 3.1 s
+verify exit 0 wall 3.828992352 s
+04b595cee1c4118c34348a0aba92260f216db841978bebf4626e6a6037ab6443  /root/claude-science-work/claude-042486f3/.cache/cert512_t9_K6.txt
+7c5c47286a83ca793408568bef458e97dbc37b025d4c199d1c9df7bce1a81661  /mnt/user-data/outputs/comp/certificates/cert512_t9_K6.txt.gz
+VERIFIED: rectangular adversary forces >= 4 states after 10 queries; 16682 nodes, 386554 refutations, 98040 symmetry links; group checks 0.2 s, total 5.3 s
+verify exit 0 wall 6.038332650 s
+8cc100ea228eafcd73fed363a9a0d2c83f92a34533a11e600fb22758efb28321  /root/claude-science-work/claude-042486f3/.cache/cert512_t10_K4.txt
+754446520ba8338223e4bcec363ee4dfc24c41220749702a328df32d6b729f01  /mnt/user-data/outputs/comp/certificates/cert512_t10_K4.txt.gz

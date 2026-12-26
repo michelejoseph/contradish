@@ -1,0 +1,13 @@
+|A0|,signature,sets,signature classes,classes with conflicting frontiers,example
+2,S0 sizes,220,1,0,
+2,S1 constant forms,220,14,0,
+2,S2 alphabet profile,220,14,0,
+3,S0 sizes,220,1,1,"example signature 0: frontiers (24, 12, 6, 3, 2, 1, 1, 1) and (24, 16, 8, 4, 2, 1, 1, 1)"
+3,S1 constant forms,220,9,8,"example signature (True, False, False, False, False, False, False): frontiers (24, 12, 6, 3, 2, 1, 1, 1) and (24, 12, 6, 4, 2, 1, 1, 1)"
+3,S2 alphabet profile,220,90,0,
+4,S0 sizes,220,1,0,
+4,S1 constant forms,220,8,0,
+4,S2 alphabet profile,220,163,0,
+6,S0 sizes,220,1,1,"example signature 0: frontiers (48, 24, 12, 6, 3, 2, 1, 1) and (48, 24, 12, 8, 4, 2, 1, 1)"
+6,S1 constant forms,220,1,1,"example signature (False, False, False, False, False, False, False): frontiers (48, 24, 12, 6, 3, 2, 1, 1) and (48, 24, 12, 8, 4, 2, 1, 1)"
+6,S2 alphabet profile,220,163,6,"example signature (4, 3, 3, 4, 4, 4, 4): frontiers (48, 24, 12, 6, 3, 2, 1, 1) and (48, 24, 12, 6, 4, 2, 1, 1)"

@@ -1,0 +1,25 @@
+{
+ "max_FG_minus_spectral_bound_random": -0.4855091234094928,
+ "max_Phi_found": -1.7763568394002505e-15,
+ "argmax_support": 8,
+ "argmax_top_values": [
+  0.125,
+  0.125,
+  0.125,
+  0.125,
+  0.125,
+  0.125,
+  0.125,
+  0.125,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "two_level_family_max_Phi": 0.0,
+ "two_level_family_argmax_k_m_a": [
+  8,
+  1,
+  0.125
+ ]
+}

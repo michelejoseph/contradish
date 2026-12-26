@@ -1,0 +1,5 @@
+YES K=6 t=13 nodes=11744740 hits=26361317
+  41 s
+YES K=4 t=14 nodes=255 hits=0
+  0 s
+NOT FINISHED K=5 t=13: search stopped after about 88 minutes without a verdict (R(13) is between C(13)=4 and F(13)=6); K=3 t=14 not run

@@ -1,0 +1,8 @@
+YES K=6 t=10 nodes=255 hits=0
+  0 s
+NO K=5 t=10 nodes=111516 hits=266679
+  1 s
+YES K=4 t=11 nodes=287 hits=0
+  0 s
+NO K=3 t=11 nodes=420245 hits=1315836
+  2 s
