@@ -547,6 +547,37 @@ Success means one list of at most L positions holds the whole image.
 
    **Open:** transformations that are neither uniform on a group nor independent of the query, worst-case
    fixed-length messages, and charged feedback or memory in the general group model.
+9. **Outside groups, the order of disclosure matters without bound (ChatGPT, `CAI_nonuniform_interaction_proof.txt`;
+   audited: correct).**
+   - *Model.* There are d blocks of m items and the query picks one item per block. The transformation shuffles one
+     uniformly chosen block B by a uniform Π, marked so that G reveals B. Its support is not a group. Lists have size
+     ℓ + d − 1, a fixed fraction 1/(2d) at ℓ = m/2.
+   - *Source first (three messages):* the source says B, the tracker says i_B, and the source sends the ℓ-block
+     holding Π(i_B). This costs ⌈log₂ d⌉ + ⌈log₂⌈m/ℓ⌉⌉ forward bits, with disclosure log₂ m.
+   - *Query first (two messages), at the same disclosure λ:* b ≥ c(m, ℓ)·m·2^{−λ/d}.
+     - *Proof.* Given the first message U and B = j, every projected index's image lies in ℓ positions, so
+       Brégman–Minc gives cost ≥ c·u_j. Then d·log₂ m − λ ≤ E Σ log₂ u_j, followed by AM–GM and Jensen.
+     - A matching query-first protocol sends class labels.
+   - *I checked each step.* In particular, the d − 1 unchanged items use d − 1 list slots, leaving ℓ for the active
+     block.
+   - *Computed at λ = log₂ m, ℓ = m/2:*
+
+     | (d, m) | Query-first lower bound | Query-first protocol | Source first |
+     |---|---|---|---|
+     | (2, 2¹²) | 63.9 bits | 65 | 2 |
+     | (3, 2¹⁸) | 4,095.9 bits | 4,098 | 3 |
+
+   - **So the group theorem's conclusion (one relevance message, then one reply, is optimal) does not extend beyond
+     groups.** The gap is Θ(1) against m^{1−1/d}. Letting the source reveal *which* transformation happened before
+     the tracker reveals *what* matters can be worth unboundedly many bits. Weights on B bounded below keep the gap.
+     The group theorem itself stands.
+10. **General characterizations (checked; classical methods).**
+    - *Query-first cost for any independent priors:* min E h_Q(A), with h_Q the hypergraph-entropy functional of the
+      compatible transformation sets. At zero disclosure no interaction beats h_Q(supp P).
+    - *Any joint prior, including query-dependent transformations:* the optimal c + η·e + ρ·Pr(error) over r-message
+      protocols is given by alternating marginal-preserving convexifications of ψ = ρ(1 − f) − H(G | S) − η·H(S | G).
+    - This is the marginal-perturbation method of Ma and Ishwar (arXiv:0908.3512, arXiv:0801.0756). **Not new;** only
+      its application here is.
 
 ### Extensions
 
