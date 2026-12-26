@@ -43,6 +43,8 @@ Try it now, no API key:
   contradish interop demo            AP2 mandates and delegation receipts, read as authority and enforced
   contradish scope gap|regrade       the specification gap; the same answers graded by a hierarchy and by standing
   contradish memory-bench            the smallest memory that decides every future, against Mem0's and Graphiti's rules
+  contradish integrate demo|run   everything said, kept: unified, settled by precedence, distinct, not in effect,
+                                     decided, whom to ask; and how much other ways of integrating erase
   contradish rewrite demo|certify|compare   certify a rewrite of agent state: preserved, recoverable or irrecoverable
                                      (with witnesses), leaks to a reader, minimum memory, the questions to ask
   contradish ask demo|bench|certify   ask only what matters: act when no rightful answer changes it, else ask
@@ -112,8 +114,8 @@ See what it found (offline, from recorded answers):
   contradish scope               models obey an authority outside its scope; instruction hierarchies grade it correct
 
 Changes from inside:
-  contradish certify demo        memories right today that fail the first permitted revocation
-  contradish compact bench       compaction that keeps who set each rule; rewrite demo: certify any rewrite
+  contradish integrate demo      everything said, integrated without erasure: unified, distinct, decided, whom to ask
+  contradish certify demo        memories right today that fail the first permitted revocation (compact, rewrite)
   contradish survive check       authority survives a change to the system only at a boundary outside it
 
 Changes from outside, with receipts:
