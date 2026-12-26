@@ -74,6 +74,8 @@ M_G(A; B) = the largest set of transformations that one answer per label in A ca
 | Bounded feedback (2^a messages) | design convex hull; strictly worse than disclosure at λ = a | bounded feedback |
 | N retained labels | ceiling min(1, NL/n); pattern designs; the two-label formula | finite memory |
 | k items, broadcast, no disclosure | −G_k(α)/ln 2 per item | targeted vs broadcast |
+| Any group, N labels, a feedback bits, error | convex hull of (encoder, feedback, posteriors) designs | retained-memory section, item 10 |
+| Worst case, zero disclosure | ⌈log₂ C⌉, with C the cover number by compatible families | item 11 |
 | Partially observed change | Σ log₂ b_j ≤ log₂(L/k), aligned covering count | §6.5 |
 | No evidence at all | closed coverings, periodic recovery, cliff | `WARRANT.md` §6, §6.5 |
 
@@ -119,11 +121,19 @@ The resources trade against each other, and **the exchange rates are set by geom
 The reason: any ν can be produced in one shot by a random left-translate. This is exact as information cost, with
 expected bits within a constant.
 
-Four qualifications:
-- "one message" means a finite alphabet, not an arbitrary bit budget;
-- the bound is on information cost, not on worst-case bits;
+This now holds with charged initial memory, a hard feedback budget of a bits, several tracked items, and error or
+zero error (`LAW.md` §6.6, retained-memory section, item 10).
+
+Three qualifications:
+- the bound is on information cost and expected bits, not on worst-case bits;
 - the relevance side speaks first;
 - groups are essential.
+
+**Expected and worst-case are different resources.**
+- At zero disclosure the exact worst case is ⌈log₂ C⌉, where C is the least number of compatible transformation
+  families covering everything.
+- With a cyclic group, the information cost can be 1 bit and the expected cost 2 bits, while the worst case grows as
+  log₂ log₂ n (translate covering, Bollobás, Janson and Riordan). A deadline costs more than an average.
 
 **Outside groups, order matters without bound.** When the change is one of several unequal kinds (the block-shuffle
 family), the source should first say *what kind of change happened*. The system then says *what matters there*. That
@@ -223,7 +233,8 @@ The theory makes predictions about real systems, not only about permutations.
 1. A general law for transformations that are neither uniform on a group nor independent of the query, beyond the
    recursion.
 2. Several tracked items with item-level error under joint limits on memory, feedback and disclosure.
-3. Exact worst-case (fixed-length) costs.
+3. Exact worst-case (fixed-length) costs with positive disclosure. The zero-disclosure case is solved:
+   ⌈log₂ C⌉.
 4. Which finite feedback alphabets reach the disclosure curve.
 5. Memory that must stay bounded during communication, not only at retention.
 6. The equality fractions for general N, and the quorum thresholds for k ≥ 3.

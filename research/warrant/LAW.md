@@ -573,7 +573,48 @@ Success means one list of at most L positions holds the whole image.
      groups.** The gap is Θ(1) against m^{1−1/d}. Letting the source reveal *which* transformation happened before
      the tracker reveals *what* matters can be worth unboundedly many bits. Weights on B bounded below keep the gap.
      The group theorem itself stands.
-10. **General characterizations (checked; classical methods).**
+10. **Memory, bounded feedback, several items and error together, for any group (ChatGPT, `cai_group_resources`;
+    audited: correct).** The tracker keeps N labels via an encoder E(m | s), sends at most a feedback bits, and the
+    transformation is uniform on a finite group G.
+    - *Design.* An encoder E, a feedback channel B(j | m) with J = 2^a messages, and posteriors ν_j. It has:
+      - disclosure e = I(S; J);
+      - success Σ p_m·B(j | m)·f_m(ν_j), with f_m the best list against the label's query law P(S | m);
+      - cost c = Σ_j q_j·D(ν_j ‖ Uniform).
+    - *Theorem.* The exact optimal forward information is the least c over the convex hull of designs with e ≤ λ and
+      success ≥ p. It is a finite-system theorem, and it includes the choice of encoder.
+    - *Converse (checked).* At each leaf, S – M – T keeps P(S | M) unchanged, and rectangle independence keeps ν_t
+      independent of (S, M). Fixing the source's input y leaves at most J leaves. P(S, M | t_j, y) = P(S, M | t_j),
+      so the empirical design reproduces disclosure, cost and the success bound. Averaging over y is a mixture.
+    - *Achievability.* One a-bit message, then a translate drawn with probability ν_j(h⁻¹g).
+    - *At zero error,* c = Σ_j q_j·log₂(|G|/M_G(A_j; B)), and bits fall below W + 1 + log₂ e.
+    - **So, for uniform groups, arbitrary interaction gains nothing over one bounded feedback message and one reply,
+      even with charged memory and a feedback budget.** This closes qualification 1 of the group statement (bounded
+      alphabet) for information cost. Memory is bounded at retention only, not during the protocol.
+11. **Worst-case bits at zero disclosure (ChatGPT; audited: correct).** The query is retained in full, and the priors
+    are arbitrary and independent; the support need not be a group. Let C be the least number of compatible
+    transformation families covering the support. Then **b_worst = ⌈log₂ C⌉**, even with interaction.
+    - *Proof.* Zero disclosure keeps the whole query support at every leaf. Fixing the tracker's input leaves at most
+      2^b leaves, whose transformation supports must cover everything. The index of a covering family attains it.
+    - *For groups,* |G|/M ≤ C ≤ ⌈(1 + ln|G|)·|G|/M⌉, by translate covering.
+    - *Scope.* It also holds with a fixed deterministic memory encoder, but is not claimed for stochastic encoders.
+12. **Expected and worst-case evidence differ without bound (ChatGPT; audited: correct).** Take cyclic Z_n, a
+    half-set B, the known query S = −(Z_n ∖ B) and L = n − 1.
+    - The compatible families are exactly the subsets of translates of B, so the information cost is exactly 1 bit,
+      and expected communication is at most 2 bits (unary geometric index).
+    - The worst case is ⌈log₂ τ(B)⌉, where τ is the translate-covering number.
+    - *Checked:*
+      - at n = 6, B = {1,3,4}, my exhaustive check confirms the compatibility characterization and τ = 3, so 2
+        worst-case bits;
+      - ChatGPT's balanced subset of Z₁₂₈ has exact τ = 5 by my search, so 3 bits;
+      - its checker reproduces all 7 recorded lines.
+    - *Asymptotically,* random balanced half-sets have τ ~ log₂ n. The greedy cover gives the upper bound; disjoint
+      difference patterns and a union bound give the lower. So b_worst = log₂ log₂ n + O(1) against 1 bit of
+      information.
+    - The covering fact is Bollobás, Janson and Riordan (arXiv:0910.3815). The operational reading is the
+      contribution.
+    - *Scope:* the query grows and L/n → 1, so this is not a fixed-precision theorem.
+    - **Expected and worst-case requirements are separate resources; deadlines cost more than averages.**
+13. **General characterizations (checked; classical methods).**
     - *Query-first cost for any independent priors:* min E h_Q(A), with h_Q the hypergraph-entropy functional of the
       compatible transformation sets. At zero disclosure no interaction beats h_Q(supp P).
     - *Any joint prior, including query-dependent transformations:* the optimal c + η·e + ρ·Pr(error) over r-message
