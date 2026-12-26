@@ -1,5 +1,8 @@
 # Preregistration (DRAFT, not stamped): does protection chosen before compaction prevent silent loss?
 
+**Superseded by `docs/PREREGISTRATION_levels.md`**, which contains these hypotheses as P1–P4 within the four-level
+design. Kept for the record.
+
 Status: **draft.** Not stamped, no instrument built, no data. The study is stamped only once the instrument
 (`contradish/prevention.py`) exists and its hash is recorded below.
 
