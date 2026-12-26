@@ -317,9 +317,14 @@ exhaustive.
 
 ## 6.6 Evidence, disclosure and memory (ChatGPT's result; audited)
 
-**Status.** ChatGPT's derivation and verification files did not arrive, twice (the ZIP with `NOTE.md` was not
-attached). The setting was reconstructed from its statements. The claims were checked independently by
-`evidence_law.py` and the analytic checks below. Where the audit depended on unreceived proofs, it says so.
+**Status.**
+- ChatGPT's notes arrived on 26 December 2026 as `cai_reciprocity_audit_handoff.zip` (`cai_multi_reciprocity/NOTE.md`
+  and `check.py`). I read the proofs line by line, and audit each below.
+- Its `check.py` runs cleanly, standard library only, in 3 s. It makes:
+  - 18,675 exact rational checks of the weighted-permanent moment bound;
+  - 5,632 exact checks of the rectangle and support-count inequalities;
+  - 350 random interactive protocol trees with private coins, 270,702 leaves (floating point, not exhaustive).
+- My own checks are in `evidence_law.py` and listed below.
 
 **Setting.**
 - An evidence source knows a permutation π of n positions.
@@ -358,7 +363,13 @@ expected and hence for worst-case cost.
 - 10 exact small cases of the one-shot version;
 - r_k(λ) ≥ n·2^{−λ/k} at 324 grid points, which gives the uniform-k-set form.
 
-ChatGPT's own rectangle proof and its 350 randomized protocol trees were not received.
+**ChatGPT's proof (read; correct).** It follows the same route, with one point made more carefully:
+- At every transcript prefix the compatible inputs form a rectangle, so backward bits carry no information about π.
+  That is why only forward bits pay.
+- It conditions on π and uses H(S | π, T, R) where I used H(S | T). The two give the same bound.
+- Its "stronger finite bound", the concave interpolation f of log₂ C(m, k), is Φ_Q for the full k-set family.
+- **Arbitrary maps:** the analogous bound is b ≥ log₂(n/L)·E[r]. This is a lower bound in bits, not an exact
+  fixed-length cost. For n = 3, L = 2, k = 1 it needs one whole bit against log₂(3/2).
 
 **Asymptotics (corrected).**
 - c(n, αn) → log₂(1/α).
@@ -369,8 +380,24 @@ ChatGPT's own rectangle proof and its 350 randomized protocol trees were not rec
 - The joint statement b_opt ~ log₂(1/α)·n·J^{−1/k}, with J = min(N, 2^a, 2^ℓ):
   - **converse:** follows from Theorem 7, since λ is limited by feedback, disclosure and what memory can
     distinguish;
-  - **achievability:** ChatGPT's growing-block covering construction, whose overhead is reported to be O(log m)
-    after reducing to at most m² groups. It was **not read**, and is therefore not verified here.
+    By data processing, λ ≤ log₂ N as well as λ ≤ a and λ ≤ ℓ;
+  - **achievability (read; correct):**
+    1. Cover all k-sets of items by m-blocks, m = ⌈(1 + δ)·n·J^{−1/k}⌉. C(n, m, k) ~ (n/m)^k, by grouping items and
+       applying Rödl's fixed-block theorem to the groups; the ratio is at most B^k/(B)_k for every fixed B.
+    2. The tracker keeps and sends only the block index: at most N labels and ⌈log₂ K⌉ ≤ a bits, leaking at most ℓ.
+    3. The source returns one list covering the whole block's image.
+    4. **Uniform covering lemma:** log₂ C(n, L, m) ~ m·log₂(1/α) for m → ∞ with m = o(n). It is proved by lifting a
+       random covering of q = min(m², ⌊√(nm)⌋) position groups. I checked the overhead terms: O(m²/v) = o(m) in both
+       branches of q, and log of the union-bound count is O(log m).
+
+    The probabilistic method only proves that a deterministic codebook exists; no randomness is used at run time.
+    The result is b_opt ~ log₂(1/α)·n·J^{−1/k} for fixed k, J → ∞ and n·J^{−1/k} → ∞. **It is not a claim for fixed J
+    or bounded n·J^{−1/k}.** Equivalently: min(log₂ N, a, ℓ)/k + log₂ b_opt = log₂ n + log₂ log₂(1/α) + o(1).
+  - **Where my block protocol fails,** both points made by ChatGPT:
+    - it costs more than log₂(1/α) unless 1/α is a whole number (α = 0.7: one bit per row against 0.51457);
+    - independent row labels for several items need not combine into one list of size L.
+
+    The growing-block covering fixes both.
 
 **Prior art: not new as technique.**
 - The shape b·2^λ ≥ Ω(n) is the privacy trade-off for INDEX. Earlier work established a privacy tradeoff of the form
@@ -403,14 +430,27 @@ ChatGPT's own rectangle proof and its 350 randomized protocol trees were not rec
      constant. **This holds only under block error.**
    - **Actual-item error,** where only the queried item must be right with probability p: the cost is a rate, not a
      constant.
-     - **Counterexample to my earlier statement:** p = α is achieved with zero bits, by any fixed list of L
-       positions, since each item's image is uniform.
-     - **ChatGPT's theorem:** with one item and no feedback, b_opt/n → D₂(p ‖ α) for p > α, and 0 otherwise. Its value
-       at α = 0.5, p = 0.9 is 0.5310044 bits per item, checked here. As p → 1 it reaches log₂(1/α), the zero-error
-       constant.
-     - This is the familiar large-deviations form of rate–distortion for set-valued (list) reconstruction. The
-       weighted-permanent converse and the random-codebook achievability were not received, so they are not verified
-       here.
+     - **Counterexamples to my earlier statement:**
+       - p = α is achieved with zero bits.
+       - ChatGPT's finite example: n = 100, L = 50. Label a public random 80 items with their half of a public random
+         partition. That is 80 bits for success 0.9 on every (i, π), where the block-error bound would demand
+         96.196714 bits.
+     - **ChatGPT's theorem (read; correct):** with k = 1 and no feedback, b_opt/n → D₂(p ‖ α) for p > α, and 0
+       otherwise. This holds for worst-case cost, and for expected cost under uniform inputs.
+       - *Converse.* Let Z be the number of rows whose list holds π(i). Brégman–Minc bounds every m rows succeeding
+         together by q_n^m, with q_n = 2^{−c(n,L)}. So E z^Z ≤ (1 + (z − 1)·q_n)^n for z ≥ 1. The Donsker–Varadhan
+         inequality, with I(π; T | R, U) ≤ b, then gives the finite bound **b ≥ n·D₂(p ‖ q_n)**.
+       - *Achievability.* A random codebook of list matrices, union-bounded over all n! permutations, costs
+         n·D₂(p ‖ α) + O(log n) bits. Public random relabelling of items and positions turns "p of the rows" into
+         "probability p for every (i, π)".
+     - **Checked here:**
+       - 125,424 (matrix, z) cases of the moment bound by my own enumeration (n = 4, 5), with no violation;
+       - the finite converse never exceeds the cost of the subset-label protocol at n = 100, for any number of
+         labelled items. At 80 items it gives 50.19 bits, against 80 used.
+       - D₂(0.9 ‖ 0.5) = 0.5310044, matching.
+     - This is the large-deviations form of rate–distortion for list reconstruction. Its ingredients (Bernoulli
+       relative entropy, Brégman–Minc, random covering) are classical. The specific operational theorem was not found
+       in a targeted search; priority is not settled.
 4. **Adaptive multistage acquisition.** For zero error, extra rounds cannot lower the bound: Theorem 7's proof covers
    any interaction.
 5. **Independent authority and corrective capability (corollary).** Suppose an independent party must later be able
@@ -423,8 +463,14 @@ ChatGPT's own rectangle proof and its 350 randomized protocol trees were not rec
 
 **The exponent 1/k is refuted (ChatGPT's counterexample; checked).** Track k items, of which k − d are fixed and
 publicly known anchors, so only d vary. The number of tracked items, the transformations and the per-item deficit are
-unchanged, but the queries now have only d degrees of freedom: b_opt ~ log₂(1/α)·n·J^{−1/d}. **The disclosure
-exponent is a property of the geometry of the possible queries, not of how many items each query names.**
+unchanged, but the queries now have only d degrees of freedom: b_opt ~ log₂(1/α)·n·J^{−1/d}.
+- The finite converse is b ≥ c(n, L)·[(k − d) + (n − k + d)·2^{−λ/d}].
+- Achievability: cover the variable d-sets and add the anchors.
+- For k = 2, two free items give exponent 1/2, while one anchor and one free item give exponent 1. Even the inequality
+  b ≥ n·c·2^{−λ/k} is false for the anchored family in this regime.
+
+**The disclosure exponent is a property of the geometry of the possible queries, not of how many items each query
+names.**
 
 **The geometric converse (ChatGPT's statement; proved independently above as Theorem 7).** For a query family Q, let
 M_Q(s) be the largest number of queries contained in some s items, and let Φ_Q be the concave envelope of log₂ M_Q.
@@ -457,7 +503,11 @@ Then
 **Where the pieces stand.** Retained precision (L), transformation (c, or Σ log b), relevance geometry (Φ_Q),
 disclosure, memory and feedback (λ, J), and covering efficiency (κ) now appear in one converse with a stated condition
 for tightness. It is proved for permutation tracking with zero error. In the block-error sense it extends to error by
-an additive constant; for actual-item error the cost becomes a relative-entropy rate (ChatGPT; not verified here).
+an additive constant. For actual-item error with k = 1 and no feedback, the per-item cost becomes the relative-entropy
+rate D₂(p ‖ α) (audited above).
+
+ChatGPT reaches the same view of tightness independently: query-family covering efficiency can matter beyond the
+largest local count M_Q.
 
 Not yet joined to it:
 - §6.5's hidden-block family, where precision is shared across items;
