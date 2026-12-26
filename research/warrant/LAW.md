@@ -451,6 +451,64 @@ expected and hence for worst-case cost.
      - This is the large-deviations form of rate–distortion for list reconstruction. Its ingredients (Bernoulli
        relative entropy, Brégman–Minc, random covering) are classical. The specific operational theorem was not found
        in a targeted search; priority is not settled.
+   - **Disclosure and item-level error together (ChatGPT, 26 Dec; converse audited, achievability not received).**
+     For one uniform item, a uniform permutation, L/n → α, success probability p and disclosure λ, ChatGPT states
+     that the optimal rate is
+
+       **V_α(p, λ) = inf E[D₂(Z ‖ α)]  over  W ≥ 0, α ≤ Z ≤ 1, E W = 1, E[W log₂ W] ≤ λ, E[W Z] ≥ p.**
+
+     Here W is the normalized posterior weight of an item given the transcript, and Z is its conditional success
+     probability.
+
+     *Converse (re-derived independently; correct for any interaction).*
+     1. Given the transcript, inputs form a rectangle, so π is independent of (S, tracker coins). For item i let
+        w_i = n·P(S = i | t) and z_i = P(success | t, S = i).
+     2. Draw the tracker's coins independently for each i. Brégman–Minc then gives, for every list matrix,
+        E ∏_i y_i^{1[row i succeeds]} ≤ ∏_i (1 + (y_i − 1)·q_n) for all y_i ≥ 1. Jensen moves the coin average inside.
+     3. Donsker–Varadhan, optimized over each y_i, gives D(P_{π|t} ‖ uniform) ≥ Σ_i D₂(max(z_i, q_n) ‖ q_n).
+     4. Averaging over t: forward bits ≥ I(π; T | R) ≥ n·E D₂(Z ‖ q_n), with E W log₂ W = I(S; T | R) ≤ λ and
+        E[WZ] = success ≥ p.
+
+     So b ≥ n·V_{q_n}(p, λ), and q_n → α.
+     - *Formulation.* V is a linear program over the joint law of (W, Z), so it is convex in (p, λ), and a solution
+       with at most four atoms exists.
+     - *Endpoints, checked:* V(p, 0) = D₂(p ‖ α); V(1, λ) = 2^{−λ}·log₂(1/α).
+     - *Achievability:* ChatGPT reports a cyclic-shift posterior channel with one feedback message and a weighted
+       random covering. The proof text did not arrive, so **achievability is not verified here.**
+
+     **The exponent depends on the tolerated error (proved here in both directions for V).** Let f = (p − α)/(1 − α).
+     Then lim_{λ→∞} −log₂ V_α(p, λ)/λ = 1/f.
+     - *Upper bound on V.* Put posterior mass f on a set of prior mass q with D₂(f ‖ q) = λ, and Z = 1 there. Then
+       V ≤ q·log₂(1/α) = 2^{−λ/f + o(λ)}.
+     - *Lower bound on V.* Write ν for the posterior measure. Items with Z − α ≥ δ(1 − α) must carry posterior mass
+       at least f − δ. Their prior mass is ∫ W⁻¹ dν. Jensen on the convex 2^{−u}, with ∫ log₂ W dν ≤ λ + log₂e/e,
+       gives prior mass ≥ (f − δ)·2^{−(λ + log₂e/e)/(f − δ)}. Each such item costs at least D₂(α + δ(1 − α) ‖ α). Let
+       δ → 0.
+     - *A protocol attaining the exponent (mine, simple).* Split the items into blocks of prior mass q.
+       - With probability f the tracker names its own block. Otherwise it names a uniformly random block.
+       - The source returns a covering list for that block's image, at cost (1 + o(1))·q·n·log₂(1/α) by the uniform
+         covering lemma.
+       - The tracker succeeds surely inside its block, and with probability α otherwise, so success ≥ p.
+       - Disclosure is at most D₂(f ‖ q) + o(1).
+
+       So the communication exponent 1/f is attained in the iterated limit (n first, then λ) without the unreceived
+       construction. Only the exact constant V is left unverified.
+     - *Numerical check, α = 0.5, p = 0.75 (f = 1/2, predicted exponent 2).* Best 4-atom feasible point (upper bound)
+       against the Lagrange dual (lower bound):
+
+       | λ | V, upper bound | V, lower bound (dual) | two-point construction |
+       |---|---|---|---|
+       | 1 | 0.052819 | 0.052434 | 0.066987 |
+       | 2 | 0.014337 | 0.013683 | 0.015877 |
+       | 4 | 9.617·10⁻⁴ | 9.025·10⁻⁴ | 9.775·10⁻⁴ |
+
+       - The local slope of −log₂ V (upper bound) rises 1.88, 1.95, 1.99, 2.00 between λ = 1 and λ = 14.
+       - From λ ≈ 8 the best point found coincides with the two-point construction.
+       - The dual loses floating-point precision beyond λ ≈ 4, so its values there are not reported; the analytic
+         converse above covers that range.
+       - At λ = 1 these bracket ChatGPT's 0.052823. Its explicit 0.07 and the product 0.0944 are both beaten.
+     - **Zero error gives exponent 1; error p < 1 gives 1/f > 1.** Even for one freely varying item, tolerating error
+       makes disclosure exponentially more valuable. **The naive product 2^{−λ}·D₂(p ‖ α) is not optimal.**
 4. **Adaptive multistage acquisition.** For zero error, extra rounds cannot lower the bound: Theorem 7's proof covers
    any interaction.
 5. **Independent authority and corrective capability (corollary).** Suppose an independent party must later be able
@@ -483,7 +541,47 @@ Then
 | all k-sets | Φ ≈ k·log₂ s, giving n·2^{−λ/k} |
 | k − d anchors | Φ ≈ d·log₂ s, giving n·2^{−λ/d} |
 
-- **It holds for any distribution of the query** (it uses only H(S)), so it extends to nonuniform needs.
+- **It holds for any distribution of the query** (it uses only H(S)), so it extends to nonuniform needs. The special
+  form b·2^{λ/k} ≥ n·c(n, L) does not: it needs S uniform over all k-sets. A fixed, publicly known query is a
+  counterexample (ChatGPT's qualification; correct).
+
+**The exact geometric functional (ChatGPT, 26 Dec; audited).** Define
+
+  **F_Q(λ) = min E|U|  subject to  S ⊆ U almost surely and I(S; U) ≤ λ.**
+
+Then **b ≥ c(n, L)·F_Q(λ)**, for any interaction.
+
+*Proof (independent).*
+- Take U = U_T, the union of the queries consistent with the transcript (and the public coins).
+- Theorem 7's proof already gives E[source bits] ≥ c·E|U_T|.
+- U_T is a function of (T, R), and S is independent of (π, R). So I(S; U_T) ≤ I(S; T | R) ≤ I(S; T | π, R) = λ. ∎
+
+Φ_Q⁻¹ came from relaxing H(S | U = u) to log₂ M_Q(|u|); F_Q keeps the joint constraint, so F_Q ≥ Φ_Q⁻¹(H(S) − λ).
+For uniform S and a fixed group size, the relaxation is tight exactly when uniform laws over largest-load groups mix
+to the uniform query law. That is a fractional balancing condition, not an integral covering number.
+
+**F_Q is a rate–distortion function (my observation).** For a fixed query law, I(S; U) is convex in the channel
+P_{U|S} and E|U| is linear in it. So F_Q is the distortion–rate function for the distortion d(s, u) = |u| when s ⊆ u
+and ∞ otherwise; it is convex and nonincreasing in λ. **For k = 1 this is exactly the single-server weakly-private
+information retrieval problem under mutual-information leakage** (Lin, Kumar, Rosnes, Graell i Amat and Yaakobi,
+arXiv:2001.08727). There, the distortion is the answer length, ∞ when the requested file is missing, and the optimal
+download is the piecewise-linear interpolation of the points (w, log₂(M/w)). **So the k = 1 form of Theorem 7, and of
+F_Q, is known**, with "file" replaced by "row of the permutation" and file size replaced by c(n, L). What is
+specific here: set-valued queries and their geometry, the Brégman–Minc row cost, and an interactive converse with
+private coins.
+
+**Unbounded gap between Φ_Q and F_Q (ChatGPT's counterexample; proof re-derived).**
+- *Setting.* All edges of an r-clique, plus t = C(r, 2) disjoint edges on new vertices, so n = r². The query is
+  uniform over the 2t edges, k = 2, λ = 1.
+- *Geometric profile.* H(S) − λ = log₂ t = log₂ M_Q(r), so Φ_Q⁻¹ ≤ r.
+- *Converse.* Write ρ_u for the probability that S is a matching edge given U = u; E ρ_U = 1/2. Then
+  H(S | U = u) ≤ 1 + ρ_u·log₂(|u|/2) + (1 − ρ_u)·log₂ t. Requiring H(S | U) ≥ log₂ t and applying Jensen to the
+  ρ-weighted logarithm gives E[ρ_U·|U|] ≥ t/4. So **F_Q(1) ≥ t/4 = r(r − 1)/8**.
+- *Construction.* Use the clique for clique edges, and a single block holding all t matching edges for the rest. This
+  gives F_Q(1) ≤ t + r/2, so F_Q(1) = Θ(r²) while Φ_Q⁻¹ ≤ r.
+- **The geometric relaxation can underestimate the required evidence by an unbounded factor.** The reason is that
+  inefficient queries (matching edges) cannot borrow the clique's density. That is the failure the covering
+  inefficiency κ_Q was meant to flag; F_Q measures it exactly.
 - **Correlated transformations break step 2 of the proof**, because P(t | a) is no longer bounded by a uniform count.
   A min-entropy version (counting with 2^{−H_∞(π | S)}) is the natural replacement. **Open.**
 
@@ -513,8 +611,22 @@ Not yet joined to it:
 - §6.5's hidden-block family, where precision is shared across items;
 - shape-dependent and contracting change;
 - correlated transformations;
-- nonzero disclosure combined with actual-item error. The conjectured form is c replaced by D₂(p ‖ α) with
-  Φ⁻¹(H − λ) unchanged.
+- nonzero disclosure combined with item-level error for several items, or with finite feedback and memory. **The
+  earlier conjecture, c replaced by D₂(p ‖ α) with Φ⁻¹(H − λ) unchanged, is false already for k = 1.** It predicts
+  exponent 1, but the true exponent is 1/f.
+
+**Prior art for the joint problems.**
+- Single-server weakly-private information retrieval solves the k = 1 zero-error disclosure trade-off under
+  mutual-information leakage (arXiv:2001.08727).
+- Yakimenka, Lin, Rosnes and Kliewer (arXiv:2111.05160) derive the optimal rate–distortion–leakage trade-off for
+  single-server retrieval, with leakage measured as the server's success probability in guessing the file.
+- So joint communication–distortion–leakage analysis is established. Not found in a targeted search, and so of
+  unsettled priority:
+  - the permutation model with list tolerance;
+  - the relevance-weighted variational formula V with mutual-information disclosure;
+  - the interactive private-coin converse;
+  - the geometric counterexample;
+  - the 1/f exponent.
 
 **Prior art.**
 - The converse's ingredients are classical: rectangles and information cost from information complexity, Jensen
