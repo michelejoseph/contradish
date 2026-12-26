@@ -534,6 +534,19 @@ Success means one list of at most L positions holds the whole image.
 
    **Operational acquisition cost is a property of the whole transformation family, not of its low-order
    statistics.**
+8. **Further exact cases from the full note** (`CAI_correlated_transformations_proof.txt`; checked).
+   - *Cyclic shifts, one item:* V = log₂(n/L) at every disclosure level.
+   - *Independent shifts on m blocks of r:* V = log₂(r/L)·f⁻¹(max(0, log₂ m − λ)), with f the concave interpolation
+     of log₂ u. At m = 16, r = 64, L = 32, V = 16, 8, 4, 2, 1 bits for λ = 0…4. Disclosure halves the evidence per
+     bit.
+   - *A multi-item query on a cyclic group of prime order:* M = L − k + 1, by Cauchy–Davenport (classical).
+   - *Nonuniform transformations independent of S:* b ≥ V − D(μ ‖ Uniform(G)). The translation protocol still
+     costs less than V + 1 + log₂ e.
+   - *Elementary coding:* decompose ν into uniform laws on its top-j sets, with overhead log₂ H_{|G|} instead of the
+     functional representation lemma.
+
+   **Open:** transformations that are neither uniform on a group nor independent of the query, worst-case
+   fixed-length messages, and charged feedback or memory in the general group model.
 
 ### Extensions
 

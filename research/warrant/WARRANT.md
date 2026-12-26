@@ -402,7 +402,29 @@ consequences that hold, and it breaks in identifiable ways.
    | h = 1 | 7 | 8 | 12 |
    | h = 2 | 9 | 11 | not computed here |
 
+   - **Two independent certifications.** ChatGPT's later exhaustive C++ search (215,462,896 final families,
+     bitsets, no solver) rules out 6, 8, 7 and 10 states respectively. I re-verified its four explicit witnesses
+     for initial coverage and every outgoing transition.
    - Path swaps are cheaper than cycle swaps: fewer moves means fewer reachable images.
+   - **Unobserved swaps at critical memory (ChatGPT; audited: correct).** Take N = k + 1 labels, identity and
+     adjacent swaps not observed, h updates and a phase clock. Zero error is possible iff
+
+       cycle: N(n − L) + 2N·h ≤ n;   path: N(n − L) + 2(N − 1)·h ≤ n.
+
+     - *Why.* The possible positions after h unobserved moves are exactly the graph h-neighbourhood of each label's
+       block B_m. With N = k + 1 the complements must be disjoint.
+     - *Cost per complement.* Eroding a complement by h leaves at least n − L positions, so it costs at least 2h per
+       complement on a cycle. On a path the cost is 2h, except h for at most two complements that touch the ends.
+     - *Sufficiency.* Contiguous intervals attain the bound.
+     - *Checked:* the proof line by line, and my brute force over 288 cases (n ≤ 8, k ≤ 2, h ≤ 2, both graphs)
+       with no mismatch.
+   - **Locality does not move the interior threshold (ChatGPT; checked).** If L/n → α > α*(N, k) (`LAW.md` §6.6,
+     the quorum-load threshold) and h = o(n), then N labels still suffice under unobserved local swaps.
+     - Lay out each membership pattern as one contiguous interval. Neighbourhoods then add at most 2h·2^N = o(n)
+       positions.
+     - At the critical boundary N(n − L) = n, one observed swap across the partition already forces more memory when
+       n − L ≥ 2. The singleton-complement case is the exception.
+     - So **local change is free in the interior and costly on the boundary**.
    - ChatGPT's saturation theorem (checked) says that a phase clock gives the infinite-horizon value
      min_u C(n, u) once h ≥ (L − k)·D, where D is the swap diameter of the layers. For a path, D = u(n − u), which is
      h ≥ 24 here. This is sufficient, not shown to be sharp.
