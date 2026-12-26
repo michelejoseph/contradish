@@ -11,6 +11,8 @@ contradish research note, 26 December 2026. Open.
   - `evidence_law.py` (about 30 s; exact cover numbers for the evidence bounds).
 - **Evidence–disclosure result (§6.6):** ChatGPT's, audited and extended.
 
+> **Start with `SYNTHESIS.md`**, which integrates this note and `WARRANT.md` into one framework.
+
 ## 0. The principle, and what this note does with it
 
 *An intelligence must preserve every consequential distinction that it cannot recover before that distinction becomes
