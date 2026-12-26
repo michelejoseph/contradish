@@ -3373,6 +3373,8 @@ examples:
     _cli_consensus.register(sub)
     from contradish import cli_compact as _cli_compact
     _cli_compact.register(sub)
+    from contradish import cli_foresee as _cli_foresee
+    _cli_foresee.register(sub)
     from contradish import cli_channel as _cli_channel
     _cli_channel.register(sub)
     from contradish import cli_warrant as _cli_warrant
@@ -4525,6 +4527,9 @@ examples:
         return
     from contradish import cli_compact as _cli_compact
     if _cli_compact.dispatch(args):
+        return
+    from contradish import cli_foresee as _cli_foresee
+    if _cli_foresee.dispatch(args):
         return
     from contradish import cli_channel as _cli_channel
     if _cli_channel.dispatch(args):
