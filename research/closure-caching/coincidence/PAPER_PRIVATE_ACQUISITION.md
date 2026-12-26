@@ -63,8 +63,9 @@ observer.
      1 <= b <= d - 2, the least number of seeds, least min-entropy and least entropy are all log2(N/B - 1), attained
      only by uniform laws (Theorem 5). This includes k = 4 at N = 8 (three seeds) and k = N - 4 (N/2 - 1 seeds).
    - k = 1 (all N): exactly 6 seeds, and six seeds must be equally likely; seed entropy between 2.48 and
-     log2 6 ≈ 2.585. Every law within total variation 1/32 of six equal seeds has entropy at least log2 6. No law with
-     seven atoms, entropy below log2 6 and denominator at most 160 is feasible in the per-tile model.
+     log2 6 ≈ 2.585. Every law within total variation 1/32 of six equal seeds has entropy at least log2 6. Every
+     feasible law with seven atoms in the per-tile model is a mixture of laws uniform on six of its atoms, so its
+     atoms are at most 1/6 and its entropy exceeds log2 6.
    - k = 3 (N = 8): at most 8 seeds; equal seeds must number a multiple of 10 (10 suffice); entropy at most 2.922.
    - No fixed number of fair coin flips attains the frontier at k = 1, 3, 4. With b fair coins the excess leakage is
      of exact order 4^(-b) for every fixed instance in which k + 2 has an odd factor (Theorem 10). With one fair coin
@@ -106,6 +107,8 @@ observer.
 | Group relaxation on all tracked atoms, exclusion of (4,4,3,2,2,1)/16, automatic merging lemma, the bound 2.45914 | Claude |
 | Six-seed rigidity, the two forbidden neighbourhoods, the integer-incidence characterization, attained rational minimum of the per-tile polytope, local optimality of six equal seeds, the seven-atom search to denominator 80 | ChatGPT; audited and reproduced by Claude |
 | Robust exclusion lemma decided for all N = 2^d, the denominator bound 576 for seven-atom vertices, the seven-atom search to denominator 160, the bound 2.48 | Claude |
+| Seven atoms closed by an enumeration of equality spaces (reported; package not yet audited) | ChatGPT |
+| Independent equality-space reduction (boundary vertices stay feasible, seeding by one vertex), enumeration, and the mixture structure of seven-atom laws | Claude |
 | Theorem 9 (partial disclosure, orthogonal-array criterion, heavy-seed bounds) | ChatGPT; audited by Claude, who added the t = 2 threshold at N = 8 |
 | Theorems 10, 11 (finite fair coins, one fair coin at k = 1), Theorem 12 (divisibility), the 18- and 54-seed results, ternary thresholds for t >= 2 | ChatGPT; audited and checked by Claude |
 | Cross-block theorem, coin reuse, bit-query computation | Claude |
@@ -349,7 +352,23 @@ step 8, but their lemmas are used there and are kept for the record.
      seven-atom law below log2 6 with denominator at most 160; every law rejected by integrality is decided for all
      N = 2^d at once by the lemma above (G = 6 in each of 7,175 cases). ChatGPT's search to 80 is reproduced with the
      same candidate counts. A complete seven-atom theorem needs the range 161 to 576.
-   - All the bounds in steps 1 to 8 hold for every N = 2^d. Certificates use exact vertex enumeration and 60-digit
+9. **Seven atoms (Claude, independently of ChatGPT's enumeration, which reaches the same conclusion).**
+   - *Reduction.* A positive law is feasible exactly when its set of admissible types is, so one configuration serves
+     every positive law in the polytope P_T cut out by the equalities of a feasible type set T. At a boundary point
+     of P_T a triangle with a zero-weight group consists of zero-weight seeds only and can be deleted, so the
+     restriction to the support is still feasible. Hence the vertices of P_T are feasible laws, and a vertex with
+     full support is a ray of the arrangement of type equalities (an equality space of dimension one).
+   - *Search.* The corners at one vertex of the tile partition the seeds into unions of two groups of used types,
+     so every feasible ray lies in the equality space of such a vertex configuration. Starting from those spaces and
+     adding type equalities one at a time, keeping only spaces that meet the cone of proved necessary conditions,
+     reaches every feasible ray. For seven seeds: 293 starting spaces, 845 spaces in all, 42 rays, 4 below log2 6;
+     none is feasible for any N = 2^d (15 have no rational incidence solution, 10 no admissible pattern or vertex
+     type, 17 an obstruction modulo 3).
+   - *Theorem.* With rigidity and the five-seed theorem, every feasible seven-atom law is a mixture of at least two
+     laws uniform on six of its seven seeds: p_i = (1 - μ_i)/6 for a probability vector μ. So every atom is at most
+     1/6 and H > log2 6; the infimum log2 6 is not attained. A brute-force check of all 3,700 seven-atom laws with
+     denominator at most 42 finds 9 feasible laws, all of this form.
+   - All the bounds in steps 1 to 9 hold for every N = 2^d. Certificates use exact vertex enumeration and 60-digit
      logarithms with a guard band, and exact integer comparison inside it (`k1_group_certificate.py`).
 
 These bounds concern the entropy of a complete seed; see 6.4 for coins drawn during a run.
@@ -686,8 +705,9 @@ an expert in private computation and in coding theory should repeat them before 
 
 ## 10. Open problems
 
-1. The least seed entropy at k = 1 (between 2.48 and log2 6; six atoms must be equal, and a law near six equal
-   seeds cannot do better; the seven-atom case is open for denominators 161 to 576) and at k = 3 (at most 2.922). Conjecture: log2 6 at k = 1. Also the least entropy of drawn coins, H(C | X), at k = 1 and k = 3.
+1. The least seed entropy at k = 1 (between 2.48 and log2 6; six atoms must be equal, a law near six equal seeds
+   cannot do better, and seven-atom laws are mixtures of six-equal-seed laws; it would follow in general from: every
+   feasible ray other than six equal seeds has entropy above log2 6) and at k = 3 (at most 2.922). Conjecture: log2 6 at k = 1. Also the least entropy of drawn coins, H(C | X), at k = 1 and k = 3.
 2. Least seed support at k = 3 (at most 8).
 3. Whether Theorem 4 is attained at budgets with r > N/2 outside the family of Theorem 5; randomness composition
    with cross-block adaptive queries (Theorem 8 assumes block-separable protocols).
@@ -721,6 +741,7 @@ All scripts are in `research/closure-caching/coincidence/`; outputs in `results/
 | k = 1 entropy: branch-and-bound certificates (lemmas, group relaxation, global constraint, automatic merging) | `k1_group_certificate.py` | `results/seeds/k1_group_certificate_*.json` |
 | k = 1: integer-incidence feasibility, six-atom check to 120, seven-atom search to 160 | `seven_atom_search.py` | `results/seeds/seven_atom_search.json` |
 | k = 1: local theorem checks (diameter lemma, constants) | `local_theorem_checks.py` | `results/seeds/local_theorem_checks.json` |
+| k = 1: equality spaces, seven atoms (eight atoms: partial run) | `equality_spaces.py` | `results/seeds/equality_spaces_7*.json`, `results/seeds/seven_atom_structure_check.json` |
 | k = 1: robust exclusion balls; certificate with balls (2.48) | `robust_balls.py`, `k1_iterate.py`, `k1_group_certificate.py` (flags tv, balls) | `results/seeds/robust_balls.json`, `results/seeds/k1_iterate_*.json` |
 | Theorems 10-12: fair-coin bounds, one-coin construction, L18 and OA(54,5,3,3), Krawtchouk certificate | `finite_randomness_check.py` | `results/seeds/finite_randomness_check.json` |
 | Storage extraction, supports, entropy bounds, ovoid and hyperoval codes | `storage_oa_audit.py` | `results/storage/storage_oa_audit.json` |

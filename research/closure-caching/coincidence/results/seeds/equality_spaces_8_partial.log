@@ -1,0 +1,23 @@
+phase 1 {'states': 1, 'cone_tests': 6069, 'start_spaces': 0, 'entropy_pruned': 531, 'seconds': 96.2}
+phase 1 {'states': 844, 'cone_tests': 427913, 'start_spaces': 659, 'entropy_pruned': 17244, 'seconds': 1631.1}
+Traceback (most recent call last):
+  File "/mnt/user-data/outputs/comp/equality_spaces.py", line 265, in <module>
+    st, spaces, rays = (enumerate_seeded if '--seeded' in sys.argv else enumerate_spaces)(n, prune)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/mnt/user-data/outputs/comp/equality_spaces.py", line 205, in enumerate_seeded
+    tested += 1; flat_ok[k2] = cone_ok(B2, n, rows)
+                               ~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/user-data/outputs/comp/equality_spaces.py", line 73, in cone_ok
+    r = linprog(np.zeros(k), A_ub=A, b_ub=b, bounds=[(None, None)] * k, method='highs')
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_linprog.py", line 660, in linprog
+    sol = _linprog_highs(lp, solver=highs_solvers[meth],
+                         **solver_options)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_linprog_highs.py", line 355, in _linprog_highs
+    res = _highs_wrapper(c, A.indptr, A.indices, A.data, lhs, rhs,
+                         lb, ub, integrality.astype(np.uint8), options)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py", line 166, in _highs_wrapper
+    status, msg = check_option(highs, key, val)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_highspy/_highs_wrapper.py", line 308, in check_option
+    hoptmanager = hopt.HighsOptionsManager()
+KeyboardInterrupt
