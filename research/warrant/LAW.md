@@ -540,6 +540,51 @@ expected and hence for worst-case cost.
        - The dual loses floating-point precision beyond λ ≈ 4, so its values there are not reported; the analytic
          converse above covers that range.
        - At λ = 1 these bracket ChatGPT's 0.052823. Its explicit 0.07 and the product 0.0944 are both beaten.
+     - **Two-class theorem (ChatGPT, `CAI_two_class_proof.txt`; audited: correct).** For α < p < 1 and 0 < λ < ∞,
+       every minimizing law has exactly two atoms (w₋, z₋) and (w₊, z₊), with 0 < w₋ < 1 < w₊ and
+       α < z₋ < p < z₊ < 1, and both constraints tight. So
+
+         V = min (1 − q)·D₂(z₋ ‖ α) + q·D₂(z₊ ‖ α)  subject to  D₂(r ‖ q) = λ,  (1 − r)·z₋ + r·z₊ = p.
+
+       Here q is the prior mass of the upper class and r its posterior mass. **Operationally, optimal relevance
+       disclosure uses one "likely" class and one "unlikely" class, and nothing finer.**
+
+       *Steps I checked:*
+       1. v is convex in its right-hand sides, so a supporting hyperplane gives multipliers (A, t, s) and a pointwise
+          inequality d(z) + t·w ln w − A·w − s·w·z ≥ const, with equality on the support.
+       2. t > 0 and s > 0, by evaluating at (w, z) = (0, α) and (1, α).
+       3. Eliminating w gives w = exp((A + sz)/t − 1) and g(z) = d(z) − t·exp((A + sz)/t − 1).
+       4. g″ has the sign of R(z) = −ln z − ln(1 − z) − linear terms. Since R″ = 1/z² + 1/(1 − z)² > 0, g″ runs + − +,
+          so g has at most two interior minima.
+       5. Neither endpoint is a minimum: g′(α) < 0 and g′ → +∞ at 1.
+       6. One atom would force W = 1, contradicting tight positive leakage.
+
+       *Numerical agreement (my grid LP against the two-class reduction):*
+
+       | (α, p, λ) | two-class | grid LP (upper bound) |
+       |---|---|---|
+       | (0.5, 0.75, 1) | 0.0528192 | 0.0528323 |
+       | (0.5, 0.75, 2) | 0.0143368 | 0.0143449 |
+       | (0.5, 0.75, 4) | 0.0009617 | 0.0009631 |
+       | (0.3, 0.6, 1.5) | 0.0281625 | 0.0281746 |
+       | (0.2, 0.9, 3) | 0.1405625 | 0.1406138 |
+
+       In each case the two-class value is the smaller. My earlier LP's optimal atoms clustered at
+       (w, z) ≈ (0.58, 0.565) and (9.7, 0.987). ChatGPT's two points are (0.590, 0.566) and (9.67, 0.987).
+     - **Sharp large-disclosure constant (ChatGPT; audited: correct).**
+
+         **V_α(p, λ) ~ log₂(1/α) · 2^{−h₂(f)/f} · 2^{−λ/f}  as λ → ∞**  (n → ∞ first).
+
+       - *Upper bound:* take z₊ = 1, z₋ = α, r = f. Then λ = f·log₂(1/q) − h₂(f) + (1 − f)·log₂(1/(1 − q)).
+       - *Lower bound:* this follows the two-class optimum.
+         1. q ≤ V/D₂(p ‖ α) → 0.
+         2. Pinsker gives z₋ − α = O(√V).
+         3. So r ≥ f − O(√V).
+         4. q ≥ 2^{−(λ + h₂(r))/r} then forces r → f and z₊ → 1, and λ·(r − f) ≥ −o(1).
+
+         I checked each step.
+       - *Numerical check (α = 0.5, p = 0.75):* V/(2^{−2λ}/4) = 0.99980, 0.999998 and 1.00017 at λ = 8, 12, 14. The
+         last is optimizer round-off.
      - **Zero error gives exponent 1; error p < 1 gives 1/f > 1.** Even for one freely varying item, tolerating error
        makes disclosure exponentially more valuable. **The naive product 2^{−λ}·D₂(p ‖ α) is not optimal.**
 4. **Adaptive multistage acquisition.** For zero error, extra rounds cannot lower the bound: Theorem 7's proof covers
