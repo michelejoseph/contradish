@@ -20,6 +20,21 @@
 > should control all the mechanisms by which it could be revised ([NON_CLOSURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/NON_CLOSURE.md)). And: every claim, what would refute it, and the results against it are in
 > the [refutation register](https://github.com/michelejoseph/contradish/blob/main/docs/REFUTATIONS.md).
 
+## Try it: what did your agent's summary lose?
+
+```
+pip install contradish
+contradish audit demo
+contradish audit check transcript.json summary.txt
+```
+
+When an agent compacts its context or writes a memory note, the dangerous losses are the silent ones. A dropped time
+limit reads as "still in force". A tool's instruction gets restated as if a person gave it. A disagreement becomes
+settled. `contradish audit` finds these against the original record and returns a repaired summary, with no model and
+no network. `contradish.integrations.memory` wraps any summarizer, LangChain, LlamaIndex, OpenAI or Anthropic
+client, so it happens automatically. For Claude Code, `contradish audit instruct` prints what to pass to `/compact`.
+Details: [docs/AUDIT.md](https://github.com/michelejoseph/contradish/blob/main/docs/AUDIT.md).
+
 ## What must stay the same when an AI system changes itself?
 
 AI systems rewrite their own internal state all the time. They summarize, write memory, compact their context, hand

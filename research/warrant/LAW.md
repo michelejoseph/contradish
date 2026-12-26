@@ -1,0 +1,523 @@
+# The capability-preservation law: what an intelligence must keep, and what it can afford to forget
+
+contradish research note, 26 December 2026. Open.
+
+- **Authors:** Michele Joseph (the principle), with Claude (formulation, proofs, verification), building on
+  `WARRANT.md` (which includes results by ChatGPT).
+- **Partially observed extension:** Michele Joseph's ambiguity theorem, audited and generalized in section 6.5.
+- **Reference solvers and checks:**
+  - `capability_law.py` (numpy and scipy; about 10 s);
+  - `ambiguity_law.py` (about 80 s; 1,285 checks);
+  - `evidence_law.py` (about 30 s; exact cover numbers for the evidence bounds).
+- **Evidence–disclosure result (§6.6):** ChatGPT's, audited and extended.
+
+## 0. The principle, and what this note does with it
+
+*An intelligence must preserve every consequential distinction that it cannot recover before that distinction becomes
+necessary. What constrains it is less how much it knows than what it can afford to forget. The right object of study
+is the preservation of future capability, not of information.*
+
+This note:
+- turns that principle into one exact theorem for a broad model class (section 2);
+- defines the measure it implies (section 3);
+- shows that Blackwell sufficiency, Myhill–Nerode, causal states, information states and every result in `WARRANT.md`
+  are special cases (section 4);
+- proves what knowing one's future needs is worth, and that change can destroy that value (section 5);
+- proves a dichotomy between exact and tolerant requirements that separates this law from its predecessors (section 6);
+- states where it stops (section 7).
+
+**On universality.** The law is exact and general within finite systems that must be **sound in the worst case** and
+whose memory is updated by **observed** events. It is not a law of all intelligence. Section 7 lists what it leaves
+open.
+
+## 1. Model
+
+- **Worlds.** Ω is a finite set of ways the relevant world can be. Ω₀ ⊆ Ω is what is possible at the last
+  *recovery* (a point where the system can consult the source).
+- **Change.** M is a set of maps g : Ω → Ω. When one occurs, the system observes which. (Unobserved change is
+  modelled by merging the possibilities it could have caused into the world; see section 5.3.)
+- **Horizon.** Recovery happens every h+1 steps. Between recoveries are phases j = 0, …, h. With no recovery,
+  h = ∞.
+- **Requirements.** At phase j, for each query q ∈ Q_j, the response must lie in Ok_j(w, q) for the true world w.
+  Abstention or a hedge is just one more response, acceptable wherever the requirement allows it.
+- **Feasibility.** A set A ⊆ Ω is **feasible at phase j** if, for every query, some single response is acceptable in
+  every world of A: ⋂_{w∈A} Ok_j(w, q) ≠ ∅. Feasibility is **downward closed**: a subset of a feasible set is
+  feasible.
+- **Memory.** A memory is a set of states, an encoding Ω₀ → states at recovery, and an update rule
+  (state, g) ↦ state. It is **competent** if, in every run, at every phase, the response it gives from its state
+  is acceptable in the true world.
+
+## 2. The law
+
+**Theorem 1 (capability preservation).** With the phase supplied, the minimum number of states of a competent memory is
+
+  N = min max_j |𝒫_j|
+
+over families 𝒫₀, …, 𝒫_h of feasible sets (𝒫_j ⊆ Feasible_j) such that:
+- **(covering)** every w ∈ Ω₀ lies in some member of 𝒫₀;
+- **(closure under observed change)** for every P ∈ 𝒫_j and g ∈ M, some Q ∈ 𝒫_{j+1} contains g(P).
+
+With no recovery, there is a single family closed into itself. Without a supplied phase, put the phase into the world
+(Ω × {0, …, h}), with feasibility checked at the world's phase.
+
+*Proof.*
+- **Achievability.** Take the members as states. Encode w as a member containing it, and on change g move from P to a
+  member containing g(P). By induction, the true world always lies in the current member, and the member is feasible,
+  so a common acceptable response exists and is given.
+- **Necessity.** For a competent memory, let A(m) be the set of worlds that can be true when the memory is in state m
+  at phase j.
+  - A(m) is feasible, since the response at m must be acceptable for all of A(m).
+  - The encodings cover Ω₀.
+  - If m moves to m′ under g, then A(m′) ⊇ g(A(m)).
+  - So {A(m)} is a valid family, with at most as many members per phase as there are states. ∎
+
+**In the principle's own words, with a qualification.** If no feasible set reachable under the possible changes,
+before the next recovery, contains both w and w′, then every competent memory must preserve the distinction between
+them. These are the consequential distinctions that cannot be recovered in time.
+
+The converse does not hold globally. That some reachable feasible set contains both worlds makes the distinction
+discardable **individually**: some optimal memory forgets it. It does not make it discardable **together with other
+such distinctions**.
+- **Counterexample (four worlds; computed):** one omitted item among 4 positions, L = 2. The optimum is 2 states.
+  Some optimal memory forgets 0 versus 1, and some optimal memory forgets 0 versus 2, but forgetting both costs 3
+  states.
+- **What can be forgotten is a property of the whole forgetting plan, not of pairs of worlds.**
+
+**Randomized memories do not help** under worst-case competence. The necessity argument applies to the set of states
+reachable under any coin outcome.
+
+**Lemma (generators).** With no recovery, closure under a generating set of the changes is equivalent to closure
+under all their compositions. (Apply closure step by step: g₂(g₁(P)) ⊆ g₂(Q₁) ⊆ Q₂.) This fails for finite horizons:
+see `WARRANT.md` section 6.6, where local swaps cost 8 states against 12 for arbitrary permutations one step after
+recovery, and both cost 21 with no recovery.
+
+## 3. The measure: what a system can afford to forget
+
+For a requirement, a change model and a horizon:
+- **retained** R = log₂ N bits;
+- **discardable** D = log₂ |Ω₀| − log₂ N bits.
+
+D is the most information about the state of the world at recovery that any competent memory can discard. It is the
+quantitative form of "constrained by what it can afford to forget".
+
+| Example: sound annotation of 2 omissions among 8, precision L = 6, arbitrary observed changes | N | R (bits) | D (bits) |
+|---|---|---|---|
+| recovery before any change (h = 0) | 3 | 1.58 | 3.22 |
+| one change between recoveries (h = 1) | 7 | 2.81 | 2.00 |
+| h = 2 | 12 | 3.58 | 1.22 |
+| h = 3 | 20 | 4.32 | 0.49 |
+| h = 4, and no recovery | 28 | 4.81 | 0.00 |
+
+The values of N come from ChatGPT's Theorem 1 in `WARRANT.md`, verified there. As evidence recedes, what can be
+forgotten shrinks to nothing.
+
+## 4. Special cases: the known theories this contains
+
+1. **Blackwell sufficiency (one decision; h = 0, no change).** A statistic preserves a decision's correctness iff each
+   of its values has a feasible compatible set. The minimum is the smallest cover of Ω₀ by sets sharing an
+   acceptable action.
+2. **Myhill–Nerode (exact answers, observed inputs, no recovery).** Take the worlds to be the automaton's states, the
+   changes to be input symbols, and feasibility to be agreement on acceptance. Then closure plus feasibility forces
+   each member into one Nerode class, so N is the number of reachable classes. **Verified:** the solver equals the
+   minimal-DFA size for 60 of 60 random automata (`capability_law.py`).
+3. **Causal states** (Crutchfield and Young 1989; Shalizi and Crutchfield 2001). Take exact prediction as the
+   requirement (the response is the conditional distribution of the future) and the observed past as the input.
+   Feasible sets are then sets of pasts with the same predictive distribution, and closure makes them agree on all
+   futures. The family is the partition into causal states. The ε-transducer (Barnett and Crutchfield 2015) is the
+   input–output version.
+4. **Information states** in stochastic control and partially observed reinforcement learning. A function of history
+   sufficient to compute expected reward and predict observations, updated recursively, is the exact-requirement,
+   no-recovery case (see Subramanian, Sinha, Seraj and Mahajan 2022).
+5. **Everything in `WARRANT.md`.** Take the worlds to be the possible omitted k-sets, and feasibility to be "union of
+   size at most L":
+   - Theorem B (static annotation, a covering number) is h = 0;
+   - Theorems C, C1 and C2 are h = ∞;
+   - ChatGPT's periodic-recovery Theorem 1 is finite h.
+
+   **Verified** by the general solver: 7 states static and 21 under S₇ generators at (7, 2, 3). It also matches the
+   periodic formula at (5,1,3,1), (5,2,4,1), (6,2,4,1) and (5,1,4,2).
+
+**What the earlier theories do not cover:**
+- tolerant requirements, where abstention or a precision bound makes feasible sets overlap;
+- finite horizons to recovery;
+- worst-case state counts as the measure;
+- the value of foresight (section 5).
+
+## 5. What knowing your future needs is worth
+
+Let 𝒩 be a set of possible needs, each with its own requirement and hence its own feasibility, and let N^ν be the law's
+value for need ν alone.
+
+**Theorem 2 (bounds; proved).**
+
+  max_ν N^ν ≤ N_unknown ≤ ∏_ν N^ν
+
+where N_unknown is the minimum when the memory must serve every need.
+
+*Proof.*
+- Serving all needs means feasibility under every need: an intersection of downward-closed families. A valid family
+  for all needs is valid for each, which gives the left inequality.
+- For the right, take valid families for each need and form all intersections P₁ ∩ … ∩ P_r. These are feasible for
+  every need and cover Ω₀. Closure holds because g(P₁ ∩ P₂) ⊆ g(P₁) ∩ g(P₂) ⊆ Q₁ ∩ Q₂. ∎
+
+**Checked:** 120 random instances with no violation.
+
+**The value of foresight** is V = log₂ N_unknown − log₂ N^ν bits: the memory a system saves by knowing which need it
+will face. Narrowing the possible needs never increases N, because feasibility only grows as needs are removed.
+**Better identification of what must survive is never worse.** This is the formal version of "the more capable a
+system is at identifying what must survive, the more efficiently it can transform information".
+
+**Theorem 3 (foresight collapse under change; proved, computed).** Suppose need ν is fixed in the world's own
+coordinates at phase 1, and change g can occur first. Then phase-0 members must be feasible for the pulled-back needs
+g⁻¹ν, for every g that can occur. So
+
+  N^ν(h ≥ 1) ≥ N_static(all needs g⁻¹ν).
+
+If the changes move ν across the whole family 𝒩, **knowing your need in advance saves nothing.**
+
+*Example (computed).* The worlds are the 2-subsets of 6 items; need i asks which omitted items lie in block i, with
+blocks {0,1}, {2,3}, {4,5}.
+
+| Setting | One need, known | All needs |
+|---|---|---|
+| No change | 4 states | 15 states (V = 1.91 bits) |
+| One observed rotation possible before the need applies | 15 states | 15 states (V = **0**) |
+
+**Reading:** foresight about *what* will matter is worth something only to the extent that the system can also
+foresee *where* change will have moved it. This is a sharp consequence of the principle, and a limit on it.
+
+**5.3 Unobserved change** is the case where the system does not see g. Competence then requires feasibility for the
+union of possibilities over every g that could have occurred, accumulated until the next recovery. For a transitive
+group acting all at once, that is everything. For local changes it grows gradually (`WARRANT.md` section 6,
+corollary 3).
+
+## 6. Exact versus tolerant requirements: a dichotomy
+
+**Theorem 4 (proved).**
+- **Exact requirements.** Suppose feasibility is an equivalence: the feasible sets are the subsets of the classes of
+  a partition, with exactly one acceptable response per class and query. Then every member of a valid family lies
+  within one class of the coarsest refinement that separates worlds which some sequence of changes, within the
+  horizon, sends to different classes. So the minimal competent memory is **essentially unique**: one state per
+  reachable class of that refinement. It can be computed by partition refinement in polynomial time. Myhill–Nerode,
+  causal states and information states are cases of this.
+- **Tolerant requirements.** If feasibility is an arbitrary downward-closed family (abstention, hedges, precision
+  bounds, false-alarm allowances), the minimum is a covering, not a quotient. Even with h = 0 and no change, computing
+  it is NP-hard: any set-cover instance is the static case with the given sets as the maximal feasible sets. Minimal
+  memories are generally not unique, and different ones can disagree about what each state "means". `WARRANT.md`
+  section 6 gives an example: at 2k + t = n, an exact and a non-exact optimal memory coexist.
+
+**Reading.** Requiring exact answers gives intelligence a unique, efficiently computable minimal memory, and that is
+the classical theory. Allowing a system to be sound but imprecise (to abstain, hedge or over-flag) makes it cheaper
+but harder. Deciding optimally what to forget becomes a combinatorial optimization problem with no canonical answer.
+That is a precise sense in which "identifying what must survive" is itself a capability, and a computationally hard
+one.
+
+## 6.5 Partially observed change: the ambiguity budget
+
+This extension of the law to partially observed change is Michele Joseph's. The audit, the corrections and the
+generalizations below are reconstructed independently. The author's package did not arrive, so its proof, its 198
+checks and its four-world example were not read. All claims below are verified by `ambiguity_law.py` (1,285 checks, 0
+failures).
+
+**Setting.**
+- n positions, k omitted items, sound annotations of size at most L < n.
+- At update j the true permutation is σ_j ∘ h_j. The part σ_j is arbitrary and observed. The part h_j is hidden in
+  a known group H_j and acts first.
+- For uniform blocks, H_j shuffles within blocks of size b_j.
+
+**Theorem 5 (ambiguity budget; audited: correct).** Guaranteed competence is possible, with unlimited memory and full
+knowledge of the start, iff k·∏_{i≤j} b_i ≤ L at every update j. In logs: Σ log₂ b_i ≤ log₂(L/k).
+- *Proof.* The possible positions of the omitted items form the union of the H-orbits of the current union. Since
+  σ is arbitrary, the adversary can place that union so that every point lies in a different block, so it grows by
+  exactly the factor b_j while k·∏b ≤ n. If the budget is exceeded, the union exceeds L, or reaches all n > L.
+  Otherwise memory can store the exact possible set. ∎
+- **Checked:** 834 cases with two updates, and an independent brute force over every start and every observed
+  permutation (10 cases).
+
+**Correction: finite memory needs aligned forgetting (proved; computed).** The naive chain, in which each hidden
+step multiplies the memory's set sizes by b_j, is **not** exact. Before each hidden step, a memory can choose its sets
+to be unions of that step's blocks. The hidden shuffle then leaves them unchanged. **Forgetting distinctions that the
+next unobserved change will erase anyway costs nothing.**
+
+Exact minimum, with clock:
+
+  N = min over w₁, …, w_h (with b_j dividing w_j, w_j ≤ L) and u_h ∈ [w_h, L] of
+      max( max_j C(n/b_j, w_j/b_j, min(w_{j−1}, n/b_j)), C(n, u_h, w_h) ),  where w₀ = k.
+
+The exact solver and this formula agree in **34 of 34** cases. The naive chain overcounts: (6, 2, 1, 4, 1) needs 3
+states against the naive 6, (6, 2, 1, 5, 2) needs 5 against 15, and (6, 3, 1, 5, 1) needs 4 against 6. The asymptotic
+one-update constant (`WARRANT.md` §6.5) carries over with w in place of u₀ while b = o(log n). Larger blocks force
+w ≥ bk and break it. This agrees with the author's claim but was not checked separately.
+
+### Generalizations: what survives
+
+1. **Arbitrary hidden subgroups (proved; 367 checks).** The union grows by g_j(m) = the sum of the m largest point-orbit
+   sizes of H_j. Competence holds iff g_h ∘ … ∘ g₁(k) ≤ L at every step. The multiplicative law is the special case
+   of uniform orbits with enough of them. In general k·∏ω_max is only an upper bound.
+2. **Hidden semigroups (non-invertible change).** The same recursion holds with g_j(m) = the largest image of an
+   m-set under the hidden maps. It can be **smaller than m**: hidden merging contracts ambiguity. In the computed
+   example, a block shuffle gives a union of 3, and a hidden block merge then leaves 1. The budget is therefore a sum
+   of signed log expansion factors, and contraction gives budget back.
+3. **The observed part must keep re-exposing uncertainty.** The size-only recursion needs σ to range over everything,
+   so that each hidden step meets the union freshly spread. If the observed part cannot move uncertainty into new
+   blocks (for example, the same hidden swap of a fixed pair, repeated with no relabelling), ambiguity saturates.
+   **Σ log b_j then overcounts. The multiplicative law is the worst case, not a universal rate.**
+4. **Ambiguity is not an entropy budget (computed counterexample).** Take k = 2 and L = 4. Two observation structures
+   each leave 2 bits of ambiguity: one item among 4 positions, or each item among 2. They give unions of 5 and 4, so
+   only the second is competent. **Equal bits of ambiguity, different competence.** What matters is the *support* of
+   the union, not log |consistent worlds|. The bit count gives only the necessary condition
+   log₂(consistent worlds) ≤ log₂ C(L, k).
+5. **Limited-bandwidth evidence (proved; 40 exact checks).** Suppose β bits of evidence arrive about k items, each
+   possibly in B positions. Evidence cells may be taken to be boxes, so the smallest achievable union is exactly the
+   least U for which 2^β boxes with side sum at most U cover the B^k grid. By AM–GM,
+
+   **U ≥ k·B·2^(−β/k).**
+
+   Combined with Theorem 5, competence requires, at every phase j,
+
+   **Σ_{i≤j} log₂ b_i − β_{≤j}/k ≤ log₂(L/k).**
+
+   This is the inequality connecting precision retained (L), transformation (b), evidence (β) and competence. **Each
+   bit of evidence repays only 1/k bit of per-item ambiguity**, because ambiguity acts on each item separately while
+   evidence is shared among them. Memory cannot buy competence beyond the budget at all: only evidence can.
+   - The bound is tight up to rounding. For k = 2 and B = 4 the exact unions are 8, 6, 4, 3, 2 for β = 0…4, against
+     bounds 8, 5.66, 4, 2.83, 2.
+   - The equal-box construction is **not** always optimal. For k = 3, B = 3, β = 3, mixed box shapes reach 5 where
+     equal boxes reach 6.
+6. **Nonuniform hidden uncertainty (entropy version).** If competence need hold only with probability 1 − ε, and hidden
+   moves within blocks follow a distribution p, the worst-case factor b is replaced by 2^{H(p)} per step: the
+   (1 − ε)-support grows like 2^{hH(p) + o(h)}. **Computed:** with b = 4 and H(p) = 1.357 bits, log₂(support)/h is
+   1.63, 1.51, 1.42 and 1.38 at h = 10, 100, 1,000 and 5,000. It approaches H(p), not log₂ b = 2, slowly, as the
+   asymptotic equipartition property predicts. So the probabilistic budget is
+   Σ H_j − (evidence) ≲ log₂(L/k) for long horizons. With evidence, this is a **conjecture**, not proved here.
+
+### The quantitative law, as far as it goes
+
+For partially observed change of this kind (σ observed and arbitrary, hidden part from known groups or semigroups)
+there are two separate ledgers.
+
+- **Feasibility.** Guaranteed competence is possible iff, at every phase, the support of possible configurations
+  fits the retained precision. For product-structured ambiguity this is
+
+  **Σ (log-expansion of hidden change) − (evidence bits)/k ≤ log₂(L/k)**
+
+  with hidden expansion measured by orbit sizes (worst case) or entropy (with high probability). This ledger is set by
+  change and evidence alone. **No amount of memory moves it.**
+- **Cost.** Given feasibility, the number of memory states is the aligned covering formula. It is cheaper whenever
+  the memory forgets along the grain of the coming unobserved change.
+
+**Where this is not universal:** shape-dependent observation structures (item 3), non-product ambiguity (item 4), and
+evidence under probabilistic competence (item 6) are open.
+
+**Priority.** The nearest literature is identity management in multi-object tracking, which maintains distributions
+over permutations after unobserved identity mixing (Huang, Guestrin and Guibas 2009, and related work). It represents
+beliefs, while this note bounds what any sound memory must contain. No statement of the worst-case ambiguity budget
+for sound annotations, of aligned forgetting, or of the evidence inequality was found. The search was a sample, not
+exhaustive.
+
+## 6.6 Evidence, disclosure and memory (ChatGPT's result; audited)
+
+**Status.** ChatGPT's derivation and verification files did not arrive, twice (the ZIP with `NOTE.md` was not
+attached). The setting was reconstructed from its statements. The claims were checked independently by
+`evidence_law.py` and the analytic checks below. Where the audit depended on unreceived proofs, it says so.
+
+**Setting.**
+- An evidence source knows a permutation π of n positions.
+- The tracker knows which item x matters, and must output a set of at most L positions that surely contains π(x).
+- The source sends b bits. The tracker may send a bits of feedback, disclosing λ ≤ a bits about x.
+- c(n, L) = log₂(n!)/n − log₂(L!)/L.
+
+**Theorem 6 (one-way evidence; audited: correct; classical technique).** b ≥ n·c(n, L).
+- *Proof.* Inside one message cell, every item has at most L possible images. So the cell lies within the
+  permutations of a 0–1 matrix with row sums L, and Brégman–Minc bounds it by (L!)^{n/L}. Counting cells gives the
+  bound. ∎
+- **Tightness.** The bound is tight when L divides n: send each item's block of positions. **Checked:** exact minimum
+  cells equal the bound for (n, L) = (3,1), (4,1), (4,2), (5,1), and exceed it otherwise (7 cases).
+
+**Theorem 7 (disclosure trade-off, fully interactive; ChatGPT's statement; proof re-derived independently here).**
+The query S is a k-set of items, from any distribution, and the permutation is uniform and independent of S.
+Protocols may run any number of rounds, in any order, with public and private randomness. Then for zero error,
+
+  E[source bits] ≥ c(n, L)·Φ⁻¹(H(S) − λ),  with λ = I(S; T)
+
+where Φ is defined in the geometric law below. For S a uniform k-set this gives **b·2^{λ/k} ≥ n·c(n, L)**, for
+expected and hence for worst-case cost.
+
+*Proof (independent).*
+1. Fix the public coins, and fix the tracker's input a (S and its private coins). The protocol is then a tree whose
+   source moves are prefix-free, so E[source bits | a] ≥ H(T | a).
+2. For each transcript t, let S_t be the items the tracker might be asked about given t, and r_t the size of their
+   union. The output depends only on the tracker's view. So every permutation consistent with t, for any source
+   coins, sends each item of S_t into its listed set, and Brégman–Minc gives P(t | a) ≤ 2^{−r_t·c(n,L)}.
+3. Hence H(T | a) ≥ c·E[r_T | a]. Averaging over a: E[source bits] ≥ c·E[r_T].
+4. The queries consistent with t number at least 2^{H(S|T=t)} (support at least 2^entropy), and they lie inside r_t
+   items, so log₂ M_Q(r_t) ≥ H(S | T = t). Therefore r_t ≥ Φ⁻¹(H(S | T = t)).
+5. Φ⁻¹ is convex, so by Jensen E[r_T] ≥ Φ⁻¹(H(S | T)) ≥ Φ⁻¹(H(S) − λ). ∎
+
+**Checked:**
+- 10 exact small cases of the one-shot version;
+- r_k(λ) ≥ n·2^{−λ/k} at 324 grid points, which gives the uniform-k-set form.
+
+ChatGPT's own rectangle proof and its 350 randomized protocol trees were not received.
+
+**Asymptotics (corrected).**
+- c(n, αn) → log₂(1/α).
+- **My earlier simplification was wrong in general.** Sending each item's block of size L achieves the constant only
+  when 1/α is a whole number. At α = 0.4 it costs log₂ 3 = 1.585 bits per item against log₂(1/α) = 1.322; at α = 0.3,
+  2 bits against 1.737. ChatGPT was right that general α needs covering designs, and that several items share one
+  list.
+- The joint statement b_opt ~ log₂(1/α)·n·J^{−1/k}, with J = min(N, 2^a, 2^ℓ):
+  - **converse:** follows from Theorem 7, since λ is limited by feedback, disclosure and what memory can
+    distinguish;
+  - **achievability:** ChatGPT's growing-block covering construction, whose overhead is reported to be O(log m)
+    after reducing to at most m² groups. It was **not read**, and is therefore not verified here.
+
+**Prior art: not new as technique.**
+- The shape b·2^λ ≥ Ω(n) is the privacy trade-off for INDEX. Earlier work established a privacy tradeoff of the form
+  k_a·2^{O(k_b)} = Ω(n), optimal by a protocol in which Bob sends b bits of his index and Alice replies with n/2^b
+  bits (Jain, Radhakrishnan and Sen 2002; Jain, Klauck and Nayak 2008).
+- Information-cost trade-offs for Augmented Index (Chakrabarti, Cormode, Kondapally and McGregor 2010; Jain and
+  Nayak) and asymmetric communication complexity (Miltersen, Nisan, Safra and Wigderson 1995/98) are the same
+  family.
+- The λ = 0 case is a private-information-retrieval statement: information-theoretic single-server PIR needs linear
+  communication (Chor, Goldreich, Kushilevitz and Sudan).
+- **What is specific here:** the exact constant c(n, L) for set-valued tracking under permutations, by Brégman–Minc;
+  the exact factor 2^λ rather than 2^{O(λ)} in the zero-error case; and the deterministic achievability.
+
+### Extensions
+
+1. **Other transformation families (proved).**
+   - In general b ≥ log₂|𝒯| − log₂ max |cell|, where a cell is the set of transformations compatible with one
+     tolerated response per relevant item.
+   - **Arbitrary maps (not necessarily invertible):** cells are products, and b = r·log₂(n/L) exactly when L divides
+     n.
+   - **Permutations** cost slightly less, c(n, L) < log₂(n/L). Injectivity is information the source does not have
+     to send.
+   - **Hidden-block change (§6.5):** the per-item deficit is Σ log₂ b_j − log₂(L/k).
+   - Each family needs its own permanent-type bound on cells.
+2. **Several protected distinctions.** For a uniform k-set, b·2^{λ/k} ≥ n·c(n, L) (Theorem 7). **The exponent 1/k is
+   not universal.** See the anchor counterexample below.
+3. **Probabilistic correctness (corrected).**
+   - **Block error,** where every item's list must be right with probability at least 1 − ε over π: the good
+     permutations in a cell still obey Brégman–Minc, so b ≥ r·c(n, L) + log₂(1 − ε). Error buys only an additive
+     constant. **This holds only under block error.**
+   - **Actual-item error,** where only the queried item must be right with probability p: the cost is a rate, not a
+     constant.
+     - **Counterexample to my earlier statement:** p = α is achieved with zero bits, by any fixed list of L
+       positions, since each item's image is uniform.
+     - **ChatGPT's theorem:** with one item and no feedback, b_opt/n → D₂(p ‖ α) for p > α, and 0 otherwise. Its value
+       at α = 0.5, p = 0.9 is 0.5310044 bits per item, checked here. As p → 1 it reaches log₂(1/α), the zero-error
+       constant.
+     - This is the familiar large-deviations form of rate–distortion for set-valued (list) reconstruction. The
+       weighted-permanent converse and the random-codebook achievability were not received, so they are not verified
+       here.
+4. **Adaptive multistage acquisition.** For zero error, extra rounds cannot lower the bound: Theorem 7's proof covers
+   any interaction.
+5. **Independent authority and corrective capability (corollary).** Suppose an independent party must later be able
+   to check or correct any one item, and which item must not be disclosed (λ = 0). Then the evidence that must be
+   obtained and kept available is at least **n·c(n, L)**: as much as serving every item. **Protecting someone else's
+   right to correct, without learning what they will correct, costs as much as preserving everything.** This is the
+   PIR phenomenon, restated for authority.
+
+### The geometric law (replaces the proposed universal exponent)
+
+**The exponent 1/k is refuted (ChatGPT's counterexample; checked).** Track k items, of which k − d are fixed and
+publicly known anchors, so only d vary. The number of tracked items, the transformations and the per-item deficit are
+unchanged, but the queries now have only d degrees of freedom: b_opt ~ log₂(1/α)·n·J^{−1/d}. **The disclosure
+exponent is a property of the geometry of the possible queries, not of how many items each query names.**
+
+**The geometric converse (ChatGPT's statement; proved independently above as Theorem 7).** For a query family Q, let
+M_Q(s) be the largest number of queries contained in some s items, and let Φ_Q be the concave envelope of log₂ M_Q.
+Then
+
+  **b ≥ c(n, L)·Φ_Q⁻¹(H(S) − λ).**
+
+| Query family | Bound |
+|---|---|
+| all k-sets | Φ ≈ k·log₂ s, giving n·2^{−λ/k} |
+| k − d anchors | Φ ≈ d·log₂ s, giving n·2^{−λ/d} |
+
+- **It holds for any distribution of the query** (it uses only H(S)), so it extends to nonuniform needs.
+- **Correlated transformations break step 2 of the proof**, because P(t | a) is no longer bounded by a uniform count.
+  A min-entropy version (counting with 2^{−H_∞(π | S)}) is the natural replacement. **Open.**
+
+**When is it tight? Covering inefficiency is a second invariant.**
+- Achieving the converse needs the queries to be coverable by s-item groups with about |Q|/M_Q(s) groups. The gap is
+
+  **κ_Q(s) = log₂ C_Q(s) − log₂(|Q|/M_Q(s)) ≥ 0**
+
+  where C_Q(s) is the covering number. The converse can be matched only where κ is negligible next to the disclosure
+  budget, and where log₂ M_Q is close to its concave envelope.
+- **Computed example:** all pairs of 7 items. At s = 3, κ = 0 (the Fano plane covers perfectly). At s = 4 and s = 5,
+  κ = 0.515 bits.
+- For fixed k, Rödl's theorem makes κ = o(1) asymptotically, which is why the k-set law is sharp.
+- **Families where κ stays large are where the geometric law is not sharp.** Characterizing them is the open
+  question.
+
+**Where the pieces stand.** Retained precision (L), transformation (c, or Σ log b), relevance geometry (Φ_Q),
+disclosure, memory and feedback (λ, J), and covering efficiency (κ) now appear in one converse with a stated condition
+for tightness. It is proved for permutation tracking with zero error. In the block-error sense it extends to error by
+an additive constant; for actual-item error the cost becomes a relative-entropy rate (ChatGPT; not verified here).
+
+Not yet joined to it:
+- §6.5's hidden-block family, where precision is shared across items;
+- shape-dependent and contracting change;
+- correlated transformations;
+- nonzero disclosure combined with actual-item error. The conjectured form is c replaced by D₂(p ‖ α) with
+  Φ⁻¹(H − λ) unchanged.
+
+**Prior art.**
+- The converse's ingredients are classical: rectangles and information cost from information complexity, Jensen
+  over transcripts, Brégman–Minc, and covering numbers.
+- Its probabilistic form is rate–distortion with list reconstruction.
+- What is new is the combination of these, and the identification of Φ_Q and κ_Q as the quantities that decide the
+  answer.
+
+## 7. Where the law stops
+
+- **Worst case and zero error.** With probabilities and allowed error rates, state counts should give way to rates.
+  The one-sided rate function in `WARRANT.md` section 5 is the first case. A general rate version is open.
+- **Observed change.** Partially observed change is now solved for observed arbitrary relabelling with hidden group or
+  semigroup parts (section 6.5). General observation partitions, where the shape of uncertainty matters, remain
+  open.
+- **Limited recovery.** The feasibility side is solved for product ambiguity (section 6.5, item 5). The memory-cost
+  side under bounded recovery is open.
+- **Adaptive adversaries and adaptive recovery schedules** are open.
+- **Finite and discrete.** Continuous worlds would need covering numbers in metric spaces. That is plausible but not
+  done.
+- **Novelty.** The searches were targeted, not exhaustive. Sections 2–4 generalize known theories, and are claimed
+  only as a unification. Theorems 2–4 in this form, the measure D with its examples, and the foresight-collapse
+  phenomenon were not found in the literature checked. **Expert review is required before any claim of priority.**
+
+## 8. Verification (`capability_law.py`)
+
+| Check | Result |
+|---|---|
+| Annotation special case: static (7,2,3) | 7 (expected 7) |
+| No recovery under S₇ generators (7,2,3) | 21 (expected 21) |
+| Periodic cases against ChatGPT's formula: (5,1,3,1), (5,2,4,1), (6,2,4,1), (5,1,4,2) | 4, 4, 6, 4 (all match) |
+| Myhill–Nerode | 60 of 60 random DFAs match minimal size |
+| Foresight example | static 4 against 15 (1.91 bits); after one rotation 15 against 15 (0 bits) |
+| Theorem 2 bounds | 120 random checks, 0 violations |
+
+## References
+
+- Barnett, N., and Crutchfield, J. P. (2015). Computational mechanics of input–output processes: structured
+  transformations and the ε-transducer. Journal of Statistical Physics 161.
+- Blackwell, D. (1953). Equivalent comparisons of experiments. Annals of Mathematical Statistics 24.
+- Crutchfield, J. P., and Young, K. (1989). Inferring statistical complexity. Physical Review Letters 63.
+- Myhill, J. (1957); Nerode, A. (1958). Finite automata and their decision problems; linear automaton transformations.
+- Shalizi, C. R., and Crutchfield, J. P. (2001). Computational mechanics: pattern and prediction, structure and
+  simplicity. Journal of Statistical Physics 104.
+- Brégman, L. M. (1973). Some properties of nonnegative matrices and their permanents. Soviet Math. Dokl. 14.
+- Chor, B., Goldreich, O., Kushilevitz, E., and Sudan, M. (1995/1998). Private information retrieval. JACM 45.
+- Jain, R., Radhakrishnan, J., and Sen, P. (2002). Privacy and interaction in quantum communication complexity and a
+  theorem about the relative entropy of quantum states. FOCS.
+- Jain, R., Klauck, H., and Nayak, A. (2008). Direct product theorems for classical communication complexity via
+  subdistribution bounds / optimal direct sum and privacy trade-off results. arXiv 0807.1267.
+- Miltersen, P. B., Nisan, N., Safra, S., and Wigderson, A. (1998). On data structures and asymmetric communication
+  complexity. JCSS 57.
+- Huang, J., Guestrin, C., and Guibas, L. (2009). Fourier theoretic probabilistic inference over permutations. JMLR 10.
+- Subramanian, J., Sinha, A., Seraj, R., and Mahajan, A. (2022). Approximate information state for approximate
+  planning and reinforcement learning in partially observed systems. JMLR 23.
+- `WARRANT.md` and its references, in this folder.
