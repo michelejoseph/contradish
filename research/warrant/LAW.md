@@ -465,6 +465,76 @@ Track a k-set A under one arbitrary permutation, with zero error and fixed-lengt
   disclosure) the block is everything, and the constant becomes −G_k(α)/ln 2.
 - **How the cost passes between the two ends, at fixed finite J, is open.**
 
+### Retained memory, several obligations and permutation groups (ChatGPT, 26 Dec; audited)
+
+Source: `CAI_multi_memory_proof.txt` and the message text, which also carries the correlated-transformation
+theorem. The query S is a k-set and the tracker keeps N labels of it. The transformation is independent of S.
+Success means one list of at most L positions holds the whole image.
+
+1. **Competence ceiling (checked).**
+
+     p_max = max over B₁, …, B_N with |B_m| ≤ L of |∪_m C(B_m, k)| / C(n, k).
+
+   - *Proof.* Σ_m P(M = m | S) ≤ 1, so the success sum is at most the number of queries covered by some inverse-image
+     list. Broadcasting all G(B_m) attains it, even without feedback.
+   - For N = 2 the ceiling is [2·C(L, k) − C(max(0, 2L − n), k)]/C(n, k), with limit 2α^k − max(0, 2α − 1)^k.
+     **Checked by brute force: 63 cases (n ≤ 8, k ≤ 3), no mismatch.**
+2. **Zero error is a covering problem; its asymptotic threshold is a quorum load (checked; classical).**
+   - Zero error is possible iff N sets of size L cover all k-sets.
+   - Items' membership patterns must then be k-wise intersecting. The threshold α*(N, k) is the least possible
+     maximum membership probability over laws on such families.
+   - For k = 2 this is the optimal load of a quorum system (Naor and Wool 1998). **Not new.**
+   - **My enumeration** (Bron–Kerbosch over intersecting families, then one LP per family) reproduces α* = 1, 1, 2/3,
+     3/5, 5/9, 1/2 for N = 1…6. It finds 1, 2, 4, 12, 81 and 2,646 maximal intersecting families, which is OEIS
+     A007363.
+   - **Rounding bound (checked):** t_k = 1 and t_j = ⌈t_{j+1}/α⌉ force N ≥ t₀. With the Fano plane this gives
+     α*(7, 2) = 3/7.
+3. **Critical memory (checked).**
+   - With N ≤ k labels, zero error is impossible.
+   - With N = k + 1 labels it is possible iff N(n − L) ≤ n; at equality the lists are complements of an equal
+     partition.
+   - **Brute force: 35 cases (n ≤ 7, k ≤ 2), no mismatch.**
+4. **Critical boundary costs (checked).** Take N = k + 1, n = N·d and L = (N − 1)·d. A correct answer for label m
+   must be exactly G(B_m), so it reveals the image of the missing group C_m.
+   - *No feedback:* the source must convey the whole ordered image partition, log₂(n!/(d!)^N) ≈ n·log₂ N.
+   - *Source told M:* log₂ C(n, d) ≈ n·h₂(1/N).
+   - *Least disclosure that reaches the second cost* (N ≥ 3): λ* = log₂ N − E log₂|E(S)|, where E(S) is the set of
+     groups that S misses. It is proved by symmetrization and convexity of mutual information.
+   - **This is not the per-row log₂(1/α) rate.** A memory that has forgotten which item mattered must recover the
+     image of its whole retained block.
+5. **Exact zero-error law for any permutation group (checked).** Let g be uniform on a finite group G, and let S have
+   any prior. For an encoder with fibres B_m and a set A of labels, let M_G(A; B) be the size of the largest F ⊆ G
+   with |∪_{g∈F} g·B_m| ≤ L for every m in A.
+   - *Law.* The optimal forward information is V = min E log₂(|G|/M_G(A; B)) over encoders and channels M → A with
+     M ∈ A and I(S; A) ≤ λ. Expected bits satisfy V ≤ b < V + 1 + log₂ e.
+   - *Converse.* Rectangle independence gives |F_t| ≤ M_G(A_t; B) at each leaf. S – M – A_t holds, and M ∈ A_t.
+   - *Achievability.* Choose h uniformly with g ∈ h·F_A; this costs exactly log₂(|G|/|F_A|). For bits, the source
+     sends the index of the first shared random shift that works, which is geometric.
+6. **Correlated transformations with error (checked).** With unlimited memory, average success p and disclosure λ,
+   the optimal forward information is
+
+     W = min E D(ν ‖ Uniform(G)), subject to E π = P, E D(π ‖ P) ≤ λ, E Σ_s π(s)·σ_s(ν) ≥ p.
+
+   Here σ_s(ν) is the best probability that one L-list holds g·s when g ~ ν.
+   - *Converse.* The query and transformation posteriors are independent at each leaf.
+   - *Achievability.* The tracker sends j with probability w_j·π_j(s)/P(s). The source sends h with probability
+     ν_j(h⁻¹g), which is uniform, leaving the posterior h·ν_j.
+   - Bits within log₂(W + 1) + 5, by the strong functional representation lemma (Li and El Gamal, arXiv:1701.02827;
+     prior art).
+7. **Pairwise statistics do not set the cost (checked).** For a single item with zero disclosure:
+   - uniform cyclic shifts need Θ(1) bits;
+   - uniform affine maps of a prime field need Θ(log n);
+   - uniform arbitrary permutations need Θ(n).
+
+   Affine maps and arbitrary permutations have the same one- and two-point marginals.
+   - *The affine bound,* t ≤ L(n − 1)/(n − L), follows from Cauchy–Schwarz, and from the fact that distinct affine
+     maps agree in at most one point.
+   - **Brute force** over all affine families for p = 5 and 7 stays within the bound. The largest families are 2,
+     4, 2 and 3, against bounds 2.67, 6, 2.4 and 4.5.
+
+   **Operational acquisition cost is a property of the whole transformation family, not of its low-order
+   statistics.**
+
 ### Extensions
 
 1. **Other transformation families (proved).**
@@ -817,7 +887,9 @@ private coins.
   inefficient queries (matching edges) cannot borrow the clique's density. That is the failure the covering
   inefficiency κ_Q was meant to flag; F_Q measures it exactly.
 - **Correlated transformations break step 2 of the proof**, because P(t | a) is no longer bounded by a uniform count.
-  A min-entropy version (counting with 2^{−H_∞(π | S)}) is the natural replacement. **Open.**
+  A min-entropy version (counting with 2^{−H_∞(π | S)}) is the natural replacement. **Open in general.** For a
+  transformation uniform on any finite permutation group, independent of the query, it is now solved exactly. See
+  "Retained memory, several obligations and permutation groups" above.
 
 **When is it tight? Covering inefficiency is a second invariant.**
 - Achieving the converse needs the queries to be coverable by s-item groups with about |Q|/M_Q(s) groups. The gap is
@@ -844,7 +916,7 @@ largest local count M_Q.
 Not yet joined to it:
 - §6.5's hidden-block family, where precision is shared across items;
 - shape-dependent and contracting change;
-- correlated transformations;
+- correlated transformations that are not uniform on a group, or that depend on the query;
 - nonzero disclosure combined with item-level error for several items, or with finite feedback and memory. **The
   earlier conjecture, c replaced by D₂(p ‖ α) with Φ⁻¹(H − λ) unchanged, is false already for k = 1.** It predicts
   exponent 1, but the true exponent is 1/f.
