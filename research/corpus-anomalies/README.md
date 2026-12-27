@@ -12,6 +12,8 @@
 
 **Verdict.** No anomaly requires a new theory. One discrepancy is confirmed on two independent case seeds for one writer (rank 1). It is a differentiated instance of instruction interference, which is already established, and it is described here in detail. Everything else replicated an established result, failed replication, or confirmed a predicted invariance.
 
+**Closed (2026-12-27, author's decision).** The marking line is closed and its published empirical findings are kept. The randomized-length experiment (about 1,860 calls) will not be run unless a concrete engineering requirement calls for it. No further theoretical extensions of compression reliability are planned.
+
 **Status (2026-12-27).** The marking result is kept as an empirical contribution to compression reliability, and **its foundational line is closed**. No theory-level claim survived a second audit against work on density, length-probed salience and summarization importance. One mechanistic prediction for this setting is recorded but not run: a changed stopping point, against reduced selection competence, tested with randomized length targets. No experiment was run, and no API spend was made to reproduce instruction interference.
 
 | File | Contents |
