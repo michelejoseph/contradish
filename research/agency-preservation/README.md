@@ -23,7 +23,7 @@ Files in this folder:
    - Shown to occur when AI assistance raises the cost: not here.
 
    So, by the stated rule, **no feature is built**.
-8. **On "help without diminishing agency" (D6).** Preserving authority (record, reach, revocation, affordable deliberation) can be done structurally, at low cost to the principal. Preserving unaided skill cannot be done at zero cost to the principal when skill decays without use: it needs a positive share of the work done by the principal. Teaching lowers that share but never to zero.
+8. **On "help without diminishing agency" (D6).** Preserving authority (record, reach, revocation, affordable deliberation) can be done structurally, at low cost to the principal. Preserving unaided skill cannot be done at zero cost to the principal when skill decays without use: it needs a positive share of the work done by the principal. Teaching lowers that share but never to zero. *(Corrected 2026-12-27: this holds only in D6's model; see the correction below.)*
 
 ## 1. The principles against what exists
 
@@ -100,6 +100,18 @@ Files in this folder:
   - Prediction: accuracy falls and defaulting rises once cost exceeds budget, at equal outcome achievement and with every existing contradish check passing.
   - Running it needs participants or a validated stand-in; a model playing the principal would test the model, not people.
 - **Established:** no. By the rule set for this work, no detector, gate or feature is built until the protocol, or equivalent evidence in an AI-assistance setting, shows the class occurs.
+
+## Corrections (2026-12-27)
+
+The original text above is kept. Details are in `../deliberation-capacity/README.md`.
+
+- **D6 is not general.** "It needs a positive share of the work" holds when decay per period without practice is bounded below at the target skill. In that case the long-run share is at least d/(a + d). It fails in three models:
+  - under a decay floor at or above the target;
+  - under passive learning at a sufficient rate;
+  - under stability that grows with spaced retrieval, where the practice share tends to 0 while retention stays above its threshold.
+
+  Which model fits a skill is an empirical question. The sentence in item 8 should read: *where skill decays at a rate bounded below without use, preserving it needs a positive share of the work.*
+- **D4's scope.** D4 is proved with one additive cost and one budget, and it holds there. With deadlines, the gate needs the demand-bound condition. With shared, redundant evidence and several deadlines, joint affordability does not certify feasibility. The exact state invariant is that a timed feasible strategy exists. In an explicit evidence-item model, both that invariant and the joint check are NP-hard (`../deliberation-capacity/`, C1 and C2).
 
 ## 6. Limits
 

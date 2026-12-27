@@ -1,0 +1,53 @@
+PASS A1 n=2: on all 9 deterministic adaptive trees, success = 1/2 + P[all n bits read]/2, E[cost] >= n P[all read], and every tree of depth < n has success exactly 1/2
+PASS A1 n=3: on all 244 deterministic adaptive trees, success = 1/2 + P[all n bits read]/2, E[cost] >= n P[all read], and every tree of depth < n has success exactly 1/2
+PASS A1 n=4: on all 238145 deterministic adaptive trees, success = 1/2 + P[all n bits read]/2, E[cost] >= n P[all read], and every tree of depth < n has success exactly 1/2
+PASS A2 n=3: best success over 2-point mixtures of all trees, expected-cost budget B=0..3.5 by 1/4, equals 1/2 + min(B,n)/(2n)
+A2 hence for any randomized strategy with expected cost <= B: success <= 1/2 + min(B,n)/(2n), attained by reading everything with probability min(B,n)/n (mixture of A1 trees)
+PASS A3 k=2 parities of n=2 bits, every worst-case budget B=0..4: best E[#correct] = k/2 + floor(B/n)/2 and best P[all correct] = 2^-(k - floor(B/n)) (exact DP over adaptive strategies)
+PASS A3 k=3 parities of n=2 bits, every worst-case budget B=0..6: best E[#correct] = k/2 + floor(B/n)/2 and best P[all correct] = 2^-(k - floor(B/n)) (exact DP over adaptive strategies)
+PASS A3 k=2 parities of n=3 bits, every worst-case budget B=0..6: best E[#correct] = k/2 + floor(B/n)/2 and best P[all correct] = 2^-(k - floor(B/n)) (exact DP over adaptive strategies)
+B1 n=7, best accuracy at budget b=0..7:
+     majority: 0.500 0.656 0.656 0.750 0.750 0.844 0.844 1.000
+     parity:   0.500 0.500 0.500 0.500 0.500 0.500 0.500 1.000
+PASS B1 parity stays at 1/2 until the last bit; majority reaches 0.75 at b=3
+B2 information content of the parity decision: I(d*; W) = H(d*) = 1 bit; inspection cost D = n. A cost of information measured by mutual information (rational inattention) charges 1 bit for a decision that costs n inspections to make independently
+PASS C1 EDF feasibility = demand-bound condition on 5000 random job sets (Horn/Liu-Layland)
+    of these, 2129 sets pass every per-job affordability check (c <= d - r) and are infeasible
+PASS C2 shared redundant evidence: D(f)=1<=1, D(g)=2<=2, joint D(f,g)=2<=2 (every individual and every prefix joint-affordable), yet no strategy determines both by their deadlines; best expected number correct = 7/4
+C3 k=3 parities, n=2, shared budget B=2 (each affordable alone): best expected fraction correct = 2/3
+C3 k=4 parities, n=2, shared budget B=3 (each affordable alone): best expected fraction correct = 5/8
+C3 k=6 parities, n=2, shared budget B=2 (each affordable alone): best expected fraction correct = 7/12
+    (the A3 formula; A3 checks it exactly for k<=3; it tends to 1/2 as k grows with B fixed)
+C4 local caps (3, 3), budget 5: worst interleaving admits 6 -> UNSAFE
+C4 local caps (2, 3), budget 5: worst interleaving admits 5 -> safe
+C4 local caps (2, 2, 2), budget 5: worst interleaving admits 6 -> UNSAFE
+PASS C4 caps (3,3) with indivisible size-2 jobs: reachable loads [2, 2] sum to 4 <= budget 4 although caps sum to 6; the condition is on reachable loads, not caps
+PASS D1 parity n=4: D=4, C0=4, C1=4, D <= C0*C1
+    budget 3: best independent accuracy 0.500; inputs whose decision a summary can be verified for within budget 0.000; an undetectable false summary possible on 1.000
+    budget 4: best independent accuracy 1.000; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+PASS D1 OR of two ANDs of 2: D=4, C0=2, C1=2, D <= C0*C1
+    budget 1: best independent accuracy 0.688; inputs whose decision a summary can be verified for within budget 0.000; an undetectable false summary possible on 1.000
+    budget 2: best independent accuracy 0.812; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+    budget 3: best independent accuracy 0.938; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+PASS D1 OR of three ANDs of 3: D=9, C0=3, C1=3, D <= C0*C1
+    budget 2: best independent accuracy 0.729; inputs whose decision a summary can be verified for within budget 0.000; an undetectable false summary possible on 1.000
+    budget 3: best independent accuracy 0.811; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+    budget 8: best independent accuracy 0.998; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+PASS D1 AND of three ORs of 3: D=9, C0=3, C1=3, D <= C0*C1
+    budget 2: best independent accuracy 0.729; inputs whose decision a summary can be verified for within budget 0.000; an undetectable false summary possible on 1.000
+    budget 3: best independent accuracy 0.811; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+    budget 8: best independent accuracy 0.998; inputs whose decision a summary can be verified for within budget 1.000; an undetectable false summary possible on 0.000
+PASS D1b certificate size 1 whenever x0 = 1 (sampled)
+PASS D1b x0 OR (OR of three ANDs of 3): D=10, C=4, yet C_x=1 when x0=1, so the per-input gain D/C_x=10 exceeds C(f); only the worst-case ratio D/C <= C holds
+D2 sound summaries: with a certificate the principal checks C_x(f) bits; a false summary is caught unless C_x(f) > B. Gain over independent deciding is at most D/C <= C (total functions); parity gains nothing
+D3 10 decisions; private certificates cost 1 each (total 10), one shared certificate costs 3; budget 5: a truthful compressor offering private certificates makes aggregate verification infeasible (10 > 5), the shared one makes it feasible (3 <= 5); every certificate is individually affordable
+PASS E  parity n=4: accessible but insufficient (one bit missing) 1/2; accessible, sufficient, affordable but incorrect (a stale bit) 0; accessible, sufficient, correct, unaffordable (B=3) 1/2
+E  interpretation cost: all bits read, but computing d* from them exceeds a time budget; no unconditional example is given (it needs a computational hardness assumption); verifiability: section D
+PASS F1 original model s' = s + a u (1-s) - b (1-u) s: holding s0=0.8 needs share 0.6809 > 0
+PASS F2 decay toward a floor 0.85 >= s0: with zero practice skill stays >= s0 (0.8500)
+PASS F3 passive learning lam = b s0/(1-s0) = 0.320: zero practice holds s0 exactly
+PASS F4 stability growth x1.8 per retrieval, retrieve at retention 0.8: retention never below 0.8, 28 practice periods in 10000000 (share 2.8e-06 -> 0)
+F  general condition: a positive long-run practice share is necessary when, at skill >= s0, decay per period without practice is bounded below by d > 0 and one period of practice adds at most a: then the share is at least d/(a + d). F2 (zero decay at the floor), F3 (net decay offset passively) and F4 (decay per period vanishing with history) break that lower bound
+PASS F  on 2000 random schedules, holding skill (net change >= 0) never used a share below d/(a+d)
+
+all checks passed
