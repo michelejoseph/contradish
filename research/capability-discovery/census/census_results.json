@@ -1,0 +1,345 @@
+{
+ "n_units": 23,
+ "levels": {
+  "L1": 6,
+  "L2": 14,
+  "L3": 3
+ },
+ "provenance": {
+  "objective": {
+   "H": 19,
+   "U": 2,
+   "J": 2
+  },
+  "representation": {
+   "H": 14,
+   "J": 2,
+   "S": 2,
+   "U": 5
+  },
+  "transformation": {
+   "H": 15,
+   "U": 6,
+   "J": 1,
+   "S": 1
+  },
+  "generalization": {
+   "U": 8,
+   "S": 3,
+   "J": 4,
+   "H": 8
+  },
+  "verification": {
+   "J": 7,
+   "S": 7,
+   "U": 7,
+   "H": 2
+  },
+  "reuse": {
+   "measured": 3,
+   "claimed": 2,
+   "U": 18
+  }
+ },
+ "Q1": {
+  "L3_L4_units": [
+   "DC-1",
+   "DC-2",
+   "GK-1"
+  ],
+  "n1": [
+   "DC-1",
+   "DC-2"
+  ],
+  "favourable_share": 1.0,
+  "verdict": "rejected: at least one system-originated advantageous representation"
+ },
+ "Q2": {
+  "n2": [
+   "DC-1",
+   "DC-2"
+  ],
+  "n2_loose": [
+   "DC-1",
+   "DC-2"
+  ],
+  "verdict": "rejected: at least one system-originated principle with measured reuse"
+ },
+ "sensitivity": [
+  {
+   "levels": "as coded",
+   "attribution": "primary",
+   "L3_L4": 3,
+   "rep_S": 2,
+   "share": 0.667,
+   "wilson": [
+    0.208,
+    0.939
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->S",
+   "L3_L4": 3,
+   "rep_S": 3,
+   "share": 1.0,
+   "wilson": [
+    0.438,
+    1.0
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "GK-1"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->H",
+   "L3_L4": 3,
+   "rep_S": 2,
+   "share": 0.667,
+   "wilson": [
+    0.208,
+    0.939
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->S",
+   "L3_L4": 3,
+   "rep_S": 2,
+   "share": 0.667,
+   "wilson": [
+    0.208,
+    0.939
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->H",
+   "L3_L4": 3,
+   "rep_S": 2,
+   "share": 0.667,
+   "wilson": [
+    0.208,
+    0.939
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "primary",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "share": null,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2": 0,
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "share": null,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2": 0,
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "share": null,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2": 0,
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "share": null,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2": 0,
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "share": null,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2": 0,
+   "q2_ids": []
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "primary",
+   "L3_L4": 7,
+   "rep_S": 2,
+   "share": 0.286,
+   "wilson": [
+    0.082,
+    0.641
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->S",
+   "L3_L4": 7,
+   "rep_S": 3,
+   "share": 0.429,
+   "wilson": [
+    0.158,
+    0.75
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "GK-1"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->H",
+   "L3_L4": 7,
+   "rep_S": 2,
+   "share": 0.286,
+   "wilson": [
+    0.082,
+    0.641
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->S",
+   "L3_L4": 7,
+   "rep_S": 4,
+   "share": 0.571,
+   "wilson": [
+    0.25,
+    0.842
+   ],
+   "q1_ids": [
+    "KIDS-1",
+    "SI-1",
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->H",
+   "L3_L4": 7,
+   "rep_S": 2,
+   "share": 0.286,
+   "wilson": [
+    0.082,
+    0.641
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2": 2,
+   "q2_ids": [
+    "DC-1",
+    "DC-2"
+   ]
+  }
+ ],
+ "share_cells_unknown": 0.24347826086956523
+}

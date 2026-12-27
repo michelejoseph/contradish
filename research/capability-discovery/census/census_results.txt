@@ -1,0 +1,46 @@
+units: 23
+levels: {'L1': 6, 'L2': 14, 'L3': 3} | borderline: ['KIDS-1', 'SI-1', 'AUTOGEN-1', 'BB-1', 'GK-1']
+
+provenance by component (counts of H/S/J/U):
+  objective       {'H': 19, 'U': 2, 'J': 2}
+  representation  {'H': 14, 'J': 2, 'S': 2, 'U': 5}
+  transformation  {'H': 15, 'U': 6, 'J': 1, 'S': 1}
+  generalization  {'U': 8, 'S': 3, 'J': 4, 'H': 8}
+  verification    {'J': 7, 'S': 7, 'U': 7, 'H': 2}
+  reuse           {'measured': 3, 'claimed': 2, 'U': 18}
+
+Q1 primary: L3-L4 units = 3 ['DC-1', 'DC-2', 'GK-1']; representation S = 2 ['DC-1', 'DC-2']
+Q1 favourable to systems (U,J->S): 3/3 = 1.000, Wilson (0.438, 1.0)
+Q1 verdict: rejected: at least one system-originated advantageous representation
+
+Q2 primary: 2 ['DC-1', 'DC-2']; counting claimed/U as measured: 2 ['DC-1', 'DC-2']
+Q2 verdict: rejected: at least one system-originated principle with measured reuse
+
+sensitivity: Q1 count of L3-L4 units with representation S / L3-L4 units (share, Wilson 95%); Q2 count
+  as coded                       primary  Q1 2/3 share 0.667 (0.208, 0.939)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  as coded                       U->S     Q1 3/3 share 1.0 (0.438, 1.0)  ids ['DC-1', 'DC-2', 'GK-1'] | Q2 2 ['DC-1', 'DC-2']
+  as coded                       U->H     Q1 2/3 share 0.667 (0.208, 0.939)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  as coded                       J->S     Q1 2/3 share 0.667 (0.208, 0.939)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  as coded                       J->H     Q1 2/3 share 0.667 (0.208, 0.939)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  L3 demoted to L2               primary  Q1 0/0 share None (nan, nan)  ids [] | Q2 0 []
+  L3 demoted to L2               U->S     Q1 0/0 share None (nan, nan)  ids [] | Q2 0 []
+  L3 demoted to L2               U->H     Q1 0/0 share None (nan, nan)  ids [] | Q2 0 []
+  L3 demoted to L2               J->S     Q1 0/0 share None (nan, nan)  ids [] | Q2 0 []
+  L3 demoted to L2               J->H     Q1 0/0 share None (nan, nan)  ids [] | Q2 0 []
+  borderline L2 promoted to L3   primary  Q1 2/7 share 0.286 (0.082, 0.641)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  borderline L2 promoted to L3   U->S     Q1 3/7 share 0.429 (0.158, 0.75)  ids ['DC-1', 'DC-2', 'GK-1'] | Q2 2 ['DC-1', 'DC-2']
+  borderline L2 promoted to L3   U->H     Q1 2/7 share 0.286 (0.082, 0.641)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  borderline L2 promoted to L3   J->S     Q1 4/7 share 0.571 (0.25, 0.842)  ids ['KIDS-1', 'SI-1', 'DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+  borderline L2 promoted to L3   J->H     Q1 2/7 share 0.286 (0.082, 0.641)  ids ['DC-1', 'DC-2'] | Q2 2 ['DC-1', 'DC-2']
+
+units with representation S or J (primary), with novelty as reported:
+  KIDS-1     L2 rep=J: not claimed new; earlier queens derivations cited
+  SI-1       L2 rep=J: derives known DP algorithms; claims new data representations (linear list for LCS)
+  DC-1       L3 rep=S: rediscovery within each domain; libraries built from human base primitives
+  DC-2       L3 rep=S: rediscovery of known concepts (functional programming, Newton's and Coulomb's laws)
+
+units where the system originated the transformation principle (S or J):
+  GK-2       L1 trans=J: Lower bound via the affine coefficient inequality (K_G >= 6 pi / 11)
+  DGM-1      L2 trans=S: Self-discovered agent improvements (granular editing, context summarization, peer review)
+
+share of all coded cells (5 components x units) that are U: 0.243

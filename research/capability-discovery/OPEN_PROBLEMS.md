@@ -80,7 +80,9 @@ Here too, the operation found depends on a representation fixed in advance.
 
 ### 1. Who supplies the representation
 
-**What is open.** No audited case shows a system supplying the representation that converts a found object into a class-level cost change. It is also not known how often this happens, because the field reports discoveries without recording where the frame came from.
+> **Correction (2026-12-27, after the census in `census/`).** The claim below holds for the modern systems audited here, but not for the wider frame. DreamCoder's learned libraries are system-originated representations that lowered the measured cost of later problems, so the census rejects the claim that no such representation exists. Those libraries are rediscoveries, grown from a base language people wrote. What remains untested is whether systems originate representations that are **new to people**. That question is not established as a gap, and the census's rules close the gate on proposing a mechanism.
+
+**What was originally stated as open.** No audited case shows a system supplying the representation that converts a found object into a class-level cost change. It is also not known how often this happens, because the field reports discoveries without recording where the frame came from.
 
 **Why it is significant.** This separates systems that search well from systems that invent the kind of operation Strassen, the fast Fourier transform or dynamic programming introduced.
 
