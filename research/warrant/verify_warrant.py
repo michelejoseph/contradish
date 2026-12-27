@@ -1,7 +1,7 @@
 """
 verify_warrant.py: exact small-case checks for research/warrant/WARRANT.md.
 
-Requires numpy and scipy (scipy.optimize.milp). Runs in about 30 s.
+Requires numpy and scipy (scipy.optimize.milp). Runs in under a minute.
 
 Model. n potential restrictions; the true omitted set S has k elements. A memory state m carries an annotation
 U(m) with S ⊆ U(m) and |U(m)| ≤ k + t (sound, at most t false alarms). Updates are permutations g of the
@@ -87,7 +87,7 @@ def dih(n): return cyc(n) + [tuple((s - i) % n for i in range(n)) for s in range
 def triv(n): return [tuple(range(n))]
 
 
-def h(x):
+def hbin(x):
     return 0.0 if x in (0, 1) else -x * math.log2(x) - (1 - x) * math.log2(1 - x)
 
 
@@ -95,7 +95,89 @@ def log2comb(n, r):
     return (math.lgamma(n + 1) - math.lgamma(r + 1) - math.lgamma(n - r + 1)) / math.log(2)
 
 
+@__import__("functools").lru_cache(None)
+def cover(n, v, w):
+    """Classical covering number C(n,v,w) by exact integer program."""
+    if v == w: return math.comb(n, w)
+    B = [frozenset(c) for c in itertools.combinations(range(n), v)]
+    rows = [[1.0 if frozenset(S) <= b else 0.0 for b in B] for S in itertools.combinations(range(n), w)]
+    return _solve(np.ones(len(B)), rows, [1] * len(rows), len(B))
+
+
+def periodic_formula(n, k, L, h):
+    """ChatGPT's Theorem 1: min over chains k<=u0<=...<=uh<=L of max_j C(n,u_j,u_{j-1})."""
+    best = [None]
+    def rec(prev, j, cur):
+        if j > h:
+            best[0] = cur if best[0] is None else min(best[0], cur); return
+        for u in range(prev, L + 1):
+            rec(u, j + 1, max(cur, cover(n, u, prev)))
+    rec(k, 0, 0)
+    return best[0]
+
+
+def periodic_ilp(n, k, L, h, M, clock=True):
+    """Independent exact program (no covering numbers): one block family per phase, closure under the observed
+    updates M from phase j to j+1, refresh before phase 0. clock=True: minimise the largest phase; else the union."""
+    B = [frozenset(c) for s in range(k, L + 1) for c in itertools.combinations(range(n), s)]
+    nb, P = len(B), h + 1; nv = P * nb; extra = 1 if clock else nb
+    xi = lambda j, i: j * nb + i
+    rows, lb = [], []
+    for S in itertools.combinations(range(n), k):
+        S = frozenset(S); r = [0.0] * (nv + extra)
+        for i, b in enumerate(B):
+            if S <= b: r[xi(0, i)] = 1.0
+        rows.append(r); lb.append(1)
+    for j in range(P - 1):
+        for i, b in enumerate(B):
+            for img in {act(g, b) for g in M}:
+                r = [0.0] * (nv + extra)
+                for i2, b2 in enumerate(B):
+                    if img <= b2: r[xi(j + 1, i2)] = 1.0
+                r[xi(j, i)] -= 1; rows.append(r); lb.append(0)
+    if clock:
+        for j in range(P):
+            r = [0.0] * (nv + extra); r[nv] = 1.0
+            for i in range(nb): r[xi(j, i)] -= 1
+            rows.append(r); lb.append(0)
+        res = milp(c=np.r_[np.zeros(nv), 1.0], constraints=LinearConstraint(np.array(rows), lb, np.inf),
+                   integrality=np.r_[np.ones(nv), 0], bounds=Bounds(0, np.r_[np.ones(nv), np.inf]))
+    else:
+        for j in range(P):
+            for i in range(nb):
+                r = [0.0] * (nv + extra); r[nv + i] = 1.0; r[xi(j, i)] = -1; rows.append(r); lb.append(0)
+        res = milp(c=np.r_[np.zeros(nv), np.ones(nb)], constraints=LinearConstraint(np.array(rows), lb, np.inf),
+                   integrality=np.ones(nv + nb), bounds=Bounds(0, 1))
+    assert res.status == 0, res.message
+    return int(round(res.fun))
+
+
+def adj_cycle(n):
+    out = [tuple(range(n))]
+    for i in range(n):
+        g = list(range(n)); j = (i + 1) % n; g[i], g[j] = g[j], g[i]; out.append(tuple(g))
+    return out
+
+
 if __name__ == "__main__":
+    # Periodic recovery (Theorem 1), formula vs independent program; clock vs no clock
+    print("periodic (8,2,6), h=0..4:", [periodic_formula(8, 2, 6, h) for h in range(5)], "(expected 3,7,12,20,28)")
+    mism, gaps, cases = [], [], 0
+    for n in range(4, 7):
+        S = sym(n)
+        for k in range(1, 3):
+            for L in range(k, n):
+                for h in range(0, 3):
+                    f, a = periodic_formula(n, k, L, h), periodic_ilp(n, k, L, h, S, True); cases += 1
+                    if f != a: mism.append((n, k, L, h, f, a))
+                    if h >= 1:
+                        b = periodic_ilp(n, k, L, h, S, False)
+                        if b != a: gaps.append((n, k, L, h, a, b))
+    print(f"Theorem 1: {cases} cases (n<=6, k<=2, h<=2), mismatches {mism}; clock/no-clock differences {gaps}")
+    print("local swaps vs arbitrary, (7,2,4), h=0..1:",
+          [periodic_ilp(7, 2, 4, h, adj_cycle(7)) for h in range(2)], [periodic_formula(7, 2, 4, h) for h in range(2)],
+          "(expected [5, 8] [5, 12])")
+
     # Theorem B and Theorem C at n=7, k=2, t=1
     print("static  (n=7,k=2,t=1):", min_states(7, 2, 1, triv(7)), "(expected 7: Fano plane)")
     print("dynamic (n=7,k=2,t=1, S7):", min_states(7, 2, 1, sym(7)), "(expected 21)")
@@ -143,7 +225,7 @@ if __name__ == "__main__":
     # Rate functions against exact counts at n = 10^6
     for p, d in [(0.05, 0.05), (0.1, 0.1), (0.2, 0.3), (0.3, 0.5)]:
         n = 10 ** 6; k = int(p * n); t = int(d * n)
-        rs, rd = h(p) - (p + d) * h(p / (p + d)), min(h(p), h(p + d))
+        rs, rd = hbin(p) - (p + d) * hbin(p / (p + d)), min(hbin(p), hbin(p + d))
         cs = (log2comb(n, k) - log2comb(k + t, k)) / n
         cd = min(log2comb(n, k), log2comb(n, k + t)) / n
         print(f"  p={p} d={d}: static {rs:.5f} (count {cs:.5f})  dynamic {rd:.5f} (count {cd:.5f})")

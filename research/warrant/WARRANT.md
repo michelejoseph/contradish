@@ -2,11 +2,16 @@
 
 contradish research note, 26 December 2026. Open.
 
-- **Authors:** Michele Joseph, with ChatGPT (Theorems A–C as proposed, corrections 1–4) and Claude (silent-loss
-  formulation, audit, Theorems C1–C2, D, rate functions, verification).
-- **Verification:** `verify_warrant.py` (numpy and scipy; about 30 s) reproduces every number below.
+- **Authors:** Michele Joseph, with:
+  - ChatGPT: Theorems A–C and corrections 1–4; periodic-recovery Theorems 1–2;
+  - Claude: silent-loss formulation; audits; Theorems C1–C2 and D; rate functions; the one-update constant; the
+    hypothesis analysis in section 6.6; verification.
+- **Verification:** `verify_warrant.py` (numpy and scipy ≥ 1.9; under a minute) reproduces every small-case number below. The asymptotic onset and constant bounds in section 6.5 come from the closed-form bounds stated there.
 - **Status:** each section says which results are proved, which are computer-checked on small cases, and which are
   known.
+
+> **The general law is in `LAW.md`.** Every result below is a special case of it: feasible-set coverings closed
+> under observed change, phased by recovery.
 
 ## 0. Summary
 
@@ -28,14 +33,19 @@ follow.
    size of a covering that is closed under the possible updates up to inclusion. For a permutation group G, this equals
    the minimum **G-invariant covering design**. Consequences:
    - **Symmetric group:** min_{k≤u≤k+t} C(n,u) states (ChatGPT's Theorem C). When 2k + t ≤ n, the false-alarm
-     allowance is **worthless**: the memory must store the omitted set exactly, and (p+d)·h(p/(p+d)) bits per item of
-     static saving are lost.
+     allowance is **worthless**, and (p+d)·h(p/(p+d)) bits per item of static saving are lost. When 2k + t < n, every
+     optimal memory's states determine the omitted set exactly. At 2k + t = n, an equally small non-exact memory
+     exists.
    - **Structure, not size:** the cost depends on the group's structure. The Fano plane's automorphism group (order
      168, transitive on pairs) costs 7 states, the dihedral group (order 14) costs 14, and the symmetric group costs 21.
-   - **Unobserved updates:** if the memory is not told which update happened and G is transitive, no sound annotation
-     below the whole set exists.
-   - **Recovery:** going back to the source after every single update sometimes restores part of the static saving
-     and sometimes none of it.
+   - **Unobserved updates:** uncertainty grows to the orbit of the omitted set under the updates not observed. That is
+     total in one step for a transitive group applied all at once, and gradual for local updates.
+   - **Periodic recovery** (ChatGPT's Theorems 1–2, audited in section 6.5): exact min–max covering chains. There is
+     a recovery cliff (Θ(1), Θ((n/log n)^k), then C(n,k) from two updates), which sets in only at large n for
+     k ≥ 3. The one-update constant is exact for k = 1. The phase clock is worth up to a factor of 2.
+6. **(Section 6.6)** The CAI hypothesis ("retain what you must still distinguish before the next evidence") has sharp
+   consequences, but memory also depends on the transformation structure, on timing knowledge, and on what is observed
+   about change.
 5. **(Framing, possibly new; section 2)** Silent loss, meaning certainty that the source does not warrant, is an
    interpretation failure, not an information failure. It is predictable from linguistic form: marked values whose
    unmarked alternative is expressed by absence. It is detectable statistically but not pointwise from the output. And
@@ -203,9 +213,19 @@ is as stated. (Exact integer programs agree in 75 of 75 cases with n ≤ 7. For 
 21 dynamic.)
 
 **Corollaries (proved; checked):**
-1. **The false-alarm allowance is worthless when 2k + t ≤ n.** C(n,u) is unimodal, so the minimum is at u = k: the
-   memory must store S exactly. The dynamic rate is min(h(p), h(p+d)). When 2p + d ≤ 1 the entire static saving,
-   (p+d)·h(p/(p+d)) bits per potential restriction, is lost: 0.10 bits at p = d = 0.05, and 0.49 at p = 0.2, d = 0.3.
+1. **The false-alarm allowance is worthless when 2k + t ≤ n.** C(n,u) is unimodal, so the minimum *count* is
+   C(n,k). The dynamic rate is min(h(p), h(p+d)). When 2p + d ≤ 1 the entire static saving, (p+d)·h(p/(p+d)) bits per
+   potential restriction, is lost: 0.10 bits at p = d = 0.05, and 0.49 at p = 0.2, d = 0.3.
+   **Qualification (proved; checked):** an equal count does not by itself mean the memory stores S exactly. In
+   C2's proof, an optimal memory's family of compatible unions contains a G-invariant covering of the same size. For
+   S_n that is a union of whole levels, and level u costs C(n,u).
+   - **2k + t < n:** level k is the unique cheapest, so **every optimal memory's states determine S exactly**. The
+     annotation it *displays* may still be any superset of size at most k + t.
+   - **2k + t = n:** level n − k ties. An equally small memory then exists whose states do *not* determine S.
+   - **2k + t > n:** the non-exact level is strictly cheaper.
+
+   Integer programs that force at least one non-exact state confirm this. For 2k + t < n the cost rises (for example
+   (7, 2, 2): 21 to 35). At 2k + t = n it does not ((6, 2, 2), (7, 2, 3), (8, 2, 4), (8, 3, 2)).
 2. **Cost follows structure, not group size or transitivity.** For n = 7, k = 2, t = 1:
 
    | Group | Order | States |
@@ -219,10 +239,17 @@ is as stated. (Exact integer programs agree in 75 of 75 cases with n ≤ 7. For 
    PSL(3,2) is transitive on pairs yet costs nothing extra, because the Fano plane is invariant under it. Movement is
    free exactly when some optimal static covering is invariant under the movements. For n = 8, k = 2, t = 1: trivial
    11, Z₈ 12, D₈ 20. No optimal covering is cyclic.
-3. **Unobserved change destroys tracking.** If the memory is not told which update occurred, U must contain h(S) for
-   every possible h. For a transitive group and S non-empty, that is the whole set. So no sound annotation smaller than
-   "everything may be missing" exists. **Remaining aware of one's ignorance under change requires observing the
-   change.**
+3. **Unobserved change: total uncertainty only under strong assumptions.** If the memory is not told which update
+   occurred, a sound U must contain h(S) for every possible h. Uncertainty grows to the **orbit of S under the possible
+   unobserved updates**, accumulated over the steps since the last evidence.
+   - It reaches the whole set in one step only when the possible updates move S anywhere, for example any
+     transitive group applied all at once with S non-empty.
+   - Under local or bounded-support updates it grows gradually. Unobserved adjacent swaps on a line or cycle widen
+     each omitted item's possible positions by at most one per step. After s steps |U| ≤ k(2s + 1), so the annotation
+     stays sound and useful while k(2s + 1) ≤ L.
+
+   **What holds generally:** tracking one's ignorance through change costs either observing the change or uncertainty
+   that grows with the orbit of what was not observed.
 4. **Recovery.** If the source may be consulted after every update (sound at encoding and after one update), the
    minimum lies between static and fully dynamic, and can equal either:
 
@@ -247,6 +274,210 @@ may be unpublished in this form.
   - the minimum for non-group update monoids, where the reduction to invariant coverings can fail;
   - closed forms for natural groups (cyclic, affine, PGL) in terms of known designs;
   - lower bounds that combine C2 with randomized memories.
+
+## 6.5 Periodic recovery (ChatGPT's Theorems 1–2; audited)
+
+**Setting.**
+- The source is fully readable at refresh points.
+- Between refreshes, the memory must stay sound through h observed arbitrary permutations, including after the h-th,
+  without reading the source.
+- Annotation sizes are at most L.
+- **The phase (the number of steps since the last refresh) is supplied from outside.**
+
+**Theorem 1 (exact periodic recovery; audited: correct).**
+
+  N_h = min over k = u₋₁ ≤ u₀ ≤ … ≤ u_h ≤ L of max_j C(n, u_j, u_{j−1}).
+
+- **Proof check.**
+  - *Lower bound:* this is C1's argument applied phase by phase. Let u_j be the largest compatible union at phase j.
+    Its translates are every u_j-set, so phase j+1 must cover all of them with blocks of size at most u_{j+1}. Phase 0
+    covers the k-sets. With the phase supplied, state labels can be reused across phases, so the count is the largest
+    phase.
+  - *Achievability:* successive optimal covering designs, moving each block to a block that covers its translate.
+- **Independent check.** I wrote a separate integer program that never uses covering numbers, with one family per
+  phase, closure under S_n and a min–max objective. It agrees with the formula, using exact covering numbers, in **168
+  of 168 cases** (n ≤ 7, all k, L, and h ≤ 3). It reproduces ChatGPT's sequence for (n, k, L) = (8, 2, 6): **3, 7, 12,
+  20, 28** for h = 0…4.
+- **The clock assumption carries weight.** Without an external phase clock, states must be distinct across phases (the
+  union, not the maximum). The minimum is then larger in **20 of 168** cases, by up to a factor of 2:
+
+  | (n, k, L, h) | With clock | Without |
+  |---|---|---|
+  | (6, 2, 4, 1) | 6 | 12 |
+  | (7, 2, 4, 1) | 12 | 14 |
+  | (7, 2, 5, 2) | 12 | 21 |
+  | (7, 3, 5, 1) | 12 | 20 |
+
+  **Knowing when the next evidence arrives is itself information the memory must hold or be given.** (Section 6,
+  corollary 4's one-step figures were computed without a clock. That is why they exceed Theorem 1's.)
+
+**Theorem 2 (recovery cliff; audited: correct as an asymptotic statement).** Fix k ≥ 1 and 0 < α < 1, with L = ⌊αn⌋.
+Then N₀ = Θ(1), N₁ = Θ((n / log n)^k), and N_h = C(n,k) for h ≥ 2 and n large enough.
+- **h ≥ 2.** If N < C(n,k), then u₀ ≥ k+1. Covering every (k+1)-set at phase 1 within N < n^k blocks forces
+  C(u₁, k+1) > C(n, k+1)/n^k, so u₁ = Ω(n^{1/(k+1)}). Covering every u₁-set at phase 2 needs at least α^{−u₁} blocks,
+  which is superpolynomial. Correct.
+- **h = 1.** The lower bound needs α^{−u₀} ≤ N, so u₀ = O(log n), and then N ≥ C(n,k)/C(u₀,k) = Ω((n / log n)^k).
+  Achievability: a partition into parts of size u₀/k with unions of k parts at phase 0, then a random covering at
+  phase 1. Correct.
+
+**How large is "n large enough"? (computed; lower bounds certify, constructions refute).** α = 1/2:
+- **k = 1:** the cliff is certified for every n from 4 to 33, using Schönheim and counting bounds over all chains.
+  With α = 3/4 it is certified only from n ≈ 169.
+- **k = 2:** certified from n ≈ 5,600. No greedy construction beats C(n,2) for n ≥ 100, so the true onset is
+  unresolved below 5,600.
+- **k = 3:** certified only from n ≈ 2 × 10⁶. Greedy constructions provably **beat** C(n,3) up to n ≈ 7,000.
+
+So for k ≥ 3 and realistic sizes, two unrecoverable updates can still cost less than tracking forever. The cliff is
+real but asymptotic.
+
+**New: the leading constant in the one-update regime (proved for k = 1; bracketed for general k).**
+- **Lower bound, every k:**
+  N₁ ≥ max(C(n,k)/C(u₀,k), α^{−u₀}) ≥ ((n−k)/u₀)^k with α^{−u₀} ≤ N₁. Hence u₀ ≤ ln N₁ / ln(1/α). Since
+  ln N₁ ≤ k ln n,
+  **N₁ ≥ (1 − o(1)) · (n ln(1/α) / (k ln n))^k.**
+- **Upper bound, every k:** the partition construction with u₀ = (1−δ)·k ln n / ln(1/α). Phase 0 costs at most
+  (kn/u₀)^k / k!, and phase 1, by the greedy covering bound, is n^{k(1−δ)}·polylog, which is lower order. So
+  **N₁ ≤ (1 + o(1)) · (n ln(1/α) / ln n)^k / k!.**
+- **k = 1: the two bounds meet.** N₁ = (1 + o(1)) · n ln(1/α) / ln n. Exact bounds at n = 10¹⁰ put the ratio in
+  [1.19, 1.66] for α = 1/2, narrowing at the expected ln ln n / ln n rate.
+- **Upper/lower gap for k ≥ 2:** a factor of k^k / k! (about e^k). It closes, giving
+  N₁ ~ (n ln(1/α)/(k ln n))^k, if coverings of k-sets by blocks of size Θ(log n) are asymptotically optimal. The
+  greedy bound loses a ln ln n factor, and Rödl's theorem is stated for fixed block size. **Open.**
+- **Amendment, 26 December 2026: the gap is closed (ChatGPT, `cai_local_recovery/NOTE.md`; audited: correct).**
+  The required covering lemma holds: for fixed k, u → ∞ and u = o(n), C(n, u, k) ~ (n/u)^k.
+  - *Proof.* Group the points into m = ⌈n/⌊u/b⌋⌉ groups of size at most ⌊u/b⌋, for a fixed b ≥ k. Cover the k-sets
+    of group labels by b-sets, using Rödl's theorem at fixed b. Lift each b-set to the union of its groups. This
+    gives lim sup C(n, u, k)/(n/u)^k ≤ b^k/(b)_k, which tends to 1 as b → ∞.
+  - *Consequence.* With u₀ = ⌊(k ln n − (k + 3) ln ln n)/ln(1/α)⌋, phase 0 costs (1 + o(1))·(n/u₀)^k. The random
+    covering bound makes phase 1 O(n^k/(ln n)^{k+1}). The lower bound above is unchanged. So, for every fixed k,
+
+    **N₁ ~ (ln(1/α)/k)^k · (n/ln n)^k.**
+
+    I checked each step, including the bound on the optimizing u and the negligibility of phase 1.
+  - *Robustness.* With equal hidden blocks of size b = o(ln n) before the update (`LAW.md` §6.5), the same constant
+    holds (ChatGPT, `cai_partial_observation/NOTE.md` §4; same argument with block labels).
+
+## 6.6 The CAI hypothesis: consequences and where it breaks
+
+*Hypothesis: the information an intelligence must retain is determined by the distinctions it must remain capable of
+making before its next opportunity to acquire distinguishing evidence.*
+
+Read as "memory is a function of (the required distinctions, the horizon until the next evidence)", it has sharp
+consequences that hold, and it breaks in identifiable ways.
+
+**Consequences that hold (proved above):**
+1. **Retention is set by the horizon, and steeply.** For the same required distinctions (a sound annotation of k
+   omissions with L = αn), memory is Θ(1) with evidence before any change, Θ((n/log n)^k) with one unrecoverable
+   change, and C(n,k) (exact storage) with two or more, asymptotically.
+2. **Monotone and saturating.** N_h is non-decreasing in h and reaches the no-recovery value within finitely many
+   steps. For (8, 2, 6) the sequence is 3, 7, 12, 20, 28 = C(8,2), reached at h = 4.
+3. **Evidence about changes counts as evidence.** If updates are not observed, the horizon is effectively the next
+   *observation of change*, not the next look at the source (section 6, corollary 3).
+
+**Where it breaks (each a counterexample to "distinctions and horizon determine retention"):**
+1. **The transformation structure matters, not only the distinctions.** Same distinctions, same infinite horizon,
+   different update groups: 7, 14 and 21 states for PSL(3,2), D₇ and S₇ at (7, 2, 1). Group order does not order
+   them.
+2. **Knowing when evidence arrives matters.** Same distinctions, same horizon: 6 states with a phase clock, 12 without
+   ((6, 2, 4, 1)).
+3. **The locality of change matters at finite horizons but not at infinite ones.** Adjacent swaps generate S_n, so with
+   no recovery they cost exactly as much as arbitrary permutations (Theorem C1: closure under generators is closure
+   under the generated group, up to inclusion). Between refreshes they are cheaper. Exact values at (n, k, L) =
+   (7, 2, 4), with adjacent swaps on a cycle against arbitrary permutations:
+
+   | Horizon | Adjacent swaps | Arbitrary permutations |
+   |---|---|---|
+   | h = 0 | 5 | 5 |
+   | h = 1 | 8 | 12 |
+   | no recovery | 21 | 21 |
+
+   So "how much can change before the next evidence" matters only while the next evidence is coming.
+
+   **Amendment, 26 December 2026.** ChatGPT (`cai_local_recovery/NOTE.md`) found witnesses with 7, 9, 8 and 11
+   states, but its solvers timed out before proving them optimal. My exact phased-cover MILP, solved to optimality,
+   shows that every one of them is optimal. Identity is included among the moves.
+
+   | Horizon | Adjacent swaps, path | Adjacent swaps, cycle | Arbitrary permutations |
+   |---|---|---|---|
+   | h = 1 | 7 | 8 | 12 |
+   | h = 2 | 9 | 11 | not computed here |
+
+   - **Two independent certifications.** ChatGPT's later exhaustive C++ search (215,462,896 final families,
+     bitsets, no solver) rules out 6, 8, 7 and 10 states respectively. I re-verified its four explicit witnesses
+     for initial coverage and every outgoing transition.
+   - Path swaps are cheaper than cycle swaps: fewer moves means fewer reachable images.
+   - **Unobserved swaps at critical memory (ChatGPT; audited: correct).** Take N = k + 1 labels, identity and
+     adjacent swaps not observed, h updates and a phase clock. Zero error is possible iff
+
+       cycle: N(n − L) + 2N·h ≤ n;   path: N(n − L) + 2(N − 1)·h ≤ n.
+
+     - *Why.* The possible positions after h unobserved moves are exactly the graph h-neighbourhood of each label's
+       block B_m. With N = k + 1 the complements must be disjoint.
+     - *Cost per complement.* Eroding a complement by h leaves at least n − L positions, so it costs at least 2h per
+       complement on a cycle. On a path the cost is 2h, except h for at most two complements that touch the ends.
+     - *Sufficiency.* Contiguous intervals attain the bound.
+     - *Checked:* the proof line by line, and my brute force over 288 cases (n ≤ 8, k ≤ 2, h ≤ 2, both graphs)
+       with no mismatch.
+   - **Any graph: a transversal law (ChatGPT; audited: correct).** Unobserved edge swaps and identity on a graph H run
+     for h updates. With d = n − L, the least memory is the least N for which some d-sets D₁…D_N satisfy
+     **τ({H_h(D₁), …, H_h(D_N)}) > k**, where τ is the hitting-set number.
+     - *Why.* The reachable positions of a query S are exactly H_h(S). The label with annotation V ∖ D serves S iff
+       S ∩ H_h(D) = ∅. A k-set hitting every expanded set is a query nobody serves.
+     - *For directed or non-invertible moves,* use the set of positions that can reach D.
+     - *My check:* the transversal law against literal swap simulation plus exact cover agrees in 1,260 cases on 60
+       random graphs (n ≤ 6, k ≤ 2, h ≤ 2), with no mismatch.
+     - *Other checks:* the Petersen diameter fact. The hypercube formula, exhaustively at m = 4 and at m = 5 with
+       d = 1, and by Harper balls at m = 5, 6.
+   - **Critical memory is a packing problem (checked).** At N = k + 1 the condition is τ = N, which holds iff the
+     expanded sets are disjoint, that is, **pairwise distance between the D_i > 2h**. This recovers the path and cycle
+     formulas above.
+   - **Volume is not enough; expansion caps the horizon (checked).**
+     - N·min_{|D|=d}|H_h(D)| ≤ n is necessary but not sufficient.
+     - *Counterexample:* the Petersen graph, with N = 2, d = 1, h = 1. Balls have 4 vertices and 8 ≤ 10, but the
+       diameter is 2, so any two balls meet.
+     - For N = 2 the exact condition is I_{2h}(d) ≤ n − d.
+     - With vertex expansion (1 + ε) on sets of size at most n/2, (1 + ε)^h·d ≤ n/N. So expanders allow only an O(1)
+       horizon at fixed d/n.
+     - At d = 1, h = 1 the question is the 2-packing problem, which is NP-complete (classical).
+   - **Hypercube horizon (checked; Harper's theorem is classical).** Take N = 2, k = 1 and d the volume of a Hamming
+     ball of radius r. Then h_max = ⌊(m − 2r − 1)/2⌋, attained by opposite balls. For d/n → 1 − α this gives
+     h_max ~ (Φ⁻¹(α)/2)·√(log₂ n), with coefficient 0.337245 at α = 0.75.
+     - **So the same memory and precision allow a Θ(n) horizon on paths and cycles, Θ(√log n) on hypercubes and O(1) on
+       expanders. How long a memory survives unobserved local change is set by the isoperimetry of the change
+       graph.**
+   - **Locality does not move the interior threshold (ChatGPT; checked).** If L/n → α > α*(N, k) (`LAW.md` §6.6,
+     the quorum-load threshold) and h = o(n), then N labels still suffice under unobserved local swaps.
+     - Lay out each membership pattern as one contiguous interval. Neighbourhoods then add at most 2h·2^N = o(n)
+       positions.
+     - At the critical boundary N(n − L) = n, one observed swap across the partition already forces more memory when
+       n − L ≥ 2. The singleton-complement case is the exception.
+     - So **local change is free in the interior and costly on the boundary**.
+   - ChatGPT's saturation theorem (checked) says that a phase clock gives the infinite-horizon value
+     min_u C(n, u) once h ≥ (L − k)·D, where D is the swap diameter of the layers. For a path, D = u(n − u), which is
+     h ≥ 24 here. This is sufficient, not shown to be sharp.
+4. **Others' distinctions.** A memory may need to keep what *other* parties must later distinguish or correct (a
+   setter's right to revoke, a view complement). The intelligence itself may never need to make those distinctions,
+   and the self-centred hypothesis misses them.
+5. **Soundness without usefulness is free.** If retaining the ability to *abstain* counts, one state suffices
+   (U = everything). Every non-trivial cost above comes from the requirement to stay useful (|U| ≤ L). The hypothesis
+   needs a precision term.
+
+**Corrected statement (exact, for this model class).** For observed union-preserving updates M between evidence points
+h steps apart, required precision L, and the initial possibilities 𝒮₀, the information that must be retained is
+exactly the minimum phased covering of Theorem C1. Its size is min–max over phases, with a phase clock, or the sum over
+distinct states, without. It depends on four things:
+- **(a)** the required distinctions (𝒮₀ and L);
+- **(b)** the horizon h;
+- **(c)** the transformation structure M, through its reachable sets within h steps;
+- **(d)** what is known about timing and what is observed about change.
+
+The hypothesis as stated captures (a) and (b).
+
+**Open:**
+- bounded rather than full recovery channels;
+- stochastic rather than worst-case updates, where the right quantity is presumably a rate, not a state count;
+- adaptive refresh schedules;
+- whether a single memory–recovery–distortion frontier exists beyond the phased-covering characterization.
 
 ## 7. A rule for discarding information
 

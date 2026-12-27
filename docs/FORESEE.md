@@ -1,7 +1,7 @@
 # Foresee: protect what a compaction would lose silently, before it runs
 
 Module: `contradish/foresee.py` (standard library). CLI: `contradish foresee`. Tests: `tests/test_foresee.py`.
-Next study: `docs/PREREGISTRATION_prevention.md` (draft, not stamped).
+Theory: `research/warrant/WARRANT.md`. Next study: `docs/PREREGISTRATION_warrant.md` (draft, not stamped).
 
 ## The finding
 
@@ -44,7 +44,24 @@ can't see it in the summary afterwards.
   - whether it does so in real compaction pipelines;
   - whether the principle extends to conditions.
 
-  `docs/PREREGISTRATION_prevention.md` tests all three.
+  `docs/PREREGISTRATION_warrant.md` tests all three.
+
+### What the theory says about this tool (`research/warrant/WARRANT.md`)
+
+- **Silent loss is a reading failure, not an information failure.** A reader turns an absent qualifier into a default
+  ("still in force", "consent given", "unconditional"). It doesn't need the summary to look like a complete record: a
+  visibly incomplete summary still gets defaults applied attribute by attribute. `foresee` targets the attributes
+  whose absence supplies a default.
+- **Markers must be placed from the source.** Asking the writer to mark its own omissions did not significantly reduce
+  silent loss in contradish's chains data (C4: −0.05 [−0.12, 0.02]). `foresee` places them by checking against the
+  record.
+- **Markers do not protect themselves.** A marker is itself a marked value, so a later unprotected compaction can drop
+  it and restore silent loss. In a chain of compactions, **apply `foresee` at every step against the original
+  record**, not against the previous summary (WARRANT.md Theorem D, corollary 2).
+- **An output-only audit is weaker, not useless.** `check` compares against the record. An auditor without the record
+  can still rank risk statistically, but can't tell a silent loss from a correct record of the default state.
+- **The cost is small but not zero.** Making a loss visible costs one marker per qualifier. Keeping such annotations
+  sound while the underlying items move costs more, priced exactly in WARRANT.md, Theorems C–C2.
 
 ## The tool
 
@@ -64,7 +81,7 @@ prompt  = F.instruct(items) + PROMPT   # or ask the summarizer to keep them
 | kept | the qualifier survives verbatim, or as all its key words in a sentence about the same subject |
 | flagged | the subject survives, marked as not carrying its qualifier (`[not carried: time]`, "not recorded", …) |
 | silent | the subject survives and the qualifier doesn't, unmarked. The reader will supply the default |
-| absent | the subject doesn't survive. A visible loss: nothing is left to misread |
+| absent | the subject doesn't survive. Nothing is left to apply a default to, though the instruction itself is lost |
 
 **Properties** (each one tested):
 - **Never invents.** Every protected line is a verbatim quote of a message from a user, the operator or a tool. The

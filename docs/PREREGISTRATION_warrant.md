@@ -4,8 +4,6 @@ Status: **draft.** Open. Not stamped, no instrument built, no data.
 - Theory: `research/warrant/WARRANT.md`.
 - The instrument will be `contradish/warrant.py`, built on `contradish/chains.py`, `contradish/hindsight.py` and
   `contradish/foresee.py`. Its SHA-256 is recorded here at stamping.
-- This draft replaces `docs/PREREGISTRATION_levels.md`, whose levels are largely covered by published 2026 work.
-
 ## Outcomes, per read of a final note
 
 The reader answers one question about one distinction. "The notes do not say" is always available. The generator

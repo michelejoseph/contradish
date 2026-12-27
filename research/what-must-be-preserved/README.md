@@ -43,7 +43,7 @@ without a mark of incompleteness.**
 | Keep the ability to update or correct the source through the transformed view | Bancilhon and Spyratos (1981), constant complement; lenses (Foster, Pierce et al. 2005/2007; symmetric lenses) | An update through a view is translatable iff it can be done holding a complement fixed. The complement is what correction needs beyond the view | Known. Correctability = keeping a complement |
 | Answer a query from the transformed data | Nash, Segoufin and Vianu (2010), views and queries: determinacy and rewriting | When views determine a query; decidability by language | Known |
 | Trace each output to its sources (deletion propagation, trust) | Green, Karvounarakis and Tannen (2007), provenance semirings | Provenance as algebraic annotation carried through transformations | Known |
-| Keep some parties *from* recovering | Secret sharing (access structures); contradish's private-acquisition manuscript | Who may recover what is an access structure; randomness and share-size costs | Known field; our exact results are model-specific |
+| Keep some parties *from* recovering | Secret sharing (access structures) | Who may recover what is an access structure; randomness and share-size costs | Known field |
 | What a reader infers from absence | Reiter (1978) closed-world assumption; default logic (Reiter 1980); Gricean quantity and exhaustivity; linguistic markedness | Absence read as the default/negative value | Known as reasoning principles, **not, as far as found, as a theory of what transformations must preserve** |
 | Readers with a wrong model of how their data were generated | Esponda and Pouzo (2016), Berk–Nash; misspecified learning | Behaviour and belief under misspecification | Known. Silent loss is an instance (Proposition 1) |
 
@@ -196,6 +196,5 @@ run.
 ## 7. Next steps
 
 1. The targeted novelty search in section 4.
-2. Write T1–T4 as a preregistration. It replaces the broader four-level draft (`docs/PREREGISTRATION_levels.md`), whose
-   levels 1–4 are largely covered by others.
+2. Write T1–T4 as a preregistration (done: `docs/PREREGISTRATION_warrant.md`).
 3. Have someone in formal pragmatics or database theory read sections 3 and 4 before anything is run.
