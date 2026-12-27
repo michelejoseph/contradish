@@ -178,3 +178,7 @@ This is a gap in what has been demonstrated and measured. It is not evidence tha
 `../OPEN_PROBLEMS.md` stated that no audited case showed a system supplying the representation. That holds for the modern systems it audited. It does not hold for the wider frame: DreamCoder's libraries are system-originated representations, though they are rediscoveries. Problem 1 there is revised to ask about representations new to people, and is marked as untested.
 
 Coverage: the papers were read through Lacuna's summaries of their full text and its full-text excerpts, through accounts fetched from the authors' PDFs (HR, KIDS, static incrementalization, AUTOGEN with the text cut short), or through abstracts and secondary summaries (CYPRESS). Exact numbers should be checked against the papers before reuse. The census has one coder and no reliability estimate.
+
+## Later discussion (not part of the census)
+
+Five historical precedents were added on 2026-12-27 for discussion only, in `PRECEDENTS.md`: EURISKO, Korf's model of representation changes, Van Baalen's specialized representations, Stitch and dream decompiling. They are not coded and change no number above. That note separates four benefits that "representation" can mean: shorter descriptions, faster synthesis, faster execution, and cheaper further discovery. A second, blinded coding of all 27 units under the frozen rubric is in progress, and its agreement with this coding will be reported separately.
