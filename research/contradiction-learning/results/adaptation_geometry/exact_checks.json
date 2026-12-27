@@ -1,0 +1,50 @@
+[
+ {
+  "k": 1,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 1,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ },
+ {
+  "k": 2,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 2,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ },
+ {
+  "k": 3,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 3,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ },
+ {
+  "k": 4,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 4,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ },
+ {
+  "k": 5,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 5,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ },
+ {
+  "k": 6,
+  "bijection": true,
+  "current_task_same": true,
+  "target_degree": 6,
+  "target_ok": true,
+  "max_corr_lower_order": 0.0
+ }
+]

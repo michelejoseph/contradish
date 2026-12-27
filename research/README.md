@@ -45,6 +45,7 @@ The package (`pip install contradish`) is built on these results:
 | [`kv-attention/`](kv-attention/) | Can another operation beat attention's memory limits? | Assessment of four papers. Verdict: abandon the candidate. The binding limits are information-theoretic |
 | [`missing-operation/`](missing-operation/) | Does AI lack a fundamental computational operation? | Assessment. Each limitation asked about is already covered by an established theorem |
 | [`problem-selection/`](problem-selection/) | Five recorded open problems, and whether there is an angle on each | Assessment |
+| [`contradiction-learning/`](contradiction-learning/) | Does turning contradictions into new features make never-seen mechanisms cheaper to learn? | **Negative**, preregistered (H1 fails in both families) and independently replicated on new seeds. Reuse of verified features helps; the contradiction trigger adds nothing measurable. One exploratory finding (recovering tangled mechanisms) awaits its own confirmatory study |
 
 ### Closure caching
 

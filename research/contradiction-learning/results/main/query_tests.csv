@@ -1,0 +1,17 @@
+condition,family,set,comparator,median_mech,median_comp,ratio,ci_lo,ci_hi
+query,A,R,success,160.0,160.0,1.0,1.0,1.0
+query,A,R,none,160.0,451.5,0.354,0.276,0.362
+query,A,H,success,309.5,308.0,1.005,0.986,1.023
+query,A,H,none,309.5,450.5,0.687,0.533,0.711
+query,B,R,success,556.0,556.0,1.0,1.0,1.0
+query,B,R,none,556.0,2530.0,0.22,0.177,0.236
+query,B,H,success,1571.0,1553.5,1.011,0.659,1.039
+query,B,H,none,1571.0,3380.5,0.465,0.439,0.622
+entangled,A,R,success,160.0,309.5,0.517,0.496,0.529
+entangled,A,R,none,160.0,552.5,0.29,0.268,0.354
+entangled,A,H,success,310.5,312.0,0.995,0.7,1.015
+entangled,A,H,none,310.5,531.0,0.585,0.525,0.691
+entangled,B,R,success,556.0,2491.5,0.223,0.2,0.346
+entangled,B,R,none,556.0,3223.0,0.173,0.158,0.219
+entangled,B,H,success,1592.0,2537.0,0.628,0.464,1.029
+entangled,B,H,none,1592.0,2589.5,0.615,0.468,0.649
