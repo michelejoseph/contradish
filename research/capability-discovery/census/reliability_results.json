@@ -1,0 +1,1140 @@
+{
+ "n_units": 27,
+ "fields": {
+  "level": {
+   "agreement": 0.704,
+   "kappa": 0.491,
+   "coder1": {
+    "L2": 15,
+    "L1": 8,
+    "L3": 4
+   },
+   "coder2": {
+    "L2": 15,
+    "L1": 8,
+    "L3": 4
+   }
+  },
+  "borderline": {
+   "agreement": 0.63,
+   "kappa": 0.043,
+   "coder1": {
+    "False": 21,
+    "True": 6
+   },
+   "coder2": {
+    "True": 8,
+    "False": 19
+   }
+  },
+  "objective": {
+   "agreement": 0.778,
+   "kappa": 0.239,
+   "coder1": {
+    "H": 21,
+    "U": 4,
+    "J": 2
+   },
+   "coder2": {
+    "H": 24,
+    "U": 3
+   }
+  },
+  "representation": {
+   "agreement": 0.481,
+   "kappa": 0.119,
+   "coder1": {
+    "H": 14,
+    "U": 8,
+    "S": 3,
+    "J": 2
+   },
+   "coder2": {
+    "H": 20,
+    "J": 6,
+    "U": 1
+   }
+  },
+  "transformation": {
+   "agreement": 0.37,
+   "kappa": 0.229,
+   "coder1": {
+    "H": 15,
+    "U": 10,
+    "S": 1,
+    "J": 1
+   },
+   "coder2": {
+    "H": 7,
+    "J": 6,
+    "S": 13,
+    "U": 1
+   }
+  },
+  "generalization": {
+   "agreement": 0.37,
+   "kappa": 0.205,
+   "coder1": {
+    "H": 9,
+    "U": 10,
+    "S": 4,
+    "J": 4
+   },
+   "coder2": {
+    "S": 7,
+    "U": 4,
+    "J": 12,
+    "H": 4
+   }
+  },
+  "verification": {
+   "agreement": 0.593,
+   "kappa": 0.402,
+   "coder1": {
+    "U": 8,
+    "J": 7,
+    "S": 10,
+    "H": 2
+   },
+   "coder2": {
+    "S": 16,
+    "J": 10,
+    "H": 1
+   }
+  },
+  "reuse": {
+   "agreement": 0.704,
+   "kappa": 0.323,
+   "coder1": {
+    "U": 21,
+    "measured": 4,
+    "claimed": 2
+   },
+   "coder2": {
+    "U": 18,
+    "claimed": 2,
+    "measured": 7
+   }
+  },
+  "rounds": {
+   "agreement": 0.704,
+   "kappa": 0.392,
+   "coder1": {
+    "U": 21,
+    "single transfer measured": 2,
+    "multi-round measured": 1,
+    "claimed": 3
+   },
+   "coder2": {
+    "U": 17,
+    "claimed": 2,
+    "multi-round measured": 3,
+    "single transfer measured": 4,
+    "none": 1
+   }
+  },
+  "cost_discovery": {
+   "agreement": 0.889,
+   "kappa": 0.777,
+   "coder1": {
+    "not reported": 15,
+    "partial": 12
+   },
+   "coder2": {
+    "not reported": 14,
+    "partial": 13
+   }
+  },
+  "cost_verification": {
+   "agreement": 0.852,
+   "kappa": 0.571,
+   "coder1": {
+    "not reported": 21,
+    "partial": 6
+   },
+   "coder2": {
+    "not reported": 21,
+    "partial": 6
+   }
+  },
+  "cost_storage": {
+   "agreement": 0.926,
+   "kappa": 0.0,
+   "coder1": {
+    "not reported": 27
+   },
+   "coder2": {
+    "not reported": 25,
+    "reported": 2
+   }
+  },
+  "cost_execution": {
+   "agreement": 0.704,
+   "kappa": 0.339,
+   "coder1": {
+    "not reported": 20,
+    "reported": 7
+   },
+   "coder2": {
+    "reported": 6,
+    "not reported": 18,
+    "partial": 3
+   }
+  },
+  "net_reported": {
+   "agreement": 0.556,
+   "kappa": 0.0,
+   "coder1": {
+    "U": 12,
+    "no": 15
+   },
+   "coder2": {
+    "no": 27
+   }
+  }
+ },
+ "disagreements": {
+  "level": [
+   [
+    "AE-5",
+    "L2",
+    "L1"
+   ],
+   [
+    "AE-6",
+    "L2",
+    "L1"
+   ],
+   [
+    "BB-1",
+    "L2",
+    "L1"
+   ],
+   [
+    "DGM-1",
+    "L2",
+    "L3"
+   ],
+   [
+    "FS-1",
+    "L1",
+    "L2"
+   ],
+   [
+    "GK-1",
+    "L3",
+    "L2"
+   ],
+   [
+    "SRD-1",
+    "L1",
+    "L2"
+   ],
+   [
+    "SRD-2",
+    "L1",
+    "L2"
+   ]
+  ],
+  "borderline": [
+   [
+    "AE-1",
+    false,
+    true
+   ],
+   [
+    "AT-1",
+    false,
+    true
+   ],
+   [
+    "AUTOGEN-1",
+    true,
+    false
+   ],
+   [
+    "BB-1",
+    true,
+    false
+   ],
+   [
+    "DGM-1",
+    false,
+    true
+   ],
+   [
+    "FS-1",
+    false,
+    true
+   ],
+   [
+    "KIDS-1",
+    true,
+    false
+   ],
+   [
+    "SI-1",
+    true,
+    false
+   ],
+   [
+    "SRD-1",
+    false,
+    true
+   ],
+   [
+    "SRD-2",
+    false,
+    true
+   ]
+  ],
+  "objective": [
+   [
+    "AE-5",
+    "U",
+    "H"
+   ],
+   [
+    "AE-6",
+    "U",
+    "H"
+   ],
+   [
+    "FAR-1",
+    "J",
+    "H"
+   ],
+   [
+    "GK-1",
+    "H",
+    "U"
+   ],
+   [
+    "GK-2",
+    "J",
+    "U"
+   ],
+   [
+    "SRD-1",
+    "U",
+    "H"
+   ]
+  ],
+  "representation": [
+   [
+    "AE-2",
+    "U",
+    "H"
+   ],
+   [
+    "AE-4",
+    "U",
+    "H"
+   ],
+   [
+    "AE-5",
+    "U",
+    "H"
+   ],
+   [
+    "AE-6",
+    "U",
+    "H"
+   ],
+   [
+    "AGE-1",
+    "U",
+    "H"
+   ],
+   [
+    "AGE-2",
+    "S",
+    "H"
+   ],
+   [
+    "DC-1",
+    "S",
+    "J"
+   ],
+   [
+    "DC-2",
+    "S",
+    "J"
+   ],
+   [
+    "FS-1",
+    "H",
+    "J"
+   ],
+   [
+    "GK-1",
+    "U",
+    "J"
+   ],
+   [
+    "GK-2",
+    "H",
+    "J"
+   ],
+   [
+    "KIDS-1",
+    "J",
+    "H"
+   ],
+   [
+    "SI-1",
+    "J",
+    "H"
+   ],
+   [
+    "SRD-1",
+    "U",
+    "J"
+   ]
+  ],
+  "transformation": [
+   [
+    "AE-2",
+    "U",
+    "J"
+   ],
+   [
+    "AE-3",
+    "H",
+    "S"
+   ],
+   [
+    "AE-4",
+    "U",
+    "S"
+   ],
+   [
+    "AE-5",
+    "U",
+    "S"
+   ],
+   [
+    "AE-6",
+    "U",
+    "S"
+   ],
+   [
+    "AGE-1",
+    "U",
+    "J"
+   ],
+   [
+    "AGE-2",
+    "U",
+    "J"
+   ],
+   [
+    "AT-2",
+    "H",
+    "S"
+   ],
+   [
+    "BB-1",
+    "H",
+    "S"
+   ],
+   [
+    "FAR-1",
+    "U",
+    "S"
+   ],
+   [
+    "FS-1",
+    "H",
+    "S"
+   ],
+   [
+    "FS-2",
+    "H",
+    "S"
+   ],
+   [
+    "GK-1",
+    "U",
+    "J"
+   ],
+   [
+    "HR-1",
+    "H",
+    "S"
+   ],
+   [
+    "HR-2",
+    "H",
+    "S"
+   ],
+   [
+    "KIDS-1",
+    "H",
+    "J"
+   ],
+   [
+    "SRD-1",
+    "U",
+    "S"
+   ]
+  ],
+  "generalization": [
+   [
+    "AE-1",
+    "H",
+    "S"
+   ],
+   [
+    "AE-3",
+    "H",
+    "J"
+   ],
+   [
+    "AE-4",
+    "U",
+    "J"
+   ],
+   [
+    "AGE-1",
+    "H",
+    "J"
+   ],
+   [
+    "AGE-2",
+    "S",
+    "J"
+   ],
+   [
+    "AT-1",
+    "H",
+    "S"
+   ],
+   [
+    "AT-2",
+    "H",
+    "J"
+   ],
+   [
+    "CYPRESS-1",
+    "J",
+    "S"
+   ],
+   [
+    "DC-1",
+    "H",
+    "J"
+   ],
+   [
+    "DGM-1",
+    "H",
+    "J"
+   ],
+   [
+    "FS-1",
+    "J",
+    "H"
+   ],
+   [
+    "FS-2",
+    "U",
+    "J"
+   ],
+   [
+    "GK-1",
+    "U",
+    "J"
+   ],
+   [
+    "HR-1",
+    "U",
+    "J"
+   ],
+   [
+    "KIDS-1",
+    "J",
+    "S"
+   ],
+   [
+    "SI-1",
+    "U",
+    "H"
+   ],
+   [
+    "SRD-1",
+    "U",
+    "J"
+   ]
+  ],
+  "verification": [
+   [
+    "AE-1",
+    "U",
+    "S"
+   ],
+   [
+    "AE-2",
+    "U",
+    "S"
+   ],
+   [
+    "AE-4",
+    "U",
+    "S"
+   ],
+   [
+    "AE-5",
+    "U",
+    "J"
+   ],
+   [
+    "AE-6",
+    "U",
+    "J"
+   ],
+   [
+    "AT-1",
+    "U",
+    "S"
+   ],
+   [
+    "AT-2",
+    "H",
+    "S"
+   ],
+   [
+    "BB-1",
+    "S",
+    "J"
+   ],
+   [
+    "DC-1",
+    "J",
+    "S"
+   ],
+   [
+    "SI-1",
+    "U",
+    "J"
+   ],
+   [
+    "SRD-2",
+    "U",
+    "S"
+   ]
+  ],
+  "reuse": [
+   [
+    "AE-2",
+    "U",
+    "claimed"
+   ],
+   [
+    "AGE-1",
+    "U",
+    "measured"
+   ],
+   [
+    "AT-1",
+    "U",
+    "measured"
+   ],
+   [
+    "DC-2",
+    "measured",
+    "claimed"
+   ],
+   [
+    "DGM-1",
+    "claimed",
+    "measured"
+   ],
+   [
+    "FS-1",
+    "U",
+    "measured"
+   ],
+   [
+    "HR-1",
+    "measured",
+    "U"
+   ],
+   [
+    "HR-2",
+    "claimed",
+    "measured"
+   ]
+  ],
+  "rounds": [
+   [
+    "AE-2",
+    "U",
+    "claimed"
+   ],
+   [
+    "AGE-1",
+    "U",
+    "multi-round measured"
+   ],
+   [
+    "AT-1",
+    "U",
+    "single transfer measured"
+   ],
+   [
+    "DGM-1",
+    "claimed",
+    "multi-round measured"
+   ],
+   [
+    "FS-1",
+    "U",
+    "single transfer measured"
+   ],
+   [
+    "HR-1",
+    "single transfer measured",
+    "U"
+   ],
+   [
+    "HR-2",
+    "claimed",
+    "single transfer measured"
+   ],
+   [
+    "SRD-2",
+    "U",
+    "none"
+   ]
+  ],
+  "cost_discovery": [
+   [
+    "FS-1",
+    "not reported",
+    "partial"
+   ],
+   [
+    "FS-2",
+    "not reported",
+    "partial"
+   ],
+   [
+    "HR-1",
+    "partial",
+    "not reported"
+   ]
+  ],
+  "cost_verification": [
+   [
+    "AGE-2",
+    "partial",
+    "not reported"
+   ],
+   [
+    "FS-1",
+    "not reported",
+    "partial"
+   ],
+   [
+    "FS-2",
+    "not reported",
+    "partial"
+   ],
+   [
+    "HR-1",
+    "partial",
+    "not reported"
+   ]
+  ],
+  "cost_storage": [
+   [
+    "DC-1",
+    "not reported",
+    "reported"
+   ],
+   [
+    "SRD-1",
+    "not reported",
+    "reported"
+   ]
+  ],
+  "cost_execution": [
+   [
+    "AE-1",
+    "not reported",
+    "reported"
+   ],
+   [
+    "AE-3",
+    "reported",
+    "not reported"
+   ],
+   [
+    "AE-6",
+    "not reported",
+    "reported"
+   ],
+   [
+    "AT-1",
+    "not reported",
+    "reported"
+   ],
+   [
+    "DC-1",
+    "reported",
+    "not reported"
+   ],
+   [
+    "DGM-1",
+    "not reported",
+    "partial"
+   ],
+   [
+    "KIDS-1",
+    "reported",
+    "partial"
+   ],
+   [
+    "SI-1",
+    "reported",
+    "partial"
+   ]
+  ],
+  "net_reported": [
+   [
+    "AE-1",
+    "U",
+    "no"
+   ],
+   [
+    "AE-2",
+    "U",
+    "no"
+   ],
+   [
+    "AE-5",
+    "U",
+    "no"
+   ],
+   [
+    "AE-6",
+    "U",
+    "no"
+   ],
+   [
+    "AT-1",
+    "U",
+    "no"
+   ],
+   [
+    "BB-1",
+    "U",
+    "no"
+   ],
+   [
+    "CYPRESS-1",
+    "U",
+    "no"
+   ],
+   [
+    "FS-1",
+    "U",
+    "no"
+   ],
+   [
+    "FS-2",
+    "U",
+    "no"
+   ],
+   [
+    "GK-1",
+    "U",
+    "no"
+   ],
+   [
+    "GK-2",
+    "U",
+    "no"
+   ],
+   [
+    "SRD-2",
+    "U",
+    "no"
+   ]
+  ]
+ },
+ "coder2_q1_q2": [
+  {
+   "levels": "as coded",
+   "attribution": "primary",
+   "L3_L4": 4,
+   "rep_S": 0,
+   "wilson": [
+    0.0,
+    0.49
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->S",
+   "L3_L4": 4,
+   "rep_S": 0,
+   "wilson": [
+    0.0,
+    0.49
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->H",
+   "L3_L4": 4,
+   "rep_S": 0,
+   "wilson": [
+    0.0,
+    0.49
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->S",
+   "L3_L4": 4,
+   "rep_S": 2,
+   "wilson": [
+    0.15,
+    0.85
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2"
+   ],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->H",
+   "L3_L4": 4,
+   "rep_S": 0,
+   "wilson": [
+    0.0,
+    0.49
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "DGM-1"
+   ]
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "primary",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "primary",
+   "L3_L4": 10,
+   "rep_S": 0,
+   "wilson": [
+    -0.0,
+    0.278
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1",
+    "FS-1"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->S",
+   "L3_L4": 10,
+   "rep_S": 1,
+   "wilson": [
+    0.018,
+    0.404
+   ],
+   "q1_ids": [
+    "SRD-2"
+   ],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1",
+    "FS-1"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->H",
+   "L3_L4": 10,
+   "rep_S": 0,
+   "wilson": [
+    -0.0,
+    0.278
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1",
+    "FS-1"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->S",
+   "L3_L4": 10,
+   "rep_S": 5,
+   "wilson": [
+    0.237,
+    0.763
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "FS-1",
+    "GK-1",
+    "SRD-1"
+   ],
+   "q2_ids": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1",
+    "FS-1"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->H",
+   "L3_L4": 10,
+   "rep_S": 0,
+   "wilson": [
+    -0.0,
+    0.278
+   ],
+   "q1_ids": [],
+   "q2_ids": [
+    "DGM-1",
+    "FS-1"
+   ]
+  }
+ ],
+ "coder2_primary": {
+  "Q1": {
+   "L3_L4": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ],
+   "n1": [],
+   "verdict": "stands"
+  },
+  "Q2": {
+   "n2": [
+    "AGE-2",
+    "DC-1",
+    "DGM-1"
+   ],
+   "verdict": "rejected"
+  },
+  "Q3": {
+   "strict": {
+    "multi": [
+     "AGE-1",
+     "DC-1",
+     "DGM-1"
+    ],
+    "n3": [],
+    "verdict": "indeterminate (accounting)"
+   },
+   "partial counts": {
+    "multi": [
+     "AGE-1",
+     "DC-1",
+     "DGM-1"
+    ],
+    "n3": [],
+    "verdict": "indeterminate (accounting)"
+   }
+  }
+ }
+}

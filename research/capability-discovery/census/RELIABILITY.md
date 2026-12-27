@@ -1,0 +1,70 @@
+# Second, blinded coding of the census: agreement and what it does to the verdicts
+
+Date: 2026-12-27. Public. Neither coding has been changed; both are published (`census.json` with `census_addendum1.json` for coder 1, `coder2.json` for coder 2). Re-derive every number with `python3 reliability.py`; output is in `reliability_results.txt` and `reliability_results.json`.
+
+## How the second coding was done
+
+`PROTOCOL.md` invited an independent second coding. Coder 2 was a separate agent session given only the frozen protocol, its deviations, addendum 1 and a list of the 27 units (identifier, source and description, with no codes). It was told not to read anything in this repository or search for the census, and reports that it did not. It read the original sources itself, at the depth recorded per unit in `coder2.json`, and coded every field with an evidence locator.
+
+Two limits matter for reading the agreement:
+
+- **Blinding was by instruction only.** No technical barrier stopped the agent from reading coder 1's files. Its report says it read none, and I have no evidence otherwise, but this cannot be checked.
+- **Both coders are Claude.** Agreement between two instances of one model is not the independence that a human second coder would give. Shared biases would inflate agreement. The disagreements below are therefore if anything an underestimate of how much the coding depends on the coder.
+
+The protocol fixed no procedure for resolving disagreements, so none is applied here. Both codings stand side by side.
+
+## Agreement per field
+
+Percent agreement and Cohen's kappa over 27 units.
+
+| Field | Agreement | Kappa |
+|---|---|---|
+| level | 0.704 | 0.491 |
+| borderline | 0.630 | 0.043 |
+| objective | 0.778 | 0.239 |
+| representation | 0.481 | 0.119 |
+| transformation | 0.370 | 0.229 |
+| generalization | 0.370 | 0.205 |
+| verification | 0.593 | 0.402 |
+| reuse | 0.704 | 0.323 |
+| rounds | 0.704 | 0.392 |
+| cost_discovery | 0.889 | 0.777 |
+| cost_verification | 0.852 | 0.571 |
+| cost_storage | 0.926 | 0.000 |
+| cost_execution | 0.704 | 0.339 |
+| net_reported | 0.556 | 0.000 |
+
+Kappa is 0 for storage cost and net_reported because coder 1 used a single value for every unit, so chance agreement is the whole of it.
+
+Reliability is **poor for the provenance components** that the decision rules depend on: representation (kappa 0.12), transformation (0.23) and generalization (0.21). It is moderate for level (0.49) and verification (0.40), and good only for discovery cost (0.78).
+
+## Where the coders differ systematically
+
+- **Transformation.** Coder 1 coded H or U where people wrote the method and the system ran it; coder 2 coded S (13 units against 1). This is the rubric ambiguity coder 2 flagged itself: does "the system applied it" make the transformation the system's?
+- **Representation for library learners.** Coder 1 coded DreamCoder's libraries (DC-1, DC-2) S; coder 2 coded them J, because people supplied the initial primitives and the system built the abstractions. Coder 1 coded AGE-2 S; coder 2 coded it H.
+- **Unknown versus inferred.** Coder 1 used U far more for representation (8 against 1), transformation (10 against 1) and verification (8 against 0). Coder 2 more often assigned a component from what the paper's design implies. The protocol forbids inferring H from missing documentation; coder 2's H codes mostly cite explicit statements, but the line between "implied by the design" and "documented" was drawn differently.
+- **net_reported.** Coder 1 used U where a paper does not address net cost; coder 2 used "no". Both are defensible readings of the addendum.
+- **Level.** Eight units differ, including GK-1 (L3 for coder 1, L2 for coder 2) and DGM-1 (L2 for coder 1, L3 for coder 2). The total at each level happens to be the same (8 L1, 15 L2, 4 L3).
+
+## The frozen rules on coder 2's codes
+
+| Question | Coder 1 (primary) | Coder 2 (primary) | Same verdict? |
+|---|---|---|---|
+| Q1: an L3/L4 unit with representation S | 3 of 4 (DC-1, DC-2, AGE-2): **rejected** | 0 of 4: **stands** | **No** |
+| Q2: an L3/L4 unit with representation or transformation S/J and measured reuse | 3 (DC-1, DC-2, AGE-2): **rejected** | 3 (AGE-2, DC-1, DGM-1): **rejected** | Yes, with different units |
+| Q3: net recursive reduction with all costs accounted | multi-round: DC-1; **indeterminate (accounting)** | multi-round: AGE-1, DC-1, DGM-1; **indeterminate (accounting)** | Yes |
+
+Sensitivity on coder 2's codes:
+
+- **Q1** is rejected only if joint attribution is counted as the system's (J→S: DC-1 and DC-2), or if borderline L2 units are promoted to L3 together with U→S (SRD-2) or J→S (five units). Under the primary reading, U→S, U→H and J→H it stands.
+- **Q2** is rejected under every attribution scenario (one unit, DGM-1, under J→H). It is not rejected anywhere once L3 is demoted to L2, as with coder 1.
+- **Q3** stays indeterminate. No unit reports all four costs, and coder 2 codes net cost "no" for every unit.
+
+## What this means
+
+1. **The Q1 rejection is not reproducible across coders.** It rests on whether DreamCoder's learned libraries are the system's representation (S) or a joint human–system one (J). Coder 1 read the libraries as the system's; coder 2 read them as built on human primitives and so joint. The protocol's own definitions allow both. The census report stated the Q1 rejection rests on one source; it also rests on one coder's reading of that source.
+2. **The Q2 rejection reproduces**, under both coders and every attribution scenario, but by partly different units. It still disappears if L3 is demoted, as `CENSUS.md` already says.
+3. **The Q3 verdict reproduces.** Both coders find multi-round evidence without full cost accounting. Coder 2 adds AGE-1 and DGM-1 as multi-round measured, which widens the evidence that systems do measure improvement across rounds, but not net of costs.
+4. **The provenance rubric is not reliable enough** to settle claims about whether a system or a person supplied a representation. A future census on this question would need worked examples for the cases that split these coders (library learners, human-written methods executed by the system, held-out tests designed by people) and a human second coder.
+
+The census verdicts as published are not changed by this note. The record of Q1 should now be read as: **rejected under coder 1, not rejected under coder 2; the rejection depends on attributing joint human–system representations to the system.**

@@ -166,7 +166,7 @@ This is a gap in what has been demonstrated and measured. It is not evidence tha
 
 ### Limitations
 
-- **One coder, no reliability estimate.** The census was coded by one coder, Claude, so inter-coder reliability is not estimated. Every cell carries its evidence so that others can recode it.
+- **One coder, no reliability estimate.** The census was coded by one coder, Claude, so inter-coder reliability is not estimated. Every cell carries its evidence so that others can recode it. *(Update 2026-12-27: a blinded second coding now exists, also by Claude; see `RELIABILITY.md`.)*
 - **Not blind on the modern sources.** The coder had argued in `../OPEN_PROBLEMS.md` that their representations were supplied by people.
 - **Uneven reading depth.** It ranges from full text, read through fetched summaries, to a section heading only (AE-5).
 - **Interpretations after the freeze.** Two coding interpretations and a descriptive novelty field were added after the freeze, before coding began (`DEVIATIONS.md`).
@@ -181,4 +181,4 @@ Coverage: the papers were read through Lacuna's summaries of their full text and
 
 ## Later discussion (not part of the census)
 
-Five historical precedents were added on 2026-12-27 for discussion only, in `PRECEDENTS.md`: EURISKO, Korf's model of representation changes, Van Baalen's specialized representations, Stitch and dream decompiling. They are not coded and change no number above. That note separates four benefits that "representation" can mean: shorter descriptions, faster synthesis, faster execution, and cheaper further discovery. A second, blinded coding of all 27 units under the frozen rubric is in progress, and its agreement with this coding will be reported separately.
+Five historical precedents were added on 2026-12-27 for discussion only, in `PRECEDENTS.md`: EURISKO, Korf's model of representation changes, Van Baalen's specialized representations, Stitch and dream decompiling. They are not coded and change no number above. That note separates four benefits that "representation" can mean: shorter descriptions, faster synthesis, faster execution, and cheaper further discovery. A second, blinded coding of all 27 units under the frozen rubric is reported in `RELIABILITY.md`. Agreement is poor on the provenance components (kappa 0.12 for representation, 0.23 for transformation, 0.21 for generalization). Q2 and Q3 reproduce under the second coder. **Q1 does not**: the second coder codes DreamCoder's libraries as joint (J), not system (S), so under its codes Q1 stands, and it is rejected only if joint attribution is counted as the system's.
