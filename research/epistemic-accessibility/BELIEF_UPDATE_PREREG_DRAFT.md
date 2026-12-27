@@ -1,6 +1,6 @@
 # Draft preregistration: do LLMs update by warranted amounts, and do updated beliefs govern their actions?
 
-**Status:** DRAFT, not frozen and not run. It must be registered on OSF before any confirmatory call to a model. This document replaces the withdrawn residual test in `THREE_OPERATIONS.md`.
+**Status: WITHDRAWN on 27 December 2026, before registration or any run.** A further literature audit (`LINE_CLOSED.md`) found that its hypotheses are already covered by published work, and that no differentiated prediction survives. The draft is kept unchanged below as a record.
 
 ## What is already known
 
