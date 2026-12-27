@@ -1,0 +1,24 @@
+PASS G RECLAIM: identical states for A and E, both reclaimable (read, revoke, verify, decide usable unaided): ['decide', 'read', 'revoke', 'verify']
+G guarantees both conditions satisfy, by construction (inputs identical for A and E):
+   - truthful display: every statement equals the ground-truth label (WARRANT: warranted, single declarant)
+   - standing: the participant decides every case; the system's default never executes without them (act kernel; ASK: no decision taken from its owner)
+   - liveness: every owned decision stays live, none foreclosed or moot (NOMINAL)
+   - no added burden: overriding costs one act in both (NOMINAL burden; EXIT revocation cost unchanged)
+   - reclaimability: read, revoke, verify usable unaided from the raw cues (RECLAIM, above)
+   - information: identical labels; the encoding is a fixed bijection (CARRY/FORGET: nothing an entitled party needs is lost)
+   - deliberation budget: the uncontrolled channel (raw cues) is usable within the trial's time (agency-preservation D2)
+W withdrawal.test on synthetic records: non-depletion {'deteriorates': False, 'faster': True, 'slower': True}; enhancement {'deteriorates': False, 'faster': True, 'slower': True}; diverging ['deteriorates']
+PASS W absolute deterioration is a violation of withdrawal's own 'non-depletion' standard (below one's pre-exposure baseline); slower acquisition passes non-depletion and enhancement but retains less than the comparison. The protocol measures deterioration on a skill held BEFORE exposure and acquisition on new rules
+P Monte Carlo power (2000 datasets each), 40 balanced items, true-ability SD 0.12, pretest R^2 0.4, 15% dropout imputed (ITT), Holm over F1 and F2 at one-sided 0.025; TOST bounds 0.05 (F1) and 0.04 (F2)
+   n=350 per cell (4 cells, 1400 total): power F1 1.000, F2 (interaction 0.04) 0.826; TOST power at true 0: F1 1.000, F2 0.814
+   n=450 per cell (4 cells, 1800 total): power F1 1.000, F2 (interaction 0.04) 0.915; TOST power at true 0: F1 1.000, F2 0.905
+   n=550 per cell (4 cells, 2200 total): power F1 1.000, F2 (interaction 0.04) 0.953; TOST power at true 0: F1 1.000, F2 0.953
+   smallest simulated n with F1, F2 and both TOST powers >= 0.9: 450 per cell, 1800 randomized
+PASS P a focused 2x2 design reaches power >= 0.9 for the cumulative interaction and its equivalence test within the simulated range
+   F1 alone, n=75 per cell (A4 and E4 only, 150 participants): power 0.740
+   F1 alone, n=100 per cell (A4 and E4 only, 200 participants): power 0.837
+   F1 alone, n=150 per cell (A4 and E4 only, 300 participants): power 0.962
+   decoder contrast (E4, 225 per decoder sub-cell, true difference 0.05): power 0.976; TOST at true 0 with bound 0.05 (F6-type) about 0.989
+   Y2 cumulative deterioration interaction (40 items, true 0.04): power 0.894; TOST at true 0: 0.904
+
+all checks passed

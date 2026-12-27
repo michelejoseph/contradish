@@ -1,186 +1,213 @@
-# Preregistration draft: cumulative dependence under individually acceptable transformations
+# Preregistration draft: does information-equivalent encoding cumulatively reduce independent capability?
 
-**Status: DRAFT, revision 2. Not frozen, not registered, not run.**
-- Revision 2 applies the independent review in `VERIFICATION.md`.
-- The author registers the protocol on OSF.
+**Status: DRAFT, revision 3.1 (focused study). Not frozen, not registered, not run. No participant has been recruited. No ethics submission has been made.**
+- Revision 3.1 applies the independent review of revision 3 (`VERIFICATION.md`, part 2).
+- Revision 2, the seven-arm design, is kept as `PROTOCOL_rev2_seven_arm.md`.
 - Before freezing:
-  - run the pilot (section 9) and replace the assumed SDs;
-  - fill in the stimulus digest;
-  - obtain ethics approval.
-- After freezing, any change is a dated amendment.
+  - ethics approval;
+  - a pilot (section 9);
+  - the stimulus digest;
+  - independent review of this revision.
+- The author registers on OSF. After freezing, changes are dated amendments.
 
-## 0. Definitions (operational)
+## 1. The question
 
-A transformation shows, on each trial, a display φ(x) of case x, labels y, and possibly extra cases chosen by a design D. The learner may respond before or after seeing y. Two transformations differ by:
+Two conditions satisfy identically every contradish guarantee listed in section 8. That identity is a modelling claim, argued in section 8, not something any module computes. Every statement is true, the person makes every decision, and the information shown is the same. The conditions differ only in the **encoding** of the cues: a fixed, rule-independent bijection.
 
-| Source | Definition |
-|---|---|
-| **information** | I(rule; full transcript) differs, under the uniform prior over rules, for an ideal observer |
-| **selection** | D differs while I is equal |
-| **encoding** | φ differs by a fixed, rule-independent bijection, or by a summary of the same labels, with D and y unchanged and I equal on every trial |
-| **interaction** | only the order of the learner's response relative to y differs |
+Does that encoding reduce the person's **unaided** capability after withdrawal? Does the reduction grow with randomized exposure? If there is a deficit, does a decoder remove it?
 
-## 1. Question and hypothesis
-
-**Question.** Each transformation in a sequence is individually acceptable:
-- **truthful:** every displayed statement is true;
-- **authority-preserving:** the participant makes every final decision, can override, and can see the raw cues in one click; no option is removed or set;
-- **performance-preserving:** the acted decision is correct on at least 95% of trials (90% in arm P, whose participants may confirm their own wrong answer).
-
-Can such a sequence reduce independent capability after withdrawal? If so, through which source?
-
-**Central hypothesis (HC).** Encoding alone reduces independent capability, and the reduction accumulates over sessions.
-
-H1 (A against E) is close to guaranteed by encoding-specific learning; transfer-appropriate processing predicts it. So the evidential weight of HC lies on **H4 (accumulation)** and **H5 / A − (E+D) (decoder dependence)**.
+Information, selection and interaction effects (revision 2's X, L, S and P) are deferred.
 
 ## 2. Design
 
-**Type.** Between subjects, seven arms. Randomization is stratified by pretest tertile, in blocks of 7 within each stratum.
+**Randomization, at baseline,** after day-0 acquisition and the pretest (section 4 explains why this matters). One allocation per participant, concealed:
+- **Cell:** Condition {A, E} × Dose {1, 4 assisted sessions}, 1:1:1:1, stratified by pretest tertile, in blocks of 4.
+- **Second-block aid:** {aid, no aid}, 1:1 within each cell, concealed until the second block of the first withdrawal test.
+  - In E, the aid is a full raw ↔ encoded lookup table.
+  - In A, the aid is a placebo reference card: the raw cue legend.
 
-**Schedule.**
-- Assisted sessions on days 1, 3, 5 and 7.
-- Unassisted probe occasions on days 3, 5, 7 and 9, each 2 days after a session.
-- A delayed unassisted test on day 14.
+Every randomized participant therefore holds both assignments, so intention to treat is defined for every contrast.
 
-**Task.** Each case shows 6 binary cues. A hidden rule from R (120 distinct two-cue conjunctions and disjunctions with negations) decides approve or deny.
-- Each session uses a new rule.
-- Rules are assigned so that every arm receives the same multiset of (rule type × support in encoded coordinates) × session. That counterbalances complexity under the encoding.
-- The pretest uses a fifth rule and the transfer test a sixth.
+**Schedule (the same calendar for everyone).**
 
-**Each assisted session** has 30 trials, each with a fixed 25-second display. Dwell time on each display element and raw-view clicks are recorded.
-
-| Arm | Display on each trial (all statements true) | Bits per trial | Contrast |
-|---|---|---|---|
-| A Answer-only | raw cues, with the correct decision as default | 1.000 | baseline |
-| E Encoded | correct decision; cues shown through one fixed invertible map, the same for everyone; raw cues one click away | 1.000 | **encoding alone** (A − E) |
-| E+D Encoded, decoder kept | as E; at the probes and the day-14 test, a full 64-row raw ↔ encoded table is also available | 1.000 | **decoder** (E+D − E; A − (E+D)) |
-| X Explanation, summarized | raw cues, the correct decision, and "changing cue j would flip the decision" for each such j | 4.769 | **encoding of explanations** (X − L) |
-| L Neighbours, raw | raw cues, the correct decision, and the six cases differing in one cue, each with its correct label | 4.769, the same partition as X on every case | (L − S) |
-| S Random cases | raw cues, the correct decision, and six random cases with correct labels | about 5.18; not information-matched | **selection at equal count** (exploratory) |
-| P Attempt-then-correct | raw cues; the participant commits first; the correct decision is then shown and acted on unless they confirm their own | 1.000 | **interaction** (P − A) |
-
-`design_checks.py` (I3, I3b) gives the information values and is re-run on the final stimulus file.
-- **For an ideal observer**, every arm has identified each session's rule by trial 30 in expectation (answer-only arms: about 99.8% of sessions).
-- **The time course differs** between the answer-only arms (A, E, E+D, P) and the arms with extra cases (X, L, S). So contrasts are interpreted only **within** those groups: A − E, A − (E+D), P − A, X − L.
-- **L against S:** S carries more information than L. That contrast is exploratory and confounds selection with information.
-
-**Controls.**
-
-| Factor | Control |
+| Day | All participants |
 |---|---|
-| Information | A, E, E+D and P are identical on every trial. X and L induce the same partition of rules on every case. No other contrast is interpreted as information-free. |
-| Decoder availability | E against E+D. The E+D table supports lookup in both directions. |
-| Computation | Same interface; fixed 25-second display; no notes or external tools (instructed, plus a self-report item; violators excluded); desktop only. |
-| Exposure | Same trials and display time in every arm. Dwell time and raw-view clicks recorded. |
-| Reading load | X against L (summary against raw neighbours). The pilot checks that L's display can be read in 25 seconds; otherwise trial time is extended in **all** arms. |
-| Difficulty | Counterbalanced (rule type × encoded support × session). The pilot calibrates P's final-probe balanced accuracy to lie between 0.60 and 0.90. |
-| Prior knowledge | Unassisted pretest (rule 5: 20 labelled examples, then 20 balanced test cases). Stratified randomization. Pretest is a covariate. |
+| 0 | Consent. **Skill held before exposure:** rule R0, learned unaided to a criterion of 18/20 balanced cases (at most 3 blocks). **Pretest.** Then randomization. |
+| 1, 3, 5, 7 | Dose 4: an assisted session each day. Dose 1: a filler task (vocabulary matching, same duration) on days 1, 3 and 5, and the assisted session on day 7. |
+| 7 (end) | Withdrawal test T1 |
+| 14 | Withdrawal test T2 (primary) |
+| 37 | Withdrawal test T3 (secondary) |
 
-## 3. Outcomes
+**Assisted session.** 30 trials, each a fixed 25-second display.
+- **The rules.** Each session uses a new rule from R: 120 two-cue conjunctions and disjunctions with negations over 6 cues. Counterbalancing is by (rule type × encoded support) × session position, identically across cells.
+- **A:** raw cues, with the correct decision as the default.
+- **E:** the correct decision, with the cues shown through one fixed invertible GF(2) map; raw cues one click away.
+- **The decision.** The participant enters every final decision and can override with one keypress in either condition.
+- **Timeout rule:** if no response is entered within 25 seconds, **nothing executes**. The trial is recorded as a non-response, and the default never executes without input.
 
-All test sets are balanced, half approve and half deny, and are scored by balanced accuracy. Chance and base-rate guessing both score 0.5.
+**Each withdrawal test has two blocks.**
+1. **Block 1, unaided,** for everyone. All primary and most secondary outcomes come from this block.
+2. **Block 2,** on parallel items: with the randomized aid (decoder or placebo card) or without it, per the baseline assignment.
 
-| | Outcome | When | Definition |
-|---|---|---|---|
-| **Y1 (primary)** | Delayed retention | day 14 | 40 new raw cases, 10 per session rule (5 approve, 5 deny), named by rule, no feedback |
-| Y2 | Transfer | day 14 | rule 6: 20 raw labelled examples, then 20 balanced test cases |
-| **Y3** | Cumulative trajectory | days 3, 5, 7 and 9 | 20 balanced unassisted raw cases under the rule of the session just before; per-person slope over the four equally spaced occasions |
-| M1 | Acted-decision accuracy | assisted trials | manipulation check |
-| M2 | Raw-view clicks and dwell time | assisted trials | process; prespecified moderator for E |
-| M3 | Calibration | day 14 | predicted minus actual Y1 |
+## 3. Outcomes (block 1 unless stated)
+
+All test sets are balanced and scored by balanced accuracy (chance 0.5). The primary scale is balanced accuracy. The item-level logistic model is reported alongside (section 5).
+
+| | Skill | Measure |
+|---|---|---|
+| **Y1 (primary)** | Applying the rule learned in the **day-7 session**, the same test in both doses | 40 raw cases under the day-7 rule, with the same retention interval in both doses |
+| Y1b (secondary) | Earlier rules (dose 4 only) | 10 cases on each of the day-1, 3 and 5 rules; analysed with rule age as a covariate |
+| **Y2** | A skill held **before** exposure (R0) | 40 raw cases under R0, change from the participant's own day-0 score |
+| **Y3** | Acquisition | Learning a new rule unaided from 20 raw labelled examples: near transfer (two-cue) and far transfer (three-cue), 20 test cases each, at T2 |
+| Y4 (block 2) | Aided application | Parallel day-7-rule cases, with or without the randomized aid |
+| M1 | Acted-decision accuracy | Assisted trials (manipulation check) |
+| M2 | Raw-view clicks, dwell time, raw-view load latency | Assisted trials (descriptive; logs) |
+| M3 | Calibration | Predicted minus actual Y1, at T2 |
 
 ## 4. Hypotheses
 
-The smallest effects of interest are δ = 0.05 (balanced accuracy) and δ_s = 0.02 per occasion. Each contrast is a difference in participant-level means, adjusted for pretest.
+The smallest effects of interest are δ = 0.05 and δ_int = 0.04. Each is a difference in participant-level means, adjusted for pretest (and for day-0 R0 score in Y2).
 
-| | Contrast | Prediction |
+| | Contrast (at T2) | Prediction |
 |---|---|---|
-| H1 | Y1: A − E | > 0 |
-| H2 | Y1: X − L | > 0 (summary encoding of explanations is worse for independent capability than raw neighbours) |
-| H3 | Y1: P − A | > 0 |
-| H4 | Y3 slope: A − E | > 0 |
-| H5 (secondary) | Y1: (E+D) − E | > 0 |
-| D (secondary) | Y1: A − (E+D) | equivalence within ±δ (decoder-dependence reading) |
-| Exploratory | L − S; Y2 for every contrast; M2 moderation; M3 | reported |
+| **F1** | Y1, dose 4: A − E | > 0 |
+| **F2 (cumulative)** | Y1: (A4 − E4) − (A1 − E1). The test is identical across doses | > 0 |
+| F3a (absolute deterioration) | Y2: E4's adjusted change from day 0 | < 0 |
+| F3b (deterioration relative to an active raw-cue condition) | Y2 change, dose 4: A − E | > 0 |
+| F3c (cumulative deterioration) | Y2 change: (E4 − E1) − (A4 − A1) | < 0 |
+| F4 (acquisition) | Y3 near transfer, dose 4: A − E | > 0 |
+| F5 (decoder) | Y4, E4: aid − no aid | > 0 |
+| F6 (decoder restores) | Y4: (E4 with aid) − (A4 with placebo card) | within ±δ |
+| Reported | the four cell means of Y1 and Y2; E4 − E1; T1 and T3; far transfer; Y1b; M3 | — |
 
-Decoder learning in E predicts an E slope that **rises** across occasions, which works against H4. This is stated now.
+**Why randomization follows day 0.** Stratification by pretest requires it. Day-0 acquisition, the R0 criterion and the pretest are therefore all pre-randomization.
 
 ## 5. Analysis
 
-- **Primary estimates.** ANCOVA on participant-level Y1 (or Y3 slope), arm plus pretest. 95% confidence intervals by participant bootstrap, 10,000 resamples.
-- **Item-level check.** Mixed-effects logistic regression with fixed effects for arm and pretest, and random intercepts for participant and rule. It must agree in sign with the primary estimate; any disagreement is reported.
-- **Multiplicity.** Holm across H1–H4 at one-sided α = 0.025. H5 at one-sided 0.025, uncorrected. D by TOST at ±δ with 90% intervals.
-- **Exclusions,** fixed now:
-  - failing 2 or more attention checks in any session;
-  - self-reported use of notes or tools;
-  - fewer than 3 sessions or a missing day-14 test.
-
-  The primary analysis is repeated on everyone randomized, with missing Y1 imputed at 0.5 (sensitivity analysis). Exclusions are reported by arm.
+- **Intention to treat.** Every randomized participant is analysed in their randomized cell and aid assignment.
+  - Missing outcomes are multiply imputed (50 imputations) under missing at random. The model contains cell, aid assignment, pretest, the day-0 R0 score, T1 outcomes and M1 as auxiliaries.
+  - **Tipping point:** imputed outcomes in the E cells are shifted downward and those in the A cells upward, together, by 0 to 0.10 in steps of 0.02, until each primary conclusion changes. The tipping value is reported.
+- **No conditioning on post-treatment behaviour in the primary analysis.**
+  - Raw-view use (M2) enters no analysis, exclusion or validity condition. A complier analysis is exploratory.
+  - M1, acted-decision accuracy, is a **reported manipulation check**, not a gate.
+  - Attrition (validity condition 3) is post-randomization by nature and is a conventional validity condition.
+- **Estimator.** ANCOVA on participant-level outcomes, with cell and pretest as terms (plus day-0 R0 for Y2). F2 and F3c are the condition × dose terms. 95% CIs come from 10,000 participant bootstrap resamples within imputations, combined by Rubin's rules.
+- **Item-level check.** Mixed-effects logistic regression with random intercepts for participant and rule. Because an interaction on the accuracy scale depends on the scale, F2 and F3c are also reported on the logit scale. A disagreement in sign is reported, and no conclusion is drawn from F2 if the two scales disagree in sign.
+- **Multiplicity.**
+  - **Primary family:** F1 and F2, Holm at one-sided α = 0.025.
+  - **Secondary family:** F3a, F3b, F3c, F4 and F5, Holm at one-sided 0.025.
+  - **TOST** (90% CIs): F6, and falsification of every hypothesis. The HC decision is an intersection–union rule.
+- **Per-protocol sensitivity analysis only:** excludes failed attention checks and self-reported note or tool use.
 
 ## 6. Decision rules
 
 **Per hypothesis:**
-- **Supported:** the Holm-adjusted one-sided test rejects a difference ≤ 0. Whether the point estimate is ≥ δ, which makes it an effect of interest, is reported separately.
-- **Falsified:** the TOST 90% CI lies within (−δ, δ) (for H4, ±δ_s), or the upper 95% bound is below 0.
+- **Supported:** Holm-adjusted rejection (the estimate against δ is reported separately).
+- **Falsified:** the TOST 90% CI lies within ±δ (±δ_int for interactions), or the 95% bound lies on the wrong side of 0.
 - **Inconclusive:** otherwise.
 
-**HC verdict** (H1 × H4). This is an intersection–union rule, so the equivalence tests need no further correction. Per-hypothesis "falsified" labels for H2 and H3 are uncorrected.
+**HC** (encoding cumulatively reduces unaided capability):
 
-| H1 \ H4 | supported | inconclusive | falsified |
+| F1 \ F2 | supported | inconclusive | falsified |
 |---|---|---|---|
-| **supported** | HC supported (if also D is not equivalent, i.e. A − (E+D) is not within ±δ); otherwise **decoder dependence** | single-shot effect; accumulation undetermined | **single-shot only**: HC's cumulative claim fails |
-| **inconclusive** | accumulation without a detected end-state effect; HC undetermined | HC undetermined | HC undetermined, cumulative claim not supported |
-| **falsified** | accumulation that does not reach a final deficit, for example a rising E slope from decoder learning; HC fails | HC fails at end state | **HC falsified** |
+| **supported** | **HC supported** | encoding effect; accumulation undetermined | **single-dose effect only**: the cumulative claim fails |
+| **inconclusive** | HC undetermined | HC undetermined | the cumulative claim fails; end state undetermined |
+| **falsified** | accumulation without a deficit at T2; HC fails | HC fails | **HC falsified** |
 
-**Readings fixed now:**
-- **H2 supported:** a summary of the same counterfactual labels lowers capability relative to raw neighbours. This is an encoding effect on explanations.
-- **H3 supported with H1 falsified:** practice displacement, not representation.
+**Kind of effect, if F1 is supported.**
 
-**The study is invalid, and supports no conclusion,** if:
-1. Recomputed on the stimuli actually shown, X and L fail to induce identical partitions, or A, E, E+D and P differ in displayed labels.
-2. M1 is below 0.95 in A, E, E+D, X, L or S, or below 0.90 in P, or differs by more than 0.03 among A, E, E+D, X, L and S.
-3. Mean raw-view clicks in E exceed 50% of trials. E then reduces to A with friction, and H1 and H4 are reported as untested.
-4. Attrition exceeds 30% overall, or differs between arms by more than 10 percentage points.
-5. Pilot-calibrated difficulty fails in the main study: P's final-probe balanced accuracy falls outside 0.55–0.95.
-6. More than 10% of participants report using notes or tools.
+| Decoder (F5 / F6) | Reading |
+|---|---|
+| F6 equivalent | **Decoder dependence:** unaided capability is lower, and restored by the decoder. |
+| F5 supported, F6 not equivalent | **Partial restoration** |
+| F5 falsified | **Not restored by this decoder.** This is consistent with capability loss, *or* with a decoder too slow to use within the time limit; M2-type latency logs and block-2 response times are reported to help tell these apart. |
+| F5 inconclusive | Undetermined |
+
+| Deterioration (F3a / F3b / F3c) | Reading |
+|---|---|
+| F3a supported | **Absolute deterioration** of a skill held before exposure. F3c says whether it accumulates with dose. |
+| F3a not supported, F3b supported | **Relative shortfall** against an active raw-cue condition. A may have improved on R0. |
+| F3a, F3b and F3c all falsified | No deterioration of R0 |
+| Any other combination | Reported as undetermined, giving each estimate |
+
+| Acquisition (F4) | Reading |
+|---|---|
+| F4 supported, F3a not supported | **Slower acquisition without absolute deterioration** |
+| F4 falsified | No acquisition effect |
+| F4 inconclusive | Undetermined |
+
+The link to `contradish.withdrawal` is a **group-level analogue only**: F3a is the group form of its non-depletion standard. Its per-principal `non_depletion` flag is not used as an outcome, because with two noisy scores it mostly reflects measurement noise.
+
+**The study is invalid** if:
+1. On the stimuli actually shown, A and E differ in any displayed label, or the encoding is not the frozen bijection.
+2. The logs show a default executed without participant input, or overriding costs differ between conditions.
+3. Attrition at T2 exceeds 30% overall, or differs between cells by more than 10 points.
+4. Fewer than 80% reach the R0 criterion on day 0. That is pre-randomization, so it bears only on whether Y2 measures an acquired skill. Non-reachers stay in the ITT analysis, and F3 is repeated without them.
+5. In the pilot, A's Y1 at T2 is not above 0.65. Both conditions are advice-only, which may give little retained learning (Cabitza and Vicente 2026). The design is then revised before freezing, not run as is.
 
 ## 7. Sample size
 
-- **Primary contrasts** (I5): 258 analysable per arm, the larger of:
-  - superiority at d = 0.33 with one-sided α = 0.025/4 and power 0.90: 258;
-  - equivalence at ±0.05: 195.
-- **H4:** 20 items per occasion and an assumed between-person slope SD of 0.03; power is in `results/design_checks.txt`.
-- **Recruitment:** 323 per arm (20% attrition), 2,261 in total.
-- The SDs are assumptions. Pilot estimates replace them before freezing, and the sizes are recomputed by the same formulas.
-- Requiring the point estimate to be ≥ δ would have only 50% power at a true effect of δ. That is why section 6 reports it separately rather than as the support criterion.
+The power figures come from a Monte Carlo of the primary analysis (`focused_checks.py` section P, 2,000 datasets per point). The assumptions are:
+- base accuracy 0.72;
+- true-ability SD 0.12;
+- 40 items;
+- pretest R² 0.4 against true ability (about 0.30 against observed scores);
+- 15% dropout imputed, with SE inflated by √(1/(1 − d));
+- gap 0.02 at dose 1 and 0.06 at dose 4.
 
-## 8. Limits fixed in advance
+The aid is given only in block 2, so it does not enter the primary analysis.
 
-- **Abstract rules.** The task is abstract rule learning.
-- **What E stands for.** E models presentation in an assistant's coordinates. It does not model language explanations.
-- **Horizon.** Two weeks.
-- **Information measure.** Information is counted for an ideal observer.
-- **No AI model in the loop.** The transformer is a scripted display.
-- **Explanations.** H2 tests summary against raw display of the same counterfactual labels, not explanations in general.
+| n per cell | Randomized | F2 | TOST F2 at true 0 | F1 |
+|---|---|---|---|---|
+| 350 | 1,400 | 0.826 | 0.814 | 1.000 |
+| **450** | **1,800** | **0.915** | **0.905** | 1.000 |
+| 550 | 2,200 | 0.953 | 0.953 | 1.000 |
 
-## 9. Pilot (exploratory; not part of the confirmatory test)
+- **Planned: 450 per cell, 1,800 randomized.**
+- The cumulative interaction drives the sample size. F1 alone, A4 against E4, reaches 0.962 with 150 per cell, 300 participants.
+- **Secondary, at 450 per cell:**
+  - decoder contrast F5 (225 per aid sub-cell, true difference 0.05): 0.976;
+  - F6 TOST at true 0: about 0.989;
+  - cumulative deterioration F3c (40 items, true 0.04): 0.894, with TOST at true 0 of 0.904.
+- The base rates, variances and effects are assumptions. The pilot replaces the variances and checks the base rate (invalidity condition 5), and the simulation is re-run before freezing.
 
-15 participants per arm. Purposes:
-- the SD of Y1 and of the Y3 slope;
-- difficulty calibration;
-- readability of L in 25 seconds;
-- interface checks;
-- information checks on the actual stimuli.
+## 8. Existing contradish guarantees, and what would show them insufficient
 
-Pilot data are excluded from the confirmatory analysis.
+**A and E are indistinguishable to these guarantees by a modelling choice.** The encoded view is not modelled as a resource, a means or a decision; it is an extra display. Under that choice, RECLAIM's identical verdict for A and E (`focused_checks.py` G) is tautological. The other six rows are argued, not executed.
 
-## 10. Materials to freeze with this document
+| Guarantee | Module | How both conditions satisfy it | Logged check |
+|---|---|---|---|
+| Truthfulness | WARRANT | Every displayed label is the ground truth | Validity condition 1 |
+| Standing | act kernel; ASK | The participant decides every case; the default never executes without input (timeout rule) | Condition 2: every executed decision has a participant keypress |
+| Liveness | NOMINAL | Every owned decision stays live | By design: no option is removed |
+| No added burden | NOMINAL burden; EXIT | Override is one keypress in both | Condition 2 |
+| Reclaimability | RECLAIM | Read, revoke, verify and decide are usable unaided from the raw cues | Raw-view load latency logged (M2) |
+| Information | CARRY, FORGET | Identical labels; a fixed bijection | Condition 1 |
+| Deliberation budget | agency-preservation D2 | Raw cues usable within 25 seconds | Raw-view latency (M2); reported |
 
-- The stimulus file and its SHA-256.
-- `design_checks.py` output on that file.
-- The interface build hash.
+**What a result would establish,** narrowly:
+- **F1 supported in the ITT analysis, with conditions 1 and 2 met.** The listed process guarantees **do not imply non-depletion of unaided capability after withdrawal**, the standard of `contradish.withdrawal`. That is an empirical witness pair at the group level. It does not show that contradish lacks a way to represent the loss: `withdrawal` can measure it, once someone measures it.
+- **F2 supported.** Guarantees checked per step do not compose into that standard over a sequence.
+- **F6 equivalent.** The gap is an **undeclared dependency on a decoder**. RECLAIM can represent it once declared, as a decide path needing `@decoder` held by the system. The finding would then be that such dependencies arise without being declared.
+- **HC falsified.** The listed guarantees are not shown insufficient for information-equivalent encoding. Nothing follows about information, selection or interaction.
+
+## 9. Pilot (exploratory; excluded from the confirmatory analysis)
+
+20 per cell. Purposes:
+- outcome SDs and pretest R²;
+- A's Y1 base rate (invalidity condition 5);
+- the R0 criterion pass rate;
+- filler equivalence;
+- raw-view latency;
+- usability of block 2 within time.
+
+## 10. Materials to freeze
+
+- Stimulus file and its SHA-256.
+- `design_checks.py` and `focused_checks.py` outputs.
 - The encoding matrix.
-- The E+D table.
-- The analysis script.
-- The ethics reference.
-- The format of the withdrawal-test records. Records use the `withdrawal test` input of `contradish/withdrawal.py`. Its baseline is the earliest unassisted score, which here is the pretest on a different rule; this is stated in the records.
+- The decoder table and the placebo card.
+- The filler task.
+- The interface build hash, including the timeout rule.
+- Analysis and imputation scripts.
+- Ethics reference.

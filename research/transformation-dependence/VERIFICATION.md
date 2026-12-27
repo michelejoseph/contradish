@@ -42,3 +42,45 @@ Date: 2026-12-27. A separate agent session reviewed revision 1 of README.md and 
 
 - The verifier could not check bibliographic details offline. The DOIs were resolved through Crossref in this session.
 - The between-person slope SD (0.03) and the accuracy SD (0.15) are assumptions, to be replaced by the pilot.
+
+# Part 2: review of revision 3 (2026-12-27)
+
+A separate agent session reviewed revision 3 with its own simulation code, written before it read `focused_checks.py`. It edited nothing.
+
+## Confirmed
+
+- **Power.** F2 power and its TOST power reproduce within Monte Carlo error under the stated assumptions: 0.925 and 0.929 at base 0.75; 0.894 and 0.904 at base 0.65. Per-cell against common-slope ANCOVA is immaterial.
+- **Identification and timing.** Randomizing dose identifies the interaction. Calendar time, contact time and the interval from the last session to the test are equated.
+- **Pre-randomization measures.** The day-0 R0 criterion is pre-randomization.
+- **Prior art and scope.** The Maier et al. odds ratios are internally consistent. Pedersen et al. and Cabitza and Vicente are appropriately hedged. No module or framework was added.
+
+## Blocking problems, fixed in revision 3.1
+
+1. **The decoder was pooled into the "unaided" primary.** With the decoder fully restoring half of E, F2 power falls to 0.39. Fix: the aid is given only in block 2, and block 1 is unaided for everyone.
+2. **The decoder was randomized after day 7,** so dropouts before day 7 had no assignment. Fix: it is now randomized at baseline.
+3. **Y1 changed with dose** (4 rules of differing age against 1 rule), so F2 could reflect forgetting of older rules. Fix: the primary Y1 is the day-7 rule, identical across doses. Older rules are secondary, with rule age modelled. The outcome scale is fixed, and the logit is reported.
+4. **F3 measured deterioration only relative to the active A condition.** Fix: F3a (absolute), F3b (relative) and F3c (cumulative); the classification table is complete; the withdrawal link is called a group-level analogue.
+
+## Other corrections applied
+
+5. **M1 was a gate.** It is now a reported manipulation check, and the claim that "no validity condition depends on post-treatment behaviour" was removed.
+6. **Imputation.** The model now includes the aid arm, T1 outcomes and M1. The direction and range of the tipping point are specified.
+7. **Power assumptions.**
+   - Base accuracy and R² on true ability are stated.
+   - SE inflation now uses √(1/(1 − d)).
+   - The decoder contrast is recomputed at 450 per cell.
+   - F3c and F6 power were added; Y2 was raised to 40 items, giving 0.894 power and 0.904 TOST power.
+   - The reviewer noted that F1 alone needs about 300 participants; this is now stated.
+8. **Section 8.**
+   - The identical-input claim is now stated as a modelling choice, under which the RECLAIM equality is tautological.
+   - The timeout rule and log checks were added.
+   - The insufficiency claim is narrowed to "do not imply withdrawal non-depletion".
+   - The capability-loss reading is hedged: a decoder can also fail because it is slow to use.
+9. **Wording.**
+   - The Maier et al. results are hedged.
+   - The README reports that the interaction drives the sample size.
+   - A pilot check that A's Y1 is above 0.65 was added, since both conditions are advice-only.
+
+## Still outstanding (by design)
+
+Ethics approval, the pilot, frozen stimuli, and independent review of revision 3.1. Revision 3.1 has not been re-reviewed by a second agent.
