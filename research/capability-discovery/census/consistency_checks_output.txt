@@ -1,0 +1,27 @@
+== coder1
+   ok   R8 every coded value allowed 
+   ok   R1 Q1 and Q2 units are L3/L4
+   ok   R2 Q1 & measured reuse ['AGE-2', 'DC-1', 'DC-2'] within Q2 ['AGE-2', 'DC-1', 'DC-2']
+   info R3 Q2 minus Q1: [] {}
+   ok   R4 Q2 strict within Q2 loose
+   ok   R5 U->S only adds (Q1 3->4, Q2 3->3)
+   ok   R5 U->H only removes (Q1 3->3, Q2 3->3)
+   ok   R5 J->S only adds (Q1 3->3, Q2 3->3)
+   ok   R5 J->H only removes (Q1 3->3, Q2 3->3)
+   ok   R6 demotion leaves no L3
+   ok   R6 promotion only adds
+   ok   R7 Q3 n3 within multi-round; strict within partial
+== coder2
+   ok   R8 every coded value allowed 
+   ok   R1 Q1 and Q2 units are L3/L4
+   ok   R2 Q1 & measured reuse [] within Q2 ['AGE-2', 'DC-1', 'DGM-1']
+   info R3 Q2 minus Q1: ['AGE-2', 'DC-1', 'DGM-1'] {'AGE-2': 'rep=H, transformation=J', 'DC-1': 'rep=J, transformation=H', 'DGM-1': 'rep=H, transformation=S'}
+   ok   R4 Q2 strict within Q2 loose
+   ok   R5 U->S only adds (Q1 0->0, Q2 3->3)
+   ok   R5 U->H only removes (Q1 0->0, Q2 3->3)
+   ok   R5 J->S only adds (Q1 0->2, Q2 3->3)
+   ok   R5 J->H only removes (Q1 0->0, Q2 3->1)
+   ok   R6 demotion leaves no L3
+   ok   R6 promotion only adds
+   ok   R7 Q3 n3 within multi-round; strict within partial
+all consistency checks passed

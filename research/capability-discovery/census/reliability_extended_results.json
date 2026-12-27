@@ -1,0 +1,1054 @@
+{
+ "n_units": 27,
+ "n_sources": 15,
+ "units_per_source": {
+  "AE": 6,
+  "AGE": 2,
+  "AT": 2,
+  "AUTOGEN": 1,
+  "BB": 1,
+  "CYPRESS": 1,
+  "DC": 2,
+  "DGM": 1,
+  "FAR": 1,
+  "FS": 2,
+  "GK": 2,
+  "HR": 2,
+  "KIDS": 1,
+  "SI": 1,
+  "SRD": 2
+ },
+ "fields": {
+  "level": {
+   "agreement": 0.704,
+   "kappa": 0.491,
+   "ac1": 0.582,
+   "ci_cluster": {
+    "agreement": [
+     0.522,
+     0.875,
+     10000
+    ],
+    "kappa": [
+     0.118,
+     0.792,
+     10000
+    ],
+    "ac1": [
+     0.329,
+     0.827,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.519,
+     0.852,
+     10000
+    ],
+    "kappa": [
+     0.152,
+     0.76,
+     10000
+    ],
+    "ac1": [
+     0.329,
+     0.804,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "L2": 15,
+     "L1": 8,
+     "L3": 4
+    },
+    "coder2": {
+     "L2": 15,
+     "L1": 8,
+     "L3": 4
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "L1": {
+     "L1": 5,
+     "L2": 3,
+     "L3": 0
+    },
+    "L2": {
+     "L1": 3,
+     "L2": 11,
+     "L3": 1
+    },
+    "L3": {
+     "L1": 0,
+     "L2": 1,
+     "L3": 3
+    }
+   },
+   "unknown": null
+  },
+  "borderline": {
+   "agreement": 0.63,
+   "kappa": 0.043,
+   "ac1": 0.399,
+   "ci_cluster": {
+    "agreement": [
+     0.385,
+     0.8,
+     10000
+    ],
+    "kappa": [
+     -0.345,
+     0.432,
+     10000
+    ],
+    "ac1": [
+     -0.124,
+     0.712,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.444,
+     0.815,
+     10000
+    ],
+    "kappa": [
+     -0.295,
+     0.43,
+     10000
+    ],
+    "ac1": [
+     -0.016,
+     0.723,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "False": 21,
+     "True": 6
+    },
+    "coder2": {
+     "True": 8,
+     "False": 19
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "False": {
+     "False": 15,
+     "True": 6
+    },
+    "True": {
+     "False": 4,
+     "True": 2
+    }
+   },
+   "unknown": null
+  },
+  "objective": {
+   "agreement": 0.778,
+   "kappa": 0.239,
+   "ac1": 0.74,
+   "ci_cluster": {
+    "agreement": [
+     0.607,
+     0.952,
+     10000
+    ],
+    "kappa": [
+     0.0,
+     0.593,
+     9909
+    ],
+    "ac1": [
+     0.49,
+     0.942,
+     9909
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.63,
+     0.926,
+     10000
+    ],
+    "kappa": [
+     -0.095,
+     0.62,
+     9999
+    ],
+    "ac1": [
+     0.508,
+     0.918,
+     9999
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "H": 21,
+     "U": 4,
+     "J": 2
+    },
+    "coder2": {
+     "H": 24,
+     "U": 3
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "H": {
+     "H": 20,
+     "J": 0,
+     "U": 1
+    },
+    "J": {
+     "H": 1,
+     "J": 0,
+     "U": 1
+    },
+    "U": {
+     "H": 3,
+     "J": 0,
+     "U": 1
+    }
+   },
+   "unknown": {
+    "both_U": 1,
+    "coder1_U": 4,
+    "coder2_U": 3,
+    "positive_agreement_U": 0.286,
+    "agreement_on_known_vs_U": 0.815
+   }
+  },
+  "representation": {
+   "agreement": 0.481,
+   "kappa": 0.119,
+   "ac1": 0.365,
+   "ci_cluster": {
+    "agreement": [
+     0.3,
+     0.714,
+     10000
+    ],
+    "kappa": [
+     -0.078,
+     0.362,
+     10000
+    ],
+    "ac1": [
+     0.104,
+     0.666,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.296,
+     0.667,
+     10000
+    ],
+    "kappa": [
+     -0.065,
+     0.32,
+     10000
+    ],
+    "ac1": [
+     0.107,
+     0.613,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "H": 14,
+     "U": 8,
+     "S": 3,
+     "J": 2
+    },
+    "coder2": {
+     "H": 20,
+     "J": 6,
+     "U": 1
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "H": {
+     "H": 12,
+     "J": 2,
+     "S": 0,
+     "U": 0
+    },
+    "J": {
+     "H": 2,
+     "J": 0,
+     "S": 0,
+     "U": 0
+    },
+    "S": {
+     "H": 1,
+     "J": 2,
+     "S": 0,
+     "U": 0
+    },
+    "U": {
+     "H": 5,
+     "J": 2,
+     "S": 0,
+     "U": 1
+    }
+   },
+   "unknown": {
+    "both_U": 1,
+    "coder1_U": 8,
+    "coder2_U": 1,
+    "positive_agreement_U": 0.222,
+    "agreement_on_known_vs_U": 0.741
+   }
+  },
+  "transformation": {
+   "agreement": 0.37,
+   "kappa": 0.229,
+   "ac1": 0.176,
+   "ci_cluster": {
+    "agreement": [
+     0.207,
+     0.6,
+     10000
+    ],
+    "kappa": [
+     0.097,
+     0.405,
+     10000
+    ],
+    "ac1": [
+     -0.042,
+     0.489,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.185,
+     0.556,
+     10000
+    ],
+    "kappa": [
+     0.097,
+     0.385,
+     10000
+    ],
+    "ac1": [
+     -0.072,
+     0.433,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "H": 15,
+     "U": 10,
+     "S": 1,
+     "J": 1
+    },
+    "coder2": {
+     "H": 7,
+     "J": 6,
+     "S": 13,
+     "U": 1
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "H": {
+     "H": 7,
+     "J": 1,
+     "S": 7,
+     "U": 0
+    },
+    "J": {
+     "H": 0,
+     "J": 1,
+     "S": 0,
+     "U": 0
+    },
+    "S": {
+     "H": 0,
+     "J": 0,
+     "S": 1,
+     "U": 0
+    },
+    "U": {
+     "H": 0,
+     "J": 4,
+     "S": 5,
+     "U": 1
+    }
+   },
+   "unknown": {
+    "both_U": 1,
+    "coder1_U": 10,
+    "coder2_U": 1,
+    "positive_agreement_U": 0.182,
+    "agreement_on_known_vs_U": 0.667
+   }
+  },
+  "generalization": {
+   "agreement": 0.37,
+   "kappa": 0.205,
+   "ac1": 0.162,
+   "ci_cluster": {
+    "agreement": [
+     0.207,
+     0.517,
+     10000
+    ],
+    "kappa": [
+     -0.043,
+     0.374,
+     10000
+    ],
+    "ac1": [
+     -0.045,
+     0.362,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.185,
+     0.556,
+     10000
+    ],
+    "kappa": [
+     -0.013,
+     0.417,
+     10000
+    ],
+    "ac1": [
+     -0.072,
+     0.411,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "H": 9,
+     "U": 10,
+     "S": 4,
+     "J": 4
+    },
+    "coder2": {
+     "S": 7,
+     "U": 4,
+     "J": 12,
+     "H": 4
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "H": {
+     "H": 2,
+     "J": 5,
+     "S": 2,
+     "U": 0
+    },
+    "J": {
+     "H": 1,
+     "J": 1,
+     "S": 2,
+     "U": 0
+    },
+    "S": {
+     "H": 0,
+     "J": 1,
+     "S": 3,
+     "U": 0
+    },
+    "U": {
+     "H": 1,
+     "J": 5,
+     "S": 0,
+     "U": 4
+    }
+   },
+   "unknown": {
+    "both_U": 4,
+    "coder1_U": 10,
+    "coder2_U": 4,
+    "positive_agreement_U": 0.571,
+    "agreement_on_known_vs_U": 0.778
+   }
+  },
+  "verification": {
+   "agreement": 0.593,
+   "kappa": 0.402,
+   "ac1": 0.481,
+   "ci_cluster": {
+    "agreement": [
+     0.37,
+     0.864,
+     10000
+    ],
+    "kappa": [
+     0.178,
+     0.747,
+     10000
+    ],
+    "ac1": [
+     0.171,
+     0.831,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.407,
+     0.778,
+     10000
+    ],
+    "kappa": [
+     0.179,
+     0.629,
+     10000
+    ],
+    "ac1": [
+     0.232,
+     0.721,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "U": 8,
+     "J": 7,
+     "S": 10,
+     "H": 2
+    },
+    "coder2": {
+     "S": 16,
+     "J": 10,
+     "H": 1
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "H": {
+     "H": 1,
+     "J": 0,
+     "S": 1,
+     "U": 0
+    },
+    "J": {
+     "H": 0,
+     "J": 6,
+     "S": 1,
+     "U": 0
+    },
+    "S": {
+     "H": 0,
+     "J": 1,
+     "S": 9,
+     "U": 0
+    },
+    "U": {
+     "H": 0,
+     "J": 3,
+     "S": 5,
+     "U": 0
+    }
+   },
+   "unknown": {
+    "both_U": 0,
+    "coder1_U": 8,
+    "coder2_U": 0,
+    "positive_agreement_U": 0.0,
+    "agreement_on_known_vs_U": 0.704
+   }
+  },
+  "reuse": {
+   "agreement": 0.704,
+   "kappa": 0.323,
+   "ac1": 0.622,
+   "ci_cluster": {
+    "agreement": [
+     0.522,
+     0.852,
+     10000
+    ],
+    "kappa": [
+     0.078,
+     0.515,
+     10000
+    ],
+    "ac1": [
+     0.333,
+     0.832,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.519,
+     0.852,
+     10000
+    ],
+    "kappa": [
+     0.048,
+     0.612,
+     10000
+    ],
+    "ac1": [
+     0.345,
+     0.835,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "U": 21,
+     "measured": 4,
+     "claimed": 2
+    },
+    "coder2": {
+     "U": 18,
+     "claimed": 2,
+     "measured": 7
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "U": {
+     "U": 17,
+     "claimed": 1,
+     "measured": 3
+    },
+    "claimed": {
+     "U": 0,
+     "claimed": 0,
+     "measured": 2
+    },
+    "measured": {
+     "U": 1,
+     "claimed": 1,
+     "measured": 2
+    }
+   },
+   "unknown": {
+    "both_U": 17,
+    "coder1_U": 21,
+    "coder2_U": 18,
+    "positive_agreement_U": 0.872,
+    "agreement_on_known_vs_U": 0.815
+   }
+  },
+  "rounds": {
+   "agreement": 0.704,
+   "kappa": 0.392,
+   "ac1": 0.663,
+   "ci_cluster": {
+    "agreement": [
+     0.52,
+     0.857,
+     10000
+    ],
+    "kappa": [
+     0.065,
+     0.679,
+     10000
+    ],
+    "ac1": [
+     0.419,
+     0.835,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.519,
+     0.852,
+     10000
+    ],
+    "kappa": [
+     0.082,
+     0.677,
+     10000
+    ],
+    "ac1": [
+     0.436,
+     0.841,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "U": 21,
+     "single transfer measured": 2,
+     "multi-round measured": 1,
+     "claimed": 3
+    },
+    "coder2": {
+     "U": 17,
+     "claimed": 2,
+     "multi-round measured": 3,
+     "single transfer measured": 4,
+     "none": 1
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "U": {
+     "U": 16,
+     "claimed": 1,
+     "multi-round measured": 1,
+     "none": 1,
+     "single transfer measured": 2
+    },
+    "claimed": {
+     "U": 0,
+     "claimed": 1,
+     "multi-round measured": 1,
+     "none": 0,
+     "single transfer measured": 1
+    },
+    "multi-round measured": {
+     "U": 0,
+     "claimed": 0,
+     "multi-round measured": 1,
+     "none": 0,
+     "single transfer measured": 0
+    },
+    "none": {
+     "U": 0,
+     "claimed": 0,
+     "multi-round measured": 0,
+     "none": 0,
+     "single transfer measured": 0
+    },
+    "single transfer measured": {
+     "U": 1,
+     "claimed": 0,
+     "multi-round measured": 0,
+     "none": 0,
+     "single transfer measured": 1
+    }
+   },
+   "unknown": {
+    "both_U": 16,
+    "coder1_U": 21,
+    "coder2_U": 17,
+    "positive_agreement_U": 0.842,
+    "agreement_on_known_vs_U": 0.778
+   }
+  },
+  "cost_discovery": {
+   "agreement": 0.889,
+   "kappa": 0.777,
+   "ac1": 0.779,
+   "ci_cluster": {
+    "agreement": [
+     0.704,
+     1.0,
+     10000
+    ],
+    "kappa": [
+     0.394,
+     1.0,
+     10000
+    ],
+    "ac1": [
+     0.427,
+     1.0,
+     10000
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.741,
+     1.0,
+     10000
+    ],
+    "kappa": [
+     0.488,
+     1.0,
+     10000
+    ],
+    "ac1": [
+     0.544,
+     1.0,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "not reported": 15,
+     "partial": 12
+    },
+    "coder2": {
+     "not reported": 14,
+     "partial": 13
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "not reported": {
+     "not reported": 13,
+     "partial": 2
+    },
+    "partial": {
+     "not reported": 1,
+     "partial": 11
+    }
+   },
+   "unknown": null
+  },
+  "cost_verification": {
+   "agreement": 0.852,
+   "kappa": 0.571,
+   "ac1": 0.774,
+   "ci_cluster": {
+    "agreement": [
+     0.667,
+     1.0,
+     10000
+    ],
+    "kappa": [
+     0.184,
+     1.0,
+     9972
+    ],
+    "ac1": [
+     0.373,
+     1.0,
+     9972
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.704,
+     0.963,
+     10000
+    ],
+    "kappa": [
+     0.103,
+     0.899,
+     9999
+    ],
+    "ac1": [
+     0.519,
+     0.952,
+     9999
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "not reported": 21,
+     "partial": 6
+    },
+    "coder2": {
+     "not reported": 21,
+     "partial": 6
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "not reported": {
+     "not reported": 19,
+     "partial": 2
+    },
+    "partial": {
+     "not reported": 2,
+     "partial": 4
+    }
+   },
+   "unknown": null
+  },
+  "cost_storage": {
+   "agreement": 0.926,
+   "kappa": 0.0,
+   "ac1": 0.92,
+   "ci_cluster": {
+    "agreement": [
+     0.81,
+     1.0,
+     10000
+    ],
+    "kappa": [
+     0.0,
+     0.0,
+     8844
+    ],
+    "ac1": [
+     0.767,
+     0.97,
+     8844
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.815,
+     1.0,
+     10000
+    ],
+    "kappa": [
+     0.0,
+     0.0,
+     8755
+    ],
+    "ac1": [
+     0.777,
+     0.962,
+     8755
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "not reported": 27
+    },
+    "coder2": {
+     "not reported": 25,
+     "reported": 2
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "not reported": {
+     "not reported": 25,
+     "reported": 2
+    },
+    "reported": {
+     "not reported": 0,
+     "reported": 0
+    }
+   },
+   "unknown": null
+  },
+  "cost_execution": {
+   "agreement": 0.704,
+   "kappa": 0.339,
+   "ac1": 0.619,
+   "ci_cluster": {
+    "agreement": [
+     0.545,
+     0.88,
+     10000
+    ],
+    "kappa": [
+     0.136,
+     0.619,
+     9999
+    ],
+    "ac1": [
+     0.373,
+     0.862,
+     9999
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.519,
+     0.852,
+     10000
+    ],
+    "kappa": [
+     0.011,
+     0.648,
+     10000
+    ],
+    "ac1": [
+     0.35,
+     0.827,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "not reported": 20,
+     "reported": 7
+    },
+    "coder2": {
+     "reported": 6,
+     "not reported": 18,
+     "partial": 3
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "not reported": {
+     "not reported": 16,
+     "partial": 1,
+     "reported": 3
+    },
+    "partial": {
+     "not reported": 0,
+     "partial": 0,
+     "reported": 0
+    },
+    "reported": {
+     "not reported": 2,
+     "partial": 2,
+     "reported": 3
+    }
+   },
+   "unknown": null
+  },
+  "net_reported": {
+   "agreement": 0.556,
+   "kappa": 0.0,
+   "ac1": 0.321,
+   "ci_cluster": {
+    "agreement": [
+     0.37,
+     0.789,
+     10000
+    ],
+    "kappa": [
+     0.0,
+     0.0,
+     9999
+    ],
+    "ac1": [
+     -0.107,
+     0.741,
+     9999
+    ]
+   },
+   "ci_unit": {
+    "agreement": [
+     0.37,
+     0.741,
+     10000
+    ],
+    "kappa": [
+     0.0,
+     0.0,
+     10000
+    ],
+    "ac1": [
+     -0.107,
+     0.665,
+     10000
+    ]
+   },
+   "prevalence": {
+    "coder1": {
+     "U": 12,
+     "no": 15
+    },
+    "coder2": {
+     "no": 27
+    }
+   },
+   "confusion_rows_coder1_cols_coder2": {
+    "U": {
+     "U": 0,
+     "no": 12
+    },
+    "no": {
+     "U": 0,
+     "no": 15
+    }
+   },
+   "unknown": {
+    "both_U": 0,
+    "coder1_U": 12,
+    "coder2_U": 0,
+    "positive_agreement_U": 0.0,
+    "agreement_on_known_vs_U": 0.556
+   }
+  }
+ },
+ "notes": "Cluster bootstrap resamples the 15 sources with replacement (B=10000, seed fixed); with so few clusters, and several sources contributing one unit, the intervals are approximate. Draws in which a field has a single category give an undefined kappa and are dropped from that interval; the third number in each interval is how many draws remained."
+}

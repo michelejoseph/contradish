@@ -9,7 +9,7 @@ Date: 2026-12-27. Public. Neither coding has been changed; both are published (`
 Two limits matter for reading the agreement:
 
 - **Blinding was by instruction only.** No technical barrier stopped the agent from reading coder 1's files. Its report says it read none, and I have no evidence otherwise, but this cannot be checked.
-- **Both coders are Claude.** Agreement between two instances of one model is not the independence that a human second coder would give. Shared biases would inflate agreement. The disagreements below are therefore if anything an underestimate of how much the coding depends on the coder.
+- **Both coders are Claude.** Agreement between two instances of one model is not the independence that a human second coder would give. *(Corrected 2026-12-27; see "Corrections" at the end.)* The direction and size of the effect on agreement are unknown. Shared tendencies could raise agreement. Other differences between the sessions could lower it: reading depth, the sources available to each, and whether evidence was weighed before or after freezing. So could the second coder's different operating context.
 
 The protocol fixed no procedure for resolving disagreements, so none is applied here. Both codings stand side by side.
 
@@ -68,3 +68,41 @@ Sensitivity on coder 2's codes:
 4. **The provenance rubric is not reliable enough** to settle claims about whether a system or a person supplied a representation. A future census on this question would need worked examples for the cases that split these coders (library learners, human-written methods executed by the system, held-out tests designed by people) and a human second coder.
 
 The census verdicts as published are not changed by this note. The record of Q1 should now be read as: **rejected under coder 1, not rejected under coder 2; the rejection depends on attributing joint human–system representations to the system.**
+
+## Extended statistics (added 2026-12-27)
+
+`reliability_extended.py` reports, for every field:
+- raw agreement, Cohen's kappa and Gwet's AC1 (less sensitive to skewed category prevalence);
+- category prevalence per coder and the full confusion matrix;
+- agreement on unknown (U) classifications;
+- 95% intervals from a **cluster bootstrap that resamples the 15 source papers**, keeping units from one paper together, with a unit-level bootstrap beside it.
+
+The results are in `reliability_extended_results.txt` and `.json`. With 15 clusters, several of them contributing one unit, the intervals are approximate.
+
+| Field | Agreement | Kappa (cluster 95% CI) | AC1 |
+|---|---|---|---|
+| level | 0.704 | 0.491 (0.118 to 0.792) | 0.582 |
+| borderline | 0.630 | 0.043 (−0.345 to 0.432) | 0.399 |
+| objective | 0.778 | 0.239 (0.000 to 0.593) | 0.740 |
+| representation | 0.481 | 0.119 (−0.078 to 0.362) | 0.365 |
+| transformation | 0.370 | 0.229 (0.097 to 0.405) | 0.176 |
+| generalization | 0.370 | 0.205 (−0.043 to 0.374) | 0.162 |
+| verification | 0.593 | 0.402 (0.178 to 0.747) | 0.481 |
+| reuse | 0.704 | 0.323 (0.078 to 0.515) | 0.622 |
+| rounds | 0.704 | 0.392 (0.065 to 0.679) | 0.663 |
+| cost_discovery | 0.889 | 0.777 (0.394 to 1.000) | 0.779 |
+| cost_verification | 0.852 | 0.571 (0.184 to 1.000) | 0.774 |
+| cost_storage | 0.926 | 0.000 (degenerate) | 0.920 |
+| cost_execution | 0.704 | 0.339 (0.136 to 0.619) | 0.619 |
+| net_reported | 0.556 | 0.000 (degenerate) | 0.321 |
+
+What the extra statistics show:
+- **Representation.** The kappa interval includes zero, so agreement on the field the Q1 verdict depends on is not distinguishable from chance. Of the three units coder 1 coded S, coder 2 coded one H and two J. Of the eight coder 1 coded U, coder 2 coded five H, two J and one U.
+- **Unknowns.** Agreement on U is low wherever coder 1 used U often. Positive agreement on U is 0.22 for representation, 0.18 for transformation and 0.00 for verification. In reuse and rounds most U codes are shared (positive agreement 0.87 and 0.84). Whether a source documents a component at all is itself unreliable.
+- **Prevalence.** AC1 is much higher than kappa for objective, reuse, rounds, cost_storage and net_reported, where one category dominates. Kappa understates agreement there, and the two statistics should be read together.
+- **Clustering.** For level, cost_execution and transformation, the cluster intervals are wider than or shifted from the unit-level ones, since one source (AE, six units) carries much of the weight.
+
+## Corrections
+
+- **2026-12-27.** The original text said that two Claude coders would inflate agreement, so the disagreements were "if anything an underestimate". There is no evidence for that direction, and it has been replaced by the statement that the direction and size are unknown. The same unsupported claim was made in a chat summary; this entry corrects it.
+- **2026-12-27.** The apparent inconsistency between coder 2's zero Q1 units and three Q2 units is explained in `Q1_Q2_AUDIT.md`. Q2's frozen rule accepts joint and transformation provenance, which Q1's does not. It is not a bug, and no verdict is changed.

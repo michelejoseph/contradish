@@ -1,0 +1,94 @@
+units 27, sources 15: {'AE': 6, 'AGE': 2, 'AT': 2, 'AUTOGEN': 1, 'BB': 1, 'CYPRESS': 1, 'DC': 2, 'DGM': 1, 'FAR': 1, 'FS': 2, 'GK': 2, 'HR': 2, 'KIDS': 1, 'SI': 1, 'SRD': 2}
+
+level: agree 0.704 kappa 0.491 AC1 0.582 | cluster CI kappa (0.118, 0.792, 10000) | unit CI kappa (0.152, 0.76, 10000)
+   confusion (rows coder 1, columns coder 2): L1  L2  L3
+                           L1 [5, 3, 0]
+                           L2 [3, 11, 1]
+                           L3 [0, 1, 3]
+
+borderline: agree 0.63 kappa 0.043 AC1 0.399 | cluster CI kappa (-0.345, 0.432, 10000) | unit CI kappa (-0.295, 0.43, 10000)
+   confusion (rows coder 1, columns coder 2): False  True
+                        False [15, 6]
+                         True [4, 2]
+
+objective: agree 0.778 kappa 0.239 AC1 0.74 | cluster CI kappa (0.0, 0.593, 9909) | unit CI kappa (-0.095, 0.62, 9999)
+   confusion (rows coder 1, columns coder 2): H  J  U
+                            H [20, 0, 1]
+                            J [1, 0, 1]
+                            U [3, 0, 1]
+   unknowns: {'both_U': 1, 'coder1_U': 4, 'coder2_U': 3, 'positive_agreement_U': 0.286, 'agreement_on_known_vs_U': 0.815}
+
+representation: agree 0.481 kappa 0.119 AC1 0.365 | cluster CI kappa (-0.078, 0.362, 10000) | unit CI kappa (-0.065, 0.32, 10000)
+   confusion (rows coder 1, columns coder 2): H  J  S  U
+                            H [12, 2, 0, 0]
+                            J [2, 0, 0, 0]
+                            S [1, 2, 0, 0]
+                            U [5, 2, 0, 1]
+   unknowns: {'both_U': 1, 'coder1_U': 8, 'coder2_U': 1, 'positive_agreement_U': 0.222, 'agreement_on_known_vs_U': 0.741}
+
+transformation: agree 0.37 kappa 0.229 AC1 0.176 | cluster CI kappa (0.097, 0.405, 10000) | unit CI kappa (0.097, 0.385, 10000)
+   confusion (rows coder 1, columns coder 2): H  J  S  U
+                            H [7, 1, 7, 0]
+                            J [0, 1, 0, 0]
+                            S [0, 0, 1, 0]
+                            U [0, 4, 5, 1]
+   unknowns: {'both_U': 1, 'coder1_U': 10, 'coder2_U': 1, 'positive_agreement_U': 0.182, 'agreement_on_known_vs_U': 0.667}
+
+generalization: agree 0.37 kappa 0.205 AC1 0.162 | cluster CI kappa (-0.043, 0.374, 10000) | unit CI kappa (-0.013, 0.417, 10000)
+   confusion (rows coder 1, columns coder 2): H  J  S  U
+                            H [2, 5, 2, 0]
+                            J [1, 1, 2, 0]
+                            S [0, 1, 3, 0]
+                            U [1, 5, 0, 4]
+   unknowns: {'both_U': 4, 'coder1_U': 10, 'coder2_U': 4, 'positive_agreement_U': 0.571, 'agreement_on_known_vs_U': 0.778}
+
+verification: agree 0.593 kappa 0.402 AC1 0.481 | cluster CI kappa (0.178, 0.747, 10000) | unit CI kappa (0.179, 0.629, 10000)
+   confusion (rows coder 1, columns coder 2): H  J  S  U
+                            H [1, 0, 1, 0]
+                            J [0, 6, 1, 0]
+                            S [0, 1, 9, 0]
+                            U [0, 3, 5, 0]
+   unknowns: {'both_U': 0, 'coder1_U': 8, 'coder2_U': 0, 'positive_agreement_U': 0.0, 'agreement_on_known_vs_U': 0.704}
+
+reuse: agree 0.704 kappa 0.323 AC1 0.622 | cluster CI kappa (0.078, 0.515, 10000) | unit CI kappa (0.048, 0.612, 10000)
+   confusion (rows coder 1, columns coder 2): U  claimed  measured
+                            U [17, 1, 3]
+                      claimed [0, 0, 2]
+                     measured [1, 1, 2]
+   unknowns: {'both_U': 17, 'coder1_U': 21, 'coder2_U': 18, 'positive_agreement_U': 0.872, 'agreement_on_known_vs_U': 0.815}
+
+rounds: agree 0.704 kappa 0.392 AC1 0.663 | cluster CI kappa (0.065, 0.679, 10000) | unit CI kappa (0.082, 0.677, 10000)
+   confusion (rows coder 1, columns coder 2): U  claimed  multi-round measured  none  single transfer measured
+                            U [16, 1, 1, 1, 2]
+                      claimed [0, 1, 1, 0, 1]
+         multi-round measured [0, 0, 1, 0, 0]
+                         none [0, 0, 0, 0, 0]
+     single transfer measured [1, 0, 0, 0, 1]
+   unknowns: {'both_U': 16, 'coder1_U': 21, 'coder2_U': 17, 'positive_agreement_U': 0.842, 'agreement_on_known_vs_U': 0.778}
+
+cost_discovery: agree 0.889 kappa 0.777 AC1 0.779 | cluster CI kappa (0.394, 1.0, 10000) | unit CI kappa (0.488, 1.0, 10000)
+   confusion (rows coder 1, columns coder 2): not reported  partial
+                 not reported [13, 2]
+                      partial [1, 11]
+
+cost_verification: agree 0.852 kappa 0.571 AC1 0.774 | cluster CI kappa (0.184, 1.0, 9972) | unit CI kappa (0.103, 0.899, 9999)
+   confusion (rows coder 1, columns coder 2): not reported  partial
+                 not reported [19, 2]
+                      partial [2, 4]
+
+cost_storage: agree 0.926 kappa 0.0 AC1 0.92 | cluster CI kappa (0.0, 0.0, 8844) | unit CI kappa (0.0, 0.0, 8755)
+   confusion (rows coder 1, columns coder 2): not reported  reported
+                 not reported [25, 2]
+                     reported [0, 0]
+
+cost_execution: agree 0.704 kappa 0.339 AC1 0.619 | cluster CI kappa (0.136, 0.619, 9999) | unit CI kappa (0.011, 0.648, 10000)
+   confusion (rows coder 1, columns coder 2): not reported  partial  reported
+                 not reported [16, 1, 3]
+                      partial [0, 0, 0]
+                     reported [2, 2, 3]
+
+net_reported: agree 0.556 kappa 0.0 AC1 0.321 | cluster CI kappa (0.0, 0.0, 9999) | unit CI kappa (0.0, 0.0, 10000)
+   confusion (rows coder 1, columns coder 2): U  no
+                            U [0, 12]
+                           no [0, 15]
+   unknowns: {'both_U': 0, 'coder1_U': 12, 'coder2_U': 0, 'positive_agreement_U': 0.0, 'agreement_on_known_vs_U': 0.556}
