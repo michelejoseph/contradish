@@ -1,0 +1,10 @@
+writer,observed,sd_between_cases,delta,cases_for_80pct_power_alpha_0167
+haiku,-0.067,0.155,0.05,101
+haiku,-0.067,0.155,0.08,40
+haiku,-0.067,0.155,0.1,26
+sonnet,-0.137,0.13,0.05,71
+sonnet,-0.137,0.13,0.08,28
+sonnet,-0.137,0.13,0.1,18
+opus,-0.027,0.077,0.05,25
+opus,-0.027,0.077,0.08,10
+opus,-0.027,0.077,0.1,7

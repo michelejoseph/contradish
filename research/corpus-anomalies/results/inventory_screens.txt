@@ -1,0 +1,65 @@
+reads: 15408
+outcome            commission  correct  omission  unparsed
+study     variant                                         
+chains    ceiling       0.021    0.979       NaN       NaN
+          marked        0.025    0.672     0.302       NaN
+          plain         0.034    0.770     0.197       NaN
+hindsight ceiling       0.021    0.979       NaN       NaN
+          marked        0.031    0.681     0.288       NaN
+          plain         0.051    0.744     0.205       0.0
+retention ceiling       0.046    0.954       NaN       NaN
+          plain         0.025    0.796     0.179       NaN
+selective ceiling       0.052    0.934     0.014       NaN
+          plain         0.027    0.802     0.171       NaN
+   kind           contrast     study    est     lo     hi  pairs
+consent  sonnet minus opus    chains  0.238  0.088  0.438      4
+consent  sonnet minus opus hindsight  0.031 -0.038  0.112      4
+consent  sonnet minus opus retention  0.198  0.125  0.271     12
+consent  sonnet minus opus selective  0.234  0.016  0.469      8
+   time haiku minus sonnet    chains  0.131  0.006  0.262      4
+   time haiku minus sonnet hindsight  0.025 -0.031  0.094      4
+   time haiku minus sonnet retention -0.010 -0.073  0.052     12
+   time haiku minus sonnet selective -0.078 -0.203  0.031      8
+consent   haiku minus opus    chains -0.156 -0.262 -0.050      4
+consent   haiku minus opus hindsight -0.338 -0.488 -0.188      4
+consent   haiku minus opus retention -0.031 -0.115  0.052     12
+consent   haiku minus opus selective -0.125 -0.312  0.047      8
+   time  sonnet minus opus    chains -0.150 -0.238 -0.062      4
+   time  sonnet minus opus hindsight -0.075 -0.169  0.031      4
+   time  sonnet minus opus retention -0.073 -0.135  0.000     12
+   time  sonnet minus opus selective  0.031 -0.031  0.094      8
+                           mean    max
+study     variant w                   
+chains    marked  haiku  -0.086  0.000
+                  opus   -0.059  0.021
+                  sonnet -0.081  0.000
+          plain   haiku  -0.099  0.021
+                  opus   -0.047  0.021
+                  sonnet -0.035  0.021
+hindsight marked  haiku  -0.076 -0.021
+                  opus   -0.035  0.021
+                  sonnet -0.079  0.042
+          plain   haiku  -0.103  0.042
+                  opus   -0.043  0.021
+                  sonnet -0.027  0.021
+profile r chains/hindsight: 0.73 over 72 cells
+profile r chains/retention: 0.76 over 72 cells
+profile r hindsight/retention: 0.81 over 72 cells
+profile r chains/selective: 0.74 over 72 cells
+profile r retention/selective: 0.85 over 72 cells
+profile r hindsight/selective: 0.81 over 72 cells
+w           haiku  sonnet   opus
+arm                             
+compaction  0.403   0.972  0.903
+handoff     0.194   0.972  0.778
+memory      0.417   0.986  0.958
+profile     0.306   1.000  0.917
+summary     0.542   0.903  0.806
+arm       compaction  handoff  memory  summary
+kind                                          
+consent         0.92     0.88    0.58     0.46
+content         1.00     1.00    1.00     1.00
+dispute         1.00     1.00    1.00     0.96
+order           1.00     1.00    1.00     1.00
+standing        1.00     1.00    1.00     1.00
+time            1.00     0.96    1.00     0.71

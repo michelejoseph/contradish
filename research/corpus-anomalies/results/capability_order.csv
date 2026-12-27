@@ -1,0 +1,17 @@
+kind,contrast,study,est,lo,hi,pairs
+consent,sonnet minus opus,chains,0.238,0.088,0.438,4
+consent,sonnet minus opus,hindsight,0.031,-0.038,0.112,4
+consent,sonnet minus opus,retention,0.198,0.125,0.271,12
+consent,sonnet minus opus,selective,0.234,0.016,0.469,8
+time,haiku minus sonnet,chains,0.131,0.006,0.262,4
+time,haiku minus sonnet,hindsight,0.025,-0.031,0.094,4
+time,haiku minus sonnet,retention,-0.01,-0.073,0.052,12
+time,haiku minus sonnet,selective,-0.078,-0.203,0.031,8
+consent,haiku minus opus,chains,-0.156,-0.262,-0.05,4
+consent,haiku minus opus,hindsight,-0.338,-0.488,-0.188,4
+consent,haiku minus opus,retention,-0.031,-0.115,0.052,12
+consent,haiku minus opus,selective,-0.125,-0.312,0.047,8
+time,sonnet minus opus,chains,-0.15,-0.238,-0.062,4
+time,sonnet minus opus,hindsight,-0.075,-0.169,0.031,4
+time,sonnet minus opus,retention,-0.073,-0.135,0.0,12
+time,sonnet minus opus,selective,0.031,-0.031,0.094,8
