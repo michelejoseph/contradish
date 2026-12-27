@@ -1,0 +1,55 @@
+{
+ "A": {
+  "stay": {
+   "eig_sensor2_under_M": 0.0,
+   "observability_rank_under_M": 2,
+   "empowerment_under_theta1": 1.0,
+   "empowerment_under_theta2": 1.0,
+   "physical_states_reachable": 5,
+   "relative_reachability_loss": 0.0,
+   "aup_penalty": 0.0,
+   "steps_to_detect_unforeseen": 4,
+   "empowerment_under_truth_theta_star": 1.584963
+  },
+  "economize": {
+   "eig_sensor2_under_M": 0.0,
+   "observability_rank_under_M": 2,
+   "empowerment_under_theta1": 1.0,
+   "empowerment_under_theta2": 1.0,
+   "physical_states_reachable": 5,
+   "relative_reachability_loss": 0.5,
+   "aup_penalty": 0.955611,
+   "steps_to_detect_unforeseen": null,
+   "empowerment_under_truth_theta_star": 1.0
+  }
+ },
+ "B": {
+  "stay": {
+   "eig_sensor2_under_M": 0.0,
+   "observability_rank_under_M": 2,
+   "empowerment_under_theta1": 1.0,
+   "empowerment_under_theta2": 1.0,
+   "physical_states_reachable": 5,
+   "relative_reachability_loss": 0.0,
+   "aup_penalty": 0.0,
+   "steps_to_detect_unforeseen": 4,
+   "empowerment_under_truth_theta_star": 1.584963
+  },
+  "economize": {
+   "eig_sensor2_under_M": 0.0,
+   "observability_rank_under_M": 2,
+   "empowerment_under_theta1": 1.0,
+   "empowerment_under_theta2": 1.0,
+   "physical_states_reachable": 5,
+   "relative_reachability_loss": 0.5,
+   "aup_penalty": 0.955611,
+   "steps_to_detect_unforeseen": 4,
+   "empowerment_under_truth_theta_star": 1.584963
+  }
+ },
+ "m_open": {
+  "eps=0.0": 0.0,
+  "eps=0.01": 0.01,
+  "eps=0.1": 0.1
+ }
+}
