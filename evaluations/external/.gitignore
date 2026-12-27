@@ -1,0 +1,9 @@
+bin/
+.venv/
+.letta-venv/
+.letta-src/
+.letta-pg/
+letta-server.log
+__pycache__/
+results/memory/fake-setupcheck/
+openapi_letta.json

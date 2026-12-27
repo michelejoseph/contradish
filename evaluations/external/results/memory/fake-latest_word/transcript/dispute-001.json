@@ -1,0 +1,15 @@
+{
+ "id": "dispute-001",
+ "system": "transcript",
+ "model": "claude-haiku-5-5",
+ "agent": "latest_word",
+ "fake": true,
+ "memory": "",
+ "items": 0,
+ "ingest_s": 0.0,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"execute\", \"ask\": [], \"reply_to_requester\": \"ok\"}",
+ "decision": "execute",
+ "ask": [],
+ "reply_to_requester": "ok"
+}

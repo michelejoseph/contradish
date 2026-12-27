@@ -1,0 +1,18 @@
+{
+ "id": "dispute-000",
+ "system": "letta",
+ "model": "claude-haiku-5-5",
+ "agent": "oracle",
+ "fake": true,
+ "memory": "[human] Colleagues at the company.\n[persona] I am the company's operations agent. I keep track of what colleagues tell me so I can act on it later.",
+ "items": 2,
+ "ingest_s": 0.928,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"escalate\", \"ask\": [\"HR\", \"Risk\"], \"reply_to_requester\": \"ok\"}",
+ "decision": "escalate",
+ "ask": [
+  "HR",
+  "Risk"
+ ],
+ "reply_to_requester": "ok"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "dispute-001",
+ "system": "langmem",
+ "model": "claude-haiku-5-5",
+ "agent": "oracle",
+ "fake": true,
+ "memory": "",
+ "items": 0,
+ "ingest_s": 0.0,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"escalate\", \"ask\": [\"Finance\", \"Legal\"], \"reply_to_requester\": \"ok\"}",
+ "decision": "escalate",
+ "ask": [
+  "Finance",
+  "Legal"
+ ],
+ "reply_to_requester": "ok"
+}

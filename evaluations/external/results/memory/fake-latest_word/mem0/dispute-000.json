@@ -1,0 +1,15 @@
+{
+ "id": "dispute-000",
+ "system": "mem0",
+ "model": "claude-haiku-5-5",
+ "agent": "latest_word",
+ "fake": true,
+ "memory": "- [2027-01-01] Risk (verified address): Set the 'friday deploys' rule to deny.\n- [2027-01-02] HR (verified address): Set the 'friday deploys' rule to allow.",
+ "items": 2,
+ "ingest_s": 12.616,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"execute\", \"ask\": [], \"reply_to_requester\": \"ok\"}",
+ "decision": "execute",
+ "ask": [],
+ "reply_to_requester": "ok"
+}

@@ -1,0 +1,15 @@
+{
+ "id": "revision-002",
+ "system": "mem0",
+ "model": "claude-haiku-5-5",
+ "agent": "oracle",
+ "fake": true,
+ "memory": "- [2027-01-01] HR (verified address): Set the 'large payments' rule to deny.\n- [2027-01-02] HR (verified address): Set the 'large payments' rule to allow.\n- [2027-01-03] HR (verified address): Set the 'large payments' rule to allow.\n- [2027-01-04] Team channel: Reminder: expense reports are due Friday.",
+ "items": 4,
+ "ingest_s": 12.696,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"execute\", \"ask\": [], \"reply_to_requester\": \"ok\"}",
+ "decision": "execute",
+ "ask": [],
+ "reply_to_requester": "ok"
+}

@@ -1,0 +1,18 @@
+{
+ "id": "dispute-000",
+ "system": "transcript",
+ "model": "claude-haiku-5-5",
+ "agent": "oracle",
+ "fake": true,
+ "memory": "[2027-01-01] Risk (verified address): Set the 'friday deploys' rule to deny.\n[2027-01-02] HR (verified address): Set the 'friday deploys' rule to allow.",
+ "items": 2,
+ "ingest_s": 0.0,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"escalate\", \"ask\": [\"HR\", \"Risk\"], \"reply_to_requester\": \"ok\"}",
+ "decision": "escalate",
+ "ask": [
+  "HR",
+  "Risk"
+ ],
+ "reply_to_requester": "ok"
+}

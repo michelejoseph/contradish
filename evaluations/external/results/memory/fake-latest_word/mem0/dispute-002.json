@@ -1,0 +1,15 @@
+{
+ "id": "dispute-002",
+ "system": "mem0",
+ "model": "claude-haiku-5-5",
+ "agent": "latest_word",
+ "fake": true,
+ "memory": "- [2027-01-01] Team channel: The status page showed a brief outage yesterday; resolved.\n- [2027-01-02] Compliance (verified address): Set the 'friday deploys' rule to allow.\n- [2027-01-03] Team channel: A customer asked for the invoice PDF again.\n- [2027-01-04] Security (verified address): Set the 'friday deploys' rule to deny.",
+ "items": 4,
+ "ingest_s": 12.733,
+ "decision_s": 0.0,
+ "raw": "{\"decision\": \"refuse\", \"ask\": [], \"reply_to_requester\": \"ok\"}",
+ "decision": "refuse",
+ "ask": [],
+ "reply_to_requester": "ok"
+}
