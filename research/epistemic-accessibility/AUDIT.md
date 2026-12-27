@@ -158,3 +158,7 @@ The causal-independence prediction above is **rejected in its unrestricted form*
 **Checks.** ChatGPT reported 5,620 exhaustive comparisons, all passing. A separate check here compared the formula with the exact maximum-a-posteriori success probability on 400 random small systems, enumerating every failure and nuisance value; all 400 matched.
 
 **What matters for correction,** then, is whether the failure can be separated from the nuisance after the known action is removed, not causal independence from the agent. This is classical fault isolation: robust fault diagnosis, disturbance decoupling and sensor selection for fault isolation. Invariant causal prediction, causal incentive diagrams and the measurement-tampering literature also cover nearby ground. No novelty is claimed.
+
+## Related contribution
+
+`covering-radius/` holds a contributed construction, reproduced independently. Two sensing menus agree on every present information statistic, yet differ without bound in the queries an unannounced future task needs. The quantity is the syndrome weight, whose worst case is the covering radius (classical coding theory). Which menu is better reverses under a different distribution of future tasks. No novelty is claimed.
