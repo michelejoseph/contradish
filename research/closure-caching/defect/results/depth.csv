@@ -1,0 +1,4 @@
+matroid,ranks,instances,instances_with_3layer_gap,max_gap,gap>0_with_both_adjacent_pairs_gap_free,gap>g12+g23,gap>max_of_all_pairs
+"U(4,6)+p","(2, 3, 4)",19375,377,1,6,6,0
+"U(5,7)+p","(2, 3, 4)",1456,0,0,0,0,0
+M(K6),"(2, 3, 4)",1286,0,0,0,0,0

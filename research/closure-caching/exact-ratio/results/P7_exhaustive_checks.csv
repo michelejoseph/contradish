@@ -1,0 +1,4 @@
+sequences,violations_opt_lower,violations_opt_upper,violations_alg_bound,opt_minus_segs_plus1,ambient,q,m,max_length,seconds
+960799,0,0,0,"{1: 49, 2: 960750}",3,2,2,7,10.5
+402233,0,0,0,"{1: 65, 2: 402168}",3,3,2,5,7.7
+813615,0,0,0,"{1: 75, 2: 12180, 3: 801360}",4,2,3,5,14.3

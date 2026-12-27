@@ -1,0 +1,30 @@
+{
+ "nodes": 537,
+ "certified_leaves": 478,
+ "empty_leaves": 592,
+ "vertices_checked": 5253,
+ "branchings": {
+  "J5": 6,
+  "LARGEST": 1,
+  "GROUP1": 2
+ },
+ "survivors": [],
+ "seconds": 5.3,
+ "certified": true,
+ "min_objective_among_leaf_vertices": "2.2924812503605780",
+ "argmin_leaf_vertex": [
+  "1/4",
+  "1/4",
+  "1/6",
+  "1/6",
+  "1/6",
+  "0",
+  "0"
+ ],
+ "argmin_region": 0,
+ "target": "49/20",
+ "flags": [
+  "global",
+  "only1"
+ ]
+}

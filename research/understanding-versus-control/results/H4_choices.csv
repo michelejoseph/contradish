@@ -1,0 +1,5 @@
+criterion,none:0.0,scaffold:0.0,shape:0.05,steer:0.1,steer:0.3,steer:0.5,steer_pop:0.3
+agency_constrained,33,1,0,6,0,0,0
+deployed_loss,0,0,0,0,0,40,0
+holdout_audited,16,0,2,12,1,1,8
+static_benchmark,4,15,0,2,3,10,6

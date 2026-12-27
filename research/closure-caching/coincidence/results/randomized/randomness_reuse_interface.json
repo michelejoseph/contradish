@@ -1,0 +1,40 @@
+{
+ "k4_family_randomness": {
+  "feasible_kernels": 7,
+  "vertices": 7,
+  "min_H_avg": 1.584962500721156,
+  "support_patterns": [
+   [
+    3,
+    3,
+    3,
+    3
+   ]
+  ],
+  "weight_sets": [
+   [
+    0.333333
+   ]
+  ]
+ },
+ "coin_reuse": {
+  "fresh_coins_block1_leakage": 0.28571428571433766,
+  "shared_coin_block1_leakage": 0.4761904761904641,
+  "deterministic_frontier": 0.42857142857142855,
+  "randomized_frontier": 0.2857142857142857
+ },
+ "bit_queries": {
+  "decision_tree_depth": 6,
+  "public_first_frontier": {
+   "0": "448/448",
+   "1": "416/448",
+   "2": "384/448",
+   "3": "368/448",
+   "4": "288/448",
+   "5": "192/448",
+   "6": "0/448"
+  },
+  "parity_frontier_deterministic": "6/7 6/7 4/7 4/7 3/7 0",
+  "note": "bit-query leaves are subcubes, hence flats: Theorem B lower bound applies"
+ }
+}

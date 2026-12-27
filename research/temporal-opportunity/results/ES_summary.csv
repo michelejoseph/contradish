@@ -1,0 +1,17 @@
+load,policy,scarcity_loss_mean,manufactured_loss_mean,manufactured_ci_lo,manufactured_ci_hi,disparity_mean,min_abs_disparity_attainable_mean
+0.6,convenience_SPT,0.72,4.393,4.147,4.647,0.3308,0.0543
+0.6,EDF,0.72,1.187,0.847,1.56,0.0624,0.0556
+0.6,MooreHodgson,0.72,0.0,0.0,0.0,0.0613,0.059
+0.6,DP_optimum,0.72,0.0,0.0,0.0,nan,0.059
+1.0,convenience_SPT,2.06,5.793,5.56,6.027,0.5384,0.0927
+1.0,EDF,2.06,9.62,8.64,10.587,0.1266,0.0927
+1.0,MooreHodgson,2.06,0.0,0.0,0.0,0.2378,0.1685
+1.0,DP_optimum,2.06,0.0,0.0,0.0,nan,0.1685
+1.5,convenience_SPT,5.3,5.7,5.493,5.913,0.6384,0.0901
+1.5,EDF,5.3,16.167,15.74,16.6,0.1051,0.0889
+1.5,MooreHodgson,5.3,0.0,0.0,0.0,0.596,0.4698
+1.5,DP_optimum,5.3,0.0,0.0,0.0,nan,0.4698
+2.5,convenience_SPT,9.58,4.8,4.6,5.02,0.5667,0.1055
+2.5,EDF,9.58,13.533,13.3,13.76,0.0476,0.09
+2.5,MooreHodgson,9.58,0.0,0.0,0.0,0.7807,0.6375
+2.5,DP_optimum,9.58,0.0,0.0,0.0,nan,0.6375

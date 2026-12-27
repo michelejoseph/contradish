@@ -1,0 +1,97 @@
+{
+ "partA": {
+  "AD": {
+   "vertices": 23,
+   "all_ge_19_8_exact": true,
+   "min_H": "2.402518266288",
+   "argmin": [
+    "1/4",
+    "1/4",
+    "3/16",
+    "5/32",
+    "1/8",
+    "1/32"
+   ]
+  },
+  "AE": {
+   "vertices": 18,
+   "all_ge_19_8_exact": true,
+   "min_H": "2.410394084171",
+   "argmin": [
+    "1/4",
+    "1/4",
+    "11/60",
+    "3/20",
+    "2/15",
+    "1/30"
+   ]
+  },
+  "CD": {
+   "vertices": 10,
+   "all_ge_19_8_exact": true,
+   "min_H": "2.3750",
+   "argmin": [
+    "1/4",
+    "1/4",
+    "1/4",
+    "1/8",
+    "1/16",
+    "1/16"
+   ]
+  },
+  "CE": {
+   "vertices": 10,
+   "all_ge_19_8_exact": true,
+   "min_H": "2.427694271103",
+   "argmin": [
+    "1/4",
+    "1/4",
+    "1/6",
+    "1/6",
+    "1/8",
+    "1/24"
+   ]
+  },
+  "H_q_equals_19_8": true
+ },
+ "partB_without_M6": {
+  "cases": 96,
+  "vertex_region_pairs": 793,
+  "min_objective": "2.3750",
+  "argmin": [
+   "1/4",
+   "1/4",
+   "1/4",
+   "1/8",
+   "1/16",
+   "1/16",
+   "0"
+  ],
+  "argmin_region": 0,
+  "seconds": 82.8,
+  "all_ge_19_8_exact": true
+ },
+ "partB_with_M6": {
+  "cases": 576,
+  "vertex_region_pairs": 1724,
+  "min_objective": "2.39624062518028",
+  "argmin": [
+   "1/4",
+   "1/4",
+   "1/4",
+   "1/12",
+   "1/12",
+   "1/12",
+   "0"
+  ],
+  "argmin_region": 0,
+  "seconds": 694.2,
+  "all_ge_19_8_exact": true,
+  "all_ge_239/100": true,
+  "all_ge_12/5": false,
+  "all_ge_241/100": false,
+  "all_ge_121/50": false,
+  "all_ge_243/100": false,
+  "all_ge_49/20": false
+ }
+}

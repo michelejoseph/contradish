@@ -1,0 +1,86 @@
+{
+ "a_K4_s2": {
+  "R_uniform": 1.0,
+  "F_uniform": 3.0,
+  "g_lp_lower": {
+   "0": 1.0,
+   "0.25": 1.51585615139413,
+   "0.5": 2.03171230278826,
+   "0.75": 2.542406115709518,
+   "1.0": 3.0
+  },
+  "certificate_F_le_1_plus_2R_max_violation_grid": 0.04571555798464111,
+  "certificate_max_violation_random": 0.04743392242973443,
+  "conclusion": "g_U(h) = 1 + 2h on [0, 1] if both violations <= 0"
+ },
+ "b_single_letter_scheme": {
+  "E_F_remaining": 2.0,
+  "I_X_K_given_M": "1/2",
+  "leakage": 0.33333333333333337
+ },
+ "c_xor_scheme": {
+  "I_X_K_given_M_total_bits": 1.0,
+  "H_K_given_M_total_bits": 1.0,
+  "per_block_budget": 0.5,
+  "list_sizes_per_block": [
+   [
+    2,
+    2
+   ]
+  ],
+  "remaining_marginal_observer_block1": 3.0,
+  "remaining_marginal_observer_block2": 3.0,
+  "remaining_with_other_block_block1": 0.0,
+  "remaining_with_other_block_block2": 0.0,
+  "single_letter_bound_g_U_half": 2.03171230278826
+ },
+ "d_nonuniform_prior": {
+  "g_P0_at_1": 0.4689955935892812,
+  "profile_without_mean_constraint_at_1": 1.0,
+  "reason": "E F = E H(p) <= H(P0) by concavity, attained by p = P0 with K = X (cost H(P0) <= 1)"
+ },
+ "e_korner_nonuniform": [
+  {
+   "H_G1_upper": 1.8430997115592724,
+   "H_G1_lower": 1.842909463638384,
+   "H_G2_upper": 1.7509003917575303,
+   "H_G2_lower": 1.750564715518343,
+   "certified_different": true
+  },
+  {
+   "H_G1_upper": 1.7210582228544848,
+   "H_G1_lower": 1.7207655418734538,
+   "H_G2_upper": 1.7268266286186775,
+   "H_G2_lower": 1.726698245303064,
+   "certified_different": true
+  },
+  {
+   "H_G1_upper": 1.7526365199423766,
+   "H_G1_lower": 1.7523475133320618,
+   "H_G2_upper": 1.752141035304593,
+   "H_G2_lower": 1.7519405829056118,
+   "certified_different": true
+  },
+  {
+   "H_G1_upper": 1.8367842296994414,
+   "H_G1_lower": 1.8365668299001752,
+   "H_G2_upper": 1.7909195775825528,
+   "H_G2_lower": 1.7907476273348422,
+   "certified_different": true
+  },
+  {
+   "H_G1_upper": 1.6946801907805713,
+   "H_G1_lower": 1.6944604458820034,
+   "H_G2_upper": 1.6958324446106094,
+   "H_G2_lower": 1.6956823994135557,
+   "certified_different": true
+  },
+  {
+   "H_G1_upper": 1.8112376476296592,
+   "H_G1_lower": 1.8109961205589857,
+   "H_G2_upper": 1.9130725790167862,
+   "H_G2_lower": 1.9127787224435875,
+   "certified_different": true
+  }
+ ]
+}

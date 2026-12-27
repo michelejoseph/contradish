@@ -1,0 +1,1621 @@
+instance,seed,workload,policy,t,oracle_calls,setup_calls,ops,storage_bits,errors,refuted_at,yes_rate,flip_lb
+binary n16 r5,0,uniform,direct (no reuse),10,20,0,10,0,0,,0.2,
+binary n16 r5,0,uniform,direct (no reuse),30,60,0,30,0,0,,0.3,
+binary n16 r5,0,uniform,direct (no reuse),100,200,0,100,0,0,,0.23,
+binary n16 r5,0,uniform,direct (no reuse),300,600,0,300,0,0,,0.26,
+binary n16 r5,0,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.265,
+binary n16 r5,0,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.25866666666666666,
+binary n16 r5,0,uniform,memo (proof cache),10,20,0,10,380,0,,0.2,
+binary n16 r5,0,uniform,memo (proof cache),30,60,0,30,1140,0,,0.3,
+binary n16 r5,0,uniform,memo (proof cache),100,186,0,100,3534,0,,0.23,
+binary n16 r5,0,uniform,memo (proof cache),300,496,0,300,9424,0,,0.26,
+binary n16 r5,0,uniform,memo (proof cache),1000,1394,0,1000,26486,0,,0.265,
+binary n16 r5,0,uniform,memo (proof cache),1500,1910,0,1500,36290,0,,0.25866666666666666,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),10,20,0,180,380,0,,0.2,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),30,58,0,1684,1102,0,,0.3,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),100,149,0,14742,2831,0,,0.23,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),300,412,0,114590,7828,0,,0.26,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),1000,1123,0,1023889,21337,0,,0.265,
+binary n16 r5,0,uniform,rank-bound reasoner (all matroids),1500,1507,0,2056146,28633,0,,0.25866666666666666,
+binary n16 r5,0,uniform,rules: circuits + nogoods,10,40,0,52,960,0,,0.2,
+binary n16 r5,0,uniform,rules: circuits + nogoods,30,129,0,494,3031,0,,0.3,
+binary n16 r5,0,uniform,rules: circuits + nogoods,100,310,0,5511,7690,0,,0.23,
+binary n16 r5,0,uniform,rules: circuits + nogoods,300,541,0,33944,14119,0,,0.26,
+binary n16 r5,0,uniform,rules: circuits + nogoods,1000,884,0,181842,24316,0,,0.265,
+binary n16 r5,0,uniform,rules: circuits + nogoods,1500,1004,0,295173,27836,0,,0.25866666666666666,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,10,214,0,52,4266,0,,0.2,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,30,523,0,420,10457,0,,0.3,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,100,1265,0,3815,25375,0,,0.23,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,300,2051,0,19790,41249,0,,0.26,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,1000,3146,0,94269,63434,0,,0.265,
+binary n16 r5,0,uniform,rules: circuits + nogoods generalised,1500,3574,0,151865,72086,0,,0.25866666666666666,
+binary n16 r5,0,uniform,"structure learner, binary prior",10,71,71,291,1420,0,,0.2,
+binary n16 r5,0,uniform,"structure learner, binary prior",30,71,71,706,1420,0,,0.3,
+binary n16 r5,0,uniform,"structure learner, binary prior",100,71,71,2021,1420,0,,0.23,
+binary n16 r5,0,uniform,"structure learner, binary prior",300,71,71,6131,1420,0,,0.26,
+binary n16 r5,0,uniform,"structure learner, binary prior",1000,71,71,20461,1420,0,,0.265,
+binary n16 r5,0,uniform,"structure learner, binary prior",1500,71,71,30536,1420,0,,0.25866666666666666,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",10,71,16,567,1420,0,,0.2,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",30,71,16,982,1420,0,,0.3,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",100,71,16,2297,1420,0,,0.23,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",300,71,16,6407,1420,0,,0.26,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",1000,71,16,20737,1420,0,,0.265,
+binary n16 r5,0,uniform,"structure learner, binary prior, lazy",1500,71,16,30812,1420,0,,0.25866666666666666,
+binary n16 r5,0,uniform,"structure learner, ternary prior",10,88,88,1188,1775,0,,0.2,
+binary n16 r5,0,uniform,"structure learner, ternary prior",30,88,88,3263,1775,1,,0.3,
+binary n16 r5,0,uniform,"structure learner, ternary prior",100,88,88,9838,1775,4,,0.23,
+binary n16 r5,0,uniform,"structure learner, ternary prior",300,88,88,30388,1775,16,,0.26,
+binary n16 r5,0,uniform,"structure learner, ternary prior",1000,88,88,102038,1775,49,,0.265,
+binary n16 r5,0,uniform,"structure learner, ternary prior",1500,88,88,152413,1775,67,,0.25866666666666666,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",10,71,71,291,1420,0,,0.2,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",30,71,71,706,1420,0,,0.3,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",100,75,71,2021,1496,0,,0.23,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",300,84,71,6131,1667,0,,0.26,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1000,110,71,20461,2161,0,,0.265,
+binary n16 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1500,133,71,30536,2598,0,,0.25866666666666666,
+binary n16 r5,0,local,direct (no reuse),10,20,0,10,0,0,,0.3,
+binary n16 r5,0,local,direct (no reuse),30,60,0,30,0,0,,0.43333333333333335,
+binary n16 r5,0,local,direct (no reuse),100,200,0,100,0,0,,0.35,
+binary n16 r5,0,local,direct (no reuse),300,600,0,300,0,0,,0.2733333333333333,
+binary n16 r5,0,local,direct (no reuse),1000,2000,0,1000,0,0,,0.258,
+binary n16 r5,0,local,direct (no reuse),1500,3000,0,1500,0,0,,0.2633333333333333,
+binary n16 r5,0,local,memo (proof cache),10,20,0,10,380,0,,0.3,
+binary n16 r5,0,local,memo (proof cache),30,51,0,30,969,0,,0.43333333333333335,
+binary n16 r5,0,local,memo (proof cache),100,140,0,100,2660,0,,0.35,
+binary n16 r5,0,local,memo (proof cache),300,275,0,300,5225,0,,0.2733333333333333,
+binary n16 r5,0,local,memo (proof cache),1000,539,0,1000,10241,0,,0.258,
+binary n16 r5,0,local,memo (proof cache),1500,698,0,1500,13262,0,,0.2633333333333333,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),10,16,0,136,304,0,,0.3,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),30,42,0,1034,798,0,,0.43333333333333335,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),100,99,0,9126,1881,0,,0.35,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),300,193,0,49715,3667,0,,0.2733333333333333,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),1000,384,0,310868,7296,0,,0.258,
+binary n16 r5,0,local,rank-bound reasoner (all matroids),1500,473,0,561655,8987,0,,0.2633333333333333,
+binary n16 r5,0,local,rules: circuits + nogoods,10,38,0,61,922,0,,0.3,
+binary n16 r5,0,local,rules: circuits + nogoods,30,61,0,341,1579,0,,0.43333333333333335,
+binary n16 r5,0,local,rules: circuits + nogoods,100,154,0,3148,4126,0,,0.35,
+binary n16 r5,0,local,rules: circuits + nogoods,300,233,0,14558,6587,0,,0.2733333333333333,
+binary n16 r5,0,local,rules: circuits + nogoods,1000,361,0,66138,10499,0,,0.258,
+binary n16 r5,0,local,rules: circuits + nogoods,1500,426,0,107328,12454,0,,0.2633333333333333,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,10,187,0,55,3733,0,,0.3,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,30,344,0,275,6856,0,,0.43333333333333335,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,100,827,0,2073,16533,0,,0.35,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,300,1204,0,8739,24116,0,,0.2733333333333333,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,1000,1517,0,36669,30503,0,,0.258,
+binary n16 r5,0,local,rules: circuits + nogoods generalised,1500,1689,0,58840,33991,0,,0.2633333333333333,
+binary n16 r5,0,local,"structure learner, binary prior",10,71,71,256,1420,0,,0.3,
+binary n16 r5,0,local,"structure learner, binary prior",30,71,71,696,1420,0,,0.43333333333333335,
+binary n16 r5,0,local,"structure learner, binary prior",100,71,71,2181,1420,0,,0.35,
+binary n16 r5,0,local,"structure learner, binary prior",300,71,71,6146,1420,0,,0.2733333333333333,
+binary n16 r5,0,local,"structure learner, binary prior",1000,71,71,20186,1420,0,,0.258,
+binary n16 r5,0,local,"structure learner, binary prior",1500,71,71,30241,1420,0,,0.2633333333333333,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",10,51,16,331,1020,0,,0.3,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",30,56,16,824,1120,0,,0.43333333333333335,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",100,66,16,2433,1320,0,,0.35,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",300,71,16,6469,1420,0,,0.2733333333333333,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",1000,71,16,20509,1420,0,,0.258,
+binary n16 r5,0,local,"structure learner, binary prior, lazy",1500,71,16,30564,1420,0,,0.2633333333333333,
+binary n16 r5,0,local,"structure learner, ternary prior",10,88,88,1013,1775,0,,0.3,
+binary n16 r5,0,local,"structure learner, ternary prior",30,88,88,3213,1775,0,,0.43333333333333335,
+binary n16 r5,0,local,"structure learner, ternary prior",100,88,88,10638,1775,2,,0.35,
+binary n16 r5,0,local,"structure learner, ternary prior",300,88,88,30463,1775,6,,0.2733333333333333,
+binary n16 r5,0,local,"structure learner, ternary prior",1000,88,88,100663,1775,13,,0.258,
+binary n16 r5,0,local,"structure learner, ternary prior",1500,88,88,150938,1775,16,,0.2633333333333333,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",10,71,71,256,1420,0,,0.3,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",30,71,71,696,1420,0,,0.43333333333333335,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",100,75,71,2181,1496,0,,0.35,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",300,84,71,6146,1667,0,,0.2733333333333333,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",1000,109,71,20186,2142,0,,0.258,
+binary n16 r5,0,local,"binary prior + spot checks p=0.02, fallback",1500,128,71,30241,2503,0,,0.2633333333333333,
+binary n16 r5,1,uniform,direct (no reuse),10,20,0,10,0,0,,0.3,
+binary n16 r5,1,uniform,direct (no reuse),30,60,0,30,0,0,,0.3333333333333333,
+binary n16 r5,1,uniform,direct (no reuse),100,200,0,100,0,0,,0.3,
+binary n16 r5,1,uniform,direct (no reuse),300,600,0,300,0,0,,0.22666666666666666,
+binary n16 r5,1,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.214,
+binary n16 r5,1,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.22666666666666666,
+binary n16 r5,1,uniform,memo (proof cache),10,20,0,10,380,0,,0.3,
+binary n16 r5,1,uniform,memo (proof cache),30,60,0,30,1140,0,,0.3333333333333333,
+binary n16 r5,1,uniform,memo (proof cache),100,189,0,100,3591,0,,0.3,
+binary n16 r5,1,uniform,memo (proof cache),300,517,0,300,9823,0,,0.22666666666666666,
+binary n16 r5,1,uniform,memo (proof cache),1000,1376,0,1000,26144,0,,0.214,
+binary n16 r5,1,uniform,memo (proof cache),1500,1886,0,1500,35834,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),10,20,0,180,380,0,,0.3,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),30,60,0,1740,1140,0,,0.3333333333333333,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),100,169,0,16718,3211,0,,0.3,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),300,430,0,127477,8170,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),1000,1114,0,1018941,21166,0,,0.214,
+binary n16 r5,1,uniform,rank-bound reasoner (all matroids),1500,1489,0,2032489,28291,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rules: circuits + nogoods,10,46,0,50,1074,0,,0.3,
+binary n16 r5,1,uniform,rules: circuits + nogoods,30,152,0,539,3488,0,,0.3333333333333333,
+binary n16 r5,1,uniform,rules: circuits + nogoods,100,313,0,5403,7527,0,,0.3,
+binary n16 r5,1,uniform,rules: circuits + nogoods,300,527,0,33148,13653,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rules: circuits + nogoods,1000,832,0,166752,22648,0,,0.214,
+binary n16 r5,1,uniform,rules: circuits + nogoods,1500,909,0,261525,24971,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,10,213,0,50,4247,0,,0.3,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,30,514,0,446,10286,0,,0.3333333333333333,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,100,1184,0,4056,23736,0,,0.3,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,300,1963,0,19343,39477,0,,0.22666666666666666,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,1000,2999,0,86829,60441,0,,0.214,
+binary n16 r5,1,uniform,rules: circuits + nogoods generalised,1500,3302,0,139083,66578,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, binary prior",10,71,71,261,1420,0,,0.3,
+binary n16 r5,1,uniform,"structure learner, binary prior",30,71,71,701,1420,0,,0.3333333333333333,
+binary n16 r5,1,uniform,"structure learner, binary prior",100,71,71,2191,1420,0,,0.3,
+binary n16 r5,1,uniform,"structure learner, binary prior",300,71,71,6241,1420,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, binary prior",1000,71,71,20101,1420,0,,0.214,
+binary n16 r5,1,uniform,"structure learner, binary prior",1500,71,71,30081,1420,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",10,71,16,513,1420,0,,0.3,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",30,71,16,953,1420,0,,0.3333333333333333,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",100,71,16,2443,1420,0,,0.3,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",300,71,16,6493,1420,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",1000,71,16,20353,1420,0,,0.214,
+binary n16 r5,1,uniform,"structure learner, binary prior, lazy",1500,71,16,30333,1420,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, ternary prior",10,85,85,1035,1718,0,,0.3,
+binary n16 r5,1,uniform,"structure learner, ternary prior",30,85,85,3235,1718,1,,0.3333333333333333,
+binary n16 r5,1,uniform,"structure learner, ternary prior",100,85,85,10685,1718,4,,0.3,
+binary n16 r5,1,uniform,"structure learner, ternary prior",300,85,85,30935,1718,10,,0.22666666666666666,
+binary n16 r5,1,uniform,"structure learner, ternary prior",1000,85,85,100235,1718,33,,0.214,
+binary n16 r5,1,uniform,"structure learner, ternary prior",1500,85,85,150135,1718,59,,0.22666666666666666,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",10,71,71,261,1420,0,,0.3,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",30,73,71,701,1458,0,,0.3333333333333333,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",100,75,71,2191,1496,0,,0.3,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",300,89,71,6241,1762,0,,0.22666666666666666,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1000,109,71,20101,2142,0,,0.214,
+binary n16 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1500,126,71,30081,2465,0,,0.22666666666666666,
+binary n16 r5,1,local,direct (no reuse),10,20,0,10,0,0,,0.2,
+binary n16 r5,1,local,direct (no reuse),30,60,0,30,0,0,,0.2,
+binary n16 r5,1,local,direct (no reuse),100,200,0,100,0,0,,0.33,
+binary n16 r5,1,local,direct (no reuse),300,600,0,300,0,0,,0.2633333333333333,
+binary n16 r5,1,local,direct (no reuse),1000,2000,0,1000,0,0,,0.278,
+binary n16 r5,1,local,direct (no reuse),1500,3000,0,1500,0,0,,0.25933333333333336,
+binary n16 r5,1,local,memo (proof cache),10,18,0,10,342,0,,0.2,
+binary n16 r5,1,local,memo (proof cache),30,47,0,30,893,0,,0.2,
+binary n16 r5,1,local,memo (proof cache),100,122,0,100,2318,0,,0.33,
+binary n16 r5,1,local,memo (proof cache),300,243,0,300,4617,0,,0.2633333333333333,
+binary n16 r5,1,local,memo (proof cache),1000,502,0,1000,9538,0,,0.278,
+binary n16 r5,1,local,memo (proof cache),1500,660,0,1500,12540,0,,0.25933333333333336,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),10,18,0,145,342,0,,0.2,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),30,34,0,1077,646,0,,0.2,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),100,82,0,6932,1558,0,,0.33,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),300,172,0,41880,3268,0,,0.2633333333333333,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),1000,361,0,264683,6859,0,,0.278,
+binary n16 r5,1,local,rank-bound reasoner (all matroids),1500,459,0,479816,8721,0,,0.25933333333333336,
+binary n16 r5,1,local,rules: circuits + nogoods,10,22,0,42,598,0,,0.2,
+binary n16 r5,1,local,rules: circuits + nogoods,30,45,0,295,1255,0,,0.2,
+binary n16 r5,1,local,rules: circuits + nogoods,100,125,0,1993,3315,0,,0.33,
+binary n16 r5,1,local,rules: circuits + nogoods,300,207,0,11881,5933,0,,0.2633333333333333,
+binary n16 r5,1,local,rules: circuits + nogoods,1000,378,0,62531,11022,0,,0.278,
+binary n16 r5,1,local,rules: circuits + nogoods,1500,422,0,105256,12498,0,,0.25933333333333336,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,10,208,0,42,4132,0,,0.2,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,30,374,0,250,7446,0,,0.2,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,100,592,0,1399,11848,0,,0.33,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,300,993,0,6540,19907,0,,0.2633333333333333,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,1000,1401,0,30627,28179,0,,0.278,
+binary n16 r5,1,local,rules: circuits + nogoods generalised,1500,1637,0,52353,32923,0,,0.25933333333333336,
+binary n16 r5,1,local,"structure learner, binary prior",10,71,71,256,1420,0,,0.2,
+binary n16 r5,1,local,"structure learner, binary prior",30,71,71,611,1420,0,,0.2,
+binary n16 r5,1,local,"structure learner, binary prior",100,71,71,1991,1420,0,,0.33,
+binary n16 r5,1,local,"structure learner, binary prior",300,71,71,6011,1420,0,,0.2633333333333333,
+binary n16 r5,1,local,"structure learner, binary prior",1000,71,71,20241,1420,0,,0.278,
+binary n16 r5,1,local,"structure learner, binary prior",1500,71,71,30151,1420,0,,0.25933333333333336,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",10,51,16,365,1020,0,,0.2,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",30,61,16,779,1220,0,,0.2,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",100,71,16,2295,1420,0,,0.33,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",300,71,16,6315,1420,0,,0.2633333333333333,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",1000,71,16,20545,1420,0,,0.278,
+binary n16 r5,1,local,"structure learner, binary prior, lazy",1500,71,16,30455,1420,0,,0.25933333333333336,
+binary n16 r5,1,local,"structure learner, ternary prior",10,85,85,1010,1718,0,,0.2,
+binary n16 r5,1,local,"structure learner, ternary prior",30,85,85,2785,1718,0,,0.2,
+binary n16 r5,1,local,"structure learner, ternary prior",100,85,85,9685,1718,0,,0.33,
+binary n16 r5,1,local,"structure learner, ternary prior",300,85,85,29785,1718,0,,0.2633333333333333,
+binary n16 r5,1,local,"structure learner, ternary prior",1000,85,85,100935,1718,2,,0.278,
+binary n16 r5,1,local,"structure learner, ternary prior",1500,85,85,150485,1718,4,,0.25933333333333336,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",10,71,71,256,1420,0,,0.2,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",30,73,71,611,1458,0,,0.2,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",100,75,71,1991,1496,0,,0.33,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",300,87,71,6011,1724,0,,0.2633333333333333,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",1000,107,71,20241,2104,0,,0.278,
+binary n16 r5,1,local,"binary prior + spot checks p=0.02, fallback",1500,123,71,30151,2408,0,,0.25933333333333336,
+binary n16 r5,2,uniform,direct (no reuse),10,20,0,10,0,0,,0.2,
+binary n16 r5,2,uniform,direct (no reuse),30,60,0,30,0,0,,0.23333333333333334,
+binary n16 r5,2,uniform,direct (no reuse),100,200,0,100,0,0,,0.27,
+binary n16 r5,2,uniform,direct (no reuse),300,600,0,300,0,0,,0.26,
+binary n16 r5,2,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.25,
+binary n16 r5,2,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.24333333333333335,
+binary n16 r5,2,uniform,memo (proof cache),10,20,0,10,380,0,,0.2,
+binary n16 r5,2,uniform,memo (proof cache),30,60,0,30,1140,0,,0.23333333333333334,
+binary n16 r5,2,uniform,memo (proof cache),100,189,0,100,3591,0,,0.27,
+binary n16 r5,2,uniform,memo (proof cache),300,512,0,300,9728,0,,0.26,
+binary n16 r5,2,uniform,memo (proof cache),1000,1367,0,1000,25973,0,,0.25,
+binary n16 r5,2,uniform,memo (proof cache),1500,1883,0,1500,35777,0,,0.24333333333333335,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),10,18,0,176,342,0,,0.2,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),30,54,0,1540,1026,0,,0.23333333333333334,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),100,158,0,15949,3002,0,,0.27,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),300,413,0,119355,7847,0,,0.26,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),1000,1063,0,1004506,20197,0,,0.25,
+binary n16 r5,2,uniform,rank-bound reasoner (all matroids),1500,1433,0,2028088,27227,0,,0.24333333333333335,
+binary n16 r5,2,uniform,rules: circuits + nogoods,10,40,0,55,960,0,,0.2,
+binary n16 r5,2,uniform,rules: circuits + nogoods,30,125,0,483,2955,0,,0.23333333333333334,
+binary n16 r5,2,uniform,rules: circuits + nogoods,100,340,0,5533,8160,0,,0.27,
+binary n16 r5,2,uniform,rules: circuits + nogoods,300,579,0,34921,14921,0,,0.26,
+binary n16 r5,2,uniform,rules: circuits + nogoods,1000,837,0,173094,22823,0,,0.25,
+binary n16 r5,2,uniform,rules: circuits + nogoods,1500,934,0,279322,25806,0,,0.24333333333333335,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,10,174,0,40,3466,0,,0.2,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,30,462,0,355,9238,0,,0.23333333333333334,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,100,1178,0,3928,23662,0,,0.27,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,300,2041,0,20497,41079,0,,0.26,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,1000,3010,0,91370,60670,0,,0.25,
+binary n16 r5,2,uniform,rules: circuits + nogoods generalised,1500,3425,0,144508,69075,0,,0.24333333333333335,
+binary n16 r5,2,uniform,"structure learner, binary prior",10,71,71,276,1420,0,,0.2,
+binary n16 r5,2,uniform,"structure learner, binary prior",30,71,71,711,1420,0,,0.23333333333333334,
+binary n16 r5,2,uniform,"structure learner, binary prior",100,71,71,2121,1420,0,,0.27,
+binary n16 r5,2,uniform,"structure learner, binary prior",300,71,71,6226,1420,0,,0.26,
+binary n16 r5,2,uniform,"structure learner, binary prior",1000,71,71,20301,1420,0,,0.25,
+binary n16 r5,2,uniform,"structure learner, binary prior",1500,71,71,30301,1420,0,,0.24333333333333335,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",10,66,16,421,1320,0,,0.2,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",30,71,16,927,1420,0,,0.23333333333333334,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",100,71,16,2337,1420,0,,0.27,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",300,71,16,6442,1420,0,,0.26,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",1000,71,16,20517,1420,0,,0.25,
+binary n16 r5,2,uniform,"structure learner, binary prior, lazy",1500,71,16,30517,1420,0,,0.24333333333333335,
+binary n16 r5,2,uniform,"structure learner, ternary prior",10,88,88,1113,1775,0,,0.2,
+binary n16 r5,2,uniform,"structure learner, ternary prior",30,88,88,3288,1775,0,,0.23333333333333334,
+binary n16 r5,2,uniform,"structure learner, ternary prior",100,88,88,10338,1775,0,,0.27,
+binary n16 r5,2,uniform,"structure learner, ternary prior",300,88,88,30863,1775,8,,0.26,
+binary n16 r5,2,uniform,"structure learner, ternary prior",1000,88,88,101238,1775,44,,0.25,
+binary n16 r5,2,uniform,"structure learner, ternary prior",1500,88,88,151238,1775,68,,0.24333333333333335,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",10,71,71,276,1420,0,,0.2,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",30,71,71,711,1420,0,,0.23333333333333334,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",100,71,71,2121,1420,0,,0.27,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",300,79,71,6226,1572,0,,0.26,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1000,103,71,20301,2028,0,,0.25,
+binary n16 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1500,127,71,30301,2484,0,,0.24333333333333335,
+binary n16 r5,2,local,direct (no reuse),10,20,0,10,0,0,,0.1,
+binary n16 r5,2,local,direct (no reuse),30,60,0,30,0,0,,0.2,
+binary n16 r5,2,local,direct (no reuse),100,200,0,100,0,0,,0.22,
+binary n16 r5,2,local,direct (no reuse),300,600,0,300,0,0,,0.25,
+binary n16 r5,2,local,direct (no reuse),1000,2000,0,1000,0,0,,0.229,
+binary n16 r5,2,local,direct (no reuse),1500,3000,0,1500,0,0,,0.226,
+binary n16 r5,2,local,memo (proof cache),10,18,0,10,342,0,,0.1,
+binary n16 r5,2,local,memo (proof cache),30,56,0,30,1064,0,,0.2,
+binary n16 r5,2,local,memo (proof cache),100,145,0,100,2755,0,,0.22,
+binary n16 r5,2,local,memo (proof cache),300,273,0,300,5187,0,,0.25,
+binary n16 r5,2,local,memo (proof cache),1000,527,0,1000,10013,0,,0.229,
+binary n16 r5,2,local,memo (proof cache),1500,687,0,1500,13053,0,,0.226,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),10,16,0,140,304,0,,0.1,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),30,38,0,1216,722,0,,0.2,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),100,89,0,9269,1691,0,,0.22,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),300,172,0,52065,3268,0,,0.25,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),1000,340,0,318284,6460,0,,0.229,
+binary n16 r5,2,local,rank-bound reasoner (all matroids),1500,451,0,598702,8569,0,,0.226,
+binary n16 r5,2,local,rules: circuits + nogoods,10,26,0,49,674,0,,0.1,
+binary n16 r5,2,local,rules: circuits + nogoods,30,94,0,462,2346,0,,0.2,
+binary n16 r5,2,local,rules: circuits + nogoods,100,166,0,3122,4294,0,,0.22,
+binary n16 r5,2,local,rules: circuits + nogoods,300,239,0,13168,6501,0,,0.25,
+binary n16 r5,2,local,rules: circuits + nogoods,1000,357,0,58832,10283,0,,0.229,
+binary n16 r5,2,local,rules: circuits + nogoods,1500,401,0,97439,11659,0,,0.226,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,10,190,0,41,3770,0,,0.1,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,30,364,0,286,7276,0,,0.2,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,100,540,0,1736,10840,0,,0.22,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,300,970,0,6927,19430,0,,0.25,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,1000,1578,0,30094,31702,0,,0.229,
+binary n16 r5,2,local,rules: circuits + nogoods generalised,1500,1854,0,48130,37266,0,,0.226,
+binary n16 r5,2,local,"structure learner, binary prior",10,71,71,286,1420,0,,0.1,
+binary n16 r5,2,local,"structure learner, binary prior",30,71,71,731,1420,0,,0.2,
+binary n16 r5,2,local,"structure learner, binary prior",100,71,71,2111,1420,0,,0.22,
+binary n16 r5,2,local,"structure learner, binary prior",300,71,71,6246,1420,0,,0.25,
+binary n16 r5,2,local,"structure learner, binary prior",1000,71,71,20116,1420,0,,0.229,
+binary n16 r5,2,local,"structure learner, binary prior",1500,71,71,30176,1420,0,,0.226,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",10,41,16,273,820,0,,0.1,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",30,56,16,859,1120,0,,0.2,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",100,71,16,2434,1420,0,,0.22,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",300,71,16,6569,1420,0,,0.25,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",1000,71,16,20439,1420,0,,0.229,
+binary n16 r5,2,local,"structure learner, binary prior, lazy",1500,71,16,30499,1420,0,,0.226,
+binary n16 r5,2,local,"structure learner, ternary prior",10,88,88,1163,1775,0,,0.1,
+binary n16 r5,2,local,"structure learner, ternary prior",30,88,88,3388,1775,2,,0.2,
+binary n16 r5,2,local,"structure learner, ternary prior",100,88,88,10288,1775,6,,0.22,
+binary n16 r5,2,local,"structure learner, ternary prior",300,88,88,30963,1775,24,,0.25,
+binary n16 r5,2,local,"structure learner, ternary prior",1000,88,88,100313,1775,58,,0.229,
+binary n16 r5,2,local,"structure learner, ternary prior",1500,88,88,150613,1775,74,,0.226,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",10,71,71,286,1420,0,,0.1,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",30,71,71,731,1420,0,,0.2,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",100,71,71,2111,1420,0,,0.22,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",300,79,71,6246,1572,0,,0.25,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",1000,99,71,20116,1952,0,,0.229,
+binary n16 r5,2,local,"binary prior + spot checks p=0.02, fallback",1500,122,71,30176,2389,0,,0.226,
+graphic n15 r6,0,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,
+graphic n15 r6,0,uniform,direct (no reuse),30,60,0,30,0,0,,0.2,
+graphic n15 r6,0,uniform,direct (no reuse),100,200,0,100,0,0,,0.27,
+graphic n15 r6,0,uniform,direct (no reuse),300,600,0,300,0,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.249,
+graphic n15 r6,0,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,memo (proof cache),10,20,0,10,360,0,,0.0,
+graphic n15 r6,0,uniform,memo (proof cache),30,58,0,30,1044,0,,0.2,
+graphic n15 r6,0,uniform,memo (proof cache),100,188,0,100,3384,0,,0.27,
+graphic n15 r6,0,uniform,memo (proof cache),300,528,0,300,9504,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,memo (proof cache),1000,1481,0,1000,26658,0,,0.249,
+graphic n15 r6,0,uniform,memo (proof cache),1500,2072,0,1500,37296,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),10,20,0,180,360,0,,0.0,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),30,53,0,1561,954,0,,0.2,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),100,158,0,15463,2844,0,,0.27,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),300,411,0,123187,7398,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),1000,1103,0,1069565,19854,0,,0.249,
+graphic n15 r6,0,uniform,rank-bound reasoner (all matroids),1500,1507,0,2194087,27126,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,10,20,0,45,550,0,,0.0,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,30,116,0,502,2658,0,,0.2,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,100,256,0,4444,6014,0,,0.27,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,300,401,0,24343,10144,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,1000,638,0,108389,16652,0,,0.249,
+graphic n15 r6,0,uniform,rules: circuits + nogoods,1500,712,0,170906,18725,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,10,232,0,45,4366,0,,0.0,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,30,532,0,455,10108,0,,0.2,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,100,919,0,3044,17511,0,,0.27,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,300,1471,0,13391,28093,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,1000,2258,0,53902,43209,0,,0.249,
+graphic n15 r6,0,uniform,rules: circuits + nogoods generalised,1500,2570,0,83202,49224,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,"structure learner, binary prior",10,68,68,314,1293,0,,0.0,
+graphic n15 r6,0,uniform,"structure learner, binary prior",30,68,68,860,1293,0,,0.2,
+graphic n15 r6,0,uniform,"structure learner, binary prior",100,68,68,2810,1293,0,,0.27,
+graphic n15 r6,0,uniform,"structure learner, binary prior",300,68,68,8300,1293,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,"structure learner, binary prior",1000,68,68,27296,1293,0,,0.249,
+graphic n15 r6,0,uniform,"structure learner, binary prior",1500,68,68,41006,1293,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",10,68,15,509,1293,0,,0.0,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",30,68,15,1055,1293,0,,0.2,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",100,68,15,3005,1293,0,,0.27,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",300,68,15,8495,1293,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",1000,68,15,27491,1293,0,,0.249,
+graphic n15 r6,0,uniform,"structure learner, binary prior, lazy",1500,68,15,41201,1293,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",10,78,78,1554,1504,0,,0.0,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",30,78,78,4830,1504,0,,0.2,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",100,78,78,16530,1504,0,,0.27,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",300,78,78,49470,1504,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",1000,78,78,163446,1504,0,,0.249,
+graphic n15 r6,0,uniform,"structure learner, ternary prior",1500,78,78,245706,1504,0,,0.24533333333333332,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",10,68,68,314,1293,0,,0.0,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",30,68,68,860,1293,0,,0.2,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",100,72,68,2810,1365,0,,0.27,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",300,82,68,8300,1545,0,,0.24333333333333335,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",1000,109,68,27296,2031,0,,0.249,
+graphic n15 r6,0,uniform,"binary prior + spot checks p=0.02, fallback",1500,131,68,41006,2427,0,,0.24533333333333332,
+graphic n15 r6,0,local,direct (no reuse),10,20,0,10,0,0,,0.1,
+graphic n15 r6,0,local,direct (no reuse),30,60,0,30,0,0,,0.13333333333333333,
+graphic n15 r6,0,local,direct (no reuse),100,200,0,100,0,0,,0.23,
+graphic n15 r6,0,local,direct (no reuse),300,600,0,300,0,0,,0.21666666666666667,
+graphic n15 r6,0,local,direct (no reuse),1000,2000,0,1000,0,0,,0.22,
+graphic n15 r6,0,local,direct (no reuse),1500,3000,0,1500,0,0,,0.222,
+graphic n15 r6,0,local,memo (proof cache),10,20,0,10,360,0,,0.1,
+graphic n15 r6,0,local,memo (proof cache),30,58,0,30,1044,0,,0.13333333333333333,
+graphic n15 r6,0,local,memo (proof cache),100,165,0,100,2970,0,,0.23,
+graphic n15 r6,0,local,memo (proof cache),300,364,0,300,6552,0,,0.21666666666666667,
+graphic n15 r6,0,local,memo (proof cache),1000,672,0,1000,12096,0,,0.22,
+graphic n15 r6,0,local,memo (proof cache),1500,848,0,1500,15264,0,,0.222,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),10,14,0,156,252,0,,0.1,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),30,40,0,1240,720,0,,0.13333333333333333,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),100,114,0,11069,2052,0,,0.23,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),300,222,0,65137,3996,0,,0.21666666666666667,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),1000,446,0,406870,8028,0,,0.22,
+graphic n15 r6,0,local,rank-bound reasoner (all matroids),1500,547,0,733789,9846,0,,0.222,
+graphic n15 r6,0,local,rules: circuits + nogoods,10,30,0,44,711,0,,0.1,
+graphic n15 r6,0,local,rules: circuits + nogoods,30,76,0,331,1805,0,,0.13333333333333333,
+graphic n15 r6,0,local,rules: circuits + nogoods,100,161,0,2562,3886,0,,0.23,
+graphic n15 r6,0,local,rules: circuits + nogoods,300,290,0,13689,7272,0,,0.21666666666666667,
+graphic n15 r6,0,local,rules: circuits + nogoods,1000,439,0,62392,11531,0,,0.22,
+graphic n15 r6,0,local,rules: circuits + nogoods,1500,509,0,105354,13532,0,,0.222,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,10,172,0,37,3248,0,,0.1,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,30,327,0,219,6190,0,,0.13333333333333333,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,100,586,0,1504,11118,0,,0.23,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,300,932,0,6649,17783,0,,0.21666666666666667,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,1000,1304,0,28835,24973,0,,0.22,
+graphic n15 r6,0,local,rules: circuits + nogoods generalised,1500,1435,0,48126,27521,0,,0.222,
+graphic n15 r6,0,local,"structure learner, binary prior",10,68,68,344,1293,0,,0.1,
+graphic n15 r6,0,local,"structure learner, binary prior",30,68,68,812,1293,0,,0.13333333333333333,
+graphic n15 r6,0,local,"structure learner, binary prior",100,68,68,2780,1293,0,,0.23,
+graphic n15 r6,0,local,"structure learner, binary prior",300,68,68,8246,1293,0,,0.21666666666666667,
+graphic n15 r6,0,local,"structure learner, binary prior",1000,68,68,27104,1293,0,,0.22,
+graphic n15 r6,0,local,"structure learner, binary prior",1500,68,68,41042,1293,0,,0.222,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",10,45,15,371,855,0,,0.1,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",30,68,15,1016,1293,0,,0.13333333333333333,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",100,68,15,2984,1293,0,,0.23,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",300,68,15,8450,1293,0,,0.21666666666666667,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",1000,68,15,27308,1293,0,,0.22,
+graphic n15 r6,0,local,"structure learner, binary prior, lazy",1500,68,15,41246,1293,0,,0.222,
+graphic n15 r6,0,local,"structure learner, ternary prior",10,78,78,1734,1504,0,,0.1,
+graphic n15 r6,0,local,"structure learner, ternary prior",30,78,78,4542,1504,0,,0.13333333333333333,
+graphic n15 r6,0,local,"structure learner, ternary prior",100,78,78,16350,1504,0,,0.23,
+graphic n15 r6,0,local,"structure learner, ternary prior",300,78,78,49146,1504,0,,0.21666666666666667,
+graphic n15 r6,0,local,"structure learner, ternary prior",1000,78,78,162294,1504,0,,0.22,
+graphic n15 r6,0,local,"structure learner, ternary prior",1500,78,78,245922,1504,0,,0.222,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",10,68,68,344,1293,0,,0.1,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",30,68,68,812,1293,0,,0.13333333333333333,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",100,72,68,2780,1365,0,,0.23,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",300,82,68,8246,1545,0,,0.21666666666666667,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",1000,108,68,27104,2013,0,,0.22,
+graphic n15 r6,0,local,"binary prior + spot checks p=0.02, fallback",1500,129,68,41042,2391,0,,0.222,
+graphic n15 r6,1,uniform,direct (no reuse),10,20,0,10,0,0,,0.2,
+graphic n15 r6,1,uniform,direct (no reuse),30,60,0,30,0,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,direct (no reuse),100,200,0,100,0,0,,0.28,
+graphic n15 r6,1,uniform,direct (no reuse),300,600,0,300,0,0,,0.27,
+graphic n15 r6,1,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.25,
+graphic n15 r6,1,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,memo (proof cache),10,20,0,10,360,0,,0.2,
+graphic n15 r6,1,uniform,memo (proof cache),30,59,0,30,1062,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,memo (proof cache),100,190,0,100,3420,0,,0.28,
+graphic n15 r6,1,uniform,memo (proof cache),300,526,0,300,9468,0,,0.27,
+graphic n15 r6,1,uniform,memo (proof cache),1000,1472,0,1000,26496,0,,0.25,
+graphic n15 r6,1,uniform,memo (proof cache),1500,2032,0,1500,36576,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),10,20,0,180,360,0,,0.2,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),30,57,0,1660,1026,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),100,165,0,16721,2970,0,,0.28,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),300,423,0,126099,7614,0,,0.27,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),1000,1075,0,1068218,19350,0,,0.25,
+graphic n15 r6,1,uniform,rank-bound reasoner (all matroids),1500,1440,0,2138459,25920,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,10,38,0,57,874,0,,0.2,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,30,105,0,560,2441,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,100,202,0,4048,4966,0,,0.28,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,300,381,0,21928,9727,0,,0.27,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,1000,655,0,106910,17357,0,,0.25,
+graphic n15 r6,1,uniform,rules: circuits + nogoods,1500,751,0,172032,20092,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,10,170,0,44,3212,0,,0.2,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,30,415,0,385,7888,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,100,858,0,2596,16337,0,,0.28,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,300,1460,0,12193,27895,0,,0.27,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,1000,2229,0,50881,42725,0,,0.25,
+graphic n15 r6,1,uniform,rules: circuits + nogoods generalised,1500,2517,0,79418,48289,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,"structure learner, binary prior",10,69,69,309,1311,0,,0.2,
+graphic n15 r6,1,uniform,"structure learner, binary prior",30,69,69,891,1311,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,"structure learner, binary prior",100,69,69,2757,1311,0,,0.28,
+graphic n15 r6,1,uniform,"structure learner, binary prior",300,69,69,8217,1311,0,,0.27,
+graphic n15 r6,1,uniform,"structure learner, binary prior",1000,69,69,26913,1311,0,,0.25,
+graphic n15 r6,1,uniform,"structure learner, binary prior",1500,69,69,40329,1311,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",10,69,15,501,1311,0,,0.2,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",30,69,15,1083,1311,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",100,69,15,2949,1311,0,,0.28,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",300,69,15,8409,1311,0,,0.27,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",1000,69,15,27105,1311,0,,0.25,
+graphic n15 r6,1,uniform,"structure learner, binary prior, lazy",1500,69,15,40521,1311,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",10,80,80,1520,1540,0,,0.2,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",30,80,80,5012,1540,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",100,80,80,16208,1540,0,,0.28,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",300,80,80,48968,1540,0,,0.27,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",1000,80,80,161144,1540,0,,0.25,
+graphic n15 r6,1,uniform,"structure learner, ternary prior",1500,80,80,241640,1540,0,,0.24733333333333332,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",10,69,69,309,1311,0,,0.2,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",30,71,69,891,1347,0,,0.23333333333333334,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",100,73,69,2757,1383,0,,0.28,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",300,86,69,8217,1617,0,,0.27,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",1000,102,69,26913,1905,0,,0.25,
+graphic n15 r6,1,uniform,"binary prior + spot checks p=0.02, fallback",1500,115,69,40329,2139,0,,0.24733333333333332,
+graphic n15 r6,1,local,direct (no reuse),10,20,0,10,0,0,,0.7,
+graphic n15 r6,1,local,direct (no reuse),30,60,0,30,0,0,,0.4666666666666667,
+graphic n15 r6,1,local,direct (no reuse),100,200,0,100,0,0,,0.34,
+graphic n15 r6,1,local,direct (no reuse),300,600,0,300,0,0,,0.35,
+graphic n15 r6,1,local,direct (no reuse),1000,2000,0,1000,0,0,,0.354,
+graphic n15 r6,1,local,direct (no reuse),1500,3000,0,1500,0,0,,0.35933333333333334,
+graphic n15 r6,1,local,memo (proof cache),10,20,0,10,360,0,,0.7,
+graphic n15 r6,1,local,memo (proof cache),30,54,0,30,972,0,,0.4666666666666667,
+graphic n15 r6,1,local,memo (proof cache),100,156,0,100,2808,0,,0.34,
+graphic n15 r6,1,local,memo (proof cache),300,318,0,300,5724,0,,0.35,
+graphic n15 r6,1,local,memo (proof cache),1000,663,0,1000,11934,0,,0.354,
+graphic n15 r6,1,local,memo (proof cache),1500,836,0,1500,15048,0,,0.35933333333333334,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),10,20,0,180,360,0,,0.7,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),30,41,0,1326,738,0,,0.4666666666666667,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),100,106,0,11020,1908,0,,0.34,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),300,203,0,58806,3654,0,,0.35,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),1000,437,0,364255,7866,0,,0.354,
+graphic n15 r6,1,local,rank-bound reasoner (all matroids),1500,558,0,679870,10044,0,,0.35933333333333334,
+graphic n15 r6,1,local,rules: circuits + nogoods,10,38,0,46,798,0,,0.7,
+graphic n15 r6,1,local,rules: circuits + nogoods,30,65,0,319,1512,0,,0.4666666666666667,
+graphic n15 r6,1,local,rules: circuits + nogoods,100,122,0,2154,3070,0,,0.34,
+graphic n15 r6,1,local,rules: circuits + nogoods,300,217,0,9935,5730,0,,0.35,
+graphic n15 r6,1,local,rules: circuits + nogoods,1000,408,0,57992,11144,0,,0.354,
+graphic n15 r6,1,local,rules: circuits + nogoods,1500,471,0,98466,13000,0,,0.35933333333333334,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,10,108,0,46,2058,0,,0.7,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,30,294,0,286,5615,0,,0.4666666666666667,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,100,492,0,1426,9388,0,,0.34,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,300,785,0,5678,15061,0,,0.35,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,1000,1204,0,26412,23154,0,,0.354,
+graphic n15 r6,1,local,rules: circuits + nogoods generalised,1500,1366,0,43555,26317,0,,0.35933333333333334,
+graphic n15 r6,1,local,"structure learner, binary prior",10,69,69,375,1311,0,,0.7,
+graphic n15 r6,1,local,"structure learner, binary prior",30,69,69,903,1311,0,,0.4666666666666667,
+graphic n15 r6,1,local,"structure learner, binary prior",100,69,69,2775,1311,0,,0.34,
+graphic n15 r6,1,local,"structure learner, binary prior",300,69,69,8115,1311,0,,0.35,
+graphic n15 r6,1,local,"structure learner, binary prior",1000,69,69,27183,1311,0,,0.354,
+graphic n15 r6,1,local,"structure learner, binary prior",1500,69,69,41205,1311,0,,0.35933333333333334,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",10,39,15,387,741,0,,0.7,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",30,63,15,1080,1197,0,,0.4666666666666667,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",100,63,15,2952,1197,0,,0.34,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",300,69,15,8361,1311,0,,0.35,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",1000,69,15,27429,1311,0,,0.354,
+graphic n15 r6,1,local,"structure learner, binary prior, lazy",1500,69,15,41451,1311,0,,0.35933333333333334,
+graphic n15 r6,1,local,"structure learner, ternary prior",10,80,80,1916,1540,0,,0.7,
+graphic n15 r6,1,local,"structure learner, ternary prior",30,80,80,5084,1540,0,,0.4666666666666667,
+graphic n15 r6,1,local,"structure learner, ternary prior",100,80,80,16316,1540,0,,0.34,
+graphic n15 r6,1,local,"structure learner, ternary prior",300,80,80,48356,1540,0,,0.35,
+graphic n15 r6,1,local,"structure learner, ternary prior",1000,80,80,162764,1540,0,,0.354,
+graphic n15 r6,1,local,"structure learner, ternary prior",1500,80,80,246896,1540,0,,0.35933333333333334,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",10,69,69,375,1311,0,,0.7,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",30,71,69,903,1347,0,,0.4666666666666667,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",100,73,69,2775,1383,0,,0.34,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",300,87,69,8115,1635,0,,0.35,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",1000,106,69,27183,1977,0,,0.354,
+graphic n15 r6,1,local,"binary prior + spot checks p=0.02, fallback",1500,120,69,41205,2229,0,,0.35933333333333334,
+graphic n15 r6,2,uniform,direct (no reuse),10,20,0,10,0,0,,0.4,
+graphic n15 r6,2,uniform,direct (no reuse),30,60,0,30,0,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,direct (no reuse),100,200,0,100,0,0,,0.28,
+graphic n15 r6,2,uniform,direct (no reuse),300,600,0,300,0,0,,0.24,
+graphic n15 r6,2,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.262,
+graphic n15 r6,2,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,memo (proof cache),10,20,0,10,360,0,,0.4,
+graphic n15 r6,2,uniform,memo (proof cache),30,57,0,30,1026,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,memo (proof cache),100,185,0,100,3330,0,,0.28,
+graphic n15 r6,2,uniform,memo (proof cache),300,505,0,300,9090,0,,0.24,
+graphic n15 r6,2,uniform,memo (proof cache),1000,1447,0,1000,26046,0,,0.262,
+graphic n15 r6,2,uniform,memo (proof cache),1500,1981,0,1500,35658,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),10,20,0,180,360,0,,0.4,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),30,54,0,1506,972,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),100,163,0,16016,2934,0,,0.28,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),300,405,0,120795,7290,0,,0.24,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),1000,1103,0,1059836,19854,0,,0.262,
+graphic n15 r6,2,uniform,rank-bound reasoner (all matroids),1500,1449,0,2109332,26082,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,10,57,0,68,1216,0,,0.4,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,30,110,0,499,2493,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,100,262,0,4306,6103,0,,0.28,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,300,446,0,25807,11144,0,,0.24,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,1000,683,0,113753,17690,0,,0.262,
+graphic n15 r6,2,uniform,rules: circuits + nogoods,1500,793,0,186463,20620,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,10,171,0,60,3249,0,,0.4,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,30,393,0,371,7454,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,100,893,0,2801,17024,0,,0.28,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,300,1502,0,12797,28689,0,,0.24,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,1000,2285,0,52017,43733,0,,0.262,
+graphic n15 r6,2,uniform,rules: circuits + nogoods generalised,1500,2625,0,83795,50271,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,"structure learner, binary prior",10,68,68,338,1293,0,,0.4,
+graphic n15 r6,2,uniform,"structure learner, binary prior",30,68,68,854,1293,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,"structure learner, binary prior",100,68,68,2750,1293,0,,0.28,
+graphic n15 r6,2,uniform,"structure learner, binary prior",300,68,68,8042,1293,0,,0.24,
+graphic n15 r6,2,uniform,"structure learner, binary prior",1000,68,68,26984,1293,0,,0.262,
+graphic n15 r6,2,uniform,"structure learner, binary prior",1500,68,68,40052,1293,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",10,62,15,479,1179,0,,0.4,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",30,68,15,1063,1293,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",100,68,15,2959,1293,0,,0.28,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",300,68,15,8251,1293,0,,0.24,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",1000,68,15,27193,1293,0,,0.262,
+graphic n15 r6,2,uniform,"structure learner, binary prior, lazy",1500,68,15,40261,1293,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",10,78,78,1698,1504,0,,0.4,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",30,78,78,4794,1504,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",100,78,78,16170,1504,0,,0.28,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",300,78,78,47922,1504,0,,0.24,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",1000,78,78,161574,1504,0,,0.262,
+graphic n15 r6,2,uniform,"structure learner, ternary prior",1500,78,78,239982,1504,0,,0.24733333333333332,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",10,68,68,338,1293,0,,0.4,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",30,68,68,854,1293,0,,0.23333333333333334,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",100,68,68,2750,1293,0,,0.28,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",300,76,68,8042,1437,0,,0.24,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",1000,100,68,26984,1869,0,,0.262,
+graphic n15 r6,2,uniform,"binary prior + spot checks p=0.02, fallback",1500,124,68,40052,2301,0,,0.24733333333333332,
+graphic n15 r6,2,local,direct (no reuse),10,20,0,10,0,0,,0.1,
+graphic n15 r6,2,local,direct (no reuse),30,60,0,30,0,0,,0.1,
+graphic n15 r6,2,local,direct (no reuse),100,200,0,100,0,0,,0.13,
+graphic n15 r6,2,local,direct (no reuse),300,600,0,300,0,0,,0.16333333333333333,
+graphic n15 r6,2,local,direct (no reuse),1000,2000,0,1000,0,0,,0.186,
+graphic n15 r6,2,local,direct (no reuse),1500,3000,0,1500,0,0,,0.18466666666666667,
+graphic n15 r6,2,local,memo (proof cache),10,20,0,10,360,0,,0.1,
+graphic n15 r6,2,local,memo (proof cache),30,59,0,30,1062,0,,0.1,
+graphic n15 r6,2,local,memo (proof cache),100,156,0,100,2808,0,,0.13,
+graphic n15 r6,2,local,memo (proof cache),300,335,0,300,6030,0,,0.16333333333333333,
+graphic n15 r6,2,local,memo (proof cache),1000,667,0,1000,12006,0,,0.186,
+graphic n15 r6,2,local,memo (proof cache),1500,830,0,1500,14940,0,,0.18466666666666667,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),10,16,0,156,288,0,,0.1,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),30,40,0,1190,720,0,,0.1,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),100,92,0,8621,1656,0,,0.13,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),300,205,0,53035,3690,0,,0.16333333333333333,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),1000,408,0,369458,7344,0,,0.186,
+graphic n15 r6,2,local,rank-bound reasoner (all matroids),1500,488,0,676912,8784,0,,0.18466666666666667,
+graphic n15 r6,2,local,rules: circuits + nogoods,10,30,0,54,711,0,,0.1,
+graphic n15 r6,2,local,rules: circuits + nogoods,30,65,0,369,1645,0,,0.1,
+graphic n15 r6,2,local,rules: circuits + nogoods,100,141,0,2737,3678,0,,0.13,
+graphic n15 r6,2,local,rules: circuits + nogoods,300,240,0,13012,6448,0,,0.16333333333333333,
+graphic n15 r6,2,local,rules: circuits + nogoods,1000,430,0,69337,11483,0,,0.186,
+graphic n15 r6,2,local,rules: circuits + nogoods,1500,459,0,115144,12480,0,,0.18466666666666667,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,10,216,0,53,4059,0,,0.1,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,30,363,0,247,6857,0,,0.1,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,100,619,0,1304,11750,0,,0.13,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,300,854,0,5242,16265,0,,0.16333333333333333,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,1000,1378,0,27825,26400,0,,0.186,
+graphic n15 r6,2,local,rules: circuits + nogoods generalised,1500,1534,0,46459,29379,0,,0.18466666666666667,
+graphic n15 r6,2,local,"structure learner, binary prior",10,68,68,278,1293,0,,0.1,
+graphic n15 r6,2,local,"structure learner, binary prior",30,68,68,836,1293,0,,0.1,
+graphic n15 r6,2,local,"structure learner, binary prior",100,68,68,2726,1293,0,,0.13,
+graphic n15 r6,2,local,"structure learner, binary prior",300,68,68,8246,1293,0,,0.16333333333333333,
+graphic n15 r6,2,local,"structure learner, binary prior",1000,68,68,26504,1293,0,,0.186,
+graphic n15 r6,2,local,"structure learner, binary prior",1500,68,68,39548,1293,0,,0.18466666666666667,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",10,51,15,319,969,0,,0.1,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",30,62,15,993,1179,0,,0.1,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",100,68,15,2951,1293,0,,0.13,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",300,68,15,8471,1293,0,,0.16333333333333333,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",1000,68,15,26729,1293,0,,0.186,
+graphic n15 r6,2,local,"structure learner, binary prior, lazy",1500,68,15,39773,1293,0,,0.18466666666666667,
+graphic n15 r6,2,local,"structure learner, ternary prior",10,78,78,1338,1504,0,,0.1,
+graphic n15 r6,2,local,"structure learner, ternary prior",30,78,78,4686,1504,0,,0.1,
+graphic n15 r6,2,local,"structure learner, ternary prior",100,78,78,16026,1504,0,,0.13,
+graphic n15 r6,2,local,"structure learner, ternary prior",300,78,78,49146,1504,0,,0.16333333333333333,
+graphic n15 r6,2,local,"structure learner, ternary prior",1000,78,78,158694,1504,0,,0.186,
+graphic n15 r6,2,local,"structure learner, ternary prior",1500,78,78,236958,1504,0,,0.18466666666666667,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",10,68,68,278,1293,0,,0.1,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",30,68,68,836,1293,0,,0.1,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",100,68,68,2726,1293,0,,0.13,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",300,76,68,8246,1437,0,,0.16333333333333333,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",1000,98,68,26504,1833,0,,0.186,
+graphic n15 r6,2,local,"binary prior + spot checks p=0.02, fallback",1500,119,68,39548,2211,0,,0.18466666666666667,
+ternary n14 r5,0,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,
+ternary n14 r5,0,uniform,direct (no reuse),30,60,0,30,0,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,direct (no reuse),100,200,0,100,0,0,,0.15,
+ternary n14 r5,0,uniform,direct (no reuse),300,600,0,300,0,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.229,
+ternary n14 r5,0,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,memo (proof cache),10,20,0,10,340,0,,0.0,
+ternary n14 r5,0,uniform,memo (proof cache),30,56,0,30,952,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,memo (proof cache),100,176,0,100,2992,0,,0.15,
+ternary n14 r5,0,uniform,memo (proof cache),300,475,0,300,8075,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,memo (proof cache),1000,1224,0,1000,20808,0,,0.229,
+ternary n14 r5,0,uniform,memo (proof cache),1500,1665,0,1500,28305,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),10,18,0,176,306,0,,0.0,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),30,51,0,1465,867,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),100,141,0,13884,2397,0,,0.15,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),300,374,0,104243,6358,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),1000,923,0,873720,15691,0,,0.229,
+ternary n14 r5,0,uniform,rank-bound reasoner (all matroids),1500,1230,0,1707041,20910,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,10,20,0,45,520,0,,0.0,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,30,106,0,470,2306,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,100,263,0,4805,6001,0,,0.15,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,300,540,0,31252,12744,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,1000,833,0,160349,20713,0,,0.229,
+ternary n14 r5,0,uniform,rules: circuits + nogoods,1500,931,0,265677,23639,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,10,216,0,45,3852,0,,0.0,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,30,403,0,389,7265,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,100,966,0,3008,17448,0,,0.15,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,300,2001,0,18228,36321,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,1000,2898,0,87108,52938,0,,0.229,
+ternary n14 r5,0,uniform,rules: circuits + nogoods generalised,1500,3260,0,141208,59740,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,"structure learner, binary prior",10,59,59,259,1062,3,,0.0,
+ternary n14 r5,0,uniform,"structure learner, binary prior",30,59,59,659,1062,3,,0.23333333333333334,
+ternary n14 r5,0,uniform,"structure learner, binary prior",100,59,59,1994,1062,13,,0.15,
+ternary n14 r5,0,uniform,"structure learner, binary prior",300,59,59,6114,1062,40,,0.20333333333333334,
+ternary n14 r5,0,uniform,"structure learner, binary prior",1000,59,59,20089,1062,106,,0.229,
+ternary n14 r5,0,uniform,"structure learner, binary prior",1500,59,59,30134,1062,161,,0.22666666666666666,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",10,54,14,387,972,3,,0.0,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",30,59,14,846,1062,3,,0.23333333333333334,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",100,59,14,2181,1062,13,,0.15,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",300,59,14,6301,1062,40,,0.20333333333333334,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",1000,59,14,20276,1062,106,,0.229,
+ternary n14 r5,0,uniform,"structure learner, binary prior, lazy",1500,59,14,30321,1062,161,,0.22666666666666666,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",10,74,74,1074,1343,0,,0.0,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",30,74,74,3074,1343,0,,0.23333333333333334,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",100,74,74,9749,1343,0,,0.15,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",300,74,74,30349,1343,0,,0.20333333333333334,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",1000,74,74,100224,1343,0,,0.229,
+ternary n14 r5,0,uniform,"structure learner, ternary prior",1500,74,74,150449,1343,0,,0.22666666666666666,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,259,1062,3,,0.0,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",30,59,59,659,1062,3,,0.23333333333333334,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",100,63,59,1994,1130,13,,0.15,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",300,73,59,6114,1300,40,,0.20333333333333334,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1000,100,59,20089,1759,106,,0.229,
+ternary n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1500,415,59,24239,7114,125,1203.0,0.22666666666666666,
+ternary n14 r5,0,local,direct (no reuse),10,20,0,10,0,0,,0.1,
+ternary n14 r5,0,local,direct (no reuse),30,60,0,30,0,0,,0.06666666666666667,
+ternary n14 r5,0,local,direct (no reuse),100,200,0,100,0,0,,0.19,
+ternary n14 r5,0,local,direct (no reuse),300,600,0,300,0,0,,0.19666666666666666,
+ternary n14 r5,0,local,direct (no reuse),1000,2000,0,1000,0,0,,0.198,
+ternary n14 r5,0,local,direct (no reuse),1500,3000,0,1500,0,0,,0.198,
+ternary n14 r5,0,local,memo (proof cache),10,19,0,10,323,0,,0.1,
+ternary n14 r5,0,local,memo (proof cache),30,48,0,30,816,0,,0.06666666666666667,
+ternary n14 r5,0,local,memo (proof cache),100,134,0,100,2278,0,,0.19,
+ternary n14 r5,0,local,memo (proof cache),300,257,0,300,4369,0,,0.19666666666666666,
+ternary n14 r5,0,local,memo (proof cache),1000,501,0,1000,8517,0,,0.198,
+ternary n14 r5,0,local,memo (proof cache),1500,636,0,1500,10812,0,,0.198,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),10,14,0,110,238,0,,0.1,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),30,35,0,914,595,0,,0.06666666666666667,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),100,90,0,7997,1530,0,,0.19,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),300,171,0,45293,2907,0,,0.19666666666666666,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),1000,336,0,260972,5712,0,,0.198,
+ternary n14 r5,0,local,rank-bound reasoner (all matroids),1500,409,0,484495,6953,0,,0.198,
+ternary n14 r5,0,local,rules: circuits + nogoods,10,26,0,46,622,0,,0.1,
+ternary n14 r5,0,local,rules: circuits + nogoods,30,60,0,391,1470,0,,0.06666666666666667,
+ternary n14 r5,0,local,rules: circuits + nogoods,100,165,0,3029,3939,0,,0.19,
+ternary n14 r5,0,local,rules: circuits + nogoods,300,300,0,16509,7332,0,,0.19666666666666666,
+ternary n14 r5,0,local,rules: circuits + nogoods,1000,422,0,85351,11296,0,,0.198,
+ternary n14 r5,0,local,rules: circuits + nogoods,1500,457,0,133660,12593,0,,0.198,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,10,178,0,42,3188,0,,0.1,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,30,361,0,286,6497,0,,0.06666666666666667,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,100,741,0,2249,13497,0,,0.19,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,300,1065,0,10745,19599,0,,0.19666666666666666,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,1000,1633,0,52306,30281,0,,0.198,
+ternary n14 r5,0,local,rules: circuits + nogoods generalised,1500,1776,0,81211,32964,0,,0.198,
+ternary n14 r5,0,local,"structure learner, binary prior",10,59,59,249,1062,1,,0.1,
+ternary n14 r5,0,local,"structure learner, binary prior",30,59,59,644,1062,4,,0.06666666666666667,
+ternary n14 r5,0,local,"structure learner, binary prior",100,59,59,2074,1062,15,,0.19,
+ternary n14 r5,0,local,"structure learner, binary prior",300,59,59,6009,1062,49,,0.19666666666666666,
+ternary n14 r5,0,local,"structure learner, binary prior",1000,59,59,20309,1062,180,,0.198,
+ternary n14 r5,0,local,"structure learner, binary prior",1500,59,59,30054,1062,263,,0.198,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",10,44,14,335,792,1,,0.1,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",30,59,14,889,1062,4,,0.06666666666666667,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",100,59,14,2319,1062,15,,0.19,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",300,59,14,6254,1062,49,,0.19666666666666666,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",1000,59,14,20554,1062,180,,0.198,
+ternary n14 r5,0,local,"structure learner, binary prior, lazy",1500,59,14,30299,1062,263,,0.198,
+ternary n14 r5,0,local,"structure learner, ternary prior",10,74,74,1024,1343,0,,0.1,
+ternary n14 r5,0,local,"structure learner, ternary prior",30,74,74,2999,1343,0,,0.06666666666666667,
+ternary n14 r5,0,local,"structure learner, ternary prior",100,74,74,10149,1343,0,,0.19,
+ternary n14 r5,0,local,"structure learner, ternary prior",300,74,74,29824,1343,0,,0.19666666666666666,
+ternary n14 r5,0,local,"structure learner, ternary prior",1000,74,74,101324,1343,0,,0.198,
+ternary n14 r5,0,local,"structure learner, ternary prior",1500,74,74,150049,1343,0,,0.198,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",10,59,59,249,1062,1,,0.1,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",30,59,59,644,1062,4,,0.06666666666666667,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",100,63,59,2074,1130,15,,0.19,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",300,73,59,6009,1300,49,,0.19666666666666666,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",1000,282,59,11654,4853,104,584.0,0.198,
+ternary n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",1500,398,59,11654,6825,104,584.0,0.198,
+ternary n14 r5,1,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,
+ternary n14 r5,1,uniform,direct (no reuse),30,60,0,30,0,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,direct (no reuse),100,200,0,100,0,0,,0.23,
+ternary n14 r5,1,uniform,direct (no reuse),300,600,0,300,0,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.228,
+ternary n14 r5,1,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,memo (proof cache),10,20,0,10,340,0,,0.0,
+ternary n14 r5,1,uniform,memo (proof cache),30,58,0,30,986,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,memo (proof cache),100,188,0,100,3196,0,,0.23,
+ternary n14 r5,1,uniform,memo (proof cache),300,491,0,300,8347,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,memo (proof cache),1000,1254,0,1000,21318,0,,0.228,
+ternary n14 r5,1,uniform,memo (proof cache),1500,1650,0,1500,28050,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),10,18,0,180,306,0,,0.0,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),30,50,0,1498,850,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),100,162,0,15740,2754,0,,0.23,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),300,383,0,114194,6511,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),1000,931,0,871205,15827,0,,0.228,
+ternary n14 r5,1,uniform,rank-bound reasoner (all matroids),1500,1200,0,1642154,20400,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,10,18,0,42,468,0,,0.0,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,30,94,0,420,2102,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,100,303,0,5122,6717,0,,0.23,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,300,530,0,30311,12376,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,1000,916,0,165980,22484,0,,0.228,
+ternary n14 r5,1,uniform,rules: circuits + nogoods,1500,1034,0,281333,25948,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,10,196,0,42,3494,0,,0.0,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,30,482,0,361,8644,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,100,1138,0,3864,20570,0,,0.23,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,300,1945,0,19480,35315,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,1000,3117,0,97427,57057,0,,0.228,
+ternary n14 r5,1,uniform,rules: circuits + nogoods generalised,1500,3574,0,159753,65600,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,"structure learner, binary prior",10,59,59,234,1062,0,,0.0,
+ternary n14 r5,1,uniform,"structure learner, binary prior",30,59,59,629,1062,2,,0.13333333333333333,
+ternary n14 r5,1,uniform,"structure learner, binary prior",100,59,59,2149,1062,11,,0.23,
+ternary n14 r5,1,uniform,"structure learner, binary prior",300,59,59,6189,1062,28,,0.21666666666666667,
+ternary n14 r5,1,uniform,"structure learner, binary prior",1000,59,59,20214,1062,103,,0.228,
+ternary n14 r5,1,uniform,"structure learner, binary prior",1500,59,59,30084,1062,155,,0.22533333333333333,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",10,59,14,426,1062,0,,0.0,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",30,59,14,821,1062,2,,0.13333333333333333,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",100,59,14,2341,1062,11,,0.23,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",300,59,14,6381,1062,28,,0.21666666666666667,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",1000,59,14,20406,1062,103,,0.228,
+ternary n14 r5,1,uniform,"structure learner, binary prior, lazy",1500,59,14,30276,1062,155,,0.22533333333333333,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",10,75,75,950,1360,0,,0.0,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",30,75,75,2925,1360,0,,0.13333333333333333,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",100,75,75,10525,1360,0,,0.23,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",300,75,75,30725,1360,0,,0.21666666666666667,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",1000,75,75,100850,1360,0,,0.228,
+ternary n14 r5,1,uniform,"structure learner, ternary prior",1500,75,75,150200,1360,0,,0.22533333333333333,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,234,1062,0,,0.0,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",30,61,59,629,1096,2,,0.13333333333333333,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",100,63,59,2149,1130,11,,0.23,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",300,273,59,2669,4700,14,125.0,0.21666666666666667,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1000,848,59,2669,14475,14,125.0,0.228,
+ternary n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1500,1126,59,2669,19201,14,125.0,0.22533333333333333,
+ternary n14 r5,1,local,direct (no reuse),10,20,0,10,0,0,,0.3,
+ternary n14 r5,1,local,direct (no reuse),30,60,0,30,0,0,,0.3,
+ternary n14 r5,1,local,direct (no reuse),100,200,0,100,0,0,,0.22,
+ternary n14 r5,1,local,direct (no reuse),300,600,0,300,0,0,,0.2,
+ternary n14 r5,1,local,direct (no reuse),1000,2000,0,1000,0,0,,0.23,
+ternary n14 r5,1,local,direct (no reuse),1500,3000,0,1500,0,0,,0.22733333333333333,
+ternary n14 r5,1,local,memo (proof cache),10,18,0,10,306,0,,0.3,
+ternary n14 r5,1,local,memo (proof cache),30,47,0,30,799,0,,0.3,
+ternary n14 r5,1,local,memo (proof cache),100,111,0,100,1887,0,,0.22,
+ternary n14 r5,1,local,memo (proof cache),300,236,0,300,4012,0,,0.2,
+ternary n14 r5,1,local,memo (proof cache),1000,479,0,1000,8143,0,,0.23,
+ternary n14 r5,1,local,memo (proof cache),1500,602,0,1500,10234,0,,0.22733333333333333,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),10,16,0,140,272,0,,0.3,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),30,38,0,1008,646,0,,0.3,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),100,68,0,6358,1156,0,,0.22,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),300,149,0,35159,2533,0,,0.2,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),1000,311,0,224366,5287,0,,0.23,
+ternary n14 r5,1,local,rank-bound reasoner (all matroids),1500,380,0,407170,6460,0,,0.22733333333333333,
+ternary n14 r5,1,local,rules: circuits + nogoods,10,32,0,55,688,0,,0.3,
+ternary n14 r5,1,local,rules: circuits + nogoods,30,62,0,325,1432,0,,0.3,
+ternary n14 r5,1,local,rules: circuits + nogoods,100,116,0,1807,2782,0,,0.22,
+ternary n14 r5,1,local,rules: circuits + nogoods,300,233,0,10359,5797,0,,0.2,
+ternary n14 r5,1,local,rules: circuits + nogoods,1000,398,0,60972,10276,0,,0.23,
+ternary n14 r5,1,local,rules: circuits + nogoods,1500,457,0,106467,12035,0,,0.22733333333333333,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,10,116,0,42,2098,0,,0.3,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,30,265,0,258,4811,0,,0.3,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,100,438,0,1286,8004,0,,0.22,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,300,743,0,5967,13657,0,,0.2,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,1000,1188,0,32124,21960,0,,0.23,
+ternary n14 r5,1,local,rules: circuits + nogoods generalised,1500,1328,0,55276,24628,0,,0.22733333333333333,
+ternary n14 r5,1,local,"structure learner, binary prior",10,59,59,284,1062,0,,0.3,
+ternary n14 r5,1,local,"structure learner, binary prior",30,59,59,739,1062,1,,0.3,
+ternary n14 r5,1,local,"structure learner, binary prior",100,59,59,1979,1062,1,,0.22,
+ternary n14 r5,1,local,"structure learner, binary prior",300,59,59,5989,1062,3,,0.2,
+ternary n14 r5,1,local,"structure learner, binary prior",1000,59,59,20069,1062,7,,0.23,
+ternary n14 r5,1,local,"structure learner, binary prior",1500,59,59,30159,1062,11,,0.22733333333333333,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",10,34,14,305,612,0,,0.3,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",30,49,14,883,882,1,,0.3,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",100,59,14,2235,1062,1,,0.22,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",300,59,14,6245,1062,3,,0.2,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",1000,59,14,20325,1062,7,,0.23,
+ternary n14 r5,1,local,"structure learner, binary prior, lazy",1500,59,14,30415,1062,11,,0.22733333333333333,
+ternary n14 r5,1,local,"structure learner, ternary prior",10,75,75,1200,1360,0,,0.3,
+ternary n14 r5,1,local,"structure learner, ternary prior",30,75,75,3475,1360,0,,0.3,
+ternary n14 r5,1,local,"structure learner, ternary prior",100,75,75,9675,1360,0,,0.22,
+ternary n14 r5,1,local,"structure learner, ternary prior",300,75,75,29725,1360,0,,0.2,
+ternary n14 r5,1,local,"structure learner, ternary prior",1000,75,75,100125,1360,0,,0.23,
+ternary n14 r5,1,local,"structure learner, ternary prior",1500,75,75,150575,1360,0,,0.22733333333333333,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",10,59,59,284,1062,0,,0.3,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",30,61,59,739,1096,1,,0.3,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",100,63,59,1979,1130,1,,0.22,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",300,76,59,5989,1351,3,,0.2,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",1000,91,59,20069,1606,7,,0.23,
+ternary n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",1500,106,59,30159,1861,11,,0.22733333333333333,
+ternary n14 r5,2,uniform,direct (no reuse),10,20,0,10,0,0,,0.3,
+ternary n14 r5,2,uniform,direct (no reuse),30,60,0,30,0,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,direct (no reuse),100,200,0,100,0,0,,0.29,
+ternary n14 r5,2,uniform,direct (no reuse),300,600,0,300,0,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.223,
+ternary n14 r5,2,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.238,
+ternary n14 r5,2,uniform,memo (proof cache),10,20,0,10,340,0,,0.3,
+ternary n14 r5,2,uniform,memo (proof cache),30,60,0,30,1020,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,memo (proof cache),100,181,0,100,3077,0,,0.29,
+ternary n14 r5,2,uniform,memo (proof cache),300,475,0,300,8075,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,memo (proof cache),1000,1280,0,1000,21760,0,,0.223,
+ternary n14 r5,2,uniform,memo (proof cache),1500,1719,0,1500,29223,0,,0.238,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),10,18,0,164,306,0,,0.3,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),30,54,0,1608,918,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),100,147,0,14635,2499,0,,0.29,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),300,362,0,107246,6154,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),1000,924,0,881231,15708,0,,0.223,
+ternary n14 r5,2,uniform,rank-bound reasoner (all matroids),1500,1216,0,1719043,20672,0,,0.238,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,10,41,0,52,877,0,,0.3,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,30,132,0,574,2766,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,100,256,0,5576,5810,0,,0.29,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,300,439,0,27924,10613,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,1000,768,0,143261,19284,0,,0.223,
+ternary n14 r5,2,uniform,rules: circuits + nogoods,1500,858,0,227564,21822,0,,0.238,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,10,172,0,46,3086,0,,0.3,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,30,450,0,495,8118,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,100,1104,0,4246,19974,0,,0.29,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,300,1828,0,17834,33254,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,1000,3030,0,84316,55452,0,,0.223,
+ternary n14 r5,2,uniform,rules: circuits + nogoods generalised,1500,3364,0,134821,61724,0,,0.238,
+ternary n14 r5,2,uniform,"structure learner, binary prior",10,59,59,234,1062,1,,0.3,
+ternary n14 r5,2,uniform,"structure learner, binary prior",30,59,59,654,1062,4,,0.36666666666666664,
+ternary n14 r5,2,uniform,"structure learner, binary prior",100,59,59,2149,1062,12,,0.29,
+ternary n14 r5,2,uniform,"structure learner, binary prior",300,59,59,6089,1062,38,,0.23666666666666666,
+ternary n14 r5,2,uniform,"structure learner, binary prior",1000,59,59,20394,1062,131,,0.223,
+ternary n14 r5,2,uniform,"structure learner, binary prior",1500,59,59,30644,1062,205,,0.238,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",10,59,14,403,1062,1,,0.3,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",30,59,14,823,1062,4,,0.36666666666666664,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",100,59,14,2318,1062,12,,0.29,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",300,59,14,6258,1062,38,,0.23666666666666666,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",1000,59,14,20563,1062,131,,0.223,
+ternary n14 r5,2,uniform,"structure learner, binary prior, lazy",1500,59,14,30813,1062,205,,0.238,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",10,77,77,952,1394,0,,0.3,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",30,77,77,3052,1394,0,,0.36666666666666664,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",100,77,77,10527,1394,0,,0.29,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",300,77,77,30227,1394,0,,0.23666666666666666,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",1000,77,77,101752,1394,0,,0.223,
+ternary n14 r5,2,uniform,"structure learner, ternary prior",1500,77,77,153002,1394,0,,0.238,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,234,1062,1,,0.3,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",30,59,59,654,1062,4,,0.36666666666666664,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",100,59,59,2149,1062,12,,0.29,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",300,180,59,4214,3119,24,205.0,0.23666666666666666,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1000,801,59,4214,13676,24,205.0,0.223,
+ternary n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1500,1111,59,4214,18946,24,205.0,0.238,
+ternary n14 r5,2,local,direct (no reuse),10,20,0,10,0,0,,0.2,
+ternary n14 r5,2,local,direct (no reuse),30,60,0,30,0,0,,0.16666666666666666,
+ternary n14 r5,2,local,direct (no reuse),100,200,0,100,0,0,,0.17,
+ternary n14 r5,2,local,direct (no reuse),300,600,0,300,0,0,,0.2,
+ternary n14 r5,2,local,direct (no reuse),1000,2000,0,1000,0,0,,0.226,
+ternary n14 r5,2,local,direct (no reuse),1500,3000,0,1500,0,0,,0.22333333333333333,
+ternary n14 r5,2,local,memo (proof cache),10,16,0,10,272,0,,0.2,
+ternary n14 r5,2,local,memo (proof cache),30,50,0,30,850,0,,0.16666666666666666,
+ternary n14 r5,2,local,memo (proof cache),100,121,0,100,2057,0,,0.17,
+ternary n14 r5,2,local,memo (proof cache),300,236,0,300,4012,0,,0.2,
+ternary n14 r5,2,local,memo (proof cache),1000,460,0,1000,7820,0,,0.226,
+ternary n14 r5,2,local,memo (proof cache),1500,580,0,1500,9860,0,,0.22333333333333333,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),10,12,0,104,204,0,,0.2,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),30,38,0,1038,646,0,,0.16666666666666666,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),100,70,0,6634,1190,0,,0.17,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),300,143,0,34492,2431,0,,0.2,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),1000,299,0,221836,5083,0,,0.226,
+ternary n14 r5,2,local,rank-bound reasoner (all matroids),1500,384,0,413754,6528,0,,0.22333333333333333,
+ternary n14 r5,2,local,rules: circuits + nogoods,10,34,0,45,740,0,,0.2,
+ternary n14 r5,2,local,rules: circuits + nogoods,30,75,0,393,1671,0,,0.16666666666666666,
+ternary n14 r5,2,local,rules: circuits + nogoods,100,136,0,2281,3176,0,,0.17,
+ternary n14 r5,2,local,rules: circuits + nogoods,300,220,0,11571,5504,0,,0.2,
+ternary n14 r5,2,local,rules: circuits + nogoods,1000,364,0,60069,9806,0,,0.226,
+ternary n14 r5,2,local,rules: circuits + nogoods,1500,400,0,102821,11048,0,,0.22333333333333333,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,10,175,0,45,3137,0,,0.2,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,30,373,0,349,6701,0,,0.16666666666666666,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,100,652,0,1660,11750,0,,0.17,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,300,1073,0,8184,19555,0,,0.2,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,1000,1532,0,37796,28096,0,,0.226,
+ternary n14 r5,2,local,rules: circuits + nogoods generalised,1500,1698,0,62145,31206,0,,0.22333333333333333,
+ternary n14 r5,2,local,"structure learner, binary prior",10,59,59,244,1062,0,,0.2,
+ternary n14 r5,2,local,"structure learner, binary prior",30,59,59,684,1062,2,,0.16666666666666666,
+ternary n14 r5,2,local,"structure learner, binary prior",100,59,59,1964,1062,10,,0.17,
+ternary n14 r5,2,local,"structure learner, binary prior",300,59,59,6009,1062,32,,0.2,
+ternary n14 r5,2,local,"structure learner, binary prior",1000,59,59,19529,1062,117,,0.226,
+ternary n14 r5,2,local,"structure learner, binary prior",1500,59,59,29594,1062,173,,0.22333333333333333,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",10,44,14,278,792,0,,0.2,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",30,49,14,765,882,2,,0.16666666666666666,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",100,54,14,2098,972,10,,0.17,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",300,59,14,6202,1062,32,,0.2,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",1000,59,14,19722,1062,117,,0.226,
+ternary n14 r5,2,local,"structure learner, binary prior, lazy",1500,59,14,29787,1062,173,,0.22333333333333333,
+ternary n14 r5,2,local,"structure learner, ternary prior",10,77,77,1002,1394,0,,0.2,
+ternary n14 r5,2,local,"structure learner, ternary prior",30,77,77,3202,1394,0,,0.16666666666666666,
+ternary n14 r5,2,local,"structure learner, ternary prior",100,77,77,9602,1394,0,,0.17,
+ternary n14 r5,2,local,"structure learner, ternary prior",300,77,77,29827,1394,0,,0.2,
+ternary n14 r5,2,local,"structure learner, ternary prior",1000,77,77,97427,1394,0,,0.226,
+ternary n14 r5,2,local,"structure learner, ternary prior",1500,77,77,147752,1394,0,,0.22333333333333333,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",10,59,59,244,1062,0,,0.2,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",30,59,59,684,1062,2,,0.16666666666666666,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",100,59,59,1964,1062,10,,0.17,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",300,67,59,6009,1198,32,,0.2,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",1000,303,59,6329,5210,32,317.0,0.226,
+ternary n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",1500,400,59,6329,6859,32,317.0,0.22333333333333333,
+sparse paving n14 r5,0,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,19.0
+sparse paving n14 r5,0,uniform,direct (no reuse),30,60,0,30,0,0,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,direct (no reuse),100,200,0,100,0,0,,0.15,19.0
+sparse paving n14 r5,0,uniform,direct (no reuse),300,600,0,300,0,0,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.214,19.0
+sparse paving n14 r5,0,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.212,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),10,20,0,10,340,0,,0.0,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),30,56,0,30,952,0,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),100,176,0,100,2992,0,,0.15,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),300,475,0,300,8075,0,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),1000,1224,0,1000,20808,0,,0.214,19.0
+sparse paving n14 r5,0,uniform,memo (proof cache),1500,1665,0,1500,28305,0,,0.212,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),10,18,0,176,306,0,,0.0,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),30,52,0,1427,884,0,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),100,136,0,14082,2312,0,,0.15,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),300,366,0,101707,6222,0,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),1000,930,0,890558,15810,0,,0.214,19.0
+sparse paving n14 r5,0,uniform,rank-bound reasoner (all matroids),1500,1249,0,1744604,21233,0,,0.212,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,10,20,0,45,520,0,,0.0,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,30,94,0,450,2102,0,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,100,307,0,4865,6821,0,,0.15,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,300,810,0,36259,17892,0,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,1000,1603,0,261481,37313,0,,0.214,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods,1500,1896,0,497159,45876,0,,0.212,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,10,212,0,45,3784,0,,0.0,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,30,500,0,436,8986,0,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,100,1310,0,4276,23728,0,,0.15,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,300,2705,0,30112,49585,0,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,1000,4858,0,208251,90902,0,,0.214,19.0
+sparse paving n14 r5,0,uniform,rules: circuits + nogoods generalised,1500,5690,0,383013,107584,0,,0.212,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",10,59,59,259,1062,3,,0.0,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",30,59,59,659,1062,13,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",100,59,59,1994,1062,37,,0.15,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",300,59,59,6114,1062,98,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",1000,59,59,20089,1062,330,,0.214,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior",1500,59,59,30134,1062,504,,0.212,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",10,54,14,358,972,3,,0.0,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",30,59,14,817,1062,13,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",100,59,14,2152,1062,37,,0.15,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",300,59,14,6272,1062,98,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",1000,59,14,20247,1062,330,,0.214,19.0
+sparse paving n14 r5,0,uniform,"structure learner, binary prior, lazy",1500,59,14,30292,1062,504,,0.212,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",10,87,87,1087,1564,1,,0.0,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",30,87,87,3087,1564,8,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",100,87,87,9762,1564,22,,0.15,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",300,87,87,30362,1564,63,,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",1000,87,87,100237,1564,208,,0.214,19.0
+sparse paving n14 r5,0,uniform,"structure learner, ternary prior",1500,87,87,150462,1564,318,,0.212,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,259,1062,3,,0.0,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",30,59,59,659,1062,13,,0.13333333333333333,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",100,63,59,1994,1130,37,,0.15,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",300,225,59,3679,3884,62,187.0,0.21666666666666667,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1000,824,59,3679,14067,62,187.0,0.214,19.0
+sparse paving n14 r5,0,uniform,"binary prior + spot checks p=0.02, fallback",1500,1143,59,3679,19490,62,187.0,0.212,19.0
+sparse paving n14 r5,0,local,direct (no reuse),10,20,0,10,0,0,,0.0,8.0
+sparse paving n14 r5,0,local,direct (no reuse),30,60,0,30,0,0,,0.1,8.0
+sparse paving n14 r5,0,local,direct (no reuse),100,200,0,100,0,0,,0.2,8.0
+sparse paving n14 r5,0,local,direct (no reuse),300,600,0,300,0,0,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,direct (no reuse),1000,2000,0,1000,0,0,,0.217,8.0
+sparse paving n14 r5,0,local,direct (no reuse),1500,3000,0,1500,0,0,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,memo (proof cache),10,19,0,10,323,0,,0.0,8.0
+sparse paving n14 r5,0,local,memo (proof cache),30,48,0,30,816,0,,0.1,8.0
+sparse paving n14 r5,0,local,memo (proof cache),100,134,0,100,2278,0,,0.2,8.0
+sparse paving n14 r5,0,local,memo (proof cache),300,257,0,300,4369,0,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,memo (proof cache),1000,501,0,1000,8517,0,,0.217,8.0
+sparse paving n14 r5,0,local,memo (proof cache),1500,636,0,1500,10812,0,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),10,14,0,110,238,0,,0.0,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),30,36,0,924,612,0,,0.1,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),100,92,0,8132,1564,0,,0.2,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),300,174,0,45921,2958,0,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),1000,340,0,257874,5780,0,,0.217,8.0
+sparse paving n14 r5,0,local,rank-bound reasoner (all matroids),1500,429,0,483845,7293,0,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,10,19,0,45,503,0,,0.0,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,30,55,0,349,1367,0,,0.1,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,100,157,0,2946,3785,0,,0.2,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,300,289,0,14885,7037,0,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,1000,575,0,87751,14581,0,,0.217,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods,1500,677,0,151882,17557,0,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,10,203,0,45,3631,0,,0.0,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,30,374,0,312,6754,0,,0.1,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,100,815,0,2532,14845,0,,0.2,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,300,1253,0,12022,23083,0,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,1000,2215,0,72495,41687,0,,0.217,8.0
+sparse paving n14 r5,0,local,rules: circuits + nogoods generalised,1500,2626,0,125800,49664,0,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",10,59,59,249,1062,1,,0.0,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",30,59,59,644,1062,4,,0.1,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",100,59,59,2074,1062,22,,0.2,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",300,59,59,6009,1062,77,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",1000,59,59,20309,1062,283,,0.217,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior",1500,59,59,30054,1062,416,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",10,44,14,335,792,1,,0.0,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",30,59,14,836,1062,4,,0.1,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",100,59,14,2266,1062,22,,0.2,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",300,59,14,6201,1062,77,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",1000,59,14,20501,1062,283,,0.217,8.0
+sparse paving n14 r5,0,local,"structure learner, binary prior, lazy",1500,59,14,30246,1062,416,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",10,87,87,1037,1564,2,,0.0,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",30,87,87,3012,1564,5,,0.1,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",100,87,87,10162,1564,17,,0.2,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",300,87,87,29837,1564,60,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",1000,87,87,101337,1564,214,,0.217,8.0
+sparse paving n14 r5,0,local,"structure learner, ternary prior",1500,87,87,150062,1564,305,,0.21333333333333335,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",10,59,59,249,1062,1,,0.0,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",30,59,59,644,1062,4,,0.1,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",100,63,59,2074,1130,22,,0.2,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",300,73,59,6009,1300,77,,0.22333333333333333,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",1000,328,59,6224,5635,80,311.0,0.217,8.0
+sparse paving n14 r5,0,local,"binary prior + spot checks p=0.02, fallback",1500,433,59,6224,7420,80,311.0,0.21333333333333335,8.0
+sparse paving n14 r5,1,uniform,direct (no reuse),10,20,0,10,0,0,,0.1,19.0
+sparse paving n14 r5,1,uniform,direct (no reuse),30,60,0,30,0,0,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,direct (no reuse),100,200,0,100,0,0,,0.21,19.0
+sparse paving n14 r5,1,uniform,direct (no reuse),300,600,0,300,0,0,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.201,19.0
+sparse paving n14 r5,1,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),10,20,0,10,340,0,,0.1,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),30,58,0,30,986,0,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),100,188,0,100,3196,0,,0.21,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),300,491,0,300,8347,0,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),1000,1254,0,1000,21318,0,,0.201,19.0
+sparse paving n14 r5,1,uniform,memo (proof cache),1500,1650,0,1500,28050,0,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),10,18,0,180,306,0,,0.1,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),30,50,0,1498,850,0,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),100,161,0,15526,2737,0,,0.21,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),300,375,0,112880,6375,0,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),1000,930,0,883706,15810,0,,0.201,19.0
+sparse paving n14 r5,1,uniform,rank-bound reasoner (all matroids),1500,1214,0,1690912,20638,0,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,10,28,0,47,638,0,,0.1,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,30,120,0,454,2544,0,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,100,354,0,5285,7674,0,,0.21,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,300,846,0,39016,18558,0,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,1000,1680,0,281982,39108,0,,0.201,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods,1500,1955,0,526968,47311,0,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,10,170,0,39,3034,0,,0.1,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,30,457,0,402,8237,0,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,100,1343,0,4801,24379,0,,0.21,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,300,2876,0,34763,52762,0,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,1000,4998,0,236719,94110,0,,0.201,19.0
+sparse paving n14 r5,1,uniform,rules: circuits + nogoods generalised,1500,5803,0,429606,110513,0,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",10,59,59,234,1062,5,,0.1,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",30,59,59,629,1062,10,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",100,59,59,2149,1062,40,,0.21,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",300,59,59,6189,1062,105,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",1000,59,59,20214,1062,328,,0.201,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior",1500,59,59,30084,1062,492,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",10,59,14,426,1062,5,,0.1,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",30,59,14,821,1062,10,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",100,59,14,2341,1062,40,,0.21,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",300,59,14,6381,1062,105,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",1000,59,14,20406,1062,328,,0.201,19.0
+sparse paving n14 r5,1,uniform,"structure learner, binary prior, lazy",1500,59,14,30276,1062,492,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",10,87,87,962,1564,3,,0.1,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",30,87,87,2937,1564,8,,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",100,87,87,10537,1564,30,,0.21,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",300,87,87,30737,1564,70,,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",1000,87,87,100862,1564,209,,0.201,19.0
+sparse paving n14 r5,1,uniform,"structure learner, ternary prior",1500,87,87,150212,1564,315,,0.20066666666666666,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,234,1062,5,,0.1,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",30,85,59,319,1504,5,14.0,0.23333333333333334,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",100,186,59,319,3221,5,14.0,0.21,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",300,396,59,319,6791,5,14.0,0.20666666666666667,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1000,947,59,319,16158,5,14.0,0.201,19.0
+sparse paving n14 r5,1,uniform,"binary prior + spot checks p=0.02, fallback",1500,1222,59,319,20833,5,14.0,0.20066666666666666,19.0
+sparse paving n14 r5,1,local,direct (no reuse),10,20,0,10,0,0,,0.1,4.0
+sparse paving n14 r5,1,local,direct (no reuse),30,60,0,30,0,0,,0.3,4.0
+sparse paving n14 r5,1,local,direct (no reuse),100,200,0,100,0,0,,0.22,4.0
+sparse paving n14 r5,1,local,direct (no reuse),300,600,0,300,0,0,,0.19,4.0
+sparse paving n14 r5,1,local,direct (no reuse),1000,2000,0,1000,0,0,,0.203,4.0
+sparse paving n14 r5,1,local,direct (no reuse),1500,3000,0,1500,0,0,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,memo (proof cache),10,18,0,10,306,0,,0.1,4.0
+sparse paving n14 r5,1,local,memo (proof cache),30,47,0,30,799,0,,0.3,4.0
+sparse paving n14 r5,1,local,memo (proof cache),100,111,0,100,1887,0,,0.22,4.0
+sparse paving n14 r5,1,local,memo (proof cache),300,236,0,300,4012,0,,0.19,4.0
+sparse paving n14 r5,1,local,memo (proof cache),1000,479,0,1000,8143,0,,0.203,4.0
+sparse paving n14 r5,1,local,memo (proof cache),1500,602,0,1500,10234,0,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),10,16,0,140,272,0,,0.1,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),30,39,0,1011,663,0,,0.3,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),100,63,0,6160,1071,0,,0.22,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),300,138,0,33339,2346,0,,0.19,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),1000,317,0,222779,5389,0,,0.203,4.0
+sparse paving n14 r5,1,local,rank-bound reasoner (all matroids),1500,393,0,416978,6681,0,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,10,26,0,42,586,0,,0.1,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,30,89,0,367,1927,0,,0.3,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,100,157,0,2507,3641,0,,0.22,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,300,293,0,15321,7375,0,,0.19,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,1000,583,0,95553,15005,0,,0.203,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods,1500,679,0,170260,17951,0,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,10,111,0,32,2013,0,,0.1,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,30,276,0,315,5070,0,,0.3,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,100,566,0,2089,10450,0,,0.22,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,300,1095,0,11415,20451,0,,0.19,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,1000,1799,0,71217,34399,0,,0.203,4.0
+sparse paving n14 r5,1,local,rules: circuits + nogoods generalised,1500,2117,0,125459,40651,0,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",10,59,59,284,1062,1,,0.1,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",30,59,59,739,1062,5,,0.3,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",100,59,59,1979,1062,14,,0.22,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",300,59,59,5989,1062,43,,0.19,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",1000,59,59,20069,1062,149,,0.203,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior",1500,59,59,30159,1062,228,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",10,34,14,305,612,1,,0.1,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",30,49,14,883,882,5,,0.3,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",100,59,14,2235,1062,14,,0.22,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",300,59,14,6245,1062,43,,0.19,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",1000,59,14,20325,1062,149,,0.203,4.0
+sparse paving n14 r5,1,local,"structure learner, binary prior, lazy",1500,59,14,30415,1062,228,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",10,87,87,1212,1564,0,,0.1,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",30,87,87,3487,1564,4,,0.3,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",100,87,87,9687,1564,13,,0.22,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",300,87,87,29737,1564,39,,0.19,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",1000,87,87,100137,1564,131,,0.203,4.0
+sparse paving n14 r5,1,local,"structure learner, ternary prior",1500,87,87,150587,1564,205,,0.20666666666666667,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",10,59,59,284,1062,1,,0.1,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",30,61,59,739,1096,5,,0.3,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",100,63,59,1979,1130,14,,0.22,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",300,76,59,5989,1351,43,,0.19,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",1000,91,59,20069,1606,149,,0.203,4.0
+sparse paving n14 r5,1,local,"binary prior + spot checks p=0.02, fallback",1500,106,59,30159,1861,228,,0.20666666666666667,4.0
+sparse paving n14 r5,2,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,21.0
+sparse paving n14 r5,2,uniform,direct (no reuse),30,60,0,30,0,0,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,direct (no reuse),100,200,0,100,0,0,,0.24,21.0
+sparse paving n14 r5,2,uniform,direct (no reuse),300,600,0,300,0,0,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.206,21.0
+sparse paving n14 r5,2,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),10,20,0,10,340,0,,0.0,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),30,60,0,30,1020,0,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),100,181,0,100,3077,0,,0.24,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),300,475,0,300,8075,0,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),1000,1280,0,1000,21760,0,,0.206,21.0
+sparse paving n14 r5,2,uniform,memo (proof cache),1500,1719,0,1500,29223,0,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),10,18,0,164,306,0,,0.0,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),30,54,0,1608,918,0,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),100,146,0,14592,2482,0,,0.24,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),300,349,0,103861,5933,0,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),1000,932,0,880419,15844,0,,0.206,21.0
+sparse paving n14 r5,2,uniform,rank-bound reasoner (all matroids),1500,1278,0,1763989,21726,0,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,10,20,0,45,520,0,,0.0,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,30,106,0,472,2342,0,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,100,396,0,5360,8424,0,,0.24,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,300,923,0,41790,20173,0,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,1000,1756,0,306196,41012,0,,0.206,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods,1500,2035,0,562470,49121,0,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,10,225,0,45,4005,0,,0.0,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,30,543,0,445,9753,0,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,100,1361,0,4540,24631,0,,0.24,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,300,2795,0,34306,51367,0,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,1000,5096,0,242274,95812,0,,0.206,21.0
+sparse paving n14 r5,2,uniform,rules: circuits + nogoods generalised,1500,5871,0,437335,111561,0,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",10,59,59,234,1062,4,,0.0,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",30,59,59,654,1062,10,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",100,59,59,2149,1062,43,,0.24,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",300,59,59,6089,1062,109,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",1000,59,59,20394,1062,335,,0.206,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior",1500,59,59,30644,1062,495,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",10,59,14,403,1062,4,,0.0,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",30,59,14,823,1062,10,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",100,59,14,2318,1062,43,,0.24,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",300,59,14,6258,1062,109,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",1000,59,14,20563,1062,335,,0.206,21.0
+sparse paving n14 r5,2,uniform,"structure learner, binary prior, lazy",1500,59,14,30813,1062,495,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",10,87,87,962,1564,2,,0.0,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",30,87,87,3062,1564,5,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",100,87,87,10537,1564,23,,0.24,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",300,87,87,30237,1564,81,,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",1000,87,87,101762,1564,261,,0.206,21.0
+sparse paving n14 r5,2,uniform,"structure learner, ternary prior",1500,87,87,153012,1564,389,,0.21466666666666667,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",10,59,59,234,1062,4,,0.0,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",30,59,59,654,1062,10,,0.16666666666666666,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",100,59,59,2149,1062,43,,0.24,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",300,232,59,3099,4003,59,149.0,0.20333333333333334,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1000,831,59,3099,14186,59,149.0,0.206,21.0
+sparse paving n14 r5,2,uniform,"binary prior + spot checks p=0.02, fallback",1500,1186,59,3099,20221,59,149.0,0.21466666666666667,21.0
+sparse paving n14 r5,2,local,direct (no reuse),10,20,0,10,0,0,,0.1,4.0
+sparse paving n14 r5,2,local,direct (no reuse),30,60,0,30,0,0,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,direct (no reuse),100,200,0,100,0,0,,0.21,4.0
+sparse paving n14 r5,2,local,direct (no reuse),300,600,0,300,0,0,,0.17,4.0
+sparse paving n14 r5,2,local,direct (no reuse),1000,2000,0,1000,0,0,,0.178,4.0
+sparse paving n14 r5,2,local,direct (no reuse),1500,3000,0,1500,0,0,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,memo (proof cache),10,16,0,10,272,0,,0.1,4.0
+sparse paving n14 r5,2,local,memo (proof cache),30,50,0,30,850,0,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,memo (proof cache),100,121,0,100,2057,0,,0.21,4.0
+sparse paving n14 r5,2,local,memo (proof cache),300,236,0,300,4012,0,,0.17,4.0
+sparse paving n14 r5,2,local,memo (proof cache),1000,460,0,1000,7820,0,,0.178,4.0
+sparse paving n14 r5,2,local,memo (proof cache),1500,580,0,1500,9860,0,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),10,12,0,104,204,0,,0.1,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),30,36,0,994,612,0,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),100,68,0,6568,1156,0,,0.21,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),300,138,0,34402,2346,0,,0.17,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),1000,301,0,225664,5117,0,,0.178,4.0
+sparse paving n14 r5,2,local,rank-bound reasoner (all matroids),1500,389,0,418834,6613,0,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,10,26,0,45,604,0,,0.1,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,30,94,0,399,2030,0,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,100,158,0,2556,3676,0,,0.21,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,300,284,0,15423,7096,0,,0.17,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,1000,571,0,85718,14369,0,,0.178,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods,1500,670,0,149638,17096,0,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,10,177,0,45,3171,0,,0.1,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,30,388,0,380,7010,0,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,100,712,0,2188,12968,0,,0.21,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,300,1319,0,13310,24439,0,,0.17,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,1000,2138,0,70784,40180,0,,0.178,4.0
+sparse paving n14 r5,2,local,rules: circuits + nogoods generalised,1500,2480,0,123523,46822,0,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",10,59,59,244,1062,3,,0.1,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",30,59,59,684,1062,12,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",100,59,59,1964,1062,32,,0.21,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",300,59,59,6009,1062,102,,0.17,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",1000,59,59,19529,1062,317,,0.178,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior",1500,59,59,29594,1062,467,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",10,44,14,278,792,3,,0.1,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",30,49,14,765,882,12,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",100,54,14,2098,972,32,,0.21,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",300,59,14,6202,1062,102,,0.17,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",1000,59,14,19722,1062,317,,0.178,4.0
+sparse paving n14 r5,2,local,"structure learner, binary prior, lazy",1500,59,14,29787,1062,467,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",10,87,87,1012,1564,4,,0.1,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",30,87,87,3212,1564,10,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",100,87,87,9612,1564,26,,0.21,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",300,87,87,29837,1564,89,,0.17,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",1000,87,87,97437,1564,283,,0.178,4.0
+sparse paving n14 r5,2,local,"structure learner, ternary prior",1500,87,87,147762,1564,430,,0.19066666666666668,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",10,59,59,244,1062,3,,0.1,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",30,59,59,684,1062,12,,0.26666666666666666,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",100,59,59,1964,1062,32,,0.21,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",300,133,59,4219,2320,66,211.0,0.17,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",1000,330,59,4219,5669,66,211.0,0.178,4.0
+sparse paving n14 r5,2,local,"binary prior + spot checks p=0.02, fallback",1500,424,59,4219,7267,66,211.0,0.19066666666666668,4.0
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),10,20,0,10,0,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),30,60,0,30,0,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),100,200,0,100,0,0,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),300,600,0,300,0,0,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),10,18,0,10,198,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),30,49,0,30,539,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),100,116,0,100,1276,0,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),300,191,0,300,2101,0,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),1000,218,0,1000,2398,0,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,memo (proof cache),1500,218,0,1500,2398,0,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),10,16,0,144,176,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),30,36,0,1086,396,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),100,81,0,6556,891,0,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),300,138,0,30736,1518,0,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),1000,153,0,113025,1683,0,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,rank-bound reasoner (all matroids),1500,153,0,168258,1683,0,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,10,16,0,34,272,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,30,61,0,326,923,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,100,112,0,2656,1916,0,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,300,147,0,12817,2901,0,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,1000,171,0,52091,3621,0,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods,1500,174,0,84076,3798,0,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,10,76,0,34,932,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,30,137,0,298,1735,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,100,203,0,1927,2737,0,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,300,226,0,8110,3290,0,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,1000,232,0,30645,3488,0,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,rules: circuits + nogoods generalised,1500,235,0,48908,3593,0,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",10,23,23,139,277,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",30,23,23,399,277,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",100,23,23,1363,277,1,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",300,23,23,4207,277,2,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",1000,23,23,14003,277,8,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior",1500,23,23,20979,277,11,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",10,23,8,139,277,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",30,23,8,399,277,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",100,23,8,1363,277,1,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",300,23,8,4207,277,2,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",1000,23,8,14003,277,8,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, binary prior, lazy",1500,23,8,20979,277,11,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",10,28,28,492,341,1,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",30,28,28,1532,341,2,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",100,28,28,5388,341,4,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",300,28,28,16764,341,13,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",1000,28,28,55948,341,33,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,"structure learner, ternary prior",1500,28,28,83852,341,44,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",10,23,23,139,277,0,,0.0,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",30,23,23,399,277,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",100,27,23,1363,321,1,,0.19,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",300,34,23,4207,398,2,,0.23,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",1000,57,23,14003,651,8,,0.249,
+"relaxed AG(3,2) n8 r4",0,uniform,"binary prior + spot checks p=0.02, fallback",1500,72,23,20979,816,11,,0.24533333333333332,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),10,20,0,10,0,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),30,60,0,30,0,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),100,200,0,100,0,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),300,600,0,300,0,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),1000,2000,0,1000,0,0,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,direct (no reuse),1500,3000,0,1500,0,0,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),10,17,0,10,187,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),30,44,0,30,484,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),100,81,0,100,891,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),300,115,0,300,1265,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),1000,163,0,1000,1793,0,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,memo (proof cache),1500,177,0,1500,1947,0,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),10,16,0,126,176,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),30,32,0,821,352,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),100,59,0,4806,649,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),300,82,0,18096,902,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),1000,111,0,75359,1221,0,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,rank-bound reasoner (all matroids),1500,120,0,119002,1320,0,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,10,35,0,54,493,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,30,49,0,336,755,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,100,84,0,2057,1440,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,300,110,0,7805,2026,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,1000,136,0,31718,2672,0,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods,1500,141,0,49487,2847,0,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,10,75,0,54,933,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,30,101,0,286,1291,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,100,150,0,1396,1998,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,300,195,0,5283,2697,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,1000,208,0,21396,3008,0,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,rules: circuits + nogoods generalised,1500,212,0,33682,3088,0,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",10,23,23,171,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",30,23,23,447,277,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",100,23,23,1419,277,1,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",300,23,23,4171,277,2,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",1000,23,23,14027,277,3,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior",1500,23,23,21111,277,4,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",10,23,8,198,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",30,23,8,474,277,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",100,23,8,1446,277,1,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",300,23,8,4198,277,2,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",1000,23,8,14054,277,3,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, binary prior, lazy",1500,23,8,21138,277,4,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",10,28,28,620,341,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",30,28,28,1724,341,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",100,28,28,5612,341,0,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",300,28,28,16620,341,0,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",1000,28,28,56044,341,3,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,"structure learner, ternary prior",1500,28,28,84380,341,5,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",10,23,23,171,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",30,23,23,447,277,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",100,27,23,1419,321,1,,0.27,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",300,33,23,4171,387,2,,0.24,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",1000,44,23,14027,508,3,,0.235,
+"relaxed AG(3,2) n8 r4",0,local,"binary prior + spot checks p=0.02, fallback",1500,56,23,21111,640,4,,0.25066666666666665,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),10,20,0,10,0,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),30,60,0,30,0,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),100,200,0,100,0,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),300,600,0,300,0,0,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),10,19,0,10,209,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),30,46,0,30,506,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),100,123,0,100,1353,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),300,190,0,300,2090,0,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),1000,218,0,1000,2398,0,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,memo (proof cache),1500,218,0,1500,2398,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),10,17,0,162,187,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),30,39,0,985,429,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),100,95,0,7061,1045,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),300,131,0,29755,1441,0,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),1000,143,0,110635,1573,0,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,rank-bound reasoner (all matroids),1500,143,0,168121,1573,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,10,22,0,38,338,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,30,56,0,327,880,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,100,111,0,2752,1953,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,300,148,0,13425,2900,0,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,1000,168,0,56889,3636,0,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods,1500,170,0,86140,3730,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,10,71,0,38,877,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,30,127,0,260,1613,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,100,192,0,1833,2604,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,300,227,0,7956,3253,0,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,1000,237,0,32016,3543,0,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,rules: circuits + nogoods generalised,1500,239,0,49155,3613,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",10,23,23,151,277,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",30,23,23,423,277,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",100,23,23,1451,277,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",300,23,23,4195,277,2,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",1000,23,23,14039,277,6,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior",1500,23,23,20995,277,11,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",10,23,8,182,277,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",30,23,8,454,277,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",100,23,8,1482,277,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",300,23,8,4226,277,2,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",1000,23,8,14070,277,6,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, binary prior, lazy",1500,23,8,21026,277,11,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",10,28,28,540,341,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",30,28,28,1628,341,1,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",100,28,28,5740,341,4,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",300,28,28,16716,341,15,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",1000,28,28,56092,341,34,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,"structure learner, ternary prior",1500,28,28,83916,341,46,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",10,23,23,151,277,0,,0.1,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",30,25,23,423,299,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",100,26,23,1451,310,0,,0.23,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",300,37,23,4195,431,2,,0.22666666666666666,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",1000,54,23,14039,618,6,,0.221,
+"relaxed AG(3,2) n8 r4",1,uniform,"binary prior + spot checks p=0.02, fallback",1500,67,23,20995,761,11,,0.23,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),10,20,0,10,0,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),30,60,0,30,0,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),100,200,0,100,0,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),300,600,0,300,0,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),1000,2000,0,1000,0,0,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,direct (no reuse),1500,3000,0,1500,0,0,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),10,13,0,10,143,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),30,39,0,30,429,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),100,74,0,100,814,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),300,115,0,300,1265,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),1000,163,0,1000,1793,0,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,memo (proof cache),1500,175,0,1500,1925,0,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),10,9,0,72,99,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),30,28,0,592,308,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),100,43,0,3592,473,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),300,74,0,16895,814,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),1000,107,0,83356,1177,0,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,rank-bound reasoner (all matroids),1500,116,0,140049,1276,0,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,10,31,0,67,437,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,30,65,0,421,967,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,100,78,0,1843,1302,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,300,102,0,6926,1866,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,1000,125,0,25076,2479,0,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods,1500,134,0,39280,2710,0,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,10,56,0,61,712,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,30,118,0,344,1502,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,100,160,0,1441,2096,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,300,190,0,5167,2606,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,1000,206,0,18793,2938,0,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,rules: circuits + nogoods generalised,1500,210,0,29004,3042,0,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",10,23,23,179,277,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",30,23,23,479,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",100,23,23,1415,277,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",300,23,23,4223,277,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",1000,23,23,13943,277,3,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior",1500,23,23,20815,277,3,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",10,23,8,207,277,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",30,23,8,507,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",100,23,8,1443,277,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",300,23,8,4251,277,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",1000,23,8,13971,277,3,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, binary prior, lazy",1500,23,8,20843,277,3,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",10,28,28,652,341,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",30,28,28,1852,341,3,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",100,28,28,5596,341,9,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",300,28,28,16828,341,26,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",1000,28,28,55708,341,86,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,"structure learner, ternary prior",1500,28,28,83196,341,117,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",10,23,23,179,277,0,,0.4,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",30,25,23,479,299,0,,0.3,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",100,27,23,1415,321,0,,0.2,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",300,38,23,4223,442,0,,0.22333333333333333,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",1000,55,23,13943,629,3,,0.24,
+"relaxed AG(3,2) n8 r4",1,local,"binary prior + spot checks p=0.02, fallback",1500,68,23,20815,772,3,,0.23666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),10,20,0,10,0,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),30,60,0,30,0,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),100,200,0,100,0,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),300,600,0,300,0,0,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),1000,2000,0,1000,0,0,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,direct (no reuse),1500,3000,0,1500,0,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),10,18,0,10,198,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),30,50,0,30,550,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),100,116,0,100,1276,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),300,187,0,300,2057,0,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),1000,217,0,1000,2387,0,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,memo (proof cache),1500,218,0,1500,2398,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),10,13,0,106,143,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),30,37,0,993,407,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),100,82,0,7239,902,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),300,129,0,31862,1419,0,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),1000,143,0,123088,1573,0,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,rank-bound reasoner (all matroids),1500,143,0,191728,1573,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,10,35,0,47,493,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,30,66,0,400,1014,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,100,107,0,2552,1813,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,300,151,0,12752,2957,0,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,1000,165,0,52475,3507,0,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods,1500,167,0,82566,3589,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,10,63,0,44,789,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,30,133,0,365,1727,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,100,191,0,2084,2617,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,300,229,0,8448,3335,0,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,1000,232,0,33504,3500,0,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,rules: circuits + nogoods generalised,1500,232,0,52098,3536,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",10,23,23,171,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",30,23,23,475,277,2,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",100,23,23,1455,277,8,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",300,23,23,4271,277,37,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",1000,23,23,14171,277,110,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior",1500,23,23,21239,277,160,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",10,23,8,211,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",30,23,8,515,277,2,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",100,23,8,1495,277,8,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",300,23,8,4311,277,37,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",1000,23,8,14211,277,110,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, binary prior, lazy",1500,23,8,21279,277,160,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",10,29,29,621,352,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",30,29,29,1837,352,0,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",100,29,29,5757,352,0,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",300,29,29,17021,352,1,,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",1000,29,29,56621,352,7,,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,"structure learner, ternary prior",1500,29,29,84893,352,9,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",10,23,23,171,277,0,,0.3,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",30,23,23,475,277,2,,0.26666666666666666,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",100,23,23,1455,277,8,,0.26,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",300,109,23,2163,1223,11,149.0,0.24333333333333335,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",1000,132,23,2163,1476,11,149.0,0.259,
+"relaxed AG(3,2) n8 r4",2,uniform,"binary prior + spot checks p=0.02, fallback",1500,133,23,2163,1487,11,149.0,0.26,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),10,20,0,10,0,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),30,60,0,30,0,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),100,200,0,100,0,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),300,600,0,300,0,0,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),1000,2000,0,1000,0,0,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,direct (no reuse),1500,3000,0,1500,0,0,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),10,15,0,10,165,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),30,39,0,30,429,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),100,76,0,100,836,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),300,118,0,300,1298,0,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),1000,165,0,1000,1815,0,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,memo (proof cache),1500,178,0,1500,1958,0,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),10,13,0,95,143,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),30,29,0,720,319,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),100,51,0,3536,561,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),300,89,0,17853,979,0,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),1000,116,0,74437,1276,0,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,rank-bound reasoner (all matroids),1500,123,0,117843,1353,0,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,10,14,0,40,262,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,30,43,0,307,725,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,100,78,0,2091,1386,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,300,98,0,7384,1834,0,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,1000,141,0,30790,2715,0,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods,1500,145,0,49699,2867,0,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,10,72,0,34,888,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,30,141,0,249,1767,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,100,185,0,1557,2443,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,300,206,0,5263,2782,0,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,1000,227,0,21842,3217,0,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,rules: circuits + nogoods generalised,1500,229,0,35394,3299,0,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",10,23,23,135,277,1,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",30,23,23,427,277,7,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",100,23,23,1459,277,24,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",300,23,23,4227,277,67,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",1000,23,23,14091,277,244,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior",1500,23,23,21447,277,369,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",10,23,8,166,277,1,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",30,23,8,458,277,7,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",100,23,8,1490,277,24,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",300,23,8,4258,277,67,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",1000,23,8,14122,277,244,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, binary prior, lazy",1500,23,8,21478,277,369,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",10,29,29,477,352,0,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",30,29,29,1645,352,0,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",100,29,29,5773,352,0,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",300,29,29,16845,352,1,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",1000,29,29,56301,352,2,,0.263,
+"relaxed AG(3,2) n8 r4",2,local,"structure learner, ternary prior",1500,29,29,85725,352,3,,0.276,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",10,23,23,135,277,1,,0.0,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",30,23,23,427,277,7,,0.16666666666666666,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",100,23,23,1459,277,24,,0.2,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",300,31,23,4227,365,67,,0.25,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",1000,105,23,4535,1179,70,323.0,0.263,
+"relaxed AG(3,2) n8 r4",2,local,"binary prior + spot checks p=0.02, fallback",1500,120,23,4535,1344,70,323.0,0.276,

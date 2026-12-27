@@ -1,0 +1,5 @@
+matroid,ranks,weights,length,sequences_checked,sequences_with_gap,note
+M(K5),"(2, 3)","(1, 1)",1-6,all with first request fixed (edge-transitivity),0,run_ae07qm9yzpm71x19nt3r3qcq73
+M(K5),"(2, 3)","(1, 1)",7,"first request fixed, second adjacent or disjoint (repeat reduces to shorter)",0,run_d7q6z5q7k5qt19cctraeda5t6j
+M(K5),"(2, 3)","(1, 1)",8,"first request fixed, second adjacent or disjoint (repeat reduces to shorter)",0,run_d7q6z5q7k5qt19cctraeda5t6j
+M(K5),"(2, 3)","(1, 1)",10,deletion-minimal counterexample 03 14 23 12 04 03 12 02 34 14,gap 1,nested 15 vs OPT_2 8 + OPT_3 6

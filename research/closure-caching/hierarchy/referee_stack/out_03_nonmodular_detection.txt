@@ -1,0 +1,22 @@
+U(3,5)+p free start, seq 0 p 1 2 3 4 p, cost=meet, relaxed=False: nested=12.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=1.0
+  fixed start W1={3,p} W2={3,4,p}, seq 0 1 2 p, cost=meet, relaxed=False: nested=6.0 OPT=[np.float64(3.0), np.float64(2.0)] gap=1.0
+  fixed start W1={1,3} W2={0..4}, seq p 0 2 3 0 p 1 4 0 3, cost=meet, relaxed=False: nested=11.0 OPT=[np.float64(8.0), np.float64(3.0)] gap=0.0
+U(3,5)+p free start, seq 0 p 1 2 3 4 p, cost=meet, relaxed=True: nested=12.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=1.0
+  fixed start W1={3,p} W2={3,4,p}, seq 0 1 2 p, cost=meet, relaxed=True: nested=6.0 OPT=[np.float64(3.0), np.float64(2.0)] gap=1.0
+  fixed start W1={1,3} W2={0..4}, seq p 0 2 3 0 p 1 4 0 3, cost=meet, relaxed=True: nested=11.0 OPT=[np.float64(8.0), np.float64(3.0)] gap=0.0
+U(3,5)+p free start, seq 0 p 1 2 3 4 p, cost=join, relaxed=False: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+  fixed start W1={3,p} W2={3,4,p}, seq 0 1 2 p, cost=join, relaxed=False: nested=5.0 OPT=[np.float64(3.0), np.float64(2.0)] gap=0.0
+  fixed start W1={1,3} W2={0..4}, seq p 0 2 3 0 p 1 4 0 3, cost=join, relaxed=False: nested=11.0 OPT=[np.float64(7.0), np.float64(3.0)] gap=1.0
+U(3,5)+p free start, seq 0 p 1 2 3 4 p, cost=join, relaxed=True: nested=11.0 OPT=[np.float64(6.0), np.float64(5.0)] gap=0.0
+  fixed start W1={3,p} W2={3,4,p}, seq 0 1 2 p, cost=join, relaxed=True: nested=5.0 OPT=[np.float64(3.0), np.float64(2.0)] gap=0.0
+  fixed start W1={1,3} W2={0..4}, seq p 0 2 3 0 p 1 4 0 3, cost=join, relaxed=True: nested=11.0 OPT=[np.float64(7.0), np.float64(3.0)] gap=1.0
+U(4,6)+p ranks (2,3) W1={1,p} W2={1,4,p} seq 0 5 3 p 2 cost=join: nested=8.0 OPT=[np.float64(4.0), np.float64(3.0)] gap=1.0
+U(4,6)+p ranks (2,3) W1={1,p} W2={1,4,p} seq 0 5 3 p 2 cost=meet: nested=8.0 OPT=[np.float64(4.0), np.float64(4.0)] gap=0.0
+U(3,5)+p free start replacement, length 2: sequences (first in {0,p}) 12, with gap 0
+U(3,5)+p free start replacement, length 3: sequences (first in {0,p}) 72, with gap 0
+U(3,5)+p free start replacement, length 4: sequences (first in {0,p}) 432, with gap 0
+U(3,5)+p free start replacement, length 5: sequences (first in {0,p}) 2592, with gap 0
+U(3,5)+p free start replacement, length 6: sequences (first in {0,p}) 15552, with gap 0
+U(3,5)+p free start replacement, length 7: sequences (first in {0,p}) 93312, with gap 288
+secs 10.7
+rule on U(3,5)+p, 400 random fixed-start instances: Lemma A/adaptedness assertion failed 6, rule layer-suboptimal 164, nesting failed 0

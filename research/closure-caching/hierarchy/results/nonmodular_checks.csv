@@ -1,0 +1,9 @@
+geometry,quantity,value
+M(K5),local_upper_moves,1940
+M(K5),local_incompatible,120
+M(K5),no_joint_cost1,0
+M(K5),counterexample_gap,1.0
+M(K6),"(2, 3)",0.0
+M(K6),"(3, 4)",0.0
+M(K6),"(2, 4)",0.0
+M(K6),"(2, 3, 4)",0.0

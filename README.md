@@ -293,6 +293,11 @@ consistency benchmark, machine output as hearsay, contradiction in bits, AP2 man
 continues in the lab and is not part of contradish's product promise:
 [the lab](https://github.com/michelejoseph/contradish/blob/main/docs/ARCHIVE.md), `contradish lab`.
 
+Every line of research is open, each marked proved, computer-checked, measured, conjecture or retracted:
+[research/](https://github.com/michelejoseph/contradish/tree/main/research). That includes a complete manuscript
+on the randomized competitive ratio of closure caching on modular matroids, with a reviewer's guide and exact
+reproduction scripts.
+
 ## License, name and credit
 
 Apache License 2.0 ([LICENSE](https://github.com/michelejoseph/contradish/blob/main/LICENSE)); any copy or derivative work must carry the [NOTICE](https://github.com/michelejoseph/contradish/blob/main/NOTICE), which

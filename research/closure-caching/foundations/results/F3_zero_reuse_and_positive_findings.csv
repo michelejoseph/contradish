@@ -1,0 +1,25 @@
+truth,seed,policy,oracle_calls,distinct_r_sets,flip_lower_bound,errors,circuit_hyperplanes,answers_certified_by_positive_findings
+"uniform U(5,14)",0,memo (proof cache),2534,1580,1580,0,0,
+"uniform U(5,14)",0,rank-bound reasoner (all matroids),2392,1580,1580,0,0,
+"uniform U(5,14)",0,rules: circuits + nogoods,2534,1580,1580,0,0,
+"uniform U(5,14)",0,sparse-paving prior reasoner,1580,1580,1580,0,0,0.0
+"uniform U(5,14)",1,memo (proof cache),2536,1578,1578,0,0,
+"uniform U(5,14)",1,rank-bound reasoner (all matroids),2412,1578,1578,0,0,
+"uniform U(5,14)",1,rules: circuits + nogoods,2536,1578,1578,0,0,
+"uniform U(5,14)",1,sparse-paving prior reasoner,1578,1578,1578,0,0,0.0
+"uniform U(5,14)",2,memo (proof cache),2518,1568,1568,0,0,
+"uniform U(5,14)",2,rank-bound reasoner (all matroids),2384,1568,1568,0,0,
+"uniform U(5,14)",2,rules: circuits + nogoods,2518,1568,1568,0,0,
+"uniform U(5,14)",2,sparse-paving prior reasoner,1568,1568,1568,0,0,0.0
+"sparse paving, maximal circuit-hyperplane set",0,memo (proof cache),2534,1580,103,0,127,
+"sparse paving, maximal circuit-hyperplane set",0,rank-bound reasoner (all matroids),2392,1580,103,0,127,
+"sparse paving, maximal circuit-hyperplane set",0,rules: circuits + nogoods,2734,1580,103,0,127,
+"sparse paving, maximal circuit-hyperplane set",0,sparse-paving prior reasoner,560,1580,103,0,127,1789.0
+"sparse paving, maximal circuit-hyperplane set",1,memo (proof cache),2536,1578,101,0,120,
+"sparse paving, maximal circuit-hyperplane set",1,rank-bound reasoner (all matroids),2412,1578,101,0,120,
+"sparse paving, maximal circuit-hyperplane set",1,rules: circuits + nogoods,2737,1578,101,0,120,
+"sparse paving, maximal circuit-hyperplane set",1,sparse-paving prior reasoner,561,1578,101,0,120,1805.0
+"sparse paving, maximal circuit-hyperplane set",2,memo (proof cache),2518,1568,94,0,126,
+"sparse paving, maximal circuit-hyperplane set",2,rank-bound reasoner (all matroids),2384,1568,94,0,126,
+"sparse paving, maximal circuit-hyperplane set",2,rules: circuits + nogoods,2741,1568,94,0,126,
+"sparse paving, maximal circuit-hyperplane set",2,sparse-paving prior reasoner,773,1568,94,0,126,1361.0

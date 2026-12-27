@@ -1,0 +1,7 @@
+space,cache_rank,storage_and_rewrite_rule,instances,instances_with_pareto_conflict,"shortest_example(initial, requests, front (acquisition, rewrites))"
+GF(2)^4,2,simplex of W (global),347169,0,None
+GF(2)^4,2,d copies of an adapted basis (linear),338405,0,None
+GF(2)^5,2,simplex of W (global),31052,1,"([0, 6, 9, 15], [12, 7, 9, 5, 20, 21, 22, 23, 10, 21], [(np.int64(7), np.int64(14)), (np.int64(8), np.int64(13))])"
+GF(2)^5,2,d copies of an adapted basis (linear),33172,0,None
+GF(2)^5,3,simplex of W (global),13213,86,"([0, 3, 12, 15, 20, 23, 24, 27], [26, 17, 14, 19, 21, 1, 15, 29, 24], [(np.int64(5), np.int64(20)), (np.int64(6), np.int64(18))])"
+GF(2)^5,3,d copies of an adapted basis (linear),14011,0,None

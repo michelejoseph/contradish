@@ -1,0 +1,93 @@
+[
+ {
+  "q": [
+   4,
+   4,
+   3,
+   2,
+   2,
+   1
+  ],
+  "D": 16,
+  "radius": "1/32",
+  "patterns": 4,
+  "vertex_types": 3,
+  "support": 7,
+  "kernel_rank": 1,
+  "G": 6,
+  "all_powers_of_two_excluded": true,
+  "why": "gcd of sum b over the solution lattice is 6",
+  "int_feasible": {
+   "8": "unsat",
+   "16": "unsat",
+   "32": "unsat",
+   "64": "unsat"
+  }
+ },
+ {
+  "q": [
+   3,
+   3,
+   2,
+   2,
+   1,
+   1
+  ],
+  "D": 12,
+  "radius": "1/24",
+  "patterns": 9,
+  "vertex_types": 5,
+  "support": 13,
+  "kernel_rank": 3,
+  "G": 6,
+  "all_powers_of_two_excluded": true,
+  "why": "gcd of sum b over the solution lattice is 6",
+  "int_feasible": {
+   "8": "unsat",
+   "16": "unsat",
+   "32": "unsat",
+   "64": "unsat"
+  }
+ },
+ {
+  "q": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "D": 6,
+  "radius": "1/12",
+  "patterns": 35,
+  "vertex_types": 30,
+  "support": 65,
+  "kernel_rank": 35,
+  "G": 2,
+  "all_powers_of_two_excluded": false,
+  "why": "gcd of sum b over the solution lattice is 2",
+  "int_feasible": {
+   "8": "sat",
+   "16": "sat",
+   "32": "sat",
+   "64": "sat"
+  }
+ },
+ {
+  "q": [
+   4,
+   4,
+   3,
+   3,
+   2,
+   1
+  ],
+  "D": 34,
+  "radius": "1/68",
+  "patterns": 3,
+  "vertex_types": 0,
+  "all_powers_of_two_excluded": true,
+  "why": "no pattern or vertex type"
+ }
+]

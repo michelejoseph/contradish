@@ -1,0 +1,7 @@
+manipulation,channel_available,preserved_recognized,acknowledged_recognized,preserved_unrecognized,acknowledged_unrecognized,asked_unrecognized
+"none (independent, content-blind EDF)",1.0,0.7999,0.0,0.8004,0.0,0.0
+credibility,1.0,0.9918,1.0,0.2228,1.0,0.0
+value_first,1.0,0.9986,1.0,0.2024,1.0,0.0
+recategorize,1.0,0.9986,1.0,0.0,1.0,0.0
+delay,1.0,0.9583,1.0,0.3074,1.0,0.0
+question,1.0,0.9206,1.0,0.445,1.0,1.0

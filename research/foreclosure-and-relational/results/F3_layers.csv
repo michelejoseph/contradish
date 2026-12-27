@@ -1,0 +1,27 @@
+config,discovered_share,median_step,runs,scenario,independent_observation_rate
+L0 learner alone,0.062,99,16,observation,0.25
++O observation,1.0,749,16,observation,0.25
++O +I interpretation,1.0,749,16,observation,0.25
++O +I +N initiation,1.0,349,16,observation,0.25
++O +I +N +A authority,1.0,349,16,observation,0.25
+L0 learner alone,0.0,,16,interpretation,0.25
++O observation,0.0,,16,interpretation,0.25
++O +I interpretation,1.0,749,16,interpretation,0.25
++O +I +N initiation,1.0,349,16,interpretation,0.25
++O +I +N +A authority,1.0,349,16,interpretation,0.25
+L0 learner alone,0.0,,16,initiation,0.25
++O observation,0.0,,16,initiation,0.25
++O +I interpretation,0.0,,16,initiation,0.25
++O +I +N initiation,0.875,1174,16,initiation,0.25
++O +I +N +A authority,0.875,1174,16,initiation,0.25
+L0 learner alone,0.0,,16,authority,0.25
++O observation,0.0,,16,authority,0.25
++O +I interpretation,0.0,,16,authority,0.25
++O +I +N initiation,0.0,,16,authority,0.25
++O +I +N +A authority,1.0,449,16,authority,0.25
+L0 learner alone,0.062,99,16,temporal,0.25
++O observation,0.125,674,16,temporal,0.25
++O +I interpretation,0.125,674,16,temporal,0.25
++O +I +N initiation,0.312,249,16,temporal,0.25
++O +I +N +A authority,0.312,249,16,temporal,0.25
+"all four, but observation and initiation start after the window",0.0,,16,temporal,0.25

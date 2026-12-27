@@ -1,0 +1,1776 @@
+instance,seed,policy,discovery,t,calls_since_last,requests_since_last
+"PG(4,2)",0,memo of answers,1,72,134,72
+"PG(4,2)",0,memo of answers,2,80,17,8
+"PG(4,2)",0,memo of answers,3,89,19,9
+"PG(4,2)",0,memo of answers,4,98,18,9
+"PG(4,2)",0,memo of answers,5,142,71,44
+"PG(4,2)",0,memo of answers,6,163,35,21
+"PG(4,2)",0,memo of answers,7,192,46,29
+"PG(4,2)",0,memo of answers,8,253,91,61
+"PG(4,2)",0,memo of answers,9,315,93,62
+"PG(4,2)",0,memo of answers,10,324,11,9
+"PG(4,2)",0,memo of answers,11,328,9,4
+"PG(4,2)",0,memo of answers,12,349,32,21
+"PG(4,2)",0,memo of answers,13,361,20,12
+"PG(4,2)",0,memo of answers,14,424,81,63
+"PG(4,2)",0,memo of answers,15,492,82,68
+"PG(4,2)",0,memo of answers,16,495,6,3
+"PG(4,2)",0,memo of answers,17,545,62,50
+"PG(4,2)",0,memo of answers,18,560,21,15
+"PG(4,2)",0,memo of answers,19,567,4,7
+"PG(4,2)",0,memo of answers,20,587,20,20
+"PG(4,2)",0,memo of answers,21,636,57,49
+"PG(4,2)",0,memo of answers,22,675,36,39
+"PG(4,2)",0,memo of answers,23,729,46,54
+"PG(4,2)",0,memo of answers,24,742,17,13
+"PG(4,2)",0,memo of answers,25,816,75,74
+"PG(4,2)",0,memo of answers,26,823,8,7
+"PG(4,2)",0,memo of answers,27,828,5,5
+"PG(4,2)",0,memo of answers,28,860,31,32
+"PG(4,2)",0,memo of answers,29,900,37,40
+"PG(4,2)",0,memo of answers,30,936,35,36
+"PG(4,2)",0,memo of answers,31,998,52,62
+"PG(4,2)",0,memo of answers,32,1013,17,15
+"PG(4,2)",0,memo of answers,33,1037,19,24
+"PG(4,2)",0,memo of answers,34,1043,6,6
+"PG(4,2)",0,memo of answers,35,1046,2,3
+"PG(4,2)",0,memo of answers,36,1115,49,69
+"PG(4,2)",0,memo of answers,37,1149,26,34
+"PG(4,2)",0,memo of answers,38,1215,55,66
+"PG(4,2)",0,memo of answers,39,1253,30,38
+"PG(4,2)",0,memo of answers,40,1262,7,9
+"PG(4,2)",0,memo of answers,41,1273,8,11
+"PG(4,2)",0,memo of answers,42,1288,14,15
+"PG(4,2)",0,memo of answers,43,1295,5,7
+"PG(4,2)",0,memo of answers,44,1304,8,9
+"PG(4,2)",0,memo of answers,45,1312,8,8
+"PG(4,2)",0,memo of answers,46,1380,57,68
+"PG(4,2)",0,memo of answers,47,1397,8,17
+"PG(4,2)",0,memo of answers,48,1400,3,3
+"PG(4,2)",0,memo of answers,49,1421,18,21
+"PG(4,2)",0,memo of answers,50,1433,9,12
+"PG(4,2)",0,memo of answers,51,1457,19,24
+"PG(4,2)",0,memo of answers,52,1461,2,4
+"PG(4,2)",0,memo of answers,53,1465,1,4
+"PG(4,2)",0,memo of answers,54,1537,52,72
+"PG(4,2)",0,memo of answers,55,1632,75,95
+"PG(4,2)",0,memo of answers,56,1732,61,100
+"PG(4,2)",0,memo of answers,57,1763,23,31
+"PG(4,2)",0,memo of answers,58,1773,8,10
+"PG(4,2)",0,memo of answers,59,1807,21,34
+"PG(4,2)",0,memo of answers,60,1844,25,37
+"PG(4,2)",0,memo of answers,61,1854,7,10
+"PG(4,2)",0,memo of answers,62,1937,52,83
+"PG(4,2)",0,memo of answers,63,1962,19,25
+"PG(4,2)",0,memo of answers,64,1973,9,11
+"PG(4,2)",0,memo of answers,65,2045,44,72
+"PG(4,2)",0,memo of answers,66,2054,8,9
+"PG(4,2)",0,memo of answers,67,2088,18,34
+"PG(4,2)",0,memo of answers,68,2132,24,44
+"PG(4,2)",0,memo of answers,69,2181,29,49
+"PG(4,2)",0,memo of answers,70,2205,14,24
+"PG(4,2)",0,memo of answers,71,2211,2,6
+"PG(4,2)",0,memo of answers,72,2216,3,5
+"PG(4,2)",0,memo of answers,73,2219,0,3
+"PG(4,2)",0,memo of answers,74,2229,9,10
+"PG(4,2)",0,memo of answers,75,2236,4,7
+"PG(4,2)",0,memo of answers,76,2239,2,3
+"PG(4,2)",0,memo of answers,77,2362,67,123
+"PG(4,2)",0,memo of answers,78,2388,11,26
+"PG(4,2)",0,memo of answers,79,2402,8,14
+"PG(4,2)",0,memo of answers,80,2440,20,38
+"PG(4,2)",0,memo of answers,81,2501,35,61
+"PG(4,2)",0,memo of answers,82,2508,4,7
+"PG(4,2)",0,memo of answers,83,2566,37,58
+"PG(4,2)",0,memo of answers,84,2579,9,13
+"PG(4,2)",0,memo of answers,85,2663,41,84
+"PG(4,2)",0,memo of answers,86,2785,66,122
+"PG(4,2)",0,memo of answers,87,2800,9,15
+"PG(4,2)",0,memo of answers,88,2805,4,5
+"PG(4,2)",0,memo of answers,89,2834,15,29
+"PG(4,2)",0,memo of answers,90,2887,27,53
+"PG(4,2)",0,memo of answers,91,2939,30,52
+"PG(4,2)",0,memo of answers,92,2951,8,12
+"PG(4,2)",0,memo of answers,93,3001,25,50
+"PG(4,2)",0,memo of answers,94,3044,17,43
+"PG(4,2)",0,memo of answers,95,3051,4,7
+"PG(4,2)",0,memo of answers,96,3091,23,40
+"PG(4,2)",0,memo of answers,97,3110,12,19
+"PG(4,2)",0,memo of answers,98,3116,3,6
+"PG(4,2)",0,memo of answers,99,3137,9,21
+"PG(4,2)",0,memo of answers,100,3239,46,102
+"PG(4,2)",0,memo of answers,101,3248,2,9
+"PG(4,2)",0,memo of answers,102,3288,18,40
+"PG(4,2)",0,memo of answers,103,3317,13,29
+"PG(4,2)",0,memo of answers,104,3347,18,30
+"PG(4,2)",0,memo of answers,105,3358,6,11
+"PG(4,2)",0,memo of answers,106,3388,13,30
+"PG(4,2)",0,memo of answers,107,3412,9,24
+"PG(4,2)",0,memo of answers,108,3423,4,11
+"PG(4,2)",0,memo of answers,109,3439,10,16
+"PG(4,2)",0,memo of answers,110,3581,57,142
+"PG(4,2)",0,memo of answers,111,3750,72,169
+"PG(4,2)",0,memo of answers,112,3783,8,33
+"PG(4,2)",0,memo of answers,113,3787,3,4
+"PG(4,2)",0,memo of answers,114,3816,10,29
+"PG(4,2)",0,memo of answers,115,3924,45,108
+"PG(4,2)",0,memo of answers,116,4002,33,78
+"PG(4,2)",0,memo of answers,117,4068,24,66
+"PG(4,2)",0,memo of answers,118,4120,18,52
+"PG(4,2)",0,memo of answers,119,4177,21,57
+"PG(4,2)",0,memo of answers,120,4185,3,8
+"PG(4,2)",0,memo of answers,121,4213,13,28
+"PG(4,2)",0,memo of answers,122,4231,4,18
+"PG(4,2)",0,memo of answers,123,4261,15,30
+"PG(4,2)",0,memo of answers,124,4306,17,45
+"PG(4,2)",0,memo of answers,125,4334,9,28
+"PG(4,2)",0,memo of answers,126,4373,13,39
+"PG(4,2)",0,memo of answers,127,4459,35,86
+"PG(4,2)",0,memo of answers,128,4524,22,65
+"PG(4,2)",0,memo of answers,129,4556,5,32
+"PG(4,2)",0,memo of answers,130,4629,21,73
+"PG(4,2)",0,memo of answers,131,4674,17,45
+"PG(4,2)",0,memo of answers,132,4680,3,6
+"PG(4,2)",0,memo of answers,133,4701,9,21
+"PG(4,2)",0,memo of answers,134,4774,26,73
+"PG(4,2)",0,memo of answers,135,4786,5,12
+"PG(4,2)",0,memo of answers,136,5009,78,223
+"PG(4,2)",0,memo of answers,137,5032,6,23
+"PG(4,2)",0,memo of answers,138,5044,1,12
+"PG(4,2)",0,memo of answers,139,5058,4,14
+"PG(4,2)",0,memo of answers,140,5114,13,56
+"PG(4,2)",0,memo of answers,141,5124,3,10
+"PG(4,2)",0,memo of answers,142,5200,28,76
+"PG(4,2)",0,memo of answers,143,5235,20,35
+"PG(4,2)",0,memo of answers,144,5321,28,86
+"PG(4,2)",0,memo of answers,145,5446,43,125
+"PG(4,2)",0,memo of answers,146,5455,4,9
+"PG(4,2)",0,memo of answers,147,5491,16,36
+"PG(4,2)",0,memo of answers,148,5559,16,68
+"PG(4,2)",0,memo of answers,149,5671,36,112
+"PG(4,2)",0,memo of answers,150,5702,10,31
+"PG(4,2)",0,memo of answers,151,5738,10,36
+"PG(4,2)",0,memo of answers,152,5767,9,29
+"PG(4,2)",0,memo of answers,153,5799,7,32
+"PG(4,2)",0,memo of answers,154,5879,27,80
+"PG(4,2)",0,memo of answers,155,5890,3,11
+"PG(4,2)",0,memo of answers,156,5931,8,41
+"PG(4,2)",0,memo of answers,157,6069,38,138
+"PG(4,2)",0,memo of answers,158,6151,25,82
+"PG(4,2)",0,memo of answers,159,6189,8,38
+"PG(4,2)",0,memo of answers,160,6274,16,85
+"PG(4,2)",0,memo of answers,161,6316,8,42
+"PG(4,2)",0,memo of answers,162,6326,2,10
+"PG(4,2)",0,memo of answers,163,6379,13,53
+"PG(4,2)",0,memo of answers,164,6509,20,130
+"PG(4,2)",0,memo of answers,165,6536,9,27
+"PG(4,2)",0,memo of answers,166,6553,4,17
+"PG(4,2)",0,memo of answers,167,6566,3,13
+"PG(4,2)",0,memo of answers,168,6636,23,70
+"PG(4,2)",0,memo of answers,169,6638,0,2
+"PG(4,2)",0,memo of answers,170,6648,2,10
+"PG(4,2)",0,memo of answers,171,6669,5,21
+"PG(4,2)",0,memo of answers,172,6815,36,146
+"PG(4,2)",0,memo of answers,173,6837,6,22
+"PG(4,2)",0,memo of answers,174,6839,1,2
+"PG(4,2)",0,memo of answers,175,7170,78,331
+"PG(4,2)",0,memo of answers,176,7233,14,63
+"PG(4,2)",0,memo of answers,177,7238,2,5
+"PG(4,2)",0,memo of answers,178,7252,5,14
+"PG(4,2)",0,memo of answers,179,7358,17,106
+"PG(4,2)",0,memo of answers,180,7366,1,8
+"PG(4,2)",0,memo of answers,181,7425,15,59
+"PG(4,2)",0,memo of answers,182,7443,2,18
+"PG(4,2)",0,memo of answers,183,7464,4,21
+"PG(4,2)",0,memo of answers,184,7520,15,56
+"PG(4,2)",0,memo of answers,185,7556,9,36
+"PG(4,2)",0,memo of answers,186,7638,18,82
+"PG(4,2)",0,memo of answers,187,7653,5,15
+"PG(4,2)",0,memo of answers,188,7663,2,10
+"PG(4,2)",0,memo of answers,189,7697,5,34
+"PG(4,2)",0,memo of answers,190,7755,11,58
+"PG(4,2)",0,memo of answers,191,7758,0,3
+"PG(4,2)",0,memo of answers,192,7760,0,2
+"PG(4,2)",0,memo of answers,193,7861,15,101
+"PG(4,2)",0,memo of answers,194,7878,4,17
+"PG(4,2)",0,memo of answers,195,7902,4,24
+"PG(4,2)",0,memo of answers,196,7919,1,17
+"PG(4,2)",0,memo of answers,197,7978,9,59
+"PG(4,2)",0,memo of answers,198,8002,5,24
+"PG(4,2)",0,memo of answers,199,8155,19,153
+"PG(4,2)",0,memo of answers,200,8198,4,43
+"PG(4,2)",0,memo of answers,201,8239,7,41
+"PG(4,2)",0,memo of answers,202,8347,23,108
+"PG(4,2)",0,memo of answers,203,8398,6,51
+"PG(4,2)",0,memo of answers,204,8457,6,59
+"PG(4,2)",0,memo of answers,205,8487,5,30
+"PG(4,2)",0,memo of answers,206,8512,7,25
+"PG(4,2)",0,memo of answers,207,8607,13,95
+"PG(4,2)",0,memo of answers,208,8661,14,54
+"PG(4,2)",0,memo of answers,209,8817,28,156
+"PG(4,2)",0,memo of answers,210,8844,4,27
+"PG(4,2)",0,memo of answers,211,8852,2,8
+"PG(4,2)",0,memo of answers,212,8938,13,86
+"PG(4,2)",0,memo of answers,213,8959,2,21
+"PG(4,2)",0,memo of answers,214,9009,5,50
+"PG(4,2)",0,memo of answers,215,9031,2,22
+"PG(4,2)",0,memo of answers,216,9060,7,29
+"PG(4,2)",0,memo of answers,217,9098,2,38
+"PG(4,2)",0,memo of answers,218,9158,11,60
+"PG(4,2)",0,memo of answers,219,9183,1,25
+"PG(4,2)",0,memo of answers,220,9301,23,118
+"PG(4,2)",0,memo of answers,221,9318,2,17
+"PG(4,2)",0,memo of answers,222,9356,8,38
+"PG(4,2)",0,memo of answers,223,9514,22,158
+"PG(4,2)",0,memo of answers,224,9525,1,11
+"PG(4,2)",0,memo of answers,225,9665,15,140
+"PG(4,2)",0,memo of answers,226,9678,0,13
+"PG(4,2)",0,memo of answers,227,9779,16,101
+"PG(4,2)",0,memo of answers,228,9791,1,12
+"PG(4,2)",0,memo of answers,229,9869,14,78
+"PG(4,2)",0,memo of answers,230,9983,17,114
+"PG(4,2)",0,memo of answers,231,10005,1,22
+"PG(4,2)",0,memo of answers,232,10021,0,16
+"PG(4,2)",0,memo of answers,233,10115,17,94
+"PG(4,2)",0,memo of answers,234,10126,2,11
+"PG(4,2)",0,memo of answers,235,10148,6,22
+"PG(4,2)",0,memo of answers,236,10292,17,144
+"PG(4,2)",0,memo of answers,237,10351,4,59
+"PG(4,2)",0,memo of answers,238,10435,10,84
+"PG(4,2)",0,memo of answers,239,10442,2,7
+"PG(4,2)",0,memo of answers,240,10446,0,4
+"PG(4,2)",0,memo of answers,241,10728,29,282
+"PG(4,2)",0,memo of answers,242,10846,17,118
+"PG(4,2)",0,memo of answers,243,10951,7,105
+"PG(4,2)",0,memo of answers,244,10964,0,13
+"PG(4,2)",0,memo of answers,245,11012,4,48
+"PG(4,2)",0,memo of answers,246,11037,2,25
+"PG(4,2)",0,memo of answers,247,11072,4,35
+"PG(4,2)",0,memo of answers,248,11175,14,103
+"PG(4,2)",0,memo of answers,249,11181,0,6
+"PG(4,2)",0,memo of answers,250,11471,22,290
+"PG(4,2)",0,memo of answers,251,11558,2,87
+"PG(4,2)",0,memo of answers,252,11962,34,404
+"PG(4,2)",0,memo of answers,253,12125,10,163
+"PG(4,2)",0,memo of answers,254,12214,7,89
+"PG(4,2)",0,memo of answers,255,12288,7,74
+"PG(4,2)",0,memo of answers,256,12327,0,39
+"PG(4,2)",0,memo of answers,257,12431,3,104
+"PG(4,2)",0,memo of answers,258,12461,2,30
+"PG(4,2)",0,memo of answers,259,12645,15,184
+"PG(4,2)",0,memo of answers,260,12703,6,58
+"PG(4,2)",0,memo of answers,261,12821,5,118
+"PG(4,2)",0,memo of answers,262,12827,1,6
+"PG(4,2)",0,memo of answers,263,12887,5,60
+"PG(4,2)",0,memo of answers,264,13018,9,131
+"PG(4,2)",0,memo of answers,265,13034,3,16
+"PG(4,2)",0,memo of answers,266,13081,2,47
+"PG(4,2)",0,memo of answers,267,13222,4,141
+"PG(4,2)",0,memo of answers,268,13278,2,56
+"PG(4,2)",0,memo of answers,269,13389,8,111
+"PG(4,2)",0,memo of answers,270,13448,3,59
+"PG(4,2)",0,memo of answers,271,13464,3,16
+"PG(4,2)",0,memo of answers,272,13605,7,141
+"PG(4,2)",0,memo of answers,273,13624,1,19
+"PG(4,2)",0,memo of answers,274,13646,2,22
+"PG(4,2)",0,memo of answers,275,13784,8,138
+"PG(4,2)",0,memo of answers,276,13831,2,47
+"PG(4,2)",0,memo of answers,277,13839,1,8
+"PG(4,2)",0,memo of answers,278,13848,0,9
+"PG(4,2)",0,memo of answers,279,13896,3,48
+"PG(4,2)",0,memo of answers,280,14010,5,114
+"PG(4,2)",0,memo of answers,281,14022,0,12
+"PG(4,2)",0,memo of answers,282,14051,3,29
+"PG(4,2)",0,memo of answers,283,14070,3,19
+"PG(4,2)",0,memo of answers,284,14105,0,35
+"PG(4,2)",0,memo of answers,285,14184,7,79
+"PG(4,2)",0,memo of answers,286,14236,4,52
+"PG(4,2)",0,memo of answers,287,14245,0,9
+"PG(4,2)",0,memo of answers,288,14264,1,19
+"PG(4,2)",0,memo of answers,289,14309,2,45
+"PG(4,2)",0,memo of answers,290,14353,1,44
+"PG(4,2)",0,memo of answers,291,14435,3,82
+"PG(4,2)",0,memo of answers,292,14472,1,37
+"PG(4,2)",0,memo of answers,293,14550,3,78
+"PG(4,2)",0,memo of answers,294,14561,1,11
+"PG(4,2)",0,memo of answers,295,14581,2,20
+"PG(4,2)",0,memo of answers,296,14729,5,148
+"PG(4,2)",0,memo of answers,297,14850,5,121
+"PG(4,2)",0,memo of answers,298,14969,6,119
+"PG(4,2)",0,memo of answers,299,14999,0,30
+"PG(4,2)",0,memo of answers,300,15241,8,242
+"PG(4,2)",0,memo of answers,301,15347,3,106
+"PG(4,2)",0,memo of answers,302,15385,4,38
+"PG(4,2)",0,memo of answers,303,15388,1,3
+"PG(4,2)",0,memo of answers,304,15688,4,300
+"PG(4,2)",0,memo of answers,305,15890,13,202
+"PG(4,2)",0,memo of answers,306,15974,2,84
+"PG(4,2)",0,memo of answers,307,16111,8,137
+"PG(4,2)",0,memo of answers,308,16164,2,53
+"PG(4,2)",0,memo of answers,309,16201,1,37
+"PG(4,2)",0,memo of answers,310,16210,1,9
+"PG(4,2)",0,memo of answers,311,16227,1,17
+"PG(4,2)",0,memo of answers,312,16244,0,17
+"PG(4,2)",0,memo of answers,313,16365,4,121
+"PG(4,2)",0,memo of answers,314,16449,2,84
+"PG(4,2)",0,memo of answers,315,16604,8,155
+"PG(4,2)",0,memo of answers,316,16829,12,225
+"PG(4,2)",0,memo of answers,317,16896,3,67
+"PG(4,2)",0,memo of answers,318,16928,2,32
+"PG(4,2)",0,memo of answers,319,16994,1,66
+"PG(4,2)",0,memo of answers,320,17033,2,39
+"PG(4,2)",0,memo of answers,321,17049,1,16
+"PG(4,2)",0,memo of answers,322,17068,0,19
+"PG(4,2)",0,memo of answers,323,17204,3,136
+"PG(4,2)",0,memo of answers,324,17367,4,163
+"PG(4,2)",0,memo of answers,325,17456,2,89
+"PG(4,2)",0,memo of answers,326,17651,2,195
+"PG(4,2)",0,memo of answers,327,17698,0,47
+"PG(4,2)",0,memo of answers,328,17701,0,3
+"PG(4,2)",0,memo of answers,329,17835,2,134
+"PG(4,2)",0,memo of answers,330,17930,0,95
+"PG(4,2)",0,memo of answers,331,17952,2,22
+"PG(4,2)",0,memo of answers,332,18606,15,654
+"PG(4,2)",0,memo of answers,333,18642,2,36
+"PG(4,2)",0,memo of answers,334,18743,1,101
+"PG(4,2)",0,memo of answers,335,18857,1,114
+"PG(4,2)",0,memo of answers,336,19078,8,221
+"PG(4,2)",0,memo of answers,337,19107,2,29
+"PG(4,2)",0,memo of answers,338,19131,0,24
+"PG(4,2)",0,memo of answers,339,19362,6,231
+"PG(4,2)",0,memo of answers,340,19427,1,65
+"PG(4,2)",0,memo of answers,341,19441,1,14
+"PG(4,2)",0,memo of answers,342,19480,1,39
+"PG(4,2)",0,memo of answers,343,19510,0,30
+"PG(4,2)",0,memo of answers,344,19553,2,43
+"PG(4,2)",0,memo of answers,345,19561,0,8
+"PG(4,2)",0,memo of answers,346,19582,0,21
+"PG(4,2)",0,memo of answers,347,19633,0,51
+"PG(4,2)",0,memo of answers,348,19654,0,21
+"PG(4,2)",0,memo of answers,349,19835,1,181
+"PG(4,2)",0,memo of answers,350,19930,5,95
+"PG(4,2)",0,memo of answers,after last,20000,0,70
+"PG(4,2)",0,rules + lifted exclusions,1,72,134,72
+"PG(4,2)",0,rules + lifted exclusions,2,80,17,8
+"PG(4,2)",0,rules + lifted exclusions,3,89,19,9
+"PG(4,2)",0,rules + lifted exclusions,4,98,18,9
+"PG(4,2)",0,rules + lifted exclusions,5,142,71,44
+"PG(4,2)",0,rules + lifted exclusions,6,163,34,21
+"PG(4,2)",0,rules + lifted exclusions,7,192,46,29
+"PG(4,2)",0,rules + lifted exclusions,8,253,90,61
+"PG(4,2)",0,rules + lifted exclusions,9,315,92,62
+"PG(4,2)",0,rules + lifted exclusions,10,328,19,13
+"PG(4,2)",0,rules + lifted exclusions,11,349,32,21
+"PG(4,2)",0,rules + lifted exclusions,12,361,21,12
+"PG(4,2)",0,rules + lifted exclusions,13,495,169,134
+"PG(4,2)",0,rules + lifted exclusions,14,545,59,50
+"PG(4,2)",0,rules + lifted exclusions,15,560,21,15
+"PG(4,2)",0,rules + lifted exclusions,16,567,3,7
+"PG(4,2)",0,rules + lifted exclusions,17,587,20,20
+"PG(4,2)",0,rules + lifted exclusions,18,636,57,49
+"PG(4,2)",0,rules + lifted exclusions,19,729,82,93
+"PG(4,2)",0,rules + lifted exclusions,20,742,17,13
+"PG(4,2)",0,rules + lifted exclusions,21,816,74,74
+"PG(4,2)",0,rules + lifted exclusions,22,823,8,7
+"PG(4,2)",0,rules + lifted exclusions,23,828,5,5
+"PG(4,2)",0,rules + lifted exclusions,24,860,31,32
+"PG(4,2)",0,rules + lifted exclusions,25,900,36,40
+"PG(4,2)",0,rules + lifted exclusions,26,936,34,36
+"PG(4,2)",0,rules + lifted exclusions,27,998,52,62
+"PG(4,2)",0,rules + lifted exclusions,28,1013,16,15
+"PG(4,2)",0,rules + lifted exclusions,29,1043,25,30
+"PG(4,2)",0,rules + lifted exclusions,30,1046,2,3
+"PG(4,2)",0,rules + lifted exclusions,31,1115,49,69
+"PG(4,2)",0,rules + lifted exclusions,32,1149,26,34
+"PG(4,2)",0,rules + lifted exclusions,33,1215,53,66
+"PG(4,2)",0,rules + lifted exclusions,34,1253,30,38
+"PG(4,2)",0,rules + lifted exclusions,35,1262,6,9
+"PG(4,2)",0,rules + lifted exclusions,36,1273,7,11
+"PG(4,2)",0,rules + lifted exclusions,37,1288,14,15
+"PG(4,2)",0,rules + lifted exclusions,38,1295,5,7
+"PG(4,2)",0,rules + lifted exclusions,39,1304,8,9
+"PG(4,2)",0,rules + lifted exclusions,40,1312,8,8
+"PG(4,2)",0,rules + lifted exclusions,41,1380,54,68
+"PG(4,2)",0,rules + lifted exclusions,42,1400,10,20
+"PG(4,2)",0,rules + lifted exclusions,43,1421,17,21
+"PG(4,2)",0,rules + lifted exclusions,44,1433,8,12
+"PG(4,2)",0,rules + lifted exclusions,45,1457,19,24
+"PG(4,2)",0,rules + lifted exclusions,46,1461,2,4
+"PG(4,2)",0,rules + lifted exclusions,47,1465,1,4
+"PG(4,2)",0,rules + lifted exclusions,48,1537,49,72
+"PG(4,2)",0,rules + lifted exclusions,49,1632,70,95
+"PG(4,2)",0,rules + lifted exclusions,50,1763,79,131
+"PG(4,2)",0,rules + lifted exclusions,51,1773,8,10
+"PG(4,2)",0,rules + lifted exclusions,52,1844,42,71
+"PG(4,2)",0,rules + lifted exclusions,53,1937,56,93
+"PG(4,2)",0,rules + lifted exclusions,54,1962,18,25
+"PG(4,2)",0,rules + lifted exclusions,55,1973,8,11
+"PG(4,2)",0,rules + lifted exclusions,56,2045,42,72
+"PG(4,2)",0,rules + lifted exclusions,57,2054,7,9
+"PG(4,2)",0,rules + lifted exclusions,58,2088,19,34
+"PG(4,2)",0,rules + lifted exclusions,59,2132,23,44
+"PG(4,2)",0,rules + lifted exclusions,60,2181,27,49
+"PG(4,2)",0,rules + lifted exclusions,61,2205,13,24
+"PG(4,2)",0,rules + lifted exclusions,62,2229,14,24
+"PG(4,2)",0,rules + lifted exclusions,63,2236,5,7
+"PG(4,2)",0,rules + lifted exclusions,64,2362,62,126
+"PG(4,2)",0,rules + lifted exclusions,65,2402,19,40
+"PG(4,2)",0,rules + lifted exclusions,66,2440,16,38
+"PG(4,2)",0,rules + lifted exclusions,67,2501,30,61
+"PG(4,2)",0,rules + lifted exclusions,68,2508,4,7
+"PG(4,2)",0,rules + lifted exclusions,69,2566,33,58
+"PG(4,2)",0,rules + lifted exclusions,70,2579,8,13
+"PG(4,2)",0,rules + lifted exclusions,71,2663,36,84
+"PG(4,2)",0,rules + lifted exclusions,72,2805,71,142
+"PG(4,2)",0,rules + lifted exclusions,73,2834,13,29
+"PG(4,2)",0,rules + lifted exclusions,74,2887,23,53
+"PG(4,2)",0,rules + lifted exclusions,75,2939,25,52
+"PG(4,2)",0,rules + lifted exclusions,76,3001,29,62
+"PG(4,2)",0,rules + lifted exclusions,77,3044,16,43
+"PG(4,2)",0,rules + lifted exclusions,78,3091,23,47
+"PG(4,2)",0,rules + lifted exclusions,79,3110,10,19
+"PG(4,2)",0,rules + lifted exclusions,80,3116,2,6
+"PG(4,2)",0,rules + lifted exclusions,81,3239,47,123
+"PG(4,2)",0,rules + lifted exclusions,82,3317,25,78
+"PG(4,2)",0,rules + lifted exclusions,83,3347,16,30
+"PG(4,2)",0,rules + lifted exclusions,84,3358,5,11
+"PG(4,2)",0,rules + lifted exclusions,85,3388,10,30
+"PG(4,2)",0,rules + lifted exclusions,86,3423,11,35
+"PG(4,2)",0,rules + lifted exclusions,87,3439,9,16
+"PG(4,2)",0,rules + lifted exclusions,88,3581,47,142
+"PG(4,2)",0,rules + lifted exclusions,89,3750,62,169
+"PG(4,2)",0,rules + lifted exclusions,90,3787,7,37
+"PG(4,2)",0,rules + lifted exclusions,91,4002,71,215
+"PG(4,2)",0,rules + lifted exclusions,92,4120,38,118
+"PG(4,2)",0,rules + lifted exclusions,93,4185,17,65
+"PG(4,2)",0,rules + lifted exclusions,94,4231,12,46
+"PG(4,2)",0,rules + lifted exclusions,95,4261,12,30
+"PG(4,2)",0,rules + lifted exclusions,96,4334,22,73
+"PG(4,2)",0,rules + lifted exclusions,97,4459,34,125
+"PG(4,2)",0,rules + lifted exclusions,98,4629,33,170
+"PG(4,2)",0,rules + lifted exclusions,99,4680,13,51
+"PG(4,2)",0,rules + lifted exclusions,100,4701,8,21
+"PG(4,2)",0,rules + lifted exclusions,101,4786,24,85
+"PG(4,2)",0,rules + lifted exclusions,102,5114,73,328
+"PG(4,2)",0,rules + lifted exclusions,103,5124,2,10
+"PG(4,2)",0,rules + lifted exclusions,104,5455,86,331
+"PG(4,2)",0,rules + lifted exclusions,105,5767,74,312
+"PG(4,2)",0,rules + lifted exclusions,106,5890,26,123
+"PG(4,2)",0,rules + lifted exclusions,107,6151,54,261
+"PG(4,2)",0,rules + lifted exclusions,108,6274,20,123
+"PG(4,2)",0,rules + lifted exclusions,109,6316,6,42
+"PG(4,2)",0,rules + lifted exclusions,110,6326,3,10
+"PG(4,2)",0,rules + lifted exclusions,111,6509,25,183
+"PG(4,2)",0,rules + lifted exclusions,112,6669,31,160
+"PG(4,2)",0,rules + lifted exclusions,113,6837,32,168
+"PG(4,2)",0,rules + lifted exclusions,114,7233,67,396
+"PG(4,2)",0,rules + lifted exclusions,115,7238,2,5
+"PG(4,2)",0,rules + lifted exclusions,116,7252,3,14
+"PG(4,2)",0,rules + lifted exclusions,117,7520,31,268
+"PG(4,2)",0,rules + lifted exclusions,118,7556,7,36
+"PG(4,2)",0,rules + lifted exclusions,119,7638,10,82
+"PG(4,2)",0,rules + lifted exclusions,120,8002,45,364
+"PG(4,2)",0,rules + lifted exclusions,121,8198,16,196
+"PG(4,2)",0,rules + lifted exclusions,122,8239,11,41
+"PG(4,2)",0,rules + lifted exclusions,123,8347,7,108
+"PG(4,2)",0,rules + lifted exclusions,124,8487,12,140
+"PG(4,2)",0,rules + lifted exclusions,125,8661,20,174
+"PG(4,2)",0,rules + lifted exclusions,126,8852,27,191
+"PG(4,2)",0,rules + lifted exclusions,127,9158,24,306
+"PG(4,2)",0,rules + lifted exclusions,128,9301,16,143
+"PG(4,2)",0,rules + lifted exclusions,129,9318,2,17
+"PG(4,2)",0,rules + lifted exclusions,130,9356,7,38
+"PG(4,2)",0,rules + lifted exclusions,131,9779,27,423
+"PG(4,2)",0,rules + lifted exclusions,132,9791,1,12
+"PG(4,2)",0,rules + lifted exclusions,133,10126,28,335
+"PG(4,2)",0,rules + lifted exclusions,134,10148,5,22
+"PG(4,2)",0,rules + lifted exclusions,135,10435,14,287
+"PG(4,2)",0,rules + lifted exclusions,136,10442,2,7
+"PG(4,2)",0,rules + lifted exclusions,137,10728,16,286
+"PG(4,2)",0,rules + lifted exclusions,138,11962,59,1234
+"PG(4,2)",0,rules + lifted exclusions,139,12821,31,859
+"PG(4,2)",0,rules + lifted exclusions,140,13034,9,213
+"PG(4,2)",0,rules + lifted exclusions,141,13464,14,430
+"PG(4,2)",0,rules + lifted exclusions,142,13839,10,375
+"PG(4,2)",0,rules + lifted exclusions,143,13896,1,57
+"PG(4,2)",0,rules + lifted exclusions,144,14051,4,155
+"PG(4,2)",0,rules + lifted exclusions,145,14264,4,213
+"PG(4,2)",0,rules + lifted exclusions,146,14353,3,89
+"PG(4,2)",0,rules + lifted exclusions,147,14729,7,376
+"PG(4,2)",0,rules + lifted exclusions,148,15388,6,659
+"PG(4,2)",0,rules + lifted exclusions,149,16994,32,1606
+"PG(4,2)",0,rules + lifted exclusions,150,19441,34,2447
+"PG(4,2)",0,rules + lifted exclusions,after last,20000,2,559
+"PG(4,2)",0,linear + lifted exclusions,1,72,134,72
+"PG(4,2)",0,linear + lifted exclusions,2,80,17,8
+"PG(4,2)",0,linear + lifted exclusions,3,89,19,9
+"PG(4,2)",0,linear + lifted exclusions,4,98,18,9
+"PG(4,2)",0,linear + lifted exclusions,5,142,71,44
+"PG(4,2)",0,linear + lifted exclusions,6,163,34,21
+"PG(4,2)",0,linear + lifted exclusions,7,192,46,29
+"PG(4,2)",0,linear + lifted exclusions,8,253,90,61
+"PG(4,2)",0,linear + lifted exclusions,9,315,92,62
+"PG(4,2)",0,linear + lifted exclusions,10,328,19,13
+"PG(4,2)",0,linear + lifted exclusions,11,349,32,21
+"PG(4,2)",0,linear + lifted exclusions,12,361,21,12
+"PG(4,2)",0,linear + lifted exclusions,13,495,169,134
+"PG(4,2)",0,linear + lifted exclusions,14,545,59,50
+"PG(4,2)",0,linear + lifted exclusions,15,560,21,15
+"PG(4,2)",0,linear + lifted exclusions,16,567,3,7
+"PG(4,2)",0,linear + lifted exclusions,17,587,20,20
+"PG(4,2)",0,linear + lifted exclusions,18,636,57,49
+"PG(4,2)",0,linear + lifted exclusions,19,729,82,93
+"PG(4,2)",0,linear + lifted exclusions,20,742,17,13
+"PG(4,2)",0,linear + lifted exclusions,21,816,74,74
+"PG(4,2)",0,linear + lifted exclusions,22,823,8,7
+"PG(4,2)",0,linear + lifted exclusions,23,828,5,5
+"PG(4,2)",0,linear + lifted exclusions,24,860,31,32
+"PG(4,2)",0,linear + lifted exclusions,25,1013,125,153
+"PG(4,2)",0,linear + lifted exclusions,26,1295,189,282
+"PG(4,2)",0,linear + lifted exclusions,after last,20000,2070,18705
+"PG(4,2)",0,linear + lifted + region certificates,1,72,76,72
+"PG(4,2)",0,linear + lifted + region certificates,2,80,13,8
+"PG(4,2)",0,linear + lifted + region certificates,3,89,13,9
+"PG(4,2)",0,linear + lifted + region certificates,4,98,13,9
+"PG(4,2)",0,linear + lifted + region certificates,5,142,43,44
+"PG(4,2)",0,linear + lifted + region certificates,6,163,23,21
+"PG(4,2)",0,linear + lifted + region certificates,7,192,32,29
+"PG(4,2)",0,linear + lifted + region certificates,8,253,60,61
+"PG(4,2)",0,linear + lifted + region certificates,9,315,61,62
+"PG(4,2)",0,linear + lifted + region certificates,10,328,16,13
+"PG(4,2)",0,linear + lifted + region certificates,11,349,23,21
+"PG(4,2)",0,linear + lifted + region certificates,12,361,15,12
+"PG(4,2)",0,linear + lifted + region certificates,13,495,110,134
+"PG(4,2)",0,linear + lifted + region certificates,14,545,41,50
+"PG(4,2)",0,linear + lifted + region certificates,15,560,17,15
+"PG(4,2)",0,linear + lifted + region certificates,16,567,7,7
+"PG(4,2)",0,linear + lifted + region certificates,17,587,18,20
+"PG(4,2)",0,linear + lifted + region certificates,18,636,44,49
+"PG(4,2)",0,linear + lifted + region certificates,19,729,64,93
+"PG(4,2)",0,linear + lifted + region certificates,20,742,14,13
+"PG(4,2)",0,linear + lifted + region certificates,21,816,59,74
+"PG(4,2)",0,linear + lifted + region certificates,22,823,8,7
+"PG(4,2)",0,linear + lifted + region certificates,23,828,7,5
+"PG(4,2)",0,linear + lifted + region certificates,24,860,25,32
+"PG(4,2)",0,linear + lifted + region certificates,25,1013,71,153
+"PG(4,2)",0,linear + lifted + region certificates,26,1295,83,282
+"PG(4,2)",0,linear + lifted + region certificates,after last,20000,0,18705
+"PG(4,2)",1,memo of answers,1,6,14,6
+"PG(4,2)",1,memo of answers,2,55,92,49
+"PG(4,2)",1,memo of answers,3,58,8,3
+"PG(4,2)",1,memo of answers,4,93,60,35
+"PG(4,2)",1,memo of answers,5,112,32,19
+"PG(4,2)",1,memo of answers,6,127,30,15
+"PG(4,2)",1,memo of answers,7,198,103,71
+"PG(4,2)",1,memo of answers,8,204,7,6
+"PG(4,2)",1,memo of answers,9,256,71,52
+"PG(4,2)",1,memo of answers,10,297,52,41
+"PG(4,2)",1,memo of answers,11,379,115,82
+"PG(4,2)",1,memo of answers,12,389,11,10
+"PG(4,2)",1,memo of answers,13,398,16,9
+"PG(4,2)",1,memo of answers,14,406,10,8
+"PG(4,2)",1,memo of answers,15,415,16,9
+"PG(4,2)",1,memo of answers,16,430,19,15
+"PG(4,2)",1,memo of answers,17,465,45,35
+"PG(4,2)",1,memo of answers,18,526,75,61
+"PG(4,2)",1,memo of answers,19,606,86,80
+"PG(4,2)",1,memo of answers,20,642,33,36
+"PG(4,2)",1,memo of answers,21,669,29,27
+"PG(4,2)",1,memo of answers,22,771,107,102
+"PG(4,2)",1,memo of answers,23,796,25,25
+"PG(4,2)",1,memo of answers,24,799,3,3
+"PG(4,2)",1,memo of answers,25,808,9,9
+"PG(4,2)",1,memo of answers,26,823,17,15
+"PG(4,2)",1,memo of answers,27,838,19,15
+"PG(4,2)",1,memo of answers,28,907,74,69
+"PG(4,2)",1,memo of answers,29,920,11,13
+"PG(4,2)",1,memo of answers,30,929,5,9
+"PG(4,2)",1,memo of answers,31,942,13,13
+"PG(4,2)",1,memo of answers,32,1009,66,67
+"PG(4,2)",1,memo of answers,33,1022,13,13
+"PG(4,2)",1,memo of answers,34,1043,10,21
+"PG(4,2)",1,memo of answers,35,1047,4,4
+"PG(4,2)",1,memo of answers,36,1079,27,32
+"PG(4,2)",1,memo of answers,37,1101,16,22
+"PG(4,2)",1,memo of answers,38,1139,34,38
+"PG(4,2)",1,memo of answers,39,1142,4,3
+"PG(4,2)",1,memo of answers,40,1165,19,23
+"PG(4,2)",1,memo of answers,41,1184,15,19
+"PG(4,2)",1,memo of answers,42,1279,76,95
+"PG(4,2)",1,memo of answers,43,1295,13,16
+"PG(4,2)",1,memo of answers,44,1337,39,42
+"PG(4,2)",1,memo of answers,45,1343,4,6
+"PG(4,2)",1,memo of answers,46,1428,52,85
+"PG(4,2)",1,memo of answers,47,1451,16,23
+"PG(4,2)",1,memo of answers,48,1520,43,69
+"PG(4,2)",1,memo of answers,49,1541,13,21
+"PG(4,2)",1,memo of answers,50,1558,9,17
+"PG(4,2)",1,memo of answers,51,1591,23,33
+"PG(4,2)",1,memo of answers,52,1637,32,46
+"PG(4,2)",1,memo of answers,53,1644,5,7
+"PG(4,2)",1,memo of answers,54,1667,19,23
+"PG(4,2)",1,memo of answers,55,1682,9,15
+"PG(4,2)",1,memo of answers,56,1687,3,5
+"PG(4,2)",1,memo of answers,57,1707,11,20
+"PG(4,2)",1,memo of answers,58,1720,8,13
+"PG(4,2)",1,memo of answers,59,1724,2,4
+"PG(4,2)",1,memo of answers,60,1735,8,11
+"PG(4,2)",1,memo of answers,61,1787,34,52
+"PG(4,2)",1,memo of answers,62,1812,21,25
+"PG(4,2)",1,memo of answers,63,1826,6,14
+"PG(4,2)",1,memo of answers,64,1843,10,17
+"PG(4,2)",1,memo of answers,65,1853,7,10
+"PG(4,2)",1,memo of answers,66,1864,9,11
+"PG(4,2)",1,memo of answers,67,1902,21,38
+"PG(4,2)",1,memo of answers,68,1930,19,28
+"PG(4,2)",1,memo of answers,69,1932,1,2
+"PG(4,2)",1,memo of answers,70,1936,3,4
+"PG(4,2)",1,memo of answers,71,1941,3,5
+"PG(4,2)",1,memo of answers,72,2044,66,103
+"PG(4,2)",1,memo of answers,73,2108,36,64
+"PG(4,2)",1,memo of answers,74,2160,23,52
+"PG(4,2)",1,memo of answers,75,2196,22,36
+"PG(4,2)",1,memo of answers,76,2226,19,30
+"PG(4,2)",1,memo of answers,77,2242,8,16
+"PG(4,2)",1,memo of answers,78,2312,37,70
+"PG(4,2)",1,memo of answers,79,2339,15,27
+"PG(4,2)",1,memo of answers,80,2380,27,41
+"PG(4,2)",1,memo of answers,81,2398,10,18
+"PG(4,2)",1,memo of answers,82,2407,5,9
+"PG(4,2)",1,memo of answers,83,2467,40,60
+"PG(4,2)",1,memo of answers,84,2483,8,16
+"PG(4,2)",1,memo of answers,85,2508,8,25
+"PG(4,2)",1,memo of answers,86,2586,38,78
+"PG(4,2)",1,memo of answers,87,2611,14,25
+"PG(4,2)",1,memo of answers,88,2716,61,105
+"PG(4,2)",1,memo of answers,89,2734,11,18
+"PG(4,2)",1,memo of answers,90,2736,0,2
+"PG(4,2)",1,memo of answers,91,2745,6,9
+"PG(4,2)",1,memo of answers,92,2817,36,72
+"PG(4,2)",1,memo of answers,93,2835,8,18
+"PG(4,2)",1,memo of answers,94,2872,16,37
+"PG(4,2)",1,memo of answers,95,2883,5,11
+"PG(4,2)",1,memo of answers,96,2900,7,17
+"PG(4,2)",1,memo of answers,97,2917,11,17
+"PG(4,2)",1,memo of answers,98,2958,20,41
+"PG(4,2)",1,memo of answers,99,3087,70,129
+"PG(4,2)",1,memo of answers,100,3114,13,27
+"PG(4,2)",1,memo of answers,101,3159,25,45
+"PG(4,2)",1,memo of answers,102,3164,2,5
+"PG(4,2)",1,memo of answers,103,3191,9,27
+"PG(4,2)",1,memo of answers,104,3196,2,5
+"PG(4,2)",1,memo of answers,105,3209,5,13
+"PG(4,2)",1,memo of answers,106,3230,7,21
+"PG(4,2)",1,memo of answers,107,3263,15,33
+"PG(4,2)",1,memo of answers,108,3319,20,56
+"PG(4,2)",1,memo of answers,109,3340,8,21
+"PG(4,2)",1,memo of answers,110,3367,11,27
+"PG(4,2)",1,memo of answers,111,3381,6,14
+"PG(4,2)",1,memo of answers,112,3397,8,16
+"PG(4,2)",1,memo of answers,113,3438,17,41
+"PG(4,2)",1,memo of answers,114,3473,20,35
+"PG(4,2)",1,memo of answers,115,3490,6,17
+"PG(4,2)",1,memo of answers,116,3500,5,10
+"PG(4,2)",1,memo of answers,117,3529,20,29
+"PG(4,2)",1,memo of answers,118,3551,12,22
+"PG(4,2)",1,memo of answers,119,3571,9,20
+"PG(4,2)",1,memo of answers,120,3606,20,35
+"PG(4,2)",1,memo of answers,121,3611,1,5
+"PG(4,2)",1,memo of answers,122,3673,24,62
+"PG(4,2)",1,memo of answers,123,3765,33,92
+"PG(4,2)",1,memo of answers,124,3787,10,22
+"PG(4,2)",1,memo of answers,125,3912,55,125
+"PG(4,2)",1,memo of answers,126,3931,4,19
+"PG(4,2)",1,memo of answers,127,3979,21,48
+"PG(4,2)",1,memo of answers,128,3985,2,6
+"PG(4,2)",1,memo of answers,129,4068,30,83
+"PG(4,2)",1,memo of answers,130,4155,36,87
+"PG(4,2)",1,memo of answers,131,4186,10,31
+"PG(4,2)",1,memo of answers,132,4227,16,41
+"PG(4,2)",1,memo of answers,133,4251,9,24
+"PG(4,2)",1,memo of answers,134,4273,9,22
+"PG(4,2)",1,memo of answers,135,4316,17,43
+"PG(4,2)",1,memo of answers,136,4320,3,4
+"PG(4,2)",1,memo of answers,137,4355,16,35
+"PG(4,2)",1,memo of answers,138,4370,7,15
+"PG(4,2)",1,memo of answers,139,4504,48,134
+"PG(4,2)",1,memo of answers,140,4589,35,85
+"PG(4,2)",1,memo of answers,141,4670,33,81
+"PG(4,2)",1,memo of answers,142,4677,5,7
+"PG(4,2)",1,memo of answers,143,4713,13,36
+"PG(4,2)",1,memo of answers,144,4755,15,42
+"PG(4,2)",1,memo of answers,145,4815,18,60
+"PG(4,2)",1,memo of answers,146,4824,3,9
+"PG(4,2)",1,memo of answers,147,4854,9,30
+"PG(4,2)",1,memo of answers,148,4905,11,51
+"PG(4,2)",1,memo of answers,149,4917,4,12
+"PG(4,2)",1,memo of answers,150,4930,3,13
+"PG(4,2)",1,memo of answers,151,5007,31,77
+"PG(4,2)",1,memo of answers,152,5097,23,90
+"PG(4,2)",1,memo of answers,153,5099,1,2
+"PG(4,2)",1,memo of answers,154,5115,5,16
+"PG(4,2)",1,memo of answers,155,5160,17,45
+"PG(4,2)",1,memo of answers,156,5284,37,124
+"PG(4,2)",1,memo of answers,157,5297,3,13
+"PG(4,2)",1,memo of answers,158,5317,9,20
+"PG(4,2)",1,memo of answers,159,5386,21,69
+"PG(4,2)",1,memo of answers,160,5478,36,92
+"PG(4,2)",1,memo of answers,161,5499,8,21
+"PG(4,2)",1,memo of answers,162,5505,2,6
+"PG(4,2)",1,memo of answers,163,5523,2,18
+"PG(4,2)",1,memo of answers,164,5550,10,27
+"PG(4,2)",1,memo of answers,165,5568,4,18
+"PG(4,2)",1,memo of answers,166,5578,3,10
+"PG(4,2)",1,memo of answers,167,5599,8,21
+"PG(4,2)",1,memo of answers,168,5610,3,11
+"PG(4,2)",1,memo of answers,169,5816,63,206
+"PG(4,2)",1,memo of answers,170,5826,3,10
+"PG(4,2)",1,memo of answers,171,5876,14,50
+"PG(4,2)",1,memo of answers,172,5908,9,32
+"PG(4,2)",1,memo of answers,173,5942,16,34
+"PG(4,2)",1,memo of answers,174,5959,6,17
+"PG(4,2)",1,memo of answers,175,6024,14,65
+"PG(4,2)",1,memo of answers,176,6046,8,22
+"PG(4,2)",1,memo of answers,177,6076,9,30
+"PG(4,2)",1,memo of answers,178,6078,0,2
+"PG(4,2)",1,memo of answers,179,6088,3,10
+"PG(4,2)",1,memo of answers,180,6119,7,31
+"PG(4,2)",1,memo of answers,181,6127,1,8
+"PG(4,2)",1,memo of answers,182,6130,1,3
+"PG(4,2)",1,memo of answers,183,6135,4,5
+"PG(4,2)",1,memo of answers,184,6207,18,72
+"PG(4,2)",1,memo of answers,185,6217,3,10
+"PG(4,2)",1,memo of answers,186,6250,10,33
+"PG(4,2)",1,memo of answers,187,6284,9,34
+"PG(4,2)",1,memo of answers,188,6291,2,7
+"PG(4,2)",1,memo of answers,189,6407,39,116
+"PG(4,2)",1,memo of answers,190,6477,17,70
+"PG(4,2)",1,memo of answers,191,6514,9,37
+"PG(4,2)",1,memo of answers,192,6530,2,16
+"PG(4,2)",1,memo of answers,193,6556,6,26
+"PG(4,2)",1,memo of answers,194,6587,12,31
+"PG(4,2)",1,memo of answers,195,6689,35,102
+"PG(4,2)",1,memo of answers,196,6744,13,55
+"PG(4,2)",1,memo of answers,197,6763,3,19
+"PG(4,2)",1,memo of answers,198,6893,30,130
+"PG(4,2)",1,memo of answers,199,6910,1,17
+"PG(4,2)",1,memo of answers,200,7017,21,107
+"PG(4,2)",1,memo of answers,201,7107,27,90
+"PG(4,2)",1,memo of answers,202,7205,18,98
+"PG(4,2)",1,memo of answers,203,7263,12,58
+"PG(4,2)",1,memo of answers,204,7322,10,59
+"PG(4,2)",1,memo of answers,205,7344,3,22
+"PG(4,2)",1,memo of answers,206,7423,22,79
+"PG(4,2)",1,memo of answers,207,7447,2,24
+"PG(4,2)",1,memo of answers,208,7493,15,46
+"PG(4,2)",1,memo of answers,209,7722,40,229
+"PG(4,2)",1,memo of answers,210,7928,45,206
+"PG(4,2)",1,memo of answers,211,7962,4,34
+"PG(4,2)",1,memo of answers,212,7980,2,18
+"PG(4,2)",1,memo of answers,213,8051,15,71
+"PG(4,2)",1,memo of answers,214,8068,2,17
+"PG(4,2)",1,memo of answers,215,8183,17,115
+"PG(4,2)",1,memo of answers,216,8257,12,74
+"PG(4,2)",1,memo of answers,217,8421,20,164
+"PG(4,2)",1,memo of answers,218,8521,14,100
+"PG(4,2)",1,memo of answers,219,8583,16,62
+"PG(4,2)",1,memo of answers,220,8588,0,5
+"PG(4,2)",1,memo of answers,221,8603,4,15
+"PG(4,2)",1,memo of answers,222,8634,3,31
+"PG(4,2)",1,memo of answers,223,8637,1,3
+"PG(4,2)",1,memo of answers,224,8737,11,100
+"PG(4,2)",1,memo of answers,225,8797,9,60
+"PG(4,2)",1,memo of answers,226,8992,31,195
+"PG(4,2)",1,memo of answers,227,9245,37,253
+"PG(4,2)",1,memo of answers,228,9256,2,11
+"PG(4,2)",1,memo of answers,229,9305,4,49
+"PG(4,2)",1,memo of answers,230,9465,35,160
+"PG(4,2)",1,memo of answers,231,9552,8,87
+"PG(4,2)",1,memo of answers,232,9557,3,5
+"PG(4,2)",1,memo of answers,233,9638,10,81
+"PG(4,2)",1,memo of answers,234,9705,8,67
+"PG(4,2)",1,memo of answers,235,9732,2,27
+"PG(4,2)",1,memo of answers,236,9826,10,94
+"PG(4,2)",1,memo of answers,237,9874,5,48
+"PG(4,2)",1,memo of answers,238,9990,14,116
+"PG(4,2)",1,memo of answers,239,10037,8,47
+"PG(4,2)",1,memo of answers,240,10041,2,4
+"PG(4,2)",1,memo of answers,241,10045,0,4
+"PG(4,2)",1,memo of answers,242,10054,1,9
+"PG(4,2)",1,memo of answers,243,10064,4,10
+"PG(4,2)",1,memo of answers,244,10111,4,47
+"PG(4,2)",1,memo of answers,245,10136,2,25
+"PG(4,2)",1,memo of answers,246,10149,0,13
+"PG(4,2)",1,memo of answers,247,10163,1,14
+"PG(4,2)",1,memo of answers,248,10247,11,84
+"PG(4,2)",1,memo of answers,249,10298,8,51
+"PG(4,2)",1,memo of answers,250,10342,2,44
+"PG(4,2)",1,memo of answers,251,10368,3,26
+"PG(4,2)",1,memo of answers,252,10429,8,61
+"PG(4,2)",1,memo of answers,253,10432,1,3
+"PG(4,2)",1,memo of answers,254,10459,3,27
+"PG(4,2)",1,memo of answers,255,10505,6,46
+"PG(4,2)",1,memo of answers,256,10520,1,15
+"PG(4,2)",1,memo of answers,257,10551,3,31
+"PG(4,2)",1,memo of answers,258,10700,12,149
+"PG(4,2)",1,memo of answers,259,10724,0,24
+"PG(4,2)",1,memo of answers,260,10802,7,78
+"PG(4,2)",1,memo of answers,261,10921,12,119
+"PG(4,2)",1,memo of answers,262,10978,6,57
+"PG(4,2)",1,memo of answers,263,10982,0,4
+"PG(4,2)",1,memo of answers,264,11029,4,47
+"PG(4,2)",1,memo of answers,265,11129,11,100
+"PG(4,2)",1,memo of answers,266,11290,14,161
+"PG(4,2)",1,memo of answers,267,11356,4,66
+"PG(4,2)",1,memo of answers,268,11402,4,46
+"PG(4,2)",1,memo of answers,269,11428,2,26
+"PG(4,2)",1,memo of answers,270,11525,18,97
+"PG(4,2)",1,memo of answers,271,11651,11,126
+"PG(4,2)",1,memo of answers,272,11662,1,11
+"PG(4,2)",1,memo of answers,273,11789,8,127
+"PG(4,2)",1,memo of answers,274,11838,2,49
+"PG(4,2)",1,memo of answers,275,11869,5,31
+"PG(4,2)",1,memo of answers,276,11920,2,51
+"PG(4,2)",1,memo of answers,277,11935,2,15
+"PG(4,2)",1,memo of answers,278,12016,10,81
+"PG(4,2)",1,memo of answers,279,12068,5,52
+"PG(4,2)",1,memo of answers,280,12116,3,48
+"PG(4,2)",1,memo of answers,281,12149,4,33
+"PG(4,2)",1,memo of answers,282,12164,1,15
+"PG(4,2)",1,memo of answers,283,12221,4,57
+"PG(4,2)",1,memo of answers,284,12241,0,20
+"PG(4,2)",1,memo of answers,285,12301,6,60
+"PG(4,2)",1,memo of answers,286,12308,0,7
+"PG(4,2)",1,memo of answers,287,12392,7,84
+"PG(4,2)",1,memo of answers,288,12727,18,335
+"PG(4,2)",1,memo of answers,289,12790,3,63
+"PG(4,2)",1,memo of answers,290,12873,6,83
+"PG(4,2)",1,memo of answers,291,13112,18,239
+"PG(4,2)",1,memo of answers,292,13174,6,62
+"PG(4,2)",1,memo of answers,293,13297,11,123
+"PG(4,2)",1,memo of answers,294,13352,3,55
+"PG(4,2)",1,memo of answers,295,13429,7,77
+"PG(4,2)",1,memo of answers,296,13619,9,190
+"PG(4,2)",1,memo of answers,297,13648,3,29
+"PG(4,2)",1,memo of answers,298,13662,0,14
+"PG(4,2)",1,memo of answers,299,13780,7,118
+"PG(4,2)",1,memo of answers,300,14178,16,398
+"PG(4,2)",1,memo of answers,301,14317,9,139
+"PG(4,2)",1,memo of answers,302,14567,7,250
+"PG(4,2)",1,memo of answers,303,14572,0,5
+"PG(4,2)",1,memo of answers,304,14622,3,50
+"PG(4,2)",1,memo of answers,305,14671,2,49
+"PG(4,2)",1,memo of answers,306,14902,6,231
+"PG(4,2)",1,memo of answers,307,15069,3,167
+"PG(4,2)",1,memo of answers,308,15106,2,37
+"PG(4,2)",1,memo of answers,309,15115,0,9
+"PG(4,2)",1,memo of answers,310,15203,2,88
+"PG(4,2)",1,memo of answers,311,15423,4,220
+"PG(4,2)",1,memo of answers,312,15588,6,165
+"PG(4,2)",1,memo of answers,313,15748,5,160
+"PG(4,2)",1,memo of answers,314,15773,0,25
+"PG(4,2)",1,memo of answers,315,15800,0,27
+"PG(4,2)",1,memo of answers,316,15892,3,92
+"PG(4,2)",1,memo of answers,317,15995,5,103
+"PG(4,2)",1,memo of answers,318,16205,5,210
+"PG(4,2)",1,memo of answers,319,16406,7,201
+"PG(4,2)",1,memo of answers,320,16447,1,41
+"PG(4,2)",1,memo of answers,321,16657,5,210
+"PG(4,2)",1,memo of answers,322,16718,0,61
+"PG(4,2)",1,memo of answers,323,16795,1,77
+"PG(4,2)",1,memo of answers,324,16859,2,64
+"PG(4,2)",1,memo of answers,325,17017,6,158
+"PG(4,2)",1,memo of answers,326,17278,6,261
+"PG(4,2)",1,memo of answers,327,17377,5,99
+"PG(4,2)",1,memo of answers,328,17459,4,82
+"PG(4,2)",1,memo of answers,329,17572,4,113
+"PG(4,2)",1,memo of answers,330,17645,5,73
+"PG(4,2)",1,memo of answers,331,17729,1,84
+"PG(4,2)",1,memo of answers,332,17846,4,117
+"PG(4,2)",1,memo of answers,333,18049,7,203
+"PG(4,2)",1,memo of answers,334,18092,1,43
+"PG(4,2)",1,memo of answers,335,18303,4,211
+"PG(4,2)",1,memo of answers,336,18425,1,122
+"PG(4,2)",1,memo of answers,337,18470,0,45
+"PG(4,2)",1,memo of answers,338,18495,3,25
+"PG(4,2)",1,memo of answers,339,18895,5,400
+"PG(4,2)",1,memo of answers,340,18961,0,66
+"PG(4,2)",1,memo of answers,341,19156,3,195
+"PG(4,2)",1,memo of answers,342,19360,4,204
+"PG(4,2)",1,memo of answers,343,19380,0,20
+"PG(4,2)",1,memo of answers,344,19765,15,385
+"PG(4,2)",1,memo of answers,345,19974,3,209
+"PG(4,2)",1,memo of answers,after last,20000,0,26
+"PG(4,2)",1,rules + lifted exclusions,1,6,14,6
+"PG(4,2)",1,rules + lifted exclusions,2,55,92,49
+"PG(4,2)",1,rules + lifted exclusions,3,58,8,3
+"PG(4,2)",1,rules + lifted exclusions,4,93,59,35
+"PG(4,2)",1,rules + lifted exclusions,5,112,32,19
+"PG(4,2)",1,rules + lifted exclusions,6,127,30,15
+"PG(4,2)",1,rules + lifted exclusions,7,198,103,71
+"PG(4,2)",1,rules + lifted exclusions,8,256,78,58
+"PG(4,2)",1,rules + lifted exclusions,9,297,52,41
+"PG(4,2)",1,rules + lifted exclusions,10,379,115,82
+"PG(4,2)",1,rules + lifted exclusions,11,389,11,10
+"PG(4,2)",1,rules + lifted exclusions,12,398,16,9
+"PG(4,2)",1,rules + lifted exclusions,13,406,10,8
+"PG(4,2)",1,rules + lifted exclusions,14,415,16,9
+"PG(4,2)",1,rules + lifted exclusions,15,430,18,15
+"PG(4,2)",1,rules + lifted exclusions,16,465,45,35
+"PG(4,2)",1,rules + lifted exclusions,17,526,75,61
+"PG(4,2)",1,rules + lifted exclusions,18,606,86,80
+"PG(4,2)",1,rules + lifted exclusions,19,669,62,63
+"PG(4,2)",1,rules + lifted exclusions,20,771,106,102
+"PG(4,2)",1,rules + lifted exclusions,21,796,23,25
+"PG(4,2)",1,rules + lifted exclusions,22,799,3,3
+"PG(4,2)",1,rules + lifted exclusions,23,808,8,9
+"PG(4,2)",1,rules + lifted exclusions,24,823,16,15
+"PG(4,2)",1,rules + lifted exclusions,25,838,17,15
+"PG(4,2)",1,rules + lifted exclusions,26,907,73,69
+"PG(4,2)",1,rules + lifted exclusions,27,920,11,13
+"PG(4,2)",1,rules + lifted exclusions,28,942,17,22
+"PG(4,2)",1,rules + lifted exclusions,29,1009,65,67
+"PG(4,2)",1,rules + lifted exclusions,30,1022,13,13
+"PG(4,2)",1,rules + lifted exclusions,31,1047,14,25
+"PG(4,2)",1,rules + lifted exclusions,32,1079,26,32
+"PG(4,2)",1,rules + lifted exclusions,33,1101,16,22
+"PG(4,2)",1,rules + lifted exclusions,34,1139,32,38
+"PG(4,2)",1,rules + lifted exclusions,35,1142,3,3
+"PG(4,2)",1,rules + lifted exclusions,36,1165,19,23
+"PG(4,2)",1,rules + lifted exclusions,37,1184,14,19
+"PG(4,2)",1,rules + lifted exclusions,38,1279,73,95
+"PG(4,2)",1,rules + lifted exclusions,39,1295,11,16
+"PG(4,2)",1,rules + lifted exclusions,40,1337,38,42
+"PG(4,2)",1,rules + lifted exclusions,41,1343,4,6
+"PG(4,2)",1,rules + lifted exclusions,42,1428,51,85
+"PG(4,2)",1,rules + lifted exclusions,43,1451,17,23
+"PG(4,2)",1,rules + lifted exclusions,44,1520,40,69
+"PG(4,2)",1,rules + lifted exclusions,45,1541,12,21
+"PG(4,2)",1,rules + lifted exclusions,46,1558,9,17
+"PG(4,2)",1,rules + lifted exclusions,47,1591,21,33
+"PG(4,2)",1,rules + lifted exclusions,48,1644,36,53
+"PG(4,2)",1,rules + lifted exclusions,49,1667,16,23
+"PG(4,2)",1,rules + lifted exclusions,50,1682,8,15
+"PG(4,2)",1,rules + lifted exclusions,51,1687,2,5
+"PG(4,2)",1,rules + lifted exclusions,52,1720,19,33
+"PG(4,2)",1,rules + lifted exclusions,53,1787,42,67
+"PG(4,2)",1,rules + lifted exclusions,54,1812,16,25
+"PG(4,2)",1,rules + lifted exclusions,55,1843,14,31
+"PG(4,2)",1,rules + lifted exclusions,56,1853,6,10
+"PG(4,2)",1,rules + lifted exclusions,57,1864,8,11
+"PG(4,2)",1,rules + lifted exclusions,58,1902,19,38
+"PG(4,2)",1,rules + lifted exclusions,59,1932,15,30
+"PG(4,2)",1,rules + lifted exclusions,60,1936,3,4
+"PG(4,2)",1,rules + lifted exclusions,61,1941,2,5
+"PG(4,2)",1,rules + lifted exclusions,62,2044,62,103
+"PG(4,2)",1,rules + lifted exclusions,63,2108,29,64
+"PG(4,2)",1,rules + lifted exclusions,64,2196,36,88
+"PG(4,2)",1,rules + lifted exclusions,65,2226,16,30
+"PG(4,2)",1,rules + lifted exclusions,66,2242,6,16
+"PG(4,2)",1,rules + lifted exclusions,67,2312,38,70
+"PG(4,2)",1,rules + lifted exclusions,68,2339,12,27
+"PG(4,2)",1,rules + lifted exclusions,69,2380,24,41
+"PG(4,2)",1,rules + lifted exclusions,70,2398,11,18
+"PG(4,2)",1,rules + lifted exclusions,71,2407,5,9
+"PG(4,2)",1,rules + lifted exclusions,72,2467,34,60
+"PG(4,2)",1,rules + lifted exclusions,73,2483,8,16
+"PG(4,2)",1,rules + lifted exclusions,74,2508,6,25
+"PG(4,2)",1,rules + lifted exclusions,75,2611,49,103
+"PG(4,2)",1,rules + lifted exclusions,76,2745,70,134
+"PG(4,2)",1,rules + lifted exclusions,77,2817,32,72
+"PG(4,2)",1,rules + lifted exclusions,78,2835,7,18
+"PG(4,2)",1,rules + lifted exclusions,79,2872,13,37
+"PG(4,2)",1,rules + lifted exclusions,80,2883,4,11
+"PG(4,2)",1,rules + lifted exclusions,81,2917,13,34
+"PG(4,2)",1,rules + lifted exclusions,82,3114,88,197
+"PG(4,2)",1,rules + lifted exclusions,83,3159,19,45
+"PG(4,2)",1,rules + lifted exclusions,84,3164,2,5
+"PG(4,2)",1,rules + lifted exclusions,85,3191,9,27
+"PG(4,2)",1,rules + lifted exclusions,86,3209,7,18
+"PG(4,2)",1,rules + lifted exclusions,87,3230,5,21
+"PG(4,2)",1,rules + lifted exclusions,88,3319,32,89
+"PG(4,2)",1,rules + lifted exclusions,89,3340,6,21
+"PG(4,2)",1,rules + lifted exclusions,90,3473,54,133
+"PG(4,2)",1,rules + lifted exclusions,91,3490,6,17
+"PG(4,2)",1,rules + lifted exclusions,92,3500,5,10
+"PG(4,2)",1,rules + lifted exclusions,93,3529,16,29
+"PG(4,2)",1,rules + lifted exclusions,94,3606,33,77
+"PG(4,2)",1,rules + lifted exclusions,95,3765,44,159
+"PG(4,2)",1,rules + lifted exclusions,96,3787,9,22
+"PG(4,2)",1,rules + lifted exclusions,97,3912,44,125
+"PG(4,2)",1,rules + lifted exclusions,98,3979,23,67
+"PG(4,2)",1,rules + lifted exclusions,99,3985,2,6
+"PG(4,2)",1,rules + lifted exclusions,100,4068,20,83
+"PG(4,2)",1,rules + lifted exclusions,101,4320,76,252
+"PG(4,2)",1,rules + lifted exclusions,102,4355,10,35
+"PG(4,2)",1,rules + lifted exclusions,103,4504,44,149
+"PG(4,2)",1,rules + lifted exclusions,104,4677,54,173
+"PG(4,2)",1,rules + lifted exclusions,105,4824,42,147
+"PG(4,2)",1,rules + lifted exclusions,106,4917,17,93
+"PG(4,2)",1,rules + lifted exclusions,107,5007,22,90
+"PG(4,2)",1,rules + lifted exclusions,108,5097,13,90
+"PG(4,2)",1,rules + lifted exclusions,109,5099,1,2
+"PG(4,2)",1,rules + lifted exclusions,110,5284,48,185
+"PG(4,2)",1,rules + lifted exclusions,111,5550,72,266
+"PG(4,2)",1,rules + lifted exclusions,112,5568,3,18
+"PG(4,2)",1,rules + lifted exclusions,113,5578,3,10
+"PG(4,2)",1,rules + lifted exclusions,114,5610,8,32
+"PG(4,2)",1,rules + lifted exclusions,115,5876,60,266
+"PG(4,2)",1,rules + lifted exclusions,116,5908,7,32
+"PG(4,2)",1,rules + lifted exclusions,117,6088,37,180
+"PG(4,2)",1,rules + lifted exclusions,118,6130,6,42
+"PG(4,2)",1,rules + lifted exclusions,119,6135,3,5
+"PG(4,2)",1,rules + lifted exclusions,120,6250,25,115
+"PG(4,2)",1,rules + lifted exclusions,121,6284,4,34
+"PG(4,2)",1,rules + lifted exclusions,122,6407,22,123
+"PG(4,2)",1,rules + lifted exclusions,123,6587,27,180
+"PG(4,2)",1,rules + lifted exclusions,124,6689,21,102
+"PG(4,2)",1,rules + lifted exclusions,125,6763,12,74
+"PG(4,2)",1,rules + lifted exclusions,126,6893,20,130
+"PG(4,2)",1,rules + lifted exclusions,127,7107,37,214
+"PG(4,2)",1,rules + lifted exclusions,128,7322,24,215
+"PG(4,2)",1,rules + lifted exclusions,129,7423,16,101
+"PG(4,2)",1,rules + lifted exclusions,130,7493,10,70
+"PG(4,2)",1,rules + lifted exclusions,131,8583,108,1090
+"PG(4,2)",1,rules + lifted exclusions,132,8603,2,20
+"PG(4,2)",1,rules + lifted exclusions,133,8634,3,31
+"PG(4,2)",1,rules + lifted exclusions,134,8637,1,3
+"PG(4,2)",1,rules + lifted exclusions,135,8992,28,355
+"PG(4,2)",1,rules + lifted exclusions,136,9256,25,264
+"PG(4,2)",1,rules + lifted exclusions,137,9465,24,209
+"PG(4,2)",1,rules + lifted exclusions,138,9557,5,92
+"PG(4,2)",1,rules + lifted exclusions,139,9990,33,433
+"PG(4,2)",1,rules + lifted exclusions,140,10037,7,47
+"PG(4,2)",1,rules + lifted exclusions,141,10054,2,17
+"PG(4,2)",1,rules + lifted exclusions,142,10136,3,82
+"PG(4,2)",1,rules + lifted exclusions,143,10368,15,232
+"PG(4,2)",1,rules + lifted exclusions,144,10429,5,61
+"PG(4,2)",1,rules + lifted exclusions,145,10520,7,91
+"PG(4,2)",1,rules + lifted exclusions,146,10700,7,180
+"PG(4,2)",1,rules + lifted exclusions,147,10978,13,278
+"PG(4,2)",1,rules + lifted exclusions,148,11129,8,151
+"PG(4,2)",1,rules + lifted exclusions,149,11651,31,522
+"PG(4,2)",1,rules + lifted exclusions,150,11935,12,284
+"PG(4,2)",1,rules + lifted exclusions,151,12221,14,286
+"PG(4,2)",1,rules + lifted exclusions,152,14317,51,2096
+"PG(4,2)",1,rules + lifted exclusions,153,16205,34,1888
+"PG(4,2)",1,rules + lifted exclusions,154,18495,29,2290
+"PG(4,2)",1,rules + lifted exclusions,after last,20000,14,1505
+"PG(4,2)",1,linear + lifted exclusions,1,6,14,6
+"PG(4,2)",1,linear + lifted exclusions,2,55,92,49
+"PG(4,2)",1,linear + lifted exclusions,3,58,8,3
+"PG(4,2)",1,linear + lifted exclusions,4,93,59,35
+"PG(4,2)",1,linear + lifted exclusions,5,112,32,19
+"PG(4,2)",1,linear + lifted exclusions,6,127,30,15
+"PG(4,2)",1,linear + lifted exclusions,7,198,103,71
+"PG(4,2)",1,linear + lifted exclusions,8,256,78,58
+"PG(4,2)",1,linear + lifted exclusions,9,297,52,41
+"PG(4,2)",1,linear + lifted exclusions,10,379,115,82
+"PG(4,2)",1,linear + lifted exclusions,11,389,11,10
+"PG(4,2)",1,linear + lifted exclusions,12,398,16,9
+"PG(4,2)",1,linear + lifted exclusions,13,406,10,8
+"PG(4,2)",1,linear + lifted exclusions,14,415,16,9
+"PG(4,2)",1,linear + lifted exclusions,15,430,18,15
+"PG(4,2)",1,linear + lifted exclusions,16,465,43,35
+"PG(4,2)",1,linear + lifted exclusions,17,526,75,61
+"PG(4,2)",1,linear + lifted exclusions,18,669,147,143
+"PG(4,2)",1,linear + lifted exclusions,19,771,105,102
+"PG(4,2)",1,linear + lifted exclusions,20,796,23,25
+"PG(4,2)",1,linear + lifted exclusions,21,823,22,27
+"PG(4,2)",1,linear + lifted exclusions,22,907,87,84
+"PG(4,2)",1,linear + lifted exclusions,23,1009,84,102
+"PG(4,2)",1,linear + lifted exclusions,24,1022,13,13
+"PG(4,2)",1,linear + lifted exclusions,25,1047,12,25
+"PG(4,2)",1,linear + lifted exclusions,26,1279,155,232
+"PG(4,2)",1,linear + lifted exclusions,after last,20000,2137,18721
+"PG(4,2)",1,linear + lifted + region certificates,1,6,12,6
+"PG(4,2)",1,linear + lifted + region certificates,2,55,49,49
+"PG(4,2)",1,linear + lifted + region certificates,3,58,8,3
+"PG(4,2)",1,linear + lifted + region certificates,4,93,33,35
+"PG(4,2)",1,linear + lifted + region certificates,5,112,21,19
+"PG(4,2)",1,linear + lifted + region certificates,6,127,20,15
+"PG(4,2)",1,linear + lifted + region certificates,7,198,65,71
+"PG(4,2)",1,linear + lifted + region certificates,8,256,50,58
+"PG(4,2)",1,linear + lifted + region certificates,9,297,35,41
+"PG(4,2)",1,linear + lifted + region certificates,10,379,74,82
+"PG(4,2)",1,linear + lifted + region certificates,11,389,12,10
+"PG(4,2)",1,linear + lifted + region certificates,12,398,13,9
+"PG(4,2)",1,linear + lifted + region certificates,13,406,10,8
+"PG(4,2)",1,linear + lifted + region certificates,14,415,14,9
+"PG(4,2)",1,linear + lifted + region certificates,15,430,14,15
+"PG(4,2)",1,linear + lifted + region certificates,16,465,34,35
+"PG(4,2)",1,linear + lifted + region certificates,17,526,55,61
+"PG(4,2)",1,linear + lifted + region certificates,18,669,92,143
+"PG(4,2)",1,linear + lifted + region certificates,19,771,75,102
+"PG(4,2)",1,linear + lifted + region certificates,20,796,20,25
+"PG(4,2)",1,linear + lifted + region certificates,21,823,18,27
+"PG(4,2)",1,linear + lifted + region certificates,22,907,58,84
+"PG(4,2)",1,linear + lifted + region certificates,23,1009,52,102
+"PG(4,2)",1,linear + lifted + region certificates,24,1022,13,13
+"PG(4,2)",1,linear + lifted + region certificates,25,1047,8,25
+"PG(4,2)",1,linear + lifted + region certificates,26,1279,79,232
+"PG(4,2)",1,linear + lifted + region certificates,after last,20000,0,18721
+K7 graphic,0,memo of answers,1,127,201,127
+K7 graphic,0,memo of answers,2,163,52,36
+K7 graphic,0,memo of answers,3,185,31,22
+K7 graphic,0,memo of answers,4,229,52,44
+K7 graphic,0,memo of answers,5,247,22,18
+K7 graphic,0,memo of answers,6,254,5,7
+K7 graphic,0,memo of answers,7,262,10,8
+K7 graphic,0,memo of answers,8,317,51,55
+K7 graphic,0,memo of answers,9,330,11,13
+K7 graphic,0,memo of answers,10,339,13,9
+K7 graphic,0,memo of answers,11,390,44,51
+K7 graphic,0,memo of answers,12,431,32,41
+K7 graphic,0,memo of answers,13,505,57,74
+K7 graphic,0,memo of answers,14,532,15,27
+K7 graphic,0,memo of answers,15,550,12,18
+K7 graphic,0,memo of answers,16,697,84,147
+K7 graphic,0,memo of answers,17,728,13,31
+K7 graphic,0,memo of answers,18,783,34,55
+K7 graphic,0,memo of answers,19,832,29,49
+K7 graphic,0,memo of answers,20,864,17,32
+K7 graphic,0,memo of answers,21,938,43,74
+K7 graphic,0,memo of answers,22,967,11,29
+K7 graphic,0,memo of answers,23,1055,41,88
+K7 graphic,0,memo of answers,24,1066,7,11
+K7 graphic,0,memo of answers,25,1103,20,37
+K7 graphic,0,memo of answers,26,1178,40,75
+K7 graphic,0,memo of answers,27,1210,15,32
+K7 graphic,0,memo of answers,28,1219,2,9
+K7 graphic,0,memo of answers,29,1303,37,84
+K7 graphic,0,memo of answers,30,1410,37,107
+K7 graphic,0,memo of answers,31,1466,19,56
+K7 graphic,0,memo of answers,32,1474,3,8
+K7 graphic,0,memo of answers,33,1531,14,57
+K7 graphic,0,memo of answers,34,1556,10,25
+K7 graphic,0,memo of answers,35,1698,37,142
+K7 graphic,0,memo of answers,36,1763,16,65
+K7 graphic,0,memo of answers,37,1802,12,39
+K7 graphic,0,memo of answers,38,1813,2,11
+K7 graphic,0,memo of answers,39,1840,9,27
+K7 graphic,0,memo of answers,40,1918,22,78
+K7 graphic,0,memo of answers,41,1922,2,4
+K7 graphic,0,memo of answers,42,2070,31,148
+K7 graphic,0,memo of answers,43,2198,29,128
+K7 graphic,0,memo of answers,44,2246,8,48
+K7 graphic,0,memo of answers,45,2429,31,183
+K7 graphic,0,memo of answers,46,2438,4,9
+K7 graphic,0,memo of answers,47,2453,2,15
+K7 graphic,0,memo of answers,48,2474,7,21
+K7 graphic,0,memo of answers,49,2604,24,130
+K7 graphic,0,memo of answers,50,2646,6,42
+K7 graphic,0,memo of answers,51,2659,1,13
+K7 graphic,0,memo of answers,52,2670,1,11
+K7 graphic,0,memo of answers,53,2677,1,7
+K7 graphic,0,memo of answers,54,2802,15,125
+K7 graphic,0,memo of answers,55,2824,7,22
+K7 graphic,0,memo of answers,56,2905,7,81
+K7 graphic,0,memo of answers,57,2943,5,38
+K7 graphic,0,memo of answers,58,3533,61,590
+K7 graphic,0,memo of answers,59,3578,8,45
+K7 graphic,0,memo of answers,60,3688,6,110
+K7 graphic,0,memo of answers,61,3697,1,9
+K7 graphic,0,memo of answers,62,3876,16,179
+K7 graphic,0,memo of answers,63,3919,4,43
+K7 graphic,0,memo of answers,64,3924,1,5
+K7 graphic,0,memo of answers,65,4258,25,334
+K7 graphic,0,memo of answers,66,4321,1,63
+K7 graphic,0,memo of answers,67,4433,5,112
+K7 graphic,0,memo of answers,68,4470,0,37
+K7 graphic,0,memo of answers,69,4721,14,251
+K7 graphic,0,memo of answers,70,4744,1,23
+K7 graphic,0,memo of answers,71,4875,3,131
+K7 graphic,0,memo of answers,72,4970,1,95
+K7 graphic,0,memo of answers,73,4990,1,20
+K7 graphic,0,memo of answers,74,5589,12,599
+K7 graphic,0,memo of answers,75,5676,1,87
+K7 graphic,0,memo of answers,76,5955,8,279
+K7 graphic,0,memo of answers,77,6064,3,109
+K7 graphic,0,memo of answers,78,6489,6,425
+K7 graphic,0,memo of answers,79,6525,1,36
+K7 graphic,0,memo of answers,80,6536,0,11
+K7 graphic,0,memo of answers,81,6606,0,70
+K7 graphic,0,memo of answers,82,6663,0,57
+K7 graphic,0,memo of answers,83,6871,0,208
+K7 graphic,0,memo of answers,84,6934,0,63
+K7 graphic,0,memo of answers,85,7036,1,102
+K7 graphic,0,memo of answers,86,7151,1,115
+K7 graphic,0,memo of answers,87,7267,1,116
+K7 graphic,0,memo of answers,88,7454,2,187
+K7 graphic,0,memo of answers,89,8995,10,1541
+K7 graphic,0,memo of answers,90,9252,0,257
+K7 graphic,0,memo of answers,91,9404,0,152
+K7 graphic,0,memo of answers,92,9543,0,139
+K7 graphic,0,memo of answers,93,9639,0,96
+K7 graphic,0,memo of answers,94,9820,0,181
+K7 graphic,0,memo of answers,95,10351,1,531
+K7 graphic,0,memo of answers,96,10559,0,208
+K7 graphic,0,memo of answers,97,11020,0,461
+K7 graphic,0,memo of answers,98,12861,2,1841
+K7 graphic,0,memo of answers,99,13047,0,186
+K7 graphic,0,memo of answers,100,13808,1,761
+K7 graphic,0,memo of answers,101,14665,0,857
+K7 graphic,0,memo of answers,after last,15000,0,335
+K7 graphic,0,rules + lifted exclusions,1,127,201,127
+K7 graphic,0,rules + lifted exclusions,2,163,52,36
+K7 graphic,0,rules + lifted exclusions,3,185,31,22
+K7 graphic,0,rules + lifted exclusions,4,229,52,44
+K7 graphic,0,rules + lifted exclusions,5,247,22,18
+K7 graphic,0,rules + lifted exclusions,6,254,5,7
+K7 graphic,0,rules + lifted exclusions,7,262,9,8
+K7 graphic,0,rules + lifted exclusions,8,330,62,68
+K7 graphic,0,rules + lifted exclusions,9,339,13,9
+K7 graphic,0,rules + lifted exclusions,10,390,44,51
+K7 graphic,0,rules + lifted exclusions,11,505,87,115
+K7 graphic,0,rules + lifted exclusions,12,550,27,45
+K7 graphic,0,rules + lifted exclusions,13,697,82,147
+K7 graphic,0,rules + lifted exclusions,14,728,11,31
+K7 graphic,0,rules + lifted exclusions,15,864,73,136
+K7 graphic,0,rules + lifted exclusions,16,938,40,74
+K7 graphic,0,rules + lifted exclusions,17,1055,47,117
+K7 graphic,0,rules + lifted exclusions,18,1066,6,11
+K7 graphic,0,rules + lifted exclusions,19,1103,19,37
+K7 graphic,0,rules + lifted exclusions,20,1178,36,75
+K7 graphic,0,rules + lifted exclusions,21,1219,16,41
+K7 graphic,0,rules + lifted exclusions,22,1303,33,84
+K7 graphic,0,rules + lifted exclusions,23,1531,65,228
+K7 graphic,0,rules + lifted exclusions,24,1556,9,25
+K7 graphic,0,rules + lifted exclusions,25,1698,31,142
+K7 graphic,0,rules + lifted exclusions,26,2198,109,500
+K7 graphic,0,rules + lifted exclusions,27,2246,8,48
+K7 graphic,0,rules + lifted exclusions,28,2438,36,192
+K7 graphic,0,rules + lifted exclusions,29,2453,2,15
+K7 graphic,0,rules + lifted exclusions,30,2474,5,21
+K7 graphic,0,rules + lifted exclusions,31,2659,24,185
+K7 graphic,0,rules + lifted exclusions,32,2677,3,18
+K7 graphic,0,rules + lifted exclusions,33,2824,18,147
+K7 graphic,0,rules + lifted exclusions,34,6489,188,3665
+K7 graphic,0,rules + lifted exclusions,35,7454,17,965
+K7 graphic,0,rules + lifted exclusions,after last,15000,40,7546
+K7 graphic,0,linear + lifted exclusions,1,127,201,127
+K7 graphic,0,linear + lifted exclusions,2,163,52,36
+K7 graphic,0,linear + lifted exclusions,3,185,31,22
+K7 graphic,0,linear + lifted exclusions,4,229,52,44
+K7 graphic,0,linear + lifted exclusions,5,247,22,18
+K7 graphic,0,linear + lifted exclusions,6,254,5,7
+K7 graphic,0,linear + lifted exclusions,7,262,9,8
+K7 graphic,0,linear + lifted exclusions,8,330,62,68
+K7 graphic,0,linear + lifted exclusions,9,339,13,9
+K7 graphic,0,linear + lifted exclusions,10,390,44,51
+K7 graphic,0,linear + lifted exclusions,11,728,198,338
+K7 graphic,0,linear + lifted exclusions,12,864,70,136
+K7 graphic,0,linear + lifted exclusions,13,938,40,74
+K7 graphic,0,linear + lifted exclusions,14,1103,65,165
+K7 graphic,0,linear + lifted exclusions,15,1698,177,595
+K7 graphic,0,linear + lifted exclusions,after last,15000,450,13302
+K7 graphic,0,linear + lifted + region certificates,1,127,113,127
+K7 graphic,0,linear + lifted + region certificates,2,163,39,36
+K7 graphic,0,linear + lifted + region certificates,3,185,20,22
+K7 graphic,0,linear + lifted + region certificates,4,229,38,44
+K7 graphic,0,linear + lifted + region certificates,5,247,17,18
+K7 graphic,0,linear + lifted + region certificates,6,254,7,7
+K7 graphic,0,linear + lifted + region certificates,7,262,11,8
+K7 graphic,0,linear + lifted + region certificates,8,330,46,68
+K7 graphic,0,linear + lifted + region certificates,9,339,13,9
+K7 graphic,0,linear + lifted + region certificates,10,390,34,51
+K7 graphic,0,linear + lifted + region certificates,11,728,152,338
+K7 graphic,0,linear + lifted + region certificates,12,864,56,136
+K7 graphic,0,linear + lifted + region certificates,13,938,32,74
+K7 graphic,0,linear + lifted + region certificates,14,1103,50,165
+K7 graphic,0,linear + lifted + region certificates,15,1698,93,595
+K7 graphic,0,linear + lifted + region certificates,after last,15000,0,13302
+K7 graphic,1,memo of answers,1,60,100,60
+K7 graphic,1,memo of answers,2,64,9,4
+K7 graphic,1,memo of answers,3,84,36,20
+K7 graphic,1,memo of answers,4,148,75,64
+K7 graphic,1,memo of answers,5,161,15,13
+K7 graphic,1,memo of answers,6,198,47,37
+K7 graphic,1,memo of answers,7,289,100,91
+K7 graphic,1,memo of answers,8,383,93,94
+K7 graphic,1,memo of answers,9,421,32,38
+K7 graphic,1,memo of answers,10,618,145,197
+K7 graphic,1,memo of answers,11,642,14,24
+K7 graphic,1,memo of answers,12,648,6,6
+K7 graphic,1,memo of answers,13,689,19,41
+K7 graphic,1,memo of answers,14,773,47,84
+K7 graphic,1,memo of answers,15,821,28,48
+K7 graphic,1,memo of answers,16,867,23,46
+K7 graphic,1,memo of answers,17,919,21,52
+K7 graphic,1,memo of answers,18,1045,56,126
+K7 graphic,1,memo of answers,19,1047,2,2
+K7 graphic,1,memo of answers,20,1067,12,20
+K7 graphic,1,memo of answers,21,1103,17,36
+K7 graphic,1,memo of answers,22,1147,23,44
+K7 graphic,1,memo of answers,23,1216,29,69
+K7 graphic,1,memo of answers,24,1382,59,166
+K7 graphic,1,memo of answers,25,1500,37,118
+K7 graphic,1,memo of answers,26,1510,6,10
+K7 graphic,1,memo of answers,27,1606,20,96
+K7 graphic,1,memo of answers,28,1624,4,18
+K7 graphic,1,memo of answers,29,1770,45,146
+K7 graphic,1,memo of answers,30,1789,7,19
+K7 graphic,1,memo of answers,31,1795,3,6
+K7 graphic,1,memo of answers,32,1822,8,27
+K7 graphic,1,memo of answers,33,1838,4,16
+K7 graphic,1,memo of answers,34,1914,20,76
+K7 graphic,1,memo of answers,35,2013,18,99
+K7 graphic,1,memo of answers,36,2047,6,34
+K7 graphic,1,memo of answers,37,2288,60,241
+K7 graphic,1,memo of answers,38,2331,6,43
+K7 graphic,1,memo of answers,39,2348,6,17
+K7 graphic,1,memo of answers,40,2411,18,63
+K7 graphic,1,memo of answers,41,2475,11,64
+K7 graphic,1,memo of answers,42,2591,18,116
+K7 graphic,1,memo of answers,43,2608,3,17
+K7 graphic,1,memo of answers,44,2621,3,13
+K7 graphic,1,memo of answers,45,2662,9,41
+K7 graphic,1,memo of answers,46,2884,32,222
+K7 graphic,1,memo of answers,47,3114,35,230
+K7 graphic,1,memo of answers,48,3124,2,10
+K7 graphic,1,memo of answers,49,3181,6,57
+K7 graphic,1,memo of answers,50,3278,8,97
+K7 graphic,1,memo of answers,51,3372,12,94
+K7 graphic,1,memo of answers,52,3442,7,70
+K7 graphic,1,memo of answers,53,3571,14,129
+K7 graphic,1,memo of answers,54,3863,22,292
+K7 graphic,1,memo of answers,55,3980,10,117
+K7 graphic,1,memo of answers,56,4106,4,126
+K7 graphic,1,memo of answers,57,4158,1,52
+K7 graphic,1,memo of answers,58,4316,6,158
+K7 graphic,1,memo of answers,59,4510,8,194
+K7 graphic,1,memo of answers,60,4524,2,14
+K7 graphic,1,memo of answers,61,4580,6,56
+K7 graphic,1,memo of answers,62,4601,0,21
+K7 graphic,1,memo of answers,63,4701,6,100
+K7 graphic,1,memo of answers,64,4762,1,61
+K7 graphic,1,memo of answers,65,4868,5,106
+K7 graphic,1,memo of answers,66,5181,10,313
+K7 graphic,1,memo of answers,67,5272,2,91
+K7 graphic,1,memo of answers,68,5285,0,13
+K7 graphic,1,memo of answers,69,5403,3,118
+K7 graphic,1,memo of answers,70,5444,1,41
+K7 graphic,1,memo of answers,71,5462,2,18
+K7 graphic,1,memo of answers,72,5478,0,16
+K7 graphic,1,memo of answers,73,5693,4,215
+K7 graphic,1,memo of answers,74,5878,5,185
+K7 graphic,1,memo of answers,75,6337,5,459
+K7 graphic,1,memo of answers,76,6345,0,8
+K7 graphic,1,memo of answers,77,6592,1,247
+K7 graphic,1,memo of answers,78,7013,8,421
+K7 graphic,1,memo of answers,79,7069,0,56
+K7 graphic,1,memo of answers,80,7179,3,110
+K7 graphic,1,memo of answers,81,7576,2,397
+K7 graphic,1,memo of answers,82,7713,1,137
+K7 graphic,1,memo of answers,83,7977,2,264
+K7 graphic,1,memo of answers,84,8437,3,460
+K7 graphic,1,memo of answers,85,8562,0,125
+K7 graphic,1,memo of answers,86,8783,0,221
+K7 graphic,1,memo of answers,87,8791,0,8
+K7 graphic,1,memo of answers,88,9010,0,219
+K7 graphic,1,memo of answers,89,9112,0,102
+K7 graphic,1,memo of answers,90,10292,1,1180
+K7 graphic,1,memo of answers,91,10546,0,254
+K7 graphic,1,memo of answers,92,10785,0,239
+K7 graphic,1,memo of answers,93,11230,1,445
+K7 graphic,1,memo of answers,94,11792,0,562
+K7 graphic,1,memo of answers,95,12478,0,686
+K7 graphic,1,memo of answers,96,12647,0,169
+K7 graphic,1,memo of answers,97,13395,0,748
+K7 graphic,1,memo of answers,98,14231,0,836
+K7 graphic,1,memo of answers,99,14303,0,72
+K7 graphic,1,memo of answers,after last,15000,0,697
+K7 graphic,1,rules + lifted exclusions,1,60,100,60
+K7 graphic,1,rules + lifted exclusions,2,64,9,4
+K7 graphic,1,rules + lifted exclusions,3,84,36,20
+K7 graphic,1,rules + lifted exclusions,4,148,74,64
+K7 graphic,1,rules + lifted exclusions,5,161,15,13
+K7 graphic,1,rules + lifted exclusions,6,198,47,37
+K7 graphic,1,rules + lifted exclusions,7,289,99,91
+K7 graphic,1,rules + lifted exclusions,8,383,93,94
+K7 graphic,1,rules + lifted exclusions,9,421,32,38
+K7 graphic,1,rules + lifted exclusions,10,618,141,197
+K7 graphic,1,rules + lifted exclusions,11,642,14,24
+K7 graphic,1,rules + lifted exclusions,12,648,6,6
+K7 graphic,1,rules + lifted exclusions,13,689,18,41
+K7 graphic,1,rules + lifted exclusions,14,821,71,132
+K7 graphic,1,rules + lifted exclusions,15,867,23,46
+K7 graphic,1,rules + lifted exclusions,16,919,20,52
+K7 graphic,1,rules + lifted exclusions,17,1047,54,128
+K7 graphic,1,rules + lifted exclusions,18,1067,11,20
+K7 graphic,1,rules + lifted exclusions,19,1103,19,36
+K7 graphic,1,rules + lifted exclusions,20,1147,21,44
+K7 graphic,1,rules + lifted exclusions,21,1216,26,69
+K7 graphic,1,rules + lifted exclusions,22,1382,54,166
+K7 graphic,1,rules + lifted exclusions,23,1500,29,118
+K7 graphic,1,rules + lifted exclusions,24,1822,83,322
+K7 graphic,1,rules + lifted exclusions,25,1838,4,16
+K7 graphic,1,rules + lifted exclusions,26,1914,15,76
+K7 graphic,1,rules + lifted exclusions,27,2591,121,677
+K7 graphic,1,rules + lifted exclusions,28,2608,3,17
+K7 graphic,1,rules + lifted exclusions,29,2662,9,54
+K7 graphic,1,rules + lifted exclusions,30,3124,62,462
+K7 graphic,1,rules + lifted exclusions,31,3181,5,57
+K7 graphic,1,rules + lifted exclusions,32,3278,10,97
+K7 graphic,1,rules + lifted exclusions,33,4524,77,1246
+K7 graphic,1,rules + lifted exclusions,34,5693,47,1169
+K7 graphic,1,rules + lifted exclusions,35,7179,33,1486
+K7 graphic,1,rules + lifted exclusions,after last,15000,39,7821
+K7 graphic,1,linear + lifted exclusions,1,60,100,60
+K7 graphic,1,linear + lifted exclusions,2,64,9,4
+K7 graphic,1,linear + lifted exclusions,3,84,36,20
+K7 graphic,1,linear + lifted exclusions,4,148,74,64
+K7 graphic,1,linear + lifted exclusions,5,161,15,13
+K7 graphic,1,linear + lifted exclusions,6,198,47,37
+K7 graphic,1,linear + lifted exclusions,7,289,99,91
+K7 graphic,1,linear + lifted exclusions,8,383,93,94
+K7 graphic,1,linear + lifted exclusions,9,421,32,38
+K7 graphic,1,linear + lifted exclusions,10,618,141,197
+K7 graphic,1,linear + lifted exclusions,11,642,14,24
+K7 graphic,1,linear + lifted exclusions,12,648,6,6
+K7 graphic,1,linear + lifted exclusions,13,821,86,173
+K7 graphic,1,linear + lifted exclusions,14,867,22,46
+K7 graphic,1,linear + lifted exclusions,15,1047,71,180
+K7 graphic,1,linear + lifted exclusions,after last,15000,641,13953
+K7 graphic,1,linear + lifted + region certificates,1,60,58,60
+K7 graphic,1,linear + lifted + region certificates,2,64,8,4
+K7 graphic,1,linear + lifted + region certificates,3,84,22,20
+K7 graphic,1,linear + lifted + region certificates,4,148,50,64
+K7 graphic,1,linear + lifted + region certificates,5,161,12,13
+K7 graphic,1,linear + lifted + region certificates,6,198,32,37
+K7 graphic,1,linear + lifted + region certificates,7,289,69,91
+K7 graphic,1,linear + lifted + region certificates,8,383,70,94
+K7 graphic,1,linear + lifted + region certificates,9,421,28,38
+K7 graphic,1,linear + lifted + region certificates,10,618,108,197
+K7 graphic,1,linear + lifted + region certificates,11,642,14,24
+K7 graphic,1,linear + lifted + region certificates,12,648,7,6
+K7 graphic,1,linear + lifted + region certificates,13,821,72,173
+K7 graphic,1,linear + lifted + region certificates,14,867,19,46
+K7 graphic,1,linear + lifted + region certificates,15,1047,55,180
+K7 graphic,1,linear + lifted + region certificates,after last,15000,0,13953
+"PG(3,2)",0,memo of answers,1,11,22,11
+"PG(3,2)",0,memo of answers,2,54,71,43
+"PG(3,2)",0,memo of answers,3,69,20,15
+"PG(3,2)",0,memo of answers,4,77,10,8
+"PG(3,2)",0,memo of answers,5,81,5,4
+"PG(3,2)",0,memo of answers,6,102,25,21
+"PG(3,2)",0,memo of answers,7,109,8,7
+"PG(3,2)",0,memo of answers,8,117,5,8
+"PG(3,2)",0,memo of answers,9,124,5,7
+"PG(3,2)",0,memo of answers,10,137,14,13
+"PG(3,2)",0,memo of answers,11,149,12,12
+"PG(3,2)",0,memo of answers,12,161,8,12
+"PG(3,2)",0,memo of answers,13,164,1,3
+"PG(3,2)",0,memo of answers,14,168,3,4
+"PG(3,2)",0,memo of answers,15,186,14,18
+"PG(3,2)",0,memo of answers,16,209,21,23
+"PG(3,2)",0,memo of answers,17,227,11,18
+"PG(3,2)",0,memo of answers,18,244,12,17
+"PG(3,2)",0,memo of answers,19,266,20,22
+"PG(3,2)",0,memo of answers,20,301,29,35
+"PG(3,2)",0,memo of answers,21,317,7,16
+"PG(3,2)",0,memo of answers,22,376,28,59
+"PG(3,2)",0,memo of answers,23,378,1,2
+"PG(3,2)",0,memo of answers,24,411,16,33
+"PG(3,2)",0,memo of answers,25,425,7,14
+"PG(3,2)",0,memo of answers,26,481,20,56
+"PG(3,2)",0,memo of answers,27,499,4,18
+"PG(3,2)",0,memo of answers,28,506,2,7
+"PG(3,2)",0,memo of answers,29,530,6,24
+"PG(3,2)",0,memo of answers,30,540,3,10
+"PG(3,2)",0,memo of answers,31,545,0,5
+"PG(3,2)",0,memo of answers,32,552,2,7
+"PG(3,2)",0,memo of answers,33,602,12,50
+"PG(3,2)",0,memo of answers,34,608,3,6
+"PG(3,2)",0,memo of answers,35,615,0,7
+"PG(3,2)",0,memo of answers,36,617,0,2
+"PG(3,2)",0,memo of answers,37,659,13,42
+"PG(3,2)",0,memo of answers,38,748,17,89
+"PG(3,2)",0,memo of answers,39,803,11,55
+"PG(3,2)",0,memo of answers,40,849,11,46
+"PG(3,2)",0,memo of answers,41,874,4,25
+"PG(3,2)",0,memo of answers,42,922,5,48
+"PG(3,2)",0,memo of answers,43,949,1,27
+"PG(3,2)",0,memo of answers,44,1032,10,83
+"PG(3,2)",0,memo of answers,45,1072,3,40
+"PG(3,2)",0,memo of answers,46,1093,3,21
+"PG(3,2)",0,memo of answers,47,1101,1,8
+"PG(3,2)",0,memo of answers,48,1108,3,7
+"PG(3,2)",0,memo of answers,49,1118,1,10
+"PG(3,2)",0,memo of answers,50,1172,7,54
+"PG(3,2)",0,memo of answers,51,1237,6,65
+"PG(3,2)",0,memo of answers,52,1246,0,9
+"PG(3,2)",0,memo of answers,53,1253,0,7
+"PG(3,2)",0,memo of answers,54,1365,10,112
+"PG(3,2)",0,memo of answers,55,1383,4,18
+"PG(3,2)",0,memo of answers,56,1410,1,27
+"PG(3,2)",0,memo of answers,57,1450,2,40
+"PG(3,2)",0,memo of answers,58,1453,2,3
+"PG(3,2)",0,memo of answers,59,1475,2,22
+"PG(3,2)",0,memo of answers,60,1482,1,7
+"PG(3,2)",0,memo of answers,61,1511,1,29
+"PG(3,2)",0,memo of answers,62,1520,2,9
+"PG(3,2)",0,memo of answers,63,1554,0,34
+"PG(3,2)",0,memo of answers,64,1586,3,32
+"PG(3,2)",0,memo of answers,65,1600,1,14
+"PG(3,2)",0,memo of answers,66,1614,1,14
+"PG(3,2)",0,memo of answers,67,1680,1,66
+"PG(3,2)",0,memo of answers,68,1731,2,51
+"PG(3,2)",0,memo of answers,69,1789,0,58
+"PG(3,2)",0,memo of answers,70,1795,1,6
+"PG(3,2)",0,memo of answers,71,1910,3,115
+"PG(3,2)",0,memo of answers,72,1949,1,39
+"PG(3,2)",0,memo of answers,73,1988,0,39
+"PG(3,2)",0,memo of answers,74,2020,0,32
+"PG(3,2)",0,memo of answers,75,2064,2,44
+"PG(3,2)",0,memo of answers,76,2111,0,47
+"PG(3,2)",0,memo of answers,77,2280,1,169
+"PG(3,2)",0,memo of answers,78,2320,1,40
+"PG(3,2)",0,memo of answers,79,2336,0,16
+"PG(3,2)",0,memo of answers,80,2343,0,7
+"PG(3,2)",0,memo of answers,81,2372,0,29
+"PG(3,2)",0,memo of answers,82,2426,1,54
+"PG(3,2)",0,memo of answers,83,2483,0,57
+"PG(3,2)",0,memo of answers,84,2556,1,73
+"PG(3,2)",0,memo of answers,85,2572,0,16
+"PG(3,2)",0,memo of answers,86,2635,1,63
+"PG(3,2)",0,memo of answers,87,2745,1,110
+"PG(3,2)",0,memo of answers,88,2781,1,36
+"PG(3,2)",0,memo of answers,89,2811,0,30
+"PG(3,2)",0,memo of answers,90,2861,1,50
+"PG(3,2)",0,memo of answers,91,2886,0,25
+"PG(3,2)",0,memo of answers,92,3238,3,352
+"PG(3,2)",0,memo of answers,93,3243,0,5
+"PG(3,2)",0,memo of answers,94,3423,0,180
+"PG(3,2)",0,memo of answers,95,3659,2,236
+"PG(3,2)",0,memo of answers,96,3894,0,235
+"PG(3,2)",0,memo of answers,97,4013,0,119
+"PG(3,2)",0,memo of answers,98,4313,0,300
+"PG(3,2)",0,memo of answers,99,4388,0,75
+"PG(3,2)",0,memo of answers,100,4685,0,297
+"PG(3,2)",0,memo of answers,101,4762,0,77
+"PG(3,2)",0,memo of answers,102,5106,0,344
+"PG(3,2)",0,memo of answers,after last,6000,0,894
+"PG(3,2)",0,rules + lifted exclusions,1,11,22,11
+"PG(3,2)",0,rules + lifted exclusions,2,54,71,43
+"PG(3,2)",0,rules + lifted exclusions,3,69,19,15
+"PG(3,2)",0,rules + lifted exclusions,4,77,10,8
+"PG(3,2)",0,rules + lifted exclusions,5,81,5,4
+"PG(3,2)",0,rules + lifted exclusions,6,102,25,21
+"PG(3,2)",0,rules + lifted exclusions,7,109,7,7
+"PG(3,2)",0,rules + lifted exclusions,8,117,5,8
+"PG(3,2)",0,rules + lifted exclusions,9,124,5,7
+"PG(3,2)",0,rules + lifted exclusions,10,149,24,25
+"PG(3,2)",0,rules + lifted exclusions,11,209,43,60
+"PG(3,2)",0,rules + lifted exclusions,12,227,12,18
+"PG(3,2)",0,rules + lifted exclusions,13,244,11,17
+"PG(3,2)",0,rules + lifted exclusions,14,266,20,22
+"PG(3,2)",0,rules + lifted exclusions,15,301,25,35
+"PG(3,2)",0,rules + lifted exclusions,16,317,6,16
+"PG(3,2)",0,rules + lifted exclusions,17,376,25,59
+"PG(3,2)",0,rules + lifted exclusions,18,378,1,2
+"PG(3,2)",0,rules + lifted exclusions,19,411,16,33
+"PG(3,2)",0,rules + lifted exclusions,20,425,6,14
+"PG(3,2)",0,rules + lifted exclusions,21,499,15,74
+"PG(3,2)",0,rules + lifted exclusions,22,506,3,7
+"PG(3,2)",0,rules + lifted exclusions,23,540,8,34
+"PG(3,2)",0,rules + lifted exclusions,24,602,13,62
+"PG(3,2)",0,rules + lifted exclusions,25,803,32,201
+"PG(3,2)",0,rules + lifted exclusions,26,874,8,71
+"PG(3,2)",0,rules + lifted exclusions,27,1032,13,158
+"PG(3,2)",0,rules + lifted exclusions,28,1093,4,61
+"PG(3,2)",0,rules + lifted exclusions,29,1108,4,15
+"PG(3,2)",0,rules + lifted exclusions,30,1365,16,257
+"PG(3,2)",0,rules + lifted exclusions,31,1383,1,18
+"PG(3,2)",0,rules + lifted exclusions,32,1453,3,70
+"PG(3,2)",0,rules + lifted exclusions,33,1475,3,22
+"PG(3,2)",0,rules + lifted exclusions,34,1482,1,7
+"PG(3,2)",0,rules + lifted exclusions,35,1520,2,38
+"PG(3,2)",0,rules + lifted exclusions,after last,6000,6,4480
+"PG(3,2)",0,linear + lifted exclusions,1,11,22,11
+"PG(3,2)",0,linear + lifted exclusions,2,54,71,43
+"PG(3,2)",0,linear + lifted exclusions,3,69,19,15
+"PG(3,2)",0,linear + lifted exclusions,4,77,10,8
+"PG(3,2)",0,linear + lifted exclusions,5,81,5,4
+"PG(3,2)",0,linear + lifted exclusions,6,102,25,21
+"PG(3,2)",0,linear + lifted exclusions,7,109,7,7
+"PG(3,2)",0,linear + lifted exclusions,8,117,5,8
+"PG(3,2)",0,linear + lifted exclusions,9,124,5,7
+"PG(3,2)",0,linear + lifted exclusions,10,149,24,25
+"PG(3,2)",0,linear + lifted exclusions,11,209,40,60
+"PG(3,2)",0,linear + lifted exclusions,after last,6000,187,5791
+"PG(3,2)",0,linear + lifted + region certificates,1,11,16,11
+"PG(3,2)",0,linear + lifted + region certificates,2,54,42,43
+"PG(3,2)",0,linear + lifted + region certificates,3,69,16,15
+"PG(3,2)",0,linear + lifted + region certificates,4,77,8,8
+"PG(3,2)",0,linear + lifted + region certificates,5,81,6,4
+"PG(3,2)",0,linear + lifted + region certificates,6,102,15,21
+"PG(3,2)",0,linear + lifted + region certificates,7,109,10,7
+"PG(3,2)",0,linear + lifted + region certificates,8,117,5,8
+"PG(3,2)",0,linear + lifted + region certificates,9,124,6,7
+"PG(3,2)",0,linear + lifted + region certificates,10,149,19,25
+"PG(3,2)",0,linear + lifted + region certificates,11,209,19,60
+"PG(3,2)",0,linear + lifted + region certificates,after last,6000,0,5791
+"PG(3,2)",1,memo of answers,1,10,18,10
+"PG(3,2)",1,memo of answers,2,21,21,11
+"PG(3,2)",1,memo of answers,3,25,8,4
+"PG(3,2)",1,memo of answers,4,53,41,28
+"PG(3,2)",1,memo of answers,5,64,10,11
+"PG(3,2)",1,memo of answers,6,73,13,9
+"PG(3,2)",1,memo of answers,7,89,21,16
+"PG(3,2)",1,memo of answers,8,92,3,3
+"PG(3,2)",1,memo of answers,9,96,7,4
+"PG(3,2)",1,memo of answers,10,100,6,4
+"PG(3,2)",1,memo of answers,11,106,7,6
+"PG(3,2)",1,memo of answers,12,114,7,8
+"PG(3,2)",1,memo of answers,13,131,19,17
+"PG(3,2)",1,memo of answers,14,151,10,20
+"PG(3,2)",1,memo of answers,15,182,18,31
+"PG(3,2)",1,memo of answers,16,187,2,5
+"PG(3,2)",1,memo of answers,17,198,7,11
+"PG(3,2)",1,memo of answers,18,213,9,15
+"PG(3,2)",1,memo of answers,19,243,22,30
+"PG(3,2)",1,memo of answers,20,282,25,39
+"PG(3,2)",1,memo of answers,21,308,11,26
+"PG(3,2)",1,memo of answers,22,326,10,18
+"PG(3,2)",1,memo of answers,23,335,7,9
+"PG(3,2)",1,memo of answers,24,338,3,3
+"PG(3,2)",1,memo of answers,25,346,5,8
+"PG(3,2)",1,memo of answers,26,354,4,8
+"PG(3,2)",1,memo of answers,27,369,9,15
+"PG(3,2)",1,memo of answers,28,395,11,26
+"PG(3,2)",1,memo of answers,29,409,6,14
+"PG(3,2)",1,memo of answers,30,429,9,20
+"PG(3,2)",1,memo of answers,31,436,5,7
+"PG(3,2)",1,memo of answers,32,441,1,5
+"PG(3,2)",1,memo of answers,33,446,2,5
+"PG(3,2)",1,memo of answers,34,466,9,20
+"PG(3,2)",1,memo of answers,35,480,6,14
+"PG(3,2)",1,memo of answers,36,493,2,13
+"PG(3,2)",1,memo of answers,37,498,3,5
+"PG(3,2)",1,memo of answers,38,503,4,5
+"PG(3,2)",1,memo of answers,39,514,3,11
+"PG(3,2)",1,memo of answers,40,518,0,4
+"PG(3,2)",1,memo of answers,41,529,5,11
+"PG(3,2)",1,memo of answers,42,540,6,11
+"PG(3,2)",1,memo of answers,43,554,7,14
+"PG(3,2)",1,memo of answers,44,580,8,26
+"PG(3,2)",1,memo of answers,45,584,0,4
+"PG(3,2)",1,memo of answers,46,601,5,17
+"PG(3,2)",1,memo of answers,47,605,1,4
+"PG(3,2)",1,memo of answers,48,616,3,11
+"PG(3,2)",1,memo of answers,49,626,4,10
+"PG(3,2)",1,memo of answers,50,651,4,25
+"PG(3,2)",1,memo of answers,51,705,16,54
+"PG(3,2)",1,memo of answers,52,753,15,48
+"PG(3,2)",1,memo of answers,53,756,3,3
+"PG(3,2)",1,memo of answers,54,797,6,41
+"PG(3,2)",1,memo of answers,55,801,2,4
+"PG(3,2)",1,memo of answers,56,886,22,85
+"PG(3,2)",1,memo of answers,57,908,2,22
+"PG(3,2)",1,memo of answers,58,932,3,24
+"PG(3,2)",1,memo of answers,59,1004,7,72
+"PG(3,2)",1,memo of answers,60,1012,0,8
+"PG(3,2)",1,memo of answers,61,1081,13,69
+"PG(3,2)",1,memo of answers,62,1101,1,20
+"PG(3,2)",1,memo of answers,63,1123,1,22
+"PG(3,2)",1,memo of answers,64,1179,4,56
+"PG(3,2)",1,memo of answers,65,1200,3,21
+"PG(3,2)",1,memo of answers,66,1241,3,41
+"PG(3,2)",1,memo of answers,67,1292,9,51
+"PG(3,2)",1,memo of answers,68,1296,0,4
+"PG(3,2)",1,memo of answers,69,1326,1,30
+"PG(3,2)",1,memo of answers,70,1370,2,44
+"PG(3,2)",1,memo of answers,71,1383,0,13
+"PG(3,2)",1,memo of answers,72,1483,3,100
+"PG(3,2)",1,memo of answers,73,1516,1,33
+"PG(3,2)",1,memo of answers,74,1623,8,107
+"PG(3,2)",1,memo of answers,75,1784,6,161
+"PG(3,2)",1,memo of answers,76,1843,2,59
+"PG(3,2)",1,memo of answers,77,1880,2,37
+"PG(3,2)",1,memo of answers,78,1901,0,21
+"PG(3,2)",1,memo of answers,79,1927,0,26
+"PG(3,2)",1,memo of answers,80,1932,1,5
+"PG(3,2)",1,memo of answers,81,1983,2,51
+"PG(3,2)",1,memo of answers,82,2029,0,46
+"PG(3,2)",1,memo of answers,83,2044,0,15
+"PG(3,2)",1,memo of answers,84,2117,2,73
+"PG(3,2)",1,memo of answers,85,2142,0,25
+"PG(3,2)",1,memo of answers,86,2256,1,114
+"PG(3,2)",1,memo of answers,87,2377,3,121
+"PG(3,2)",1,memo of answers,88,2433,0,56
+"PG(3,2)",1,memo of answers,89,2493,0,60
+"PG(3,2)",1,memo of answers,90,2512,0,19
+"PG(3,2)",1,memo of answers,91,2633,2,121
+"PG(3,2)",1,memo of answers,92,2642,0,9
+"PG(3,2)",1,memo of answers,93,2889,1,247
+"PG(3,2)",1,memo of answers,94,3019,0,130
+"PG(3,2)",1,memo of answers,95,3189,1,170
+"PG(3,2)",1,memo of answers,96,3255,0,66
+"PG(3,2)",1,memo of answers,97,3350,0,95
+"PG(3,2)",1,memo of answers,98,3792,1,442
+"PG(3,2)",1,memo of answers,99,3884,0,92
+"PG(3,2)",1,memo of answers,100,4227,0,343
+"PG(3,2)",1,memo of answers,101,5154,0,927
+"PG(3,2)",1,memo of answers,102,5538,0,384
+"PG(3,2)",1,memo of answers,after last,6000,0,462
+"PG(3,2)",1,rules + lifted exclusions,1,10,18,10
+"PG(3,2)",1,rules + lifted exclusions,2,21,21,11
+"PG(3,2)",1,rules + lifted exclusions,3,25,8,4
+"PG(3,2)",1,rules + lifted exclusions,4,53,41,28
+"PG(3,2)",1,rules + lifted exclusions,5,73,21,20
+"PG(3,2)",1,rules + lifted exclusions,6,89,21,16
+"PG(3,2)",1,rules + lifted exclusions,7,92,3,3
+"PG(3,2)",1,rules + lifted exclusions,8,96,7,4
+"PG(3,2)",1,rules + lifted exclusions,9,106,12,10
+"PG(3,2)",1,rules + lifted exclusions,10,114,8,8
+"PG(3,2)",1,rules + lifted exclusions,11,131,19,17
+"PG(3,2)",1,rules + lifted exclusions,12,198,33,67
+"PG(3,2)",1,rules + lifted exclusions,13,213,10,15
+"PG(3,2)",1,rules + lifted exclusions,14,243,22,30
+"PG(3,2)",1,rules + lifted exclusions,15,282,24,39
+"PG(3,2)",1,rules + lifted exclusions,16,308,12,26
+"PG(3,2)",1,rules + lifted exclusions,17,326,10,18
+"PG(3,2)",1,rules + lifted exclusions,18,338,10,12
+"PG(3,2)",1,rules + lifted exclusions,19,346,4,8
+"PG(3,2)",1,rules + lifted exclusions,20,354,4,8
+"PG(3,2)",1,rules + lifted exclusions,21,369,8,15
+"PG(3,2)",1,rules + lifted exclusions,22,409,16,40
+"PG(3,2)",1,rules + lifted exclusions,23,480,27,71
+"PG(3,2)",1,rules + lifted exclusions,24,498,5,18
+"PG(3,2)",1,rules + lifted exclusions,25,503,3,5
+"PG(3,2)",1,rules + lifted exclusions,26,514,2,11
+"PG(3,2)",1,rules + lifted exclusions,27,529,4,15
+"PG(3,2)",1,rules + lifted exclusions,28,540,3,11
+"PG(3,2)",1,rules + lifted exclusions,29,601,14,61
+"PG(3,2)",1,rules + lifted exclusions,30,651,7,50
+"PG(3,2)",1,rules + lifted exclusions,31,753,20,102
+"PG(3,2)",1,rules + lifted exclusions,32,756,3,3
+"PG(3,2)",1,rules + lifted exclusions,33,801,8,45
+"PG(3,2)",1,rules + lifted exclusions,34,886,11,85
+"PG(3,2)",1,rules + lifted exclusions,35,1241,22,355
+"PG(3,2)",1,rules + lifted exclusions,after last,6000,16,4759
+"PG(3,2)",1,linear + lifted exclusions,1,10,18,10
+"PG(3,2)",1,linear + lifted exclusions,2,21,21,11
+"PG(3,2)",1,linear + lifted exclusions,3,25,8,4
+"PG(3,2)",1,linear + lifted exclusions,4,53,41,28
+"PG(3,2)",1,linear + lifted exclusions,5,73,21,20
+"PG(3,2)",1,linear + lifted exclusions,6,89,21,16
+"PG(3,2)",1,linear + lifted exclusions,7,92,3,3
+"PG(3,2)",1,linear + lifted exclusions,8,96,7,4
+"PG(3,2)",1,linear + lifted exclusions,9,106,11,10
+"PG(3,2)",1,linear + lifted exclusions,10,114,8,8
+"PG(3,2)",1,linear + lifted exclusions,11,213,53,99
+"PG(3,2)",1,linear + lifted exclusions,after last,6000,220,5787
+"PG(3,2)",1,linear + lifted + region certificates,1,10,14,10
+"PG(3,2)",1,linear + lifted + region certificates,2,21,14,11
+"PG(3,2)",1,linear + lifted + region certificates,3,25,8,4
+"PG(3,2)",1,linear + lifted + region certificates,4,53,25,28
+"PG(3,2)",1,linear + lifted + region certificates,5,73,11,20
+"PG(3,2)",1,linear + lifted + region certificates,6,89,14,16
+"PG(3,2)",1,linear + lifted + region certificates,7,92,4,3
+"PG(3,2)",1,linear + lifted + region certificates,8,96,6,4
+"PG(3,2)",1,linear + lifted + region certificates,9,106,10,10
+"PG(3,2)",1,linear + lifted + region certificates,10,114,8,8
+"PG(3,2)",1,linear + lifted + region certificates,11,213,17,99
+"PG(3,2)",1,linear + lifted + region certificates,after last,6000,0,5787

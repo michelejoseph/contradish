@@ -1,0 +1,7 @@
+(a) U(4,6)+p rank-4 layer, cost=meet: raw cost is NOT triangle-closed (20 ordered pairs shortened)
+(a) U(4,6)+p ranks (3, 4) cost=meet: chain pairs where relaxed cost < exact cost: 180; over 3000 random fixed-start instances: nested optimum differs 39, gap (exact model) 131, gap (relaxed model) 92, gap only visible in exact model 39
+(a) U(4,6)+p ranks (2, 4) cost=meet: chain pairs where relaxed cost < exact cost: 180; over 3000 random fixed-start instances: nested optimum differs 6, gap (exact model) 37, gap (relaxed model) 31, gap only visible in exact model 6
+(a) U(4,6)+p ranks (2, 3, 4) cost=meet: chain pairs where relaxed cost < exact cost: 1620; over 3000 random fixed-start instances: nested optimum differs 23, gap (exact model) 105, gap (relaxed model) 82, gap only visible in exact model 23
+(b) hill-climb for a gap, NFPlane9+coloop ranks (2, 3): 732 exact evaluations, largest gap found 0.0 (69s)
+(b) hill-climb for a gap, F7+PG(2,3) ranks (2, 3): 732 exact evaluations, largest gap found 0.0 (27s)
+(b) hill-climb for a gap, PG(2,2)+PG(1,3) ranks (2, 3, 4): 732 exact evaluations, largest gap found 0.0 (4s)

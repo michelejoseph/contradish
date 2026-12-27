@@ -1,0 +1,20 @@
+{
+ "diameter_lemma": {
+  "graphs_checked": 32768,
+  "connected_with_every_edge_in_triangle": 5133,
+  "max_diameter": 3
+ },
+ "bracket_at_1_32": "0.02982320776521993337",
+ "bracket_root": 0.03150018425490679,
+ "strategies_N8": 136080,
+ "vertex_support_bound_N8": 113,
+ "hadamard_bound": {
+  "6": 55,
+  "7": 216
+ },
+ "triples": {
+  "6": 350,
+  "7": 1701
+ },
+ "caseA_random_violations": 0
+}

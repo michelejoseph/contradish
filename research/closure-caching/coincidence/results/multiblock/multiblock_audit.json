@@ -1,0 +1,266 @@
+{
+ "1": {
+  "n_subspaces": 2825,
+  "f_d": [
+   0,
+   1,
+   3,
+   6,
+   10,
+   16,
+   28
+  ],
+  "all_2flats_feasible": true,
+  "any_3flat_feasible": false
+ },
+ "2": {
+  "2": {
+   "H_K_given_M": 3.0,
+   "recovers_all_labels": true,
+   "marginal_label_posterior_uniform": true,
+   "marginal_leakage": 0.0,
+   "conditional_observer_leakage": 0.75,
+   "conditional_frontier_at_this_h": 0.375,
+   "time_sharing": [
+    {
+     "h": 3,
+     "marginal_leakage": 0.0
+    },
+    {
+     "h": 2.25,
+     "marginal_leakage": 0.1875
+    },
+    {
+     "h": 1.5,
+     "marginal_leakage": 0.375
+    },
+    {
+     "h": 0.75,
+     "marginal_leakage": 0.5625
+    },
+    {
+     "h": 0,
+     "marginal_leakage": 0.75
+    }
+   ]
+  },
+  "3": {
+   "H_K_given_M": 3.0,
+   "recovers_all_labels": true,
+   "marginal_label_posterior_uniform": true,
+   "marginal_leakage": 0.0,
+   "conditional_observer_leakage": 0.75,
+   "conditional_frontier_at_this_h": 0.5,
+   "time_sharing": [
+    {
+     "h": 3,
+     "marginal_leakage": 0.0
+    },
+    {
+     "h": 2.25,
+     "marginal_leakage": 0.1875
+    },
+    {
+     "h": 1.5,
+     "marginal_leakage": 0.375
+    },
+    {
+     "h": 0.75,
+     "marginal_leakage": 0.5625
+    },
+    {
+     "h": 0,
+     "marginal_leakage": 0.75
+    }
+   ]
+  }
+ },
+ "3": {
+  "0": {
+   "target": "25/28",
+   "target_float": 0.8928571428571429,
+   "by_m": {
+    "2": {
+     "public_queries": 8,
+     "private_queries": 0,
+     "total": 8,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.8928571428571429,
+      0.8928571428571429
+     ]
+    },
+    "3": {
+     "public_queries": 12,
+     "private_queries": 0,
+     "total": 12,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.8928571428571429,
+      0.8928571428571429,
+      0.8928571428571429
+     ]
+    }
+   }
+  },
+  "1": {
+   "target": "22/28",
+   "target_float": 0.7857142857142857,
+   "by_m": {
+    "2": {
+     "public_queries": 7,
+     "private_queries": 1,
+     "total": 8,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.7857142857142857,
+      0.7857142857142857
+     ]
+    },
+    "3": {
+     "public_queries": 11,
+     "private_queries": 1,
+     "total": 12,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.7857142857142857,
+      0.7857142857142857,
+      0.7857142857142857
+     ]
+    }
+   }
+  },
+  "2": {
+   "target": "18/28",
+   "target_float": 0.6428571428571428,
+   "by_m": {
+    "2": {
+     "public_queries": 6,
+     "private_queries": 2,
+     "total": 8,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.6428571428571428,
+      0.6428571428571428
+     ]
+    },
+    "3": {
+     "public_queries": 10,
+     "private_queries": 2,
+     "total": 12,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.6428571428571428,
+      0.6428571428571428,
+      0.6428571428571428
+     ]
+    }
+   }
+  },
+  "3": {
+   "target": "12/28",
+   "target_float": 0.4285714285714286,
+   "by_m": {
+    "2": {
+     "public_queries": 5,
+     "private_queries": 3,
+     "total": 8,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.4285714285714286,
+      0.4285714285714286
+     ]
+    },
+    "3": {
+     "public_queries": 9,
+     "private_queries": 3,
+     "total": 12,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.4285714285714286,
+      0.4285714285714286,
+      0.4285714285714286
+     ]
+    }
+   }
+  },
+  "4": {
+   "target": "0/28",
+   "target_float": 0.0,
+   "by_m": {
+    "2": {
+     "public_queries": 4,
+     "private_queries": 4,
+     "total": 8,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.0,
+      0.0
+     ]
+    },
+    "3": {
+     "public_queries": 8,
+     "private_queries": 4,
+     "total": 12,
+     "recovery_ok": true,
+     "marginal_leakage_per_block": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "4": {
+  "increments": [
+   3,
+   4,
+   6,
+   12
+  ],
+  "closed_form_matches_dp": true,
+  "mismatches": [],
+  "average_budget_chord_identity": true
+ },
+ "5": {
+  "F8": {
+   "length": 9,
+   "pairs": 36,
+   "all_pairs_information_sets": true
+  },
+  "F16": {
+   "length": 17,
+   "pairs": 136,
+   "all_pairs_information_sets": true,
+   "kernel_sizes": [
+    16
+   ],
+   "pairwise_trivial": true,
+   "nonzero_vectors_covered": 255
+  }
+ },
+ "6": {
+  "row_col_sums_8": true,
+  "cross_inner_products_1": true,
+  "centered_ranks": [
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7
+  ],
+  "pairwise_orthogonal": true,
+  "rank_of_all_centered_rows": 63,
+  "frobenius_sq": [
+   512.0
+  ],
+  "operator_norm_sq": [
+   64.00000000000003
+  ]
+ }
+}

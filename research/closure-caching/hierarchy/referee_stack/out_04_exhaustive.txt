@@ -1,0 +1,41 @@
+# stdout of exp4_exhaustive.py (run run_93zvvsnbnf9ednade4h3z21vx4), copied verbatim. The run was cancelled during
+# PG(2,2)+PG(1,3) ranks (2,3) fixed start length 4 (too slow: 154 chain states); the PG(2,2)+PG(1,3) cases were
+# rerun with smaller bounds by exp4b_exhaustive_reduced.py (out_04b_exhaustive_reduced.txt).
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 1, 24 initial chains x 6 sequences = 144 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 2, 24 initial chains x 36 sequences = 864 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 3, 24 initial chains x 216 sequences = 5184 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 4, 24 initial chains x 1296 sequences = 31104 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 5, 24 initial chains x 7776 sequences = 186624 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FIXED start: length 6, 24 initial chains x 46656 sequences = 1119744 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 2, 6 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 3, 36 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 4, 216 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 5, 1296 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 6, 7776 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 7, 46656 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (2, 3) FREE start: length 8, 279936 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FIXED start: length 1, 54 initial chains x 6 sequences = 324 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FIXED start: length 2, 54 initial chains x 36 sequences = 1944 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FIXED start: length 3, 54 initial chains x 216 sequences = 11664 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FIXED start: length 4, 54 initial chains x 1296 sequences = 69984 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FIXED start: length 5, 54 initial chains x 7776 sequences = 419904 instances, nonzero gap 0, min gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 2, 6 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 3, 36 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 4, 216 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 5, 1296 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 6, 7776 sequences, nonzero gap 0
+U(2,3)+U(2,3) ranks (1, 2, 3) FREE start: length 7, 46656 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FIXED start: length 1, 35 initial chains x 8 sequences = 280 instances, nonzero gap 0, min gap 0
+PG(2,2)+coloop ranks (2, 3) FIXED start: length 2, 35 initial chains x 64 sequences = 2240 instances, nonzero gap 0, min gap 0
+PG(2,2)+coloop ranks (2, 3) FIXED start: length 3, 35 initial chains x 512 sequences = 17920 instances, nonzero gap 0, min gap 0
+PG(2,2)+coloop ranks (2, 3) FIXED start: length 4, 35 initial chains x 4096 sequences = 143360 instances, nonzero gap 0, min gap 0
+PG(2,2)+coloop ranks (2, 3) FIXED start: length 5, 35 initial chains x 32768 sequences = 1146880 instances, nonzero gap 0, min gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 2, 16 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 3, 128 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 4, 1024 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 5, 8192 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 6, 65536 sequences, nonzero gap 0
+PG(2,2)+coloop ranks (2, 3) FREE start: length 7, 524288 sequences, nonzero gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FIXED start: length 1, 154 initial chains x 11 sequences = 1694 instances, nonzero gap 0, min gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FIXED start: length 2, 154 initial chains x 121 sequences = 18634 instances, nonzero gap 0, min gap 0
+PG(2,2)+PG(1,3) ranks (2, 3) FIXED start: length 3, 154 initial chains x 1331 sequences = 204974 instances, nonzero gap 0, min gap 0

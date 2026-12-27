@@ -1,0 +1,13 @@
+design,survival_s,expected_retained_fraction_of_D_queries
+basis of D + 4 vectors outside D (max total reach),1/2,0.421875
+"all 7 points of D (simplex, robustness 4)",1/2,0.8427734375
+basis of D twice + 1 (robustness 2),1/2,0.7939453125
+basis of D + 4 vectors outside D (max total reach),7/10,0.614125
+"all 7 points of D (simplex, robustness 4)",7/10,0.9749031625
+basis of D twice + 1 (robustness 2),7/10,0.9531728875
+basis of D + 4 vectors outside D (max total reach),9/10,0.857375
+"all 7 points of D (simplex, robustness 4)",9/10,0.9996549875
+basis of D twice + 1 (robustness 2),9/10,0.9983731625
+basis of D + 4 vectors outside D (max total reach),99/100,0.985074875
+"all 7 points of D (simplex, robustness 4)",99/100,0.9999999650052237
+basis of D twice + 1 (robustness 2),99/100,0.9999984852257412

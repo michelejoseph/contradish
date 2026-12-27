@@ -1,0 +1,742 @@
+{
+ "n": 7,
+ "entropy_prune": true,
+ "stats": {
+  "phase1": [
+   {
+    "states": 1,
+    "cone_tests": 1351,
+    "start_spaces": 0,
+    "entropy_pruned": 102,
+    "seconds": 8.4
+   },
+   {
+    "states": 228,
+    "cone_tests": 26217,
+    "start_spaces": 66,
+    "entropy_pruned": 979,
+    "seconds": 101.3
+   },
+   {
+    "states": 522,
+    "cone_tests": 2863,
+    "start_spaces": 72,
+    "entropy_pruned": 1031,
+    "seconds": 110.9
+   },
+   {
+    "states": 3,
+    "cone_tests": 0,
+    "start_spaces": 72,
+    "entropy_pruned": 1031,
+    "seconds": 110.9
+   }
+  ],
+  "phase2": [
+   {
+    "parents": 72,
+    "tested": 12581,
+    "spaces": 144,
+    "entropy_pruned": 138,
+    "seconds": 146.8
+   },
+   {
+    "parents": 45,
+    "tested": 324,
+    "spaces": 146,
+    "entropy_pruned": 138,
+    "seconds": 148.3
+   }
+  ],
+  "start_spaces": 72,
+  "start_by_dim": {
+   "4": 9,
+   "3": 57,
+   "2": 6
+  },
+  "spaces": 146,
+  "by_dim": {
+   "1": 29,
+   "2": 51,
+   "3": 57,
+   "4": 9
+  }
+ },
+ "n_spaces": 146,
+ "spaces_by_dim": {
+  "4": 9,
+  "3": 57,
+  "2": 51,
+  "1": 29
+ },
+ "n_rays": 29,
+ "rays_below_log2_6": [
+  {
+   "law": [
+    4,
+    4,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "M": 16,
+   "H": 2.57781953,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    2,
+    2,
+    1,
+    1
+   ],
+   "M": 20,
+   "H": 2.56096405,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    6,
+    5,
+    5,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 24,
+   "H": 2.57501121,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    6,
+    6,
+    4,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 24,
+   "H": 2.56290729,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  }
+ ],
+ "feasible_rays": [],
+ "all_rays": [
+  {
+   "law": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "M": 14,
+   "H": 2.69951385,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "M": 18,
+   "H": 2.77995,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "M": 16,
+   "H": 2.65563906,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    4,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1
+   ],
+   "M": 18,
+   "H": 2.71077708,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 18,
+   "H": 2.66883889,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    4,
+    4,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "M": 16,
+   "H": 2.57781953,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    4,
+    4,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   "M": 18,
+   "H": 2.64160417,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1
+   ],
+   "M": 20,
+   "H": 2.66595732,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    5,
+    4,
+    4,
+    3,
+    2,
+    1,
+    1
+   ],
+   "M": 20,
+   "H": 2.6037017,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    5,
+    4,
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   "M": 22,
+   "H": 2.68127637,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    5,
+    3,
+    3,
+    2,
+    1,
+    1
+   ],
+   "M": 20,
+   "H": 2.5854753,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    2,
+    2,
+    1,
+    1
+   ],
+   "M": 20,
+   "H": 2.56096405,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    3,
+    2,
+    2,
+    1
+   ],
+   "M": 22,
+   "H": 2.64242396,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 22,
+   "H": 2.60811089,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    4,
+    2,
+    1,
+    1
+   ],
+   "M": 22,
+   "H": 2.58582794,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    4,
+    3,
+    2,
+    1
+   ],
+   "M": 24,
+   "H": 2.66937215,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    5,
+    5,
+    4,
+    4,
+    3,
+    3,
+    2
+   ],
+   "M": 26,
+   "H": 2.74932218,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    6,
+    5,
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   "M": 24,
+   "H": 2.64207956,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    6,
+    5,
+    5,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 24,
+   "H": 2.57501121,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    6,
+    5,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "M": 26,
+   "H": 2.64336497,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    6,
+    6,
+    4,
+    3,
+    3,
+    1,
+    1
+   ],
+   "M": 24,
+   "H": 2.56290729,
+   "below_log2_6": true,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    7,
+    5,
+    5,
+    4,
+    4,
+    3,
+    2
+   ],
+   "M": 30,
+   "H": 2.71936883,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   "M": 28,
+   "H": 2.61000537,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "gcd of sum b over the solution lattice is 6",
+   "G": 6,
+   "int_feasible": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   }
+  },
+  {
+   "law": [
+    7,
+    6,
+    5,
+    4,
+    4,
+    3,
+    1
+   ],
+   "M": 30,
+   "H": 2.65603101,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    7,
+    6,
+    5,
+    5,
+    4,
+    2,
+    1
+   ],
+   "M": 30,
+   "H": 2.62753925,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    7,
+    6,
+    6,
+    5,
+    3,
+    2,
+    1
+   ],
+   "M": 30,
+   "H": 2.60570518,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    1
+   ],
+   "M": 34,
+   "H": 2.63082203,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "cone is {0} (no rational solution)",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    8,
+    7,
+    6,
+    6,
+    5,
+    3,
+    1
+   ],
+   "M": 36,
+   "H": 2.64115938,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  },
+  {
+   "law": [
+    11,
+    10,
+    9,
+    6,
+    5,
+    4,
+    3
+   ],
+   "M": 48,
+   "H": 2.67503215,
+   "below_log2_6": false,
+   "infeasible_all_powers_of_two": true,
+   "why": "no pattern or vertex type",
+   "G": null,
+   "int_feasible": null
+  }
+ ]
+}

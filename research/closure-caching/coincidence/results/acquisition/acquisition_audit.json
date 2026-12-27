@@ -1,0 +1,50 @@
+{
+ "depth4_possible": false,
+ "depth5_possible": true,
+ "public_first_frontier": {
+  "0": {
+   "sum_z_z1_over_tiles": 64,
+   "leakage": "0.857143",
+   "leakage_fraction": "384/448"
+  },
+  "1": {
+   "sum_z_z1_over_tiles": 64,
+   "leakage": "0.857143",
+   "leakage_fraction": "384/448"
+  },
+  "2": {
+   "sum_z_z1_over_tiles": 192,
+   "leakage": "0.571429",
+   "leakage_fraction": "256/448"
+  },
+  "3": {
+   "sum_z_z1_over_tiles": 192,
+   "leakage": "0.571429",
+   "leakage_fraction": "256/448"
+  },
+  "4": {
+   "sum_z_z1_over_tiles": 256,
+   "leakage": "0.428571",
+   "leakage_fraction": "192/448"
+  },
+  "5": {
+   "sum_z_z1_over_tiles": 448,
+   "leakage": "0.000000",
+   "leakage_fraction": "0/448"
+  }
+ },
+ "affine_subspaces_F2_6": 26387,
+ "F2_3_example_min_split_fibers": 2,
+ "F2_3_example_min_info_bits": 0.5,
+ "feasibility_greedy_vs_brute": {
+  "trials": 3000,
+  "agree": 3000,
+  "disagree": 0,
+  "feasible": 561
+ },
+ "k4_private_first_designs": 0,
+ "k4_hidden_randomness_best_leakage_found": 9,
+ "k4_hidden_randomness_best_design": null,
+ "k4_deterministic_frontier": 0.42857142857142855,
+ "k4_randomized_lower_bound": 0.2857142857142857
+}

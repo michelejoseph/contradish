@@ -1,0 +1,12 @@
+matroid_or_case,cost,what,result
+"U(3,5)+pt counterexample",meet,max gap over fixed initial chains,1.0
+"U(3,5)+pt counterexample",join,max gap over fixed initial chains,0.0
+"U(3,4)+pt",cost definitions differ on,12 of 149 pairs,
+"U(3,5)+pt",cost definitions differ on,60 of 346 pairs,
+M(K4)+pt,cost definitions differ on,12 of 233 pairs,
+"U(3,4)+pt",meet,"exhaustive up to length 5, all 24 initial chains",None
+"U(3,4)+pt",join,"exhaustive up to length 5, all 24 initial chains",None
+"U(3,5)+pt",meet,"exhaustive up to length 4, all 40 initial chains","([0, 1, 2, 5], [40, 56])"
+"U(3,5)+pt",join,"exhaustive up to length 5, all 40 initial chains",None
+M(K4)+pt,meet,"exhaustive up to length 5, all 32 initial chains",None
+M(K4)+pt,join,"exhaustive up to length 5, all 32 initial chains",None

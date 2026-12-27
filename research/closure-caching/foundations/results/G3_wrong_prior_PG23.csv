@@ -1,0 +1,301 @@
+instance,m,seed,policy,t,acq,calls,successes,failures,region_tests,cert_composed,cert_direct,cert_excl_plain,cert_excl_lifted,cert_complete,errors,refuted_at,dimR,circuits,exclusions,ops,bits,omniscient_acq,decision_mismatches
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),400,287,239,26,154,0,0,34,25,108,0,0,,0,26,154,34846,7327,287,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),800,561,249,30,167,0,0,84,90,304,0,0,,0,30,167,72499,7796,561,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),1200,832,255,36,167,0,0,145,143,522,0,0,,0,36,167,121778,7976,832,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),1600,1114,257,38,167,0,0,196,202,745,0,0,,0,38,167,160983,8036,1114,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),2000,1391,257,38,167,0,0,252,245,979,0,0,,0,38,167,190720,8036,1391,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),2400,1677,257,38,167,0,0,302,293,1217,0,0,,0,38,167,220525,8036,1677,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),2800,1964,257,38,167,0,0,360,336,1461,0,0,,0,38,167,250924,8036,1964,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),3200,2243,257,38,167,0,0,418,386,1690,0,0,,0,38,167,280326,8036,2243,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),3600,2517,257,38,167,0,0,474,442,1908,0,0,,0,38,167,309101,8036,2517,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),4000,2802,257,38,167,0,0,530,500,2135,0,0,,0,38,167,339323,8036,2802,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),4400,3088,257,38,167,0,0,585,541,2380,0,0,,0,38,167,369528,8036,3088,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),4800,3356,257,38,167,0,0,650,580,2609,0,0,,0,38,167,398737,8036,3356,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),5200,3635,259,39,167,0,0,706,630,2838,0,0,,0,39,167,434721,8083,3635,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),5600,3928,259,39,167,0,0,757,675,3086,0,0,,0,39,167,466234,8083,3928,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),6000,4207,259,39,167,0,0,821,723,3317,0,0,,0,39,167,497887,8083,4207,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),6400,4485,259,39,167,0,0,881,775,3543,0,0,,0,39,167,527820,8083,4485,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),6800,4764,259,39,167,0,0,941,811,3786,0,0,,0,39,167,558743,8083,4764,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),7200,5041,259,39,167,0,0,1004,844,4030,0,0,,0,39,167,589407,8083,5041,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),7600,5319,259,39,167,0,0,1063,888,4264,0,0,,0,39,167,619933,8083,5319,0
+"PG(2,3) truth",2,0,rules + lifted exclusions (sound for all),8000,5593,259,39,167,0,0,1127,945,4481,0,0,,0,39,167,650728,8083,5593,0
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",400,84,120,11,54,0,220,33,10,20,0,214,,11,11,54,5646,3352,287,225
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",800,84,120,11,54,0,518,67,10,20,0,488,,11,11,54,13282,3352,561,499
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",1200,84,120,11,54,0,820,97,10,20,0,759,,11,11,54,20918,3352,832,770
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",1600,84,120,11,54,0,1125,133,10,20,0,1041,,11,11,54,28761,3352,1114,1052
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",2000,84,120,11,54,0,1416,173,10,20,0,1318,,11,11,54,36374,3352,1391,1329
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",2400,84,120,11,54,0,1713,203,10,20,0,1604,,11,11,54,43895,3352,1677,1615
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",2800,84,120,11,54,0,2011,231,10,20,0,1891,,11,11,54,51393,3352,1964,1902
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",3200,84,120,11,54,0,2320,262,10,20,0,2170,,11,11,54,59213,3352,2243,2181
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",3600,84,120,11,54,0,2623,293,10,20,0,2444,,11,11,54,66895,3352,2517,2455
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",4000,84,120,11,54,0,2951,313,10,20,0,2729,,11,11,54,74899,3352,2802,2740
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",4400,84,120,11,54,0,3269,341,10,20,0,3015,,11,11,54,82857,3352,3088,3026
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",4800,84,120,11,54,0,3572,374,10,20,0,3283,,11,11,54,90585,3352,3356,3294
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",5200,84,120,11,54,0,3888,397,10,20,0,3562,,11,11,54,98382,3352,3635,3573
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",5600,84,120,11,54,0,4197,425,10,20,0,3855,,11,11,54,106133,3352,3928,3866
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",6000,84,120,11,54,0,4501,453,10,20,0,4134,,11,11,54,113769,3352,4207,4145
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",6400,84,120,11,54,0,4805,492,10,20,0,4412,,11,11,54,121658,3352,4485,4423
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",6800,84,120,11,54,0,5109,517,10,20,0,4691,,11,11,54,129225,3352,4764,4702
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",7200,84,120,11,54,0,5410,554,10,20,0,4968,,11,11,54,136999,3352,5041,4979
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",7600,84,120,11,54,0,5719,593,10,20,0,5246,,11,11,54,145003,3352,5319,5257
+"PG(2,3) truth",2,0,"linear + lifted, wrong binary prior",8000,84,120,11,54,0,6013,622,10,20,0,5520,,11,11,54,152432,3352,5593,5531
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",400,284,110,9,0,74,41,17,0,0,284,45,,9,9,0,12969,2104,287,87
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",800,542,113,9,0,77,99,35,0,0,542,102,,9,9,0,25967,2155,561,185
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",1200,818,113,9,0,77,148,48,0,0,818,140,,9,9,0,40292,2155,832,266
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",1600,1084,113,9,0,77,209,63,0,0,1084,198,,9,9,0,53839,2155,1114,366
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",2000,1341,113,9,0,77,269,77,0,0,1341,265,,9,9,0,66780,2155,1391,480
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",2400,1612,113,9,0,77,315,99,0,0,1612,317,,9,9,0,80801,2155,1677,569
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",2800,1902,113,9,0,77,365,111,0,0,1902,360,,9,9,0,95313,2155,1964,658
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",3200,2163,113,9,0,77,432,122,0,0,2163,416,,9,9,0,108288,2155,2243,752
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",3600,2437,113,9,0,77,479,135,0,0,2437,461,,9,9,0,121582,2155,2517,842
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",4000,2714,113,9,0,77,527,153,0,0,2714,505,,9,9,0,134957,2155,2802,922
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",4400,2994,113,9,0,77,583,164,0,0,2994,548,,9,9,0,149057,2155,3088,1002
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",4800,3269,113,9,0,77,626,176,0,0,3269,595,,9,9,0,162829,2155,3356,1103
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",5200,3536,113,9,0,77,680,190,0,0,3536,643,,9,9,0,176692,2155,3635,1187
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",5600,3819,113,9,0,77,724,203,0,0,3819,690,,9,9,0,190676,2155,3928,1271
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",6000,4093,113,9,0,77,796,215,0,0,4093,748,,9,9,0,204472,2155,4207,1382
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",6400,4366,113,9,0,77,850,229,0,0,4366,802,,9,9,0,218041,2155,4485,1485
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",6800,4640,113,9,0,77,900,247,0,0,4640,853,,9,9,0,232365,2155,4764,1582
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",7200,4905,113,9,0,77,956,262,0,0,4905,912,,9,9,0,245737,2155,5041,1688
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",7600,5173,113,9,0,77,1017,278,0,0,5173,965,,9,9,0,259882,2155,5319,1784
+"PG(2,3) truth",2,0,"linear + lifted + regions, wrong binary prior",8000,5439,113,9,0,77,1068,291,0,0,5439,1024,,9,9,0,273574,2155,5593,1894
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",400,282,236,26,146,0,4,37,26,109,0,6,65.0,9,26,146,33728,7241,287,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",800,556,246,31,158,0,4,86,91,306,0,6,65.0,9,31,158,75884,7704,561,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",1200,827,251,36,158,0,4,148,149,519,0,6,65.0,9,36,158,122961,7854,832,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",1600,1109,253,38,158,0,4,199,205,745,0,6,65.0,9,38,158,162270,7914,1114,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",2000,1386,253,38,158,0,4,255,241,986,0,6,65.0,9,38,158,191620,7914,1391,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",2400,1672,253,38,158,0,4,305,290,1223,0,6,65.0,9,38,158,221249,7914,1677,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",2800,1959,253,38,158,0,4,363,334,1466,0,6,65.0,9,38,158,251421,7914,1964,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",3200,2238,253,38,158,0,4,421,384,1695,0,6,65.0,9,38,158,280699,7914,2243,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",3600,2512,253,38,158,0,4,477,441,1912,0,6,65.0,9,38,158,309658,7914,2517,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",4000,2797,253,38,158,0,4,533,496,2142,0,6,65.0,9,38,158,339589,7914,2802,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",4400,3083,253,38,158,0,4,588,538,2386,0,6,65.0,9,38,158,369770,7914,3088,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",4800,3351,253,38,158,0,4,653,577,2615,0,6,65.0,9,38,158,398697,7914,3356,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",5200,3630,255,39,158,0,4,709,631,2840,0,6,65.0,9,39,158,434470,7961,3635,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",5600,3923,255,39,158,0,4,760,677,3087,0,6,65.0,9,39,158,465882,7961,3928,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",6000,4202,255,39,158,0,4,824,725,3318,0,6,65.0,9,39,158,497689,7961,4207,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",6400,4480,255,39,158,0,4,884,776,3545,0,6,65.0,9,39,158,527611,7961,4485,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",6800,4759,255,39,158,0,4,944,814,3786,0,6,65.0,9,39,158,558297,7961,4764,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",7200,5036,255,39,158,0,4,1007,854,4023,0,6,65.0,9,39,158,589100,7961,5041,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",7600,5314,255,39,158,0,4,1066,899,4256,0,6,65.0,9,39,158,619540,7961,5319,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 2%",8000,5588,255,39,158,0,4,1130,949,4480,0,6,65.0,9,39,158,650112,7961,5593,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",400,282,236,26,146,0,4,37,26,109,0,6,65.0,9,26,146,33728,7241,287,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",800,556,246,31,158,0,4,86,91,306,0,6,65.0,9,31,158,75884,7704,561,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",1200,827,251,36,158,0,4,148,149,519,0,6,65.0,9,36,158,122961,7854,832,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",1600,1109,253,38,158,0,4,199,205,745,0,6,65.0,9,38,158,162270,7914,1114,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",2000,1386,253,38,158,0,4,255,241,986,0,6,65.0,9,38,158,191620,7914,1391,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",2400,1672,253,38,158,0,4,305,290,1223,0,6,65.0,9,38,158,221249,7914,1677,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",2800,1959,253,38,158,0,4,363,334,1466,0,6,65.0,9,38,158,251421,7914,1964,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",3200,2238,253,38,158,0,4,421,384,1695,0,6,65.0,9,38,158,280699,7914,2243,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",3600,2512,253,38,158,0,4,477,441,1912,0,6,65.0,9,38,158,309658,7914,2517,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",4000,2797,253,38,158,0,4,533,496,2142,0,6,65.0,9,38,158,339589,7914,2802,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",4400,3083,253,38,158,0,4,588,538,2386,0,6,65.0,9,38,158,369770,7914,3088,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",4800,3351,253,38,158,0,4,653,577,2615,0,6,65.0,9,38,158,398697,7914,3356,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",5200,3630,255,39,158,0,4,709,631,2840,0,6,65.0,9,39,158,434470,7961,3635,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",5600,3923,255,39,158,0,4,760,677,3087,0,6,65.0,9,39,158,465882,7961,3928,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",6000,4202,255,39,158,0,4,824,725,3318,0,6,65.0,9,39,158,497689,7961,4207,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",6400,4480,255,39,158,0,4,884,776,3545,0,6,65.0,9,39,158,527611,7961,4485,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",6800,4759,255,39,158,0,4,944,814,3786,0,6,65.0,9,39,158,558297,7961,4764,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",7200,5036,255,39,158,0,4,1007,854,4023,0,6,65.0,9,39,158,589100,7961,5041,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",7600,5314,255,39,158,0,4,1066,899,4256,0,6,65.0,9,39,158,619540,7961,5319,7
+"PG(2,3) truth",2,0,"linear + lifted, wrong prior, spot checks 10%",8000,5588,255,39,158,0,4,1130,949,4480,0,6,65.0,9,39,158,650112,7961,5593,7
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),400,284,231,32,146,0,0,33,26,112,0,0,,0,32,146,52650,7117,284,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),800,567,240,34,155,0,0,84,79,333,0,0,,0,34,155,90311,7467,567,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),1200,855,242,36,155,0,0,135,130,570,0,0,,0,36,155,126089,7527,855,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),1600,1133,243,37,155,0,0,201,177,801,0,0,,0,37,155,161320,7557,1133,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),2000,1398,245,39,155,0,0,276,219,1024,0,0,,0,39,155,202336,7617,1398,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),2400,1666,245,39,155,0,0,342,263,1248,0,0,,0,39,155,232823,7617,1666,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),2800,1943,245,39,155,0,0,402,318,1470,0,0,,0,39,155,262873,7617,1943,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),3200,2204,245,39,155,0,0,473,355,1694,0,0,,0,39,155,292839,7617,2204,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),3600,2470,245,39,155,0,0,529,408,1907,0,0,,0,39,155,321631,7617,2470,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),4000,2743,245,39,155,0,0,592,452,2136,0,0,,0,39,155,351563,7617,2743,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),4400,3016,245,39,155,0,0,655,495,2366,0,0,,0,39,155,381716,7617,3016,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),4800,3297,245,39,155,0,0,720,544,2598,0,0,,0,39,155,412312,7617,3297,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),5200,3602,245,39,155,0,0,771,598,2849,0,0,,0,39,155,444226,7617,3602,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),5600,3876,245,39,155,0,0,838,645,3076,0,0,,0,39,155,474790,7617,3876,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),6000,4171,245,39,155,0,0,887,696,3320,0,0,,0,39,155,505562,7617,4171,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),6400,4459,245,39,155,0,0,942,747,3557,0,0,,0,39,155,536179,7617,4459,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),6800,4738,245,39,155,0,0,1012,798,3785,0,0,,0,39,155,567549,7617,4738,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),7200,5024,245,39,155,0,0,1071,845,4024,0,0,,0,39,155,598544,7617,5024,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),7600,5309,245,39,155,0,0,1121,893,4261,0,0,,0,39,155,628921,7617,5309,0
+"PG(2,3) truth",2,1,rules + lifted exclusions (sound for all),8000,5580,245,39,155,0,0,1181,938,4487,0,0,,0,39,155,658823,7617,5580,0
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",400,90,135,11,67,0,227,20,2,21,0,200,,11,11,67,5378,3854,284,206
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",800,90,135,11,67,0,544,45,2,21,0,483,,11,11,67,13244,3854,567,489
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",1200,90,135,11,67,0,844,75,2,21,0,771,,11,11,67,20834,3854,855,777
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",1600,90,135,11,67,0,1156,104,2,21,0,1049,,11,11,67,28677,3854,1133,1055
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",2000,90,135,11,67,0,1468,130,2,21,0,1314,,11,11,67,36451,3854,1398,1320
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",2400,90,135,11,67,0,1787,151,2,21,0,1582,,11,11,67,44271,3854,1666,1588
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",2800,90,135,11,67,0,2104,176,2,21,0,1859,,11,11,67,52137,3854,1943,1865
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",3200,90,135,11,67,0,2402,208,2,21,0,2120,,11,11,67,59727,3854,2204,2126
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",3600,90,135,11,67,0,2696,244,2,21,0,2386,,11,11,67,67317,3854,2470,2392
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",4000,90,135,11,67,0,3015,277,2,21,0,2659,,11,11,67,75413,3854,2743,2665
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",4400,90,135,11,67,0,3331,311,2,21,0,2932,,11,11,67,83463,3854,3016,2938
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",4800,90,135,11,67,0,3631,339,2,21,0,3213,,11,11,67,91007,3854,3297,3219
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",5200,90,135,11,67,0,3956,361,2,21,0,3518,,11,11,67,98988,3854,3602,3524
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",5600,90,135,11,67,0,4269,388,2,21,0,3792,,11,11,67,106808,3854,3876,3798
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",6000,90,135,11,67,0,4570,415,2,21,0,4087,,11,11,67,114352,3854,4171,4093
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",6400,90,135,11,67,0,4875,451,2,21,0,4375,,11,11,67,122195,3854,4459,4381
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",6800,90,135,11,67,0,5170,483,2,21,0,4654,,11,11,67,129716,3854,4738,4660
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",7200,90,135,11,67,0,5460,532,2,21,0,4940,,11,11,67,137513,3854,5024,4946
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",7600,90,135,11,67,0,5769,561,2,21,0,5225,,11,11,67,145287,3854,5309,5231
+"PG(2,3) truth",2,1,"linear + lifted, wrong binary prior",8000,90,135,11,67,0,6093,590,2,21,0,5496,,11,11,67,153406,3854,5580,5502
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",400,251,112,9,0,71,64,16,0,0,251,71,,9,9,0,11462,2138,284,109
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",800,488,112,9,0,71,151,27,0,0,488,157,,9,9,0,22938,2138,567,235
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",1200,712,112,9,0,71,242,45,0,0,712,245,,9,9,0,34272,2138,855,347
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",1600,945,112,9,0,71,342,60,0,0,945,333,,9,9,0,45929,2138,1133,478
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",2000,1170,112,9,0,71,444,72,0,0,1170,419,,9,9,0,57735,2138,1398,610
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",2400,1380,112,9,0,71,538,104,0,0,1380,503,,9,9,0,68864,2138,1666,720
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",2800,1606,112,9,0,71,634,115,0,0,1606,580,,9,9,0,80408,2138,1943,823
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",3200,1827,112,9,0,71,723,132,0,0,1827,662,,9,9,0,92489,2138,2204,947
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",3600,2037,112,9,0,71,818,151,0,0,2037,757,,9,9,0,103958,2138,2470,1081
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",4000,2279,112,9,0,71,900,170,0,0,2279,824,,9,9,0,115801,2138,2743,1184
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",4400,2515,112,9,0,71,987,186,0,0,2515,898,,9,9,0,127481,2138,3016,1295
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",4800,2752,112,9,0,71,1081,201,0,0,2752,987,,9,9,0,139208,2138,3297,1429
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",5200,2986,112,9,0,71,1184,215,0,0,2986,1092,,9,9,0,151121,2138,3602,1568
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",5600,3210,112,9,0,71,1281,231,0,0,3210,1176,,9,9,0,162399,2138,3876,1686
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",6000,3447,112,9,0,71,1382,241,0,0,3447,1265,,9,9,0,174398,2138,4171,1806
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",6400,3671,112,9,0,71,1484,253,0,0,3671,1359,,9,9,0,185695,2138,4459,1930
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",6800,3921,112,9,0,71,1563,269,0,0,3921,1430,,9,9,0,198363,2138,4738,2043
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",7200,4145,112,9,0,71,1669,283,0,0,4145,1533,,9,9,0,209981,2138,5024,2187
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",7600,4376,112,9,0,71,1754,301,0,0,4376,1619,,9,9,0,221776,2138,5309,2305
+"PG(2,3) truth",2,1,"linear + lifted + regions, wrong binary prior",8000,4597,112,9,0,71,1852,314,0,0,4597,1706,,9,9,0,232714,2138,5580,2429
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",400,259,231,30,146,0,40,25,19,93,0,29,143.0,10,30,146,39355,7221,284,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",800,542,253,35,167,0,40,73,72,302,0,29,143.0,10,35,167,86702,8059,567,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",1200,830,255,37,167,0,40,124,118,544,0,29,143.0,10,37,167,123660,8119,855,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",1600,1108,255,37,167,0,40,191,169,771,0,29,143.0,10,37,167,153229,8119,1133,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",2000,1373,257,39,167,0,40,266,211,994,0,29,143.0,10,39,167,191162,8179,1398,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",2400,1641,257,39,167,0,40,332,251,1222,0,29,143.0,10,39,167,221392,8179,1666,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",2800,1918,257,39,167,0,40,392,302,1448,0,29,143.0,10,39,167,251421,8179,1943,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",3200,2179,257,39,167,0,40,463,337,1674,0,29,143.0,10,39,167,280900,8179,2204,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",3600,2445,257,39,167,0,40,519,382,1895,0,29,143.0,10,39,167,309724,8179,2470,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",4000,2718,257,39,167,0,40,582,418,2132,0,29,143.0,10,39,167,339599,8179,2743,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",4400,2991,257,39,167,0,40,645,461,2362,0,29,143.0,10,39,167,369753,8179,3016,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",4800,3272,257,39,167,0,40,710,507,2597,0,29,143.0,10,39,167,400374,8179,3297,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",5200,3577,257,39,167,0,40,761,566,2843,0,29,143.0,10,39,167,432284,8179,3602,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",5600,3851,257,39,167,0,40,828,612,3071,0,29,143.0,10,39,167,462917,8179,3876,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",6000,4146,257,39,167,0,40,877,662,3316,0,29,143.0,10,39,167,493935,8179,4171,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",6400,4434,257,39,167,0,40,932,710,3556,0,29,143.0,10,39,167,524753,8179,4459,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",6800,4713,257,39,167,0,40,1002,754,3791,0,29,143.0,10,39,167,556123,8179,4738,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",7200,4999,257,39,167,0,40,1061,805,4026,0,29,143.0,10,39,167,587178,8179,5024,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",7600,5284,257,39,167,0,40,1111,851,4265,0,29,143.0,10,39,167,617235,8179,5309,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 2%",8000,5555,257,39,167,0,40,1171,889,4498,0,29,143.0,10,39,167,647118,8179,5580,33
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",400,272,234,29,151,0,21,27,22,98,0,16,118.0,10,29,151,38649,7354,284,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",800,555,255,35,169,0,21,74,75,310,0,16,118.0,10,35,169,87955,8131,567,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",1200,843,257,37,169,0,21,125,121,552,0,16,118.0,10,37,169,124563,8191,855,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",1600,1121,257,37,169,0,21,192,171,780,0,16,118.0,10,37,169,153896,8191,1133,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",2000,1386,259,39,169,0,21,267,214,1002,0,16,118.0,10,39,169,191810,8251,1398,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",2400,1654,259,39,169,0,21,333,255,1229,0,16,118.0,10,39,169,221963,8251,1666,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",2800,1931,259,39,169,0,21,393,305,1456,0,16,118.0,10,39,169,252033,8251,1943,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",3200,2192,259,39,169,0,21,464,342,1680,0,16,118.0,10,39,169,281492,8251,2204,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",3600,2458,259,39,169,0,21,520,387,1901,0,16,118.0,10,39,169,310450,8251,2470,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",4000,2731,259,39,169,0,21,583,426,2135,0,16,118.0,10,39,169,340364,8251,2743,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",4400,3004,259,39,169,0,21,646,467,2367,0,16,118.0,10,39,169,370483,8251,3016,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",4800,3285,259,39,169,0,21,711,521,2594,0,16,118.0,10,39,169,401206,8251,3297,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",5200,3590,259,39,169,0,21,762,578,2842,0,16,118.0,10,39,169,433200,8251,3602,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",5600,3864,259,39,169,0,21,829,625,3069,0,16,118.0,10,39,169,463731,8251,3876,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",6000,4159,259,39,169,0,21,878,675,3314,0,16,118.0,10,39,169,494921,8251,4171,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",6400,4447,259,39,169,0,21,933,722,3555,0,16,118.0,10,39,169,525637,8251,4459,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",6800,4726,259,39,169,0,21,1003,771,3785,0,16,118.0,10,39,169,556895,8251,4738,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",7200,5012,259,39,169,0,21,1062,820,4022,0,16,118.0,10,39,169,587768,8251,5024,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",7600,5297,259,39,169,0,21,1112,865,4262,0,16,118.0,10,39,169,617859,8251,5309,20
+"PG(2,3) truth",2,1,"linear + lifted, wrong prior, spot checks 10%",8000,5568,259,39,169,0,21,1172,902,4496,0,16,118.0,10,39,169,647854,8251,5580,20
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),400,278,234,26,165,0,0,25,42,71,0,0,,0,26,165,35121,7451,278,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),800,557,254,35,181,0,0,85,86,290,0,0,,0,35,181,95812,8212,557,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),1200,827,254,35,181,0,0,143,139,507,0,0,,0,35,181,123392,8212,827,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),1600,1105,257,38,181,0,0,201,188,736,0,0,,0,38,181,167622,8302,1105,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),2000,1393,257,38,181,0,0,266,236,976,0,0,,0,38,181,198630,8302,1393,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),2400,1662,258,39,181,0,0,335,274,1207,0,0,,0,39,181,234707,8332,1662,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),2800,1940,258,39,181,0,0,390,324,1435,0,0,,0,39,181,264588,8332,1940,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),3200,2205,258,39,181,0,0,463,369,1655,0,0,,0,39,181,294250,8332,2205,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),3600,2463,258,39,181,0,0,538,411,1871,0,0,,0,39,181,324227,8332,2463,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),4000,2747,258,39,181,0,0,592,455,2111,0,0,,0,39,181,354696,8332,2747,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),4400,3024,258,39,181,0,0,658,512,2331,0,0,,0,39,181,386012,8332,3024,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),4800,3293,258,39,181,0,0,728,561,2551,0,0,,0,39,181,416602,8332,3293,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),5200,3579,258,39,181,0,0,786,614,2784,0,0,,0,39,181,447373,8332,3579,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),5600,3859,258,39,181,0,0,851,661,3017,0,0,,0,39,181,477882,8332,3859,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),6000,4121,258,39,181,0,0,915,711,3229,0,0,,0,39,181,507396,8332,4121,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),6400,4392,258,39,181,0,0,981,765,3446,0,0,,0,39,181,537458,8332,4392,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),6800,4667,258,39,181,0,0,1034,809,3677,0,0,,0,39,181,567464,8332,4667,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),7200,4958,258,39,181,0,0,1096,861,3916,0,0,,0,39,181,598704,8332,4958,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),7600,5221,258,39,181,0,0,1161,903,4137,0,0,,0,39,181,628078,8332,5221,0
+"PG(2,3) truth",2,2,rules + lifted exclusions (sound for all),8000,5502,258,39,181,0,0,1226,948,4373,0,0,,0,39,181,658597,8332,5502,0
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",400,82,135,11,66,0,211,22,5,11,0,196,,11,11,66,5515,3835,278,196
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",800,82,135,11,66,0,526,55,5,11,0,475,,11,11,66,13519,3835,557,475
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",1200,82,135,11,66,0,845,76,5,11,0,745,,11,11,66,21339,3835,827,745
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",1600,82,135,11,66,0,1153,105,5,11,0,1023,,11,11,66,29090,3835,1105,1023
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",2000,82,135,11,66,0,1469,134,5,11,0,1311,,11,11,66,37025,3835,1393,1311
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",2400,82,135,11,66,0,1770,163,5,11,0,1580,,11,11,66,44615,3835,1662,1580
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",2800,82,135,11,66,0,2088,189,5,11,0,1858,,11,11,66,52527,3835,1940,1858
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",3200,82,135,11,66,0,2392,226,5,11,0,2123,,11,11,66,60370,3835,2205,2123
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",3600,82,135,11,66,0,2705,257,5,11,0,2381,,11,11,66,68282,3835,2463,2381
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",4000,82,135,11,66,0,3002,299,5,11,0,2665,,11,11,66,76079,3835,2747,2665
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",4400,82,135,11,66,0,3307,324,5,11,0,2942,,11,11,66,83669,3835,3024,2942
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",4800,82,135,11,66,0,3610,355,5,11,0,3211,,11,11,66,91351,3835,3293,3211
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",5200,82,135,11,66,0,3920,381,5,11,0,3497,,11,11,66,99079,3835,3579,3497
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",5600,82,135,11,66,0,4237,412,5,11,0,3777,,11,11,66,107083,3835,3859,3777
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",6000,82,135,11,66,0,4540,450,5,11,0,4039,,11,11,66,114926,3835,4121,4039
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",6400,82,135,11,66,0,4861,470,5,11,0,4310,,11,11,66,122769,3835,4392,4310
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",6800,82,135,11,66,0,5166,507,5,11,0,4585,,11,11,66,130635,3835,4667,4585
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",7200,82,135,11,66,0,5472,545,5,11,0,4876,,11,11,66,138547,3835,4958,4876
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",7600,82,135,11,66,0,5784,576,5,11,0,5139,,11,11,66,146436,3835,5221,5139
+"PG(2,3) truth",2,2,"linear + lifted, wrong binary prior",8000,82,135,11,66,0,6096,609,5,11,0,5420,,11,11,66,154371,3835,5502,5420
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",400,250,122,10,0,79,61,14,0,0,250,51,,10,10,0,9232,2334,278,74
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",800,472,122,10,0,79,169,29,0,0,472,141,,10,10,0,11627,2334,557,197
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",1200,689,122,10,0,79,269,45,0,0,689,225,,10,10,0,13890,2334,827,312
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",1600,902,122,10,0,79,379,64,0,0,902,324,,10,10,0,16092,2334,1105,445
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",2000,1102,122,10,0,79,507,75,0,0,1102,449,,10,10,0,18371,2334,1393,607
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",2400,1303,122,10,0,79,617,94,0,0,1303,548,,10,10,0,20601,2334,1662,737
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",2800,1508,122,10,0,79,727,113,0,0,1508,641,,10,10,0,22795,2334,1940,850
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",3200,1719,122,10,0,79,831,132,0,0,1719,733,,10,10,0,24889,2334,2205,980
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",3600,1931,122,10,0,79,943,140,0,0,1931,820,,10,10,0,26821,2334,2463,1108
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",4000,2148,122,10,0,79,1059,143,0,0,2148,920,,10,10,0,28567,2334,2747,1241
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",4400,2361,122,10,0,79,1176,159,0,0,2361,1013,,10,10,0,30833,2334,3024,1363
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",4800,2568,122,10,0,79,1298,169,0,0,2568,1110,,10,10,0,33052,2334,3293,1495
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",5200,2778,122,10,0,79,1413,183,0,0,2778,1207,,10,10,0,35341,2334,3579,1613
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",5600,2994,122,10,0,79,1529,193,0,0,2994,1299,,10,10,0,37393,2334,3859,1733
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",6000,3201,122,10,0,79,1638,205,0,0,3201,1382,,10,10,0,39391,2334,4121,1844
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",6400,3402,122,10,0,79,1765,219,0,0,3402,1487,,10,10,0,41703,2334,4392,1984
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",6800,3606,122,10,0,79,1870,234,0,0,3606,1590,,10,10,0,43787,2334,4667,2119
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",7200,3830,122,10,0,79,1984,244,0,0,3830,1692,,10,10,0,45935,2334,4958,2256
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",7600,4035,122,10,0,79,2090,262,0,0,4035,1784,,10,10,0,48154,2334,5221,2382
+"PG(2,3) truth",2,2,"linear + lifted + regions, wrong binary prior",8000,4259,122,10,0,79,2202,273,0,0,4259,1868,,10,10,0,50221,2334,5502,2493
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",400,278,232,26,163,0,2,25,41,73,0,1,89.0,7,26,163,34421,7470,278,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",800,557,253,35,179,0,2,85,85,292,0,1,89.0,7,35,179,94864,8248,557,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",1200,827,253,35,179,0,2,143,138,509,0,1,89.0,7,35,179,122479,8248,827,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",1600,1105,256,38,179,0,2,201,188,737,0,1,89.0,7,38,179,166650,8338,1105,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",2000,1393,256,38,179,0,2,266,238,975,0,1,89.0,7,38,179,197663,8338,1393,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",2400,1662,257,39,179,0,2,335,276,1206,0,1,89.0,7,39,179,233727,8368,1662,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",2800,1940,257,39,179,0,2,390,326,1434,0,1,89.0,7,39,179,263575,8368,1940,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",3200,2205,257,39,179,0,2,463,371,1654,0,1,89.0,7,39,179,293214,8368,2205,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",3600,2463,257,39,179,0,2,538,413,1870,0,1,89.0,7,39,179,323167,8368,2463,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",4000,2747,257,39,179,0,2,592,455,2112,0,1,89.0,7,39,179,353637,8368,2747,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",4400,3024,257,39,179,0,2,658,511,2333,0,1,89.0,7,39,179,384953,8368,3024,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",4800,3293,257,39,179,0,2,728,560,2553,0,1,89.0,7,39,179,415513,8368,3293,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",5200,3579,257,39,179,0,2,786,614,2785,0,1,89.0,7,39,179,446290,8368,3579,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",5600,3859,257,39,179,0,2,851,661,3018,0,1,89.0,7,39,179,476752,8368,3859,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",6000,4121,257,39,179,0,2,915,711,3230,0,1,89.0,7,39,179,506254,8368,4121,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",6400,4392,257,39,179,0,2,981,765,3447,0,1,89.0,7,39,179,536296,8368,4392,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",6800,4667,257,39,179,0,2,1034,809,3678,0,1,89.0,7,39,179,566276,8368,4667,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",7200,4958,257,39,179,0,2,1096,861,3917,0,1,89.0,7,39,179,597486,8368,4958,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",7600,5221,257,39,179,0,2,1161,902,4139,0,1,89.0,7,39,179,626864,8368,5221,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 2%",8000,5502,257,39,179,0,2,1226,946,4376,0,1,89.0,7,39,179,657362,8368,5502,2
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",400,268,232,26,162,0,8,29,33,72,0,10,126.0,10,26,162,32317,7490,278,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",800,547,259,37,182,0,8,87,78,286,0,10,126.0,10,37,182,99157,8472,557,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",1200,817,259,37,183,0,8,145,126,507,0,10,126.0,10,37,183,127880,8491,827,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",1600,1095,260,38,183,0,8,205,177,734,0,10,126.0,10,38,183,162570,8521,1105,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",2000,1383,260,38,183,0,8,270,229,970,0,10,126.0,10,38,183,193458,8521,1393,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",2400,1652,261,39,183,0,8,339,264,1204,0,10,126.0,10,39,183,229288,8551,1662,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",2800,1930,261,39,183,0,8,394,310,1436,0,10,126.0,10,39,183,259292,8551,1940,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",3200,2195,261,39,183,0,8,467,358,1653,0,10,126.0,10,39,183,289261,8551,2205,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",3600,2453,261,39,183,0,8,542,397,1872,0,10,126.0,10,39,183,319613,8551,2463,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",4000,2737,261,39,183,0,8,596,436,2117,0,10,126.0,10,39,183,349743,8551,2747,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",4400,3014,261,39,183,0,8,662,490,2340,0,10,126.0,10,39,183,381010,8551,3024,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",4800,3283,261,39,183,0,8,732,536,2563,0,10,126.0,10,39,183,411440,8551,3293,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",5200,3569,261,39,183,0,8,790,586,2799,0,10,126.0,10,39,183,442220,8551,3579,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",5600,3849,261,39,183,0,8,855,636,3029,0,10,126.0,10,39,183,472950,8551,3859,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",6000,4111,261,39,183,0,8,919,690,3237,0,10,126.0,10,39,183,502289,8551,4121,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",6400,4382,261,39,183,0,8,985,744,3454,0,10,126.0,10,39,183,532612,8551,4392,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",6800,4657,261,39,183,0,8,1038,786,3687,0,10,126.0,10,39,183,562807,8551,4667,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",7200,4948,261,39,183,0,8,1100,837,3927,0,10,126.0,10,39,183,594068,8551,4958,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",7600,5211,261,39,183,0,8,1165,878,4149,0,10,126.0,10,39,183,623730,8551,5221,10
+"PG(2,3) truth",2,2,"linear + lifted, wrong prior, spot checks 10%",8000,5492,261,39,183,0,8,1230,922,4386,0,10,126.0,10,39,183,654151,8551,5502,10

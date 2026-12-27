@@ -1,0 +1,5 @@
+matroid,sequence,cost,nested_opt,sum_single_opt,gap
+"U(3,5)+pt",0 p 1 2 3 4 p,meet,12.0,11.0,1.0
+"U(3,5)+pt",0 p 1 2 3 4 p,join,11.0,11.0,0.0
+M(K5),03 14 23 12 04 03 12 02 34 14,meet,15.0,14.0,1.0
+M(K5),03 14 23 12 04 03 12 02 34 14,join,13.0,13.0,0.0

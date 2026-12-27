@@ -1,0 +1,40 @@
+part,setting,result,result 2,note
+A,"F_2^3, standard flag, all k and all profiles",6 cells,0 disagree with q^sum(j_i - i)
+A,"F_2^4, standard flag, all k and all profiles",14 cells,0 disagree with q^sum(j_i - i)
+A,"F_2^5, standard flag, all k and all profiles",30 cells,0 disagree with q^sum(j_i - i)
+A,"F_3^3, standard flag, all k and all profiles",6 cells,0 disagree with q^sum(j_i - i)
+A,"F_3^4, standard flag, all k and all profiles",14 cells,0 disagree with q^sum(j_i - i)
+B,"irreducible PG(2,2) = F_2^3","21 flags, 147 nonempty fibers",0 fibers whose meet is not F_r,[]
+B,"irreducible PG(3,2) = F_2^4","25 flags, 375 nonempty fibers",0 fibers whose meet is not F_r,[]
+B,"irreducible PG(2,3) = F_3^3","25 flags, 175 nonempty fibers",0 fibers whose meet is not F_r,[]
+B,"irreducible PG(3,3) = F_3^4","6 flags, 90 nonempty fibers",0 fibers whose meet is not F_r,[]
+B,"reducible PG(1,2) + PG(1,2)","54 flags, 810 nonempty fibers",360 fibers whose meet is not F_r,"[((1, 4), 1, 2, 1)]"
+B,"reducible PG(2,2) + point","84 flags, 1260 nonempty fibers",504 fibers whose meet is not F_r,"[((2,), 1, 1, 0)]"
+B,"reducible PG(1,3) + PG(1,3)","96 flags, 1440 nonempty fibers",640 fibers whose meet is not F_r,"[((1, 4), 1, 2, 1)]"
+B,Boolean 4 (thin),"24 flags, 360 nonempty fibers",264 fibers whose meet is not F_r,"[((3,), 1, 1, 0)]"
+B,distributive: two 2-chains,"6 flags, 48 nonempty fibers",24 fibers whose meet is not F_r,"[((2,), 1, 1, 0)]"
+B,"modular, not complemented: Z4 x Z2","5 flags, 25 nonempty fibers",2 fibers whose meet is not F_r,"[((2, 3), 2, 1, 0)]"
+B,"modular, not complemented: Z4 x Z4","15 flags, 126 nonempty fibers",18 fibers whose meet is not F_r,"[((2, 3), 2, 1, 0)]"
+C,"hyperplane: F_2^4, k=3, J=(2, 3, 4), d=3, fiber 8","reconstruction 3 (d(q-1) = 3, q^d-1 = 7)","decision W^F_3: 2 (decision coordinates 2, d_dec(q-1) = 2)"
+C,"hyperplane: F_2^4, k=3, J=(1, 3, 4), d=2, fiber 4","reconstruction 2 (d(q-1) = 2, q^d-1 = 3)","decision W^F_3: 1 (decision coordinates 1, d_dec(q-1) = 1)"
+C,"hyperplane: F_3^3, k=2, J=(2, 3), d=2, fiber 9","reconstruction 4 (d(q-1) = 4, q^d-1 = 8)","decision W^F_2: 2 (decision coordinates 1, d_dec(q-1) = 2)"
+C,"hyperplane: F_3^4, k=3, J=(2, 3, 4), d=3, fiber 27","reconstruction 6 (d(q-1) = 6, q^d-1 = 26)","decision W^F_3: 4 (decision coordinates 2, d_dec(q-1) = 4)"
+C,"hyperplane: F_2^5, k=4, J=(2, 3, 4, 5), d=4, fiber 16","reconstruction 4 (d(q-1) = 4, q^d-1 = 15)","decision W^F_4: 3 (decision coordinates 3, d_dec(q-1) = 3)"
+C,"point: F_2^4, k=1, J=(4,), d=3, fiber 8","reconstruction 7 (d(q-1) = 3, q^d-1 = 7)","decision W^F_3: 0 (decision coordinates 0, d_dec(q-1) = 0)"
+C,"point: F_3^3, k=1, J=(3,), d=2, fiber 9","reconstruction 8 (d(q-1) = 4, q^d-1 = 8)","decision W^F_2: 0 (decision coordinates 0, d_dec(q-1) = 0)"
+C,"line: F_2^4, k=2, J=(2, 4), d=3, fiber 8","reconstruction 4 (d(q-1) = 3, q^d-1 = 7)","decision W^F_3: 1 (decision coordinates 1, d_dec(q-1) = 1)"
+C,"line: F_2^4, k=2, J=(3, 4), d=4, fiber 16","reconstruction 6 (d(q-1) = 4, q^d-1 = 15)","decision W^F_3: 3 (decision coordinates 2, d_dec(q-1) = 2)"
+C,"line: F_2^5, k=2, J=(2, 5), d=4, fiber 16","reconstruction 8 (d(q-1) = 4, q^d-1 = 15)","decision W^F_4: 1 (decision coordinates 1, d_dec(q-1) = 1)"
+C,"line: F_2^5, k=2, J=(3, 5), d=5, fiber 32","reconstruction 10 (d(q-1) = 5, q^d-1 = 31)","decision W^F_4: 3 (decision coordinates 2, d_dec(q-1) = 2)"
+C,"plane: F_2^5, k=3, J=(2, 4, 5), d=5, fiber 32","reconstruction 7 (d(q-1) = 5, q^d-1 = 31)","decision W^F_4: 4 (decision coordinates 3, d_dec(q-1) = 3)"
+C,"line: F_3^4, k=2, J=(2, 4), d=3, fiber 27","reconstruction 10 (d(q-1) = 6, q^d-1 = 26)","decision W^F_3: 2 (decision coordinates 1, d_dec(q-1) = 2)"
+C,"hyperplane F_2^4, missing position 1, d=3, 1 retained independent measurements","reconstruction over 3 random measurement sets: [2, 2, 2]",(d-s)(q-1) = 2
+C,"hyperplane F_2^4, missing position 1, d=3, 2 retained independent measurements","reconstruction over 3 random measurement sets: [1, 1, 1]",(d-s)(q-1) = 1
+C,"hyperplane F_3^4, missing position 1, d=3, 1 retained independent measurements","reconstruction over 3 random measurement sets: [4, 4, 4]",(d-s)(q-1) = 4
+C,"hyperplane F_3^4, missing position 1, d=3, 2 retained independent measurements","reconstruction over 3 random measurement sets: [2, 2, 2]",(d-s)(q-1) = 2
+C,"hyperplane F_2^5, missing position 1, d=4, 2 retained independent measurements","reconstruction over 3 random measurement sets: [2, 2, 2]",(d-s)(q-1) = 2
+C,"hyperplane F_3^5, missing position 2, d=3, 1 retained independent measurements","reconstruction over 3 random measurement sets: [4, 4, 4]",(d-s)(q-1) = 4
+D,"F_2^4, k=2: fault at W=<e1..ek>, request e_(k+1)",3 hyperplanes of W ([k]_q),each the unique optimal kept part for its future: True; distinct decisions 3; advice >= log2 3 = 1.585 bits
+D,"F_2^4, k=3: fault at W=<e1..ek>, request e_(k+1)",7 hyperplanes of W ([k]_q),each the unique optimal kept part for its future: True; distinct decisions 7; advice >= log2 7 = 2.807 bits
+D,"F_3^3, k=2: fault at W=<e1..ek>, request e_(k+1)",4 hyperplanes of W ([k]_q),each the unique optimal kept part for its future: True; distinct decisions 4; advice >= log2 4 = 2.000 bits
+D,"F_2^5, k=3: fault at W=<e1..ek>, request e_(k+1)",7 hyperplanes of W ([k]_q),each the unique optimal kept part for its future: True; distinct decisions 7; advice >= log2 7 = 2.807 bits

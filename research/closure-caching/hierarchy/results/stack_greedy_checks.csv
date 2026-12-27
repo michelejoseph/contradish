@@ -1,0 +1,7 @@
+matroid,ranks,trials,nested_gaps,greedy_layer_not_optimal,greedy_total_not_optimal
+GF(2)^4,"(2, 3)",120,0,0,0
+GF(3)^4,"(2, 3)",120,0,0,0
+"U(2,4)+Fano (modular; representable over GF(4), not over GF(2) or GF(3))","(2, 3)",120,0,0,0
+"U(2,4)+Fano (modular; representable over GF(4), not over GF(2) or GF(3))","(2, 4)",120,0,0,0
+"U(2,4)+Fano (modular; representable over GF(4), not over GF(2) or GF(3))","(3, 4)",120,0,0,0
+"U(2,4)+Fano (modular; representable over GF(4), not over GF(2) or GF(3))","(2, 3, 4)",40,0,0,0

@@ -1,0 +1,52 @@
+{
+ "rook 4x4": {
+  "spectrum": [
+   [
+    -2,
+    9
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "srg_lambda": [
+   2
+  ],
+  "srg_mu": [
+   2
+  ],
+  "four_cliques": 8,
+  "max_FG_support4": 3.0,
+  "h0_leakage_lower_bound": 0.5
+ },
+ "Shrikhande": {
+  "spectrum": [
+   [
+    -2,
+    9
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "srg_lambda": [
+   2
+  ],
+  "srg_mu": [
+   2
+  ],
+  "four_cliques": 0,
+  "max_FG_support4": 2.543107,
+  "h0_leakage_lower_bound": 0.576149
+ }
+}

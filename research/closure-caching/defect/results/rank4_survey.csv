@@ -1,0 +1,6 @@
+matroid,max_pair_defect,instances,with_gap,"shortest_example(W1, W2, requests, gap)"
+M(K4)+p,1,166372,0,None
+non-Fano+p,1,93230,24,"([2, 7], [1, 2, 5, 7], [3, 4, 7, 5, 6, 7], 1)"
+"U(4,5)",1,194501,0,None
+"U(4,6)",2,118874,0,None
+"AG(3,2)",2,69020,243,"([4, 5], [4, 5, 6, 7], [1, 0, 7, 6, 5, 2], 1)"

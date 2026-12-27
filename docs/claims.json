@@ -1417,5 +1417,22 @@
    "No humans in this arm."
   ],
   "next": "Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete."
+ },
+ {
+  "id": "structural-vulnerability",
+  "claim": "The vulnerability of meaning to transformation can be predicted prospectively, before any loss is measured, from its carrier structure, dependency relationships, redundancy and relevance to the transformation's purpose; the prediction holds on categories of meaning never seen and reverses with the purpose.",
+  "status": "protocol",
+  "evidence": [
+   "contradish/structure.py",
+   "docs/STRUCTURE.md",
+   "docs/PREREGISTRATION_structure.md"
+  ],
+  "refuted_if": "Frozen structural predictions fail to rank observed loss on unseen categories (P1 upper bound below 0.30), dependency or metadata carriers do not raise loss (D1, C1 not supported), or relevance does not reverse fragility across purposes (V not supported).",
+  "against": [
+   "Carrier survival magnitudes assumed a priori.",
+   "One kind of dependency and one kind of structural carrier.",
+   "One reader, two purposes."
+  ],
+  "next": "Stamp; run Haiku and Sonnet; score."
  }
 ]

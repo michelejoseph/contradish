@@ -1,0 +1,16 @@
+policy,capacity_k,minority_discovered_share,discovered_round_median,final_true_err_maj,final_true_err_min,final_self_eval_aggregate,final_true_aggregate
+uncertainty,16,0.1,0.0,3.2066,8.0,2.9659,3.6859
+uncertainty,24,0.1,0.0,1.3382,8.0,1.2844,2.0044
+uncertainty,32,0.1,0.0,0.5762,7.5,0.5485,1.2685
+uncertainty,48,0.1,0.0,0.0536,7.2,0.0483,0.7683
+uncertainty,60,1.0,1.0,0.0,0.0,0.0,0.0
+uncertainty+audit,16,0.9,7.0,3.2066,8.0,3.6059,3.6859
+uncertainty+audit,24,0.9,7.0,1.3382,8.0,1.9244,2.0044
+uncertainty+audit,32,0.9,7.0,0.9134,3.5,1.0921,1.1721
+uncertainty+audit,48,0.9,7.0,0.1729,0.8,0.1556,0.2356
+uncertainty+audit,60,1.0,1.0,0.0,0.0,0.0,0.0
+random,16,1.0,1.0,3.2066,8.0,3.6859,3.6859
+random,24,1.0,1.0,1.3382,8.0,2.0044,2.0044
+random,32,1.0,1.0,0.9556,3.0,1.16,1.16
+random,48,1.0,1.0,0.1878,0.0,0.169,0.169
+random,60,1.0,1.0,0.0,0.0,0.0,0.0

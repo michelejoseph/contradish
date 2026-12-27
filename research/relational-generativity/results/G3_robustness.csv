@@ -1,0 +1,11 @@
+skill_transfer,arm,conventional_log_loss,new_topic_realisations_mean,ci_lo,ci_hi,runs_reaching_30_samples,runs
+True,none,0.0207,26.6,23.3,29.8,2,10
+True,random,1.0607,2852.5,2820.8,2884.2,10,10
+True,steer,0.0082,15.1,12.8,17.7,0,10
+True,floor,1.1935,15.8,13.1,18.9,0,10
+True,scaffold,0.6162,572.9,543.6,599.6,10,10
+False,none,0.0212,30.8,26.0,36.0,5,10
+False,random,1.0909,3319.9,3281.4,3362.5,10,10
+False,steer,0.0083,16.7,13.8,19.7,0,10
+False,floor,1.1935,16.7,13.9,19.6,0,10
+False,scaffold,0.6204,614.5,586.6,641.0,10,10

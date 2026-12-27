@@ -1,0 +1,18 @@
+first length-6 fixed-start gap example: W1= {0,p} W2= {0,1,p} requests [np.int64(2), np.int64(1), np.int64(3), 'p', np.int64(0), np.int64(3)]
+  re-solved: nested 7.0 OPT [np.float64(4.0), np.float64(2.0)]
+  distinct initial chains among the 288 length-6 instances: 12
+U(3,4)+p ACQUISITION, fixed start, length 1: 120 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 2: 600 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 3: 3000 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 4: 15000 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 5: 75000 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 6: 375000 instances, with gap 0
+U(3,4)+p ACQUISITION, fixed start, length 7: 1875000 instances, with gap 0
+U(3,4)+p replacement, FREE start, length 2: 10 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 3: 50 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 4: 250 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 5: 1250 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 6: 6250 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 7: 31250 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 8: 156250 seqs, with gap 0
+U(3,4)+p replacement, FREE start, length 9: 781250 seqs, with gap 0

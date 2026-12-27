@@ -1,0 +1,12 @@
+M(K4)+p ranks (2,3) cost=meet FIXED start length 1: 32 chains x 7 seqs = 224 instances, with gap 0
+M(K4)+p ranks (2,3) cost=meet FIXED start length 2: 32 chains x 49 seqs = 1568 instances, with gap 0
+M(K4)+p ranks (2,3) cost=meet FIXED start length 3: 32 chains x 343 seqs = 10976 instances, with gap 0
+M(K4)+p ranks (2,3) cost=meet FIXED start length 4: 32 chains x 2401 seqs = 76832 instances, with gap 0
+M(K4)+p ranks (2,3) cost=meet FIXED start length 5: 32 chains x 16807 seqs = 537824 instances, with gap 0
+M(K4)+p ranks (2,3) cost=meet FIXED start length 6: 32 chains x 117649 seqs = 3764768 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 1: 32 chains x 7 seqs = 224 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 2: 32 chains x 49 seqs = 1568 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 3: 32 chains x 343 seqs = 10976 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 4: 32 chains x 2401 seqs = 76832 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 5: 32 chains x 16807 seqs = 537824 instances, with gap 0
+M(K4)+p ranks (2,3) cost=join FIXED start length 6: 32 chains x 117649 seqs = 3764768 instances, with gap 0

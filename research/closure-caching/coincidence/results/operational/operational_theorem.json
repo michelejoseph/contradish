@@ -1,0 +1,94 @@
+{
+ "circuit": {
+  "all_2flats_feasible": true,
+  "any_3flat_feasible": false,
+  "M_j": {
+   "0": 0,
+   "1": 1,
+   "2": 3,
+   "3": 6,
+   "4": 10,
+   "5": 16,
+   "6": 28
+  },
+  "static_frontier": {
+   "0": "21/28",
+   "1": "14/28",
+   "2": "7/28",
+   "3": "0/28"
+  },
+  "operational_frontier": {
+   "0": "25/28",
+   "1": "22/28",
+   "2": "18/28",
+   "3": "12/28",
+   "4": "0/28"
+  },
+  "min_condition_M_le_static": {
+   "0": true,
+   "1": true,
+   "2": true,
+   "3": true
+  },
+  "schemes": {
+   "0": {
+    "public_queries": 4,
+    "private_queries": 0,
+    "protected_degree_in_W": 3,
+    "leakage_pairwise": 0.8928571428571429,
+    "leakage_formula": 0.8928571428571429,
+    "recovery_cosets_feasible": true,
+    "W0_inside_W": true
+   },
+   "1": {
+    "public_queries": 3,
+    "private_queries": 1,
+    "protected_degree_in_W": 6,
+    "leakage_pairwise": 0.7857142857142857,
+    "leakage_formula": 0.7857142857142857,
+    "recovery_cosets_feasible": true,
+    "W0_inside_W": true
+   },
+   "2": {
+    "public_queries": 2,
+    "private_queries": 2,
+    "protected_degree_in_W": 10,
+    "leakage_pairwise": 0.6428571428571429,
+    "leakage_formula": 0.6428571428571428,
+    "recovery_cosets_feasible": true,
+    "W0_inside_W": true
+   },
+   "3": {
+    "public_queries": 1,
+    "private_queries": 3,
+    "protected_degree_in_W": 16,
+    "leakage_pairwise": 0.42857142857142855,
+    "leakage_formula": 0.4285714285714286,
+    "recovery_cosets_feasible": true,
+    "W0_inside_W": true
+   },
+   "4": {
+    "public_queries": 0,
+    "private_queries": 4,
+    "protected_degree_in_W": 28,
+    "leakage_pairwise": 0.0,
+    "leakage_formula": 0.0,
+    "recovery_cosets_feasible": true,
+    "W0_inside_W": true
+   }
+  },
+  "max_feasible_superset_of_a_2flat": 4,
+  "max_feasible_superset_of_a_line": 8
+ },
+ "hypercube_Q4_cap4": {
+  "static_M_F": 2.0000000000000004,
+  "argmax_support": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "M_2_flat": 2,
+  "gap_at_k0": 4.440892098500626e-16
+ }
+}

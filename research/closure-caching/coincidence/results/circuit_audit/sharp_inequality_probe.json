@@ -1,0 +1,100 @@
+{
+ "eigenvalue_multiset": {
+  "-4": 35,
+  "4": 28,
+  "28": 1
+ },
+ "uniform_on_subspaces": {
+  "1": {
+   "points": 2,
+   "max_D_in_W": 1,
+   "distribution_of_D_in_W": {
+    "0": 35,
+    "1": 28
+   },
+   "FG": 1.0,
+   "R8": 0.0,
+   "bound_R8": 7.0,
+   "R_upper": 0.0,
+   "R_lower": -0.0,
+   "bound_R_upper": 7.0,
+   "slack_R8": 6.0
+  },
+  "2": {
+   "points": 4,
+   "max_D_in_W": 3,
+   "distribution_of_D_in_W": {
+    "0": 105,
+    "1": 280,
+    "2": 210,
+    "3": 56
+   },
+   "FG": 3.0,
+   "R8": 0.0,
+   "bound_R8": 7.0,
+   "R_upper": 0.0,
+   "R_lower": -0.0,
+   "bound_R_upper": 7.0,
+   "slack_R8": 4.0
+  },
+  "3": {
+   "points": 8,
+   "max_D_in_W": 6,
+   "distribution_of_D_in_W": {
+    "0": 30,
+    "2": 630,
+    "4": 665,
+    "6": 70
+   },
+   "FG": 6.0,
+   "R8": -0.0,
+   "bound_R8": 7.0,
+   "R_upper": 1.002407,
+   "R_lower": 0.997585,
+   "bound_R_upper": 14.01685,
+   "slack_R8": 1.0
+  },
+  "4": {
+   "points": 16,
+   "max_D_in_W": 10,
+   "distribution_of_D_in_W": {
+    "4": 105,
+    "6": 280,
+    "8": 210,
+    "10": 56
+   },
+   "FG": 10.0,
+   "R8": 1.0,
+   "bound_R8": 14.0,
+   "R_upper": 1.683362,
+   "R_lower": 1.672696,
+   "bound_R_upper": 18.783533,
+   "slack_R8": 4.0
+  },
+  "5": {
+   "points": 32,
+   "max_D_in_W": 16,
+   "distribution_of_D_in_W": {
+    "12": 35,
+    "16": 28
+   },
+   "FG": 16.0,
+   "R8": 2.0,
+   "bound_R8": 21.0,
+   "R_upper": 2.425463,
+   "R_lower": 2.40438,
+   "bound_R_upper": 23.978239,
+   "slack_R8": 5.0
+  }
+ },
+ "sanity": {
+  "FG_unif_A": 7.0,
+  "R8_unif_A": -0.0,
+  "FG_unif_all": 28.0,
+  "R8_unif_all": 3.0,
+  "R_unif_all": [
+   3.101116052309233,
+   0.22195335968907043
+  ]
+ }
+}

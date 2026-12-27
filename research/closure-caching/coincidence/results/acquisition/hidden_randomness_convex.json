@@ -1,0 +1,92 @@
+{
+ "3": {
+  "by_j": [
+   {
+    "j": 0,
+    "kernels": 1,
+    "sampled": false,
+    "valid": 1,
+    "best": 0.7145909719638497,
+    "kernel_prefix": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   {
+    "j": 1,
+    "kernels": 63,
+    "sampled": false,
+    "valid": 63,
+    "best": 0.5714285714285716,
+    "kernel_prefix": [
+     0,
+     3,
+     4,
+     7,
+     9,
+     10
+    ]
+   },
+   {
+    "j": 2,
+    "kernels": 651,
+    "sampled": false,
+    "valid": 91,
+    "best": 0.5714286192664843,
+    "kernel_prefix": [
+     0,
+     4,
+     10,
+     14,
+     18,
+     22
+    ]
+   },
+   {
+    "j": 3,
+    "kernels": 150,
+    "sampled": true,
+    "valid": 1,
+    "best": 0.8571428571428572,
+    "kernel_prefix": [
+     0,
+     1,
+     2,
+     3,
+     12,
+     13
+    ]
+   }
+  ],
+  "deterministic": 0.5714285714285714,
+  "lower_bound": 0.4285714285714286,
+  "best": 0.5714285714285716
+ },
+ "1": {
+  "by_j": [
+   {
+    "j": 0,
+    "kernels": 1,
+    "sampled": false,
+    "valid": 0,
+    "best": 9,
+    "kernel_prefix": null
+   },
+   {
+    "j": 1,
+    "kernels": 63,
+    "sampled": false,
+    "valid": 0,
+    "best": 9,
+    "kernel_prefix": null
+   }
+  ],
+  "deterministic": 0.8571428571428571,
+  "lower_bound": 0.7142857142857143,
+  "best": 9
+ }
+}

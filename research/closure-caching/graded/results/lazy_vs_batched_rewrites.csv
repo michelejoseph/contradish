@@ -1,0 +1,4 @@
+space,rank,instances,lazy_rewrite_suboptimal_among_acquisition_optimal,largest_relative_saving
+GF(2)^4,2,213298,86331,0.25
+GF(2)^5,2,22442,12868,0.25
+GF(2)^5,3,8875,4641,0.25

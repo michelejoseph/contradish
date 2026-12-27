@@ -1,0 +1,50 @@
+{
+ "target": "248/100",
+ "rounds": [
+  {
+   "round": 0,
+   "certified": false,
+   "nodes": 12457,
+   "seconds": 265.5,
+   "survivors": [
+    {
+     "point": [
+      "4/17",
+      "4/17",
+      "3/17",
+      "3/17",
+      "2/17",
+      "1/17",
+      "0"
+     ],
+     "objective": "2.4692407821722842"
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "certified": true,
+   "nodes": 31984,
+   "seconds": 618.7,
+   "survivors": []
+  }
+ ],
+ "balls": [
+  {
+   "q": [
+    4,
+    4,
+    3,
+    3,
+    2,
+    1
+   ],
+   "D": 34,
+   "radius": "1/68",
+   "patterns": 3,
+   "vertex_types": 0,
+   "all_powers_of_two_excluded": true,
+   "why": "no pattern or vertex type"
+  }
+ ]
+}

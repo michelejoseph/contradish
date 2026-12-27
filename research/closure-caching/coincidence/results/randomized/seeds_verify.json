@@ -1,0 +1,48 @@
+{
+ "k1_six_seeds": {
+  "seeds": 6,
+  "executions": 384,
+  "cells": 64,
+  "posterior_sizes": [
+   3
+  ],
+  "all_uniform": true,
+  "occurrences_per_history": [
+   2
+  ],
+  "leakage": "5/7"
+ },
+ "k3_ten_seeds": {
+  "seeds": 10,
+  "executions": 640,
+  "cells": 48,
+  "posterior_sizes": [
+   5
+  ],
+  "all_uniform": true,
+  "occurrences_per_history": [
+   2,
+   4
+  ],
+  "leakage": "3/7"
+ },
+ "k3_design_seed_entropy": {
+  "H_direction": 1.5219280948873621,
+  "per_direction_min_coupling": {
+   "1": [
+    0.4,
+    1.5
+   ],
+   "2": [
+    0.4,
+    1.5
+   ],
+   "3": [
+    0.2,
+    1.0
+   ]
+  },
+  "H_U_min_over_couplings": 2.9219280948873623,
+  "H_U_ten_equal": 3.321928094887362
+ }
+}

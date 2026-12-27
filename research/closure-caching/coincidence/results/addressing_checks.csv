@@ -1,0 +1,15 @@
+part,setting,result,result 2
+A,"n=2, h=1, 4 states","adaptive frontier [4, 2, 1, 1]; split-product formula [4, 2, 1, 1]; equal True",adaptive Q 2 (n*ceil(log2(h+1)) = 2); non-adaptive 2 (n*h = 2)
+A,"n=2, h=2, 9 states","adaptive frontier [9, 6, 3, 2, 1, 1]; split-product formula [9, 6, 3, 2, 1, 1]; equal True",adaptive Q 4 (n*ceil(log2(h+1)) = 4); non-adaptive 4 (n*h = 4)
+A,"n=2, h=3, 16 states","adaptive frontier [16, 8, 4, 2, 1, 1]; split-product formula [16, 8, 4, 2, 1, 1]; equal True",adaptive Q 4 (n*ceil(log2(h+1)) = 4); non-adaptive 6 (n*h = 6)
+A,"n=3, h=1, 8 states","adaptive frontier [8, 4, 2, 1, 1]; split-product formula [8, 4, 2, 1, 1]; equal True",adaptive Q 3 (n*ceil(log2(h+1)) = 3); non-adaptive 3 (n*h = 3)
+A,"n=3, h=2, 27 states","adaptive frontier [27, 18, 9, 6, 3, 2, 1, 1]; split-product formula [27, 18, 9, 6, 3, 2, 1, 1]; equal True",adaptive Q 6 (n*ceil(log2(h+1)) = 6); non-adaptive 6 (n*h = 6)
+A,"n=4, h=1, 16 states","adaptive frontier [16, 8, 4, 2, 1, 1]; split-product formula [16, 8, 4, 2, 1, 1]; equal True",adaptive Q 4 (n*ceil(log2(h+1)) = 4); non-adaptive 4 (n*h = 4)
+A,"n=2, h=4, 25 states","adaptive frontier [25, 15, 9, 5, 3, 2, 1, 1]; split-product formula [25, 15, 9, 5, 3, 2, 1, 1]; equal True",adaptive Q 6 (n*ceil(log2(h+1)) = 6); non-adaptive 8 (n*h = 8)
+B,"n=4, sizes (2,), 6 states",adaptive Q 3; log2(#states) = 2.58,non-adaptive 3; ratio 1.00
+B,"n=4, sizes (3, 1), 12 states",adaptive Q 5; log2(#states) = 3.58,non-adaptive 6; ratio 1.20
+B,"n=5, sizes (3, 1), 30 states",adaptive Q 6; log2(#states) = 4.91,non-adaptive 8; ratio 1.33
+B,"n=5, sizes (4, 2), 30 states",adaptive Q 6; log2(#states) = 4.91,non-adaptive 8; ratio 1.33
+B,"n=6, sizes (3,), 20 states",adaptive Q 5; log2(#states) = 4.32,non-adaptive 5; ratio 1.00
+B,"n=5, sizes (3, 2, 1), 60 states",adaptive Q 7; log2(#states) = 5.91,non-adaptive 12; ratio 1.71
+C,"random products, seed 1",122 products tested,0 mismatches with the split-product formula

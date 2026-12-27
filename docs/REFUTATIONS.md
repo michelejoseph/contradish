@@ -25,7 +25,7 @@ doubt the thesis are the most useful contributors here: propose a refutation tes
 run.
 
 <!-- register:begin -->
-82 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 38 protocol, 3 open. 78 have results recorded against them.
+83 claims: 15 proved, 10 measured, 9 modeled, 7 argued, 39 protocol, 3 open. 79 have results recorded against them.
 
 ### Proved
 
@@ -589,6 +589,13 @@ run.
 - *Refuted if:* Reader fragility measured on constructed absences fails to order silent loss given absence (V upper bound below 0.30), disguising or marking absence leaves silent loss unchanged (X1 or X2 not supported), or programs attenuate as much as models (F2 upper bound below 0). Or mistakability varies with the transformation (L2 deviation lower bound above 0.20), the law misses unseen transformations by more than 0.10 (UT), or explicit restatement fails to lower absence relative to paraphrase (R1 not supported).
 - *Against:* The careful reader is a model. Breakers designed by the same author. No humans in this arm.
 - *Next:* Stamp; run probes, programs, careful reads; score; add GPT-5.5 chains when complete.
+
+**structural-vulnerability.** The vulnerability of meaning to transformation can be predicted prospectively, before any loss is measured, from its carrier structure, dependency relationships, redundancy and relevance to the transformation's purpose; the prediction holds on categories of meaning never seen and reverses with the purpose.
+
+- *Evidence:* `contradish/structure.py`, `docs/STRUCTURE.md`, `docs/PREREGISTRATION_structure.md`
+- *Refuted if:* Frozen structural predictions fail to rank observed loss on unseen categories (P1 upper bound below 0.30), dependency or metadata carriers do not raise loss (D1, C1 not supported), or relevance does not reverse fragility across purposes (V not supported).
+- *Against:* Carrier survival magnitudes assumed a priori. One kind of dependency and one kind of structural carrier. One reader, two purposes.
+- *Next:* Stamp; run Haiku and Sonnet; score.
 
 ### Open
 

@@ -1,0 +1,96 @@
+{
+ "sanity": {
+  "[1, 1, 1, 1, 1, 1]": {
+   "types_all": 35,
+   "types": 35,
+   "vertex_types": 30,
+   "rational": "sat",
+   "int": {
+    "8": "sat",
+    "16": "sat",
+    "32": "sat",
+    "64": "sat"
+   },
+   "stage": "feasible"
+  },
+  "[4, 4, 3, 2, 2, 1]": {
+   "types_all": 4,
+   "types": 4,
+   "vertex_types": 3,
+   "rational": "sat",
+   "int": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   },
+   "stage": "integer incidence inconsistent"
+  },
+  "[3, 3, 2, 2, 1, 1]": {
+   "types_all": 11,
+   "types": 8,
+   "vertex_types": 5,
+   "rational": "sat",
+   "int": {
+    "8": "unsat",
+    "16": "unsat",
+    "32": "unsat",
+    "64": "unsat"
+   },
+   "stage": "integer incidence inconsistent"
+  }
+ },
+ "explicit_model_uniform6": {
+  "8": 8,
+  "16": 16
+ },
+ "six_M120": {
+  "stats": {
+   "candidates": 281648,
+   "tested": 281648,
+   "seconds": 25.4
+  },
+  "stages": {
+   "feasible": 1,
+   "integer incidence inconsistent": 1656,
+   "no compatible vertex partition": 64783,
+   "no admissible triangle": 215208
+  },
+  "feasible": [
+   [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  ]
+ },
+ "seven_M80_no_top3": {
+  "stats": {
+   "candidates": 162329,
+   "tested": 46585,
+   "seconds": 30.0
+  },
+  "stages": {
+   "integer incidence inconsistent": 2175,
+   "no compatible vertex partition": 30934,
+   "no admissible triangle": 13476
+  },
+  "feasible": []
+ },
+ "seven_M160": {
+  "stats": {
+   "candidates": 10224676,
+   "tested": 1649513,
+   "seconds": 186.5
+  },
+  "stages": {
+   "integer incidence inconsistent": 7175,
+   "no compatible vertex partition": 495692,
+   "no admissible triangle": 1146646
+  },
+  "feasible": []
+ }
+}

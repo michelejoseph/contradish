@@ -1,0 +1,11 @@
+{
+ "F0_calls_equal_n_plus_rho_nu":1.0,
+ "F5_short_relation_groups":44,
+ "F5_max_within_group_spread":0.0,
+ "F5_mean_marginal_opt_by_step":[
+  0.01436,
+  0.02834,
+  0.05519,
+  0.09511
+ ]
+}

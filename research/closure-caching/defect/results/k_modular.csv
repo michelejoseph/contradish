@@ -1,0 +1,3 @@
+matroid,ranks,instances,with_gap,example
+T5(F7+F7),"(2, 3)",3622,0,None
+T5(F7+F7),"(3, 4)",2996,0,None

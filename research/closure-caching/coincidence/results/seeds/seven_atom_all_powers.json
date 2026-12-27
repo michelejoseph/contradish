@@ -1,0 +1,18 @@
+{
+ "M80_no_top3": {
+  "counts": {
+   "checked": 2175,
+   "excluded_all_powers_of_two": 2175,
+   "G=6": 2175
+  },
+  "not_excluded_for_all": []
+ },
+ "M160_top3": {
+  "counts": {
+   "checked": 7175,
+   "excluded_all_powers_of_two": 7175,
+   "G=6": 7175
+  },
+  "not_excluded_for_all": []
+ }
+}
