@@ -73,3 +73,5 @@ Neither has been started.
 ## Coder notes
 
 Both coders' full lists of ambiguities, 14 from coder A and 15 from coder B, are kept with their files. They are the most direct evidence on where version 2 is underspecified.
+
+**Correction (2026-12-27).** The note files hold 16 notes from coder A and 17 from coder B, not 14 and 15 as stated above (found in `../../withdrawal-exercisability/PROVENANCE_V3_REVIEW.md`). The notes themselves are unchanged.

@@ -1,0 +1,12 @@
+Q1  reclaim.usable over enumerated failure sets vs independent plan model: 3000/3000 agree
+C3  Fano plans: minimum cut tau=3, max disjoint plans nu=1; 2-resilient True, 3-resilient False (via reclaim)
+    a 'k+1 disjoint fallbacks' standard needs nu >= 3 for k=2 and so rejects a 2-resilient family
+Q3  transform._cut_sets on the Fano chains: 8 sets, min size 3; brute-force minimal cuts 7 (+ all-grants set)
+    _cut_sets returns minimal hitting sets: the k-failure quantifier already exists for revocable grants
+C4  location-blindness: fulfillment status fulfillable / fulfillable (params only in assistant store / also with person); reclaim.usable False / True; plan model False / True
+
+case                                                 reclaim    WCE
+C1 log held only by the system                       False      False
+C1' log copied to the person                         True       True
+C2 two 'independent' routes via one provider, k=0    True       True
+C2 same, k=1 (provider may fail)                     True       False   <- disagree

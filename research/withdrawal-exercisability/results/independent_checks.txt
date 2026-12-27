@@ -1,0 +1,56 @@
+package file hashes (sha256):
+  827950e5da1a36e42c6ff7db2bf48518f71bca43194eae56ba5f0f4bfe45444d  PROTOCOL.md
+  eb05f368ec298878f043712b539ae23f8433f996608b78a38a8bb0770cfd0b49  PROVENANCE_V3_AMENDMENT.md
+  34288cbe097f38ba2bd8a2c7abf2c4e10d9881fd1645b31e3626cf73621576c0  RESEARCH_NOTE.md
+  13eaa0e12ad1e6f4d29cee650ec686025b5bc1e641f5c1357afb8f02637113c5  RESULTS.txt
+  65e0ac2340e21893b8c445dc77f0b0dc408aed26f3c96581cc04ad99f1192c03  c7_382_7.txt
+  09793d3197a4d2ad3f5c0fe56dd29067096aa76e8f40bb340af8ec649fe9fa33  checks.py
+PASS R  package checks.py exits 0
+PASS R  package checks.py output identical to RESULTS.txt (15 lines)
+PASS R  regenerated c7_382_7.txt byte-identical to the package's file
+PASS C7 file: 355 distinct words in Z7^5
+PASS C7 file: independent in C7^(x5) (0 adjacent pairs among 62835)
+C7 orbit (382,7): min over t of max-coordinate circular distance = 108
+PASS C7 orbit (382,7) independent in C_{108,382}^5 as Polak-Schrijver state, and not at 109
+PASS C7 distance floor(2m/7)=109 can bin to adjacent symbols (0 -> 1): the sweep's threshold does not guarantee a C7 independent set
+PASS C7 distance >= ceil(2m/7)=110 (and <= m-110) always bins to non-adjacent symbols
+C7 sweep m=350..400: best min-max distance per m vs floor(2m/7): 0 m pass; gap min 1, max 23
+    at m=382 best=108, floor(2m/7)=109, ceil(2m/7)=110
+PASS C7 null sweep reproduced independently (0 orbits reach floor(2m/7))
+PASS H  28 sorted positive odd quadruples with sum of squares 2396 (independent enumeration)
+PASS H  every row sum <= 599 (realisable as a +-1 row sum of length 599)
+    note: checks.py's assert sum(((599-x)//2)**2) >= 0 is vacuous (a sum of squares); it filters nothing
+PASS G  log2 c + 2 - g(c) > 2 - log2 e = 0.5573 on 1004 points in [1, 1e12]
+PASS G  (c-1) ln(c/(c-1)) increases to 1, so the per-round gap decreases to 2 - log2 e and is never attained
+PASS G  at c=1 the gap is exactly 2 bits
+PASS G  g is concave (finite differences at 1.01..100)
+PASS G  (K=1,c=1,advice=0,H=1.5) satisfies T2' and violates the nonlinear bound: the new constraint set is strictly smaller
+PASS G  g^-1(h) > 2^(h-2) for all h in (0, 41]: the nonlinear inverse beats T2' inverted
+    vs Massey 2^(h-2)+1 (h>=2): min difference -4.441e-16 at h=2 (equal: g(2)=2); positive above
+PASS G  g^-1(h) >= 2^(h-2)+1 for h>=2, equality only at h=2
+    asymptotically g^-1(h) ~ 2^h/e + 1/2 (ratio at h=40: 1.000000)
+PASS G  H(C) <= g(E C) on 4000 random pmfs on {1..60} (max excess 0.00e+00)
+PASS G  without prefix-free advice the bound fails: H=log2 3=1.585 > g(1)+E|A|=0.667
+PASS S  symmetric case reduces to the package's 1 - h2(e)
+PASS S  I(alpha,beta) jointly convex on 20000 random chords (mutual information convex in channel)
+    per-query bits needed with no false accepts (alpha=0):
+      beta=0.00 -> 1.0000 bits/query
+      beta=0.10 -> 0.7583 bits/query
+      beta=0.25 -> 0.5488 bits/query
+      beta=0.50 -> 0.3113 bits/query
+      beta=0.75 -> 0.1379 bits/query
+      beta=0.90 -> 0.0519 bits/query
+      beta=1.00 -> 0.0000 bits/query
+PASS S  always-reject and always-accept need 0 bits
+PASS S  zero false accepts with half the true exits missed still needs 0.311 bits/query
+PASS S  exhaustive N=3, s in {1,2}: N*I(alpha,beta) <= s for every deterministic encoder (max excess 0.00e+00)
+    external reacquisition (exactly-k queries, store on domain set D*, |D*|=r): memory must answer the
+    C(m-r, k-r) queries whose failure set contains every replica; examples:
+      m=10 k=3 r=1: 36 of 120 queries (0.300)
+      m=10 k=3 r=2: 8 of 120 queries (0.067)
+      m=10 k=3 r=3: 1 of 120 queries (0.008)
+      m=10 k=3 r=4: 0 of 120 queries (0.000)
+      m=20 k=5 r=1: 3876 of 15504 queries (0.250)
+PASS S  m=5,k=2: all 2^4 answer vectors on queries containing domain 0 are realisable, so a store on domain 0 cannot replace 4 bits held elsewhere
+
+all checks passed

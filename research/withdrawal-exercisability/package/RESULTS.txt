@@ -1,0 +1,15 @@
+exit m=1 k=0: 1 bits, 2 profiles, exhaustive PASS
+exit m=2 k=1: 2 bits, 4 profiles, exhaustive PASS
+exit m=3 k=1: 3 bits, 8 profiles, exhaustive PASS
+exit m=4 k=2: 6 bits, 64 profiles, exhaustive PASS
+exit m=5 k=2: 10 bits, 1024 profiles, exhaustive PASS
+geometric entropy bound: 600 numerical checks PASS
+harmonic N=10: H-ElogG=1.550393 bits
+harmonic N=100: H-ElogG=2.375005 bits
+harmonic N=1000: H-ElogG=2.904093 bits
+harmonic N=10000: H-ElogG=3.290956 bits
+harmonic N=100000: H-ElogG=3.595760 bits
+Hadamard 2396 positive odd row-sum multisets: 28
+[(1, 3, 19, 45), (1, 9, 17, 45), (1, 9, 33, 35), (1, 21, 27, 35), (3, 3, 13, 47), (3, 3, 23, 43), (3, 5, 29, 39), (3, 9, 25, 41), (3, 17, 27, 37), (5, 9, 9, 47), (5, 9, 21, 43), (5, 11, 15, 45), (5, 11, 27, 39), (5, 15, 25, 39), (5, 21, 29, 33), (7, 13, 33, 33), (7, 15, 21, 41), (7, 23, 27, 33), (9, 11, 13, 45), (9, 13, 25, 39), (9, 19, 27, 35), (9, 25, 27, 31), (11, 15, 23, 39), (11, 15, 31, 33), (15, 17, 19, 39), (15, 19, 21, 37), (17, 17, 27, 33), (17, 21, 21, 35)]
+C7 geometric orbit sweep: 9499 pairs; 0 passing; best None
+C7 orbit m=382 a=7: 382 distinct quantized words, 37 conflicts, 355 verified after greedy deletion
