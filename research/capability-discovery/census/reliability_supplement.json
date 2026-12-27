@@ -1,0 +1,29 @@
+{
+ "ac1_protocol_scale": {
+  "level": 0.632,
+  "representation": 0.365,
+  "transformation": 0.176,
+  "generalization": 0.162,
+  "verification": 0.481,
+  "objective": 0.754,
+  "reuse": 0.654,
+  "rounds": 0.663
+ },
+ "loso_kappa_representation": {
+  "AE": 0.183,
+  "AGE": 0.153,
+  "AT": 0.1,
+  "AUTOGEN": 0.11,
+  "BB": 0.11,
+  "CYPRESS": 0.11,
+  "DC": 0.088,
+  "DGM": 0.11,
+  "FAR": 0.11,
+  "FS": 0.142,
+  "GK": 0.143,
+  "HR": 0.1,
+  "KIDS": 0.146,
+  "SI": 0.146,
+  "SRD": 0.03
+ }
+}

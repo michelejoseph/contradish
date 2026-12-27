@@ -1,3 +1,4 @@
+ok   R10 verdict functions reproduce census_results.json on 23 units (Q1 'rejected', Q2 'rejected')
 == coder1
    ok   R8 every coded value allowed 
    ok   R1 Q1 and Q2 units are L3/L4
@@ -10,6 +11,10 @@
    ok   R5 J->H only removes (Q1 3->3, Q2 3->3)
    ok   R6 demotion leaves no L3
    ok   R6 promotion only adds
+   ok   R9 U,J->S only adds
+   ok   R9 demotion only removes
+   ok   R10 Q1 verdict 'rejected' follows from n1=3, favourable share=1.00
+   ok   R10 Q2 verdict 'rejected' follows from n2=3, loose=3
    ok   R7 Q3 n3 within multi-round; strict within partial
 == coder2
    ok   R8 every coded value allowed 
@@ -23,5 +28,9 @@
    ok   R5 J->H only removes (Q1 0->0, Q2 3->1)
    ok   R6 demotion leaves no L3
    ok   R6 promotion only adds
+   ok   R9 U,J->S only adds
+   ok   R9 demotion only removes
+   ok   R10 Q1 verdict 'indeterminate (documentation)' follows from n1=0, favourable share=0.50
+   ok   R10 Q2 verdict 'rejected' follows from n2=3, loose=4
    ok   R7 Q3 n3 within multi-round; strict within partial
 all consistency checks passed

@@ -42,6 +42,31 @@ def kappa(x, y):
     return po, k
 
 
+def verdict_q1(units):
+    """Frozen Q1 rule (PROTOCOL.md): rejected if n1 >= 1; else meaningful gap only if the share of L3/L4
+    units with representation S under U,J->S is at most 0.25; otherwise indeterminate (documentation).
+    Corrected 2026-12-27: the first version reported 'stands' whenever n1 = 0, which the rule does not allow."""
+    hi, n1 = q1(units)
+    hi_f, n1_f = q1([recode(u, {"U": "S", "J": "S"}, None) for u in units])
+    share = len(n1_f) / len(hi_f) if hi_f else float("nan")
+    if n1:
+        v = "rejected"
+    elif share <= 0.25:
+        v = "meaningful gap"
+    else:
+        v = "indeterminate (documentation)"
+    return [u["id"] for u in hi], n1, share, v
+
+
+def verdict_q2(units):
+    """Frozen Q2 rule: rejected if n2 >= 1; stands as a gap only if also zero with claimed/U counted as
+    measured; otherwise indeterminate (reuse evidence)."""
+    n2 = q2(units)
+    loose = q2(units, ("measured", "claimed", "U"))
+    v = "rejected" if n2 else ("stands as a gap" if not loose else "indeterminate (reuse evidence)")
+    return n2, loose, v
+
+
 def q3(units):
     multi = [u["id"] for u in units if u["rounds"] == "multi-round measured"]
     out = {}
@@ -89,8 +114,8 @@ def main():
     h, s = q1(units2)
     r2 = q2(units2)
     out["coder2_primary"] = {
-        "Q1": {"L3_L4": [u["id"] for u in h], "n1": s, "verdict": "rejected" if s else "stands"},
-        "Q2": {"n2": r2, "verdict": "rejected" if r2 else "stands"},
+        "Q1": dict(zip(("L3_L4", "n1", "favourable_share", "verdict"), verdict_q1(units2))),
+        "Q2": dict(zip(("n2", "n2_loose", "verdict"), verdict_q2(units2))),
         "Q3": q3(units2),
     }
     print("\ncoder 2 primary:", json.dumps(out["coder2_primary"], indent=1))

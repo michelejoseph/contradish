@@ -1,0 +1,24 @@
+units 10; invalid values: 0
+
+content origin by dimension (raw codes): agreement / kappa / AC1
+  D1   1.00 / None / None   A {'H': 10}  B {'H': 10}
+  D2s  0.90 / 0.808 / 0.865   A {'H': 7, 'J': 2, 'Jg': 1}  B {'H': 6, 'J': 2, 'Jg': 2}
+  D2i  0.80 / 0.667 / 0.715   A {'S': 6, 'Jg': 2, 'J': 2}  B {'J': 2, 'S': 5, 'Jg': 3}
+  D3   0.90 / 0.821 / 0.862   A {'S': 6, 'Jg': 2, 'J': 2}  B {'S': 6, 'Jg': 3, 'J': 1}
+  D4   0.80 / 0.688 / 0.763   A {'S': 6, 'J': 2, 'Jg': 2}  B {'S': 5, 'J': 1, 'Jg': 2, 'H': 1, 'U': 1}
+  D5   0.80 / 0.0 / 0.756   A {'H': 10}  B {'H': 8, 'U': 2}
+  D6c  1.00 / 1.0 / 1.0   A {'H': 7, 'Jg': 2, 'J': 1}  B {'H': 7, 'Jg': 2, 'J': 1}
+  D6x  0.90 / 0.787 / 0.882   A {'S': 7, 'J': 2, 'H': 1}  B {'S': 7, 'J': 2, 'U': 1}
+  D7   0.70 / 0.589 / 0.611   A {'J': 4, 'S': 1, 'none': 3, 'U': 2}  B {'J': 4, 'S': 1, 'U': 5}
+  D8i  0.50 / 0.359 / 0.349   A {'S': 4, 'J': 1, 'U': 4, 'none': 1}  B {'S': 2, 'none': 6, 'U': 2}
+  D8o  0.90 / 0.737 / 0.84   A {'none': 7, 'U': 3}  B {'none': 8, 'U': 2}
+  mean agreement on process: 0.88
+  mean agreement on product_type: 0.75
+  mean agreement on basis: 0.85
+
+content origin, primary (Jg as U): {'D1': (1.0, None), 'D2s': (0.9, 0.865), 'D2i': (0.8, 0.715), 'D3': (0.9, 0.862), 'D4': (0.8, 0.749), 'D5': (0.8, 0.756), 'D6c': (1.0, 1.0), 'D6x': (0.9, 0.882), 'D7': (0.7, 0.611), 'D8i': (0.5, 0.349), 'D8o': (0.9, 0.84)}
+content origin, inferred as U: {'D1': (1.0, None), 'D2s': (0.9, 0.865), 'D2i': (0.8, 0.715), 'D3': (0.9, 0.862), 'D4': (0.8, 0.749), 'D5': (0.7, 0.597), 'D6c': (0.9, 0.866), 'D6x': (0.9, 0.882), 'D7': (1.0, 1.0), 'D8i': (0.7, 0.604), 'D8o': (0.8, 0.655)}
+
+counts primary: {"A": {"D2i_S_with_D2s_H": ["AGE-2", "DC-1", "DC-2", "DGM-1"], "D2s_S_or_J": ["FS-1", "SRD-1"], "D3_S_procedure": ["AGE-2", "DC-1", "DC-2", "DGM-1", "FS-1", "SRD-1"], "D8i_S": ["AGE-2", "DC-1", "DC-2", "DGM-1"]}, "B": {"D2i_S_with_D2s_H": ["DC-1", "DC-2", "DGM-1"], "D2s_S_or_J": ["FS-1", "SRD-1"], "D3_S_procedure": ["AGE-2", "DC-1", "DC-2", "DGM-1", "FS-1"], "D8i_S": ["AGE-2", "DGM-1"]}}
+counts inferred as U: {"A": {"D2i_S_with_D2s_H": ["AGE-2", "DC-1", "DC-2", "DGM-1"], "D2s_S_or_J": ["FS-1", "SRD-1"], "D3_S_procedure": ["AGE-2", "DC-1", "DC-2", "DGM-1", "FS-1", "SRD-1"], "D8i_S": ["AGE-2", "DC-1", "DC-2", "DGM-1"]}, "B": {"D2i_S_with_D2s_H": ["DC-1", "DC-2", "DGM-1"], "D2s_S_or_J": ["FS-1", "SRD-1"], "D3_S_procedure": ["AGE-2", "DC-1", "DC-2", "DGM-1", "FS-1"], "D8i_S": ["AGE-2", "DGM-1"]}}
+novelty agreement: 0.9

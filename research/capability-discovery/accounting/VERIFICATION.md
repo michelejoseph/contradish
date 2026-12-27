@@ -34,3 +34,22 @@ Both checkers are instances of Claude, so the check is independent in authorship
   - an unbounded horizon as a way around per-problem diminishing returns;
   - every upper bound on the released log's costs.
 - The statement on diminishing returns is now narrower and correct: removing stationarity is the only way around the per-problem bound, and the counting bounds need monotonicity.
+
+## Round 2 (2026-12-27): theory, identification, census checks and reliability statistics
+
+A second separate agent session checked `THEORY.md`, `IDENTIFICATION.md`, `../census/consistency_checks.py`, `../census/Q1_Q2_AUDIT.md` and `../census/reliability_extended.py`. Its report, code and outputs are in `verification_round2/`, published unchanged. Every number it recomputed matched the files.
+
+| Item | Verdict | Action |
+|---|---|---|
+| T1 | confirmed with corrections | the state must include all held randomness, or randomness must be fresh; advice is one string with no timing channel; "each bit at most halves the cost" withdrawn (counterexample: 1.40 bits give a 5.5×10^9-fold cut); tightness limited to uniform targets |
+| T2 | confirmed, reading rejected | the "→ 0" conclusion withdrawn; the summed bound T2′ added, with proof and check |
+| T3 | confirmed with corrections | S_k restricted to fixed-length or prefix-free states (a one-to-one code violates it by 1.53 bits) |
+| T4 | identity confirmed; one bullet **rejected** | total improvement corrected to H(R_1) − h; the claim that divergent excess entropy avoids diminishing returns withdrawn (Laplace-mixture counterexample); diminishing returns in the information sense are forced for any stationary finite-alphabet stream |
+| CE3, §4–5 | corrected | one-way permutations (stronger than one-way functions); unconditional bounds exist in black-box and restricted models |
+| §6 reactive curricula | corrected | labelled a proposal, not a result |
+| Related work | corrected | Weinberger and Shayevitz, "Guessing with a bit of help", added as the closest prior work to T1 |
+| Identification lemma | confirmed with corrections | mirror case added; "relative to the evidence"; thresholds conditioned on one seed and the compute-spent reading; CPUs per search added to the missing measurements; matched arms qualified as partial |
+| Q1/Q2 explanation | confirmed | none |
+| Q1/Q2 audit, implementation paragraph | **rejected** | `reliability.py` had reimplemented the verdicts wrongly. Coder 2's Q1 verdict corrected from "stands" to **indeterminate (documentation)** in `RELIABILITY.md`, `CENSUS.md`, `Q1_Q2_AUDIT.md` and the research README. The code now applies the frozen rules |
+| consistency_checks.py | confirmed, incomplete | added the combined U,J→S check, demotion-only-removes, verdict-from-counts checks, and a cross-check against `census_results.json` (R9, R10) |
+| reliability_extended.py | confirmed with corrections | AC1 on the protocol's scale reported in `reliability_supplement.json`; leave-one-source-out kappa for representation (0.03 to 0.18) reported; intervals described as approximate and conditional on these coders |

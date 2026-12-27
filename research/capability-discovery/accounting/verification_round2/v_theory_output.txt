@@ -1,0 +1,17 @@
+[1] Massey E[G]>=2^(H-2)(+1 for H>=2) holds on 20000 random dists; min log2E[G]-H found -1.352 (bound -2)
+    note: Massey's bound is far from tight for skewed dists; e.g. point-mass+uniform(M=2^40,e=.05): log2E[G]-H = 32.39
+[2] T1 holds on 458928 exhaustive (R,L)->variable-length prefix-free advice assignments (min slack 1.106) and 20000 randomized-advice cases
+[3] Z outside L_k, n=3: E[C_2]=1, I=0, H(R_2|L_2)=3: T1 would need 0 >= 1: VIOLATED unless Z is part of L_k
+[3] Z outside L_k, n=6: E[C_2]=1, I=0, H(R_2|L_2)=6: T1 would need 0 >= 4: VIOLATED unless Z is part of L_k
+[3] Z outside L_k, n=10: E[C_2]=1, I=0, H(R_2|L_2)=10: T1 would need 0 >= 8: VIOLATED unless Z is part of L_k
+[4] timing channel, uniform R over 16: E[C]=1 with one 1-bit message sent at time R; T1 needs log2 1 + 1 >= 2: VIOLATED unless timing is part of A_k
+[4] timing channel, uniform R over 1024: E[C]=1 with one 1-bit message sent at time R; T1 needs log2 1 + 1 >= 8: VIOLATED unless timing is part of A_k
+[5] point mass (1-e) + uniform tail M=2^20, e=0.05: no advice E[C]=2.62e+04; with E|A|=2.00 bits E[C]=1; reduction factor 2.62e+04 vs 2^E|A| = 4
+[5] point mass (1-e) + uniform tail M=2^40, e=0.01: no advice E[C]=5.5e+09; with E|A|=1.40 bits E[C]=1; reduction factor 5.5e+09 vs 2^E|A| = 2.64
+[6] T3 with S=E|L| (one-to-one, non-prefix state): best H(R)-2-E|L| = 1.530 (K=65536, alpha=0.0, H=7.67, E|L|=4.14); VIOLATION (cost 1, no advice)
+[6b] length-class family: H-2-E|L| = 0.297 (m=160, H=5.75, E|L|=3.45) -> T3 VIOLATED if S_k means expected length of a non-prefix-free state
+[7] T2 inequality H(R_2|L_2) >= H(R_2|R_1) - E|A_1| holds on 3000 random 2-round cases with advice depending on R_2 and Z
+[8] 2nd-order Markov: h_1-h = 0.5256, E = sum(h_k-h) = 0.5403: total improvement of the bound is h_1-h, strictly less than E
+[8b] Laplace mixture: h_k = [(1, 1.0), (2, 0.9183), (10, 0.7817), (100, 0.7284), (1000, 0.7221)], h = 0.7213; sum_(k<=2000)(h_k-h) = 4.880 (grows ~ (1/2)log2 k: divergent E), yet total improvement h_1-h = 0.279 bits and increments ~1/k^2: diminishing returns are NOT avoided
+[9] curriculum consistency m^2/4 vs (m^2+1)/2 confirmed
+[10] block-advice slack = 1 + log2(1+2^-(n-b)) in (1,2]; this is one family, not a general tightness result

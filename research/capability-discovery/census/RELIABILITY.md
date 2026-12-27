@@ -50,13 +50,13 @@ Reliability is **poor for the provenance components** that the decision rules de
 
 | Question | Coder 1 (primary) | Coder 2 (primary) | Same verdict? |
 |---|---|---|---|
-| Q1: an L3/L4 unit with representation S | 3 of 4 (DC-1, DC-2, AGE-2): **rejected** | 0 of 4: **stands** | **No** |
+| Q1: an L3/L4 unit with representation S | 3 of 4 (DC-1, DC-2, AGE-2): **rejected** | 0 of 4; share most favourable to systems (U,J→S) 2/4 = 0.50 > 0.25: **indeterminate (documentation)** *(corrected; first published as "stands")* | **No** |
 | Q2: an L3/L4 unit with representation or transformation S/J and measured reuse | 3 (DC-1, DC-2, AGE-2): **rejected** | 3 (AGE-2, DC-1, DGM-1): **rejected** | Yes, with different units |
 | Q3: net recursive reduction with all costs accounted | multi-round: DC-1; **indeterminate (accounting)** | multi-round: AGE-1, DC-1, DGM-1; **indeterminate (accounting)** | Yes |
 
 Sensitivity on coder 2's codes:
 
-- **Q1** is rejected only if joint attribution is counted as the system's (J→S: DC-1 and DC-2), or if borderline L2 units are promoted to L3 together with U→S (SRD-2) or J→S (five units). Under the primary reading, U→S, U→H and J→H it stands.
+- **Q1** is rejected only if joint attribution is counted as the system's (J→S: DC-1 and DC-2), or if borderline L2 units are promoted to L3 together with U→S (SRD-2) or J→S (five units). Under the primary reading, U→S, U→H and J→H no unit qualifies, but by the frozen rule n1 = 0 yields a gap only if the share under U,J→S is at most 0.25; here it is 0.50, so the verdict is **indeterminate (documentation)**, not "stands" as first published.
 - **Q2** is rejected under every attribution scenario (one unit, DGM-1, under J→H). It is not rejected anywhere once L3 is demoted to L2, as with coder 1.
 - **Q3** stays indeterminate. No unit reports all four costs, and coder 2 codes net cost "no" for every unit.
 
@@ -67,7 +67,7 @@ Sensitivity on coder 2's codes:
 3. **The Q3 verdict reproduces.** Both coders find multi-round evidence without full cost accounting. Coder 2 adds AGE-1 and DGM-1 as multi-round measured, which widens the evidence that systems do measure improvement across rounds, but not net of costs.
 4. **The provenance rubric is not reliable enough** to settle claims about whether a system or a person supplied a representation. A future census on this question would need worked examples for the cases that split these coders (library learners, human-written methods executed by the system, held-out tests designed by people) and a human second coder.
 
-The census verdicts as published are not changed by this note. The record of Q1 should now be read as: **rejected under coder 1, not rejected under coder 2; the rejection depends on attributing joint human–system representations to the system.**
+The census verdicts as published are not changed by this note. The record of Q1 should now be read as: **rejected under coder 1, indeterminate (documentation) under coder 2; the rejection depends on attributing joint human–system representations to the system.**
 
 ## Extended statistics (added 2026-12-27)
 
@@ -106,3 +106,6 @@ What the extra statistics show:
 
 - **2026-12-27.** The original text said that two Claude coders would inflate agreement, so the disagreements were "if anything an underestimate". There is no evidence for that direction, and it has been replaced by the statement that the direction and size are unknown. The same unsupported claim was made in a chat summary; this entry corrects it.
 - **2026-12-27.** The apparent inconsistency between coder 2's zero Q1 units and three Q2 units is explained in `Q1_Q2_AUDIT.md`. Q2's frozen rule accepts joint and transformation provenance, which Q1's does not. It is not a bug, and no verdict is changed.
+- **2026-12-27 (from independent verification, `../accounting/verification_round2/`).** Coder 2's Q1 verdict was first reported as "stands". `reliability.py` had applied "rejected if n1 ≥ 1, else stands", which is not the frozen rule. Under the frozen rule, n1 = 0 is a meaningful gap only if the share of L3/L4 units with representation S under U,J→S is at most 0.25. For coder 2 that share is 2/4 = 0.50, so the verdict is **indeterminate (documentation)**. `reliability.py` now applies the frozen rules (`verdict_q1`, `verdict_q2`). `consistency_checks.py` now checks that each verdict follows from its counts, and that the verdict functions reproduce `census_results.json` (R10). Q2 and Q3 verdicts are unchanged.
+- **2026-12-27.** AC1 in `reliability_extended.py` is computed over the categories either coder used, not over the protocol's full scale. On the protocol's scale (`reliability_supplement.json`), AC1 is 0.632 for level (not 0.582), 0.654 for reuse (not 0.622) and 0.754 for objective (not 0.740). It is unchanged for representation (0.365), transformation (0.176), generalization, verification and rounds.
+- **2026-12-27.** Leave-one-source-out kappa for representation ranges from 0.03 (without SRD) to 0.18 (without AE). No single source drives the low agreement. The cluster-bootstrap intervals, with 15 uneven clusters, are approximate and may be too narrow, and they are conditional on these two coders.

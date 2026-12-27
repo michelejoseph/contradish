@@ -1,0 +1,9 @@
+T2' ok on 3000 random two-round instances
+T4 ok: Laplace-mixture conditional entropy falls from 1.000 to 0.723 by k=399 (total improvement 0.277 bits <= log2|X| = 1), although its excess entropy diverges
+Massey ok on 20000 random distributions
+T1 ok: log2 E[C] + b >= H(R) - 2 on 351536 exhaustive advice assignments
+T1 tightness ok: uniform targets with block advice are within 2 bits of the bound
+T3 ok on 5000 random joint distributions
+excess-entropy identity ok on binary Markov chains (gaps h_k - h summable, total = E)
+curriculum consistency ok: the no-advice lower bound m^2/4 is within a factor ~2 of pair search
+all theory checks passed

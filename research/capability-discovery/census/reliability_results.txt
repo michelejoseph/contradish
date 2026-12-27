@@ -58,12 +58,19 @@ coder 2 primary: {
    "DGM-1"
   ],
   "n1": [],
-  "verdict": "stands"
+  "favourable_share": 0.5,
+  "verdict": "indeterminate (documentation)"
  },
  "Q2": {
   "n2": [
    "AGE-2",
    "DC-1",
+   "DGM-1"
+  ],
+  "n2_loose": [
+   "AGE-2",
+   "DC-1",
+   "DC-2",
    "DGM-1"
   ],
   "verdict": "rejected"

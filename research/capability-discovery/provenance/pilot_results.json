@@ -1,0 +1,1282 @@
+{
+ "n_units": 10,
+ "invalid_values": [],
+ "agreement": {
+  "D1.content_origin": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "H": 10
+   },
+   "B": {
+    "H": 10
+   },
+   "disagreements": []
+  },
+  "D2s.content_origin": {
+   "agreement": 0.9,
+   "kappa": 0.808,
+   "ac1": 0.865,
+   "A": {
+    "H": 7,
+    "J": 2,
+    "Jg": 1
+   },
+   "B": {
+    "H": 6,
+    "J": 2,
+    "Jg": 2
+   },
+   "disagreements": [
+    [
+     "GK-2",
+     "H",
+     "Jg"
+    ]
+   ]
+  },
+  "D2i.content_origin": {
+   "agreement": 0.8,
+   "kappa": 0.667,
+   "ac1": 0.715,
+   "A": {
+    "S": 6,
+    "Jg": 2,
+    "J": 2
+   },
+   "B": {
+    "J": 2,
+    "S": 5,
+    "Jg": 3
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "S",
+     "J"
+    ],
+    [
+     "SI-1",
+     "J",
+     "Jg"
+    ]
+   ]
+  },
+  "D3.content_origin": {
+   "agreement": 0.9,
+   "kappa": 0.821,
+   "ac1": 0.862,
+   "A": {
+    "S": 6,
+    "Jg": 2,
+    "J": 2
+   },
+   "B": {
+    "S": 6,
+    "Jg": 3,
+    "J": 1
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "J",
+     "Jg"
+    ]
+   ]
+  },
+  "D4.content_origin": {
+   "agreement": 0.8,
+   "kappa": 0.688,
+   "ac1": 0.763,
+   "A": {
+    "S": 6,
+    "J": 2,
+    "Jg": 2
+   },
+   "B": {
+    "S": 5,
+    "J": 1,
+    "Jg": 2,
+    "H": 1,
+    "U": 1
+   },
+   "disagreements": [
+    [
+     "KIDS-1",
+     "J",
+     "H"
+    ],
+    [
+     "SI-1",
+     "S",
+     "U"
+    ]
+   ]
+  },
+  "D5.content_origin": {
+   "agreement": 0.8,
+   "kappa": 0.0,
+   "ac1": 0.756,
+   "A": {
+    "H": 10
+   },
+   "B": {
+    "H": 8,
+    "U": 2
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "H",
+     "U"
+    ],
+    [
+     "GK-2",
+     "H",
+     "U"
+    ]
+   ]
+  },
+  "D6c.content_origin": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0,
+   "A": {
+    "H": 7,
+    "Jg": 2,
+    "J": 1
+   },
+   "B": {
+    "H": 7,
+    "Jg": 2,
+    "J": 1
+   },
+   "disagreements": []
+  },
+  "D6x.content_origin": {
+   "agreement": 0.9,
+   "kappa": 0.787,
+   "ac1": 0.882,
+   "A": {
+    "S": 7,
+    "J": 2,
+    "H": 1
+   },
+   "B": {
+    "S": 7,
+    "J": 2,
+    "U": 1
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "H",
+     "U"
+    ]
+   ]
+  },
+  "D7.content_origin": {
+   "agreement": 0.7,
+   "kappa": 0.589,
+   "ac1": 0.611,
+   "A": {
+    "J": 4,
+    "S": 1,
+    "none": 3,
+    "U": 2
+   },
+   "B": {
+    "J": 4,
+    "S": 1,
+    "U": 5
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "none",
+     "U"
+    ],
+    [
+     "GK-2",
+     "none",
+     "U"
+    ],
+    [
+     "SRD-1",
+     "none",
+     "U"
+    ]
+   ]
+  },
+  "D8i.content_origin": {
+   "agreement": 0.5,
+   "kappa": 0.359,
+   "ac1": 0.349,
+   "A": {
+    "S": 4,
+    "J": 1,
+    "U": 4,
+    "none": 1
+   },
+   "B": {
+    "S": 2,
+    "none": 6,
+    "U": 2
+   },
+   "disagreements": [
+    [
+     "DC-1",
+     "S",
+     "none"
+    ],
+    [
+     "DC-2",
+     "S",
+     "none"
+    ],
+    [
+     "FS-1",
+     "J",
+     "none"
+    ],
+    [
+     "KIDS-1",
+     "U",
+     "none"
+    ],
+    [
+     "SRD-1",
+     "U",
+     "none"
+    ]
+   ]
+  },
+  "D8o.content_origin": {
+   "agreement": 0.9,
+   "kappa": 0.737,
+   "ac1": 0.84,
+   "A": {
+    "none": 7,
+    "U": 3
+   },
+   "B": {
+    "none": 8,
+    "U": 2
+   },
+   "disagreements": [
+    [
+     "SRD-1",
+     "U",
+     "none"
+    ]
+   ]
+  },
+  "D1.process": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "manual": 10
+   },
+   "B": {
+    "manual": 10
+   },
+   "disagreements": []
+  },
+  "D2s.process": {
+   "agreement": 0.8,
+   "kappa": 0.583,
+   "ac1": 0.739,
+   "A": {
+    "manual": 8,
+    "U": 1,
+    "exec-H": 1
+   },
+   "B": {
+    "manual": 6,
+    "exec-H": 2,
+    "U": 2
+   },
+   "disagreements": [
+    [
+     "FS-1",
+     "manual",
+     "exec-H"
+    ],
+    [
+     "GK-2",
+     "manual",
+     "U"
+    ]
+   ]
+  },
+  "D2i.process": {
+   "agreement": 0.9,
+   "kappa": 0.737,
+   "ac1": 0.84,
+   "A": {
+    "exec-H": 8,
+    "U": 2
+   },
+   "B": {
+    "exec-H": 7,
+    "U": 3
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "exec-H",
+     "U"
+    ]
+   ]
+  },
+  "D3.process": {
+   "agreement": 0.9,
+   "kappa": 0.737,
+   "ac1": 0.84,
+   "A": {
+    "exec-H": 8,
+    "U": 2
+   },
+   "B": {
+    "exec-H": 7,
+    "U": 3
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "exec-H",
+     "U"
+    ]
+   ]
+  },
+  "D4.process": {
+   "agreement": 0.8,
+   "kappa": 0.565,
+   "ac1": 0.743,
+   "A": {
+    "exec-H": 8,
+    "U": 2
+   },
+   "B": {
+    "exec-H": 6,
+    "U": 3,
+    "manual": 1
+   },
+   "disagreements": [
+    [
+     "KIDS-1",
+     "exec-H",
+     "manual"
+    ],
+    [
+     "SI-1",
+     "exec-H",
+     "U"
+    ]
+   ]
+  },
+  "D5.process": {
+   "agreement": 0.8,
+   "kappa": 0.0,
+   "ac1": 0.756,
+   "A": {
+    "manual": 10
+   },
+   "B": {
+    "manual": 8,
+    "U": 2
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "manual",
+     "U"
+    ],
+    [
+     "GK-2",
+     "manual",
+     "U"
+    ]
+   ]
+  },
+  "D6c.process": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0,
+   "A": {
+    "manual": 7,
+    "U": 2,
+    "exec-H": 1
+   },
+   "B": {
+    "manual": 7,
+    "U": 2,
+    "exec-H": 1
+   },
+   "disagreements": []
+  },
+  "D6x.process": {
+   "agreement": 0.9,
+   "kappa": 0.778,
+   "ac1": 0.871,
+   "A": {
+    "exec-H": 7,
+    "U": 2,
+    "manual": 1
+   },
+   "B": {
+    "exec-H": 7,
+    "U": 3
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "manual",
+     "U"
+    ]
+   ]
+  },
+  "D7.process": {
+   "agreement": 0.9,
+   "kappa": 0.818,
+   "ac1": 0.863,
+   "A": {
+    "exec-H": 5,
+    "U": 5
+   },
+   "B": {
+    "exec-H": 4,
+    "exec-S": 1,
+    "U": 5
+   },
+   "disagreements": [
+    [
+     "DGM-1",
+     "exec-H",
+     "exec-S"
+    ]
+   ]
+  },
+  "D8i.process": {
+   "agreement": 0.7,
+   "kappa": 0.423,
+   "ac1": 0.604,
+   "A": {
+    "exec-H": 4,
+    "manual": 1,
+    "U": 5
+   },
+   "B": {
+    "exec-H": 2,
+    "U": 8
+   },
+   "disagreements": [
+    [
+     "DC-1",
+     "exec-H",
+     "U"
+    ],
+    [
+     "DC-2",
+     "exec-H",
+     "U"
+    ],
+    [
+     "FS-1",
+     "manual",
+     "U"
+    ]
+   ]
+  },
+  "D8o.process": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "U": 10
+   },
+   "B": {
+    "U": 10
+   },
+   "disagreements": []
+  },
+  "D1.product_type": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0,
+   "A": {
+    "procedure": 4,
+    "object": 6
+   },
+   "B": {
+    "procedure": 4,
+    "object": 6
+   },
+   "disagreements": []
+  },
+  "D2s.product_type": {
+   "agreement": 0.9,
+   "kappa": 0.0,
+   "ac1": 0.89,
+   "A": {
+    "object": 9,
+    "n/a": 1
+   },
+   "B": {
+    "object": 10
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "n/a",
+     "object"
+    ]
+   ]
+  },
+  "D2i.product_type": {
+   "agreement": 0.7,
+   "kappa": 0.516,
+   "ac1": 0.576,
+   "A": {
+    "procedure": 5,
+    "n/a": 2,
+    "object": 3
+   },
+   "B": {
+    "object": 6,
+    "procedure": 4
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "procedure",
+     "object"
+    ],
+    [
+     "GK-1",
+     "n/a",
+     "object"
+    ],
+    [
+     "GK-2",
+     "n/a",
+     "object"
+    ]
+   ]
+  },
+  "D3.product_type": {
+   "agreement": 0.7,
+   "kappa": -0.071,
+   "ac1": 0.654,
+   "A": {
+    "procedure": 8,
+    "n/a": 2
+   },
+   "B": {
+    "procedure": 9,
+    "object": 1
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "n/a",
+     "procedure"
+    ],
+    [
+     "GK-2",
+     "n/a",
+     "procedure"
+    ],
+    [
+     "SRD-1",
+     "procedure",
+     "object"
+    ]
+   ]
+  },
+  "D4.product_type": {
+   "agreement": 0.8,
+   "kappa": 0.0,
+   "ac1": 0.756,
+   "A": {
+    "object": 8,
+    "n/a": 2
+   },
+   "B": {
+    "object": 10
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "n/a",
+     "object"
+    ],
+    [
+     "GK-2",
+     "n/a",
+     "object"
+    ]
+   ]
+  },
+  "D5.product_type": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "criterion": 10
+   },
+   "B": {
+    "criterion": 10
+   },
+   "disagreements": []
+  },
+  "D6c.product_type": {
+   "agreement": 0.8,
+   "kappa": 0.0,
+   "ac1": 0.756,
+   "A": {
+    "criterion": 8,
+    "n/a": 2
+   },
+   "B": {
+    "criterion": 10
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "GK-2",
+     "n/a",
+     "criterion"
+    ]
+   ]
+  },
+  "D6x.product_type": {
+   "agreement": 0.0,
+   "kappa": 0.0,
+   "ac1": -1.0,
+   "A": {
+    "n/a": 10
+   },
+   "B": {
+    "criterion": 10
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "DC-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "DC-2",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "DGM-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "FS-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "GK-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "GK-2",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "KIDS-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "SI-1",
+     "n/a",
+     "criterion"
+    ],
+    [
+     "SRD-1",
+     "n/a",
+     "criterion"
+    ]
+   ]
+  },
+  "D7.product_type": {
+   "agreement": 0.6,
+   "kappa": 0.216,
+   "ac1": 0.486,
+   "A": {
+    "n/a": 9,
+    "procedure": 1
+   },
+   "B": {
+    "procedure": 4,
+    "object": 1,
+    "n/a": 5
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "n/a",
+     "procedure"
+    ],
+    [
+     "DC-1",
+     "n/a",
+     "procedure"
+    ],
+    [
+     "DGM-1",
+     "n/a",
+     "procedure"
+    ],
+    [
+     "FS-1",
+     "n/a",
+     "object"
+    ]
+   ]
+  },
+  "D8i.product_type": {
+   "agreement": 0.7,
+   "kappa": 0.4,
+   "ac1": 0.45,
+   "A": {
+    "procedure": 5,
+    "n/a": 5
+   },
+   "B": {
+    "procedure": 2,
+    "n/a": 8
+   },
+   "disagreements": [
+    [
+     "DC-1",
+     "procedure",
+     "n/a"
+    ],
+    [
+     "DC-2",
+     "procedure",
+     "n/a"
+    ],
+    [
+     "FS-1",
+     "procedure",
+     "n/a"
+    ]
+   ]
+  },
+  "D8o.product_type": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "n/a": 10
+   },
+   "B": {
+    "n/a": 10
+   },
+   "disagreements": []
+  },
+  "D1.basis": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 10
+   },
+   "disagreements": []
+  },
+  "D2s.basis": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 10
+   },
+   "disagreements": []
+  },
+  "D2i.basis": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 10
+   },
+   "disagreements": []
+  },
+  "D3.basis": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 10
+   },
+   "disagreements": []
+  },
+  "D4.basis": {
+   "agreement": 0.9,
+   "kappa": 0.0,
+   "ac1": 0.89,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 9,
+    "none": 1
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "documented",
+     "none"
+    ]
+   ]
+  },
+  "D5.basis": {
+   "agreement": 0.7,
+   "kappa": 0.0,
+   "ac1": 0.654,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "inferred": 1,
+    "documented": 7,
+    "none": 2
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "documented",
+     "inferred"
+    ],
+    [
+     "GK-1",
+     "documented",
+     "none"
+    ],
+    [
+     "GK-2",
+     "documented",
+     "none"
+    ]
+   ]
+  },
+  "D6c.basis": {
+   "agreement": 0.9,
+   "kappa": 0.0,
+   "ac1": 0.89,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "inferred": 1,
+    "documented": 9
+   },
+   "disagreements": [
+    [
+     "AGE-2",
+     "documented",
+     "inferred"
+    ]
+   ]
+  },
+  "D6x.basis": {
+   "agreement": 0.9,
+   "kappa": 0.0,
+   "ac1": 0.89,
+   "A": {
+    "documented": 10
+   },
+   "B": {
+    "documented": 9,
+    "none": 1
+   },
+   "disagreements": [
+    [
+     "SI-1",
+     "documented",
+     "none"
+    ]
+   ]
+  },
+  "D7.basis": {
+   "agreement": 0.7,
+   "kappa": 0.538,
+   "ac1": 0.57,
+   "A": {
+    "documented": 5,
+    "inferred": 3,
+    "none": 2
+   },
+   "B": {
+    "documented": 5,
+    "none": 5
+   },
+   "disagreements": [
+    [
+     "GK-1",
+     "inferred",
+     "none"
+    ],
+    [
+     "GK-2",
+     "inferred",
+     "none"
+    ],
+    [
+     "SRD-1",
+     "inferred",
+     "none"
+    ]
+   ]
+  },
+  "D8i.basis": {
+   "agreement": 0.5,
+   "kappa": 0.342,
+   "ac1": 0.251,
+   "A": {
+    "documented": 5,
+    "none": 4,
+    "inferred": 1
+   },
+   "B": {
+    "documented": 2,
+    "inferred": 6,
+    "none": 2
+   },
+   "disagreements": [
+    [
+     "DC-1",
+     "documented",
+     "inferred"
+    ],
+    [
+     "DC-2",
+     "documented",
+     "inferred"
+    ],
+    [
+     "FS-1",
+     "documented",
+     "inferred"
+    ],
+    [
+     "KIDS-1",
+     "none",
+     "inferred"
+    ],
+    [
+     "SRD-1",
+     "none",
+     "inferred"
+    ]
+   ]
+  },
+  "D8o.basis": {
+   "agreement": 0.7,
+   "kappa": 0.559,
+   "ac1": 0.557,
+   "A": {
+    "documented": 4,
+    "inferred": 3,
+    "none": 3
+   },
+   "B": {
+    "documented": 2,
+    "inferred": 6,
+    "none": 2
+   },
+   "disagreements": [
+    [
+     "DC-1",
+     "documented",
+     "inferred"
+    ],
+    [
+     "DC-2",
+     "documented",
+     "inferred"
+    ],
+    [
+     "SRD-1",
+     "none",
+     "inferred"
+    ]
+   ]
+  }
+ },
+ "content_origin_primary": {
+  "D1": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null
+  },
+  "D2s": {
+   "agreement": 0.9,
+   "kappa": 0.808,
+   "ac1": 0.865
+  },
+  "D2i": {
+   "agreement": 0.8,
+   "kappa": 0.667,
+   "ac1": 0.715
+  },
+  "D3": {
+   "agreement": 0.9,
+   "kappa": 0.821,
+   "ac1": 0.862
+  },
+  "D4": {
+   "agreement": 0.8,
+   "kappa": 0.677,
+   "ac1": 0.749
+  },
+  "D5": {
+   "agreement": 0.8,
+   "kappa": 0.0,
+   "ac1": 0.756
+  },
+  "D6c": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0
+  },
+  "D6x": {
+   "agreement": 0.9,
+   "kappa": 0.787,
+   "ac1": 0.882
+  },
+  "D7": {
+   "agreement": 0.7,
+   "kappa": 0.589,
+   "ac1": 0.611
+  },
+  "D8i": {
+   "agreement": 0.5,
+   "kappa": 0.359,
+   "ac1": 0.349
+  },
+  "D8o": {
+   "agreement": 0.9,
+   "kappa": 0.737,
+   "ac1": 0.84
+  }
+ },
+ "counts_primary": {
+  "A": {
+   "D2i_S_with_D2s_H": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ],
+   "D2s_S_or_J": [
+    "FS-1",
+    "SRD-1"
+   ],
+   "D3_S_procedure": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1",
+    "FS-1",
+    "SRD-1"
+   ],
+   "D8i_S": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ]
+  },
+  "B": {
+   "D2i_S_with_D2s_H": [
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ],
+   "D2s_S_or_J": [
+    "FS-1",
+    "SRD-1"
+   ],
+   "D3_S_procedure": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1",
+    "FS-1"
+   ],
+   "D8i_S": [
+    "AGE-2",
+    "DGM-1"
+   ]
+  }
+ },
+ "content_origin_inferred_as_U": {
+  "D1": {
+   "agreement": 1.0,
+   "kappa": null,
+   "ac1": null
+  },
+  "D2s": {
+   "agreement": 0.9,
+   "kappa": 0.808,
+   "ac1": 0.865
+  },
+  "D2i": {
+   "agreement": 0.8,
+   "kappa": 0.667,
+   "ac1": 0.715
+  },
+  "D3": {
+   "agreement": 0.9,
+   "kappa": 0.821,
+   "ac1": 0.862
+  },
+  "D4": {
+   "agreement": 0.8,
+   "kappa": 0.677,
+   "ac1": 0.749
+  },
+  "D5": {
+   "agreement": 0.7,
+   "kappa": 0.0,
+   "ac1": 0.597
+  },
+  "D6c": {
+   "agreement": 0.9,
+   "kappa": 0.804,
+   "ac1": 0.866
+  },
+  "D6x": {
+   "agreement": 0.9,
+   "kappa": 0.787,
+   "ac1": 0.882
+  },
+  "D7": {
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0
+  },
+  "D8i": {
+   "agreement": 0.7,
+   "kappa": 0.423,
+   "ac1": 0.604
+  },
+  "D8o": {
+   "agreement": 0.8,
+   "kappa": 0.545,
+   "ac1": 0.655
+  }
+ },
+ "counts_inferred_as_U": {
+  "A": {
+   "D2i_S_with_D2s_H": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ],
+   "D2s_S_or_J": [
+    "FS-1",
+    "SRD-1"
+   ],
+   "D3_S_procedure": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1",
+    "FS-1",
+    "SRD-1"
+   ],
+   "D8i_S": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ]
+  },
+  "B": {
+   "D2i_S_with_D2s_H": [
+    "DC-1",
+    "DC-2",
+    "DGM-1"
+   ],
+   "D2s_S_or_J": [
+    "FS-1",
+    "SRD-1"
+   ],
+   "D3_S_procedure": [
+    "AGE-2",
+    "DC-1",
+    "DC-2",
+    "DGM-1",
+    "FS-1"
+   ],
+   "D8i_S": [
+    "AGE-2",
+    "DGM-1"
+   ]
+  }
+ },
+ "novelty": {
+  "A": {
+   "AGE-2": "U",
+   "DC-1": "U",
+   "DC-2": "rediscovery",
+   "DGM-1": "U",
+   "FS-1": "new to people",
+   "GK-1": "new to people",
+   "GK-2": "new to people",
+   "KIDS-1": "rediscovery",
+   "SI-1": "rediscovery",
+   "SRD-1": "U"
+  },
+  "B": {
+   "AGE-2": "U",
+   "DC-1": "U",
+   "DC-2": "rediscovery",
+   "DGM-1": "U",
+   "FS-1": "new to people",
+   "GK-1": "new to people",
+   "GK-2": "new to people",
+   "KIDS-1": "rediscovery",
+   "SI-1": "rediscovery",
+   "SRD-1": "new to people"
+  },
+  "agreement": 0.9
+ }
+}

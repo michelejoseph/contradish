@@ -1,0 +1,1271 @@
+{
+ "coder": "A",
+ "complied_with_blinding": true,
+ "notes": [
+  "Product type has no value for a dimension whose artifact is an act rather than an artifact (D6x execution, D7 application); I used n/a there, though section 3 lists only procedure, object, criterion (n/a appears only in the task instructions).",
+  "Process has no value for a dimension coded content 'none' or 'Jg'; I used U, which conflates 'unknown' with 'not applicable'.",
+  "Basis: section 3 says 'none' is used only with U, but gives no rule for content 'none'. I used documented or inferred for 'none', with evidence.",
+  "J with a single process field: when a person chose among menu options or supplied parameters and the system executed (KIDS, Liu-Stoller, FunSearch D4), process must be one value. I used exec-H, recording the manual share in the evidence; there is no 'mixed' process.",
+  "D8i boundary case versus DreamCoder: section 5 codes 'a library learner over a human base language' as D8i none, but DreamCoder also trains a recognition network that changes how candidates are proposed. Section 2's definition of D8i fits that. I coded D8i S, exec-H for DC-1 and DC-2. A coder following the boundary row literally would code none.",
+  "D2 for systems where the gain is a procedure (DGM agent code, AlgoEvo skills): it is unclear whether the 'representation carrying the computational advantage' is the codebase or skill format (space) and its content (instance), or whether D2 does not occur. I coded the codebase or skill schema as D2s and the specific content as D2i, which partly duplicates D3.",
+  "D2i and D3 overlap when the discovered artifact is a single formula or program (FunSearch priority function, SRD law). The framework does not say whether the same artifact can be coded at both.",
+  "D7 'subsequent application': it is unclear whether a human-designed transfer experiment counts as application by the system. I coded J (people chose the target, the system applied it). It is also unclear whether reuse within one run (DreamCoder physics) counts; I coded S.",
+  "D7 versus D2s or D8i in FunSearch: people carrying the symmetry noticed in I(12,7) to higher dimensions counts at D2s (the boundary-case row), at D7 and at D8i (refining the search). The framework does not say whether one event may be coded on several dimensions.",
+  "Jg scope: GK's single global statement ('collaborative effort of humans and a long-horizon AI research system') is about discovery. I applied it to D2i, D3, D4 and D6c, but not to D1 and D5, which are documented as prior human literature. Where a Jg statement stops is a coder judgment.",
+  "DreamCoder p.16's remark that 'every AI system is in reality the joint product of human and machine intelligence' is a generic global joint statement. I did not treat it as Jg for any dimension, since it is not about this work's components.",
+  "Unit scope: FS-1 combines the n=8 cap set (manual simplification of the program into an explicit construction, Fig 4c) and the admissible-set capacity bound (human-identified symmetry). I coded the capacity-bound route; the cap-set route would differ at D2s (H) and add a manual step after D2i.",
+  "DR1 versus 'monitoring': DGM says the authors 'actively monitor agent performance and code changes'. I did not treat monitoring as selection or editing, since no intervention is documented.",
+  "DR5 versus 'none': for fixed pipelines (Liu-Stoller, KIDS outer loop, FunSearch outer loop), choosing 'none' (inferred from a described fixed mechanism) or 'U' (not stated) is a judgment the rules do not settle.",
+  "Two sources were read only through a fetch tool's extract (KIDS TSE-90, Liu-Stoller ESOP99), and the second-listed versions (Smith and Lowry 1990; HOSC 2003; DreamCoder PLDI 2021 and RSTA 2023) were not read because hosts were blocked or the items were not open access. Codes for those units rest on less complete reading.",
+  "Novelty for multi-part units (KIDS 'over fifty problems', DC-1 libraries) has no rule for units where some parts are documented rediscoveries and the rest are uncharacterized."
+ ],
+ "units": [
+  {
+   "id": "AGE-2",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 4.4 and App F.1; App C.3 'Parameter setting'",
+      "paraphrase": "The authors construct the method skills from six established methods and the runs start from LLM4AD's fixed initial code templates, instance pools and objective routines."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.2; App B.3 (Fig 5); App B.4 Table 7",
+      "paraphrase": "The paper's design fixes the skill format (YAML frontmatter declaring roles, interfaces, principles, evaluation conventions plus Markdown guidance) and the experience-card schema into which patterns can be written."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.2 'Evolution', Sec 3.4, App B.3 Algorithm 5; Fig 8",
+      "paraphrase": "Once a skill owns at least mu=2 experience trees the agent summarizes the most salient patterns and refines the skill with the summary, 'without requiring manual redesign'; Fig 8 shows the resulting 'Experience Upgraded' entries."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.3 Level 1; App B.4 Algorithm 6; Fig 9",
+      "paraphrase": "The design patterns recorded on validated cards (e.g. replacing a distance-only score with a regret-based score) are produced by the LLM agent's own edits and summaries inside the human-written loop."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.3 (UCB selection, Eq 5); App B.4 Algorithm 6; Table 5 'Commit'",
+      "paraphrase": "The agent sets each card's mode to validated or avoid and cards are selected by a human-specified situation-conditioned UCB rule; no human filtering of cards is described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Def 2.3 (Eq 2-3); Sec 4.1; App C.3",
+      "paraphrase": "The objective F_d and the evaluation entry points, instance splits and objective routines are fixed by the LLM4AD benchmark and the authors' protocol."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 App C.3-C.4; App F.5 'Optimized and Validated Skills'",
+      "paraphrase": "Checks are the shared human-provided evaluation harness with anti-cheating counters; the authors state that skill refinement is posterior summarization without held-out validation or testing before adoption."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Table 5 'Evaluate'; App C.4",
+      "paraphrase": "Candidates are executed and scored automatically through the shared evaluation entry point, with automatic budget counters invalidating runs that bypass it."
+     }
+    },
+    "D7": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 4.3 'Cross-task transfer', Table 4; Fig 8",
+      "paraphrase": "The authors chose source-target pairs (CVRP->CVRP-DR, TSP->Bi-TSP) and made the bank available; the agent reused the distilled patterns (e.g. edge-scoring rules) on the target task."
+     }
+    },
+    "D8i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.2 'Evolution'; Sec 3.4; Algorithm 1 line 11",
+      "paraphrase": "Refining the activated skill changes the guidance the agent uses to propose and evaluate candidates on later tasks, and the refinement is written by the agent."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "AlgoEvo arXiv:2609.15820v2 Sec 3.4; Algorithm 1; Sec 3.2",
+      "paraphrase": "The five-stage loop of Algorithm 1 is fixed; the paper says new paradigms are handled by changing skills, not the engine, 'without ... structural modifications'."
+     }
+    }
+   },
+   "novelty": {
+    "code": "U",
+    "evidence": {
+     "locator": "AlgoEvo arXiv:2609.15820v2 Sec 4.3-4.4, App F.1, F.5",
+     "paraphrase": "The paper reports performance gains and transfer but does not claim the consolidated patterns are new to people; method skills are distilled from established methods."
+    }
+   },
+   "depth": "sections (main text in full; appendices B, C and F.1/F.5 read; other appendices only via keyword search)",
+   "source_read": "arXiv:2609.15820v2 (27 Sep 2026), PDF from arxiv.org"
+  },
+  {
+   "id": "DC-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.9 'Results'; pp.10-11",
+      "paraphrase": "Each domain starts from a person-supplied basis (e.g. a generic functional programming basis with map, fold, cons, car, cdr; pen control and arithmetic for LOGO and towers)."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.9 (list tasks 'taken from (17)', SyGuS 2017 problems); pp.9-11",
+      "paraphrase": "The checks are the human-curated task specifications (input/output examples, images, scenes) from prior benchmarks; the paper says the 128 text-editing training tasks were automatically generated without saying who wrote the generator."
+     }
+    },
+    "D7": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.9 and Fig 6A",
+      "paraphrase": "The authors split each domain into train and held-out test tasks; the system used its learned library and recognition model to solve the held-out tasks."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.6-8 'Abstraction phase'; Eq 1",
+      "paraphrase": "The authors define the space of libraries as lambda-calculus abstractions obtained from refactorings bounded to 3 evaluation steps, scored under a description-length prior."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.4-8 'Abstraction phase'; Fig 1B; Fig 3",
+      "paraphrase": "The specific library routines are found by the authors' compression algorithm executing over programs found during waking; no person chose them."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.5 incl. footnote 1; Fig 1B",
+      "paraphrase": "The efficiency comes from learned library routines that shorten solutions (reducing search depth) and the learned recognition model (reducing breadth), both produced by the human-written wake-sleep procedure."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.5-7 'Wake phase'",
+      "paraphrase": "Programs are enumerated in order of the learned recognition model and a beam of the k=5 highest-posterior programs is kept, with no human filtering described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 Eq 1, pp.5-7",
+      "paraphrase": "The objective is the authors' Bayesian criterion: likelihood times description-length prior for programs, and library prior plus refactored program lengths for abstraction."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.5 'Wake phase'",
+      "paraphrase": "During search each enumerated program is automatically checked for positive likelihood on the task's examples."
+     }
+    },
+    "D8i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.2-3 and p.5",
+      "paraphrase": "The system 'learns to learn': the library (prior) and the recognition network that proposes candidates are both changed across iterations by the human-written learning procedure."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 Eq 1; Fig 2",
+      "paraphrase": "The wake / abstraction / dreaming cycle is a fixed iteration of the authors' updates and is not itself changed."
+     }
+    }
+   },
+   "novelty": {
+    "code": "U",
+    "evidence": {
+     "locator": "DreamCoder arXiv:2006.08381v1 Abstract; p.9",
+     "paraphrase": "For the libraries as a whole the paper makes no claim of novelty to people; some components are explicitly called rediscoveries (e.g. filter), others (drawing and tower routines) are not characterized."
+    }
+   },
+   "depth": "full text of the arXiv preprint main text (supplement not available in the fetched file)",
+   "source_read": "arXiv:2006.08381v1 (15 Jun 2020); PLDI 2021 and Phil. Trans. R. Soc. A 2023 versions not accessible (publisher hosts blocked; Europe PMC record not open access)"
+  },
+  {
+   "id": "DC-2",
+   "dims": {
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.6-8 'Abstraction phase'; Eq 1",
+      "paraphrase": "The authors define the space of libraries as lambda-calculus abstractions obtained from refactorings bounded to 3 evaluation steps, scored under a description-length prior."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.4-8 'Abstraction phase'; Fig 1B; Fig 3",
+      "paraphrase": "The specific library routines are found by the authors' compression algorithm executing over programs found during waking; no person chose them."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.5 incl. footnote 1; Fig 1B",
+      "paraphrase": "The efficiency comes from learned library routines that shorten solutions (reducing search depth) and the learned recognition model (reducing breadth), both produced by the human-written wake-sleep procedure."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.5-7 'Wake phase'",
+      "paraphrase": "Programs are enumerated in order of the learned recognition model and a beam of the k=5 highest-posterior programs is kept, with no human filtering described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 Eq 1, pp.5-7",
+      "paraphrase": "The objective is the authors' Bayesian criterion: likelihood times description-length prior for programs, and library prior plus refactored program lengths for abstraction."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.5 'Wake phase'",
+      "paraphrase": "During search each enumerated program is automatically checked for positive likelihood on the task's examples."
+     }
+    },
+    "D8i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.2-3 and p.5",
+      "paraphrase": "The system 'learns to learn': the library (prior) and the recognition network that proposes candidates are both changed across iterations by the human-written learning procedure."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 Eq 1; Fig 2",
+      "paraphrase": "The wake / abstraction / dreaming cycle is a fixed iteration of the authors' updates and is not itself changed."
+     }
+    },
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 pp.14-16; Fig 7",
+      "paraphrase": "For physics the authors initialize with recursive sequence primitives (map, fold) and arithmetic on numerical data from 60 laws from AP/MCAT cheat sheets; for recursion, a minimal subset of 1959 Lisp primitives with the Y combinator."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.14",
+      "paraphrase": "The checks are numerical examples generated from 60 known laws taken from physics cheat sheets and 20 introductory programming tasks chosen by the authors."
+     }
+    },
+    "D7": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DreamCoder arXiv:2006.08381v1 p.14; Fig 7A",
+      "paraphrase": "Within the run the system reused learned vector-algebra concepts and an inverse-square schema to express several laws (Newton's and Coulomb's)."
+     }
+    }
+   },
+   "novelty": {
+    "code": "rediscovery",
+    "evidence": {
+     "locator": "DreamCoder arXiv:2006.08381v1 Abstract; pp.14-16; Fig 7B caption",
+     "paraphrase": "The paper says the system 'rediscovers' the basics of functional programming, vector algebra and classical physics and 'retraced the discovery of origami programming'."
+    }
+   },
+   "depth": "full text of the arXiv preprint main text (supplement not available in the fetched file)",
+   "source_read": "arXiv:2006.08381v1 (15 Jun 2020); PLDI 2021 and Phil. Trans. R. Soc. A 2023 versions not accessible"
+  },
+  {
+   "id": "DGM-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 4.1; App C.1",
+      "paraphrase": "The run starts from one intentionally lightweight base agent written by the authors: a frozen FM with a Bash tool and an edit tool and a single input prompt."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 3 'Self-referential Self-improvement'",
+      "paraphrase": "The authors define the space as the agent's own Python code repository (prompts, workflows, tools), excluding the open-ended exploration process."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 4.4; Fig 3; App F.1",
+      "paraphrase": "The specific agent codebases, shown as diff patches in App F, were written by the self-modifying agents."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 App C.3; Sec 4.4; Fig 3",
+      "paraphrase": "A separate FM (o1) with a fixed prompt diagnoses evaluation logs and proposes a feature, and the coding agent implements it; this yielded granular editing, context summarization and FM-based evaluation of candidate solutions."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 3 'Population-based Open-ended Exploration'; Sec 4.2; App C.2",
+      "paraphrase": "Parent selection follows a human-written score- and children-weighted rule, and staged evaluation thresholds (a 40% heuristic chosen by the authors) and a validity filter decide which agents are kept; no human picking of agents is described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 1 ('key assumption'); Sec 4.2",
+      "paraphrase": "The authors chose benchmark success on SWE-bench Verified and Polyglot as the measure of better coding and self-improvement ability."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 4.2",
+      "paraphrase": "The checks are the benchmark tasks and their ground-truth tests, with SWE-bench Verified described as a human-filtered subset."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 3; Sec 4.2; App C.4",
+      "paraphrase": "Each new agent is evaluated automatically on the benchmark subsets."
+     }
+    },
+    "D7": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 4.4; Fig 4",
+      "paraphrase": "The authors chose transfers to other FMs, the other benchmark and other languages; the discovered agent code was run unchanged on them."
+     }
+    },
+    "D8i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Abstract; Sec 3",
+      "paraphrase": "Agents modify their own code, which includes their ability to self-modify, inside the fixed loop."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "DGM arXiv:2505.22954v3 Sec 3 end",
+      "paraphrase": "The paper states the open-ended exploration process (archive maintenance, parent selection) is fixed and not modifiable by the DGM."
+     }
+    }
+   },
+   "novelty": {
+    "code": "U",
+    "evidence": {
+     "locator": "DGM arXiv:2505.22954v3 Sec 4.4; Sec 6",
+     "paraphrase": "The paper compares discovered agents to handcrafted ones and notes elaborate human techniques, but does not claim the individual improvements are new to people."
+    }
+   },
+   "depth": "sections (main text in full; appendices C.1-C.4 and F.1 opening read; other appendices via keyword search)",
+   "source_read": "arXiv:2505.22954v3 (12 Mar 2026; ICLR 2026 version), PDF from arxiv.org"
+  },
+  {
+   "id": "FS-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Specification' section; Fig 2a",
+      "paraphrase": "The users supply the evaluate function, a trivial initial priority function and a greedy skeleton, and use a pretrained code LLM (Codey)."
+     }
+    },
+    "D2s": {
+     "content_origin": "J",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Admissible sets' section; Fig 5 caption",
+      "paraphrase": "The researchers inspected a FunSearch-generated priority function, noticed it treated four coordinate triples together, checked the symmetry, and then restricted search to symmetric admissible sets: the system output carried the feature, the people named and imposed the class."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Admissible sets' section; Fig 5",
+      "paraphrase": "Within the symmetric space, FunSearch's evolved priority functions produced the full-size I(15,10) set and the partial A(24,17) set of size 237,984 behind the 2.2202 bound."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Pretrained LLM' and 'Programs database' sections",
+      "paraphrase": "The priority functions are written by the LLM inside the authors' fixed evolutionary loop, starting from a trivial constant function."
+     }
+    },
+    "D4": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Programs database' section; 'Distributed approach' section; Methods 'Robustness'",
+      "paraphrase": "Within a run, the island-based database keeps and samples programs by score and length; across runs, the authors run several experiments and report the best results."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Specification' section; 'Admissible sets' section",
+      "paraphrase": "The objective is the user-written evaluate function (size of the admissible set), feeding the known capacity lower-bound framework."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Specification' and 'Evaluation' sections; 'Admissible sets' (framework of refs 34, 37)",
+      "paraphrase": "Correctness checks are the user-written evaluate function and validity constraints, and the capacity bound follows from the established admissible-set framework."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Evaluation' section",
+      "paraphrase": "Evaluators execute every generated program on the inputs and discard invalid ones automatically."
+     }
+    },
+    "D7": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Admissible sets' section (last paragraph)",
+      "paraphrase": "The symmetry found in the I(12,7) program was carried by the researchers to higher dimensions and weights, where FunSearch searched again."
+     }
+    },
+    "D8i": {
+     "content_origin": "J",
+     "process": "manual",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'Admissible sets' section (last paragraph)",
+      "paraphrase": "The authors describe refining the search with features the researchers noticed in FunSearch output, 'with both human and search consistently in the loop'."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "FunSearch Nature 2023, PMC10794145 'FunSearch' overview; 'Admissible sets'",
+      "paraphrase": "The same island-based evolutionary loop is described for the unrestricted and symmetric searches.",
+      "inference": "Since only the search space changed between the unrestricted and symmetric searches, the loop that runs the proposer is taken as unchanged."
+     }
+    }
+   },
+   "novelty": {
+    "code": "new to people",
+    "evidence": {
+     "locator": "FunSearch Nature 2023, PMC10794145 Abstract; 'Admissible sets' section",
+     "paraphrase": "The paper reports new constructions beyond the best known and a capacity lower bound of 2.2202, the largest improvement in 20 years."
+    }
+   },
+   "depth": "full text of main article and Methods; Supplementary Information not read",
+   "source_read": "Nature 625, 468-475 (2024; online 14 Dec 2023), open-access full-text XML from Europe PMC PMC10794145"
+  },
+  {
+   "id": "GK-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 1; Sec 3.1; App A",
+      "paraphrase": "The starting material is prior human mathematics: Krivine rounding schemes and preprocessing, the BMMN mixed schemes and Naor-Regev optimality, cited to their human authors."
+     }
+    },
+    "D2s": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Sec 3.3",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. Limiting Krivine schemes are presented as 'we introduce', without attribution to people or the system."
+     }
+    },
+    "D2i": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Sec 4",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. The cubic-quintic scheme is not attributed to either."
+     }
+    },
+    "D3": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Sec 2.1 'Deriving the upper bound'; Sec 6",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. The sufficiency criterion gamma + Delta_H < b1 and the CLT approximation are not attributed."
+     }
+    },
+    "D4": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. Nothing is said about how candidate schemes were kept or discarded."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 2.1; App A",
+      "paraphrase": "The criterion M(gamma) <= 1 implies K_G <= pi/(2 gamma) comes from Krivine's tensor preprocessing in prior human work."
+     }
+    },
+    "D6c": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Prop 6.3; App C",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. Authorship of the proofs and interval-arithmetic certificate scripts is not separated."
+     }
+    },
+    "D6x": {
+     "content_origin": "J",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 'Statement on AI use'; Prop 6.3; App C.4",
+      "paraphrase": "Interval-arithmetic certificates (Arb) were executed by computer, and the authors state every theorem was independently verified by them."
+     }
+    },
+    "D7": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 1 'This work'",
+      "paraphrase": "The paper uses the bound only to fix the tenths digit of K_G together with the lower bound.",
+      "inference": "No use of the scheme on a problem other than bounding K_G is reported, so the dimension is taken not to occur in this source."
+     }
+    },
+    "D8i": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 whole paper",
+      "paraphrase": "The paper does not describe the AI research system's procedure or any change to it; this is deferred to the companion paper."
+     }
+    },
+    "D8o": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 whole paper",
+      "paraphrase": "The paper does not describe the loop that ran the AI research system or any change to it."
+     }
+    }
+   },
+   "novelty": {
+    "code": "new to people",
+    "evidence": {
+     "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1",
+     "paraphrase": "The upper bound is presented as new, from the first asymptotic construction of rounding schemes, answering a question of Braverman et al."
+    }
+   },
+   "depth": "sections (abstract, introduction, technical overview, Sec 6, AI-use statement, appendices C-D skimmed); companion paper LSX+26b not read (not a named source)",
+   "source_read": "arXiv:2608.11158v2 (12 Aug 2026), PDF from arxiv.org"
+  },
+  {
+   "id": "GK-2",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 2.2; Sec 8; Sec 10-11",
+      "paraphrase": "The starting material is prior human work: Naor-Regev's optimality of mixed Krivine schemes and standard Gaussian Hermite expansions."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 2.2 'Hermite expansion'; Sec 8",
+      "paraphrase": "The space is the standard Hermite expansion of functions on Gaussian space, presented as preliminaries from the literature."
+     }
+    },
+    "D2i": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Sec 2.2 'Agreement and disagreement'; Sec 9.1",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. The agreement-disagreement substitution h=(f+g)/2, k=(f-g)/2 is not attributed."
+     }
+    },
+    "D3": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; Sec 2.2; Sec 9",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. The affine coefficient inequality b3 >= 2 b1 - 11/6 and its proof are not attributed."
+     }
+    },
+    "D4": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. Nothing is said about how candidate inequalities or proof routes were kept or discarded."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 2.2 'Mixed Krivine schemes are optimal'",
+      "paraphrase": "The target follows from Naor-Regev: any universal upper bound on the admissible inverse-majorant parameter gives a lower bound on K_G."
+     }
+    },
+    "D6c": {
+     "content_origin": "Jg",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1 item 3; 'Statement on AI use'; App D",
+      "paraphrase": "The paper says only that the bounds were discovered by a collaborative effort of humans and an AI research system, with LLMs as reasoning models and coding agents, and refers details to a companion paper. Authorship of the proofs and certificate scripts is not separated."
+     }
+    },
+    "D6x": {
+     "content_origin": "J",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 'Statement on AI use'; App D.5",
+      "paraphrase": "Deterministic interval-arithmetic certificates were executed by computer, and the authors state every theorem was independently verified by them."
+     }
+    },
+    "D7": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 Sec 1 'This work'",
+      "paraphrase": "The lower bound is used only to fix the tenths digit of K_G with the upper bound.",
+      "inference": "No application of the inequality to another problem is reported, so the dimension is taken not to occur in this source."
+     }
+    },
+    "D8i": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 whole paper",
+      "paraphrase": "The paper does not describe the AI research system's procedure or any change to it."
+     }
+    },
+    "D8o": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Saha et al. arXiv:2608.11158v2 whole paper",
+      "paraphrase": "The paper does not describe the loop that ran the AI research system or any change to it."
+     }
+    }
+   },
+   "novelty": {
+    "code": "new to people",
+    "evidence": {
+     "locator": "Saha et al. arXiv:2608.11158v2 Abstract; Sec 1",
+     "paraphrase": "K_G >= 6 pi/11 is presented as a new lower bound by a new approach, improving on Davie-Reeds and recent tiny improvements."
+    }
+   },
+   "depth": "sections (abstract, introduction, technical overview, Part II overview, AI-use statement, appendix D skimmed); companion paper not read",
+   "source_read": "arXiv:2608.11158v2 (12 Aug 2026), PDF from arxiv.org"
+  },
+  {
+   "id": "KIDS-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6; Sec 3.3 p.9",
+      "paraphrase": "The user builds the domain theory by defining types and functions; the inference rule library of over 500 rules is compiled from first-order theorems."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 4.2 p.17-19; refs [35],[37],[22,23]",
+      "paraphrase": "The algorithm theories (global search, divide-and-conquer, local search) and design tactics in the library are cited to Smith's and Lowry's own work."
+     }
+    },
+    "D2i": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6; Sec 4.2 p.20",
+      "paraphrase": "The user selects a design tactic from a menu and later chooses among derived filters, while the system instantiates the theory and derives the candidate filters."
+     }
+    },
+    "D3": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6; Sec 4.9 p.34",
+      "paraphrase": "The user selects an optimization method and points at the expression; each optimization (simplification, finite differencing, partial evaluation) then runs fully automatically; the queens derivation took 16 user decisions."
+     }
+    },
+    "D4": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 4.2 p.20",
+      "paraphrase": "RAINBOW II derives necessary conditions and discards useless ones; the user picks from the remaining menu."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6",
+      "paraphrase": "The user enters the formal specification stated in the domain theory."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 1 p.4; Sec 4.2 p.19 (proofs in [37])",
+      "paraphrase": "Correctness rests on correctness-preserving transformations and sound tactics whose proofs are in the author's earlier report."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 5 p.37; Sec 3.3",
+      "paraphrase": "The derivation, carried out by the system's automatic inference and transformation steps, is said to constitute a proof of consistency between specification and code; some data-type refinement needed manual transformation."
+     }
+    },
+    "D7": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 4.9 p.34",
+      "paraphrase": "The paper lists problems KIDS was used on but does not report reuse of a derived algorithm on other problems."
+     }
+    },
+    "D8i": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6; Sec 5 p.36",
+      "paraphrase": "A theory-development component supports automated derivation of distributive laws that extend the rule base, but the paper does not say whether this changed the derivation procedure during the reported work or who directed it."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 2 p.6",
+      "paraphrase": "The user-driven cycle of selecting tactics and optimizations is described without any change to it.",
+      "inference": "The interactive session structure is described as fixed and no change to it is reported, so outer revision is taken not to occur."
+     }
+    }
+   },
+   "novelty": {
+    "code": "rediscovery",
+    "evidence": {
+     "locator": "Smith, KIDS, IEEE TSE 1990 (Kestrel author copy TSE-90.pdf) Sec 4.2 p.20; Sec 7 p.38",
+     "paraphrase": "The paper cites earlier derivations of queens backtracking and says KIDS accounts for the structure of many well-known algorithms; no derived algorithm is claimed new."
+    }
+   },
+   "depth": "sections (via a fetch tool's extract of the full PDF; not read line by line)",
+   "source_read": "IEEE TSE 16(9) 1990, author copy kestrel.edu/people/smith/pub/TSE-90.pdf, read through WebFetch extracts only; Smith and Lowry 1990 not read"
+  },
+  {
+   "id": "SI-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Sec 'Examples' / Fig 3",
+      "paraphrase": "The inputs are straightforward recursive programs, several taken from standard algorithms textbooks."
+     }
+    },
+    "D2s": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Abstract; Step 1 (caching: hoisting and extension)",
+      "paraphrase": "The authors' method defines the representation: an extended program that caches all possibly computed values, later pruned."
+     }
+    },
+    "D2i": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Step 2 (incrementalization); Fig 3 caption",
+      "paraphrase": "The specific cache structure follows from incrementalization with respect to an input increment and invariants supplied by the authors, carried out semi-automatically by CACHET."
+     }
+    },
+    "D3": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Step 2; Sec on implementation; Fig 3 caption",
+      "paraphrase": "The authors choose the increment and write the input invariants; the static incrementalization procedure derives the incremental program, semi-automatically for most examples and automatically for some."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Step 3 (pruning)",
+      "paraphrase": "Which cached values are kept is decided by a dependence analysis (regular tree grammars, implemented with set constraints), with no user input described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Abstract",
+      "paraphrase": "The authors set the goal: transform recursive programs into efficient dynamic-programming programs while preserving semantics."
+     }
+    },
+    "D6c": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Correctness discussion",
+      "paraphrase": "The authors state and argue semantic preservation and the incremental-function property."
+     }
+    },
+    "D6x": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Correctness discussion",
+      "paraphrase": "Correctness rests on the authors' general argument, with measurements confirming speedups; no per-program automatic check is described."
+     }
+    },
+    "D7": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Fig 3",
+      "paraphrase": "The paper applies the method to about a dozen problems but does not report reuse of a derived program elsewhere."
+     }
+    },
+    "D8i": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Steps 1-3; implementation",
+      "paraphrase": "The method consists of fixed transformation steps implemented in CACHET.",
+      "inference": "The described mechanism is a fixed set of transformations with no self-modification, so inner revision does not occur."
+     }
+    },
+    "D8o": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Liu and Stoller, ESOP 1999 author copy Steps 1-3",
+      "paraphrase": "The three-step pipeline is fixed.",
+      "inference": "The described pipeline is a fixed sequence of steps with no change reported, so outer revision does not occur."
+     }
+    }
+   },
+   "novelty": {
+    "code": "rediscovery",
+    "evidence": {
+     "locator": "Liu and Stoller, ESOP 1999 author copy Fig 3 and examples",
+     "paraphrase": "The examples are classic textbook dynamic-programming problems, and the paper says it handled all DP problems in three cited textbooks."
+    }
+   },
+   "depth": "sections (via a fetch tool's paraphrased extract of the full PDF; not read line by line)",
+   "source_read": "ESOP 1999 author copy (www3.cs.stonybrook.edu/~stoller/papers/ESOP99.pdf), read through a WebFetch extract; HOSC 2003 version not read"
+  },
+  {
+   "id": "SRD-1",
+   "dims": {
+    "D1": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5 ('fixed schema'); Author contributions",
+      "paraphrase": "The fixed schema (PDB chains, contact graphs, Kirchhoff matrices, GNM spectra, compliance and slow-mode observables, B-factor targets) rests on the GNM tradition, and M.J.B. developed the Builder-Breaker model."
+     }
+    },
+    "D2s": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5 (Table 2, Eq 7 discussion); Sec 4.7",
+      "paraphrase": "People fixed the GNM-based schema and symbolic-DAG search over physically interpretable factors; the system's accepted edits enlarged it with new transforms (log-compliance, ReLU mode amplitude) and a product operation."
+     }
+    },
+    "D2i": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5 Eq 6-7; Fig 6",
+      "paraphrase": "The final law B = alpha + beta phi psi, with fitted parameters, is the world model accepted by the MDL gate after Builder proposals; no human editing is described."
+     }
+    },
+    "D3": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "procedure",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5; Table 2; Sec 4.7",
+      "paraphrase": "The GPT-5.5 Builder proposes the DAG edits (adding, removing, swapping factors, thresholding) that produce the new morphism LogNormCompliance x ReLUModeAmpl -> ModeConditionedCompliance."
+     }
+    },
+    "D4": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "object",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5 (Figs 4-5); Def 5",
+      "paraphrase": "The MDL gate admits 25 of 388 proposals by paired refitting, with no human selection described."
+     }
+    },
+    "D5": {
+     "content_origin": "H",
+     "process": "manual",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5 Eq 5; Def 5 Eq 8; Author contributions",
+      "paraphrase": "The objective is the MDL criterion L(M,D) = L_model + L_data in the Builder-Breaker model developed by M.J.B."
+     }
+    },
+    "D6c": {
+     "content_origin": "J",
+     "process": "exec-H",
+     "product_type": "criterion",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5; Sec 4.7",
+      "paraphrase": "People wrote the paired MDL test and the evidence base; the Breaker agent chose the staged stress-test proteins meant to expose failure modes."
+     }
+    },
+    "D6x": {
+     "content_origin": "S",
+     "process": "exec-H",
+     "product_type": "n/a",
+     "basis": "documented",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 4.7",
+      "paraphrase": "Feature construction, refitting and MDL scoring are deterministic, separate steps run automatically."
+     }
+    },
+    "D7": {
+     "content_origin": "none",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "inferred",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5",
+      "paraphrase": "The law is reported as the accepted model of the run.",
+      "inference": "No use of the law on proteins or problems beyond the run's evidence is reported, so the dimension is taken not to occur."
+     }
+    },
+    "D8i": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5; Sec 4.7",
+      "paraphrase": "The paper describes revision of the world model and schema, but says nothing on whether the Builder/Breaker proposal and evidence procedures were changed."
+     }
+    },
+    "D8o": {
+     "content_origin": "U",
+     "process": "U",
+     "product_type": "n/a",
+     "basis": "none",
+     "evidence": {
+      "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5; Fig 3",
+      "paraphrase": "The four outer iterations are described, but not whether the loop that runs them was fixed or changed."
+     }
+    }
+   },
+   "novelty": {
+    "code": "U",
+    "evidence": {
+     "locator": "Wang and Buehler arXiv:2606.01444v2 Sec 2.5",
+     "paraphrase": "The paper calls the interaction type a 'new scientific commitment' relative to the run's old schema, but makes no comparison with the protein-dynamics literature on whether it is new to people."
+    }
+   },
+   "depth": "sections (abstract, Sec 2.5, Sec 4.3, Sec 4.7, author contributions, AI-use and code statements)",
+   "source_read": "arXiv:2606.01444v2 (21 Aug 2026), PDF from arxiv.org; preliminary work [10] not read (not a named source)"
+  }
+ ]
+}

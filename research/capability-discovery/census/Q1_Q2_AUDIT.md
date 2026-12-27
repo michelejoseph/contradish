@@ -37,7 +37,9 @@ The asymmetry is reported, not repaired. Recomputing Q2 with Q1's stricter condi
 
 ## Implementation audit
 
-`census_analysis.py` implements the rules as written: `q1` tests `representation == "S"`, and `q2` tests representation or transformation in {S, J} with reuse in the counted set. `reliability.py` and `census_addendum1_analysis.py` import these functions and do not reimplement them.
+`census_analysis.py` implements the counting rules as written: `q1` tests `representation == "S"`, and `q2` tests representation or transformation in {S, J} with reuse in the counted set. `reliability.py` and `census_addendum1_analysis.py` import these counting functions.
+
+*Correction (from independent verification).* The first version of this paragraph said that `reliability.py` did not reimplement anything. That was wrong: it reimplemented the **verdicts** as "rejected if n1 ≥ 1, else stands", leaving out the frozen Q1 gap test (share under U,J→S at most 0.25). Coder 2's Q1 verdict is therefore **indeterminate (documentation)** (share 0.50), not "stands". `reliability.py` now applies the frozen verdict rules, and `consistency_checks.py` checks verdicts against counts and against `census_results.json` (R9, R10). The original version of `consistency_checks.py` tested `q1` and `q2` partly against themselves, and so could not catch this.
 
 ## Automated consistency checks
 

@@ -150,3 +150,8 @@ The gate stays closed. Opening it would in any case be the author's decision, no
 
 - A run of a library-learning system against a matched frozen copy of itself, on a task stream of growing difficulty, over several rounds. It would need to log the full cost of each new library entry (search, compression, training, verification) and report unsolved tasks. Released code such as DreamCoder's makes this cheap, but it is a new experiment, outside this study's constraints.
 - Released runs with per-task logs, which allow paired comparisons, and with logged compression time.
+
+## Later additions (2026-12-27)
+
+- `IDENTIFICATION.md`: Q3 restated without attribution. Matched frozen arms exist only partially (DreamCoder, the Darwin Gödel Machine, AlgoEvo), and none reports total cost for both arms, so the sign of net savings is not identified for any source. The note gives the identification lemma and, per source, the minimum missing measurements with thresholds.
+- `THEORY.md`: discovery cost against outside information (advice bits), with representation size. All results are compositions of known inequalities. They were corrected after a second independent verification (`VERIFICATION.md`, round 2), which withdrew two claims.

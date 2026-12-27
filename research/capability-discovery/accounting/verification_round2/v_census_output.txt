@@ -1,0 +1,36 @@
+units 27
+level: agree 0.704 kappa 0.491 AC1(q=observed 3) 0.582 AC1(q=4, full scale) 0.632; cats ['L1', 'L2', 'L3'] conf [[5, 3, 0], [3, 11, 1], [0, 1, 3]]
+   prevalence c1 {'L2': 15, 'L1': 8, 'L3': 4} c2 {'L2': 15, 'L1': 8, 'L3': 4}
+representation: agree 0.481 kappa 0.119 AC1(q=observed 4) 0.365 AC1(q=4, full scale) 0.365; cats ['H', 'J', 'S', 'U'] conf [[12, 2, 0, 0], [2, 0, 0, 0], [1, 2, 0, 0], [5, 2, 0, 1]]
+   prevalence c1 {'H': 14, 'U': 8, 'S': 3, 'J': 2} c2 {'H': 20, 'J': 6, 'U': 1}
+   U: both 1, c1 8, c2 1, positive agreement 0.222, known-vs-U agreement 0.741
+transformation: agree 0.370 kappa 0.229 AC1(q=observed 4) 0.176 AC1(q=4, full scale) 0.176; cats ['H', 'J', 'S', 'U'] conf [[7, 1, 7, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 4, 5, 1]]
+   prevalence c1 {'H': 15, 'U': 10, 'S': 1, 'J': 1} c2 {'H': 7, 'J': 6, 'S': 13, 'U': 1}
+   U: both 1, c1 10, c2 1, positive agreement 0.182, known-vs-U agreement 0.667
+reuse: agree 0.704 kappa 0.323 AC1(q=observed 3) 0.622 AC1(q=4, full scale) 0.654; cats ['U', 'claimed', 'measured'] conf [[17, 1, 3], [0, 0, 2], [1, 1, 2]]
+   prevalence c1 {'U': 21, 'measured': 4, 'claimed': 2} c2 {'U': 18, 'claimed': 2, 'measured': 7}
+   U: both 17, c1 21, c2 18, positive agreement 0.872, known-vs-U agreement 0.815
+sources 15 {'AE': 6, 'AGE': 2, 'AT': 2, 'AUTOGEN': 1, 'BB': 1, 'CYPRESS': 1, 'DC': 2, 'DGM': 1, 'FAR': 1, 'FS': 2, 'GK': 2, 'HR': 2, 'KIDS': 1, 'SI': 1, 'SRD': 2}
+level: cluster-boot kappa 95% [0.126,0.783] AC1 [0.329,0.819] undefined 0; resample size range 16-53
+representation: cluster-boot kappa 95% [-0.077,0.361] AC1 [0.101,0.664] undefined 0; resample size range 16-53
+transformation: cluster-boot kappa 95% [0.094,0.407] AC1 [-0.042,0.488] undefined 0; resample size range 16-53
+representation leave-one-source-out kappa range 0.03..0.183; AE dropped: 0.183
+transformation leave-one-source-out kappa range 0.197..0.265; AE dropped: 0.265
+level leave-one-source-out kappa range 0.398..0.59; AE dropped: 0.533
+coder1: L3/L4 ['AGE-2', 'DC-1', 'DC-2', 'GK-1']; n1 ['AGE-2', 'DC-1', 'DC-2']; favourable share 4/4; Q1 verdict by frozen rule: rejected; n2 ['AGE-2', 'DC-1', 'DC-2']
+coder2: L3/L4 ['AGE-2', 'DC-1', 'DC-2', 'DGM-1']; n1 []; favourable share 2/4; Q1 verdict by frozen rule: indeterminate (documentation); n2 ['AGE-2', 'DC-1', 'DGM-1']
+check sum of wake lb 21988.97 vs 21988.97
+saving check 720 600.9986 600.9986
+  T720 H=78: threshold 24,889 s
+  T720 H=200: threshold 98,211 s
+  T720 H=1000: threshold 579,010 s
+  break-even horizon with zero missing times: 36.59 tasks
+saving check 600 499.4601 499.4601
+  T600 H=78: threshold 16,969 s
+  T600 H=200: threshold 77,903 s
+  T600 H=1000: threshold 477,471 s
+  break-even horizon with zero missing times: 44.03 tasks
+text editing c=1: learning threshold at H=1000: 5.003 CPU-days
+text editing c=10: learning threshold at H=1000: 50.030 CPU-days
+text editing c=100: learning threshold at H=1000: 500.295 CPU-days
+text editing rmst diff 432.255 matching: unmatched: same tasks, timeout and hardware before and after are not confirmed by the source
