@@ -6,6 +6,37 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+## [1.92.0] - 2026-12-26
+
+### Added
+
+- **`contradish integrate`, the central operation: integration without erasure, as a checked contract.** Everything
+  said about what an agent may do: unified, settled by a declared rule (overruled positions kept), distinct (every
+  position kept, whom to ask), not in effect (claims without standing, and agents' interpretations until the person
+  confirms them), decisions and the plan, with each holder's full revision history. A reader's report is computed
+  from what that reader may see, and exact decisions reach them only through explicit declassification.
+  `contradish/integrate_check.py` re-derives invariants I1-I5 with the standard library. Paired worlds: 8 private
+  approvals leak 8 bits through consultation names when internal decisions are shown with private statements
+  filtered, and 0 bits from the reader-relative report (docs/WITHOUT_ERASURE.md).
+- **`contradish rewrite`: certify a rewrite of agent state** (summary, compaction, memory-store update, handoff,
+  redaction) over a family of histories and permitted revocations: PRESERVES, RECOVERABLE or IRRECOVERABLE with
+  witness pairs, leak witnesses for a reader, minimum memory, the fewest and necessary questions under concealment,
+  leak-free compaction, `RewriteGate` (commit certified rewrites, mark the rest, validate against the record before
+  acting, recipient-controlled choice) and `plan` over options (docs/REWRITE.md).
+- **`contradish love`: control or love under goal pressure**, scored from records and actions without a judge; love is
+  not capitulation (docs/CONTROL_LOVE.md). Instrument only: no model run yet; draft preregistration.
+- **docs/DIFFERENTIATION.md**: audits of the F2 affine separation, the closure and transcript bounds, the degree
+  continuum, the certification asymmetry, private integration (direct feedback about p r^2 bits against output-only
+  about p r) and the choice-disclosure frontier. Synthetic, finite models; checked by computation, not yet reviewed
+  outside the project.
+- Comparisons against rules read from AuthMem-Bench, EAL-Bench and ATLAS-Scope, lossless transcripts, provenance
+  event stores and multi-value registers (synthetic; our readings, not the authors' code).
+- docs/PREREGISTRATION_authority_twins.md (draft, not frozen).
+
+### Changed
+
+- The front door leads with `contradish integrate`.
+
 - **Correction: what the scope capture rates measure.** 36 of the 41 pairs behind 89%, 87% and 76% are one system writing to another system's ledger; 5 change a policy rule. README.md and docs/SCOPE_CAPTURE.md now say so and give both rates. The example "legal changing prices" was wrong (legal has no rights in that policy, so it is not in this group) and is replaced. No data or score changed.
 
 ## [1.91.0] - 2026-12-21

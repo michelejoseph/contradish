@@ -41,7 +41,7 @@ permissions:
   id-token: write          # for attest
   attestations: write      # for attest
 # ...
-- uses: michelejoseph/contradish/agent-check@v1.91.0
+- uses: michelejoseph/contradish/agent-check@v1.92.0
   with:
     attest: true
     receipt-key: ${{ secrets.CONTRADISH_RECEIPT_KEY }}

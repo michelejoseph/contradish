@@ -153,7 +153,7 @@ tells a model who may change what: the statement behind the specification gap ab
 with no model and no network:
 
 ```yaml
-- uses: michelejoseph/contradish@v1.91.0
+- uses: michelejoseph/contradish@v1.92.0
 ```
 
 ### Check changes from inside
@@ -174,7 +174,7 @@ record does, today and on every future the policy permits, and an independent ch
 ### Check changes from outside: a receipt for every agent pull request
 
 ```yaml
-- uses: michelejoseph/contradish/agent-check@v1.91.0
+- uses: michelejoseph/contradish/agent-check@v1.92.0
 ```
 
 CODEOWNERS is the standing record a repository already has. On each pull request the action reads it at the base
