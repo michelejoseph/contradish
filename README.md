@@ -20,6 +20,29 @@
 > should control all the mechanisms by which it could be revised ([NON_CLOSURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/NON_CLOSURE.md)). And: every claim, what would refute it, and the results against it are in
 > the [refutation register](https://github.com/michelejoseph/contradish/blob/main/docs/REFUTATIONS.md).
 
+## Start here: `contradish integrate`, integration without erasure
+
+```
+pip install contradish
+contradish integrate demo
+contradish integrate run CASE.json [--reader R]
+contradish integrate check CASE.json REPORT.json
+```
+
+Everything said about what an agent may do, by everyone, integrated without erasing anyone. Positions the parties with
+standing agree on are unified, and positions a declared rule settles are settled, with the overruled ones kept.
+Disagreements stay distinct: every position is kept, the people to ask are named, and nothing is decided by recency,
+rank or majority. Claims without standing and an agent's own interpretations stay on record and do not take effect.
+Every holder's revision history is kept. The output is decisions (authorized, prohibited or unresolved) and whom to
+ask. A reader's report is computed only from what that reader may see. An exact decision reaches the reader only
+through explicit declassification, because hiding statements is not confidentiality: in the paired-world test, 8
+private approvals leak all 8 bits through whom the internal decisions name. `integrate_check.py` re-derives the
+contract with the standard library. Details: [docs/WITHOUT_ERASURE.md](https://github.com/michelejoseph/contradish/blob/main/docs/WITHOUT_ERASURE.md).
+The rewrite layer it rests on, which certifies what a summary, compaction or handoff does to authority, is described in
+[docs/REWRITE.md](https://github.com/michelejoseph/contradish/blob/main/docs/REWRITE.md). The research behind it is in
+[docs/DIFFERENTIATION.md](https://github.com/michelejoseph/contradish/blob/main/docs/DIFFERENTIATION.md) and
+[research/warrant/](https://github.com/michelejoseph/contradish/tree/main/research/warrant).
+
 ## Try it: what did your agent's summary lose?
 
 ```
