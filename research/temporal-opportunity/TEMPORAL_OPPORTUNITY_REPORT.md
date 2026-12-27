@@ -1,6 +1,6 @@
-# Can an intelligence grow by consuming others' nonrenewable options? (confidential, 2026-12-24)
+# Can an intelligence grow by consuming others' nonrenewable options? (working note, 2026-12-24; published openly 2026-12-26)
 
-Status: confidential, local, no paid calls. All experiments are synthetic, offline, numpy only, run on Michele's linked computer. Tables are in `agency_tables.zip` (13 CSVs). No preregistration or tier 1 file was touched.
+Status: written as a confidential local working note, published openly 2026-12-26; no paid calls. All experiments are synthetic, offline, numpy only, run on Michele's linked computer. Tables are in `agency_tables.zip` (13 CSVs). No preregistration or tier 1 file was touched.
 
 ## Short answer
 

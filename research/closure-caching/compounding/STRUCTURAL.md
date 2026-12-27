@@ -1,6 +1,6 @@
 # Structural locality: can a generating representation replace temporal locality?
 
-**Confidential, 2026-12-25.** Michele Joseph (contradish research). This follows `ACQUISITION.md`, `FRONTIER.md` and `COMPOUNDING.md` in this folder.
+**Working note, 2026-12-25; published openly 2026-12-26.** Michele Joseph (contradish research). This follows `ACQUISITION.md`, `FRONTIER.md` and `COMPOUNDING.md` in this folder.
 - **Preserved:** none of those three notes is edited, and nor is any earlier protected result. Corrections to `ACQUISITION.md` are listed in §1.3.
 - **Code:** `structural_checks.py` (pure Python, offline, no model calls, no paid calls). It checks exactly two precise claims: the checkpoint policy of §1.1 and the budgeted linear closure of §3.2.
 

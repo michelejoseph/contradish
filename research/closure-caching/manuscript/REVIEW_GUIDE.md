@@ -1,4 +1,4 @@
-# Guide for independent expert review (confidential, 2026-12-24)
+# Guide for independent expert review (working note, 2026-12-24; published openly 2026-12-26)
 
 **What the paper is.** `MANUSCRIPT.md` determines the randomized competitive ratio of closure caching on modular matroids of rank m + 1, against an oblivious adversary.
 - The single-block case is `../exact-ratio/PAPER.md`.

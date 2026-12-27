@@ -1,6 +1,6 @@
 # What a reasoner can and cannot accumulate: the cost of discovering structure
 
-**Confidential, 2026-12-24.** Michele Joseph (contradish research).
+**Working note, 2026-12-24; published openly 2026-12-26.** Michele Joseph (contradish research).
 - **Companions, unchanged:** `../structure/STRUCTURE.md` and `../exact-ratio/PAPER.md`.
 - **How the results were produced:** every number below comes from `reproduce.py` in this folder, which runs offline in about 70 seconds. An independent rerun from a fresh interpreter reproduced every table exactly.
 - **What this is and is not:** it is a theory of one model, closure inference over matroids. It is not a theory of intelligence in general. The precedents in section 7 are strong; amortizing intellectual work is not claimed as new.

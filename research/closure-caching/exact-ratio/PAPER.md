@@ -1,6 +1,6 @@
 # Closure caching and the q-harmonic numbers
 
-**Draft, confidential, 2026-12-24.** Michele Joseph. The exact-ratio proof was proposed by the author and verified independently (Appendix A). Novelty status: Section 7.
+**Draft, 2026-12-24; published openly 2026-12-26.** Michele Joseph. The exact-ratio proof was proposed by the author and verified independently (Appendix A). Novelty status: Section 7.
 
 ## Abstract
 

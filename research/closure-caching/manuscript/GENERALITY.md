@@ -1,4 +1,4 @@
-# Do the clock race, the tie Laplacian and the equalizing adversary matter beyond closure caching? (confidential, 2026-12-24)
+# Do the clock race, the tie Laplacian and the equalizing adversary matter beyond closure caching? (working note, 2026-12-24; published openly 2026-12-26)
 
 **Verdict.** The three tools are instances of known mathematics:
 - the exponential Stein identity;

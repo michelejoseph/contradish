@@ -1,6 +1,6 @@
 # Observation, representation and the discovery of decoders
 
-**Confidential, 2026-12-25.** Michele Joseph (contradish research). This follows `STRUCTURAL.md` and the earlier notes in this folder.
+**Working note, 2026-12-25; published openly 2026-12-26.** Michele Joseph (contradish research). This follows `STRUCTURAL.md` and the earlier notes in this folder.
 - **Preserved:** no earlier note is edited, and nor is any protected result. Corrections to `STRUCTURAL.md` are listed in §6.
 - **Code:** `observation_checks.py` (pure Python, offline, no model calls, no paid calls). It checks the claims of §2 and §4 exactly, on S₄, S₅, C₆, D₆ and S₃ ≀ S₂.
 

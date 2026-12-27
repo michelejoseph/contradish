@@ -1,4 +1,4 @@
-# Flag profiles: the stack theorem on every modular lattice, modular geometry reduced to paging, and value versus decision lifting (confidential, 2026-12-25)
+# Flag profiles: the stack theorem on every modular lattice, modular geometry reduced to paging, and value versus decision lifting (working note, 2026-12-25; published openly 2026-12-26)
 
 Michele Joseph (contradish research). Folder: `research/closure-caching/coincidence/`.
 

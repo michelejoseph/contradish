@@ -1,4 +1,4 @@
-# Closing the compounding and acquisition direction (confidential, 2026-12-25)
+# Closing the compounding and acquisition direction (working note, 2026-12-25; published openly 2026-12-26)
 
 Michele Joseph (contradish research).
 - **Preserved:** every earlier note in this folder (`COMPOUNDING.md`, `FRONTIER.md`, `ACQUISITION.md`, `STRUCTURAL.md`, `OBSERVATION.md`) and every protected closure-caching result is unchanged.

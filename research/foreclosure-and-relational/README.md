@@ -1,4 +1,4 @@
-# Conceptual foreclosure and relational resources (confidential, 2026-12-24)
+# Conceptual foreclosure and relational resources (working note, 2026-12-24; published openly 2026-12-26)
 
 This investigation is offline and uses numpy only. It made no model calls and no paid calls.
 

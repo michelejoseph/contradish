@@ -1,4 +1,4 @@
-# Reusing computational work after its assumptions are rejected: gap check and closure (confidential, 2026-12-24)
+# Reusing computational work after its assumptions are rejected: gap check and closure (working note, 2026-12-24; published openly 2026-12-26)
 
 **The question.** Can an intelligence reuse the computational work it performed under an assumption after rejecting that assumption, not merely retain the observations and recompute their meaning? Before any further investigation, is there a precise unresolved mathematical problem that separates this from proof reuse, incremental computation, truth maintenance and knowledge compilation?
 

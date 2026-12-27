@@ -1,6 +1,6 @@
 # Closure, packing and adaptation: a structural theory of online closure caching
 
-**Confidential mathematical treatment, 2026-12-24.** Michele Joseph. Companion to `../exact-ratio/PAPER.md`, which is unchanged.
+**Mathematical treatment, 2026-12-24; published openly 2026-12-26.** Michele Joseph. Companion to `../exact-ratio/PAPER.md`, which is unchanged.
 
 ## 0. Conventions and verified terminology
 

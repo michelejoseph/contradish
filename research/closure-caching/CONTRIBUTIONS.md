@@ -1,4 +1,4 @@
-# Closure caching: the strongest original contributions, their status, and the order of review (confidential, 2026-12-25)
+# Closure caching: the strongest original contributions, their status, and the order of review (working note, 2026-12-25; published openly 2026-12-26)
 
 Michele Joseph (contradish research).
 - **This file is an index.** It changes no result and edits no source document.

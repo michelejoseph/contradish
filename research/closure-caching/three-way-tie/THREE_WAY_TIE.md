@@ -1,4 +1,4 @@
-# The three-way tie inequality: a proof of the cross condition, and with it Conjecture 8.1 (confidential, 2026-12-24)
+# The three-way tie inequality: a proof of the cross condition, and with it Conjecture 8.1 (working note, 2026-12-24; published openly 2026-12-26)
 
 **Status.**
 - **The proof** was written, then re-checked line by line by its author (§5).

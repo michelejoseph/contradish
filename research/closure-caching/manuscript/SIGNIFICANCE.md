@@ -1,4 +1,4 @@
-# Does the uniqueness theorem reveal a general principle? Gap assessment (confidential, 2026-12-24)
+# Does the uniqueness theorem reveal a general principle? Gap assessment (working note, 2026-12-24; published openly 2026-12-26)
 
 **Verdict: no new principle and no concrete gap.** The uniqueness theorem (Lemma 8.7) is a sequential instance of a classical fact about completely mixed games. Uniqueness of optimal retention is special to the incidence structure of projective geometries, not a general law of how limited resources should be allocated. I found no previously unresolved problem outside closure caching that the machinery solves. Its one genuine computational benefit is modest. No model was built and no experiment was run; the manuscript's claims are unchanged.
 

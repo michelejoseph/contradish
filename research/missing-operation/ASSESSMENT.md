@@ -1,4 +1,4 @@
-# Does contemporary AI lack a fundamental computational operation? (confidential, 2026-12-24)
+# Does contemporary AI lack a fundamental computational operation? (working note, 2026-12-24; published openly 2026-12-26)
 
 **Verdict.**
 - **The four limitations.** Each of the four limitations asked about is already the subject of an established theorem. I found no operation that escapes those theorems.

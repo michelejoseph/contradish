@@ -1,6 +1,6 @@
 # Bounded maintenance or genuine compounding? A recursive acquisition model
 
-**Confidential, 2026-12-25.** Michele Joseph (contradish research).
+**Working note, 2026-12-25; published openly 2026-12-26.** Michele Joseph (contradish research).
 - **Builds on:** `../hierarchy/STACK_THEOREM.md`, `../defect/DEFECT.md`, `../batching/BATCHING.md`, `../graded/GRADED_REDUNDANCY.md`, `../foundations/FOUNDATIONS.md`, `../foundations/LEARNING_GEOMETRY.md`, `../../missing-operation/ASSESSMENT.md`, and the archived note "Transforming the capacity for foundational transformation". None of them is changed.
 - **Preserved unchanged:** the stack theorem and its referee report, the three-way tie proof and both referee reports (human review still required), the defect and batching results, and the four protected papers.
 - **Code:** `compounding_checks.py` (numpy only, offline, no model calls, no paid calls). Table: `results/compounding_checks_B.csv`.

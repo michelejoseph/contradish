@@ -2,7 +2,7 @@
 
 This folder holds every line of research behind contradish. All of it is open, under the repository's Apache 2.0 license.
 
-Many notes here are headed "confidential". They were written as private working notes between 20 and 26 December 2026. The author published all of them on 26 December 2026. The labels are kept as written so the record is unchanged.
+Many notes here were written as confidential working notes between 20 and 26 December 2026. The author published all of them openly on 26 December 2026. On 27 December 2026 their stale "confidential" header labels were corrected to say so; the original labels remain in the git history.
 
 ## How to read the status of a result
 

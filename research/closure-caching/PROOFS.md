@@ -1,4 +1,4 @@
-# Closure caching: randomized lower bound, matroid version, LRU, predictions (confidential, 2026-12-24)
+# Closure caching: randomized lower bound, matroid version, LRU, predictions (working note, 2026-12-24; published openly 2026-12-26)
 
 ## The model (unchanged from the earlier note)
 

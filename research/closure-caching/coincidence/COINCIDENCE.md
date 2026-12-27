@@ -1,4 +1,4 @@
-# Why acquisition composes and restructuring does not: the capacity–cost coincidence (confidential, 2026-12-25)
+# Why acquisition composes and restructuring does not: the capacity–cost coincidence (working note, 2026-12-25; published openly 2026-12-26)
 
 Michele Joseph (contradish research). Folder: `research/closure-caching/coincidence/`.
 

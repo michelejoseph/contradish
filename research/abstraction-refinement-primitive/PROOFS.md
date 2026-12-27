@@ -1,4 +1,4 @@
-# Abstraction and revision as one operation: impossibility boundary and what survives (confidential, 2026-12-24)
+# Abstraction and revision as one operation: impossibility boundary and what survives (working note, 2026-12-24; published openly 2026-12-26)
 
 ## Setting and notation
 

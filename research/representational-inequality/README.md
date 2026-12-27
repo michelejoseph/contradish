@@ -1,6 +1,6 @@
 # Can an intelligence understand humanity better while becoming less accessible to particular people?
 
-Confidential research note, 2026-12-24.
+Research note, 2026-12-24; written as a confidential working note and published openly 2026-12-26.
 
 - Code: `ri_experiments.py` (numpy only, offline, no model calls).
 - Proofs: `PROOFS.md`.

@@ -1,4 +1,4 @@
-# Five open problems in computational intelligence, and whether we have an angle (confidential, 2026-12-24)
+# Five open problems in computational intelligence, and whether we have an angle (working note, 2026-12-24; published openly 2026-12-26)
 
 **The new method.** Start from problems that the current literature explicitly records as unresolved. For each, establish what the leading researchers have done, the precise obstacle, why existing approaches fail, what a genuinely new solution would be, and whether our mathematics (closure caching, and CAI) gives any nontrivial advantage. Select a problem only if it is demonstrably open and we have a concrete, non-forced angle. No synthetic demonstrations.
 

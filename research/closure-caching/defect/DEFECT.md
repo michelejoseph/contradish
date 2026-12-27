@@ -1,4 +1,4 @@
-# Modular defect and the cost of coordinating a hierarchy (confidential, 2026-12-25)
+# Modular defect and the cost of coordinating a hierarchy (working note, 2026-12-25; published openly 2026-12-26)
 
 **Scope.** Michele's six problems about the modular defect
 

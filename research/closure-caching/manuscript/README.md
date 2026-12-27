@@ -1,4 +1,4 @@
-# Closure caching on modular matroids: manuscript (confidential, 2026-12-24)
+# Closure caching on modular matroids: manuscript (working note, 2026-12-24; published openly 2026-12-26)
 
 | File | What it is |
 |---|---|

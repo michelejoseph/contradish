@@ -1,4 +1,4 @@
-# Closure caching on modular matroids (confidential, 2026-12-24)
+# Closure caching on modular matroids (working note, 2026-12-24; published openly 2026-12-26)
 
 This folder completes the closure-caching theory for every modular matroid of rank m + 1. The main text is `MODULAR.md`. Run `python3 modular_reproduce.py` to regenerate the tables in `results/` (offline, standard library plus pandas, about a minute). An independent rerun from a fresh interpreter reproduced the exact table.
 

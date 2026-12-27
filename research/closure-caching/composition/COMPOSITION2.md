@@ -1,4 +1,4 @@
-# Composition laws, second pass: rank loss against inferential loss (confidential, 2026-12-24)
+# Composition laws, second pass: rank loss against inferential loss (working note, 2026-12-24; published openly 2026-12-26)
 
 Michele's objection to `COMPOSITION.md` is correct. That note said losses never compound multiplicatively, which is true of *rank* losses and false of the *inferential* losses they cause. Corrections to `COMPOSITION.md` are listed in §8, and that file now carries them.
 

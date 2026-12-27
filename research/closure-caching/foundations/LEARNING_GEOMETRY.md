@@ -1,6 +1,6 @@
 # Can a reasoner learn the geometry of its own knowledge?
 
-**Confidential, 2026-12-24.** Michele Joseph (contradish research).
+**Working note, 2026-12-24; published openly 2026-12-26.** Michele Joseph (contradish research).
 - **Builds on:** `FOUNDATIONS.md` (same folder). `../structure/` and `../exact-ratio/PAPER.md` are unchanged.
 - **How the results were produced:** offline. Every number comes from `geo_reproduce.py`; the tables are in `results/G*`.
 

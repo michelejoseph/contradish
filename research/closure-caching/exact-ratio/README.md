@@ -1,4 +1,4 @@
-# Exact randomized ratio for closure caching: verification and paper draft (confidential, 2026-12-24)
+# Exact randomized ratio for closure caching: verification and paper draft (working note, 2026-12-24; published openly 2026-12-26)
 
 This work is offline, uses numpy only, and made no model calls or paid calls.
 - Paper draft: `PAPER.md`.

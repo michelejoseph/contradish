@@ -1,6 +1,6 @@
 # Progressively more economical acquisition: simulation, reconstruction and the locality condition
 
-**Confidential, 2026-12-25.** Michele Joseph (contradish research). This note follows `FRONTIER.md` and `COMPOUNDING.md` in this folder.
+**Working note, 2026-12-25; published openly 2026-12-26.** Michele Joseph (contradish research). This note follows `FRONTIER.md` and `COMPOUNDING.md` in this folder.
 - **Preserved:** neither of those notes is edited, and nor is any earlier protected result. Corrections to `FRONTIER.md` are listed in §3.2 and §4 below.
 - **No computation was run.** Every claim here is proved, or cited as prior art. An instantiation of the architecture in §6 would only illustrate a proved bound, so per the standing instruction none was built.
 

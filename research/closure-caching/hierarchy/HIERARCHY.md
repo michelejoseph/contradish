@@ -1,4 +1,4 @@
-# Hierarchical closure caching: composition across nested layers (confidential, 2026-12-24)
+# Hierarchical closure caching: composition across nested layers (working note, 2026-12-24; published openly 2026-12-26)
 
 > **Status update (2026-12-24, later the same day).** Additive notes; the text below is unchanged.
 > - **Conjecture H is proved for every modular matroid,** at every depth, with any positive weights and any nested initial chain. The proof is Michele's; `STACK_THEOREM.md` verifies it step by step. It awaits an independent referee and a human expert.

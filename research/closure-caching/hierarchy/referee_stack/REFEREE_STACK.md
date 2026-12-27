@@ -1,4 +1,4 @@
-# Referee report: the modular stack theorem (STACK_THEOREM.md), confidential, 2026-12-25
+# Referee report: the modular stack theorem (STACK_THEOREM.md), working note, 2026-12-25; published openly 2026-12-26
 
 **Document reviewed:** `../STACK_THEOREM.md` (all of it), with `../HIERARCHY.md` (model, Propositions 1 and 2) and the code `../stack_greedy.py`, `../hier_solver.py`, `../hier_predictions.py`. None of these files was modified.
 

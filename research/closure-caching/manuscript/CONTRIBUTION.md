@@ -1,4 +1,4 @@
-# Contribution statement, provenance and limitations (confidential, 2026-12-24)
+# Contribution statement, provenance and limitations (working note, 2026-12-24; published openly 2026-12-26)
 
 This file accompanies `MANUSCRIPT.md`. It contains:
 - the contribution statement;

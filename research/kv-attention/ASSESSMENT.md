@@ -1,4 +1,4 @@
-# Can a different computational operation beat attention's memory limits? Assessment of four papers (confidential, 2026-12-24)
+# Can a different computational operation beat attention's memory limits? Assessment of four papers (working note, 2026-12-24; published openly 2026-12-26)
 
 **Verdict: abandon the candidate.** The impossibility results that matter here are information-theoretic: they bound the number of bits of any memory that supports the required answers. So they bind every architecture, whether attention, retrieval, recurrent memory, a state-space model or a "dynamic basis of reusable computations", that must answer unforeseen queries able to sharply retrieve individual past items. Every proven escape uses one of three things:
 - knowledge of the future-query distribution;

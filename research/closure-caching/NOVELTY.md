@@ -1,4 +1,4 @@
-# Novelty assessment of the Tier A closure-caching mathematics, and the review packet (confidential, 2026-12-25)
+# Novelty assessment of the Tier A closure-caching mathematics, and the review packet (working note, 2026-12-25; published openly 2026-12-26)
 
 Michele Joseph (contradish research). Companion to `CONTRIBUTIONS.md`.
 

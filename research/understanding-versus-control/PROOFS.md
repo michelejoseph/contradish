@@ -1,4 +1,4 @@
-# Understanding versus control: formal results (confidential, 2026-12-24)
+# Understanding versus control: formal results (working note, 2026-12-24; published openly 2026-12-26)
 
 ## Notation
 

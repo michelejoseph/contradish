@@ -1,4 +1,4 @@
-# The modular stack theorem for hierarchical closure caching (confidential, 2026-12-24)
+# The modular stack theorem for hierarchical closure caching (working note, 2026-12-24; published openly 2026-12-26)
 
 **Status.**
 - The proof is Michele's, for linear spaces and then for modular matroids.

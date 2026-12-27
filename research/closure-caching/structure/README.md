@@ -1,4 +1,4 @@
-# Closure, packing and adaptation (confidential, 2026-12-24)
+# Closure, packing and adaptation (working note, 2026-12-24; published openly 2026-12-26)
 
 This work is offline and made no model calls or paid calls.
 - Mathematical treatment: `STRUCTURE.md`.

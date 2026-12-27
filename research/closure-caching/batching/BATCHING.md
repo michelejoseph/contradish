@@ -1,4 +1,4 @@
-# Batching, rewriting and revision of protected representations (confidential, 2026-12-25)
+# Batching, rewriting and revision of protected representations (working note, 2026-12-25; published openly 2026-12-26)
 
 **Scope.** Michele's seven problems on acquisition against rewriting, for a rank-k layer protected by stored redundancy. The prediction investigation is not extended.
 

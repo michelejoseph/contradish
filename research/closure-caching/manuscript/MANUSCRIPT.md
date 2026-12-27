@@ -1,6 +1,6 @@
 # Randomized closure caching on modular matroids: a race of clocks, forced starts, and the long-run ratio
 
-**Manuscript for independent expert review. Confidential, 2026-12-24.** Michele Joseph.
+**Manuscript for independent expert review. Working note, 2026-12-24; published openly 2026-12-26.** Michele Joseph.
 
 **Status.**
 - **This document consolidates and supersedes** the modular theory of `../modular/MODULAR.md` and the parts of `../structure/STRUCTURE.md` that concern modular matroids.

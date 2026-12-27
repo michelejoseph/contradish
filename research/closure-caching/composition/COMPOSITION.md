@@ -1,4 +1,4 @@
-# Identical local costs, different cumulative preservation: composition laws for closure caching (confidential, 2026-12-24)
+# Identical local costs, different cumulative preservation: composition laws for closure caching (working note, 2026-12-24; published openly 2026-12-26)
 
 Starting point (not a novelty claim): for hyperplanes of a modular geometry, the common retained flat has codimension equal to the rank of the accumulated normals. Oscillating between two directions and sweeping through independent ones therefore cost the same per move but retain very different structure.
 

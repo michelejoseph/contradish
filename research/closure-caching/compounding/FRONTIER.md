@@ -1,6 +1,6 @@
 # Can acquired intelligence enlarge its own space of discoverable structure?
 
-**Confidential, 2026-12-25.** Michele Joseph (contradish research). This note is a follow-up to `COMPOUNDING.md` in the same folder.
+**Working note, 2026-12-25; published openly 2026-12-26.** Michele Joseph (contradish research). This note is a follow-up to `COMPOUNDING.md` in the same folder.
 - **Preserved:** `COMPOUNDING.md` is not edited. Its errors are recorded in §1.4 of this note. Every earlier protected file is also unchanged: the four papers, the three-way tie proof and both referee reports (human review still required), and the stack, defect, batching, graded and foundations results.
 - **Code:** `frontier_checks.py` (numpy and scipy, offline, no model calls, no paid calls). Table: `results/frontier_checks.csv`.
 - **The only computations are exact checks of precise claims:** the four counterexample families of §1 and the interlaced-guessing bound of §2. No illustrative experiment was run.

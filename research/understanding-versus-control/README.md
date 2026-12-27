@@ -1,4 +1,4 @@
-# Understanding versus control: can an intelligence improve its measured performance by simplifying its environment? (confidential, 2026-12-24)
+# Understanding versus control: can an intelligence improve its measured performance by simplifying its environment? (working note, 2026-12-24; published openly 2026-12-26)
 
 This work is offline, uses numpy only, and made no model calls or paid calls.
 

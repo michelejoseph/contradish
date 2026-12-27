@@ -1,6 +1,6 @@
 # Closure caching on modular matroids: the dynamic packing value, a race of independent clocks, and why the ratio is a long-run average
 
-**Confidential, 2026-12-24.** Michele Joseph. This note extends `../exact-ratio/PAPER.md`, which is unchanged and fully consistent with it: PAPER.md is the single-block case. It also resolves Conjecture 3.3 of `../structure/STRUCTURE.md`, whose text is unchanged; corrections to it are listed in §7 and in `../structure/CORRECTIONS-2026-12-24.md`.
+**Working note, 2026-12-24; published openly 2026-12-26.** Michele Joseph. This note extends `../exact-ratio/PAPER.md`, which is unchanged and fully consistent with it: PAPER.md is the single-block case. It also resolves Conjecture 3.3 of `../structure/STRUCTURE.md`, whose text is unchanged; corrections to it are listed in §7 and in `../structure/CORRECTIONS-2026-12-24.md`.
 
 ## 0. Results
 

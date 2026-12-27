@@ -1,4 +1,4 @@
-# Consolidation of the closure-caching results (confidential, 2026-12-24)
+# Consolidation of the closure-caching results (working note, 2026-12-24; published openly 2026-12-26)
 
 **What this file does.** It lists the status of every claim in the closure-caching documents, with the manuscript statement that now carries it. The source documents stay unchanged as a record:
 - `../exact-ratio/PAPER.md`;

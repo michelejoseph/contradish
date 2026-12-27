@@ -1,4 +1,4 @@
-# Relational generativity: can an intelligence get better at predicting by stopping the world from surprising it? (confidential, 2026-12-24)
+# Relational generativity: can an intelligence get better at predicting by stopping the world from surprising it? (working note, 2026-12-24; published openly 2026-12-26)
 
 This investigation is offline and uses numpy only. It made no model calls and no paid calls.
 

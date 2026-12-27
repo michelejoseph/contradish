@@ -1,4 +1,4 @@
-# Can abstraction and independently exercisable revision be one primitive? (confidential, 2026-12-24)
+# Can abstraction and independently exercisable revision be one primitive? (working note, 2026-12-24; published openly 2026-12-26)
 
 This work is offline, uses numpy only, and made no model calls or paid calls.
 - Code: `prim_experiments.py`.

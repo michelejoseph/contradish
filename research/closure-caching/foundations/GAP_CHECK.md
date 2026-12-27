@@ -1,6 +1,6 @@
 # Is there a precise mathematical gap on computation that survives a change of framework?
 
-**Confidential, 2026-12-24.** Michele Joseph (contradish research).
+**Working note, 2026-12-24; published openly 2026-12-26.** Michele Joseph (contradish research).
 
 **The instruction.** Establish a precise mathematical gap in existing literature before any further experiment, and stop if there is none.
 

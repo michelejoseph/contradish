@@ -1,4 +1,4 @@
-# Redundancy across abstraction levels, and what closure caching can achieve at once (confidential, 2026-12-24)
+# Redundancy across abstraction levels, and what closure caching can achieve at once (working note, 2026-12-24; published openly 2026-12-26)
 
 **Scope.** This note answers questions 2 and 3 of the request. Question 1 (the modular stack theorem) was settled in `../hierarchy/STACK_THEOREM.md`, committed as 5be52cd. Its new part, the hierarchical prediction bound, is added there as §11.
 

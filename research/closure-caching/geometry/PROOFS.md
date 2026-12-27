@@ -1,4 +1,4 @@
-# The geometry of closure caching: general theorems, counterexamples and open problems (confidential, 2026-12-24)
+# The geometry of closure caching: general theorems, counterexamples and open problems (working note, 2026-12-24; published openly 2026-12-26)
 
 ## Model
 

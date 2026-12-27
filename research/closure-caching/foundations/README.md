@@ -1,4 +1,4 @@
-# Foundations: the cost of discovering structure (confidential, 2026-12-24)
+# Foundations: the cost of discovering structure (working note, 2026-12-24; published openly 2026-12-26)
 
 This folder holds a theory of what a reasoner can and cannot accumulate when discovering and certifying structure is itself costly. Discovery, verification, storage and transformation are all charged.
 - **Main text:** `FOUNDATIONS.md`.

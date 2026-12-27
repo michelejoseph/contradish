@@ -1,4 +1,4 @@
-# Regional completeness certificates as a discovery mechanism: closure (confidential, 2026-12-24)
+# Regional completeness certificates as a discovery mechanism: closure (working note, 2026-12-24; published openly 2026-12-26)
 
 **Verdict: closed.** The closure condition holds.
 - **What the certificate is.** The regional completeness certificate (L4 in `LEARNING_GEOMETRY.md`) is the rank-nullity identity applied to a matroid quotient.

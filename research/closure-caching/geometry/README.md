@@ -1,4 +1,4 @@
-# The geometry of closure caching (confidential, 2026-12-24)
+# The geometry of closure caching (working note, 2026-12-24; published openly 2026-12-26)
 
 This work is offline, uses numpy only, and made no model calls or paid calls.
 - Proofs: `PROOFS.md`.
