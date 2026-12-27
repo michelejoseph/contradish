@@ -46,6 +46,7 @@ The package (`pip install contradish`) is built on these results:
 | [`missing-operation/`](missing-operation/) | Does AI lack a fundamental computational operation? | Assessment. Each limitation asked about is already covered by an established theorem |
 | [`problem-selection/`](problem-selection/) | Five recorded open problems, and whether there is an angle on each | Assessment |
 | [`contradiction-learning/`](contradiction-learning/) | Does turning contradictions into new features make never-seen mechanisms cheaper to learn? | **Negative**, preregistered (H1 fails in both families) and independently replicated on new seeds. Reuse of verified features helps; the contradiction trigger adds nothing measurable. One exploratory finding (recovering tangled mechanisms) awaits its own confirmatory study |
+| [`vocabulary-reconstruction/`](vocabulary-reconstruction/) | Can a learner invent variables its vocabulary lacks, and is the way it does so new? | Falsification pilot, kill criteria fixed before running. Learners that invent variables succeed where fixed-vocabulary synthesis, structure learning and designed tables fail. **Rejected** as a new mechanism: every component has a classical precedent (Ashenhurst–Curtis, Nerode, symmetry reduction, library learning). The vocabulary moves from hypotheses to experiments |
 
 ### Closure caching
 
