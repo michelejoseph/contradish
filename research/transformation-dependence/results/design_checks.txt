@@ -1,0 +1,44 @@
+I1 parity, n=10, uniform hidden a: information about a (bits) = expected rank of the queried vectors
+   A, one random labelled example per round: 0.999 bits in round 1; after n rounds 9.150 bits; after n+1 9.540
+   B, one case with its n counterfactual labels (n+1 labels): exactly n = 10 bits in round 1
+   P(n random vectors independent) = 0.2891
+PASS I1 per round B carries n bits where A carries at most 1: B is information enrichment, not re-expression
+   Matched information: A given n random examples conditioned on independence carries exactly n bits, the same as B. Raz's bound (success 2^-Omega(n) for memory < n^2/25) conditioned on that event (probability 0.289) is at most 2^-Omega(n)/0.289: the separation survives information matching, so at matched information it is a selection (design) effect; it is never a pure re-encoding
+I2 rule class: 15 cue pairs x 4 sign patterns x {and, or} = 120 specifications; distinct functions: 120
+PASS I2 all 120 rules are distinct functions on the 64 cases (uniform prior: log2 120 = 6.907 bits)
+PASS I3 arm X (summarised explanation) and arm L (the six neighbour cases shown raw with labels) induce the same partition of rules on every case: identical information on every trial
+I3 bits about the rule per trial (uniform prior over R, uniform case):
+   answer only (arms A, E, E+D, P): 1.0000
+   answer + local counterfactual explanation (arm X): 4.7692
+   answer + 0 extra random labelled cases: 1.0000 (exact)
+   answer + 1 extra random labelled cases: 1.9139 (exact)
+   answer + 2 extra random labelled cases: 2.7529 (exact)
+   answer + 3 extra random labelled cases: 3.5119 (Monte Carlo, 4000 draws)
+   answer + 4 extra random labelled cases: 4.1654 (Monte Carlo, 4000 draws)
+   answer + 5 extra random labelled cases: 4.7178 (Monte Carlo, 4000 draws)
+   answer + 6 extra random labelled cases: 5.1753 (Monte Carlo, 4000 draws)
+   answer + 7 extra random labelled cases: 5.5651 (Monte Carlo, 4000 draws)
+   answer + 8 extra random labelled cases: 5.8654 (Monte Carlo, 4000 draws)
+PASS I3 the answer-only arms carry identical information by construction (they display the same answer; E adds a rule-independent bijection, P only changes order)
+   closest count to arm X's per-trial information: k=5 (4.7178 vs 4.7692 bits); revision 2 uses six random cases in arm S (equal count to L, 5.1753 bits per trial) and does not treat S as information-matched
+I3b remaining uncertainty about the rule (bits, of 6.907) after t trials:
+   t= 1  answer-only 5.907   X and L 2.132   5 random extra cases 2.197
+   t= 2  answer-only 4.992   X and L 0.721   5 random extra cases 0.506
+   t= 3  answer-only 4.147   X and L 0.211   5 random extra cases 0.116
+   t= 5  answer-only 2.747   X and L 0.014   5 random extra cases 0.006
+   t=10  answer-only 0.793   X and L 0.000   5 random extra cases 0.000
+   t=30  answer-only 0.003   X and L 0.000   5 random extra cases 0.000
+PASS I3b by the end of a 30-trial session the ideal observer has identified the rule in expectation in every arm (answer-only 0.0034 bits left); the time course differs between the answer-only arms and X/L, so end-of-session matching supports only within-group contrasts (A-E, P-A, X-L)
+   random extra cases do not track X over time (largest gap at t<=5: 0.215 bits): no fixed count matches X trial by trial, so the protocol drops information matching for the random-case arm
+PASS I3 the counterfactual explanation is information enrichment (4.769 > 1.000 bits per trial)
+PASS I4 the arm-E encoding is a bijection on the 64 cases and is the same for every rule and participant, so it adds no information about the rule
+   rules that are still two-cue rules in encoded coordinates: 8 of 120 (so encoding changes how rules look, not what is known)
+I5 assumed SD of participant accuracy 0.15 (to be replaced by the pilot estimate); smallest effect of interest 0.05 (d = 0.33)
+   superiority, one-sided alpha 0.025/4, power 0.90: 258 per arm
+   equivalence (TOST, +-0.05), alpha 0.05, power 0.90 at true difference 0: 195 per arm
+   planned: 258 per arm after exclusions; with 20% attrition recruit 323 per arm; 7 arms: 2261 participants
+PASS I5 sample sizes computed
+   H4: per-person slope SE 0.0548 (20 items per occasion, 4 occasions, slope SD 0.03 assumed); difference SE 0.0048 at n=258; power 0.950 (superiority, delta_s 0.02) and 0.988 (TOST at +-0.02)
+PASS I5 H4 adequately powered with 20 items per occasion
+
+all checks passed

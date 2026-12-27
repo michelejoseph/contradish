@@ -122,3 +122,11 @@ The details of the Awasthi, Feldman and Kanade results above come from their abs
 - The recipients in R2–R6 are idealized, each chosen to isolate one mechanism. Whether AI assistance moves people along these trajectories is empirical and is not answered here (see Bastani et al. 2025).
 - "Truthful" means every statement is true. It says nothing about selection, meaning which true statements are given, and selection is the lever in R2–R4.
 - No originality is claimed. Section 3 rests entirely on Raz's theorem, which was not re-proved.
+
+## Corrections (2026-12-27, after `../transformation-dependence/`)
+
+1. **Section 3 and the memory row of item 2's table.** These called A and B transformations that preserve the same content and differ only in form. They are not.
+   - Round for round, B is **information enrichment**: one case with its n counterfactual labels gives n bits, where a random labelled example gives at most 1.
+   - At matched information (A given n random examples, conditioned on linear independence), the separation survives, with Raz's bound divided by the conditioning probability, which is at least 0.2888 for every n. It is then a **selection** effect: which true facts are chosen. This is a statement for large n; Raz's memory window is empty for n ≤ about 29.
+   - Neither comparison is a pure re-encoding. In this note, R3 is the only witness of representation alone.
+2. **Section 5 (clarification).** Log n-juntas, and decision trees, are candidate separations only for worst-case distributions such as the uniform; Kalai, Samorodnitsky and Teng (FOCS 2009) learn decision trees from random examples under smoothed product distributions. Chandrasekaran and Klivans (NeurIPS 2025) learn O(log n)-juntas in polynomial time from random examples under smoothed Markov random fields, generalizing Kalai and Teng's result for smoothed product distributions. Contradish does not pursue the junta problem.
