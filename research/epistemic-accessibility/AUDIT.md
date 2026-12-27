@@ -140,3 +140,21 @@ The prediction instead ranks channels by a structural quantity, independence fro
 ## Coverage
 
 Most papers cited here were read through their abstracts or summaries only, as marked. The construction is exact but tiny, and it shows only that the criteria can disagree in principle, not how often they do in practice. Recent preprints were searched through an index of machine-learning research and the web, so work in economics or control theory from the last few months may be missing.
+
+## Update, 27 December 2026: the surviving prediction is rejected
+
+The causal-independence prediction above is **rejected in its unrestricted form**. A counterexample (derived by ChatGPT and checked independently here) shows independence from the agent's actions is neither necessary nor sufficient for corrective value.
+
+**The counterexample.**
+
+- **A useless independent channel:** a channel U that does not depend on the action can be completely uninformative about a failure F.
+- **A perfect dependent channel:** the channel F XOR A depends on the action A, yet recovers F exactly whenever A is known.
+
+**The general case.** Take the binary linear model Y = BF + CU + DA. The failure F is uniform on k bits, the nuisance U is uniform, and the action A is known.
+
+- The best achievable probability of reconstructing F is 2^(rank[B C] − rank C − k).
+- So F can be fully corrected exactly when rank[B C] = rank C + k.
+
+**Checks.** ChatGPT reported 5,620 exhaustive comparisons, all passing. A separate check here compared the formula with the exact maximum-a-posteriori success probability on 400 random small systems, enumerating every failure and nuisance value; all 400 matched.
+
+**What matters for correction,** then, is whether the failure can be separated from the nuisance after the known action is removed, not causal independence from the agent. This is classical fault isolation: robust fault diagnosis, disturbance decoupling and sensor selection for fault isolation. Invariant causal prediction, causal incentive diagrams and the measurement-tampering literature also cover nearby ground. No novelty is claimed.
