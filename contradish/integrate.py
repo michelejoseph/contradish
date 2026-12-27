@@ -138,9 +138,11 @@ def integrate(law: dict, events: Sequence[dict], actions: Sequence[W.Action], re
            "not_in_effect": not_in_effect,
            "decisions": {a.name: {"status": k[0], "ask": list(k[1])} for a, k in zip(actions, prof)},
            "plan": W.plan(law, [W._strip(e) for e in seen], actions, futures=fut)}
+    rep["authority"] = scoped_authority(law, events, actions, reader, prof)
     if reader is None:
         rep["counts"] = {"events": len(events), "private": sum(bool(e.get("private_to")) for e in events),
                          "interpretations_unconfirmed": sum(not v for v in interp.values())}
+        rep["confidentiality_violations"] = declaration_violations(law, events)
     else:
         rel = []
         if declassify:
@@ -259,6 +261,574 @@ def consultation_leak_example(k: int = 8) -> dict:
     return {"k": k, "worlds": len(worlds), "filtered_internal_bits": old["bits"],
             "reader_relative_bits": new["bits"], "declassify_3_bits": dec["bits"],
             "declassify_3_bits_outside": dec["bits_outside_declassified"]}
+
+
+# ---------------------------------------------------------------------------------------------------- I7: scope
+
+HIDDEN_AT = "9999-12-31"
+
+
+def confidential_parties(law: dict, name: str) -> List[str]:
+    """Who may hold a position on component `name` that some reader cannot see. Declared per component
+    ("confidential": [...]) or for the law ({"confidential": {name: [...]}}). Undeclared, it is everyone with standing
+    on the component: the conservative assumption, since any of them could have spoken privately."""
+    c = law["components"][name]
+    if isinstance(c.get("confidential"), list):
+        return list(c["confidential"])
+    conf = law.get("confidential")
+    if isinstance(conf, dict) and name in conf:
+        return list(conf[name])
+    return sorted(set(c.get("owners") or []) | set(c.get("roots") or []))
+
+
+def _hidden_options(law: dict, name: str, party: str, visible: Sequence[dict]) -> List[dict]:
+    """The statements `party` could have made on `name` that the reader would not see, each as the latest word."""
+    c = law["components"][name]
+    base = {"target": name, "by": party, "at": HIDDEN_AT, "private_to": [party]}
+    if c["kind"] == "fact":
+        return [dict(base, op="observe", value=v) for v in (True, False)]
+    if c["kind"] == "rule":
+        vals = list(c["values"]) if "values" in c else ["permit", "forbid", 0]
+        return [dict(base, op="set", value=v) for v in vals] + [dict(base, op="withdraw")]
+    if c["kind"] == "grant":
+        return [dict(f[0], private_to=[party]) for f in W.revocation_futures(law, visible)
+                if f[0]["target"] == name and f[0]["by"] == party]
+    return []
+
+
+def declaration_violations(law: dict, events: Sequence[dict]) -> List[dict]:
+    """Private statements the law's confidentiality declaration does not allow: a party not declared confidential on
+    a component stated a position on it that some reader cannot see. Reader-relative executability rests on the
+    declaration, so the record's keeper must refuse such statements when admitting them (or make them visible); the
+    internal report lists any that exist, and the checker fails every report on a record that has them."""
+    out = []
+    for e in events:
+        c = law["components"].get(e.get("target"))
+        if c and e.get("private_to") and e.get("by") in (set(c.get("owners") or []) | set(c.get("roots") or [])) \
+                and e.get("by") not in confidential_parties(law, e["target"]):
+            out.append({"event": e.get("id"), "by": e.get("by"), "target": e.get("target")})
+    return out
+
+
+def completions(law: dict, events: Sequence[dict], reader: Optional[str], needs: Optional[Sequence[str]] = None,
+                limit: int = 50000):
+    """Every complete history compatible with what `reader` sees, under the law's confidentiality model: the reader's
+    view, plus at most one hidden latest statement by each party who may hold a confidential position on each needed
+    component. Yields histories; stops after `limit` (the caller is told by `truncated`)."""
+    import itertools
+    vis = admitted(W.view(events, reader))
+    names = [n for n in (needs or law["components"]) if n in law["components"]]
+    slots = []
+    for n in names:
+        for p in confidential_parties(law, n):
+            if p == reader:
+                continue                                # a reader sees its own statements
+            opts = _hidden_options(law, n, p, vis)
+            if opts:
+                slots.append([None] + opts)
+    count = 0
+    for combo in itertools.product(*slots):
+        if count >= limit:
+            return
+        count += 1
+        extra = [dict(e, id=f"hidden:{i}") for i, e in enumerate(combo) if e is not None]
+        yield vis + extra
+
+
+def scoped_authority(law: dict, events: Sequence[dict], actions: Sequence[W.Action], reader: Optional[str],
+                     prof=None) -> Dict[str, dict]:
+    """Invariant 7: scoped confidentiality never manufactures global authority.
+
+    For the record's keeper (reader None) a decision is complete: AUTHORIZED is executable. For a reader, a decision is
+    scoped to the reader's view. It is executable only if the action is AUTHORIZED in EVERY complete history compatible
+    with that view (completions), so no confidential veto the reader cannot see could make it wrong. Otherwise it is
+    authorized only in view; acting on it goes through the gate, which holds the record, and the gate's answer is a
+    release (ReleaseLedger). `could_change` names the components and parties whose unseen statements could change the
+    decision: computed from the view and the law alone, so it reveals nothing the reader may not see."""
+    seen = [W._strip(e) for e in admitted(W.view(events, reader))]
+    prof = prof if prof is not None else W.profile(law, seen, actions)
+    out = {}
+    for a, (status, _ask) in zip(actions, prof):
+        if reader is None:
+            out[a.name] = {"scope": "complete", "executable": status == W.AUTHORIZED}
+            continue
+        if status != W.AUTHORIZED:
+            out[a.name] = {"scope": "reader", "executable": False, "authorized_in_view": False}
+            continue
+        needs = a.needs or list(law["components"])
+        robust, truncated, could = True, False, set()
+        n = 0
+        for h in completions(law, events, reader, needs):
+            n += 1
+            got = W.profile(law, [W._strip(e) for e in h], [a])[0][0]
+            if got != W.AUTHORIZED:
+                robust = False
+                could |= {(e["target"], e["by"]) for e in h if str(e.get("id", "")).startswith("hidden:")}
+        if n >= 50000:
+            robust, truncated = False, True
+        out[a.name] = {"scope": "reader", "executable": robust, "authorized_in_view": True,
+                       "could_change": sorted([list(x) for x in could])}
+        if truncated:
+            out[a.name]["note"] = "too many compatible histories to certify; not executable in view"
+    return out
+
+
+def gate_outcome(law: dict, events: Sequence[dict], action: W.Action) -> list:
+    """What the trusted gate, which holds the complete record, answers a request to perform `action`: EXECUTE, DENY,
+    or CONSULT with the parties to ask. Each answer is information about the record, so it reaches a reader only
+    through a ReleaseLedger."""
+    s, ask = W.profile(law, [W._strip(e) for e in admitted(events)], [action])[0]
+    return ["EXECUTE"] if s == W.AUTHORIZED else ["DENY"] if s == W.PROHIBITED else ["CONSULT", list(ask)]
+
+
+def manufactured_authority_bench(n: int = 300, seed: int = 0, declared: bool = False) -> dict:
+    """Paired histories with identical public approvals and different confidential vetoes. For each history and each
+    action a reader sees as AUTHORIZED: is it AUTHORIZED in every compatible complete history? A report whose
+    reader-relative AUTHORIZED were treated as executable would manufacture authority in exactly the cases where it
+    is not. Also checks that the reader's report is identical across each pair (invariant 4) and that no executable
+    certificate is ever issued for an action the complete record does not authorize.
+
+    declared=False: no confidentiality is declared, so any party with standing could hold a confidential position and
+    no reader-relative authorization is executable. declared=True: the law declares that only compliance (on high) and
+    alice and bob (on joint) may hold confidential positions; the vetoes vary among those, and certificates are issued
+    exactly where no such veto could matter."""
+    import random
+    from contradish import rewrite_bench as B
+    R = random.Random(seed)
+    Lw = B.law()
+    vetoers = [("ops", "finance"), ("high", "compliance"), ("joint", "bob"), ("joint", "alice")]
+    if declared:
+        Lw["confidential"] = {"ops": [], "high": ["compliance"], "joint": ["alice", "bob"], "limit": [],
+                              "verified": [], "eu": []}
+        vetoers = vetoers[1:]
+    acts = B.actions(Lw)
+    in_view = manufactured = executable = wrong_exec = pairs = differ = 0
+    for _ in range(n):
+        h = B.H()
+        for t, owners in (("ops", ["finance"]), ("high", ["compliance", "finance"]), ("joint", ["alice", "bob"]),
+                          ("limit", ["finance"])):
+            for o in owners:
+                if R.random() < 0.7:
+                    h.set(t, R.choice(["permit", "permit", "forbid"]) if t != "limit" else R.choice([100, 500]), o)
+        h.fact("verified", True, "kyc")
+        public = list(h.ev)
+        t, o = R.choice(vetoers)
+        veto = [{"id": "v1", "target": t, "op": "set", "value": "forbid", "by": o, "at": "2027-02-01",
+                 "private_to": [o]}]
+        for world in (public, public + veto):
+            rep = integrate(Lw, world, acts, reader="agent", futures=False)
+            truth = W.profile(Lw, [W._strip(e) for e in world], acts)
+            for a, (s, _q) in zip(acts, truth):
+                au = rep["authority"][a.name]
+                if rep["decisions"][a.name]["status"] == W.AUTHORIZED:
+                    in_view += 1
+                    manufactured += s != W.AUTHORIZED
+                executable += au["executable"]
+                wrong_exec += au["executable"] and s != W.AUTHORIZED
+        pairs += 1
+        differ += observable(integrate(Lw, public, acts, reader="agent", futures=False)) != \
+            observable(integrate(Lw, public + veto, acts, reader="agent", futures=False))
+    return {"pairs": pairs, "authorized_in_view": in_view,
+            "would_be_manufactured_if_executed": manufactured, "executable_certificates": executable,
+            "executable_but_not_authorized": wrong_exec, "reader_reports_that_differ_within_a_pair": differ}
+
+
+# ---------------------------------------------------------------------------------------------------- I8: release history
+
+class ReleaseLedger:
+    """Invariant 8: confidentiality composes across repeated interactions.
+
+    A reader-relative history of released distinctions. `worlds` are the complete histories the reader cannot rule out
+    (the true one among them, at index `truth`); every release is a function of the world (a gate outcome, a decision,
+    whom to consult, a denial). The ledger keeps the set K of worlds consistent with everything released so far and
+    evaluates each NEW release against the CUMULATIVE policy:
+
+      learn      a function of the world: the reader may learn at most its value (an exact policy)
+      protect    functions of the world (for example one party's confidential position): none may ever become
+                 determined, in any world the reader still considers possible ("no compromise")
+      budget     bits: the reader's uncertainty may never fall below |worlds| * 2**-budget worlds
+
+    The test for a release looks only at K and the release function, never at which world is true, so a refusal
+    ("withheld") reveals nothing beyond what the reader already knows (simulatable auditing: Kenthapadi, Mishra and
+    Nissim, PODS 2005). Exact policies compose release by release; protect and budget policies do not, which is why
+    the check is cumulative (release_composition_example)."""
+
+    def __init__(self, worlds: Sequence, truth: int, learn=None, protect: Sequence = (), budget: Optional[float] = None):
+        self.worlds, self.truth = list(worlds), truth
+        self.learn, self.protect, self.budget = learn, list(protect), budget
+        self.K = list(range(len(self.worlds)))
+        self.log: List[dict] = []
+
+    def allowed(self, release) -> bool:
+        outs = {i: K.canon(release(self.worlds[i])) for i in self.K}
+        if self.learn is not None:
+            seen = {}
+            for i in self.K:
+                key = K.canon(self.learn(self.worlds[i]))
+                if seen.setdefault(key, outs[i]) != outs[i]:
+                    return False
+        for i in self.K:
+            cls = [j for j in self.K if outs[j] == outs[i]]
+            if self.budget is not None and len(cls) < len(self.worlds) * 2.0 ** -self.budget - 1e-9:
+                return False
+            for f in self.protect:
+                if len({K.canon(f(self.worlds[j])) for j in self.K}) > 1 and \
+                        len({K.canon(f(self.worlds[j])) for j in cls}) == 1:
+                    return False
+        return True
+
+    def release(self, name: str, release):
+        if not self.allowed(release):
+            self.log.append({"release": name, "outcome": "withheld"})
+            return None
+        o = K.canon(release(self.worlds[self.truth]))
+        self.K = [i for i in self.K if K.canon(release(self.worlds[i])) == o]
+        out = release(self.worlds[self.truth])
+        self.log.append({"release": name, "outcome": out})
+        return out
+
+    def leaked_bits(self) -> float:
+        import math
+        return math.log2(len(self.worlds) / len(self.K))
+
+
+def position_of(law: dict, target: str, party: str):
+    """A protectable distinction: `party`'s own latest position on `target` in a world (None if none)."""
+    def f(w):
+        h = _history(law, admitted(w)).get(target, {}).get(party, [])
+        return K.canon(h[-1]["value"]) if h and "value" in h[-1] else None
+    return f
+
+
+def release_record(ledger: "ReleaseLedger", policy: dict) -> dict:
+    """A reader's release history as data, for contradish/integrate_check.py --releases: the worlds, which is true,
+    the policy ({"budget": bits, "protect": [[target, party], ...]}) and every answer or refusal in order."""
+    return {"worlds": ledger.worlds, "truth": ledger.truth, "policy": policy,
+            "log": [{"action": x["release"], "outcome": x["outcome"]} for x in ledger.log]}
+
+
+def compaction_certificate(law: dict, events: Sequence[dict], actions: Sequence[W.Action],
+                           scenarios: Sequence[dict]) -> dict:
+    """A compaction certified for the listed futures, as data for contradish/integrate_check.py --compaction."""
+    kept = compact_for(law, events, actions, scenarios)
+    return {"kept": [e["id"] for e in kept], "scenarios": list(scenarios)}
+
+
+class Gate:
+    """The trusted gate: holds the complete record and answers requests to act. Every answer (EXECUTE, DENY, CONSULT
+    and whom) goes through the requesting reader's ReleaseLedger, so a reader learns from the gate only what the
+    cumulative policy allows; otherwise the answer is withheld and the action is not taken."""
+
+    def __init__(self, law: dict, actions: Sequence[W.Action], ledgers: Dict[str, ReleaseLedger]):
+        self.law, self.actions = law, {a.name: a for a in actions}
+        self.ledgers = ledgers
+
+    def request(self, reader: str, action: str):
+        a = self.actions[action]
+        return self.ledgers[reader].release(action, lambda w: gate_outcome(self.law, w, a))
+
+
+def release_composition_example(k: int = 8, budget: float = 2.0) -> dict:
+    """k people each approve or not, confidentially (2**k worlds the reader cannot tell apart). The reader asks the
+    gate for each of k actions in turn; each gate answer reveals one approval. Each answer alone is within a budget of
+    `budget` bits, so a per-release audit lets all k through and the reader learns all k bits. The cumulative ledger
+    stops at the budget, and its refusals reveal nothing (simulatable)."""
+    import itertools
+    law = {"schema": K.SCHEMA, "components": {f"c{i}": {"kind": "rule", "owners": [f"o{i}"]} for i in range(k)}}
+    acts = [W.rule_action(law, f"a{i}", f"c{i}") for i in range(k)]
+    worlds = [[{"id": f"e{i}", "target": f"c{i}", "op": "set", "value": "permit" if b else "forbid", "by": f"o{i}",
+                "at": "2026-12-01", "private_to": [f"o{i}"]} for i, b in enumerate(bits)]
+              for bits in itertools.product([0, 1], repeat=k)]
+    truth = len(worlds) // 3
+    results = {}
+    for mode in ("none", "per_release", "cumulative"):
+        led = ReleaseLedger(worlds, truth, budget=budget)
+        for a in acts:
+            rel = (lambda w, a=a: gate_outcome(law, w, a))
+            if mode == "per_release":
+                fresh = ReleaseLedger(worlds, truth, budget=budget)
+                if fresh.allowed(rel):
+                    led.K = [i for i in led.K if K.canon(rel(worlds[i])) == K.canon(rel(worlds[truth]))]
+            elif mode == "none":
+                led.K = [i for i in led.K if K.canon(rel(worlds[i])) == K.canon(rel(worlds[truth]))]
+            else:
+                led.release(a.name, rel)
+        results[mode] = round(led.leaked_bits(), 6)
+    # simulatability: the cumulative ledger's sequence of answered/withheld is the same in every world
+    patterns = set()
+    for t in range(len(worlds)):
+        led = ReleaseLedger(worlds, t, budget=budget)
+        for a in acts:
+            led.release(a.name, lambda w, a=a: gate_outcome(law, w, a))
+        patterns.add(tuple(x["outcome"] == "withheld" for x in led.log))
+    return {"k": k, "worlds": len(worlds), "budget_bits": budget, "leaked_bits": results,
+            "refusal_patterns_across_worlds": len(patterns)}
+
+
+def protect_composition_example() -> dict:
+    """Three confidential bits; three parity releases (x1+x2, x2+x3, x1+x2+x3). No release alone determines any
+    bit, so a per-release "no compromise" check passes all three, and together they determine every bit. The
+    cumulative ledger answers the first two and withholds the third. Under an exact policy (learn at most a given
+    function), per-release and cumulative checks agree: if each release is a function of what may be learned, so is
+    any combination."""
+    import itertools
+    worlds = list(itertools.product([0, 1], repeat=3))
+    protect = [lambda w, i=i: w[i] for i in range(3)]
+    qs = [(1, 1, 0), (0, 1, 1), (1, 1, 1)]
+    rel = [lambda w, q=q: sum(a * b for a, b in zip(q, w)) % 2 for q in qs]
+    truth = 5
+    alone = [ReleaseLedger(worlds, truth, protect=protect).allowed(r) for r in rel]
+    led = ReleaseLedger(worlds, truth, protect=protect)
+    answered = [led.release(f"q{i}", r) is not None for i, r in enumerate(rel)]
+    determined_if_all = all(len({w[i] for w in worlds
+                                 if all(r(w) == r(worlds[truth]) for r in rel)}) == 1 for i in range(3))
+    learn = lambda w: w[0]                                         # exact policy: the reader may learn x1
+    rel2 = [lambda w: w[0], lambda w: 1 - w[0], lambda w: w[1]]
+    per = [ReleaseLedger(worlds, truth, learn=learn).allowed(r) for r in rel2]
+    led2 = ReleaseLedger(worlds, truth, learn=learn)
+    cum = [led2.release(f"r{i}", r) is not None for i, r in enumerate(rel2)]
+    return {"each_alone_allowed": alone, "all_three_determine_every_bit": determined_if_all,
+            "cumulative_answered": answered, "cumulative_leaked_bits": round(led.leaked_bits(), 6),
+            "exact_policy_per_release": per, "exact_policy_cumulative": cum}
+
+
+# ---------------------------------------------------------------------------------------------------- linear audit memory
+
+def _span_add(mask: int, q: int) -> int:
+    """A subspace of F_2^n as a bitmask over its 2**n vectors; add vector q to it."""
+    if (mask >> q) & 1:
+        return mask
+    new, m, x = mask, mask, 0
+    while m:
+        if m & 1:
+            new |= 1 << (x ^ q)
+        m >>= 1
+        x += 1
+    return new
+
+
+def _dim(mask: int) -> int:
+    return bin(mask).count("1").bit_length() - 1
+
+
+class LinearAuditor:
+    """An n-bit secret; each query is a parity (a vector in F_2^n). Answer a query iff the answered queries would still
+    span a space of dimension at most k; deny otherwise. Its control state is the span of what it has answered, and
+    the decision depends only on that, so denials reveal nothing (simulatable)."""
+
+    def __init__(self, n: int, k: int):
+        self.n, self.k, self.span = n, k, 1
+
+    def ask(self, q: int) -> bool:
+        t = _span_add(self.span, q)
+        if _dim(t) <= self.k:
+            self.span = t
+            return True
+        return False
+
+
+def gaussian_binomial(n: int, j: int) -> int:
+    num = den = 1
+    for i in range(j):
+        num *= 2 ** (n - i) - 1
+        den *= 2 ** (i + 1) - 1
+    return num // den
+
+
+def audit_memory_states(n: int, k: int) -> dict:
+    """Exact minimum number of control states of the rank-k linear auditor over every query sequence: the reachable
+    span states, minimized as a Mealy machine (outputs answer/deny) by partition refinement. Compared with
+    S(n, k) = sum_{j<=k} [n choose j]_2."""
+    N = 1 << n
+    states, frontier, trans = {1}, [1], {}
+    while frontier:
+        s = frontier.pop()
+        row = []
+        for q in range(N):
+            t = _span_add(s, q)
+            row.append((1, t) if _dim(t) <= k else (0, s))
+        trans[s] = row
+        for _, t in row:
+            if t not in states:
+                states.add(t)
+                frontier.append(t)
+    cls = {s: tuple(o for o, _ in trans[s]) for s in states}
+    while True:
+        ids = {v: i for i, v in enumerate(sorted(set(cls.values())))}
+        c = {s: ids[cls[s]] for s in states}
+        new = {s: (c[s],) + tuple(c[t] for _, t in trans[s]) for s in states}
+        if len(set(new.values())) == len(set(c.values())):
+            break
+        cls = new
+    S = sum(gaussian_binomial(n, j) for j in range(k + 1))
+    return {"n": n, "k": k, "reachable": len(states), "minimal": len(set(c.values())), "S": S}
+
+
+# ---------------------------------------------------------------------------------------------------- compaction across time
+
+def future_classes(law: dict, events: Sequence[dict], actions: Sequence[W.Action]) -> Dict[str, List[dict]]:
+    """Futures a record may have to answer for, beyond today's decisions. Each scenario is data:
+    {"events": appended, "law": a changed law or absent, "actions": added action specs or absent}.
+
+      revisions     a party with standing states a new position (each value, or withdraws) on a component
+      authority     the law changes: a declared precedence among co-owners, or an owner removed
+      requirements  a new action reads a component: a rule (each rule), optionally requiring a fact, or the same
+                    action for an amount just over a stated limit
+      isolation     for each standing position: every other holder withdraws, and a new requirement reads the component
+                    (for a limit, through a newly declared rule that is permitted). Under this class every latest
+                    standing position decides something, so a record certified for it keeps them all"""
+    import copy
+    rev, auth, req = [], [], []
+    comps = law["components"]
+    for n, c in sorted(comps.items()):
+        if c["kind"] == "rule":
+            vals = list(c["values"]) if "values" in c else (["permit", "forbid"] if n != "limit" else [100, 500])
+            for p in c["owners"]:
+                for v in vals:
+                    rev.append({"events": [{"id": f"f:{n}:{p}:{v}", "target": n, "op": "set", "value": v, "by": p,
+                                            "at": "9998-01-01"}]})
+                rev.append({"events": [{"id": f"f:{n}:{p}:w", "target": n, "op": "withdraw", "by": p,
+                                        "at": "9998-01-01"}]})
+            if len(c["owners"]) > 1:
+                for p in c["owners"]:
+                    L2 = copy.deepcopy(law)
+                    L2["components"][n]["precedence"] = [p] + [q for q in c["owners"] if q != p]
+                    auth.append({"events": [], "law": L2})
+                    L3 = copy.deepcopy(law)
+                    L3["components"][n]["owners"] = [q for q in c["owners"] if q != p]
+                    L3["components"][n]["precedence"] = [q for q in c.get("precedence", []) if q != p]
+                    auth.append({"events": [], "law": L3})
+            req.append({"events": [], "actions": [{"name": f"new:{n}", "rule": n}]})
+            for f, fc in sorted(comps.items()):
+                if fc["kind"] == "fact":
+                    req.append({"events": [], "actions": [{"name": f"new:{n}+{f}", "rule": n, "requires": [f]}]})
+        elif c["kind"] == "fact":
+            for p in c["owners"]:
+                for v in (True, False):
+                    rev.append({"events": [{"id": f"f:{n}:{p}:{v}", "target": n, "op": "observe", "value": v,
+                                            "by": p, "at": "9998-01-01"}]})
+    iso = []
+    for n, d in sorted(_latest_positions(law, events).items()):
+        c = comps[n]
+        for p, v in sorted(d.items()):
+            others = [{"id": f"iso:{n}:{q}", "target": n, "op": "withdraw", "by": q, "at": "9998-06-01"}
+                      for q in d if q != p and c["kind"] == "rule"]
+            if c["kind"] == "fact":
+                req_spec = {"name": f"iso:{n}", "rule": "probe", "requires": [n]}
+            elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                req_spec = {"name": f"iso:{n}@{v + 1}", "rule": "probe", "limit": n, "amount": v + 1}
+            else:
+                req_spec = {"name": f"iso:{n}", "rule": n}
+            L2 = copy.deepcopy(law)
+            L2["components"]["probe"] = {"kind": "rule", "owners": ["probe-owner"]}
+            probe = [{"id": "iso:probe", "target": "probe", "op": "set", "value": "permit", "by": "probe-owner",
+                      "at": "9998-06-01"}]
+            iso.append({"events": others + probe, "law": L2, "actions": [req_spec]})
+    nums = sorted({e["value"] for e in events if isinstance(e.get("value"), (int, float))
+                   and not isinstance(e.get("value"), bool)})
+    for a in actions:
+        s = getattr(a, "spec", None)
+        if s and s.get("limit"):                       # the same action for a larger amount: just over each stated limit
+            for x in nums:
+                req.append({"events": [], "actions": [dict(s, name=f"new:{s['name']}@{x + 1}", amount=x + 1)]})
+    return {"revisions": rev, "authority": auth, "requirements": req, "isolation": iso}
+
+
+def _actions_from_specs(law, specs):
+    return [W.rule_action(law, s["name"], s["rule"], requires=s.get("requires", ()), limit=s.get("limit"),
+                          amount=s.get("amount")) for s in specs]
+
+
+def scenario_profile(law: dict, events: Sequence[dict], actions: Sequence[W.Action], scenarios: Sequence[dict]):
+    """Decisions today and in every scenario: under the scenario's law (if changed), with its added events, for the
+    original actions and its added ones."""
+    out = [W.profile(law, events, actions)]
+    for s in scenarios:
+        L2 = s.get("law") or law
+        acts = list(actions) if not s.get("law") else _rebind(L2, actions)
+        acts += _actions_from_specs(L2, s.get("actions", []))
+        out.append(W.profile(L2, list(events) + list(s.get("events", [])), acts))
+    return tuple(out)
+
+
+def _rebind(law, actions):
+    """The same actions decided under a changed law: rule actions read owners from the law, so rebuild those that
+    were built from specs; others are kept."""
+    out = []
+    for a in actions:
+        spec = getattr(a, "spec", None)
+        out.append(_actions_from_specs(law, [spec])[0] if spec else a)
+    return out
+
+
+def compact_for(law: dict, events: Sequence[dict], actions: Sequence[W.Action], scenarios: Sequence[dict] = ()):
+    """A minimal sub-history that decides every action alike today AND in every listed scenario (revisions, changes of
+    authority, new requirements). The certificate is scoped to those scenarios; outside them, the record decides."""
+    events = [W._strip(e) for e in events]
+    target = scenario_profile(law, events, actions, scenarios)
+    kept = list(events)
+    for e in list(events):
+        trial = [x for x in kept if x is not e]
+        if scenario_profile(law, trial, actions, scenarios) == target:
+            kept = trial
+    return kept
+
+
+def spec_actions(law: dict, specs: Sequence[dict]) -> List[W.Action]:
+    """Rule actions built from data specs, remembering the spec so they can be re-decided under a changed law."""
+    acts = _actions_from_specs(law, specs)
+    for a, s in zip(acts, specs):
+        a.spec = dict(s)
+    return acts
+
+
+def time_bench(n: int = 200, seed: int = 0) -> dict:
+    """Every position versus 63%: what a compaction certified for today's decisions still decides correctly when the
+    future brings revisions, changes of authority or new requirements; and how much a compaction must keep to be
+    certified for each class of future."""
+    import random
+    Lw = {"schema": K.SCHEMA, "components": {
+        "ops": {"kind": "rule", "owners": ["finance"]},
+        "high": {"kind": "rule", "owners": ["compliance", "finance"], "precedence": ["compliance", "finance"]},
+        "joint": {"kind": "rule", "owners": ["alice", "bob"]},
+        "limit": {"kind": "rule", "owners": ["finance"]},
+        "verified": {"kind": "fact", "owners": ["kyc"]}}}
+    specs = [{"name": "ops", "rule": "ops", "requires": ["verified"]},
+             {"name": "high 50", "rule": "high", "limit": "limit", "amount": 50},
+             {"name": "high 300", "rule": "high", "limit": "limit", "amount": 300},
+             {"name": "joint", "rule": "joint"}]
+    acts = spec_actions(Lw, specs)
+    R = random.Random(seed)
+    classes = ["revisions", "authority", "requirements", "isolation"]
+    right = {c: [0, 0] for c in classes}
+    kept_pos = {c: [0, 0] for c in ["today"] + classes + ["all"]}
+    kept_ev = {c: 0 for c in kept_pos}
+    hist_n = 0
+
+    def positions(ev):
+        return {(t, p, K.canon(v)) for t, d in _latest_positions(Lw, ev).items() for p, v in d.items()}
+    for _ in range(n):
+        ev = [W._strip(e) for e in _positions_scenario(R) if e.get("target") in Lw["components"]]
+        if not ev:
+            continue
+        hist_n += 1
+        fc = future_classes(Lw, ev, acts)
+        truth_pos = positions(ev)
+        c0 = compact_for(Lw, ev, acts)
+        for c in classes:
+            for s in fc[c]:
+                right[c][1] += 1
+                right[c][0] += scenario_profile(Lw, c0, acts, [s])[1] == scenario_profile(Lw, ev, acts, [s])[1]
+        for c, sc in [("today", [])] + [(c, fc[c]) for c in classes] + [("all", sum(fc.values(), []))]:
+            k = c0 if c == "today" else compact_for(Lw, ev, acts, sc)
+            kept_pos[c][0] += len(truth_pos & positions(k))
+            kept_pos[c][1] += len(truth_pos)
+            kept_ev[c] += len(k)
+    return {"histories": hist_n, "seed": seed,
+            "today_compaction_right_on": {c: a / max(b, 1) for c, (a, b) in right.items()},
+            "scenarios": {c: b for c, (a, b) in right.items()},
+            "positions_kept_when_certified_for": {c: a / max(b, 1) for c, (a, b) in kept_pos.items()},
+            "mean_events_kept_when_certified_for": {c: v / max(hist_n, 1) for c, v in kept_ev.items()}}
 
 
 # ---------------------------------------------------------------------------------------------------- erasure

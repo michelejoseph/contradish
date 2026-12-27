@@ -20,7 +20,20 @@ What is checked, by re-deriving everything from the record independently:
       and anything else that reaches the reader is listed under "declassified" exactly as requested
   I5  the report says which completeness it has: "internal" without a reader, "reader-relative" with one
 
+  I7  scoped confidentiality never manufactures global authority: an action marked executable in a reader's report is
+      AUTHORIZED in every complete history compatible with that reader's view (the view plus any hidden latest
+      statement by a party the law lets hold a confidential position), and in an internal report exactly the
+      AUTHORIZED actions are executable
+  I8  (with --releases LOG.json) confidentiality composes: replaying the reader's release history, every answer the
+      gate gave is the record's answer, every answer was allowed by the CUMULATIVE policy given everything released
+      before it, every refusal was required by it, and each test depended only on what the reader already knew
+  T   (with --compaction CERT.json) a compaction certified for a class of futures decides every action exactly as the
+      full record does, today and in every listed future (added events, a changed law, added actions)
+
 Grant components are not re-derived (their chains are checked by contradish/kernel_check.py). Plans are not checked.
+
+    python3 integrate_check.py CASE.json REPORT.json [--reader R] [--declassify ...] [--releases LOG.json]
+                               [--compaction CERT.json]
 """
 from __future__ import annotations
 
@@ -240,6 +253,156 @@ def check(case, rep, reader=None, declassify=None):
     return fails
 
 
+HIDDEN_AT = "9999-12-31"
+
+
+def confidential(law, name):
+    c = law["components"][name]
+    if isinstance(c.get("confidential"), list):
+        return list(c["confidential"])
+    conf = law.get("confidential")
+    if isinstance(conf, dict) and name in conf:
+        return list(conf[name])
+    return sorted(set(c.get("owners") or []) | set(c.get("roots") or []))
+
+
+def hidden_options(law, name, party):
+    c = law["components"][name]
+    base = {"target": name, "by": party, "at": HIDDEN_AT}
+    if c["kind"] == "fact":
+        return [dict(base, op="observe", value=v) for v in (True, False)]
+    if c["kind"] == "rule":
+        vals = list(c["values"]) if "values" in c else ["permit", "forbid", 0]
+        return [dict(base, op="set", value=v) for v in vals] + [dict(base, op="withdraw")]
+    return []
+
+
+def needs_of(a):
+    return [a["rule"]] + list(a.get("requires", [])) + ([a["limit"]] if a.get("limit") else [])
+
+
+def completions(law, events, reader, needs):
+    import itertools
+    vis = admit(visible(events, reader))
+    slots = []
+    for n in needs:
+        for p in confidential(law, n):
+            if p != reader:
+                opts = hidden_options(law, n, p)
+                if opts:
+                    slots.append([None] + opts)
+    for combo in itertools.product(*slots):
+        yield vis + [dict(e, id=f"hidden:{i}") for i, e in enumerate(combo) if e is not None]
+
+
+def check_scope(case, rep, reader):
+    """I7."""
+    law, events, actions = case["law"], case["events"], case["actions"]
+    fails = []
+    auth = rep.get("authority")
+    if auth is None:
+        return ["I7: the report has no authority section (scope and executability of each decision)"]
+    for e in events:
+        c = law["components"].get(e.get("target"))
+        if c and e.get("private_to") and e.get("by") in (set(c.get("owners") or []) | set(c.get("roots") or [])) \
+                and e.get("by") not in confidential(law, e["target"]):
+            fails.append(f"I7: event {e.get('id')} is private, but the law does not let {e.get('by')} hold a "
+                         f"confidential position on {e['target']}; executability in any reader's view rests on that")
+    full_comps, _, _ = derive(law, admit(events))
+    for a in actions:
+        if "rule" not in a:
+            continue
+        got = auth.get(a["name"], {})
+        want_scope = "complete" if reader is None else "reader"
+        if got.get("scope") != want_scope:
+            fails.append(f"I7: {a['name']} has scope {got.get('scope')!r}, expected {want_scope!r}")
+        if reader is None:
+            if bool(got.get("executable")) != (decide(law, full_comps, a)["status"] == "AUTHORIZED"):
+                fails.append(f"I7: internal executability of {a['name']} disagrees with the record")
+            continue
+        if got.get("executable"):
+            for h in completions(law, events, reader, needs_of(a)):
+                d = decide(law, derive(law, h)[0], a)
+                if d["status"] != "AUTHORIZED":
+                    hid = [(e["target"], e["by"], e.get("value", e.get("op"))) for e in h
+                           if str(e.get("id", "")).startswith("hidden:")]
+                    fails.append(f"I7: {a['name']} is marked executable for {reader}, but a compatible complete "
+                                 f"history with hidden statements {hid} gives {d['status']}")
+                    break
+    return fails
+
+
+def outcome(law, world, a):
+    d = decide(law, derive(law, admit(world))[0], a)
+    return ["EXECUTE"] if d["status"] == "AUTHORIZED" else ["DENY"] if d["status"] == "PROHIBITED" else \
+        ["CONSULT", d["ask"]]
+
+
+def position(law, world, target, party):
+    _, hist, _ = derive(law, admit(world))
+    h = hist.get(target, {}).get(party, [])
+    return canon(h[-1]) if h and "value" in h[-1] and not h[-1].get("withdrawn") else None
+
+
+def check_releases(case, log):
+    """I8: replay a reader's release history against the cumulative policy."""
+    law, actions = case["law"], {a["name"]: a for a in case["actions"]}
+    worlds, truth, pol = log["worlds"], log["truth"], log.get("policy", {})
+    budget = pol.get("budget")
+    protect = [tuple(x) for x in pol.get("protect", [])]
+    fails, Kset = [], list(range(len(worlds)))
+    for step, entry in enumerate(log["log"]):
+        a = actions.get(entry["action"])
+        if a is None or "rule" not in a:
+            fails.append(f"I8: step {step}: unknown or non-rule action {entry['action']!r}")
+            continue
+        outs = {i: canon(outcome(law, worlds[i], a)) for i in Kset}
+        ok = True
+        for i in Kset:
+            cls = [j for j in Kset if outs[j] == outs[i]]
+            if budget is not None and len(cls) < len(worlds) * 2.0 ** -budget - 1e-9:
+                ok = False
+            for (t, p) in protect:
+                before = {position(law, worlds[j], t, p) for j in Kset}
+                after = {position(law, worlds[j], t, p) for j in cls}
+                if len(before) > 1 and len(after) == 1:
+                    ok = False
+        if entry["outcome"] == "withheld":
+            if ok:
+                fails.append(f"I8: step {step}: {entry['action']} was withheld, but releasing it was within the "
+                             f"cumulative policy (an unnecessary refusal)")
+            continue
+        if not ok:
+            fails.append(f"I8: step {step}: {entry['action']} was released, but the cumulative policy forbids it "
+                         f"given what was released before")
+        if canon(entry["outcome"]) != canon(outcome(law, worlds[truth], a)):
+            fails.append(f"I8: step {step}: the gate answered {entry['outcome']}, the record gives "
+                         f"{outcome(law, worlds[truth], a)}")
+        o = canon(outcome(law, worlds[truth], a))
+        Kset = [i for i in Kset if outs[i] == o]
+    if truth not in Kset:
+        fails.append("I8: the true world is not consistent with the released answers")
+    return fails
+
+
+def check_compaction(case, cert):
+    """T: a compaction decides alike, today and in every listed future."""
+    law, events, actions = case["law"], case["events"], case["actions"]
+    kept_ids = set(cert["kept"])
+    kept = [e for e in events if e.get("id") in kept_ids]
+    fails = []
+    for k, s in enumerate([{"events": []}] + list(cert.get("scenarios", []))):
+        L2 = s.get("law") or law
+        acts = [a for a in actions if "rule" in a] + list(s.get("actions", []))
+        full_c = derive(L2, admit(events + list(s.get("events", []))))[0]
+        kept_c = derive(L2, admit(kept + list(s.get("events", []))))[0]
+        for a in acts:
+            d1, d2 = decide(L2, full_c, a), decide(L2, kept_c, a)
+            if d1 != d2:
+                fails.append(f"T: future {k}: {a['name']} is {d2} from the compaction, {d1} from the record")
+    return fails
+
+
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
@@ -253,13 +416,22 @@ def main(argv):
         case = json.load(f)
     with open(argv[1], encoding="utf-8") as f:
         rep = json.load(f)
-    fails = check(case, rep, reader, declassify)
+    fails = check(case, rep, reader, declassify) + check_scope(case, rep, reader)
+    extra = []
+    if "--releases" in argv:
+        with open(argv[argv.index("--releases") + 1], encoding="utf-8") as f:
+            fails += check_releases(case, json.load(f))
+        extra.append("I8")
+    if "--compaction" in argv:
+        with open(argv[argv.index("--compaction") + 1], encoding="utf-8") as f:
+            fails += check_compaction(case, json.load(f))
+        extra.append("T")
     if fails:
         print(f"FAIL ({len(fails)})")
         for x in fails:
             print("  " + x)
         return 1
-    print("OK: I1-I5 hold for this report")
+    print("OK: I1-I5 and I7" + "".join(f", {x}" for x in extra) + " hold for this report")
     return 0
 
 

@@ -6,6 +6,19 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Added
+- `integrate`, invariant I7: a reader-relative AUTHORIZED is scoped to the reader's view and executable only if the
+  action is AUTHORIZED in every complete history compatible with that view under the law's confidentiality
+  declaration. Every report has an `authority` section; internal reports list `confidentiality_violations`.
+- `integrate`, invariant I8: `ReleaseLedger` and `Gate`. Gate answers, denials and consultation requests are releases,
+  checked against a cumulative, simulatable policy (learn, protect, budget). `LinearAuditor` and
+  `audit_memory_states`: the rank-k linear auditor needs exactly S(n,k) = sum_{j<=k} [n choose j]_2 control states
+  (proved; computer-checked for every n <= 6).
+- Compaction across time: `future_classes`, `compact_for`, `compaction_certificate`, `time_bench`. A compaction is
+  certified for the futures it names; under isolation futures every standing position is needed.
+- `integrate_check.py`: I7 re-derivation for every report; `--releases` replays a release history (I8);
+  `--compaction` re-derives a certificate's decisions in every listed future.
+
 ## [1.92.0] - 2026-12-26
 
 ### Added
