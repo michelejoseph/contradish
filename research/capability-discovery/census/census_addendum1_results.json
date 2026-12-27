@@ -1,0 +1,285 @@
+{
+ "n_units": 27,
+ "q1_q2": [
+  {
+   "levels": "as coded",
+   "attribution": "primary",
+   "L3_L4": 4,
+   "rep_S": 3,
+   "wilson": [
+    0.301,
+    0.954
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->S",
+   "L3_L4": 4,
+   "rep_S": 4,
+   "wilson": [
+    0.51,
+    1.0
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "GK-1",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "U->H",
+   "L3_L4": 4,
+   "rep_S": 3,
+   "wilson": [
+    0.301,
+    0.954
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->S",
+   "L3_L4": 4,
+   "rep_S": 3,
+   "wilson": [
+    0.301,
+    0.954
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "as coded",
+   "attribution": "J->H",
+   "L3_L4": 4,
+   "rep_S": 3,
+   "wilson": [
+    0.301,
+    0.954
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "primary",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "U->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->S",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "L3 demoted to L2",
+   "attribution": "J->H",
+   "L3_L4": 0,
+   "rep_S": 0,
+   "wilson": [
+    NaN,
+    NaN
+   ],
+   "q1_ids": [],
+   "q2_ids": []
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "primary",
+   "L3_L4": 8,
+   "rep_S": 3,
+   "wilson": [
+    0.137,
+    0.694
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->S",
+   "L3_L4": 8,
+   "rep_S": 4,
+   "wilson": [
+    0.215,
+    0.785
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "GK-1",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "U->H",
+   "L3_L4": 8,
+   "rep_S": 3,
+   "wilson": [
+    0.137,
+    0.694
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->S",
+   "L3_L4": 8,
+   "rep_S": 5,
+   "wilson": [
+    0.306,
+    0.863
+   ],
+   "q1_ids": [
+    "KIDS-1",
+    "SI-1",
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  },
+  {
+   "levels": "borderline L2 promoted to L3",
+   "attribution": "J->H",
+   "L3_L4": 8,
+   "rep_S": 3,
+   "wilson": [
+    0.137,
+    0.694
+   ],
+   "q1_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ],
+   "q2_ids": [
+    "DC-1",
+    "DC-2",
+    "AGE-2"
+   ]
+  }
+ ],
+ "q3_primary": {
+  "multi": [
+   "DC-1"
+  ],
+  "n3": [],
+  "verdict": "indeterminate (accounting)"
+ },
+ "q3_partial counted as reported": {
+  "multi": [
+   "DC-1"
+  ],
+  "n3": [],
+  "verdict": "indeterminate (accounting)"
+ },
+ "all_four_reported": [],
+ "all_four_partial_or_better": []
+}

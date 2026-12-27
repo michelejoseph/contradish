@@ -9,6 +9,14 @@ The rejection rests on a single source: [DreamCoder](https://doi.org/10.1098/rst
 
 No unit in the frame shows a system-originated representation that is new to people. That pattern is descriptive only. The frozen rules do not test it, so it is **not** an established gap.
 
+**Addendum 1** extends the frame to 27 units and asks Q3, about net recursive cost. Its verdict is **indeterminate (accounting)**:
+
+- Only DreamCoder measures a reduction in discovery cost over more than one round.
+- No source counts the costs of discovering, verifying, storing and executing the reused principles.
+- No unit reports storage cost at all.
+
+So no system in the frame has demonstrated a net recursive reduction in discovery cost. That is a gap in measurement, not a demonstrated incapacity. It calls for an accounting study, not a mechanism.
+
 ## Method and rules
 
 ### What was counted
@@ -112,6 +120,48 @@ The deeper question was whether intelligence can discover general computational 
 
 **What it does not show.** That last pattern could be a real limitation of current methods, an artefact of a frame of 13 sources, or a product of how papers document their work. 24.3% of provenance cells are unknown. Testing it would need a new, separately frozen census, with novelty to people as a coded variable and a larger, rule-based sample. It is not proposed here as a gap, and no mechanism follows from it.
 
+## Addendum 1: three precedents and net recursive cost
+
+The addendum was frozen before coding (`PROTOCOL_ADDENDUM_1.md`, commit d0d9aaa). It adds AlgoEvo and the self-revising discovery systems of Wang and Buehler, and reads the arXiv version of DreamCoder for cost evidence. It also adds Q3: has any system shown principles it discovered lowering the cost of discovering further principles, over more than one round, once the costs of discovering, verifying, storing and executing those principles are counted? The new data are in `census_addendum1.json`, the script is `census_addendum1_analysis.py`, and its output is in `census_addendum1_results.txt`.
+
+### Q1 and Q2 on 27 units
+
+Both rejections hold and widen, and the dependence on the L3 coding remains.
+
+- **AlgoEvo** consolidates patterns validated across tasks back into its design skill hub. Reusing edge-scoring rules learned on capacitated vehicle routing let it beat cold-start baselines on a harder routing variant with dynamic requests ([Qiu et al. 2026](https://doi.org/10.48550/arXiv.2609.15820)). This is coded L3 (borderline), with a system-originated representation and measured reuse. The authors report that transfer weakens between structurally divergent domains.
+- **Q1:** 3 of 4 L3 units have a system-originated representation (Wilson 95% interval 0.30 to 0.95): DC-1, DC-2 and AGE-2.
+- **Q2:** the same three units qualify.
+- **Sensitivity:** if L3 codings are demoted to L2, both counts again fall to zero.
+
+The two self-revising discovery systems are both coded L1, mostly unknown ([Wang and Buehler 2026](https://doi.org/10.48550/arXiv.2606.01444)). They are Builder/Breaker, which accepts revisions of a world model under a minimum-description-length gate, and CategoryScienceClaw, which revised a fatigue ranking into a two-axis map. In the part of the paper that could be read (the HTML was cut short), the text does not say who defined the gate or who proposed the revisions. Under the protocol these are coded U, not H.
+
+### Q3: net recursive reduction
+
+**Verdict: indeterminate (accounting).** A recursive reduction has been measured, but no source measures it net of its costs.
+
+- **Only one unit (DC-1) measures a reduction over more than one round.** In DreamCoder, each sleep cycle's library bootstraps off the concepts learned in earlier cycles. Higher-level routines reduce the depth of search, and the recognition model reduces its breadth. Held-out tasks were solved faster as learning went on: text-editing search fell from 235 s to 40 s ([Ellis et al. 2020](https://doi.org/10.48550/arXiv.2006.08381)).
+- **DreamCoder's own costs are reported only as totals.** Training to convergence typically took about a day on 20 to 100 CPUs, and rediscovering the fold-and-unfold basis took about a year of total CPU time. No comparison counts the cost of library learning against the search it saved.
+- **Other recursion evidence is weaker:**
+  - AlgoEvo (AGE-2) measures one transfer, not a sequence, and reports token growth only qualitatively.
+  - HR measures one case: a lemma that cut a proof from 75 s to 8 s.
+  - The Darwin Gödel Machine claims self-acceleration, and reports about $22,000 per run with no cost per round.
+- **No unit reports all four costs, even partially:**
+
+| Cost | Units reporting it, out of 27 |
+|---|---|
+| Storage | 0 |
+| Verification | 6, all partial |
+| Execution | 7 |
+| Discovery | 12, all partial |
+
+Counting partial reports as complete does not change the verdict.
+
+### What this means
+
+Across 27 units from 15 sources, historical and modern, no system has demonstrated a net recursive reduction in discovery cost. The two systems that come closest are DreamCoder and AlgoEvo, and neither accounts for the cost of discovering, verifying, storing and executing the principles it reuses.
+
+This is a gap in what has been demonstrated and measured. It is not evidence that the capability is missing, and by the frozen rules it calls for an accounting study, not a mechanism. The cheapest such study is offline. It would apply the census's four cost categories to the released code and logs of DreamCoder and AlgoEvo, where they exist, to see whether a net figure can be computed without running new experiments.
+
 ## Limits and corrections
 
 ### Limitations
@@ -121,6 +171,7 @@ The deeper question was whether intelligence can discover general computational 
 - **Uneven reading depth.** It ranges from full text, read through fetched summaries, to a section heading only (AE-5).
 - **Interpretations after the freeze.** Two coding interpretations and a descriptive novelty field were added after the freeze, before coding began (`DEVIATIONS.md`).
 - **Closed frame.** It leaves out AM, Eurisko, AlphaDev, AlphaGeometry and the Ramanujan Machine, among others.
+- **Partial reading in the addendum.** The self-revising discovery paper could be read only up to about 23% of its HTML, so its units are mostly U. AlgoEvo was read through Lacuna's summary of its full text.
 
 ### Correction to OPEN_PROBLEMS
 

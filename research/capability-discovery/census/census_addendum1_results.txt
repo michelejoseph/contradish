@@ -1,0 +1,36 @@
+units: 27; levels {'L1': 8, 'L2': 15, 'L3': 4}
+  objective       {'H': 21, 'U': 4, 'J': 2}
+  representation  {'H': 14, 'J': 2, 'S': 3, 'U': 8}
+  transformation  {'H': 15, 'U': 10, 'J': 1, 'S': 1}
+  generalization  {'U': 10, 'S': 4, 'J': 4, 'H': 9}
+  verification    {'J': 7, 'S': 10, 'U': 8, 'H': 2}
+  reuse           {'measured': 4, 'claimed': 2, 'U': 21}
+
+Q1 and Q2 on the 27-unit frame, all scenarios:
+  as coded                       primary Q1 3/4 (0.301, 0.954) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  as coded                       U->S   Q1 4/4 (0.51, 1.0) ['DC-1', 'DC-2', 'GK-1', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  as coded                       U->H   Q1 3/4 (0.301, 0.954) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  as coded                       J->S   Q1 3/4 (0.301, 0.954) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  as coded                       J->H   Q1 3/4 (0.301, 0.954) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  L3 demoted to L2               primary Q1 0/0 (nan, nan) [] | Q2 0 []
+  L3 demoted to L2               U->S   Q1 0/0 (nan, nan) [] | Q2 0 []
+  L3 demoted to L2               U->H   Q1 0/0 (nan, nan) [] | Q2 0 []
+  L3 demoted to L2               J->S   Q1 0/0 (nan, nan) [] | Q2 0 []
+  L3 demoted to L2               J->H   Q1 0/0 (nan, nan) [] | Q2 0 []
+  borderline L2 promoted to L3   primary Q1 3/8 (0.137, 0.694) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  borderline L2 promoted to L3   U->S   Q1 4/8 (0.215, 0.785) ['DC-1', 'DC-2', 'GK-1', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  borderline L2 promoted to L3   U->H   Q1 3/8 (0.137, 0.694) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  borderline L2 promoted to L3   J->S   Q1 5/8 (0.306, 0.863) ['KIDS-1', 'SI-1', 'DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+  borderline L2 promoted to L3   J->H   Q1 3/8 (0.137, 0.694) ['DC-1', 'DC-2', 'AGE-2'] | Q2 3 ['DC-1', 'DC-2', 'AGE-2']
+
+Q3 field counts:
+  rounds             {'single transfer measured': 2, 'claimed': 3, 'U': 21, 'multi-round measured': 1}
+  cost_discovery     {'partial': 12, 'not reported': 15}
+  cost_verification  {'partial': 6, 'not reported': 21}
+  cost_storage       {'not reported': 27}
+  cost_execution     {'not reported': 20, 'reported': 7}
+  net_reported       {'no': 15, 'U': 12}
+Q3 primary: multi-round measured ['DC-1']; n3 []; verdict: indeterminate (accounting)
+Q3 partial counted as reported: multi-round measured ['DC-1']; n3 []; verdict: indeterminate (accounting)
+units with all four costs reported: [] | all four at least partial: []
+units with any recursion evidence beyond U/none: {'HR-1': 'single transfer measured', 'HR-2': 'claimed', 'DC-1': 'multi-round measured', 'DC-2': 'claimed', 'DGM-1': 'claimed', 'AGE-2': 'single transfer measured'}
