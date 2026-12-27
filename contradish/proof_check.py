@@ -74,6 +74,7 @@ OWN_COMMAND = {
     "registry_check.py": "a registry and a commitment: see docs/REGISTRY.md",
     "warrant_check.py": "the warrant of an AI answer's claims: python warrant_check.py CASE.json CERT.json",
     "compact_check.py": "a compaction against its transcript: python compact_check.py TRANSCRIPT.json COMPACTION.json",
+    "integrate_check.py": "an integration report against its record: python integrate_check.py CASE.json REPORT.json",
     "envelope_check.py": "a message with a standing envelope: python envelope_check.py MESSAGE.json --trust HEX",
     "act_register_check.py": "a register of acts: python act_register_check.py DIR [--today D] [--head HASH]",
     "rate_check.py": "faithfulness ratings in a record: python rate_check.py RECORD_DIR (docs/RATE.md)",

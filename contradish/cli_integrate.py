@@ -7,6 +7,16 @@ contradish integrate: everything said about what an agent may do, by everyone, i
       unified, settled by declared precedence (overruled positions kept), distinct (every position kept, whom to ask),
       said without standing (kept, not in effect), decisions, and the plan. Exit 0 if some action is authorized, 3 if
       not.
+  contradish integrate run CASE.json --reader R [--declassify a1=status,a2=decision]
+      the reader-relative report: every line computed from what R may see; exact answers reach R only if declassified
+  contradish integrate check CASE.json REPORT.json [--reader R] [--declassify ...]
+      re-derive the report with contradish/integrate_check.py (standard library, no contradish code): invariants I1-I5
+  contradish integrate privacy
+      paired worlds: k private approvals leak k bits through consultation names when internal decisions are shown with
+      private statements filtered; 0 bits from the reader-relative report; exactly what is declassified otherwise
+  contradish integrate contract [--n 1000] [--seed 0] [--json]
+      records versus capabilities: decisions exactly right, authorizations right, positions kept, at matched budgets,
+      against transcripts, event stores, multi-value registers and a memory store's update rule
   contradish integrate bench [--n 1000] [--seed 0] [--json]
       how much each way of integrating erases: standing positions and disagreements still held
 
@@ -26,7 +36,18 @@ def register(sub) -> None:
     r = s.add_parser("run")
     r.add_argument("case")
     r.add_argument("--reader", default=None)
+    r.add_argument("--declassify", default=None, help="a1=status,a2=decision")
     r.add_argument("--json", action="store_true")
+    c = s.add_parser("check")
+    c.add_argument("case")
+    c.add_argument("report")
+    c.add_argument("--reader", default=None)
+    c.add_argument("--declassify", default=None)
+    s.add_parser("privacy")
+    k = s.add_parser("contract")
+    k.add_argument("--n", type=int, default=1000)
+    k.add_argument("--seed", type=int, default=0)
+    k.add_argument("--json", action="store_true")
     b = s.add_parser("bench")
     b.add_argument("--n", type=int, default=1000)
     b.add_argument("--seed", type=int, default=0)
@@ -44,9 +65,39 @@ def dispatch(args) -> bool:
         from contradish.cli_rewrite import actions_from
         with open(args.case, encoding="utf-8") as f:
             case = json.load(f)
-        rep = I.integrate(case["law"], case["events"], actions_from(case["law"], case["actions"]), args.reader)
+        dec = dict(x.split("=") for x in args.declassify.split(",")) if args.declassify else None
+        rep = I.integrate(case["law"], case["events"], actions_from(case["law"], case["actions"]), args.reader, dec)
         print(json.dumps(rep, indent=2, default=str) if args.json else I.render(rep))
         sys.exit(0 if rep["plan"]["authorized"] else 3)
+    elif cmd == "check":
+        from contradish import integrate_check as IC
+        argv = [args.case, args.report] + (["--reader", args.reader] if args.reader else []) + \
+            (["--declassify", args.declassify] if args.declassify else [])
+        sys.exit(IC.main(argv))
+    elif cmd == "privacy":
+        ex = I.consultation_leak_example(8)
+        print(f"{ex['k']} people approve or not, each privately; {ex['worlds']} equally likely worlds, identical to a "
+              "public reader except for those approvals.")
+        print(f"  internal decisions and consultations shown, private statements filtered: {ex['filtered_internal_bits']:.1f} "
+              "bits leak (every approval, through whom it names)")
+        print(f"  reader-relative report: {ex['reader_relative_bits']:.1f} bits")
+        print(f"  three decisions declassified (status only): {ex['declassify_3_bits']:.1f} bits, "
+              f"{ex['declassify_3_bits_outside']:.1f} outside what was declassified")
+        print("Redaction is not confidentiality: the leak came from outputs that contain no private statement.")
+    elif cmd == "contract":
+        r = I.contract_bench(args.n, args.seed)
+        if args.json:
+            print(json.dumps(r, indent=2))
+        else:
+            for tag, v in r["results"].items():
+                print(f"{tag} ({r['histories']} generated histories):")
+                print(f"  {'method':<20}{'decisions exact':>16}{'auth. right':>12}{'unsafe':>8}{'positions kept':>16}"
+                      f"{'events held':>13}")
+                for m, x in v.items():
+                    print(f"  {m:<20}{x['decisions_exact']:>16.3f}{x['authorizations_right']:>12.3f}"
+                          f"{x['unsafe']:>8.3f}{x['positions_kept']:>16.3f}{x['mean_events']:>13.2f}")
+            print("Synthetic; the kernel's answer on the full record is the reference. Memory systems appear as their "
+                  "update rules, not as runs of the systems.")
     elif cmd == "bench":
         b = I.erasure_bench(args.n, args.seed)
         if args.json:

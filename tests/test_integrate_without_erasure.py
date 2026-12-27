@@ -78,4 +78,4 @@ def test_erasure_bench_and_cli(tmp_path):
                        text=True)
     assert r.returncode == 3 and "alice 'permit'; bob 'forbid'" in r.stdout
     r = subprocess.run([sys.executable, "-m", "contradish.cli", "integrate", "demo"], capture_output=True, text=True)
-    assert r.returncode == 0 and "without erasure" in r.stdout
+    assert r.returncode == 0 and "everything said, kept" in r.stdout

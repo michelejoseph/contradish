@@ -105,16 +105,16 @@ questions stay open. An AI system rewrites itself constantly (memory, summaries,
 standing over almost none of that, so contradish keeps one record outside the system, checks every change against
 it, from outside and from inside, and issues receipts anyone can check offline. No model, no API key, no dependencies.
 
+Integrate (the central operation): everything said, kept, with who may decide what
+  contradish integrate run CASE.json [--reader R]      kept, settled, distinct, decided, whom to ask (then: check)
+
 Declare it:
   contradish start POLICY                              from your policy (plain text is fine) to a checked declaration
   contradish declare check WHO.json --policy POLICY    SOUND, OPEN or INVALID
   contradish declare rank WHO.json --policy POLICY     could a ranking express it? if not, the two sources that prove it
-
-See what it found (offline, from recorded answers):
-  contradish scope               models obey an authority outside its scope; instruction hierarchies grade it correct
+  contradish scope                                     models obey an authority outside its scope (recorded answers)
 
 Changes from inside:
-  contradish integrate demo      everything said, integrated without erasure: unified, distinct, decided, whom to ask
   contradish certify demo        memories right today that fail the first permitted revocation (compact, rewrite)
   contradish survive check       authority survives a change to the system only at a boundary outside it
 
