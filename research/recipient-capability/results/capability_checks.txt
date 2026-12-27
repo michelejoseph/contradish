@@ -1,0 +1,16 @@
+PASS R1 300 random environments: re-encoding a message (same information, other form) leaves the Bayes recipient's post-withdrawal loss trajectory identical
+PASS R1 the same environments: truthful information never raises expected post-withdrawal loss at any of 3 future rounds (Blackwell)
+R2 parities n=5, all 32 concepts, 40 rounds; immediate correct acts: {'answer-only': 1280, 'attempt-then-correct': 1280}
+   post-withdrawal accuracy: answer-only 0.500, attempt-then-correct 1.000, passive Bayesian on answers 1.000
+PASS R2 identical immediate performance; a mistake-driven recipient keeps baseline capability under answer-only and reaches 1.0 with attempt-then-correct; a passive Bayesian learns from answers alone
+R3 n=4, 50 random invertible encodings x 15 concepts: mean post-withdrawal accuracy 0.531; at exactly 1/2 in 0.939 of cases (exactly 1 when the encoding happens to fix the concept)
+PASS R3 an information-equivalent truthful re-encoding leaves a recipient that learned in the transformer's coordinates near chance after withdrawal
+R4 n=10: candidate-elimination learner with n + O(log n) bits needed 38 to 2083 random labelled examples (mean 1108); n=10 basis examples, or one example with n=10 local counterfactual labels f(x xor e_i), suffice with n bits
+PASS R4 on average the small-memory learner needs more than 2^(n-2) labelled examples, against n for basis or 1 for local teaching (Raz: every learner with < n^2/25 bits needs exponentially many)
+PASS R4 one example with its n radius-1 counterfactual labels determines the parity exactly
+PASS R5 any two distinct taught structures (parity sets) disagree on exactly half of cases: a false teaching survives t independent post-withdrawal outcomes with probability 2^-t (930 pairs, n=5)
+R5 a taught set S of size k lets the recipient decide each new case by reading k <= B < n bits, with no per-decision certificate; trust is concentrated in one claim that outcomes test
+R6 state A holds {h}; state B holds {h, h2, h3}; both predict h everywhere now: True
+PASS R6 identical present performance, different capability: on a new target, state B identifies it from labels and state A cannot (its hypotheses are exhausted)
+
+all checks passed

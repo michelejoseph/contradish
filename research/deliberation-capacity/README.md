@@ -24,7 +24,7 @@ Independent verification is in `VERIFICATION.md`.
    - With shared, redundant evidence, even the joint condition "everything due by t is jointly affordable by t" is **necessary but not sufficient**. In an explicit evidence-item model, the joint check itself is already NP-hard: with a single deadline it equals exact feasibility, and contains set cover. The non-nesting of C2 is a separate failure, on top of that hardness.
    - Gates that each see only their own agent compose through escrowed budgets. They are unsafe when the loads an adversary can make them admit sum past the budget (C4, with its assumptions).
 4. **A system can preserve authority, independent access to evidence and individual affordability while aggregate independent accuracy falls toward chance.** The construction is plain overload; no adversarial structure is needed.
-5. **Compression helps independent agency only through verification.**
+5. **Compression helps independent agency only through verification.** *(Corrected 2026-12-27: this holds only when the recipient's knowledge is fixed. Teaching can raise independent agency with no per-decision certificate; see the correction at the end and `../recipient-capability/`.)*
    - With a certificate the principal checks, the decision cost falls from D(f) to the certificate size C_x(f). For exact decisions on total functions, the worst-case ratio D(f)/C(f) is at most C(f), because D ≤ C₀C₁ ≤ C². The gain at a particular input, D/C_x(f), can exceed C(f). Example: x₀ OR (OR of three ANDs of 3) has D = 10 and C = 4, but C_x = 1 whenever x₀ = 1.
    - Without a certificate within budget, a summary is trusted, not checked. The set on which the principal cannot tell a true summary from a false one at budget B is exactly the inputs whose certificate exceeds B. A sound principal never accepts a false claim, since a wrong value has no certificate; what is lost there is the ability to decide. Parity gains nothing from any compressor.
 6. **Rational-inattention cost is the cost of a trusted summary; certificate complexity is the cost of an independent check.** Parity separates them: 1 bit against n inspections.
@@ -144,3 +144,11 @@ D6 said that preserving unaided skill needs a positive share of the work. That h
 - The exact checks cover small instances. Each general statement carries its one-line proof, or is cited.
 - No participant study was run. Whether AI assistance raises deliberation cost above human budgets in practice remains unmeasured, so by the rule set for this work **no feature is built**.
 - The protocol in `../agency-preservation/README.md`, section 5, is the next step. It should be registered on OSF before it is run.
+
+## Correction (2026-12-27)
+
+The claim in item 5 and section 4, that compression increases independent agency only through a certificate checkable within each decision's budget, holds only when the recipient's knowledge and learning rule are fixed.
+
+A transformation that teaches changes the recipient. For example, it can teach which k of n bits matter. Later decisions then cost k ≤ B < n with no per-decision certificate. Trust is concentrated in one claim, which post-withdrawal outcomes test: a false teaching survives t outcomes with probability 2⁻ᵗ in the parity example.
+
+Per-decision verification is thereby replaced by amortized, after-the-fact testing of the taught claim against observed outcomes. That testing needs outcome feedback. The 2⁻ᵗ figure assumes independent, uniformly random cases. In general, survival is (agreement rate)ᵗ, which stays near 1 for a nearly correct false teaching. The derivation and checks are in `../recipient-capability/README.md`, item 6 and R5.
