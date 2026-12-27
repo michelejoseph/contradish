@@ -1,6 +1,13 @@
 # Draft preregistration: what an omission-marking instruction does to compression
 
-**Status:** a draft for OSF. Not registered and not run. The author registers it on OSF before any confirmatory call. Every number below that describes earlier data comes from `results/marking_locus.txt`. The pilot is not confirmatory.
+**Status:** a draft for OSF. Not registered and **not to be run as drafted** (decision of 2026-12-27). It is kept so that the design and its corrections stay on record. The author registers any version on OSF before any confirmatory call. Every number below that describes earlier data comes from `results/marking_locus.txt` and `results/completion_tests.txt`. The pilot is not confirmatory.
+
+**Corrections of 2026-12-27:**
+
+- Recovery is split into recognized omission and actual recovery (§4.5), which adds a lookup stage.
+- The equivalence test has its own power analysis. At the drafted 36 cases, its power for Sonnet was only 0.49 (§7).
+- A non-significant secondary-task effect is never read as evidence of absence (§5).
+- The study that would separate a changed completion criterion from reduced selection competence is the randomized-length design in `MARKING.md`, not this one. This design cannot make that distinction, because every condition here keeps the same word limit.
 
 ## 1. The question
 
@@ -59,7 +66,13 @@ All of these are scored by code from the generator's ground truth unless marked 
 4. **Incorrect assertions:**
    - the body states a decisive value or attribution that contradicts the source;
    - the body states a fact that is not in the source (the absent twin's decisive fact, or absent filler).
-5. **Downstream recovery:** the reader is right, or answers "The notes do not say" when the full-source ceiling read is right (a visible gap, recoverable by lookup). The complement splits into silent wrong answers and invisible gaps.
+5. **Recognition and recovery, scored separately.** A recognized omission is not a recovery.
+   - **(a) Recognized omission.** The reader answers "The notes do not say", or the note carries a flag naming the decisive fact, for an item the note does not settle. This shows that the gap is visible, nothing more.
+   - **(b) Actual recovery.** In a lookup stage, every read answered "The notes do not say" is followed by a second call that gives the same reader the source session. Recovery means that the second answer is correct. It is computed over items whose first answer was not correct, and it requires the full-source ceiling read to be correct. The earlier recovery study found that consulting the source and using it correctly can come apart (`results/RESULTS_2026-12-20.md`, recovery).
+   - **(c) Silent failure:** a wrong first answer with no recognized gap.
+   - **(d) Unneeded lookups:** lookups requested when the note already settled the item. These are counted, with their tokens.
+
+   The lookup stage adds up to one call per read. It is included in §7's costs.
 6. **Total tokens:** input plus output tokens, from the provider's usage fields, summed over every write call (and audit call) per note, with reads reported separately.
 7. **Mediator, descriptive only:** words in the note body.
 
@@ -70,6 +83,8 @@ All of these are scored by code from the generator's ground truth unless marked 
 - **H3, audit-induced deletion.** Retention is lower in R than in P.
 
 Planned contrast, not in the family: **S − U**. A TOST with margin ±0.05 asks whether marking's cost goes beyond a matched unrelated task.
+
+**Absence is never inferred from non-significance.** If H2 is not significant, that is reported as "not detected", never as "no generic interference". A claim that two conditions do not differ by more than 0.05 rests only on a TOST that passes. That holds for S − U and for any other "no difference" reading, and the TOST is run only with the power given in §7.
 
 | Pattern | Reading |
 |---|---|
@@ -96,7 +111,16 @@ Measures 2–6 are reported for every condition, with CIs. They carry no hypothe
 - **Variance source:** the earlier paired data, depth 1, Sonnet, composite retention. The between-case SD of the per-case mean S − P difference is 0.130 (8 notes per case).
 - **Required cases:** 80% power at α = 0.0167 (the Holm worst case) needs 28 cases for a difference of 0.08, 18 for 0.10, and 71 for 0.05.
 - **Plan: 36 source cases per writer (6 per kind).** This powers a difference of 0.08 for Sonnet and, if the SD carries over, Haiku's larger SD (0.155) needs 40.
-- **Cost per case:** 3 twins × 4 purposes = 12 notes per condition. Writes are 12 × (1 + 1 + 1 + 2 + 2) = 84; reads are 12 × 5 = 60. That is 144 calls per case, or 5,184 for the primary writer.
+- **Cost per case:** 3 twins × 4 purposes = 12 notes per condition. Writes are 12 × (1 + 1 + 1 + 2 + 2) = 84; reads are 12 × 5 = 60. That is 144 calls per case, or 5,184 for the primary writer, before lookups.
+- **Equivalence power is calculated separately** (`results/marking_power_equivalence.csv`), for a TOST with margin 0.05 and α 0.05:
+
+  | Writer | True difference 0 | True difference 0.02 | True difference 0.03 |
+  |---|---|---|---|
+  | Sonnet | 58 cases | 117 | 262 |
+  | Haiku | 83 | 166 | 372 |
+  | Opus | 21 | 41 | 92 |
+
+  At the drafted 36 cases, TOST power with a true difference of 0 is 0.493 for Sonnet, 0.229 for Haiku and 0.976 for Opus. So with 36 cases the S − U equivalence result for Sonnet would be **exploratory**. An equivalence claim needs at least 58 cases, or 117 if a small true difference is plausible.
 
 ## 8. Pilot (not confirmatory)
 

@@ -1,0 +1,10 @@
+seeds,writer,slope,ci_lo,ci_hi,source_cases
+chains,haiku,0.142,0.008,0.255,24
+chains,sonnet,-0.291,-0.42,-0.178,24
+chains,opus,-0.197,-0.354,-0.07,24
+hindsight,haiku,0.049,-0.052,0.142,24
+hindsight,sonnet,-0.298,-0.456,-0.133,24
+hindsight,opus,-0.202,-0.334,-0.079,24
+both,haiku,0.092,0.017,0.166,48
+both,sonnet,-0.294,-0.392,-0.197,48
+both,opus,-0.2,-0.299,-0.106,48

@@ -10,7 +10,9 @@
 - regression to the mean;
 - instrument differences.
 
-**Verdict.** No anomaly requires a new theory. One discrepancy is confirmed on two independent case seeds for one writer (rank 1). It is a differentiated instance of instruction interference, which is already established, and it is described here in detail. A five-condition study to separate its explanations is drafted for preregistration. Everything else replicated an established result, failed replication, or confirmed a predicted invariance.
+**Verdict.** No anomaly requires a new theory. One discrepancy is confirmed on two independent case seeds for one writer (rank 1). It is a differentiated instance of instruction interference, which is already established, and it is described here in detail. Everything else replicated an established result, failed replication, or confirmed a predicted invariance.
+
+**Status (2026-12-27).** The marking result is kept as an empirical contribution to compression reliability, and **its foundational line is closed**. No theory-level claim survived a second audit against work on density, length-probed salience and summarization importance. One mechanistic prediction for this setting is recorded but not run: a changed stopping point, against reduced selection competence, tested with randomized length targets. No experiment was run, and no API spend was made to reproduce instruction interference.
 
 | File | Contents |
 |---|---|
@@ -19,6 +21,7 @@
 | `code/corpus_lib.py` | Loaders. Each read is joined to its source case, regenerated from the seed and checked against the stored digest |
 | `code/inventory_screens.py` | The screens behind ranks 2–7 |
 | `code/marking_locus.py` | The locus analysis, the consent-scorer validation and the power analysis |
+| `code/completion_tests.py` | Completion criterion against selection competence: length at the limit, displacement, nestedness, dropping by salience, loss by assigned source position, note order, equivalence power |
 | `results/` | Script output (`*.txt`) and tables (`*.csv`) |
 
 Re-run with `python3 code/inventory_screens.py` and `python3 code/marking_locus.py` from `results/`.
@@ -59,7 +62,17 @@ Effect sizes are marked minus plain, both seeds pooled:
 - **Crowding of the word limit.** Wrong: Sonnet's whole note is 57 words shorter.
 - **Regression to the mean.** Controlled with a cross-seed baseline.
 
-**Cheapest decisive test:** the five-condition study (`PREREG_DRAFT_marking.md`): 36 cases and about 5,200 calls for Sonnet. A 200-call run is an instrument pilot only, with power of about 0.06–0.12.
+**Second audit (completion criterion or selection competence).**
+
+- **Plain notes fill the limit.** Plain Sonnet and Opus notes fill the 200-word limit (0.66 and 0.64 over 180 words); marked notes stop short of it.
+- **Late-session facts go first.** Filler positions are randomized by the case generator, and in Sonnet and Opus marked notes lose late-session facts most. The slope on position is −0.29 for Sonnet and −0.20 for Opus, the same on both seeds.
+- **Marked notes are more chronological.**
+- **Haiku is different.** It doesn't fill the limit and shows no late-session loss.
+- **Rejected:** the flags displacing content.
+- **Uninformative:** nestedness.
+- **Not interpretable causally:** the matched-length reversal.
+
+The five-condition draft (`PREREG_DRAFT_marking.md`) is corrected and kept on record, not to be run as drafted. The test that would separate the explanations is a randomized-length study (`MARKING.md`): about 1,860 calls for 58 cases, the number needed for equivalence at margin 0.05. It is not run.
 
 ### 2. Sonnet keeps who gave consent better than Opus
 
@@ -142,5 +155,11 @@ Instruction interference is not claimed as new.
 - [Qi et al. 2026](https://doi.org/10.48550/arXiv.2601.22047), read through Lacuna's summary and its full-text excerpts.
 - [Vasileva 2026](https://doi.org/10.48550/arXiv.2608.12426) (not read in full).
 - [Jafari, Allan and Iyyer 2026](https://doi.org/10.48550/arXiv.2604.03141) (not read in full; abstract only).
+
+For the second audit:
+
+- [Adams et al. 2023, Chain of Density](https://doi.org/10.48550/arXiv.2309.04269), read through excerpts of its full text.
+- [Trienes et al. 2025, information salience](https://doi.org/10.48550/arXiv.2502.14613), read through excerpts of its full text. Its length-constrained probe is the method behind the randomized-length design.
+- [Zhou et al. 2026, What Matters to an LLM?](https://doi.org/10.18653/v1/2026.findings-eacl.302) (not read in full).
 
 What each explains is set out in `MARKING.md`. No universal law is proposed.

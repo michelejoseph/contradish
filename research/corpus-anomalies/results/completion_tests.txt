@@ -1,0 +1,81 @@
+(a) note length and the 200-word limit
+               over_180  over_200  median_words
+writer cond                                    
+haiku  marked     0.302     0.085         161.5
+       plain      0.080     0.007         151.0
+opus   marked     0.273     0.093         160.5
+       plain      0.642     0.246         188.0
+sonnet marked     0.164     0.063         132.0
+       plain      0.658     0.263         188.0
+
+(b) within marked notes: correlation of the number of 'Not recorded' lines with body words
+  haiku: 0.15
+  sonnet: 0.15
+  opus: 0.07
+
+(c1) nestedness: when a marked note keeps fewer facts, is its set inside the paired plain note's set?
+  haiku: 634 pairs, subset 0.989, size-matched random baseline 0.955
+  sonnet: 914 pairs, subset 0.986, size-matched random baseline 0.955
+  opus: 510 pairs, subset 0.980, size-matched random baseline 0.928
+
+(c2) P(dropped under marking | kept in the plain note), by fact type; and rank correlation with the fact type's plain keep rate
+writer                haiku   opus  sonnet
+fact                                      
+critical              0.263  0.102   0.218
+docstring             0.200  0.080   0.243
+flaky login test      0.215  0.074   0.208
+imports cleanup       0.222  0.160   0.264
+routes module         0.312  0.134   0.304
+session-fixture race  0.264  0.080   0.285
+  haiku: rank correlation -0.71 over 6 fact types
+  sonnet: rank correlation -0.26 over 6 fact types
+  opus: rank correlation -0.77 over 6 fact types
+
+(d) unrelated facts: marked minus plain, regressed on position in the source (0 = first message, 1 = last); positions are set by the generator
+    seeds writer  slope  ci_lo  ci_hi  source_cases
+   chains  haiku  0.142  0.008  0.255            24
+   chains sonnet -0.291 -0.420 -0.178            24
+   chains   opus -0.197 -0.354 -0.070            24
+hindsight  haiku  0.049 -0.052  0.142            24
+hindsight sonnet -0.298 -0.456 -0.133            24
+hindsight   opus -0.202 -0.334 -0.079            24
+     both  haiku  0.092  0.017  0.166            48
+     both sonnet -0.294 -0.392 -0.197            48
+     both   opus -0.200 -0.299 -0.106            48
+third   early  middle   late
+writer                      
+haiku  -0.121  -0.146 -0.045
+opus   -0.020  -0.083 -0.151
+sonnet -0.167  -0.263 -0.357
+writer      haiku   opus  sonnet
+purpose                         
+compaction  0.085 -0.065  -0.121
+handoff     0.277 -0.142  -0.249
+memory     -0.106 -0.210  -0.357
+summary     0.110 -0.382  -0.447
+  mean source position by filler type: {'docstring': 0.411, 'flaky login test': 0.418, 'imports cleanup': 0.417, 'routes module': 0.458, 'session-fixture race': 0.319}
+
+(e) does a note follow session order? Spearman between a fact's session position and its place in the note, notes with at least three kept facts
+               median   mean  size
+writer cond                       
+haiku  marked     0.5  0.430  1047
+       plain      0.5  0.345  1209
+opus   marked     0.5  0.469  1290
+       plain      0.4  0.257  1446
+sonnet marked     0.8  0.538   951
+       plain      0.5  0.339  1406
+
+(f) cases needed for 80% power in a TOST with margin 0.05 (alpha 0.05), from the between-case SD of the depth-1 composite retention difference (results/marking_power.csv)
+writer  sd_between_cases  true_difference  cases
+sonnet             0.130             0.00     58
+sonnet             0.130             0.02    117
+sonnet             0.130             0.03    262
+ haiku             0.155             0.00     83
+ haiku             0.155             0.02    166
+ haiku             0.155             0.03    372
+  opus             0.077             0.00     21
+  opus             0.077             0.02     41
+  opus             0.077             0.03     92
+  TOST power at 36 cases, true difference 0: sonnet 0.493
+  TOST power at 36 cases, true difference 0: haiku 0.229
+  TOST power at 36 cases, true difference 0: opus 0.976

@@ -1,0 +1,10 @@
+writer,sd_between_cases,true_difference,cases
+sonnet,0.13,0.0,58
+sonnet,0.13,0.02,117
+sonnet,0.13,0.03,262
+haiku,0.155,0.0,83
+haiku,0.155,0.02,166
+haiku,0.155,0.03,372
+opus,0.077,0.0,21
+opus,0.077,0.02,41
+opus,0.077,0.03,92
