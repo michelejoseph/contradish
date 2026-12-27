@@ -2,7 +2,7 @@
 
 contradish research, December 2026.
 
-**Status:** complete. The preregistration was frozen at commit `6378fde` before any main run. An independent agent then replicated the result on new seeds.
+**Status:** complete. The preregistration was frozen at commit `6378fdede3c715529cfbb98468d0c537a379473e` before any main run. `PREREG_PROVENANCE.md` sets out what that ordering rests on, and what cannot be independently checked. An independent agent then replicated the result on new seeds.
 
 ## Summary
 
