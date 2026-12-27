@@ -1,0 +1,19 @@
+P1 ok: every ordering has expected cost (N+1)/2 for N <= 7; optimum independent of library
+P1 counterexample ok: frozen order 25/8, frequency-learned order 1047/512 = 2.0449 (library independent of the next target, yet it helps: the original 'Consequence' is withdrawn)
+P3 rows (k, library size, adaptive marginal cost, log10 frozen best-case marginal cost, sign and log10 of cumulative net saving):
+   1 2 10 0.6 - 0.78
+   2 3 40 1.58 - 0.9
+   3 4 136 3.19 + 3.15
+   4 5 416 5.96 + 5.96
+   5 6 1184 11.11 + 11.11
+   6 7 3200 21.06 + 21.06
+   7 8 8320 40.63 + 40.63
+   8 9 20992 79.47 + 79.47
+   9 10 51712 156.83 + 156.83
+   10 11 124928 311.26 + 311.26
+   11 12 296960 619.82 + 619.82
+   12 13 696320 1236.63 + 1236.63
+P3 ok: absolute marginal discovery cost rises with k, its ratio to frozen falls toward 0, cumulative net saving positive from level 3 on and increasing (frozen comparator is a length enumerator, not the protocol's matched baseline)
+P4 ok on 20000 random instances: worthwhile acquisitions <= C0*H/a; total net value <= H*C0 - sum a_k
+P4 monotonicity needed: 200 'worthwhile' acquisitions against bound 142.9 when costs may rise; total-value bound still holds
+all checks passed

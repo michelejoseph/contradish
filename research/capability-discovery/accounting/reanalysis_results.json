@@ -1,0 +1,471 @@
+{
+ "text_editing": {
+  "timeout_s": 600.0,
+  "naive_ratio_solved_only": 5.875,
+  "rmst_before_s": 586.495,
+  "rmst_after_s": 154.23999999999998,
+  "rmst_ratio": 3.8024831431535273,
+  "per_task_saving_at_T_s": 432.255,
+  "break_even_tasks_per_cpu_day_of_learning": {
+   "c=1": 199.88201408890586,
+   "c=100": 1.9988201408890585
+  },
+  "break_even_tasks_by_learning_duration": {
+   "0.5 day": {
+    "c=1": [
+     1998.8201408890586,
+     9994.100704445293
+    ],
+    "c=100": [
+     19.988201408890585,
+     99.94100704445293
+    ]
+   },
+   "1 day": {
+    "c=1": [
+     3997.6402817781172,
+     19988.201408890585
+    ],
+    "c=100": [
+     39.97640281778117,
+     199.88201408890586
+    ]
+   },
+   "2 day": {
+    "c=1": [
+     7995.2805635562345,
+     39976.40281778117
+    ],
+    "c=100": [
+     79.95280563556234,
+     399.7640281778117
+    ]
+   }
+  },
+  "unsolved_multiplier_sensitivity": {
+   "m=1": {
+    "saving_s": 432.255,
+    "break_even_c1_1day_20cpu": 3997.6402817781172
+   },
+   "m=2": {
+    "saving_s": 887.6549999999999,
+    "break_even_c1_1day_20cpu": 1946.702266083107
+   },
+   "m=10": {
+    "saving_s": 4530.855,
+    "break_even_c1_1day_20cpu": 381.38497038638405
+   },
+   "m=100": {
+    "saving_s": 45516.855,
+    "break_even_c1_1day_20cpu": 37.96395862587606
+   }
+  },
+  "adaptive_unsolved_multiplier_where_saving_is_zero": 4.531495098039216,
+  "matching": "unmatched: same tasks, timeout and hardware before and after are not confirmed by the source"
+ },
+ "algoevo": {
+  "TSP": {
+   "evals_ratio_vs_best": 12.82,
+   "tokens_ratio_vs_best": 1.31,
+   "evals_algoevo": 39,
+   "tokens_M_algoevo": 2.9,
+   "baseline": "MCTS-AHD",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "CVRP": {
+   "evals_ratio_vs_best": 14.29,
+   "tokens_ratio_vs_best": 2.26,
+   "evals_algoevo": 35,
+   "tokens_M_algoevo": 1.9,
+   "baseline": "ReEvo",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "Bi-TSP": {
+   "evals_ratio_vs_best": 13.89,
+   "tokens_ratio_vs_best": 1.62,
+   "evals_algoevo": 36,
+   "tokens_M_algoevo": 2.6,
+   "baseline": "MEoH",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "Bi-FJSP": {
+   "evals_ratio_vs_best": 15.15,
+   "tokens_ratio_vs_best": 2.62,
+   "evals_algoevo": 33,
+   "tokens_M_algoevo": 2.4,
+   "baseline": "MEoH",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "CVRP-DR": {
+   "evals_ratio_vs_best": 1.85,
+   "tokens_ratio_vs_best": 2.08,
+   "evals_algoevo": 271,
+   "tokens_M_algoevo": 139.2,
+   "baseline": "Synergy",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "FJSP 4-Ops": {
+   "evals_ratio_vs_best": 1.82,
+   "tokens_ratio_vs_best": 4.95,
+   "evals_algoevo": 275,
+   "tokens_M_algoevo": 118.1,
+   "baseline": "MOTIF",
+   "note": "quality is a separate outcome; evaluations and tokens are separate costs; wall-clock, hardware, evaluation run time and context growth not reported"
+  },
+  "warm_start_TSP": {
+   "cold_evals_mean": 48,
+   "warm_evals_mean": 40,
+   "cold_tour": 4.961,
+   "warm_tour": 4.808,
+   "tokens": "not reported",
+   "cost_of_producing_the_warm_start": "not reported",
+   "seeds": 3
+  },
+  "successive_rounds": "quality per round at a fixed budget only; per-round evaluations, tokens and costs not reported",
+  "transfer_CVRP_to_CVRP-DR": "quality only (-4.8% cost); evaluations and tokens not reported"
+ },
+ "released_log_list_domain": {
+  "sha256": "de4beda328c8399ab13b0a27bba242ca072b8510e43d428a95776e25c7f0bb41",
+  "rows": [
+   {
+    "iteration": 1,
+    "test_solved": 5,
+    "test_solve_rate": 0.0641025641025641,
+    "mean_solved_only_s": 193.11902685165404,
+    "rmst_at_T_s": 686.2255786443368,
+    "library_inventions_after": 1,
+    "rmst_at_T600_s": 573.9178863366445,
+    "train_batch_solved": 8,
+    "wake_search_lower_bound_s": 2682.0295464992523,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 2,
+    "test_solved": 28,
+    "test_solve_rate": 0.358974358974359,
+    "mean_solved_only_s": 43.72048417159489,
+    "rmst_at_T_s": 477.2329943180084,
+    "library_inventions_after": 2,
+    "rmst_at_T600_s": 400.3099173949315,
+    "train_batch_solved": 6,
+    "wake_search_lower_bound_s": 2896.372994661331,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 3,
+    "test_solved": 41,
+    "test_solve_rate": 0.5256410256410257,
+    "mean_solved_only_s": 68.99341928086629,
+    "rmst_at_T_s": 377.8042332117374,
+    "library_inventions_after": 5,
+    "rmst_at_T600_s": 320.88115628866046,
+    "train_batch_solved": 7,
+    "wake_search_lower_bound_s": 2162.8694195747375,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 3
+   },
+   {
+    "iteration": 4,
+    "test_solved": 42,
+    "test_solve_rate": 0.5384615384615384,
+    "mean_solved_only_s": 31.05547915186201,
+    "rmst_at_T_s": 349.02987338946417,
+    "library_inventions_after": 5,
+    "rmst_at_T600_s": 293.64525800484876,
+    "train_batch_solved": 5,
+    "wake_search_lower_bound_s": 3600.311551094055,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 5,
+    "test_solved": 37,
+    "test_solve_rate": 0.47435897435897434,
+    "mean_solved_only_s": 21.930346952902305,
+    "rmst_at_T_s": 388.8643953494537,
+    "library_inventions_after": 7,
+    "rmst_at_T600_s": 325.7874722725306,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 1733.8417899608612,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 2
+   },
+   {
+    "iteration": 6,
+    "test_solved": 40,
+    "test_solve_rate": 0.5128205128205128,
+    "mean_solved_only_s": 33.11913275718689,
+    "rmst_at_T_s": 367.753401413942,
+    "library_inventions_after": 8,
+    "rmst_at_T600_s": 309.2918629524035,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 721.38636302948,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 7,
+    "test_solved": 50,
+    "test_solve_rate": 0.6410256410256411,
+    "mean_solved_only_s": 44.58201294898987,
+    "rmst_at_T_s": 287.0397518903781,
+    "library_inventions_after": 8,
+    "rmst_at_T600_s": 243.96282881345505,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 730.3972818851471,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 8,
+    "test_solved": 50,
+    "test_solve_rate": 0.6410256410256411,
+    "mean_solved_only_s": 38.030660099983216,
+    "rmst_at_T_s": 282.8401667307585,
+    "library_inventions_after": 9,
+    "rmst_at_T600_s": 239.7632436538354,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 764.5750076770782,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 9,
+    "test_solved": 51,
+    "test_solve_rate": 0.6538461538461539,
+    "mean_solved_only_s": 40.975208109500365,
+    "rmst_at_T_s": 276.0222514562118,
+    "library_inventions_after": 11,
+    "rmst_at_T600_s": 234.48378991775024,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 1459.1182489395142,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 2
+   },
+   {
+    "iteration": 10,
+    "test_solved": 55,
+    "test_solve_rate": 0.7051282051282052,
+    "mean_solved_only_s": 32.009037321264096,
+    "rmst_at_T_s": 234.878167341917,
+    "library_inventions_after": 11,
+    "rmst_at_T600_s": 199.4935519573016,
+    "train_batch_solved": 8,
+    "wake_search_lower_bound_s": 1442.1522085666656,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 11,
+    "test_solved": 60,
+    "test_solve_rate": 0.7692307692307693,
+    "mean_solved_only_s": 45.85169426202774,
+    "rmst_at_T_s": 201.4243802015598,
+    "library_inventions_after": 13,
+    "rmst_at_T600_s": 173.7320725092521,
+    "train_batch_solved": 10,
+    "wake_search_lower_bound_s": 126.72977304458618,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 2
+   },
+   {
+    "iteration": 12,
+    "test_solved": 60,
+    "test_solve_rate": 0.7692307692307693,
+    "mean_solved_only_s": 36.698694197336835,
+    "rmst_at_T_s": 194.38361092102832,
+    "library_inventions_after": 14,
+    "rmst_at_T600_s": 166.69130322872064,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 722.7949938774109,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 13,
+    "test_solved": 73,
+    "test_solve_rate": 0.9358974358974359,
+    "mean_solved_only_s": 19.06373860738049,
+    "rmst_at_T_s": 63.99555023511251,
+    "library_inventions_after": 17,
+    "rmst_at_T600_s": 56.30324254280482,
+    "train_batch_solved": 10,
+    "wake_search_lower_bound_s": 23.69575023651123,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 3
+   },
+   {
+    "iteration": 14,
+    "test_solved": 73,
+    "test_solve_rate": 0.9358974358974359,
+    "mean_solved_only_s": 26.694710437565632,
+    "rmst_at_T_s": 71.13735720438835,
+    "library_inventions_after": 17,
+    "rmst_at_T600_s": 63.44504951208066,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 723.3720462322235,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 15,
+    "test_solved": 70,
+    "test_solve_rate": 0.8974358974358975,
+    "mean_solved_only_s": 14.859057123320444,
+    "rmst_at_T_s": 87.1812051106722,
+    "library_inventions_after": 17,
+    "rmst_at_T600_s": 74.87351280297989,
+    "train_batch_solved": 10,
+    "wake_search_lower_bound_s": 5.116274118423462,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 16,
+    "test_solved": 72,
+    "test_solve_rate": 0.9230769230769231,
+    "mean_solved_only_s": 26.600220729907353,
+    "rmst_at_T_s": 79.93866528914525,
+    "library_inventions_after": 18,
+    "rmst_at_T600_s": 70.70789605837602,
+    "train_batch_solved": 10,
+    "wake_search_lower_bound_s": 7.961022853851318,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 1
+   },
+   {
+    "iteration": 17,
+    "test_solved": 71,
+    "test_solve_rate": 0.9102564102564102,
+    "mean_solved_only_s": 38.243554091789356,
+    "rmst_at_T_s": 99.42682487842364,
+    "library_inventions_after": 18,
+    "rmst_at_T600_s": 88.65759410919287,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 727.0433940887451,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 18,
+    "test_solved": 71,
+    "test_solve_rate": 0.9102564102564102,
+    "mean_solved_only_s": 21.2312619383906,
+    "rmst_at_T_s": 83.94127689263759,
+    "library_inventions_after": 18,
+    "rmst_at_T600_s": 73.17204612340683,
+    "train_batch_solved": 10,
+    "wake_search_lower_bound_s": 4.6860291957855225,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 19,
+    "test_solved": 72,
+    "test_solve_rate": 0.9230769230769231,
+    "mean_solved_only_s": 28.618280155791176,
+    "rmst_at_T_s": 81.80148937457648,
+    "library_inventions_after": 18,
+    "rmst_at_T600_s": 72.57072014380724,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 726.2939381599426,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   },
+   {
+    "iteration": 20,
+    "test_solved": 71,
+    "test_solve_rate": 0.9102564102564102,
+    "mean_solved_only_s": 22.643732504105905,
+    "rmst_at_T_s": 85.22698727937845,
+    "library_inventions_after": 18,
+    "rmst_at_T600_s": 74.45775651014768,
+    "train_batch_solved": 9,
+    "wake_search_lower_bound_s": 728.2223896980286,
+    "recognition_cap_s": 3600.0,
+    "new_inventions": 0
+   }
+  ],
+  "summary": {
+   "params": {
+    "iterations": 20,
+    "enumerationTimeout": 720,
+    "recognitionTimeout": 3600,
+    "taskBatchSize": 10,
+    "structurePenalty": 1.5,
+    "topK": 2
+   },
+   "n_test": 78,
+   "naive_ratio_first_last_solved_only": 8.528586301601845,
+   "rmst_ratio_first_last": 8.051740423427782,
+   "per_task_saving_at_T_s": 600.9985913649583,
+   "testing_timeout_note": "testing timeout not logged; T=720 (enumeration timeout) assumed. The longest of 1,092 solved test times is 595.2 s, so T=600 is also consistent and is reported.",
+   "rmst_ratio_first_last_T600": 7.707966412584921,
+   "per_task_saving_at_T600_s": 499.4601298264969,
+   "cumulative_wake_lower_bound_s": 21988.97002339363,
+   "cumulative_wake_lower_bound_excl_iter20_s": 21260.747633695602,
+   "wake_upper_bound": "none: two search passes per iteration, one unlogged, and CPU use per task unknown",
+   "recognition": "capped at 3,600 s wall-clock per iteration; GPU/CPU use not logged",
+   "compression_time": "not logged (timesAtEachWake empty; no timeout parameter): unbounded",
+   "inventions_per_iteration": [
+    1,
+    1,
+    3,
+    0,
+    2,
+    1,
+    0,
+    1,
+    2,
+    0,
+    2,
+    1,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "matching": "within-run, single seed: valid for claim B only if testing in iteration 1 preceded its search; per-task identities only for the final iteration, so no paired comparison; never evidence for C",
+   "blocks": [
+    {
+     "iterations": "1-5",
+     "new_inventions": 7,
+     "wake_lower_bound_s": 13075.425301790237,
+     "wake_lb_per_invention_s": 1867.9179002557482
+    },
+    {
+     "iterations": "6-10",
+     "new_inventions": 4,
+     "wake_lower_bound_s": 5117.629110097885,
+     "wake_lb_per_invention_s": 1279.4072775244713
+    },
+    {
+     "iterations": "11-15",
+     "new_inventions": 6,
+     "wake_lower_bound_s": 1601.7088375091553,
+     "wake_lb_per_invention_s": 266.95147291819256
+    },
+    {
+     "iterations": "16-20",
+     "new_inventions": 1,
+     "wake_lower_bound_s": 2194.206773996353,
+     "wake_lb_per_invention_s": 2194.206773996353
+    }
+   ],
+   "blocks_note": "absolute (R2) series over different random training batches; not a counterfactual comparison and not evidence for claim C",
+   "break_even_lower_compute_spent": {
+    "T720": 36.587390285646705,
+    "T720_excl_iter20": 35.37570293702227,
+    "T600": 44.02547612966062,
+    "T600_excl_iter20": 42.567457068257255
+   },
+   "break_even_upper": "none (compression unbounded; wake and recognition have no valid upper bound)"
+  }
+ }
+}

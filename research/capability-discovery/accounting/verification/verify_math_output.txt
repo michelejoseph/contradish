@@ -1,0 +1,19 @@
+P1(a) every non-redundant order has expected cost (N+1)/2, N<=7: OK
+P1(b) redundant (re-querying) strategies never beat (N+1)/2 but can cost more (statement 'has' should be 'at least'): OK
+P1(c) if the final candidate need not be queried (identification, not verification), cost is (N+1)/2 - 1/N
+P1(d) randomized mixtures independent of target: (N+1)/2: OK
+P1-consequence counterexample: E[cost|L0]=25/8 (3.1250), E[cost|L1 learned from history]=1047/512 (2.0449); L1 independent of next target, yet cheaper -> 'dependence is necessary' is false as stated
+P3 rows k, m, adaptive, frozen_code, frozen_true_best, frozen_true_worst, cumNS_code, cumNS_best, cumNS_worst
+    (1, 2, 10, 6, 4, 10, -4, -6, 0)
+    (2, 3, 40, 60, 38, 98, 16, -8, 58)
+    (3, 4, 136, 2040, 1546, 3586, 1920, 1402, 3508)
+    (4, 5, 416, 1048560, 917522, 1966082, 1050064, 918508, 1969174)
+    (5, 6, 1184, 137438953440, 128849018914, 266287972354, 137440002320, 128849936238, 266289940344)
+P3 first level with positive cumulative net saving: {'code(overcount)': 2, 'true best (valid lower bound)': 3, 'true worst': 2}
+P3 adaptive/frozen_true_best ratios k=1..6: [2.5, 1.0526315789473684, 0.08796895213454076, 0.0004533951229507303, 9.189049400447964e-09, 2.7979410902851726e-18]
+P3 closed form (b=2): frozen_true_best = (n-2)2^n + 2 + n: OK
+P4 (1)(2)(3) hold on 20000 random monotone instances (also sharper (2): net <= H*C0 - sum a_k)
+P4 (1) near-tight example: 142 worthwhile acquisitions vs bound 142.86
+P4 without monotonicity (costs C0,0,C0,0,...; K=400): #{H*Delta>a}=200 > bound 142.9; #{Delta>=C0}=200 > C0/delta=1; total net=-2800.0 <= H*C0=1000.0 (part 2 survives)
+P4 note: (3) does not involve H or a, so removing the finite horizon or a>0 does NOT remove the per-problem diminishing returns of (3); only (1) becomes vacuous
+P4 note: savings need not decrease in k, e.g. Delta=[1, 1, 1, 87]; P4 gives summability, not monotone decline
