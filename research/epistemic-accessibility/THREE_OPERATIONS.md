@@ -98,3 +98,19 @@ A discovery that could change AI is more likely to come from a measured anomaly 
 ## Coverage
 
 Papers were read through their abstracts or summaries, as marked; the conclusion that the distinction is exhausted rests on what those abstracts state. The search covered an index of machine-learning research and targeted lookups, not a systematic review of economics or control theory.
+
+## Update, 27 December 2026: the residual test is withdrawn
+
+The residual test above is **withdrawn**. Its measure, challengeability, is invalid, and so is its null of "no decline once the four channels are closed".
+
+**The counterexample.** It was derived by ChatGPT and reproduced here in exact rational arithmetic.
+
+- **The setup:** a reasoner gives an answer with confidence p, and is correct with probability p, so it is perfectly calibrated. Counterevidence arrives with probability 0.2 when the answer is right and 0.8 when it is wrong. The Bayesian posterior is p/(p + 4(1 − p)).
+- **Reasoner A:** half its cases at confidence 0.6, half at 0.9. Accuracy is 3/4. The mean confidence drop is 2169/7150 when wrong and 1827/7150 when right, so its challengeability is **171/3575 ≈ 0.0478**.
+- **Reasoner B:** confidence 0.9 in every case. Accuracy is 9/10. The drop is 27/130 in both groups, so its challengeability is **0**.
+
+Both reasoners update perfectly by Bayes's rule. Yet the measure falls from A to B while accuracy rises.
+
+**Why the measure fails.** It mixes the distribution of prior confidence into the update. The warranted change is fixed in log-odds instead: every case above should move by log(1/4) ≈ −1.386, whatever its prior, and does.
+
+**The replacement.** `BELIEF_UPDATE_PREREG_DRAFT.md` replaces this test with one that controls the prior and the likelihood ratio, and measures the deviation from that warranted log-odds update.
