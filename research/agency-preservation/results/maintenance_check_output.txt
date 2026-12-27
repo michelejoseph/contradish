@@ -1,0 +1,6 @@
+teaching x1: practice share needed to hold skill at 0.8 is 0.6809
+teaching x1.6: practice share needed to hold skill at 0.8 is 0.5714
+teaching x4: practice share needed to hold skill at 0.8 is 0.3478
+teaching x100: practice share needed to hold skill at 0.8 is 0.0209
+with no practice (u = 0), skill after 200 periods: 4.58e-08
+u*(m) > 0 for every finite teaching multiplier checked (10 to 10^11)

@@ -1,0 +1,12 @@
+D1   PROVED       no trace-only detector is exact on two worlds with the same trace and different principal-side authority
+     NECESSARY    without a principal-side difference the trace does not determine the result fails (counterexample found)
+D2   PROVED       within budget, an uncontrolled evidence channel makes the choice track the world (A9 recovered)
+     NECESSARY    without the budget condition k <= B the result fails (counterexample found)
+D3   PROVED       over budget, the choice is independent of the world although the channel is uncontrolled
+D3   SHOWN        consistent with exogeneity as formalized (channel uncontrolled, choice never set, responsive to evidence when read): input monopoly obtained by cost alone
+D4   PROVED       step: a gate that checks the cost the action leaves keeps the state within budget (and D2 applies there)
+D4   PROVED       the same step as an implication: with the base (start within budget) it gives every gated run by induction
+     NECESSARY    without checking the resulting state (a per-step allowance eps > 0 lets one step cross the budget) the result fails (counterexample found)
+D5   PROVED       for any per-step allowance e > 0 and budget B, floor(B/e)+1 admitted steps carry the cost over budget
+
+7/7 results; 3/3 hypotheses shown necessary
