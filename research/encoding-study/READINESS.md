@@ -65,4 +65,8 @@ Status as of 2026-12-28. Each item says what it is, its status, and the evidence
 | Main study | Not run |
 | Any claim about real people | **None is made.** Every number in this package is simulated or a design property. |
 
-**After this package:** theoretical expansion is suspended until real participant evidence exists (the author's instruction, 2026-12-28).
+**Author's decisions (2026-12-27, `DECISIONS.md`):**
+- this package is the stopping point;
+- the pilot (about £1,460) is conditional on sections C (human review), D (ethics), and A's open items (browser testing, secure deployment), and on explicit approval;
+- the main-study size is not approved before pilot data;
+- the academic platform rate needs an institutional email address, which an academic collaborator would provide.

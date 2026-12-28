@@ -5,7 +5,12 @@ Date: 2026-12-28. **Public. Prepared, not run.**
 - No paid API calls or model experiments were made. No contradish module is built or used as an intervention; the mechanism gate stays closed.
 - Every number below is either a design property checked by code or *simulated* under assumed participant models. **None is a finding about people.**
 
-**After this package, theoretical expansion is suspended** until real participant evidence exists, by the author's instruction.
+**This package is the stopping point** for theoretical and software expansion on this line, by the author's decision (`DECISIONS.md`):
+- SESOI kept at 0.06;
+- main-study size not approved before pilot data; 153 per arm is a provisional planning scenario only;
+- a pilot of about £1,460 is prepared, conditional on ethics approval, human methodological review, browser testing and secure deployment;
+- collaboration is explored before funds are committed;
+- no further simulations unless a human reviewer identifies a specific unresolved issue.
 
 ## What this is
 
@@ -135,4 +140,5 @@ Hosting, staff time and any independent ethics fee are extra.
 - No claim about people: every rate is simulated under assumed models.
 - No new theory: the representation effect is classical, and the internal prediction is credited.
 - **The runner has not been used by a person** in real browsers, and the service has not been deployed (READINESS, section A).
+- **Selective attrition is a known vulnerability:** if low scorers leave arm A more than arm E, H1's false-positive rate rises (0.060 against 0.025, simulated). The mitigations are reporting, not prevention (`DECISIONS.md`).
 - The draft-1.0 analysis code was revised before any commit and cannot be restored. Its thresholds are reconstructed from the draft-1.0 documents and computed as v0.

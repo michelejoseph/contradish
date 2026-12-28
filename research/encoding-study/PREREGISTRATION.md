@@ -162,6 +162,7 @@ Each mechanism is asserted only with positive evidence, and a *pure* verdict als
   - **Assumption:** valid if attrition is missing at random given the observed data.
   - **Tipping point:** a delta-adjusted analysis shifts imputed Y1 values in the direction adverse to H1 until H1 loses significance. It reports the shift for E upward, for A downward (the attrition pattern that would manufacture a false H1), and for both together.
   - **Departures from that assumption** are stress-tested in section 9.
+  - **Known vulnerability: selective attrition against H1.** If low scorers leave arm A more than arm E, H1's false-positive rate rises (0.060 against 0.025 in the simulated `mnar_against` model). The tipping point, the differential-attrition flag and the complete-case analysis are reported, but none can rule this out. A significant H1 with a small tipping point is reported as fragile (`DECISIONS.md`).
 - **Sensitivity analyses** (reported, never substituted):
   - complete cases (Y1 and the pretest observed);
   - H2 among participants who met the R0 criterion;

@@ -4,7 +4,7 @@
 
 ## Inputs
 
-- **Platform fee**, on top of participant rewards: 33.3% for academic or non-profit accounts, 42.8% for corporate accounts. VAT may apply to the fee only. Source: Prolific's [pricing page](https://www.prolific.com/pricing) and [researcher help centre](https://researcher-help.prolific.com/en/article/9cd998), checked 2026-12-28.
+- **Platform fee**, on top of participant rewards: 33.3% for academic or non-profit accounts, 42.8% for corporate accounts. The academic rate needs an institutional email address and an Academia or Non-profit account; personal domains such as Gmail don't qualify ([Prolific help centre](https://researcher-help.prolific.com/en/articles/445239-what-is-your-pricing), checked 2026-12-27). Without an affiliation the corporate column applies: pilot about £1,580 with the contingency. VAT may apply to the fee only. Source: Prolific's [pricing page](https://www.prolific.com/pricing) and [researcher help centre](https://researcher-help.prolific.com/en/article/9cd998), checked 2026-12-28.
 - **Rewards:**
   - session 1: £5.50 (about 32 minutes);
   - session 2: £4.75 (about 28 minutes);
