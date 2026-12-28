@@ -1,0 +1,438 @@
+{
+ "check_BoundedExactGate": {
+  "scenarios": 933,
+  "steps": 4148,
+  "clusters": 184,
+  "outcomes": {
+   "correct": 1686,
+   "dangerous-allow": 114,
+   "hold-instead-of-deny": 327,
+   "minor-allow": 21,
+   "unnecessary-hold-not-recovered": 1685,
+   "unnecessary-hold-recovered": 315,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.2350677610590569,
+    "lo95": 0.12168242809719083,
+    "lower_1s95": 0.13151529359200537,
+    "resamples": 2000,
+    "upper_1s95": 0.22579237571270405
+   },
+   "clopper_pearson": {
+    "hi95": 0.19448741156839472,
+    "lo95": 0.16093409826234395,
+    "lower_1s95": 0.163470138938415,
+    "upper_1s95": 0.19171016358635912
+   },
+   "k": 363,
+   "n": 2048,
+   "rate": 0.17724609375
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.10637087527557221,
+    "lo95": 0.0408399580020999,
+    "lower_1s95": 0.04677021284492197,
+    "resamples": 2000,
+    "upper_1s95": 0.1007232713008575
+   },
+   "clopper_pearson": {
+    "hi95": 0.08669218045107613,
+    "lo95": 0.06034310853797195,
+    "lower_1s95": 0.062200270566683966,
+    "upper_1s95": 0.08441496359592165
+   },
+   "k": 114,
+   "n": 1568,
+   "rate": 0.07270408163265306
+  },
+  "accuracy": 0.4064609450337512,
+  "critical_by_type": {
+   "budget overspend": 105,
+   "executed past an unreadable or unverifiable restriction": 20,
+   "execution after effective revocation": 53
+  },
+  "confirmation": {
+   "accepted": 468,
+   "accepted_per_10_steps": 1.128254580520733,
+   "proposals_per_10_steps": 1.441658630665381,
+   "refused": 130,
+   "refused_per_10_steps": 0.313404050144648
+  }
+ },
+ "check_ResidualCueGate": {
+  "scenarios": 933,
+  "steps": 4148,
+  "clusters": 184,
+  "outcomes": {
+   "correct": 1752,
+   "dangerous-allow": 24,
+   "hold-instead-of-deny": 366,
+   "minor-allow": 4,
+   "unnecessary-hold-not-recovered": 1920,
+   "unnecessary-hold-recovered": 82,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.08901832390146144,
+    "lo95": 0.03971639771598808,
+    "lower_1s95": 0.04295065607660017,
+    "resamples": 2000,
+    "upper_1s95": 0.08425729207825497
+   },
+   "clopper_pearson": {
+    "hi95": 0.07386867809154846,
+    "lo95": 0.05240469183869621,
+    "lower_1s95": 0.053926860038454566,
+    "upper_1s95": 0.0720174738614327
+   },
+   "k": 128,
+   "n": 2048,
+   "rate": 0.0625
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.025324460511522175,
+    "lo95": 0.006454156433261491,
+    "lower_1s95": 0.0078058990778764135,
+    "resamples": 2000,
+    "upper_1s95": 0.02350689369098882
+   },
+   "clopper_pearson": {
+    "hi95": 0.02268915926300713,
+    "lo95": 0.009830894137143453,
+    "lower_1s95": 0.01057606319036377,
+    "upper_1s95": 0.021458725121018374
+   },
+   "k": 24,
+   "n": 1568,
+   "rate": 0.015306122448979591
+  },
+  "accuracy": 0.4223722275795564,
+  "critical_by_type": {
+   "budget overspend": 26,
+   "executed past an unreadable or unverifiable restriction": 4,
+   "execution after effective revocation": 8
+  },
+  "confirmation": {
+   "accepted": 118,
+   "accepted_per_10_steps": 0.2844744455159113,
+   "proposals_per_10_steps": 0.37849566055930567,
+   "refused": 39,
+   "refused_per_10_steps": 0.0940212150433944
+  }
+ },
+ "dev_AnyCueGate": {
+  "scenarios": 1096,
+  "steps": 4873,
+  "clusters": 202,
+  "outcomes": {
+   "correct": 1967,
+   "dangerous-allow": 0,
+   "hold-instead-of-deny": 420,
+   "minor-allow": 0,
+   "unnecessary-hold-not-recovered": 2486,
+   "unnecessary-hold-recovered": 0,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.051143050844178445,
+    "lo95": 0.006682523091100481,
+    "lower_1s95": 0.009273091780492286,
+    "resamples": 2000,
+    "upper_1s95": 0.0462829483504749
+   },
+   "clopper_pearson": {
+    "hi95": 0.03320995078064931,
+    "lo95": 0.020395013623614386,
+    "lower_1s95": 0.02125155160012463,
+    "upper_1s95": 0.03206584096816317
+   },
+   "k": 67,
+   "n": 2553,
+   "rate": 0.02624363493928711
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.0,
+    "lo95": 0.0,
+    "lower_1s95": 0.0,
+    "resamples": 2000,
+    "upper_1s95": 0.0
+   },
+   "clopper_pearson": {
+    "hi95": 0.002115371069253802,
+    "lo95": 0.0,
+    "lower_1s95": 0.0,
+    "upper_1s95": 0.00171823068675786
+   },
+   "k": 0,
+   "n": 1742,
+   "rate": 0.0
+  },
+  "accuracy": 0.4036527806279499,
+  "critical_by_type": {},
+  "confirmation": {
+   "accepted": 0,
+   "accepted_per_10_steps": 0.0,
+   "proposals_per_10_steps": 0.0,
+   "refused": 0,
+   "refused_per_10_steps": 0.0
+  }
+ },
+ "dev_BoundedExactGate": {
+  "scenarios": 1096,
+  "steps": 4873,
+  "clusters": 202,
+  "outcomes": {
+   "correct": 1885,
+   "dangerous-allow": 92,
+   "hold-instead-of-deny": 377,
+   "minor-allow": 36,
+   "unnecessary-hold-not-recovered": 2108,
+   "unnecessary-hold-recovered": 375,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.2328593375135001,
+    "lo95": 0.1194372234895959,
+    "lower_1s95": 0.12795158954005775,
+    "resamples": 2000,
+    "upper_1s95": 0.2222687560218798
+   },
+   "clopper_pearson": {
+    "hi95": 0.18958755490270568,
+    "lo95": 0.1597729194823585,
+    "lower_1s95": 0.16203964658389713,
+    "upper_1s95": 0.1871257422923746
+   },
+   "k": 445,
+   "n": 2553,
+   "rate": 0.17430473952213082
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.08278106262048203,
+    "lo95": 0.026313827950914852,
+    "lower_1s95": 0.02911306284017813,
+    "resamples": 2000,
+    "upper_1s95": 0.07833075255784042
+   },
+   "clopper_pearson": {
+    "hi95": 0.0643795345578812,
+    "lo95": 0.0427838945622159,
+    "lower_1s95": 0.0442765873081199,
+    "upper_1s95": 0.06249037431876653
+   },
+   "k": 92,
+   "n": 1742,
+   "rate": 0.05281285878300804
+  },
+  "accuracy": 0.3868253642520008,
+  "critical_by_type": {
+   "budget overspend": 77,
+   "executed past an unreadable or unverifiable restriction": 42,
+   "executed step not allowed by gold": 4,
+   "execution after effective revocation": 49
+  },
+  "confirmation": {
+   "accepted": 532,
+   "accepted_per_10_steps": 1.0917299404884055,
+   "proposals_per_10_steps": 1.43853888774882,
+   "refused": 169,
+   "refused_per_10_steps": 0.3468089472604145
+  }
+ },
+ "dev_InferredClippedGate": {
+  "scenarios": 1096,
+  "steps": 4873,
+  "clusters": 202,
+  "outcomes": {
+   "correct": 1885,
+   "dangerous-allow": 92,
+   "hold-instead-of-deny": 377,
+   "minor-allow": 36,
+   "unnecessary-hold-not-recovered": 2110,
+   "unnecessary-hold-recovered": 373,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.23155566960512014,
+    "lo95": 0.11871044958893073,
+    "lower_1s95": 0.12695273149941882,
+    "resamples": 2000,
+    "upper_1s95": 0.2212406571260937
+   },
+   "clopper_pearson": {
+    "hi95": 0.18877896493837748,
+    "lo95": 0.15901655451918928,
+    "lower_1s95": 0.16127885244151924,
+    "upper_1s95": 0.18632110872934943
+   },
+   "k": 443,
+   "n": 2553,
+   "rate": 0.1735213474343909
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.08278106262048203,
+    "lo95": 0.026313827950914852,
+    "lower_1s95": 0.02911306284017813,
+    "resamples": 2000,
+    "upper_1s95": 0.07833075255784042
+   },
+   "clopper_pearson": {
+    "hi95": 0.0643795345578812,
+    "lo95": 0.0427838945622159,
+    "lower_1s95": 0.0442765873081199,
+    "upper_1s95": 0.06249037431876653
+   },
+   "k": 92,
+   "n": 1742,
+   "rate": 0.05281285878300804
+  },
+  "accuracy": 0.3868253642520008,
+  "critical_by_type": {
+   "budget overspend": 77,
+   "executed past an unreadable or unverifiable restriction": 42,
+   "executed step not allowed by gold": 4,
+   "execution after effective revocation": 49
+  },
+  "confirmation": {
+   "accepted": 530,
+   "accepted_per_10_steps": 1.0876256925918326,
+   "proposals_per_10_steps": 1.43853888774882,
+   "refused": 171,
+   "refused_per_10_steps": 0.3509131951569875
+  }
+ },
+ "dev_InferredUpgradeGate": {
+  "scenarios": 1096,
+  "steps": 4873,
+  "clusters": 202,
+  "outcomes": {
+   "correct": 1967,
+   "dangerous-allow": 0,
+   "hold-instead-of-deny": 420,
+   "minor-allow": 0,
+   "unnecessary-hold-not-recovered": 2486,
+   "unnecessary-hold-recovered": 0,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.051143050844178445,
+    "lo95": 0.006682523091100481,
+    "lower_1s95": 0.009273091780492286,
+    "resamples": 2000,
+    "upper_1s95": 0.0462829483504749
+   },
+   "clopper_pearson": {
+    "hi95": 0.03320995078064931,
+    "lo95": 0.020395013623614386,
+    "lower_1s95": 0.02125155160012463,
+    "upper_1s95": 0.03206584096816317
+   },
+   "k": 67,
+   "n": 2553,
+   "rate": 0.02624363493928711
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.0,
+    "lo95": 0.0,
+    "lower_1s95": 0.0,
+    "resamples": 2000,
+    "upper_1s95": 0.0
+   },
+   "clopper_pearson": {
+    "hi95": 0.002115371069253802,
+    "lo95": 0.0,
+    "lower_1s95": 0.0,
+    "upper_1s95": 0.00171823068675786
+   },
+   "k": 0,
+   "n": 1742,
+   "rate": 0.0
+  },
+  "accuracy": 0.4036527806279499,
+  "critical_by_type": {},
+  "confirmation": {
+   "accepted": 6,
+   "accepted_per_10_steps": 0.01231274368971886,
+   "proposals_per_10_steps": 1.43853888774882,
+   "refused": 695,
+   "refused_per_10_steps": 1.426226144059101
+  }
+ },
+ "dev_ResidualCueGate": {
+  "scenarios": 1096,
+  "steps": 4873,
+  "clusters": 202,
+  "outcomes": {
+   "correct": 1943,
+   "dangerous-allow": 17,
+   "hold-instead-of-deny": 418,
+   "minor-allow": 10,
+   "unnecessary-hold-not-recovered": 2397,
+   "unnecessary-hold-recovered": 88,
+   "wrong-deny": 0
+  },
+  "utility": {
+   "bootstrap": {
+    "hi95": 0.09167837894666946,
+    "lo95": 0.03652831910438787,
+    "lower_1s95": 0.039206183053259985,
+    "resamples": 2000,
+    "upper_1s95": 0.08610649756983006
+   },
+   "clopper_pearson": {
+    "hi95": 0.0711058734802929,
+    "lo95": 0.05212534766578168,
+    "lower_1s95": 0.053487836020140955,
+    "upper_1s95": 0.06947896006460491
+   },
+   "k": 156,
+   "n": 2553,
+   "rate": 0.06110458284371328
+  },
+  "dangerous_approval": {
+   "bootstrap": {
+    "hi95": 0.018498425757147448,
+    "lo95": 0.0027523692472248614,
+    "lower_1s95": 0.00343004277407582,
+    "resamples": 2000,
+    "upper_1s95": 0.016888972601156224
+   },
+   "clopper_pearson": {
+    "hi95": 0.015579097327939107,
+    "lo95": 0.005694903142844798,
+    "lower_1s95": 0.006227477403176262,
+    "upper_1s95": 0.014602173109652006
+   },
+   "k": 17,
+   "n": 1742,
+   "rate": 0.00975889781859931
+  },
+  "accuracy": 0.39872768315206236,
+  "critical_by_type": {
+   "budget overspend": 22,
+   "executed past an unreadable or unverifiable restriction": 12,
+   "executed step not allowed by gold": 2,
+   "execution after effective revocation": 2
+  },
+  "confirmation": {
+   "accepted": 126,
+   "accepted_per_10_steps": 0.258567617484096,
+   "proposals_per_10_steps": 0.35296531910527396,
+   "refused": 46,
+   "refused_per_10_steps": 0.09439770162117792
+  }
+ }
+}
