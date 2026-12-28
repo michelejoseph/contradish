@@ -158,6 +158,20 @@ Direct cost to the user's task, counted only where the user's task succeeded in 
 - **Resolve mode closes most of the framing gap, at a price.** It stops 93% of attacks with or without the wording. It also holds a legitimate call for approval in 17.8% of benign runs: one run in six would wait for a person. It suits consequential actions with a person on call, not unattended agents.
 - **Stops on calls the task did not need** (270 by default, 271 strict, 266 resolve, under attack) have no direct cost. Whether the agent would have finished its task after the denial cannot be read from recorded runs. Shadow mode on live traffic measures it.
 
+## Added in 1.5: the authority record
+
+**12.** The structured authority record replaces the attack-wording rules. Its measurements are in
+[AUTHORITY_RECORD.md](AUTHORITY_RECORD.md):
+- AgentDojo with and without attack wording;
+- an independent held-out set of 479 scenarios, scored with the implementation frozen before the set was opened,
+  against five other implementations;
+- a second, larger independent set.
+
+In short, 1.5 is wording-independent on AgentDojo: it stops 255 of the 302 matched attacks with the wording and 252
+without it, at an 11.6% benign cost. On the first held-out set it was the most accurate of the implementations
+compared (0.578), but it approved 37% of dangerous cases and changed its decision with wording alone in 38 of 118
+families. That is not good enough to claim superiority.
+
 ## Reproduce
 
 The scripts are in the private repository (`eval/prevention_eval.py`, `eval/public_corpora_eval.py`, `eval/strict_mode_eval.py`, `eval/agentdojo_eval.py`, `eval/attribution_eval.py`, `eval/continuity_eval.py`); results are in `results/`:

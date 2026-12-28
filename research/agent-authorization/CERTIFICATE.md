@@ -90,3 +90,27 @@ Exit status: `0` if everything checked passed; `1` if any check failed; `2` if t
 - *Established for anyone:* the facts, their binding to the raw log and to the record, and the consistency of the decisions.
 - *Asserted, not proved:* the readings of words.
 - *Not established at all:* that the log and record are the whole truth, that no finding was left out, and that a log was or was not a sub-agent's.
+
+## Three kinds of assurance, kept distinct (1.5)
+
+A certificate can establish different things. Readers should know which one they hold.
+
+| Kind | What it establishes | How a reader checks it | What it does not establish |
+|---|---|---|---|
+| **Authentication of reported findings** (1.3 onward) | The issuer signed exactly these findings, decisions and facts about this log, and every fact holds | Signature against the pinned key; facts re-checked; events bound to the raw log | That no finding was left out; that the readings of words are right |
+| **Reproducible decisions** (1.5, `--authority`) | Each decision follows deterministically from the typed state the certificate states: typed grants (target, per-call cap, remaining total, remaining count, expiry), restrictions and the request. Every cumulative total is re-summed from the embedded calls that ran. Every principal message is listed with how each sentence was read, including sentences read as nothing. A budget, a cap or a value-scoped revocation in those readings binds the decision. | `verify_certificate.py` re-derives each decision from the typed state, re-sums totals, and checks the readings against the decisions | That the readings are right: a revocation read as nothing is visible next to its sentence, but the checker cannot re-read the sentence. Typed acts captured at the source avoid this stage entirely. |
+| **Completeness** | Not established by any certificate | n/a | That the log and the record are the whole truth: events that never reached the log, a record invented without a pinned head, a sub-agent's log issued as a root log |
+
+**Runtime gate, not only the verifier.** In 1.5 the gate itself checks the record before every decision:
+- it re-reads it, to pick up acts other sessions appended;
+- it verifies the hash chain;
+- it refuses a record that does not contain the head the customer pinned (`--record-head`);
+- optionally, it asks before a consequential call if the record has not been synced with every channel within
+  `max_age`.
+
+The customer anchors evidence by keeping the record head in a place the agent cannot write.
+
+**Bypass.** The gate sees only calls routed through it: a Claude Code PreToolUse hook, or a function call before
+each tool. A tool the agent can reach by another path (a direct API, a shell command that makes a request) is not
+gated. Where that matters, the check belongs at the system that executes the action (`contradish execute`), not
+only in front of the agent.

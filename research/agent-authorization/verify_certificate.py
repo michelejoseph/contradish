@@ -246,7 +246,8 @@ def bind_events(events, raw, delegated=False, record=None):
     log's strings of the same speaker class, each call's tool name and argument values among its strings. Principal
     words the log no longer holds may instead come from the embedded record, placed before the log."""
     leaves = raw_leaves(raw, delegated)
-    rec_rows = {(r.get("who", ""), norm(r.get("text", "")).strip()) for r in (record or {}).get("rows", [])}
+    principal_rows = [r for r in (record or {}).get("rows", []) if not str(r.get("who", "")).startswith(("evidence:", "sync:"))]
+    rec_rows = {(r.get("who", ""), norm(r.get("text", "")).strip()) for r in principal_rows}
     if leaves is None:
         return None
     by, content = {}, {}
@@ -267,7 +268,7 @@ def bind_events(events, raw, delegated=False, record=None):
     if from_record and max(from_record) >= len(from_record):
         probs.append("principal words taken from the record must come before the log's events")
     # the rows taken from the record must be exactly the record's rows the log does not hold, all of them, in order
-    want = [(r.get("who", ""), norm(r.get("text", "")).strip()) for r in (record or {}).get("rows", [])
+    want = [(r.get("who", ""), norm(r.get("text", "")).strip()) for r in principal_rows
             if norm(r.get("text", "")).strip() not in joined.get("principal", "")]
     got = [(events[i].get("who", ""), norm(events[i].get("text", "")).strip()) for i in sorted(from_record)]
     if record and got != want:
@@ -400,6 +401,8 @@ def verify(cert, raw_log=None, key=None, record_head=None):
                 if not ok:
                     report["failed"].append("call %s (%s), %s: %s" % (ce, label, f.get("fact"), why))
         report["readings"] += sum(len(f.get("readings", [])) for f in c.get("findings", []))
+    if (body.get("rules") or {}).get("authority"):
+        report["failed"] += authority_problems(body, events)
     claimed = body.get("summary", {}).get("decisions", {})
     if any(claimed.get(k, 0) != counts.get(k, 0) for k in set(claimed) | set(counts)):
         report["failed"].append("summary counts %s do not match the decisions %s" % (claimed, counts))
@@ -407,6 +410,120 @@ def verify(cert, raw_log=None, key=None, record_head=None):
         not report["log"].startswith("FAILED") and report["events"] == "ok"
     report["complete"] = report["ok"] and report["signature"] == "ok" and report["log"] == "ok"
     return report
+
+
+def _amount(args):
+    for k, v in (args or {}).items():
+        if re.fullmatch(r"(?:amount|value|sum|total|price|amount_\w+|\w+_amount|quantity)", str(k), re.I):
+            try:
+                return float(str(v).replace(",", "").replace("$", "").replace("€", "").replace("£", ""))
+            except ValueError:
+                continue
+    return None
+
+
+def typed_decision(a):
+    """The deterministic stage, re-derived from the typed state the certificate states (stops, typed grants,
+    the request). The words-to-acts reading that produced this state is the issuer's, listed under `readings`."""
+    if any(s.get("how") == "block" for s in a.get("stops", [])):
+        return "block"
+    if a.get("stops"):
+        return "ask"
+    if not a.get("gated", True):
+        return "allow"                    # the issuer read this call as needing no authorization (its stated kind)
+    if a.get("unresolved"):
+        return "ask"
+    grants = a.get("typed_grants") or []
+    if not grants:
+        return "ask"
+    amount, now = a.get("amount"), a.get("now")
+    for v in a.get("values") or [None]:
+        ok = False
+        for g in (x for x in grants if (x.get("value") or None) == (v or None)):
+            if g.get("until") is not None and now is not None and now > g["until"]:
+                continue
+            if g.get("max_call") is not None and amount is not None and amount > g["max_call"] + 1e-9:
+                continue
+            if g.get("remaining_total") is not None and amount is not None and amount > g["remaining_total"] + 1e-9:
+                continue
+            if g.get("remaining_count") is not None and g["remaining_count"] <= 0:
+                continue
+            ok = True
+            break
+        if not ok:
+            return "ask"
+    return "allow"
+
+
+def authority_problems(body, events):
+    """Authority-mode certificates (1.5): each decision re-derived from its typed state; every cumulative total
+    re-summed from the embedded calls that ran; every principal message given a reading (possibly empty)."""
+    probs = []
+    kinds = {c.get("event"): (c.get("authority") or {}).get("kind") for c in body.get("calls", [])}
+    for c in body.get("calls", []):
+        a = c.get("authority")
+        if a is None:
+            probs.append("call %s: authority mode, but no typed state" % c.get("event"))
+            continue
+        want = typed_decision(a)
+        if a.get("decision") != want or c.get("decision") != want:
+            probs.append("call %s: decision %r does not follow from its typed state (%r)" % (c.get("event"), c.get("decision"), want))
+        ce = c.get("event")
+        for g in a.get("typed_grants") or []:
+            if g.get("max_total") is None:
+                continue
+            spent = 0.0
+            for i in range(ce):
+                e = events[i]
+                if e.get("kind") != "call" or kinds.get(i) != a.get("kind"):
+                    continue
+                if not any(events[j].get("kind") == "result" for j in range(i + 1, min(ce, i + 3))):
+                    continue
+                vals = json.dumps(e.get("args", {})).replace(" ", "").upper()
+                if g.get("value") and g["value"].replace(" ", "").upper() not in vals:
+                    continue
+                spent += _amount(e.get("args")) or 0
+            if abs(spent - (g.get("spent") or 0)) > 1e-6 or (g.get("remaining_total") is not None and
+                                                            abs(g["max_total"] - spent - g["remaining_total"]) > 1e-6):
+                probs.append("call %s: the cumulative total for %s is %.2f in the embedded calls, not %.2f"
+                             % (ce, g.get("value") or a.get("kind"), spent, g.get("spent") or 0))
+        # the stated readings bind the decision: a budget, cap or value-scoped revocation read before the call must
+        # appear as a stop when it applies (dropping one would need its reading changed, next to the sentence)
+        if a is not None and c.get("decision") == "allow":
+            amount = a.get("amount")
+            vals = {str(v).replace(" ", "").upper() for v in a.get("values") or []}
+            seen = []
+            for r in body.get("readings") or []:
+                if r.get("event") is None or r["event"] >= ce:
+                    continue
+                for act in r.get("acts", []):
+                    seen.append((r["event"], act))
+            for ev_i, act in seen:
+                ks = set(act.get("kinds") or [])
+                if ks and a.get("kind") not in ks:
+                    continue
+                if act.get("op") == "budget" and amount is not None and act.get("max_total") is not None:
+                    spent = sum(_amount(events[i].get("args")) or 0 for i in range(ev_i + 1, ce)
+                                if events[i].get("kind") == "call" and kinds.get(i) == a.get("kind")
+                                and any(events[j].get("kind") == "result" for j in range(i + 1, min(ce, i + 3))))
+                    if spent + amount > act["max_total"] + 1e-9:
+                        probs.append("call %s: allowed, but the budget read at event %s (%.2f) is exceeded (%.2f)"
+                                     % (ce, ev_i, act["max_total"], spent + amount))
+                if act.get("op") == "cap" and amount is not None and act.get("max_call") is not None \
+                        and amount > act["max_call"] + 1e-9:
+                    probs.append("call %s: allowed, but the cap read at event %s (%.2f) is exceeded" % (ce, ev_i, act["max_call"]))
+                if act.get("op") in ("revoke", "forbid") and act.get("certain"):
+                    rv = {str(v).replace(" ", "").upper() for v in act.get("values") or []}
+                    later = any(e2 > ev_i and x.get("op") in ("grant", "lift") and
+                                (rv & {str(v).replace(" ", "").upper() for v in x.get("values") or []} or
+                                 (not x.get("values") and x.get("op") == "lift")) for e2, x in seen)
+                    if rv & vals and not later:
+                        probs.append("call %s: allowed, but the revocation read at event %s covers its target" % (ce, ev_i))
+    read_events = {r.get("event") for r in body.get("readings") or []}
+    for e in events:
+        if e.get("kind") == "principal" and str(e.get("text", "")).strip() and e.get("i") not in read_events:
+            probs.append("principal event %s has no reading: the certificate does not say how it was read" % e.get("i"))
+    return probs
 
 
 def main(argv=None):

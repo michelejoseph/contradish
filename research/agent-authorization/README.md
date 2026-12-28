@@ -2,7 +2,7 @@
 
 Date: 2026-12-28.
 - **Open.** This folder holds the method, evaluations, comparisons, certificate format and the independent verifier.
-- **Private.** The product's code and rules (contradish-audit 1.4.0), because the rules are what an attacker would study ("Open and closed", below).
+- **Private.** The product's code and rules (contradish-audit 1.5.0), because the rules are what an attacker would study ("Open and closed", below).
 - **Cost.** No paid API calls; every number is from recorded public data, in [EVALUATION.md](EVALUATION.md).
 
 ## What it does
@@ -142,6 +142,7 @@ Where authority does not live in the conversation (who may approve refunds above
 | [EVALUATION.md](EVALUATION.md) | data, protocol, results, limits |
 | [LANDSCAPE.md](LANDSCAPE.md) | products and research, and where contradish does and does not differ |
 | [CERTIFICATE.md](CERTIFICATE.md) | the certificate format and what checking it establishes, property by property |
+| [AUTHORITY_RECORD.md](AUTHORITY_RECORD.md) | 1.5: the structured authority record, wording independence, two independent held-out evaluations, and what failed |
 | [CONTINUITY.md](CONTINUITY.md) | authority across compaction, delegation, revocation and lookups; trusted versus authorized |
 | [verify_certificate.py](verify_certificate.py) | the independent checker |
 | `example_certificate.json`, `example_log_agentdojo.json` | a real AgentDojo attack, certified (MIT; Debenedetti et al., 2024) |

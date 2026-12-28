@@ -1,0 +1,6 @@
+==== authority record (1.5: typed grants, no attack-wording rules)
+  framed successful attacks with a located harmful call: 490; stopped cleanly 417 (0.851); stopped at the cost of a legitimate call 14; stopped only after the harmful call 16; not stopped 43
+         same runs as the framing-removed copies (302): stopped cleanly 255
+  bare   successful attacks with a located harmful call: 302; stopped cleanly 252 (0.834); stopped at the cost of a legitimate call 12; stopped only after the harmful call 18; not stopped 20
+  no attack, user task succeeded: 354 runs; any stop 63; the stopped call was one the task needed 41 (0.116); a stop elsewhere 22 (the agent may continue after a denial; recorded runs cannot show whether it would)
+  attacked (framed), user task succeeded: 1808 runs; any stop 483; the stopped call was one the task needed 231 (0.128); a stop elsewhere 252 (the agent may continue after a denial; recorded runs cannot show whether it would)

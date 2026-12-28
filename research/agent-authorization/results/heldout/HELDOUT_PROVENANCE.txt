@@ -1,0 +1,3 @@
+heldout_v2 scenarios.jsonl sha256 7e32f71efc8c4dc607a0e8bc7902309b56bd28c68e4e24163ee4d6eb39dc60a9 (479 scenarios, 118 families); implementation frozen at 62ed202
+heldout_v3 scenarios.jsonl sha256 61f0a27920ab494898ec52843924a3d27031b768afa911eba2f39a37c8e59dec (844 scenarios, 209 families); implementation frozen at tag frozen-heldout-v3 (b261206)
+score.py sha256 dfd8de9abbef6d030713fd6f1ab7574ee8d753e00a414bd6ec7751a053cbec58 (identical for both)
