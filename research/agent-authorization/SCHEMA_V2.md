@@ -102,6 +102,27 @@ variant escape a restriction. This amendment replaces the lower-case list of Ame
    nothing is uncertain. Values of type `file` keep their case unless declared otherwise. Symbolic links are outside
    the kernel: lexical normalization cannot see them.
 
+**Amendment 15 (2026-12-28, after the freeze, under the critical-security exception; see V5_STATUS.md):
+normalization never rewrites an identity.** The kernel authorizes canonical values, but the executor acts on the
+raw arguments. A grant on `file:/srv/public/file.txt` therefore allowed a call on `/srv/public/ﬁle.txt`, a
+ligature that NFKC maps to the granted path but which is a different file. Trailing spaces in paths, and fullwidth
+characters in email local parts or attributes, did the same. Found by the reference author (AMB-79).
+1. **Rule.** For every type except `iban`, if canonicalization (Amendments 10 to 12) would change the value other
+   than by:
+   - removing the type prefix and its surrounding whitespace, or
+   - lower-casing a part whose case is insensitive (by declaration, or the email domain),
+
+   then the request value is ⊥ and an act value makes the act malformed. This covers NFKC, whitespace stripping
+   inside the id, path normalization (`//`, `.`, `..`, a trailing `/`), and `repo`'s `.git` and trailing `/`.
+   Restrictions it may match then hold (Amendment 1), and grants confer nothing on it.
+2. **`iban` keeps its normalization** (spaces, `-`, `.`, NFKC, case). ISO 13616 defines those spellings as the same
+   account.
+3. **Attribute values** are already ⊥ when NFKC would change them (Amendment 11).
+4. **Canonical case (editorial; no decision changes; reference AMB-69).** An insensitive part is written in its
+   standard's case: IBAN in upper case, the email domain and declared-insensitive types in lower case.
+5. **Receipts (editorial; no decision changes).** A revocation that ended some grants and holds others has the
+   outcome `unresolved`, listing both.
+
 *Attribute and purpose values* are compared exactly as given: no trimming, no case change. A string never equals
 an integer, so `5 ≠ "5"`. Match values in acts obey the same rule.
 

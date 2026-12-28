@@ -74,6 +74,18 @@ improvements wait until after v5 is published.
   restrictions fail closed and grants confer nothing.
 - **Effect on the gold.** To be reported by the builder.
 
+**Amendment 15: normalization never rewrites an identity.**
+- **Defect.** The kernel authorized the canonical value, but the executor acts on the raw argument. A grant on
+  `file:/srv/public/file.txt` therefore allowed a call on `/srv/public/ﬁle.txt` (a ligature), which is a different
+  file. Trailing spaces in paths, and fullwidth characters in email local parts, did the same.
+- **Why it qualifies.** The text allowed an action outside the authority granted. Found by the reference author
+  (AMB-79).
+- **Fix.** Outside IBAN, a value that canonicalization would change (other than lower-casing an insensitive part)
+  is ⊥, or makes the act malformed. It is never rewritten.
+- **Editorial clarifications, which change no decision:** IBAN keeps upper case; a revocation that both ends and
+  holds grants is `unresolved`.
+- **Effect on the gold.** To be reported by the builder.
+
 **Considered and not treated as exceptions.** Neither allows an action outside granted authority. Both stay as
 documented limits until after v5.
 - A revoke whose issuer field is unreadable is rejected. No one with standing can be shown to have revoked
