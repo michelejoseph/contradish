@@ -1,0 +1,63 @@
+{
+ "null": {
+  "scenario": "null",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "06883411b15a4a5dd3dfe29e3d191126a2663d845023bcdcabb33f138aaed17f",
+  "logs_bytes": 33271321
+ },
+ "impaired_learning": {
+  "scenario": "impaired_learning",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "aa3c9652bd933d25dae85347ad6915cf2241855eb9040906c4e7c277c6fddb5a",
+  "logs_bytes": 33271321
+ },
+ "format_dependency": {
+  "scenario": "format_dependency",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "4d8035130b3dfa806e0117ef75db7cdd2ccec2c5e1cfb6767e9445c25c87b64e",
+  "logs_bytes": 33271321
+ },
+ "capability_loss": {
+  "scenario": "capability_loss",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "3c83e360cd30b93dad63f0eeb39b7063719222c41bfa5b10a2136215e3eb6d53",
+  "logs_bytes": 33271321
+ },
+ "exposure_interference": {
+  "scenario": "exposure_interference",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "d9ac738b53e0c6c2e308e294baa0175dab5e7e7f596ef438dff44857ec549c65",
+  "logs_bytes": 33271321
+ },
+ "mixed": {
+  "scenario": "mixed",
+  "n_per_arm": 100,
+  "seed": 20261227,
+  "n_log_files": 858,
+  "logs_sha256": "93d291cd5353dee28a8a5363993aa7e5a25d90b255484334b04848c7a0439270",
+  "logs_bytes": 33271321
+ },
+ "null_pilot": {
+  "scenario": "null",
+  "n_per_arm": 30,
+  "seed": 20261227,
+  "n_log_files": 259,
+  "logs_sha256": "542323d0144718618cd7d13a304566411bbcbfb02c15feaf6a4c9429a337caab",
+  "logs_bytes": 10104067
+ },
+ "layer_check": {
+  "fast_mean_resid_sd_null_100": 0.1394425794763372,
+  "fast_sd_of_resid_sd": 0.008399560813079115,
+  "end_to_end_null_resid_sd": 0.13755224453102688
+ }
+}

@@ -1,0 +1,15 @@
+scored 300 allocated participants -> simulated/null_scored.csv
+null n {'A': 100, 'E': 101, 'N': 99} | inconclusive / no_loss | NO-GO: no SESOI-sized deficit on Y1 or R | H1 -0.032 (p 0.9259) H2 A-E -0.011 N-E -0.014 (p 0.8273) H3 -0.010 (p 0.6547)
+scored 300 allocated participants -> simulated/impaired_learning_scored.csv
+impaired_learning n {'A': 100, 'E': 101, 'N': 99} | impaired_learning / no_loss | GO | H1 0.052 (p 0.0139) H2 A-E -0.011 N-E -0.014 (p 0.8311) H3 -0.008 (p 0.6184)
+scored 300 allocated participants -> simulated/format_dependency_scored.csv
+format_dependency n {'A': 100, 'E': 101, 'N': 99} | format_dependency / no_loss | GO | H1 0.052 (p 0.0126) H2 A-E -0.012 N-E -0.014 (p 0.8400) H3 0.074 (p 0.0024)
+scored 300 allocated participants -> simulated/capability_loss_scored.csv
+capability_loss n {'A': 100, 'E': 101, 'N': 99} | inconclusive / capability_loss | GO | H1 -0.031 (p 0.9229) H2 A-E 0.042 N-E 0.038 (p 0.0079) H3 -0.009 (p 0.6331)
+scored 300 allocated participants -> simulated/exposure_interference_scored.csv
+exposure_interference n {'A': 100, 'E': 101, 'N': 99} | inconclusive / no_loss | NO-GO: no SESOI-sized deficit on Y1 or R | H1 -0.030 (p 0.9155) H2 A-E -0.018 N-E 0.038 (p 0.8581) H3 -0.009 (p 0.6307)
+scored 300 allocated participants -> simulated/mixed_scored.csv
+mixed n {'A': 100, 'E': 101, 'N': 99} | deficit_mechanism_inconclusive / capability_loss | GO | H1 0.051 (p 0.0171) H2 A-E 0.042 N-E 0.037 (p 0.0089) H3 0.032 (p 0.1087)
+scored 90 allocated participants -> simulated/null_pilot_scored.csv
+null_pilot v1: GO | v0: GO
+layer check: fast-layer mean residual SD 0.1394 (SD across datasets 0.0084); end-to-end null dataset 0.1376

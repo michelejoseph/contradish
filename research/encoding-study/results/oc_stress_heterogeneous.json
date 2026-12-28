@@ -1,0 +1,1098 @@
+{
+ "reps": 300,
+ "n_per_arm": 100,
+ "seed": 20261227,
+ "model": "heterogeneous",
+ "model_params": {
+  "effect_slope": -0.5,
+  "e_noise_sd": 0.4
+ },
+ "scenarios": {
+  "null": {
+   "truth": {
+    "H1_A_minus_E_Y1": 0.005969019841301715,
+    "H2_N_minus_E_R0": 0.0,
+    "H2_A_minus_E_R0": 0.0,
+    "R0_N_minus_A": 0.0,
+    "H3_DiD": 0.0002934314160518703
+   },
+   "expected_verdict": [
+    "no_deficit",
+    "no_loss"
+   ],
+   "rates": {
+    "H1": {
+     "rate": 0.0467,
+     "ci95": [
+      0.028,
+      0.0768
+     ]
+    },
+    "H2": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "H3": {
+     "rate": 0.0167,
+     "ci95": [
+      0.0071,
+      0.0384
+     ]
+    },
+    "E1": {
+     "rate": 0.6333,
+     "ci95": [
+      0.5774,
+      0.6859
+     ]
+    },
+    "E2": {
+     "rate": 0.9933,
+     "ci95": [
+      0.976,
+      0.9982
+     ]
+    },
+    "go": {
+     "rate": 0.0467,
+     "ci95": [
+      0.028,
+      0.0768
+     ]
+    },
+    "conditional": {
+     "rate": 0.22,
+     "ci95": [
+      0.1768,
+      0.2703
+     ]
+    },
+    "nogo": {
+     "rate": 0.7333,
+     "ci95": [
+      0.6806,
+      0.7802
+     ]
+    },
+    "validity_fail": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "attrition_flag": {
+     "rate": 0.06,
+     "ci95": [
+      0.0383,
+      0.0928
+     ]
+    },
+    "verdict_exact": {
+     "rate": 0.63,
+     "ci95": [
+      0.574,
+      0.6827
+     ]
+    },
+    "verdict_false_mechanism": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "verdict_any_inconclusive": {
+     "rate": 0.3567,
+     "ci95": [
+      0.3046,
+      0.4124
+     ]
+    },
+    "verdict_mixed": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "H2_v0": {
+     "rate": 0.01,
+     "ci95": [
+      0.0034,
+      0.029
+     ]
+    },
+    "go_v0": {
+     "rate": 0.0533,
+     "ci95": [
+      0.0331,
+      0.0849
+     ]
+    },
+    "conditional_v0": {
+     "rate": 0.2067,
+     "ci95": [
+      0.1647,
+      0.2561
+     ]
+    },
+    "nogo_v0": {
+     "rate": 0.74,
+     "ci95": [
+      0.6876,
+      0.7864
+     ]
+    }
+   },
+   "classification": {
+    "no_deficit/no_loss": {
+     "rate": 0.63,
+     "ci95": [
+      0.574,
+      0.6827
+     ]
+    },
+    "inconclusive/no_loss": {
+     "rate": 0.3167,
+     "ci95": [
+      0.2666,
+      0.3713
+     ]
+    },
+    "deficit_mechanism_inconclusive/no_loss": {
+     "rate": 0.0333,
+     "ci95": [
+      0.0182,
+      0.0603
+     ]
+    },
+    "impaired_learning/no_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "format_dependency/no_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "inconclusive/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "no_deficit/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    }
+   },
+   "H1_mean_est": 0.008302752430014665,
+   "H1_bias": 0.0023337325887129497,
+   "H1_bias_mcse": 0.0012889225621380953,
+   "H1_ci95_coverage": {
+    "rate": 0.9466666666666667,
+    "ci95": [
+     0.9151,
+     0.9669
+    ]
+   },
+   "resid_sd_mean": 0.14779797077019136
+  },
+  "impaired_learning": {
+   "truth": {
+    "H1_A_minus_E_Y1": 0.09301743262554818,
+    "H2_N_minus_E_R0": 0.0,
+    "H2_A_minus_E_R0": 0.0,
+    "R0_N_minus_A": 0.0,
+    "H3_DiD": 1.808382811496756e-05
+   },
+   "expected_verdict": [
+    "impaired_learning",
+    "no_loss"
+   ],
+   "rates": {
+    "H1": {
+     "rate": 0.9733,
+     "ci95": [
+      0.9483,
+      0.9864
+     ]
+    },
+    "H2": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "H3": {
+     "rate": 0.02,
+     "ci95": [
+      0.0092,
+      0.0429
+     ]
+    },
+    "E1": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "E2": {
+     "rate": 0.9933,
+     "ci95": [
+      0.976,
+      0.9982
+     ]
+    },
+    "go": {
+     "rate": 0.9733,
+     "ci95": [
+      0.9483,
+      0.9864
+     ]
+    },
+    "conditional": {
+     "rate": 0.0267,
+     "ci95": [
+      0.0136,
+      0.0517
+     ]
+    },
+    "nogo": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "validity_fail": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "attrition_flag": {
+     "rate": 0.0433,
+     "ci95": [
+      0.0255,
+      0.0727
+     ]
+    },
+    "verdict_exact": {
+     "rate": 0.53,
+     "ci95": [
+      0.4735,
+      0.5857
+     ]
+    },
+    "verdict_false_mechanism": {
+     "rate": 0.02,
+     "ci95": [
+      0.0092,
+      0.0429
+     ]
+    },
+    "verdict_any_inconclusive": {
+     "rate": 0.4533,
+     "ci95": [
+      0.3979,
+      0.5099
+     ]
+    },
+    "verdict_mixed": {
+     "rate": 0.0167,
+     "ci95": [
+      0.0071,
+      0.0384
+     ]
+    },
+    "H2_v0": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "go_v0": {
+     "rate": 0.8867,
+     "ci95": [
+      0.8458,
+      0.9178
+     ]
+    },
+    "conditional_v0": {
+     "rate": 0.0233,
+     "ci95": [
+      0.0113,
+      0.0474
+     ]
+    },
+    "nogo_v0": {
+     "rate": 0.09,
+     "ci95": [
+      0.0626,
+      0.1278
+     ]
+    }
+   },
+   "classification": {
+    "impaired_learning/no_loss": {
+     "rate": 0.53,
+     "ci95": [
+      0.4735,
+      0.5857
+     ]
+    },
+    "impaired_learning_dependency_inconclusive/no_loss": {
+     "rate": 0.3767,
+     "ci95": [
+      0.3237,
+      0.4327
+     ]
+    },
+    "deficit_mechanism_inconclusive/no_loss": {
+     "rate": 0.04,
+     "ci95": [
+      0.023,
+      0.0686
+     ]
+    },
+    "inconclusive/no_loss": {
+     "rate": 0.0267,
+     "ci95": [
+      0.0136,
+      0.0517
+     ]
+    },
+    "partial_dependency/no_loss": {
+     "rate": 0.0167,
+     "ci95": [
+      0.0071,
+      0.0384
+     ]
+    },
+    "impaired_learning_dependency_inconclusive/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "impaired_learning/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "dependency_residual_inconclusive/no_loss": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    }
+   },
+   "H1_mean_est": 0.09060983409052618,
+   "H1_bias": -0.002407598535021996,
+   "H1_bias_mcse": 0.0014144058031065989,
+   "H1_ci95_coverage": {
+    "rate": 0.9566666666666667,
+    "ci95": [
+     0.9273,
+     0.9745
+    ]
+   },
+   "resid_sd_mean": 0.1628746953030765
+  },
+  "format_dependency": {
+   "truth": {
+    "H1_A_minus_E_Y1": 0.09301743262554818,
+    "H2_N_minus_E_R0": 0.0,
+    "H2_A_minus_E_R0": 0.0,
+    "R0_N_minus_A": 0.0,
+    "H3_DiD": 0.08734184420029834
+   },
+   "expected_verdict": [
+    "format_dependency",
+    "no_loss"
+   ],
+   "rates": {
+    "H1": {
+     "rate": 0.9467,
+     "ci95": [
+      0.9151,
+      0.9669
+     ]
+    },
+    "H2": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "H3": {
+     "rate": 0.8833,
+     "ci95": [
+      0.8421,
+      0.9149
+     ]
+    },
+    "E1": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "E2": {
+     "rate": 0.9867,
+     "ci95": [
+      0.9662,
+      0.9948
+     ]
+    },
+    "go": {
+     "rate": 0.9467,
+     "ci95": [
+      0.9151,
+      0.9669
+     ]
+    },
+    "conditional": {
+     "rate": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "nogo": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "validity_fail": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "attrition_flag": {
+     "rate": 0.0667,
+     "ci95": [
+      0.0436,
+      0.1007
+     ]
+    },
+    "verdict_exact": {
+     "rate": 0.5933,
+     "ci95": [
+      0.5369,
+      0.6474
+     ]
+    },
+    "verdict_false_mechanism": {
+     "rate": 0.0333,
+     "ci95": [
+      0.0182,
+      0.0603
+     ]
+    },
+    "verdict_any_inconclusive": {
+     "rate": 0.3767,
+     "ci95": [
+      0.3237,
+      0.4327
+     ]
+    },
+    "verdict_mixed": {
+     "rate": 0.0267,
+     "ci95": [
+      0.0136,
+      0.0517
+     ]
+    },
+    "H2_v0": {
+     "rate": 0.02,
+     "ci95": [
+      0.0092,
+      0.0429
+     ]
+    },
+    "go_v0": {
+     "rate": 0.84,
+     "ci95": [
+      0.7943,
+      0.8771
+     ]
+    },
+    "conditional_v0": {
+     "rate": 0.05,
+     "ci95": [
+      0.0305,
+      0.0808
+     ]
+    },
+    "nogo_v0": {
+     "rate": 0.11,
+     "ci95": [
+      0.0794,
+      0.1505
+     ]
+    }
+   },
+   "classification": {
+    "format_dependency/no_loss": {
+     "rate": 0.5933,
+     "ci95": [
+      0.5369,
+      0.6474
+     ]
+    },
+    "dependency_residual_inconclusive/no_loss": {
+     "rate": 0.2133,
+     "ci95": [
+      0.1708,
+      0.2632
+     ]
+    },
+    "deficit_mechanism_inconclusive/no_loss": {
+     "rate": 0.0967,
+     "ci95": [
+      0.0681,
+      0.1354
+     ]
+    },
+    "inconclusive/no_loss": {
+     "rate": 0.0467,
+     "ci95": [
+      0.028,
+      0.0768
+     ]
+    },
+    "partial_dependency/no_loss": {
+     "rate": 0.0267,
+     "ci95": [
+      0.0136,
+      0.0517
+     ]
+    },
+    "dependency_residual_inconclusive/inconclusive": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "impaired_learning_dependency_inconclusive/no_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "no_deficit/no_loss": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "inconclusive/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "format_dependency/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    }
+   },
+   "H1_mean_est": 0.09095418057189124,
+   "H1_bias": -0.0020632520536569415,
+   "H1_bias_mcse": 0.0014045750283060308,
+   "H1_ci95_coverage": {
+    "rate": 0.9566666666666667,
+    "ci95": [
+     0.9273,
+     0.9745
+    ]
+   },
+   "resid_sd_mean": 0.16365820119771057
+  },
+  "capability_loss": {
+   "truth": {
+    "H1_A_minus_E_Y1": 0.005969019841301715,
+    "H2_N_minus_E_R0": 0.07326254161970036,
+    "H2_A_minus_E_R0": 0.07326254161970036,
+    "R0_N_minus_A": 0.0,
+    "H3_DiD": 0.0002934314160518703
+   },
+   "expected_verdict": [
+    "no_deficit",
+    "capability_loss"
+   ],
+   "rates": {
+    "H1": {
+     "rate": 0.0567,
+     "ci95": [
+      0.0357,
+      0.0889
+     ]
+    },
+    "H2": {
+     "rate": 0.9667,
+     "ci95": [
+      0.9397,
+      0.9818
+     ]
+    },
+    "H3": {
+     "rate": 0.03,
+     "ci95": [
+      0.0159,
+      0.056
+     ]
+    },
+    "E1": {
+     "rate": 0.66,
+     "ci95": [
+      0.6047,
+      0.7113
+     ]
+    },
+    "E2": {
+     "rate": 0.02,
+     "ci95": [
+      0.0092,
+      0.0429
+     ]
+    },
+    "go": {
+     "rate": 0.97,
+     "ci95": [
+      0.944,
+      0.9841
+     ]
+    },
+    "conditional": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "nogo": {
+     "rate": 0.0167,
+     "ci95": [
+      0.0071,
+      0.0384
+     ]
+    },
+    "validity_fail": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "attrition_flag": {
+     "rate": 0.0433,
+     "ci95": [
+      0.0255,
+      0.0727
+     ]
+    },
+    "verdict_exact": {
+     "rate": 0.64,
+     "ci95": [
+      0.5842,
+      0.6922
+     ]
+    },
+    "verdict_false_mechanism": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "verdict_any_inconclusive": {
+     "rate": 0.3333,
+     "ci95": [
+      0.2824,
+      0.3885
+     ]
+    },
+    "verdict_mixed": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "H2_v0": {
+     "rate": 0.9833,
+     "ci95": [
+      0.9616,
+      0.9929
+     ]
+    },
+    "go_v0": {
+     "rate": 0.9033,
+     "ci95": [
+      0.8646,
+      0.9319
+     ]
+    },
+    "conditional_v0": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "nogo_v0": {
+     "rate": 0.0933,
+     "ci95": [
+      0.0654,
+      0.1316
+     ]
+    }
+   },
+   "classification": {
+    "no_deficit/capability_loss": {
+     "rate": 0.64,
+     "ci95": [
+      0.5842,
+      0.6922
+     ]
+    },
+    "inconclusive/capability_loss": {
+     "rate": 0.2733,
+     "ci95": [
+      0.226,
+      0.3264
+     ]
+    },
+    "deficit_mechanism_inconclusive/capability_loss": {
+     "rate": 0.04,
+     "ci95": [
+      0.023,
+      0.0686
+     ]
+    },
+    "no_deficit/no_loss": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "format_dependency/capability_loss": {
+     "rate": 0.01,
+     "ci95": [
+      0.0034,
+      0.029
+     ]
+    },
+    "inconclusive/no_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "no_deficit/inconclusive": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "deficit_mechanism_inconclusive/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "inconclusive/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "impaired_learning/capability_loss": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    }
+   },
+   "H1_mean_est": 0.00605224847545925,
+   "H1_bias": 8.322863415753494e-05,
+   "H1_bias_mcse": 0.0012960728351486134,
+   "H1_ci95_coverage": {
+    "rate": 0.9633333333333334,
+    "ci95": [
+     0.9355,
+     0.9794
+    ]
+   },
+   "resid_sd_mean": 0.14775129708071655
+  },
+  "exposure_interference": {
+   "truth": {
+    "H1_A_minus_E_Y1": 0.005969019841301715,
+    "H2_N_minus_E_R0": 0.07326254161970036,
+    "H2_A_minus_E_R0": 0.0,
+    "R0_N_minus_A": 0.07326254161970036,
+    "H3_DiD": 0.0002934314160518703
+   },
+   "expected_verdict": [
+    "no_deficit",
+    "no_loss"
+   ],
+   "rates": {
+    "H1": {
+     "rate": 0.03,
+     "ci95": [
+      0.0159,
+      0.056
+     ]
+    },
+    "H2": {
+     "rate": 0.01,
+     "ci95": [
+      0.0034,
+      0.029
+     ]
+    },
+    "H3": {
+     "rate": 0.02,
+     "ci95": [
+      0.0092,
+      0.0429
+     ]
+    },
+    "E1": {
+     "rate": 0.6767,
+     "ci95": [
+      0.6218,
+      0.7271
+     ]
+    },
+    "E2": {
+     "rate": 0.89,
+     "ci95": [
+      0.8495,
+      0.9206
+     ]
+    },
+    "go": {
+     "rate": 0.0367,
+     "ci95": [
+      0.0206,
+      0.0645
+     ]
+    },
+    "conditional": {
+     "rate": 0.1967,
+     "ci95": [
+      0.1556,
+      0.2454
+     ]
+    },
+    "nogo": {
+     "rate": 0.7667,
+     "ci95": [
+      0.7156,
+      0.811
+     ]
+    },
+    "validity_fail": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "attrition_flag": {
+     "rate": 0.0433,
+     "ci95": [
+      0.0255,
+      0.0727
+     ]
+    },
+    "verdict_exact": {
+     "rate": 0.6067,
+     "ci95": [
+      0.5504,
+      0.6603
+     ]
+    },
+    "verdict_false_mechanism": {
+     "rate": 0.0233,
+     "ci95": [
+      0.0113,
+      0.0474
+     ]
+    },
+    "verdict_any_inconclusive": {
+     "rate": 0.3767,
+     "ci95": [
+      0.3237,
+      0.4327
+     ]
+    },
+    "verdict_mixed": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "H2_v0": {
+     "rate": 0.9867,
+     "ci95": [
+      0.9662,
+      0.9948
+     ]
+    },
+    "go_v0": {
+     "rate": 0.92,
+     "ci95": [
+      0.8837,
+      0.9457
+     ]
+    },
+    "conditional_v0": {
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0126
+     ]
+    },
+    "nogo_v0": {
+     "rate": 0.08,
+     "ci95": [
+      0.0543,
+      0.1163
+     ]
+    }
+   },
+   "classification": {
+    "no_deficit/no_loss": {
+     "rate": 0.6067,
+     "ci95": [
+      0.5504,
+      0.6603
+     ]
+    },
+    "inconclusive/no_loss": {
+     "rate": 0.26,
+     "ci95": [
+      0.2136,
+      0.3124
+     ]
+    },
+    "no_deficit/inconclusive": {
+     "rate": 0.0633,
+     "ci95": [
+      0.0409,
+      0.0968
+     ]
+    },
+    "inconclusive/inconclusive": {
+     "rate": 0.0333,
+     "ci95": [
+      0.0182,
+      0.0603
+     ]
+    },
+    "deficit_mechanism_inconclusive/no_loss": {
+     "rate": 0.0133,
+     "ci95": [
+      0.0052,
+      0.0338
+     ]
+    },
+    "format_dependency/no_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "no_deficit/capability_loss": {
+     "rate": 0.0067,
+     "ci95": [
+      0.0018,
+      0.024
+     ]
+    },
+    "format_dependency/inconclusive": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "deficit_mechanism_inconclusive/capability_loss": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    },
+    "impaired_learning/no_loss": {
+     "rate": 0.0033,
+     "ci95": [
+      0.0006,
+      0.0186
+     ]
+    }
+   },
+   "H1_mean_est": 0.004120621752306413,
+   "H1_bias": -0.0018483980889953018,
+   "H1_bias_mcse": 0.001266336993292339,
+   "H1_ci95_coverage": {
+    "rate": 0.9633333333333334,
+    "ci95": [
+     0.9355,
+     0.9794
+    ]
+   },
+   "resid_sd_mean": 0.14782646610019634
+  }
+ },
+ "note": "run as two processes (scenario subsets) with the same seed rule; scenario seeds depend only on scenario and model"
+}

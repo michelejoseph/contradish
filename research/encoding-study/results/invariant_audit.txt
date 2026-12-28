@@ -1,0 +1,19 @@
+PASS I1 per-trial information identical in A and E for all 64 cases x 2 labels (bijection)
+     decision cost distributions over the 120 rules (value: number of rules): {"D_raw": {"2": 120}, "D_enc": {"2": 8, "3": 16, "4": 24, "5": 32, "6": 40}, "C_raw": {"2": 120}, "C_enc": {"2": 8, "3": 16, "4": 24, "5": 32, "6": 40}, "D_E_with_reveal": {"2": 8, "3": 112}}
+PASS I2a every rule costs 2 inspections in raw coordinates (D_raw = 2 for all 120)
+     encoded coordinates without the reveal cost more for 112 of 120 rules (max D_enc = 6)
+     budget B=2 inspections: unaffordable rules A=0, E with reveal=112, E if the reveal were removed=112
+     budget B=3 inspections: unaffordable rules A=0, E with reveal=0, E if the reveal were removed=96
+     budget B=4 inspections: unaffordable rules A=0, E with reveal=0, E if the reveal were removed=72
+     budget B=5 inspections: unaffordable rules A=0, E with reveal=0, E if the reveal were removed=40
+     budget B=6 inspections: unaffordable rules A=0, E with reveal=0, E if the reveal were removed=0
+PASS I2b with the one-action raw reveal, E costs at most D_raw + 1 = 3 inspections for every rule, so E is affordable wherever A is at every budget B >= 3; at B = 2 it is NOT (112 of 120 rules)
+     VERDICT I2: the encoding violates the unit-query affordability condition only at a budget of exactly 2 inspections, where the reveal itself is the extra action; the study's 60 s cap is far above that. Interpretation cost (reading features, deciding to reveal) is outside the model, as research/deliberation-capacity section 6 states, and no contradish module computes it. G1 checks only that a told rule can be applied in each display, with the reveal available; the extra time and the reveal rate are logged and reported (probe and assisted RT, raw_view_rate, raw_reveal_ms), not gated.
+     withdrawal.test on arm E, R0 (baseline B0, day 7 unaided), scenario null             share non-depleted 0.29, floor 0.6 kept 0.97, mean change -0.046
+     withdrawal.test on arm E, R0 (baseline B0, day 7 unaided), scenario capability_loss  share non-depleted 0.24, floor 0.6 kept 0.93, mean change -0.101
+PASS I3 contradish.withdrawal.test reads only outcomes measured with the system withdrawn: the same design gives different results under different simulated outcomes. (This shows the standards are computed from outcomes; it is not a proof about every possible design.)
+     note: at the individual level non-depletion is noisy (a 40-item score below a 20-item baseline by chance); the study's group-level analogue is H2 with arm N as the unaided control for forgetting, regression to the mean and decay.
+PASS I4 truthful suggestions, identical cases and labels, format-matched block last, no tested rule stated: generate.py --check; nothing executes without input: runner timeout rule, counted by score.py (n_executed_without_input)
+PASS I5 N8: E's display merges no two situations that call for different decisions (0 conflicts over 120 rules x 64 cases; the map is injective), so N8's floor does not apply to the manipulation
+     I6 legible: contradish.legible holds declared acts fixed and varies undeclared payloads. Here the declared act (the suggestion) is identical in A and E on every trial and only the payload's format differs; the study measures the person's later unaided capability, which legible does not address.
+     I6 reencoding: contradish.reencoding concerns distinctions that become absent or distorted under compression. E's encoding removes or distorts no distinction (I1, I5); whether a person can read a present distinction in an unfamiliar format is the reader term this study measures, not something reencoding computes.

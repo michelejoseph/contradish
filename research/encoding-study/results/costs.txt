@@ -1,0 +1,23 @@
+| Stage | Allocated | Participant rewards | Total, academic fee | Academic fee + VAT on fee | Corporate fee + VAT on fee |
+|---|---|---|---|---|---|
+| Pilot, 30 per arm allocated | 90 | £948 | £1,264 | £1,327 | £1,435 |
+| Main, 92 completers per arm (σ_UCL = 0.125) | 327 | £3,444 | £4,591 | £4,820 | £5,213 |
+| Main, 100 completers per arm (planned) | 354 | £3,728 | £4,970 | £5,218 | £5,643 |
+| Main, 120 completers per arm (G7 GO cap) | 426 | £4,487 | £5,981 | £6,280 | £6,791 |
+| Main, 136 completers per arm (median G7 need, simulated null) | 480 | £5,055 | £6,739 | £7,076 | £7,652 |
+| Main, 153 completers per arm (median G7 need, simulated effect) | 540 | £5,687 | £7,581 | £7,960 | £8,608 |
+| Main, 160 completers per arm (G7 ceiling) | 567 | £5,972 | £7,960 | £8,358 | £9,039 |
+
+Per allocated participant: rewards £10.53; with academic fee £14.04.
+
+Totals: pilot plus main, academic fee + VAT on fee, +10% contingency on participant costs, plus hosting (£0-60) and researcher time (35-60 h at an illustrative £25/h); ethics review excluded:
+
+| Path | Participants + contingency | With hosting and researcher time |
+|---|---|---|
+| Pilot only | £1,459 | £1,959–£2,394 |
+| Pilot + 92 completers per arm (σ_UCL = 0.125) | £6,762 | £7,637–£8,322 |
+| Pilot + 100 completers per arm (planned) | £7,199 | £8,074–£8,759 |
+| Pilot + 120 completers per arm (G7 GO cap) | £8,367 | £9,242–£9,927 |
+| Pilot + 136 completers per arm (median G7 need, simulated null) | £9,243 | £10,118–£10,803 |
+| Pilot + 153 completers per arm (median G7 need, simulated effect) | £10,215 | £11,090–£11,775 |
+| Pilot + 160 completers per arm (G7 ceiling) | £10,653 | £11,528–£12,213 |

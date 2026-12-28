@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Decision study</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 2em auto; padding: 0 1em; color: #222; }
+  .card { border: 1px solid #ccc; border-radius: 8px; padding: 1.2em; margin: 1em 0; min-height: 12em; }
+  .cues { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5em; margin: 1em 0; }
+  .cue { border: 1px solid #999; border-radius: 6px; text-align: center; padding: .6em .2em; }
+  .on { background: #222; color: #fff; } .off { background: #fff; }
+  .feat { border-style: dashed; }
+  button { font-size: 1em; padding: .6em 1.4em; margin: .3em; cursor: pointer; }
+  .suggest { outline: 3px solid #e0a800; }
+  .muted { color: #666; font-size: .9em; }
+</style>
+</head>
+<body>
+<div id="app"><div class="card">
+  <h2>Decision study</h2>
+  <p id="intro">Loading…</p>
+  <div id="filemode" style="display:none">
+    <p class="muted">Test mode: load a session file.</p>
+    <input type="file" id="planfile" accept=".json"> <button id="start">Start</button>
+  </div>
+</div></div>
+<p class="muted">Information about this study: <a id="infolink" href="#">here</a>.</p>
+<script>
+/* Encoding study runner, version 1.2.0.
+   Server mode:  experiment.html?svc=https://study.example&t=TOKEN
+                 The platform sends each participant a link per session carrying a secret token (no study ID). The
+                 session-1 token opens the pre-allocation part, after which the service allocates the arm from the
+                 stored pretest and returns the allocated part; reopening the link resumes the allocated part. The
+                 session-2 token opens session 2 on days 7-9 only.
+   Test mode:    experiment.html (no svc): load a client plan file by hand; logs are offered as a download.
+   The runner never receives labels for test or probe items, the arm name or rule identities; scoring happens on the
+   server against the key plans (score.py). Decisions are entered by click or by the keys A (approve) and D (deny),
+   without modifier keys; every recorded decision carries the input event that produced it. Timeout rule: if no
+   response is entered within the cap, nothing executes and the trial is logged as a non-response. A 400 ms blank
+   separates trials. Tab switches (page hidden) are recorded. No AI model is involved: the assistant is scripted and
+   its suggestion is the correct decision. */
+const P = new URLSearchParams(location.search);
+const SVC = P.get('svc');
+const app = document.getElementById('app');
+const now = () => performance.now();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let PLAN = null, LOG = [], CURRENT_BLOCK = null, HIDDEN = {};
+document.getElementById('infolink').href = (SVC || '.') + '/info';
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && CURRENT_BLOCK) HIDDEN[CURRENT_BLOCK] = (HIDDEN[CURRENT_BLOCK] || 0) + 1;
+});
+
+function log(rec) { LOG.push(Object.assign({session: PLAN.session, t_wall: new Date().toISOString()}, rec)); }
+function cueHTML(vals, prefix, cls) {
+  return '<div class="cues">' + vals.map((v, i) =>
+    `<div class="cue ${cls} ${v ? 'on' : 'off'}">${prefix}${i + 1}<br>${v ? 'ON' : 'OFF'}</div>`).join('') + '</div>';
+}
+function choice(html, opts) {
+  // resolves {response, input_event, rt_ms, raw_clicks, raw_reveal_ms, timeout}
+  return new Promise(resolve => {
+    app.innerHTML = `<div class="card">${html}<div id="rawslot"></div>
+      <div><button id="b1">Approve (A)</button><button id="b0">Deny (D)</button></div>
+      <p class="muted" id="timer"></p></div>`;
+    const t0 = now(); let rawClicks = 0, rawReveal = null, done = false;
+    if (opts.suggest !== undefined) document.getElementById(opts.suggest ? 'b1' : 'b0').classList.add('suggest');
+    if (opts.raw) {
+      const slot = document.getElementById('rawslot');
+      slot.innerHTML = '<button id="rawbtn">Show raw cues</button>';
+      document.getElementById('rawbtn').onclick = () => {
+        rawClicks++; if (rawReveal === null) rawReveal = now() - t0;   // time from trial onset to first reveal
+        slot.innerHTML = cueHTML(opts.raw, 'C', '');
+      };
+    }
+    const finish = (resp, ev, timeout) => {
+      if (done) return; done = true; clearInterval(iv); document.removeEventListener('keydown', onKey);
+      resolve({response: resp, input_event: ev, rt_ms: Math.round(now() - t0), raw_clicks: rawClicks,
+               raw_reveal_ms: rawReveal === null ? null : Math.round(rawReveal), timeout});
+    };
+    const onKey = e => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;   // held keys and shortcuts are not decisions
+      const k = e.key.toLowerCase(); if (k === 'a') finish(1, 'key', false); if (k === 'd') finish(0, 'key', false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.getElementById('b1').onclick = () => finish(1, 'click', false);
+    document.getElementById('b0').onclick = () => finish(0, 'click', false);
+    const iv = setInterval(() => {
+      if (!opts.cap_s) return;
+      const left = Math.ceil(opts.cap_s - (now() - t0) / 1000);
+      document.getElementById('timer').textContent = left + ' s left';
+      if (left <= 0) finish(null, null, true);        // nothing executes: no decision is recorded
+    }, 250);
+  });
+}
+function message(html, label) {
+  return new Promise(r => {
+    app.innerHTML = `<div class="card">${html}<p><button id="ok">${label || 'Continue'}</button>
+      <span class="muted">(or press Enter)</span></p></div>`;
+    const go = () => { document.removeEventListener('keydown', onKey); r(); };
+    const onKey = e => { if (!e.repeat && e.key === 'Enter') go(); };
+    setTimeout(() => document.addEventListener('keydown', onKey), 300);
+    document.getElementById('ok').onclick = go;
+  });
+}
+function numberQuestion(html, max) {
+  return new Promise(r => {
+    app.innerHTML = `<div class="card">${html}<p><input id="num" type="number" min="0" max="${max}">
+      <button id="ok" disabled>Continue</button></p></div>`;
+    const inp = document.getElementById('num'), ok = document.getElementById('ok');
+    inp.oninput = () => { const v = Number(inp.value); ok.disabled = inp.value === '' || v < 0 || v > max; };
+    ok.onclick = () => r(Number(inp.value));
+  });
+}
+async function blank() { app.innerHTML = '<div class="card"></div>'; await sleep(400); }
+async function attention(where) {
+  await blank();
+  const res = await choice('<p><b>Attention check.</b> Please press <b>Deny</b> for this item.</p>', {cap_s: 30});
+  log({block: where, kind: 'attention', response: res.response, input_event: res.input_event, rt_ms: res.rt_ms});
+}
+
+async function runBlock(b) {
+  CURRENT_BLOCK = b.name;
+  const intro = {
+    learn: 'Learn the rule from these cases. After each answer you will see whether it was right.',
+    test: 'Decide each case on your own. You will not see whether you were right.',
+    probe: `Practice: apply the rule shown with each case.`,
+    assisted: 'An automated assistant suggests a decision for each case (highlighted). You make the final decision.',
+    filler: 'Word task: is the first word longer than the second? Approve = yes, Deny = no.'
+  }[b.type];
+  const extra = (b.type === 'test' && b.display === 'E') ?
+    '<p>In this part the cases are shown as the assistant features you saw earlier.</p>' : '';
+  await message(`<p>${intro}</p>${extra}`);
+  if (b.type === 'filler') {                       // fixed wall-clock duration, matched to exposure time
+    const tEnd = now() + (b.minutes || 10) * 60000; let k = 0;
+    while (now() < tEnd) {
+      const it = b.items[k % b.items.length]; k++;
+      await blank();
+      const res = await choice(`<p>Is <b>${it.w1}</b> longer than <b>${it.w2}</b>?</p>`, {cap_s: 20});
+      log({block: b.name, type: 'filler', item: it.id, response: res.response, input_event: res.input_event,
+           rt_ms: res.rt_ms, timeout: res.timeout});
+    }
+    log({block: b.name, kind: 'visibility', hidden_count: HIDDEN[b.name] || 0});
+    return 0;
+  }
+  if (b.name === 'd7_T2_unaided_Y1') {
+    const pred = await numberQuestion('<p>Of the next 40 cases, how many do you expect to decide correctly?</p>', 40);
+    log({block: b.name, kind: 'calibration', prediction: pred});
+  }
+  let correct = 0;
+  for (const it of b.items) {
+    await blank();
+    const enc = b.display === 'E';
+    let html = enc ? '<p class="muted">Assistant features</p>' + cueHTML(it.z, 'F', 'feat') : cueHTML(it.x, 'C', '');
+    if (b.type === 'probe') html = `<p><b>Rule:</b> ${b.rule_text}</p>` + html;
+    const opts = {cap_s: b.cap_s || 60};
+    if (enc && b.reveal) opts.raw = it.x;          // raw cues one click away wherever the plan allows it
+    if (b.type === 'assisted') { opts.suggest = it.label;
+      html = '<p>Assistant suggests: <b>' + (it.label ? 'Approve' : 'Deny') + '</b></p>' + html; }
+    const res = await choice(html, opts);
+    log({block: b.name, type: b.type, item: it.id, response: res.response, input_event: res.input_event,
+         rt_ms: res.rt_ms, timeout: res.timeout, raw_clicks: res.raw_clicks, raw_reveal_ms: res.raw_reveal_ms,
+         display: enc ? 'encoded' : 'raw', suggested: b.type === 'assisted' ? it.label : null});
+    if (b.type === 'learn') {
+      const ok = res.response !== null && res.response === it.label; if (ok) correct++;
+      const right = ` The right answer was <b>${it.label ? 'Approve' : 'Deny'}</b>.`;
+      await message((res.response === null ? 'No answer in time.' : (ok ? 'Correct.' : 'Not correct.')) + right);
+    }
+  }
+  log({block: b.name, kind: 'visibility', hidden_count: HIDDEN[b.name] || 0});
+  return correct;
+}
+
+async function runSession() {
+  let met = false;
+  LOG = []; HIDDEN = {};
+  for (const b of PLAN.blocks) {
+    if (b.stop_on_criterion && met) continue;
+    const score = await runBlock(b);
+    if (b.stop_on_criterion && score >= b.criterion) { met = true; log({block: b.name, kind: 'criterion', met: true, score}); }
+  }
+  CURRENT_BLOCK = null;
+  await attention(PLAN.session + '_end');
+  if (PLAN.blocks.some(b => b.stop_on_criterion)) log({kind: 'criterion_summary', met});
+  return {schema: 'encoding-study/log-2', runner: '1.2.0', session: PLAN.session, token: PLAN.token, records: LOG};
+}
+async function post(path, obj, tries = 4) {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(SVC + path, {method: 'POST', headers: {'Content-Type': 'application/json'},
+                                         body: JSON.stringify(obj)});
+      if (r.ok || r.status === 409) return {status: r.status, body: await r.json()};
+      if (r.status < 500) return {status: r.status, body: await r.json()};
+    } catch (e) { /* network error: retry */ }
+    await sleep(1000 * 2 ** i);
+  }
+  return {status: 0, body: {error: 'network'}};
+}
+function fail(data, text) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+  app.innerHTML = `<div class="card"><p>${text}</p><p>Please contact the study team. If asked, you can send
+    <a download="session_record.json" href="${url}">this record</a>.</p></div>`;
+}
+async function runAndLog() {
+  const data = await runSession();
+  const r = await post('/log', data);
+  if (r.status !== 200 && r.status !== 409) { fail(data, 'Your answers could not be saved.'); return false; }
+  return true;
+}
+
+async function server() {
+  const tok = P.get('t');
+  let r = await fetch(SVC + '/session/' + encodeURIComponent(tok));
+  let body = await r.json();
+  if (r.status === 409 && body.next === 'allocate') {
+    const a = await post('/allocate', {token: tok}); r = {status: a.status}; body = a.body;
+  } else if (r.status === 409 || r.status === 403 || r.status === 404) {
+    app.innerHTML = `<div class="card"><p>This link is not open now (${body.state || body.error}). ` +
+                    'Please contact the study team if you think this is wrong.</p></div>';
+    return;
+  }
+  PLAN = body;
+  if (PLAN.session === 'pre') {
+    await message('<p>Welcome. This session has several short parts.</p>', 'Start');
+    if (!await runAndLog()) return;
+    const a = await post('/allocate', {token: tok});   // the arm is chosen now, from the stored pretest
+    if (a.status !== 200) { app.innerHTML = '<div class="card"><p>Please contact the study team (allocation).</p></div>'; return; }
+    PLAN = a.body;
+  } else if (PLAN.session === 'd7') {
+    await message('<p>Welcome back. This is session 2.</p>', 'Start');
+  }
+  if (!await runAndLog()) return;
+  if (PLAN.session === 'd0') {
+    app.innerHTML = '<div class="card"><p>Thank you. Session 1 is complete. You will be invited to session 2 in 7 days.</p></div>';
+  } else {
+    app.innerHTML = `<div class="card"><p>Thank you. The study is complete.
+      <a href="${SVC}/debrief/${encodeURIComponent(PLAN.token)}">Read the explanation of the study</a>.</p></div>`;
+  }
+}
+
+if (SVC && P.get('t')) { document.getElementById('intro').textContent = 'Starting…'; server(); }
+else {
+  document.getElementById('intro').textContent = 'No study link parameters.';
+  document.getElementById('filemode').style.display = 'block';
+  document.getElementById('start').onclick = async () => {
+    const f = document.getElementById('planfile').files[0];
+    if (!f) { alert('Please choose a session file.'); return; }
+    PLAN = JSON.parse(await f.text());
+    const data = await runSession();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+    app.innerHTML = `<div class="card"><p>Session complete (test mode).</p>
+      <p><a download="session_${PLAN.session}.json" href="${url}">Download the session record</a></p></div>`;
+  };
+}
+</script>
+</body>
+</html>

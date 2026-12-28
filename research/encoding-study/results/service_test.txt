@@ -1,0 +1,32 @@
+PASS runner page served
+PASS /info serves the information sheet only, not the debriefing
+PASS study IDs are not credentials (old /plan/pre/P0001 path is gone)
+PASS unknown token refused
+PASS pre-allocation session served by token
+PASS no labels in pre-allocation test blocks
+PASS allocation refused before the pretest is stored
+PASS log without schema refused
+PASS malformed JSON answered with 400
+PASS log with an unknown token refused
+PASS pretest log stored
+PASS pretest log cannot be stored twice
+PASS 16 concurrent allocations give exactly one allocation (1 log lines)
+PASS every concurrent caller receives the same allocated session
+PASS pretest scored on the server from the key
+PASS resume: reopening the session-1 link returns the allocated session
+PASS a log for an arm not allocated is refused
+PASS day-0 log for the allocated arm stored
+PASS session 1 cannot be reopened once completed
+PASS re-allocation with a completed participant's token changes nothing
+PASS day-7 link refused on day 0
+PASS debriefing withheld before session 2
+PASS day-7 link served on day 7
+PASS day-7 link for the wrong arm refused
+PASS day-7 log refused more than 6 hours after opening
+PASS day-7 link can be reopened before its log is stored (recorded)
+PASS day-7 log stored
+PASS day-7 restarts recorded
+PASS debriefing released after session 2
+PASS day-7 link refused on day 10
+PASS oversized request refused (400, or connection closed before the body is read)
+PASS an exhausted list answers 503 instead of failing silently ([200, 503, 503])

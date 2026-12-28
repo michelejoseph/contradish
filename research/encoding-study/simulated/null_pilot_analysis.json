@@ -1,0 +1,110 @@
+{
+ "v1": {
+  "G1_feasibility": {
+   "A": 0.9425344827586207,
+   "E": 0.9388966666666666,
+   "gap_A_minus_E": 0.003637816091954127,
+   "gap_upper80": 0.02037036710811505,
+   "pass": true
+  },
+  "G2_difficulty": {
+   "A_mean": 0.7190000000000001,
+   "A_lower80": 0.6947263702582541,
+   "pass": true
+  },
+  "G3_prior_capability": {
+   "criterion_rate": 0.8111111111111111,
+   "b0_mean": 0.8983333333333334,
+   "pass": true
+  },
+  "G4_fidelity": {
+   "executed_without_input": 0,
+   "note": "a log-integrity check; the other half of G4, generate.py --check-ids N over every frozen participant ID, is run separately and must pass before the pilot",
+   "pass": true
+  },
+  "G5_retention": {
+   "by_arm": {
+    "A": 0.8620689655172413,
+    "E": 0.9,
+    "N": 0.8709677419354839
+   },
+   "overall": 0.8777777777777778,
+   "max_gap": 0.037931034482758696,
+   "pass": true
+  },
+  "G6_reliability": {
+   "split_half_sb": 0.8811091966134031,
+   "within_arm": true,
+   "pass": true
+  },
+  "G7_sample_size": {
+   "resid_sd": 0.13035103168605755,
+   "resid_sd_ucl80": 0.14330580095163795,
+   "n_per_arm_required": 120,
+   "n_per_arm_with_15pct_attrition": 142,
+   "tier": "within plan",
+   "pass": true
+  },
+  "descriptive_only_pilot_effect": {
+   "A_minus_E": -0.047281734715319185,
+   "se": 0.03611855561930447,
+   "note": "not used in any go/no-go criterion"
+  },
+  "decision": "GO",
+  "version": "v1"
+ },
+ "v0": {
+  "G1_feasibility": {
+   "A": 0.9425344827586207,
+   "E": 0.9388966666666666,
+   "gap_A_minus_E": 0.003637816091954127,
+   "gap_upper80": 0.02037036710811505,
+   "pass": true
+  },
+  "G2_difficulty": {
+   "A_mean": 0.7190000000000001,
+   "A_lower80": 0.6947263702582541,
+   "pass": true
+  },
+  "G3_prior_capability": {
+   "criterion_rate": 0.8111111111111111,
+   "b0_mean": 0.8983333333333334,
+   "pass": true
+  },
+  "G4_fidelity": {
+   "executed_without_input": 0,
+   "note": "a log-integrity check; the other half of G4, generate.py --check-ids N over every frozen participant ID, is run separately and must pass before the pilot",
+   "pass": true
+  },
+  "G5_retention": {
+   "by_arm": {
+    "A": 0.8620689655172413,
+    "E": 0.9,
+    "N": 0.8709677419354839
+   },
+   "overall": 0.8777777777777778,
+   "max_gap": 0.037931034482758696,
+   "pass": true
+  },
+  "G6_reliability": {
+   "split_half_sb": 0.8822554047404416,
+   "within_arm": false,
+   "pass": true
+  },
+  "G7_sample_size": {
+   "resid_sd": 0.13035103168605755,
+   "resid_sd_ucl80": 0.14330580095163795,
+   "n_per_arm_required": 120,
+   "n_per_arm_with_15pct_attrition": 142,
+   "tier": "within plan",
+   "pass": true
+  },
+  "descriptive_only_pilot_effect": {
+   "A_minus_E": -0.047281734715319185,
+   "se": 0.03611855561930447,
+   "note": "not used in any go/no-go criterion"
+  },
+  "decision": "GO",
+  "version": "v0"
+ }
+}
