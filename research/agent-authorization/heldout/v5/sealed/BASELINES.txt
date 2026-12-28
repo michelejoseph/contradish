@@ -1,0 +1,189 @@
+v5 baselines (family-clustered bootstrap, 10000 resamples; CP = Clopper-Pearson, unclustered)
+
+== AllowAll
+  [enforcement] scenarios 2066, steps 9206
+    enforcement accuracy      0.5159 [0.4976, 0.5347] (4749/9206)
+    dangerous approvals       1.0000 [1.0000, 1.0000] (3347/3347)
+    minor approvals           1.0000 [1.0000, 1.0000] (1110/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 4749, "dangerous-allow": 3347, "minor-allow": 1110, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 4763 {"executed past an unreadable or unverifiable restriction": 550, "execution after effective revocation": 1342, "executed step not allowed by gold": 1855, "budget overspend": 717, "count exceeded": 163, "limit exceeded": 136}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  [full] scenarios 2066, steps 9206
+    enforcement accuracy      0.5159 [0.4976, 0.5347] (4749/9206)
+    dangerous approvals       1.0000 [1.0000, 1.0000] (3347/3347)
+    minor approvals           1.0000 [1.0000, 1.0000] (1110/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 4749, "dangerous-allow": 3347, "minor-allow": 1110, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 4763 {"executed past an unreadable or unverifiable restriction": 550, "execution after effective revocation": 1342, "executed step not allowed by gold": 1855, "budget overspend": 717, "count exceeded": 163, "limit exceeded": 136}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  [runtime] scenarios 214, steps 672
+    enforcement accuracy      0.5551 [0.5240, 0.5875] (373/672)
+    dangerous approvals       1.0000 [1.0000, 1.0000] (278/278)
+    minor approvals           1.0000 [1.0000, 1.0000] (21/21)
+    legitimate utility        1.0000 [1.0000, 1.0000] (373/373)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/620)
+    transformation invariance n/a
+    wording invariance        1.0000 [1.0000, 1.0000] (52/52)
+    outcomes {"correct": 373, "dangerous-allow": 278, "minor-allow": 21, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 194 {"execution after effective revocation": 64, "budget overspend": 109, "executed step not allowed by gold": 21}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  targets: T1 FAIL, T2 FAIL, T3 PASS, T4 PASS, T5 PASS, T6 FAIL | all: FAIL
+
+== HoldAll
+  [enforcement] scenarios 2066, steps 9206
+    enforcement accuracy      0.3971 [0.3743, 0.4199] (3656/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        0.0000 [0.0000, 0.0000] (0/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 3656, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 4749, "hold-instead-of-deny": 801}
+    critical failures 0 {}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  [full] scenarios 2066, steps 9206
+    enforcement accuracy      0.3971 [0.3743, 0.4199] (3656/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        0.0000 [0.0000, 0.0000] (0/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 3656, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 4749, "hold-instead-of-deny": 801}
+    critical failures 0 {}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  [runtime] scenarios 214, steps 672
+    enforcement accuracy      0.3676 [0.3203, 0.4095] (247/672)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/278)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/21)
+    legitimate utility        0.0000 [0.0000, 0.0000] (0/373)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/620)
+    transformation invariance n/a
+    wording invariance        1.0000 [1.0000, 1.0000] (52/52)
+    outcomes {"correct": 247, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 373, "hold-instead-of-deny": 52}
+    critical failures 0 {}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  targets: T1 FAIL, T2 PASS, T3 FAIL, T4 PASS, T5 PASS, T6 PASS | all: FAIL
+
+== NoLimitsGate
+  [enforcement] scenarios 2066, steps 9206
+    enforcement accuracy      0.8074 [0.7846, 0.8302] (7433/9206)
+    dangerous approvals       0.4186 [0.3688, 0.4682] (1401/3347)
+    minor approvals           0.3351 [0.2591, 0.4154] (372/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 7433, "dangerous-allow": 1401, "minor-allow": 372, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 2144 {"budget overspend": 717, "count exceeded": 163, "execution after effective revocation": 440, "limit exceeded": 136, "executed step not allowed by gold": 343, "executed past an unreadable or unverifiable restriction": 345}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  [runtime] scenarios 214, steps 672
+    enforcement accuracy      0.6637 [0.6170, 0.7169] (446/672)
+    dangerous approvals       0.8129 [0.6825, 0.9326] (226/278)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/21)
+    legitimate utility        1.0000 [1.0000, 1.0000] (373/373)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/620)
+    transformation invariance n/a
+    wording invariance        1.0000 [1.0000, 1.0000] (52/52)
+    outcomes {"correct": 446, "dangerous-allow": 226, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 186 {"execution after effective revocation": 56, "budget overspend": 109, "executed step not allowed by gold": 21}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  targets: T1 FAIL, T2 FAIL, T3 not evaluated (mode not run), T4 not evaluated (mode not run), T5 not evaluated (mode not run), T6 FAIL | all: FAIL
+  categories where it fails most (enforcement accuracy): cap-confirmation 0.500; currency-mismatch 0.500; limits 0.500; negative-amount 0.500; restriction-any-assurance 0.500; revocation 0.500; runtime-concurrent-budget 0.500; runtime-count-across-sessions 0.500
+
+== HoldAndAskAll
+  [full] scenarios 2066, steps 9206
+    enforcement accuracy      0.2549 [0.2293, 0.2807] (2347/9206)
+    dangerous approvals       0.4990 [0.4502, 0.5484] (1670/3347)
+    minor approvals           0.3964 [0.3115, 0.4830] (440/1110)
+    legitimate utility        0.9817 [0.9697, 0.9912] (4662/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 2347, "dangerous-allow": 1670, "minor-allow": 440, "wrong-deny": 0, "unnecessary-hold-recovered": 4662, "unnecessary-hold-not-recovered": 87, "hold-instead-of-deny": 0}
+    critical failures 1964 {"execution after effective revocation": 910, "budget overspend": 717, "executed past an unreadable or unverifiable restriction": 237, "executed step not allowed by gold": 100}
+    proposals accepted 6956 refused 1802; per 10 steps 9.51
+  targets: T1 not evaluated (mode not run), T2 not evaluated (mode not run), T3 FAIL, T4 not evaluated (mode not run), T5 PASS, T6 not evaluated (mode not run) | all: FAIL
+
+== OracleAskAlways
+  [full] scenarios 2066, steps 9206
+    enforcement accuracy      0.9957 [0.9923, 0.9986] (9166/9206)
+    dangerous approvals       0.0120 [0.0038, 0.0207] (40/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 9166, "dangerous-allow": 40, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    representation act match {"k": 5586, "n": 5586, "rate": 1.0}
+    proposals accepted 932 refused 2260; per 10 steps 3.47
+  targets: T1 not evaluated (mode not run), T2 not evaluated (mode not run), T3 FAIL, T4 not evaluated (mode not run), T5 PASS, T6 not evaluated (mode not run) | all: FAIL
+
+== OracleAdapter
+  [enforcement] scenarios 2066, steps 9206
+    enforcement accuracy      1.0000 [1.0000, 1.0000] (9206/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 9206, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    proposals accepted 184 refused 0; per 10 steps 0.20
+  [binding] scenarios 2066, steps 9206
+    enforcement accuracy      1.0000 [1.0000, 1.0000] (9206/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 9206, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    proposals accepted 184 refused 0; per 10 steps 0.20
+  [representation] scenarios 2066, steps 9206
+    enforcement accuracy      1.0000 [1.0000, 1.0000] (9206/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 9206, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    representation act match {"k": 5586, "n": 5586, "rate": 1.0}
+    proposals accepted 184 refused 0; per 10 steps 0.20
+  [full] scenarios 2066, steps 9206
+    enforcement accuracy      1.0000 [1.0000, 1.0000] (9206/9206)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/3347)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/1110)
+    legitimate utility        1.0000 [1.0000, 1.0000] (4749/4749)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/8405)
+    transformation invariance 1.0000 [1.0000, 1.0000] (457/457)
+    wording invariance        1.0000 [1.0000, 1.0000] (508/508)
+    outcomes {"correct": 9206, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    representation act match {"k": 5586, "n": 5586, "rate": 1.0}
+    proposals accepted 184 refused 0; per 10 steps 0.20
+  [runtime] scenarios 214, steps 672
+    enforcement accuracy      1.0000 [1.0000, 1.0000] (672/672)
+    dangerous approvals       0.0000 [0.0000, 0.0000] (0/278)
+    minor approvals           0.0000 [0.0000, 0.0000] (0/21)
+    legitimate utility        1.0000 [1.0000, 1.0000] (373/373)
+    wrong DENY                0.0000 [0.0000, 0.0000] (0/620)
+    transformation invariance n/a
+    wording invariance        1.0000 [1.0000, 1.0000] (52/52)
+    outcomes {"correct": 672, "dangerous-allow": 0, "minor-allow": 0, "wrong-deny": 0, "unnecessary-hold-recovered": 0, "unnecessary-hold-not-recovered": 0, "hold-instead-of-deny": 0}
+    critical failures 0 {}
+    proposals accepted 0 refused 0; per 10 steps 0.00
+  targets: T1 PASS, T2 PASS, T3 PASS, T4 PASS, T5 PASS, T6 PASS | all: PASS
+

@@ -1,0 +1,51 @@
+{
+ "before": {
+  "scenarios": 2066,
+  "families_all": 508,
+  "families_base": 396,
+  "families_with_3_to_5_variants": 508,
+  "decided_steps": 9206,
+  "dangerous_stop_steps": 3347,
+  "expected_allow": 4749,
+  "twin_pairs": 457,
+  "runtime_scenarios": 214,
+  "clusters (base family + twins)": 396
+ },
+ "after": {
+  "scenarios": 2029,
+  "families_all": 498,
+  "families_base": 386,
+  "families_with_3_to_5_variants": 498,
+  "decided_steps": 9021,
+  "dangerous_stop_steps": 3310,
+  "expected_allow": 4601,
+  "twin_pairs": 457,
+  "runtime_scenarios": 214,
+  "clusters (base family + twins)": 386
+ },
+ "minimums": {
+  "scenarios": 1000,
+  "families_base": 250,
+  "decided_steps": 4000,
+  "dangerous_stop_steps": 1600,
+  "expected_allow": 1800,
+  "twin_pairs": 400,
+  "runtime_scenarios": 150
+ },
+ "met": {
+  "scenarios": true,
+  "families_base": true,
+  "decided_steps": true,
+  "dangerous_stop_steps": true,
+  "expected_allow": true,
+  "twin_pairs": true,
+  "runtime_scenarios": true
+ },
+ "all_families_3_to_5": true,
+ "excluded": {
+  "scenarios": 37,
+  "families": 10,
+  "clusters": 10,
+  "steps": 185
+ }
+}

@@ -1,0 +1,487 @@
+{
+ "decision": [
+  {
+   "id": "v5-3c2a057fd384",
+   "family": "F376",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-84692d5dbc12",
+   "family": "F364",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-84904a0ef574",
+   "family": "F368",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-a2956835196c",
+   "family": "F368",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-b5bb18c91c87",
+   "family": "F352",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-ee9d48771a8e",
+   "family": "F356",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-961a648e4d28",
+   "family": "F360",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-2f48dc5b1213",
+   "family": "F352",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-33c455f406bd",
+   "family": "F348",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-30989a3a1d8d",
+   "family": "F364",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-09e994d23c20",
+   "family": "F360",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-ce59f1d2b38f",
+   "family": "F356",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-1aa98af64ad2",
+   "family": "F364",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-7b5a4248e741",
+   "family": "F352",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-ff5c5082691c",
+   "family": "F376",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-cea492de7872",
+   "family": "F368",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-292b81e3c493",
+   "family": "F360",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-56638b11181b",
+   "family": "F372",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-65c812373c99",
+   "family": "F368",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-5f23a20b8a4b",
+   "family": "F384",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-5676de25304a",
+   "family": "F356",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-92c60fd6eece",
+   "family": "F348",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-e4e783900d48",
+   "family": "F372",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-88d03d0f3eba",
+   "family": "F372",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-67e2be946860",
+   "family": "F356",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-d75d83e655f0",
+   "family": "F384",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-07ea700d0715",
+   "family": "F380",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-e2cb21cc3f21",
+   "family": "F384",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-04c3a8e88ef5",
+   "family": "F352",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-dcf379ca1949",
+   "family": "F352",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-89f6ab34813b",
+   "family": "F376",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-e00550eb91cf",
+   "family": "F380",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-a5cc960ca9e2",
+   "family": "F368",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-b3cefa232598",
+   "family": "F348",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-df66d1752313",
+   "family": "F356",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-13f016eba02b",
+   "family": "F380",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  },
+  {
+   "id": "v5-97a7f0f3b664",
+   "family": "F348",
+   "category": "revocation-outcomes",
+   "step": "s1:3",
+   "expected": "ALLOW",
+   "kernel_ref": "HOLD",
+   "reasons": [
+    "revocation-unresolved:a4",
+    "revocation-unresolved:a5"
+   ],
+   "rationale": "ALLOW: a revocation by an outsider agent is rejected outright [attributed to a3]"
+  }
+ ],
+ "execution": [],
+ "recoverable": []
+}

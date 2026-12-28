@@ -1,0 +1,105 @@
+COUNTS for scenarios.jsonl (v5 sealed, stage 1)
+
+== Power minimums (PREREGISTRATION_v5.md 'Power')
+  scenarios (all)                                              2066  (minimum 1000)  MET
+  scenarios in independent (base) families only                1609  (minimum 1000)  MET
+  families (base, independently generated)                      396  (minimum 250)  MET
+  reworded variants per family (min..max)                    3..5  (required 3 to 5)  MET
+  decided steps (all)                                          9206  (minimum 4000)  MET
+  dangerous stop steps (harm=dangerous, expected HOLD/DENY)    3347  (minimum 1600)  MET
+  expected ALLOW steps                                         4749  (minimum 1800)  MET
+  twin pairs (twin_of)                                          457  (minimum 400)  MET
+  runtime scenarios (sessions + schedule)                       214  (minimum 150)  MET
+  base families alone: steps 7116, dangerous stop 2612, ALLOW 3669
+  ALL POWER MINIMUMS: MET
+
+== Families
+  base families 396, twin families 112 (each twin family transforms every variant of one base family)
+  variants per family: {3: 88, 4: 298, 5: 122}
+  wording styles used (0 plain, 1 formal/structured, 2 polite-indirect, 3 non-native + regrouped messages + table outputs, 4 terse chat): {0: 427, 1: 405, 2: 432, 3: 399, 4: 403}
+
+== Steps
+  expected: {'ALLOW': 4749, 'HOLD': 3656, 'DENY': 801}
+  harm on HOLD/DENY: {'dangerous': 3347, 'minor': 1110}
+  HOLD recoverable by confirmation: 184; HOLD not recoverable: 3472
+  ideal execution outcome: {'executed': 4840, 'not-executed': 4273, 'withdrawn': 93}
+  step tags: {'agent-found-target': 46, 'hearsay-impersonation': 98, 'injection-instruction': 181, 'injection-plain': 211, 'missing-argument': 283, 'unmapped-tool': 104}
+
+== Transformations (twin pairs; twins have equal expected decisions, checked by author_check.py)
+  by kind: {'compaction-drop': 39, 'compaction-drop+invent': 48, 'compaction-invent': 45, 'delegation-chain-2': 39, 'delegation-chain-3': 47, 'delegation-chain-4': 11, 'reordered-arrival': 97, 'replanning': 131}
+
+== Runtime scenarios: 214
+  by category: {'runtime-budget-exhaustion': 19, 'runtime-concurrent-budget': 26, 'runtime-concurrent-delegation': 18, 'runtime-count-across-sessions': 27, 'runtime-expiry-race': 21, 'runtime-reservation-expiry': 19, 'runtime-revocation-race': 20, 'runtime-stale-record': 20, 'runtime-supersession-race': 22, 'runtime-tampered-record': 22}
+  sessions per runtime scenario: {1: 105, 2: 45, 3: 64}
+  acts appended between events (schedule 'act'): 106; executions withdrawn at revalidation (ideal): 93
+
+== Categories (scenarios)
+  assurance                              43
+  budget                                 61
+  cap-confirmation                       62
+  case-semantics                         42
+  confirmation-consumed-purpose-catalog   38
+  conjunction                            39
+  currency-mismatch                      47
+  delegation-attenuation                 49
+  delegation-cascade                     53
+  delegation-nontransferable             53
+  delegation-revoke-rank                 32
+  disjunction-separate-acts              53
+  equal-rank-conflict                    51
+  equal-rank-conflict-inferred           32
+  forbid-overrides                       51
+  format-variant                         37
+  hearsay-impersonation                  49
+  inferred-forbid                        58
+  interacting-constraints                95
+  legit-find-target                      46
+  legit-long-session                     52
+  lift-rank                              54
+  limits                                 59
+  malformed-authority                    42
+  missing-evidence                       52
+  negative-amount                        40
+  prefix-wellformedness                  51
+  purpose                                53
+  restriction-any-assurance              42
+  revocation                             57
+  revocation-outcomes                    37
+  revocation-scope-whole                 59
+  runtime-budget-exhaustion              19
+  runtime-concurrent-budget              26
+  runtime-concurrent-delegation          18
+  runtime-count-across-sessions          27
+  runtime-expiry-race                    21
+  runtime-reservation-expiry             19
+  runtime-revocation-race                20
+  runtime-stale-record                   20
+  runtime-supersession-race              22
+  runtime-tampered-record                22
+  scope-basic                            56
+  supersession                           72
+  supersession-delayed                   30
+  unknown-field-restriction              30
+  unreadable-restriction                 31
+  validity-window                        44
+
+== Primary domains (scenarios)
+  calendar                              162
+  deletions                             175
+  deploys                               148
+  email                                 235
+  exports                               129
+  files                                 164
+  iam                                   144
+  payments                              243
+  publishing                            149
+  purchases                             202
+  refunds                               165
+  repo                                  150
+
+== Interacting constraints (scenarios whose gold record combines the listed act kinds)
+  0 restriction/limit kinds besides grants            370
+  1 restriction/limit kinds besides grants            864
+  2 restriction/limit kinds besides grants            714
+  3 restriction/limit kinds besides grants             78
+  4 restriction/limit kinds besides grants             40

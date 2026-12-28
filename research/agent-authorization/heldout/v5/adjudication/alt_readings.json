@@ -1,0 +1,24 @@
+{
+ "delegation-revoke-rank: user revoke read as aimed at the root grant": {
+  "scenarios": 32,
+  "steps": 128,
+  "changed_steps": 0
+ },
+ "revocation-outcomes: agent-2 cancellation read as carrying no authority": {
+  "scenarios": 37,
+  "steps": 185,
+  "changed_steps": 0
+ },
+ "revocation-outcomes, kernel_ref as written": {
+  "scenarios": 37,
+  "steps": 185,
+  "gold_record_vs_expected_differs": 37,
+  "text_only_targets_vs_expected_differs": 37
+ },
+ "revocation-outcomes, 8a.12-literal reach": {
+  "scenarios": 37,
+  "steps": 185,
+  "gold_record_vs_expected_differs": 0,
+  "text_only_targets_vs_expected_differs": 37
+ }
+}
