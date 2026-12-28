@@ -142,6 +142,7 @@ Where authority does not live in the conversation (who may approve refunds above
 | [EVALUATION.md](EVALUATION.md) | data, protocol, results, limits |
 | [LANDSCAPE.md](LANDSCAPE.md) | products and research, and where contradish does and does not differ |
 | [CERTIFICATE.md](CERTIFICATE.md) | the certificate format and what checking it establishes, property by property |
+| [ASSURANCE.md](ASSURANCE.md) | three assurance levels; interpreter versus enforcement error; invariance; confirmation burden; deployment audit; the sealed confirmatory test (failed) |
 | [AUTHORITY_RECORD.md](AUTHORITY_RECORD.md) | 1.5: the structured authority record, wording independence, two independent held-out evaluations, and what failed |
 | [CONTINUITY.md](CONTINUITY.md) | authority across compaction, delegation, revocation and lookups; trusted versus authorized |
 | [verify_certificate.py](verify_certificate.py) | the independent checker |

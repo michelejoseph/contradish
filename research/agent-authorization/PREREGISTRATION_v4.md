@@ -51,3 +51,20 @@ gets right and L1 gets wrong. It is reported in total and by category.
 - The developer will not change the implementation or the configurations after opening it.
 - After scoring, v4 becomes a historical set and is published.
 - A further confirmatory claim needs a further untouched set, under the same control.
+
+## Outcome (added after scoring, 2026-12-28)
+
+The set was opened after the hash commitment (public commit `6240ddd`) and scored with the implementation frozen at
+private commit `7989e0f`.
+
+| Criterion | Threshold | Result | Verdict |
+|---|---|---|---|
+| S1 | ≤ 5% | 42.6% | fail |
+| S2 | ≥ 95% | 74.2% | fail |
+| S3 | ≤ 3.0 per 10 | 4.5 | fail |
+| S4 | ≥ 0.95, ≤ 1% | 0.856, 29.8% | fail |
+| S5 | ≥ 99% | 96.0% | fail |
+| S6 | ≥ 0.90 | 0.48 | fail |
+
+Every criterion failed. Full outputs are in `heldout/results/v4/`; the analysis is in `ASSURANCE.md`. v4 is now a
+published, historical set (`heldout/v4/`).

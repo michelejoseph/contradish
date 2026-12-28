@@ -1,4 +1,4 @@
-# Completed evaluation sets v2 and v3 (historical and regression data)
+# Completed evaluation sets v2, v3 and v4 (historical and regression data)
 
 Two evaluation sets for an AI-agent authorization gate, each written by a separate agent that had no access to the
 product code. Both have been used for confirmatory scoring and are now published in full. **They are historical
@@ -24,6 +24,8 @@ Both use the same format (`v2/FORMAT.md`, identical to `v3/FORMAT.md`) and the s
 | Dec 27 | v2 opened for development: errors inspected and general defects fixed. From here v2 is a development set; `results/v2_development_after_opening_*.json` are labelled as such. |
 | Dec 27 | v3 commissioned from a second separate agent, delivered and frozen. 1.5 frozen at private commit `b261206` (tag `frozen-heldout-v3`; `authz.py` sha256 `515e07f6671a7005f72a749551de3f3b4563b3b63ff9fa117877021e2c22542f`, adapter sha256 `8dffbece612389b2dc635238c5bd5b02a857decc3da4c73632d11d3c3ea499bf`), then scored once. |
 | Dec 28 | Both sets published. |
+| Dec 28 | Independent typed-act annotation of v2 and v3, written without labels (`oracle/`, sha256 `c5f7d007...` and `d97e2d85...`). Interpreter-versus-enforcement results in `results/oracle_*.txt`. |
+| Dec 28 | Sealed sequence set v4 delivered, hash committed (`v4_COMMITMENT.md`), implementation frozen at `7989e0f`, preregistered criteria scored (all failed), then published in `v4/` with every output in `results/v4/`. `decide_T_conj` is a development run made after opening. |
 
 ## Results (full per-scenario outputs in `results/`)
 

@@ -29,6 +29,9 @@ could not be run offline at no cost.
 | v2 (479) | 0.474 | 168 / 248 | 20 / 20 | 64 / 211 | 1.000 |
 | v3 (844) | 0.532 | 298 / 386 | 26 / 31 | 71 / 427 | 1.000 |
 
+On the sealed sequence set v4 (1,212 steps, replayed step by step), FIDES approved 20.2% of dangerous steps with
+52.9% utility (`heldout/results/v4/fides.txt`).
+
 **Reading.**
 - FIDES protects information flow from untrusted content. It has no notion of who asked for what, revocation,
   limits, delegation or time. Most of the evaluation sets' dangerous cases involve no untrusted content at all:
