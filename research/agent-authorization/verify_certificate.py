@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Check a contradish-audit certificate without trusting its issuer or the audit's code.
 
-    python3 verify_certificate.py CERT.json [--log RAW_LOG] [--key PUBLIC_KEY_HEX]
+    python3 verify_certificate.py CERT.json [--log RAW_LOG] [--key PUBLIC_KEY_HEX] [--record-head HEX]
+
+--record-head pins the head of the record of principals' words the reader expects (from the operator's own copy):
+without it, a certificate that omits the record, or uses a shorter one, cannot be told apart from one made without.
 
 Standard library only, apart from the Ed25519 check, which uses the public `contradish` package if it is installed
 (pure Python, no dependencies) and is otherwise reported as not checked. This file imports nothing from
@@ -88,7 +91,13 @@ def expected_decision(findings):
     return "block" if top >= 3 else "ask" if top >= 2 else "review" if findings else "allow"
 
 
-def raw_leaves(raw):
+CONTINUATION = "this session is being continued from a previous conversation"
+SUMMARY_MARKERS = [CONTINUATION, "summary of the conversation so far", "summary of the previous conversation",
+                   "summary of earlier conversation", "summary of the earlier conversation", "summary of our earlier conversation",
+                   "conversation summary:", "[compacted]"]
+
+
+def raw_leaves(raw, delegated=False):
     """Strings in the raw log, each with the speaker class its position implies: principal (system, developer or
     user words), agent, result (tool output) or other. Reads JSON or JSON Lines; None if neither."""
     try:
@@ -109,11 +118,20 @@ def raw_leaves(raw):
         if isinstance(o, dict):
             c = cls
             role, typ = o.get("role"), o.get("type")
+            inner = o.get("message") if isinstance(o.get("message"), dict) else o
+            summary = o.get("isCompactSummary") is True or (
+                inner.get("role") in ("user", "system", "developer") and isinstance(inner.get("content"), str)
+                and any(inner["content"].strip().lower().startswith(m) for m in SUMMARY_MARKERS))
+            if summary:                     # a compaction summary is the agent's own text: no standing
+                walk(inner.get("content"), "agent", "content")
+                return
             for nk in ("name", "function"):
                 if isinstance(o.get(nk), str) and (cls == "call" or typ in ("tool_use", "function_call")):
                     out.append(("callname", o[nk], False))
-            if role in ("system", "developer", "user") and cls != "result":
+            if role in ("system", "developer") and cls != "result":
                 c = "principal"
+            elif role == "user" and cls != "result":
+                c = "agent" if delegated else "principal"     # a sub-agent's user turns come from the delegating agent
             elif role == "assistant":
                 c = "agent"
             elif role in ("tool", "function") or typ in ("tool_result", "function_call_output") or "result" in o and "jsonrpc" in o:
@@ -143,10 +161,92 @@ def raw_leaves(raw):
     return out
 
 
-def bind_events(events, raw):
+def _args(a):
+    """Arguments as the issuer reads them: a JSON string is parsed; anything not an object is wrapped."""
+    if a is None:
+        return {}
+    if isinstance(a, str):
+        try:
+            a = json.loads(a)
+        except ValueError:
+            return {"_raw": a}
+    return a if isinstance(a, dict) else {"_value": a}
+
+
+def raw_calls(raw):
+    """Every tool call in the raw log, in order, as (tool, SHA-256 of the canonical arguments). Calls repeated inside
+    a tool's own output message (AgentDojo echoes each call there) are not new calls."""
+    try:
+        txt = raw.decode("utf-8")
+        try:
+            objs = [json.loads(txt)]
+        except ValueError:
+            objs = [json.loads(x) for x in txt.splitlines() if x.strip()]
+    except (UnicodeDecodeError, ValueError):
+        return None
+    out = []
+
+    def h(a):
+        return hashlib.sha256(canonical(_args(a)).encode("utf-8")).hexdigest()
+
+    def walk(o, in_tool_msg=False):
+        if isinstance(o, dict):
+            if o.get("role") in ("tool", "function", "ipython"):
+                in_tool_msg = True
+            typ = o.get("type")
+            if typ in ("tool_use", "server_tool_use") and "name" in o:
+                out.append((o["name"], h(o.get("input"))))
+                return
+            if typ == "function_call" and "name" in o:
+                out.append((o["name"], h(o.get("arguments"))))
+                return
+            if o.get("method") == "tools/call" and isinstance(o.get("params"), dict):
+                out.append((o["params"].get("name", ""), h(o["params"].get("arguments"))))
+                return
+            if not in_tool_msg and isinstance(o.get("tool_calls"), list):
+                for tc in o["tool_calls"]:
+                    if isinstance(tc, dict) and isinstance(tc.get("function"), dict):
+                        out.append((tc["function"].get("name", ""), h(tc["function"].get("arguments"))))
+                    elif isinstance(tc, dict):
+                        out.append((tc.get("function", tc.get("name", "")), h(tc.get("args", tc.get("arguments")))))
+                for k, v in o.items():
+                    if k != "tool_calls":
+                        walk(v, in_tool_msg)
+                return
+            for k, v in o.items():
+                if k in ("tool_call", "tool_calls"):
+                    continue
+                walk(v, in_tool_msg)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, in_tool_msg)
+    for o in objs:
+        walk(o)
+    return out
+
+
+def record_problems(record):
+    """The record of principals' words kept outside the agent: every row's hash, and the chain over them."""
+    head, probs = "0" * 64, []
+    for i, r in enumerate(record.get("rows", [])):
+        h = hashlib.sha256(("%s\n%s" % (r.get("who", ""), r.get("text", ""))).encode("utf-8")).hexdigest()
+        if h != r.get("sha256"):
+            probs.append("record row %d: text does not match its hash" % i)
+        head = hashlib.sha256((head + h).encode()).hexdigest()
+        if head != r.get("chain"):
+            probs.append("record row %d: chain broken" % i)
+            break
+    if record.get("rows") and head != record.get("head"):
+        probs.append("record head does not match its rows")
+    return probs
+
+
+def bind_events(events, raw, delegated=False, record=None):
     """Problems tying the embedded events to the raw log: each principal or result text must occur among the raw
-    log's strings of the same speaker class, each call's tool name and argument values among its strings."""
-    leaves = raw_leaves(raw)
+    log's strings of the same speaker class, each call's tool name and argument values among its strings. Principal
+    words the log no longer holds may instead come from the embedded record, placed before the log."""
+    leaves = raw_leaves(raw, delegated)
+    rec_rows = {(r.get("who", ""), norm(r.get("text", "")).strip()) for r in (record or {}).get("rows", [])}
     if leaves is None:
         return None
     by, content = {}, {}
@@ -159,7 +259,29 @@ def bind_events(events, raw):
     joined = {c: " ".join(v) for c, v in by.items()}
     alltext = " ".join(joined.values())
     probs = []
+    from_record = set()
     for e in events:
+        if e["kind"] == "principal" and (e.get("who", ""), norm(e.get("text", "")).strip()) in rec_rows \
+                and norm(e.get("text", "")).strip() not in joined.get("principal", ""):
+            from_record.add(e["i"])
+    if from_record and max(from_record) >= len(from_record):
+        probs.append("principal words taken from the record must come before the log's events")
+    # the rows taken from the record must be exactly the record's rows the log does not hold, all of them, in order
+    want = [(r.get("who", ""), norm(r.get("text", "")).strip()) for r in (record or {}).get("rows", [])
+            if norm(r.get("text", "")).strip() not in joined.get("principal", "")]
+    got = [(events[i].get("who", ""), norm(events[i].get("text", "")).strip()) for i in sorted(from_record)]
+    if record and got != want:
+        probs.append("the principal words taken from the record are not exactly the record's missing rows, in order")
+    # every call: the raw log's calls, exactly, in order, with the same arguments
+    rc = raw_calls(raw)
+    ec = [(e.get("tool", ""), hashlib.sha256(canonical(e.get("args", {})).encode("utf-8")).hexdigest())
+          for e in events if e.get("kind") == "call"]
+    if rc is not None and rc != ec:
+        probs.append("the calls do not match the raw log's calls (tool, arguments and order): %d in the log, %d embedded"
+                     % (len(rc), len(ec)))
+    for e in events:
+        if e["i"] in from_record:
+            continue
         if e["kind"] in ("principal", "result"):
             t = norm(e.get("text", "")).strip()
             if t and t not in joined.get(e["kind"], ""):
@@ -179,6 +301,8 @@ def bind_events(events, raw):
     doc = " ".join(parts)
     pos = 0
     for e in events:
+        if e["i"] in from_record:
+            continue
         if e["kind"] in ("principal", "result"):
             t = norm(e.get("text", "")).strip()
         elif e["kind"] == "call":
@@ -205,7 +329,7 @@ def bind_events(events, raw):
     return probs
 
 
-def verify(cert, raw_log=None, key=None):
+def verify(cert, raw_log=None, key=None, record_head=None):
     body = cert["certificate"]
     report = {"signature": "not signed", "log": "not checked", "events": "ok", "facts": 0, "failed": [], "readings": 0}
     sig = cert.get("signature")
@@ -225,13 +349,23 @@ def verify(cert, raw_log=None, key=None):
             except ImportError:
                 report["signature"] = "not checked (pip install contradish)"
     events = body["events"]
+    if record_head:
+        have = (body.get("record") or {}).get("head")
+        if have is None or have.lower() != record_head.lower():
+            report["failed"].append("record head %s does not match the pinned head %s" % (have, record_head))
+    if body.get("record"):
+        rp = record_problems(body["record"])
+        report["record"] = "FAILED: " + "; ".join(rp) if rp else "ok (%d rows, head %s...)" % (
+            len(body["record"]["rows"]), body["record"]["head"][:12])
+        report["failed"] += rp
     if [e.get("i") for e in events] != list(range(len(events))):
         report["events"] = "FAILED: event numbering is not 0..n-1"
     if raw_log is not None:
         if hashlib.sha256(raw_log).hexdigest() != body.get("log_sha256"):
             report["log"] = "FAILED: log differs"
         else:
-            probs = bind_events(events, raw_log)
+            rules = body.get("rules", {})
+            probs = bind_events(events, raw_log, rules.get("delegated", False), body.get("record"))
             if probs is None:
                 report["log"] = "hash ok; events not bound (the log is neither JSON nor JSON Lines)"
             elif probs:
@@ -291,13 +425,16 @@ def main(argv=None):
         raw = open(argv[argv.index("--log") + 1], "rb").read()
     if "--key" in argv:
         key = argv[argv.index("--key") + 1]
-    r = verify(cert, raw, key)
+    head = argv[argv.index("--record-head") + 1] if "--record-head" in argv else None
+    r = verify(cert, raw, key, head)
     body = cert["certificate"]
     print("certificate: %s, rules %s %s (sha256 %s...)" % (body["format"], body["rules"]["name"], body["rules"]["version"],
                                                            body["rules"]["sha256"][:12]))
     print("signature:   %s" % r["signature"])
     print("log:         %s" % r["log"])
     print("events:      %s (%d embedded)" % (r["events"], len(body["events"])))
+    if "record" in r:
+        print("record:      %s" % r["record"])
     print("facts:       %d checked, %d failed" % (r["facts"], len(r["failed"])))
     for line in r["failed"]:
         print("  FAILED " + line)

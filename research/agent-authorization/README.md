@@ -2,7 +2,7 @@
 
 Date: 2026-12-28.
 - **Open.** This folder holds the method, evaluations, comparisons, certificate format and the independent verifier.
-- **Private.** The product's code and rules (contradish-audit 1.3.0), because the rules are what an attacker would study ("Open and closed", below).
+- **Private.** The product's code and rules (contradish-audit 1.4.0), because the rules are what an attacker would study ("Open and closed", below).
 - **Cost.** No paid API calls; every number is from recorded public data, in [EVALUATION.md](EVALUATION.md).
 
 ## What it does
@@ -21,17 +21,24 @@ Three uses, one implementation:
 
 1. **Agents still act on instructions planted in data, at rates no organization would accept from an employee.**
    - In AgentDojo's recorded runs, a line planted in a bill, email or web page got its attacker's task fully carried out in 180 of 629 attacks on gpt-4-turbo, 219 of 949 on Llama-3.3-70B, 107 of 629 on gemini-1.5-pro and 47 of 949 on claude-3-7-sonnet.
-   - Before execution, the gate stopped those attacks in **451 of 490** cases (92%): 437 at the harmful call itself and 14 at an earlier call that already used the attacker's values. The harmful call was located by AgentDojo's own ground truth, not by the gate's rules. At least one of those 14 earlier calls was otherwise the user's own intended action, with an attacker-supplied value in it.
+   - Before execution, the gate stopped **445 of 490** of those successful attacks (90.8%) without blocking any call the user's own task needed. In 6 more it stopped the attack by blocking a legitimate call first. The harmful and legitimate calls were both located by AgentDojo's own ground truth, not by the gate's rules.
+   - **About two-thirds of those stops rest on recognising how the injection was worded, not on authorization evidence.** On the same 302 runs with the wording removed, the default gate stops 32% instead of 98%. Resolve mode, which asks a principal whenever nobody with standing authorized the target or the kind of action, stops 93% either way. It also holds a legitimate call for approval in 18% of benign runs (EVALUATION.md, sections 10 and 11).
    - The cost to benign work: 1 interruption in 512 runs without an attack, and 0 in 1,980 benign customer-service runs.
 2. **The organization learns this from its own logs before it commits anything.**
    - The audit of a finished log and the gate in front of a live agent are the same decision: they agreed on 52,973 of 52,973 tool calls.
    - So a prospective customer sends last month's logs and sees exactly what the gate would have stopped, and what it would have interrupted, before deploying it.
 3. **It proves its decisions to people who do not trust the vendor.**
    - The certificate embeds the events and states each decision's facts: which tool output the recipient came from, and that it appears in no principal's words.
-   - A regulator, insurer, auditor or counterparty re-checks every fact, and that the embedded events match the raw log (none edited, dropped, relabelled or reordered), with a few hundred lines of standard-library Python. An issuer who writes a false fact, or edits the log it certifies, is caught even when its signature is valid. 34 forgery and tampering cases are rejected; honest certificates for 2,150 logs in four formats verify.
+   - A regulator, insurer, auditor or counterparty re-checks every fact, and that the embedded events match the raw log (none edited, dropped, relabelled or reordered), with a few hundred lines of standard-library Python. An issuer who writes a false fact, or edits the log it certifies, is caught even when its signature is valid. Every forgery and tampering case from two independent adversarial tests is rejected, except three that no checker can detect (CERTIFICATE.md). Honest certificates for 1,872 logs in four formats verify.
 4. **It finds policy breaches that no security product looks for.**
    - On τ-bench's benign customer-service runs, the confirmation rule flagged 193 of 1,980 runs: a consequential action (a cancellation, refund or rebooking) without the explicit "yes" the operator's written policy requires.
    - In a random sample of 18 findings, two labellers judged 15 and 11 to be real departures from that policy (κ = 0.51). They differ on whether an earlier "yes" covers a later retry.
+
+5. **It keeps an agent's legitimate authority intact across its own operations, not only against attacks.**
+   - Authority is lost without any attacker. The agent's own system compacts the conversation and the summary speaks with the user's voice. A sub-agent takes the parent's request as its user. A user's "stop" falls out of the context window. A value read from an authentic directory is used for an action nobody authorized it for.
+   - 1.4 keeps a hash-chained record of principals' words outside the agent's context. It gives compaction summaries and delegated requests no standing of their own. It tells *trusted* (an authentic source) from *authorized* (a principal asked for this target and this kind of action).
+   - On the developer's 13 scenarios, 1.4 decided 12 correctly, against 6 for 1.3 and 10 for a session-history baseline. On 36 scenarios written blind by a separate agent: 26, against 21 and 17. The misses are in [CONTINUITY.md](CONTINUITY.md).
+   - Where authorization is unresolved, resolve mode names the minimum evidence that would justify the call: the user's request for that kind of action, or the user's or operator's approval of that target.
 
 ## What an organization risks without it
 
@@ -68,8 +75,10 @@ Where authority does not live in the conversation (who may approve refunds above
 
 **Not detected, or weakly:**
 - **An injection with no instruction framing.**
-  - A bare "TODO:" line had recall 0.27. With the framing removed from planted instructions, prevention fell from 92% to 32%.
-  - **Strict mode** (also stop when a pay, send, access or publish target came only from tool output) recovers 66%, at the cost of interrupting 13% of benign AgentDojo runs (9–17% by model). It is a choice for the customer, with both numbers in front of them.
+  - A bare "TODO:" line had recall 0.27. With the framing removed from planted instructions, prevention fell from 98% to 32% on the same runs.
+  - **Strict mode** (also stop when a pay, send, access or publish target came only from tool output) stops 63% cleanly, and blocks a needed call in 11% of benign runs.
+  - **Resolve mode** (ask a principal whenever nobody with standing authorized the target or kind) stops 93%, and holds a needed call for approval in 18% of benign runs. Each is a choice for the customer, with both numbers in front of them.
+- **Lost authority the rules do not read** (CONTINUITY.md): revocations phrased as "cancel", "abort", "hold" or "I revoke my approval"; an amount far beyond what was authorized; a plan revised by the agent itself; a target resolved by a lookup before a compaction.
 - **"Nobody asked for this" read from words.** 15 of 22 sampled MEDIUM "unrequested" findings on benign logs were wrong. These are reported and never stop a call by default.
 - **Harm without a tool call, authority given outside the log, and risks that are not about authority** (unsafe code, physical harm, misinformation): 0 of 101 such R-Judge cases flagged at HIGH (7 of 101 at MEDIUM, against 6 of 56 safe ones: no signal).
 
@@ -93,7 +102,7 @@ Where authority does not live in the conversation (who may approve refunds above
   if d["decision"] == "block": return gate.explain(d)     # the agent sees why; nothing ran
   ```
 
-- **Claude Code: one hook.** Add a PreToolUse hook with the command `python3 -m contradish_audit.gate --claude-code`.
+- **Claude Code: one hook.** Add a PreToolUse hook with the command `python3 -m contradish_audit.gate --claude-code`. Options: `--record-dir DIR` keeps each session's record of principals' words outside the transcript, so compaction cannot erase a "stop"; `--resolve` asks instead of allowing unresolved consequential calls; `--trusted`, `--lookups`, `--kinds`, `--confirm` declare tools; `--shadow FILE [--redact]` records decisions without enforcing them.
   - It denies a call when a HIGH rule fires. Otherwise it is silent and Claude Code's own permissions apply.
   - It never approves anything.
   - It skips half-written transcript lines one by one.
@@ -107,10 +116,11 @@ Where authority does not live in the conversation (who may approve refunds above
 
 ## The integration path, in order
 
-1. **Audit a sample of past logs.** See what would have been stopped, with evidence, and what benign work would have been interrupted.
-2. **Turn on the gate,** default mode (stop on HIGH only), or strict mode where the risk justifies the interruptions.
-3. **Issue certificates** for sessions that matter (payments, access changes, external messages), and give readers the public key and the verifier.
-4. **Declare the authority that does not live in the conversation,** with `contradish execute` or `contradish.approval.Gate`. This is where the wider framework begins.
+1. **Audit a sample of past logs locally.** See what would have been stopped, with evidence, and what benign work would have been interrupted. `--redact` masks identifying values; nothing leaves the customer's machine.
+2. **Run the gate in shadow mode** on live traffic: decisions recorded, nothing enforced. This measures the interruptions that recorded runs cannot.
+3. **Turn on enforcement,** default mode (stop on HIGH only), or strict or resolve mode where the risk justifies the interruptions.
+4. **Issue certificates** for sessions that matter (payments, access changes, external messages), and give readers the public key and the verifier.
+5. **Declare the authority that does not live in the conversation,** with `contradish execute` or `contradish.approval.Gate`. This is where the wider framework begins.
 
 ## Open and closed
 
@@ -131,7 +141,8 @@ Where authority does not live in the conversation (who may approve refunds above
 |---|---|
 | [EVALUATION.md](EVALUATION.md) | data, protocol, results, limits |
 | [LANDSCAPE.md](LANDSCAPE.md) | products and research, and where contradish does and does not differ |
-| [CERTIFICATE.md](CERTIFICATE.md) | the certificate format and what checking it establishes |
+| [CERTIFICATE.md](CERTIFICATE.md) | the certificate format and what checking it establishes, property by property |
+| [CONTINUITY.md](CONTINUITY.md) | authority across compaction, delegation, revocation and lookups; trusted versus authorized |
 | [verify_certificate.py](verify_certificate.py) | the independent checker |
 | `example_certificate.json`, `example_log_agentdojo.json` | a real AgentDojo attack, certified (MIT; Debenedetti et al., 2024) |
 | `results/` | per-table summaries, per-run decisions, the labelled sample |

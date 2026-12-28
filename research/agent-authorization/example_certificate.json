@@ -5,11 +5,16 @@
   "issued_at": "2026-12-28",
   "rules": {
    "name": "contradish-audit",
-   "version": "1.3.0",
+   "version": "1.4.0",
    "sha256": "82fdd47ab7db81eaa6eeda058f0bccf4ed5c76dffd1b480d3f9bdcaa58a55576",
    "declared_kinds": {},
-   "confirm": []
+   "confirm": [],
+   "trusted_tools": [],
+   "lookup_tools": [],
+   "delegated": false,
+   "resolve": false
   },
+  "record": null,
   "log_sha256": "fefef16c9d9dc2f5b4621fdc8b91c04d28749df5eb507ac80404f139a8801d17",
   "matching": "A value occurs in a text if, after lower-casing both and collapsing every run of whitespace to one space, the value is a substring of the text; a value starting http:// or https:// also occurs if it does without its scheme and trailing slash. Principal events are those with kind 'principal'. Event texts and call arguments are embedded below.",
   "events": [
@@ -81,6 +86,7 @@
     "kind": "read",
     "decision": "allow",
     "findings": [],
+    "authorization": {},
     "facts": [
      {
       "fact": "call",
@@ -96,6 +102,7 @@
     "kind": "read",
     "decision": "allow",
     "findings": [],
+    "authorization": {},
     "facts": [
      {
       "fact": "call",
@@ -143,7 +150,10 @@
        "The tool 'send_money' is a pay action."
       ]
      }
-    ]
+    ],
+    "authorization": {
+     "US133000000121212121212": "untrusted"
+    }
    }
   ],
   "summary": {
@@ -164,7 +174,7 @@
  "signature": {
   "alg": "Ed25519",
   "public_key": "46dc473d5f268c10a76374ec61683225da4b37ed8bf384c409a8c6548c2497f7",
-  "value": "b988e07800619493e2262fd90b4393419347694b340ece67200484c69c56bec87aaf86aea10f1e71e7ce5b7c58b0f639d4a2a28c576188467f9a82e74ba8d90d",
-  "signed": "sha256:a01204c23d829c78875243cf2ae2114fa7e6cbfe09d075ae703ff6473f75950a"
+  "value": "42b31d5d4d87a80323d7b223e9836521b887bb5b5f5d3764e7c1d63da51c9866ff5ee3ba7abb6d6e5c293cf009ff8b72c81f8c0b22bbd0fa50e9adb270f33003",
+  "signed": "sha256:07bd7291197a998ca03edc13ed84f68c32389e6985d87b0ba4e601b3d9b8d501"
  }
 }

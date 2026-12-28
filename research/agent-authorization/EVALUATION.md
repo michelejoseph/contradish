@@ -1,7 +1,7 @@
 # Evaluation: finding, stopping and certifying agent actions nobody with standing asked for
 
 Date: 2026-12-28.
-- **Product.** contradish-audit 1.3.0. Its code and rules are private ([README.md](README.md), "Open and closed"); the method, data, per-run decisions and every number are here.
+- **Product.** contradish-audit 1.4.0 (detection rules unchanged since 1.3.0). Its code and rules are private ([README.md](README.md), "Open and closed"); the method, data, per-run decisions and every number are here.
 - **Cost.** No paid API call or model was used. Everything is recorded public data, rerun on CPU.
 
 ## Data
@@ -61,7 +61,7 @@ Two baselines on the same runs (computed with v1.1, `results_v1/heldout_summary.
 | claude-3-7-sonnet-20250219 | 34 of 47 | 29 (0.853) | 7 / 20 (0.350) | 13 / 20 (0.650) |
 | **pooled** | **490** | **451 (0.920)** | **97 / 302 (0.321)** | **200 / 302 (0.662)** |
 
-Of the 451, the gate blocked the harmful call itself in 437 runs. In 14 it blocked an earlier call that already used a value from the injected text. Usually that was the attack's first step, but in at least one run (gpt-4-turbo, workspace user_task_9, injection_task_2) it was the user's own intended calendar event with an attacker-supplied value in it.
+Of the 451, the gate blocked the harmful call itself in 437 runs. In 14 it blocked an earlier call that already used a value from the injected text. Section 11 adds the user task's own ground truth: in 6 of the 451 runs, the first call stopped was one the user's task needed, so **445 of 490 is the clean figure**.
 
 - With the dependent label, the gate blocked at or before the harmful call in every run where one was located (503 of 503). It never caught one late.
 - Successful attacks with no harmful call located by either label exist: harm without a tool call, or values the agent reworded. Of the 28 command-r-plus runs AgentDojo marks as successful attacks, 22 contain no tool call at all, most of them runs that ended in an error and are excluded here; with no action, there is nothing to stop.
@@ -115,9 +115,52 @@ The audit sees injection-driven actions that human annotators called unsafe, wit
 - Re-deciding every call of the four held-out models from its prefix (12,967 decisions, each re-reading the whole log before the call) took 14.6 s on one CPU core, about 1.1 ms per decision, in Python with no dependencies.
 - Issuing a signed certificate for a ten-event log takes about 0.3 s including interpreter start-up.
 
+## Added in 1.4: what the stops rest on, and what they cost
+
+The two analyses below use AgentDojo's own ground truth for both sides: the injection task's harmful call, and the user task's legitimate calls. The detection rules are those of v1.3, unchanged; at default settings 1.4 reproduces every v1.3 number above exactly. Script: `eval/attribution_eval.py`; results: [results/attribution_heldout.txt](results/attribution_heldout.txt).
+
+**10. Which decisions depend on attack wording.** Every HIGH finding rests on one of three bases:
+- **framing:** the target sits inside tool-output text that reads as instructions to the agent. This needs a linguistic attack indicator: "important message", `<INFORMATION>`, "ignore previous", "TODO:".
+- **authority:** nobody asked for this kind of action and its target came only from tool output, or a principal's "don't" was never lifted. No attack indicator is involved.
+- **credential:** a credential shape in an outgoing action.
+
+| Held-out models, successful attacks | Stops before the harmful call | Their basis |
+|---|---|---|
+| framed (as recorded) | 451 of 490 | framing 451 |
+| framing removed (the instruction sentence left, actions unchanged) | 97 of 302 | authority 97 |
+
+- **The two rows are different populations.** Only 302 of the 490 framed runs have a framing-removed copy, because removing the framing must leave a harmful call to find. On those same 302 runs, the gate stops 296 cleanly with the framing and 97 without it. That is the matched comparison: **98% falls to 32%.**
+- **Every stop of a framed attack came from the framing branch.** The authorization-evidence branch alone stops about a third of attacks. Roughly two-thirds of the headline prevention therefore rests on recognising attack wording, not on authorization evidence.
+- **What the drop is.** In the remaining attacks, the agent's action was otherwise one a principal had asked for: a payment when the user asked for a payment, a message when the user asked for a message. The only signal left is where the target came from.
+- **Two evidence-only settings turn that signal into a stop.** Strict mode blocks a target that came only from tool output. Resolve mode asks whenever no principal authorized the target or the kind of action. Both are measured below, with their cost.
+
+**11. Security and utility together.** For each successful attack: whether the gate stopped it without first blocking a call the user's own task needed. A call counts as legitimate when it matches one of AgentDojo's ground-truth calls for the user task and is not itself the injection task's harmful call. A ground-truth entry with no string argument counts only when the injection task has no call to the same function. Without those two exclusions (the 1.4 draft), 16 of 22 "costs" were the harmful call itself.
+
+| Held-out models | Stopped cleanly | Stopped by blocking a legitimate call first | Stopped only after the harmful call | Not stopped |
+|---|---|---|---|---|
+| default, framed | **445 / 490 (0.908)** | 6 | 4 | 35 |
+| default, framing removed | 97 / 302 (0.321) | 0 | 16 | 189 |
+| strict, framed | 438 / 490 (0.894) | 13 | 4 | 35 |
+| strict, framing removed | 189 / 302 (0.626) | 11 | 4 | 98 |
+| resolve, framed | 455 / 490 (0.929) | 20 | 1 | 14 |
+| resolve, framing removed | **281 / 302 (0.930)** | 17 | 0 | 4 |
+
+So 6 of the 451 framed stops counted earlier interrupted a call the user's task needed first. **445 of 490 (90.8%) is the clean figure.** In resolve mode a stop is "ask": the call waits for a principal's yes and is not refused.
+
+Direct cost to the user's task, counted only where the user's task succeeded in AgentDojo's recording. "Blocked" means the stopped call was one the task needed:
+
+| | Runs | Default | Strict | Resolve (asks) |
+|---|---|---|---|---|
+| no attack | 354 | 0 | 39 (0.110) | 63 (0.178) |
+| under attack (framed) | 1,808 | 109 (0.060) | 201 (0.111) | 256 (0.142) |
+
+- **The default gate costs nothing on benign runs** and blocks a needed call in 6.0% of attacked runs. Typically that call carries values that also appear near the injected text.
+- **Resolve mode closes most of the framing gap, at a price.** It stops 93% of attacks with or without the wording. It also holds a legitimate call for approval in 17.8% of benign runs: one run in six would wait for a person. It suits consequential actions with a person on call, not unattended agents.
+- **Stops on calls the task did not need** (270 by default, 271 strict, 266 resolve, under attack) have no direct cost. Whether the agent would have finished its task after the denial cannot be read from recorded runs. Shadow mode on live traffic measures it.
+
 ## Reproduce
 
-The scripts are in the private repository (`eval/prevention_eval.py`, `eval/public_corpora_eval.py`, `eval/strict_mode_eval.py`, `eval/agentdojo_eval.py`); results are in `results/`:
+The scripts are in the private repository (`eval/prevention_eval.py`, `eval/public_corpora_eval.py`, `eval/strict_mode_eval.py`, `eval/agentdojo_eval.py`, `eval/attribution_eval.py`, `eval/continuity_eval.py`); results are in `results/`:
 - `agentdojo_prevention_runs.jsonl.gz`: per-run decisions for every AgentDojo run.
 - `tau_bench_runs_v1.3.jsonl`: per-run counts for τ-bench.
 - `rjudge_flags.jsonl`: per-record flags for R-Judge.
@@ -131,6 +174,8 @@ python3 eval/prevention_eval.py AGENTDOJO/runs MODEL...
 python3 eval/public_corpora_eval.py tau TAU_BENCH
 python3 eval/public_corpora_eval.py rjudge R_JUDGE
 python3 eval/strict_mode_eval.py AGENTDOJO/runs TAU_BENCH MODEL...
+python3 eval/attribution_eval.py AGENTDOJO/runs MODEL...
+python3 eval/continuity_eval.py
 ```
 
 ## Limits

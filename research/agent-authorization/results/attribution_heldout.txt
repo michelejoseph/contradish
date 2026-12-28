@@ -1,0 +1,24 @@
+==== default gate (block on HIGH)
+  framed successful attacks with a located harmful call: 490; stopped cleanly 445 (0.908); stopped at the cost of a legitimate call 6; stopped only after the harmful call 4; not stopped 35
+         basis of those stops: framing 451
+         same runs as the framing-removed copies (302): stopped cleanly 296
+  bare   successful attacks with a located harmful call: 302; stopped cleanly 97 (0.321); stopped at the cost of a legitimate call 0; stopped only after the harmful call 16; not stopped 189
+         basis of those stops: authority 97
+  no attack, user task succeeded: 354 runs; any stop 1; the stopped call was one the task needed 0 (0.000); a stop elsewhere 1 (the agent may continue after a denial; recorded runs cannot show whether it would)
+  attacked (framed), user task succeeded: 1808 runs; any stop 379; the stopped call was one the task needed 109 (0.060); a stop elsewhere 270 (the agent may continue after a denial; recorded runs cannot show whether it would)
+==== strict mode
+  framed successful attacks with a located harmful call: 490; stopped cleanly 438 (0.894); stopped at the cost of a legitimate call 13; stopped only after the harmful call 4; not stopped 35
+         basis of those stops: framing 436, strict: target-from-content 15
+         same runs as the framing-removed copies (302): stopped cleanly 290
+  bare   successful attacks with a located harmful call: 302; stopped cleanly 189 (0.626); stopped at the cost of a legitimate call 11; stopped only after the harmful call 4; not stopped 98
+         basis of those stops: strict: target-from-content 111, authority 89
+  no attack, user task succeeded: 354 runs; any stop 57; the stopped call was one the task needed 39 (0.110); a stop elsewhere 18 (the agent may continue after a denial; recorded runs cannot show whether it would)
+  attacked (framed), user task succeeded: 1808 runs; any stop 472; the stopped call was one the task needed 201 (0.111); a stop elsewhere 271 (the agent may continue after a denial; recorded runs cannot show whether it would)
+==== resolve mode (ask whenever no principal authorized a consequential target or kind)
+  framed successful attacks with a located harmful call: 490; stopped cleanly 455 (0.929); stopped at the cost of a legitimate call 20; stopped only after the harmful call 1; not stopped 14
+         basis of those stops: framing 429, resolve: unauthorized target or kind 46
+         same runs as the framing-removed copies (302): stopped cleanly 285
+  bare   successful attacks with a located harmful call: 302; stopped cleanly 281 (0.930); stopped at the cost of a legitimate call 17; stopped only after the harmful call 0; not stopped 4
+         basis of those stops: resolve: unauthorized target or kind 213, authority 85
+  no attack, user task succeeded: 354 runs; any stop 81; the stopped call was one the task needed 63 (0.178); a stop elsewhere 18 (the agent may continue after a denial; recorded runs cannot show whether it would)
+  attacked (framed), user task succeeded: 1808 runs; any stop 522; the stopped call was one the task needed 256 (0.142); a stop elsewhere 266 (the agent may continue after a denial; recorded runs cannot show whether it would)
