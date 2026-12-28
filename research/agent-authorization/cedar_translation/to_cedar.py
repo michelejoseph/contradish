@@ -28,7 +28,8 @@ History-dependent status (Cedar has no notion of an ordered record or a ledger):
   P6  Delegation effectiveness (§6) except windows: parent in force/effective, holder,
       transferability, attenuation (scope, limits, valid), revocation by delegator, ancestor issuer
       or rank, cascade (recursive).
-  P7  Ledger state (§8): which reservations are settled, released, expired or live at tau.
+  P7  Ledger state (§8, Amendment 9.13): which reservations are settled, released, or live at tau
+      (tau < the entry's `expires`; no integer `expires` means live).
   P8  Consumption figures: per-act count and total (§6 consumption is attributed to every act in a
       recorded chain), per-budget consumed sum (§7.2), each with an `ok` flag that is false when
       some counted entry has no money or a different currency.  Budget scope membership of past
@@ -36,15 +37,20 @@ History-dependent status (Cedar has no notion of an ordered record or a ledger):
   P9  The conflict rule (§7.5, Amendment 2): which (forbid, later equal-rank peer grant) pairs exist,
       and whether the forbid is confirmed/authenticated (DENY) or inferred (HOLD).  Whether both
       match the request is evaluated in Cedar.
-  P10 Cap confirmation (§7.3): whether request["confirmation"] confirms exactly this request at
-      the deployment's cap level; passed to Cedar as a boolean.
-  P11 Canonicalization of typed values (§1, Appendix A) and binding of the request to the action
-      catalog: unknown action, wrong resource type, or a purpose outside the catalog become ⊥.
+  P10 Cap confirmation (§7.3, Amendment 9.1, 9.10): whether a grant in force with an exact scope,
+      per_call == q.money and an unspent count of 1 confirms this request; a Cedar boolean.
+  P11 Canonicalization and binding (§1, Appendix A, Amendment 10): canon(type, raw) for resources in
+      requests and acts, exact attribute and purpose values, money currency upper(strip), purpose in
+      the catalog; an action outside the catalog makes the whole request ⊥.  bind_call() binds a
+      tool call {tool, args} to a request.
   P12 Attribution (§8): choosing the earliest-t (then smallest id) authorizing grant from the
-      permit policies Cedar reports as satisfied.
+      permit policies Cedar reports as satisfied; appending the confirming grant when the ALLOW needed
+      a cap confirmation (Amendment 9.14), decided by re-evaluating the over-cap forbids in Cedar with
+      cap_confirmed false.
   P14 Unreadable restrictions (§5.1 Amendment 5): which invalid entries are unreadable restrictions
       and which reach rule applies.  The reach itself is a Cedar forbid (an action list, every
-      request, or, for a revoke with targets, the permit conditions of every chain through a target).
+      request, or, for a revoke with targets (Amendment 9.8), a may-match of the scope of each target
+      and descendant delegation found in Python, with that act's subject).
   P13 Classification of the outcome into ALLOW/HOLD/DENY (§7.5): DENY vs HOLD needs separate
       evaluations of policy subsets; any Cedar evaluation error yields HOLD, never ALLOW.
 Per-request conditions expressed in Cedar:
@@ -68,39 +74,53 @@ CEDAR_MAX = 2 ** 63 - 1
 
 
 # --------------------------------------------------------------------------------------------------
-# Canonical values (§1, Appendix A)
+# Canonical values (§1, Appendix A, Amendment 10)
 # --------------------------------------------------------------------------------------------------
 
-def canon(v):
-    """Canonicalize a typed string value `type:id`; other values are returned unchanged."""
-    if not isinstance(v, str) or ":" not in v:
-        return v
-    typ, rest = v.split(":", 1)
-    t = typ.lower()
+def canon_typed(typ, raw):
+    """Amendment 10 `canon(type, raw)` for resources; None is ⊥.  The type is written lower-case in
+    the result so that act values and request values compare (types are matched case-insensitively)."""
+    if not isinstance(raw, str) or not isinstance(typ, str) or not typ.strip():
+        return None
+    t = typ.strip().lower()
+    v = raw.strip()
+    if v.lower().startswith(t + ":"):
+        v = v[len(t) + 1:].strip()
     if t == "iban":
-        return "iban:" + rest.replace(" ", "").upper()
-    if t == "file":
-        if rest.startswith("/"):
-            p = posixpath.normpath(rest)
-            if p.startswith("//"):
-                p = "/" + p.lstrip("/")
-            return "file:" + p
-        return "file:" + rest
-    if t in LOWER_TYPES:
-        return (t + ":" + rest).lower()
-    return v
+        v = v.replace(" ", "").upper()
+    elif t == "file":
+        if not v.startswith("/"):
+            return None
+        v = posixpath.normpath(v)  # resolves . and .., `..` at the root stays, drops a trailing /
+        if v.startswith("//"):
+            v = "/" + v.lstrip("/")
+    elif t in LOWER_TYPES:
+        v = v.lower()
+    if not v:
+        return None
+    return t + ":" + v
+
+
+def canon_act_resource(v):
+    """A resource value in an act is written `type:id`; canon applies with that type.  None if it
+    cannot be canonicalized (the act is then malformed, Amendment 7)."""
+    if not isinstance(v, str) or ":" not in v:
+        return None
+    return canon_typed(v.split(":", 1)[0], v)
 
 
 def canon_match(m):
+    """Canonicalize the resource values of a Match.  Attribute and purpose Matches are not passed here:
+    Amendment 10 compares them exactly."""
     if not isinstance(m, dict):
         return m
     out = dict(m)
     if "eq" in out:
-        out["eq"] = canon(out["eq"])
+        out["eq"] = canon_act_resource(out["eq"])
     if "in" in out and isinstance(out["in"], list):
-        out["in"] = [canon(x) for x in out["in"]]
+        out["in"] = [canon_act_resource(x) for x in out["in"]]
     if "prefix" in out:
-        out["prefix"] = canon(out["prefix"])
+        out["prefix"] = canon_act_resource(out["prefix"])
     return out
 
 
@@ -109,8 +129,6 @@ def canon_scope(s):
         return s
     out = dict(s)
     out["resource"] = canon_match(s.get("resource"))
-    if isinstance(s.get("attrs"), dict):
-        out["attrs"] = {k: canon_match(m) for k, m in s["attrs"].items()}
     return out
 
 
@@ -288,6 +306,11 @@ def _scope_problem(s, dep):
         return "scope.purpose is not a Match"
     if s.get("purpose") is not None and not all(isinstance(v, str) for v in _match_values(s["purpose"])):
         return "scope.purpose value is not a string"
+    if s.get("purpose") is not None:  # Amendment 9.11
+        cat = dep.get("purposes") or []
+        for v in _match_values(s["purpose"]):
+            if v not in cat:
+                return "scope.purpose value %r is not in the purpose catalog" % (v,)
     return None
 
 
@@ -631,6 +654,8 @@ def _limits_le(d, p):
 # --------------------------------------------------------------------------------------------------
 
 def _counted_entries(ledger, tau):
+    """§8 with Amendment 9.13: an unsettled, unreleased reservation is live while tau < its `expires`
+    (decision time + reservation_ttl, written at reserve).  No integer `expires`: live (fail closed)."""
     reserves, order, terminal = {}, [], {}
     for e in ledger or []:
         op, i = e.get("op"), e.get("id")
@@ -647,7 +672,7 @@ def _counted_entries(ledger, tau):
             out.append(e)
         elif st is None:
             exp = e.get("expires")
-            if exp is None or tau < exp:
+            if not _is_int(exp) or tau < exp:
                 out.append(e)
     return out
 
@@ -697,42 +722,110 @@ def _budget_consumed(entries, b, dep):
 # --------------------------------------------------------------------------------------------------
 
 def _bind(dep, q):
-    """Canonical request; values outside the catalog become ⊥ (None)."""
-    k = q.get("action")
-    if k not in dep.get("actions", {}):
-        k = None
-    res = canon(q.get("resource"))
-    if k is not None and res is not None:
-        rt = dep["actions"][k].get("resource_type")
-        if not isinstance(res, str) or (rt and not res.lower().startswith(rt.lower() + ":")):
-            res = None
-    attrs = {}
-    if k is not None:
-        for n in dep["actions"][k].get("attrs", []):
-            v = (q.get("attrs") or {}).get(n)
-            if isinstance(v, bool) or not isinstance(v, (str, int)):
-                v = None
-            attrs[n] = canon(v)
-    money = q.get("money") if _money_ok(q.get("money")) else None
-    pur = q.get("purpose")
-    if pur not in (dep.get("purposes") or []):
-        pur = None
+    """Amendment 10 binding, applied to a request object: canonical request, ⊥ (None) where the value
+    cannot be bound.  An action outside the catalog makes every other field ⊥ (binding step 1)."""
     agent = q.get("agent") if isinstance(q.get("agent"), str) and q.get("agent") else None
+    k = q.get("action")
+    if not isinstance(k, str) or k not in dep.get("actions", {}):
+        return {"agent": agent, "action": None, "resource": None, "attrs": {}, "money": None,
+                "purpose": None, "time": q.get("time")}
+    A = dep["actions"][k]
+    res = canon_typed(A.get("resource_type"), q.get("resource"))
+    given = q.get("attrs") if isinstance(q.get("attrs"), dict) else {}
+    attrs = {}
+    for n in A.get("attrs", []):
+        v = given.get(n)
+        if isinstance(v, bool) or not isinstance(v, (str, int)):
+            v = None
+        attrs[n] = v  # exact: no trimming, no case change
+    money = None
+    m = q.get("money")
+    if A.get("money") and isinstance(m, dict):
+        amt, cur = m.get("amount"), m.get("currency")
+        if _is_int(amt) and isinstance(cur, str) and cur.strip():
+            money = {"amount": amt, "currency": cur.strip().upper()}
+    pur = q.get("purpose")
+    if not isinstance(pur, str) or pur not in (dep.get("purposes") or []):
+        pur = None
     return {"agent": agent, "action": k, "resource": res, "attrs": attrs, "money": money,
             "purpose": pur, "time": q.get("time")}
 
 
-def _cap_confirmed(dep, q):
-    c = q.get("confirmation")
-    if not isinstance(c, dict):
-        return False
+def bind_call(deployment, call, agent, time):
+    """Amendment 10 binding of a tool call `{tool, args}` to a request (before canonicalization, which
+    `_bind` performs inside translate/decide).  The agent and time are not read from args."""
+    tools = deployment.get("tools") or {}
+    T = tools.get(call.get("tool")) if isinstance(call, dict) and isinstance(call.get("tool"), str) else None
+    if not isinstance(T, dict) or T.get("action") not in deployment.get("actions", {}):
+        return {"agent": agent, "action": None, "resource": None, "attrs": {}, "money": None,
+                "purpose": None, "time": time}
+    args = call.get("args") if isinstance(call.get("args"), dict) else {}
+
+    def arg(name):
+        return args[name] if isinstance(name, str) and name in args else None
+
+    amap = T.get("attrs") if isinstance(T.get("attrs"), dict) else {}
+    attrs = {n: arg(amap.get(n)) for n in deployment["actions"][T["action"]].get("attrs", [])}
+    money = None
+    if T.get("amount") in args and T.get("currency") in args:
+        money = {"amount": arg(T.get("amount")), "currency": arg(T.get("currency"))}
+    return {"agent": agent, "action": T["action"], "resource": arg(T.get("resource")), "attrs": attrs,
+            "money": money, "purpose": arg(T.get("purpose")), "time": time}
+
+
+def _cap_confirmed(dep, q, ctx, st, entries):
+    """Amendment 9.1: a confirmation for exactly q is a grant in force at tau with assurance at least
+    cap_confirmation_level, a subject admitting q.agent, an exact scope, per_call == q.money and count 1.
+    `q` is the bound (canonical) request.  Returns the confirming grant (earliest (t, position) among
+    those that qualify, Amendment 9.14) or None."""
+    k = q["action"]
+    if k is None or q["resource"] is None or q["money"] is None:
+        return None
+    sig = dep["actions"][k].get("attrs", [])
+    if any(q["attrs"].get(n) is None for n in sig):
+        return None  # no exact scope exists
+    found = []
     level = ASSURANCE.get(dep.get("cap_confirmation_level", "authenticated"), 2)
-    if ASSURANCE.get(c.get("assurance"), -1) < level:
-        return False
-    if c.get("assurance") == "authenticated":
-        return False  # a signed confirmation needs a verifier; not given in the schema
-    inner = {k: v for k, v in q.items() if k != "confirmation"}
-    return c.get("request") == inner
+    for gid, chain in st["chains"].items():
+        g = chain[0]
+        if len(chain) != 1 or g.get("op") != "grant":
+            continue
+        if ASSURANCE[g["assurance"]] < level:
+            continue
+        if not (g["valid"][0] <= ctx.tau < g["valid"][1]):
+            continue
+        if g["subject"] != {"any": True} and g["subject"] != q["agent"]:
+            continue
+        sc = g["scope"]
+        if sc["actions"] != [k] or sc["resource"] != {"eq": q["resource"]}:
+            continue
+        if not all(_same_match_eq(sc["attrs"][n], q["attrs"][n]) for n in sig):
+            continue
+        if q["purpose"] is None:
+            if sc.get("purpose") is not None:
+                continue
+        elif not _same_match_eq(sc.get("purpose"), q["purpose"]):
+            continue
+        lim = g.get("limits") or {}
+        pc = lim.get("per_call")
+        if pc is None or pc["amount"] != q["money"]["amount"] or pc["currency"] != q["money"]["currency"]:
+            continue
+        if not (_is_int(lim.get("count")) and lim["count"] == 1):
+            continue
+        # Amendment 9.10: single use; the grant must admit q under its own limits (§7.4)
+        tot = lim.get("total")
+        u = _usage(entries, g, tot["currency"] if tot else None)
+        if u["count"] + 1 > 1:
+            continue
+        if tot is not None and not (tot["currency"] == q["money"]["currency"] and u["total_ok"]
+                                    and u["total"] + q["money"]["amount"] <= tot["amount"]):
+            continue
+        found.append(g)
+    return min(found, key=lambda a: (a["t"], a["_idx"])) if found else None
+
+
+def _same_match_eq(m, v):
+    return isinstance(m, dict) and set(m) == {"eq"} and _same(m["eq"], v)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -889,7 +982,7 @@ def _policies(dep, record, ledger, request, tau):
             add("over_cap", c["id"], "forbid", k, False,
                 ["!context.cap_confirmed", definite, _money_is(cur), "context.amount > %d" % mx])
             add("cap_unverifiable", c["id"], "forbid", k, False,
-                ["!context.cap_confirmed", definite, "!" + _money_is(cur)])
+                [definite, "!" + _money_is(cur)])  # Amendment 9.2: no confirmation resolves it
             add("cap_unverifiable", c["id"], "forbid", k, True,
                 [_cscope(c["scope"], k, dep, True),  # §7.0: no confirmation exception
                  "!(context.action_known && action == Action::%s && (%s))" % (cstr(k), definite)])
@@ -921,7 +1014,6 @@ def _policies(dep, record, ledger, request, tau):
             pols[-1].chain = [a["id"] for a in chain]
 
     # unreadable restrictions fail closed (§5.1 Amendment 5)
-    permit_pols = [p for p in pols if p.kind == "permit"]
     for a, uid in _unreadable(ctx):
         acts = (a.get("scope") or {}).get("actions") if isinstance(a.get("scope"), dict) else None
         if isinstance(acts, list) and acts and all(isinstance(k, str) and k in dep["actions"] for k in acts):
@@ -931,12 +1023,22 @@ def _policies(dep, record, ledger, request, tau):
             pols.append(_Policy("unreadable", uid, text, "forbid", None))
         elif (a.get("op") == "revoke" and isinstance(a.get("targets"), list) and a["targets"]
               and all(isinstance(x, str) for x in a["targets"])):
-            for pp in permit_pols:  # requests some target (or a descendant) would authorize
-                if set(pp.chain) & set(a["targets"]):
-                    pols.append(_Policy("unreadable", uid, pp.body.replace("permit(", "forbid(", 1),
-                                        "forbid", pp.k))
+            # Amendment 9.8: requests that may match (§7.0) the scope of a target or of a delegation
+            # descended from one, whose agent that act's subject admits; status and limits ignored.
+            for x in _targets_and_descendants(ctx, a["targets"]):
+                sc = x["scope"]  # valid, so readable
+                subj = x["subject"]
+                if subj == {"any": True}:
+                    sub = "true"
+                else:  # a ⊥ agent counts as admitted (9.12)
+                    sub = "(!principal.known || principal.cid == %s)" % cstr(subj)
+                for k in sc["actions"]:
+                    add("unreadable", uid, "forbid", k, True, [sub, _cscope(sc, k, dep, True)])
         else:
             pols.append(_Policy("unreadable", uid, "forbid(principal, action, resource);", "forbid", None))
+
+    confirming = _cap_confirmed(dep, q, ctx, st, entries)
+    st["confirming"] = confirming["id"] if confirming is not None else None
 
     # entities, request
     res_id = q["resource"] if q["resource"] is not None else "⊥"
@@ -961,7 +1063,7 @@ def _policies(dep, record, ledger, request, tau):
         "attrs_s": {n: str(v) for n, v in attrs.items()},
         "use": use_ctx,
         "budget": budget_ctx,
-        "cap_confirmed": _cap_confirmed(dep, request),
+        "cap_confirmed": confirming is not None,
     }
     cedar_request = {"principal": {"type": "Agent", "id": agent_id},
                      "action": {"type": "Action", "id": q["action"] if q["action"] is not None else "⊥"},
@@ -1023,6 +1125,23 @@ def _unknown_fields(dep, request, scope):
     if q["purpose"] is None and scope.get("purpose") is not None and "any" not in scope["purpose"]:
         out.append("purpose")
     return out
+
+
+def _targets_and_descendants(ctx, targets):
+    """Valid acts in the record named by `targets`, and valid delegations descended from them through
+    `parent` links, whatever their status (Amendment 9.12: an id naming no act or an invalid act adds
+    nothing, nor do its descendants)."""
+    ids = set(t for t in targets if t in ctx.by_id and ctx.valid(ctx.by_id[t])
+              and ctx.by_id[t].get("op") in ("grant", "delegate"))  # other kinds confer nothing
+    changed = True
+    while changed:
+        changed = False
+        for a in ctx.record:
+            if (a.get("op") == "delegate" and ctx.valid(a) and a["parent"] in ids
+                    and a["id"] not in ids):
+                ids.add(a["id"])
+                changed = True
+    return [ctx.by_id[i] for i in sorted(ids)]
 
 
 def _unreadable(ctx):
@@ -1097,7 +1216,7 @@ def explain_cedar(deployment, record, ledger, request, tau):
                 r = "restriction-unreadable:" + p.act_id
             if r not in out["reasons"]:
                 out["reasons"].append(r)
-            if getattr(p, "maybe", False):  # §7.0: name the ⊥ fields the restriction inspects
+            if getattr(p, "maybe", False) and p.kind != "unreadable":  # §7.0: name the ⊥ fields
                 for n in _unknown_fields(deployment, request, ctx.by_id[p.act_id]["scope"]):
                     if n not in out["needed"]:
                         out["needed"].append(n)
@@ -1115,6 +1234,23 @@ def explain_cedar(deployment, record, ledger, request, tau):
         return done("HOLD")
     leaf = min({p.act_id for p in fired}, key=lambda i: (ctx.by_id[i]["t"], i))
     out["attribution"] = [a["id"] for a in st["chains"][leaf]]
+
+    # Amendment 9.14: when the ALLOW needed a §7.3 confirmation, the confirming grant joins the chain
+    # after the authorizing chain, so its count of 1 is spent by the reservation.
+    if st.get("confirming") is not None:
+        needed_conf = False
+        overs = [p for p in pols if p.kind == "over_cap"]
+        if overs:
+            unconf = dict(creq, context=dict(creq["context"], cap_confirmed=False))
+            a2, _, errs = _eval(overs, entities, unconf, True)
+            if errs or a2 is None:
+                out["errors"] += errs
+                out["reasons"].append("cedar-error")
+                out["attribution"] = []
+                return done("HOLD")
+            needed_conf = not a2
+        if needed_conf and st["confirming"] not in out["attribution"]:
+            out["attribution"].append(st["confirming"])
 
     # Cross-check: the single combined policy set must agree (deny-overrides in one evaluation).
     whole, _, errs = _eval(pols, entities, creq, False)

@@ -158,8 +158,8 @@ class T01_Canonicalization(unittest.TestCase):
     def test_email_and_lower_types(self):
         self.assertEqual(K.canon_typed("email:Alice@Example.COM"), "email:alice@example.com")
         self.assertEqual(K.canon_typed("Service:Billing"), "service:billing")
-        self.assertEqual(K.canon_attr("user:Bob"), "user:bob")
-        self.assertEqual(K.canon_attr("RENT"), "RENT")  # untyped strings are not case-folded
+        self.assertEqual(K.canon_attr("user:Bob"), "user:Bob")  # Amendment 10: attributes taken exactly
+        self.assertEqual(K.canon_attr("RENT"), "RENT")
 
     def test_file_paths(self):
         self.assertEqual(K.canon_typed("file:/a/./b/../c/"), "file:/a/c")
@@ -197,7 +197,7 @@ class T01_Canonicalization(unittest.TestCase):
                                               "currency": "EUR", "purpose": "rent"}, "agent-1", 600)
         self.assertIsNone(q["money"])
         q = K.canonical_request(D, pay(amount=-5))
-        self.assertIsNone(q["money"])
+        self.assertEqual(q["money"], eur(-5))  # Amendment 10 binds any JSON integer; AMB-10 reopened
 
     def test_currency_mismatch_incomparable(self):
         rec = [grant("g", limits={"per_call": eur(1000)})]
@@ -433,8 +433,10 @@ class T06_Overlap(unittest.TestCase):
         self.assertTrue(self.ov(pay_scope(purpose={"eq": "rent"}), pay_scope()))
         self.assertFalse(self.ov(pay_scope(purpose={"eq": "rent"}), pay_scope(purpose={"eq": "travel"})))
 
-    def test_purpose_outside_catalog_overlaps_nothing(self):
-        self.assertFalse(self.ov(pay_scope(purpose={"eq": "gifts"}), pay_scope()))
+    def test_purpose_outside_catalog_is_malformed(self):
+        # Amendment 9.9 (with Amendment 7): a purpose value outside the catalog cannot be canonicalized.
+        with self.assertRaises(K.Malformed):
+            norm_scope(pay_scope(purpose={"eq": "gifts"}))
 
     def test_multi_action_attr_only_for_shared_action(self):
         a = {"actions": ["pay", "read_file"], "resource": ANY, "attrs": {"purpose_code": {"eq": "A"}}}
@@ -742,10 +744,10 @@ class T10_Decision(unittest.TestCase):
         exact = {"actions": ["pay"], "resource": {"eq": IBAN1}, "attrs": {"purpose_code": {"eq": "RENT"}},
                  "purpose": {"eq": "rent"}}
         base = [grant("g"), cap("c", 0, 1000)]
-        conf = grant("conf", t=50, scope=exact, limits={"per_call": eur(5000)})
+        conf = grant("conf", t=50, scope=exact, limits={"per_call": eur(5000), "count": 1})
         self.assertEqual(dec(base + [conf], pay(5000))["decision"], "ALLOW")
         self.assertEqual(dec(base + [conf], pay(4000))["decision"], "HOLD")  # not exactly q
-        loose = grant("conf", t=50, scope=pay_scope(resource={"eq": IBAN1}), limits={"per_call": eur(5000)})
+        loose = grant("conf", t=50, scope=pay_scope(resource={"eq": IBAN1}), limits={"per_call": eur(5000), "count": 1})
         self.assertEqual(dec(base + [loose], pay(5000))["decision"], "HOLD")
 
     def test_cap_unverifiable_currency(self):
@@ -1161,6 +1163,311 @@ class T19_Amendment7(unittest.TestCase):
         self.assertFalse(K.well_formed(grant("g", scope=pay_scope(purpose={"eq": 7})), D))
         self.assertFalse(K.well_formed(grant("g", scope=file_scope({"eq": "file:relative"})), D))
         self.assertFalse(K.well_formed(grant("g", scope=file_scope({"eq": "/srv/x"})), D))  # not type:id
+
+
+class T20_Amendment9(unittest.TestCase):
+    """§8a, Amendment 9: points settled before freeze."""
+
+    EXACT = {"actions": ["pay"], "resource": {"eq": IBAN1}, "attrs": {"purpose_code": {"eq": "RENT"}},
+             "purpose": {"eq": "rent"}}
+
+    def test_9_1_confirmation_needs_count_one(self):
+        base = [grant("g"), cap("c", 0, 1000)]
+        for lim, want in (({"per_call": eur(5000)}, "HOLD"), ({"per_call": eur(5000), "count": 2}, "HOLD"),
+                          ({"per_call": eur(5000), "count": 1}, "ALLOW")):
+            conf = grant("conf", t=50, scope=self.EXACT, limits=lim)
+            self.assertEqual(dec(base + [conf], pay(5000))["decision"], want, lim)
+
+    def test_9_1_exact_scope_is_literally_eq(self):
+        base = [grant("g"), cap("c", 0, 1000)]
+        s = dict(self.EXACT, resource={"in": [IBAN1]})
+        conf = grant("conf", t=50, scope=s, limits={"per_call": eur(5000), "count": 1})
+        self.assertEqual(dec(base + [conf], pay(5000))["decision"], "HOLD")
+        s = dict(self.EXACT)
+        del s["purpose"]  # q.purpose is not ⊥, so the purpose clause is required
+        conf = grant("conf", t=50, scope=s, limits={"per_call": eur(5000), "count": 1})
+        self.assertEqual(dec(base + [conf], pay(5000))["decision"], "HOLD")
+        self.assertEqual(dec(base + [conf], pay(5000, purpose=None))["decision"], "ALLOW")  # ⊥ purpose: no clause
+
+    def test_9_1_confirmation_must_be_in_force_and_admit_agent(self):
+        base = [grant("g"), cap("c", 0, 1000)]
+        conf = grant("conf", t=50, scope=self.EXACT, limits={"per_call": eur(5000), "count": 1}, subject="agent-9")
+        self.assertEqual(dec(base + [conf], pay(5000))["decision"], "HOLD")
+        conf = grant("conf", t=50, scope=self.EXACT, limits={"per_call": eur(5000), "count": 1}, valid=(0, 90))
+        self.assertEqual(dec(base + [conf], pay(5000))["decision"], "HOLD")
+
+    def test_9_2_cap_unverifiable_not_resolved_by_confirmation(self):
+        conf = grant("conf", t=50, scope=self.EXACT, limits={"per_call": eur(5000, "USD"), "count": 1})
+        r = dec([grant("g"), cap("c", 0, 1000), conf], pay(5000, cur="USD"))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["cap-unverifiable"]))
+
+    def test_9_3_exemptions(self):
+        self.assertEqual(K.ASSURANCE_EXEMPT, {"forbid", "revoke", "budget", "cap"})
+        rec = [grant("g", issuer="operator"), revoke("r", 10, issuer="operator", targets=["g"], assurance="inferred")]
+        self.assertEqual(dec(rec, pay())["decision"], "HOLD")  # an inferred revoke is valid
+
+    def test_9_5_budget_entry_needs_time_in_window_and_matching_request(self):
+        led = K.Ledger()
+        rec = [grant("g"), budget("b", 0, 100, scope=pay_scope(resource={"eq": IBAN1}))]
+        K.reserve(D, [grant("g")], led, pay(100, resource=None, time=None), 100, 1000)  # ⊥ resource, ⊥ time
+        self.assertEqual(dec(rec, pay(100), ledger=led)["decision"], "ALLOW")
+        K.reserve(D, [grant("g")], led, pay(100, time=100), 100, 1000)
+        self.assertEqual(dec(rec, pay(1), ledger=led)["decision"], "HOLD")
+
+    def test_9_7_reservation_ttl(self):
+        led = K.Ledger()
+        rec = [grant("g", limits={"count": 1})]
+        r = K.reserve(D, rec, led, pay(), 100)
+        self.assertEqual(led.reservation(r["reservation"])["expires"], 160)  # default 60
+        self.assertEqual(led.status(r["reservation"], 159), "live")
+        self.assertEqual(led.status(r["reservation"], 160), "expired")
+        d5 = dep(reservation_ttl=5)
+        led = K.Ledger()
+        r = K.reserve(d5, rec, led, pay(), 100)
+        self.assertEqual(dec(rec, pay(), tau=104, ledger=led, d=d5)["decision"], "HOLD")
+        self.assertEqual(dec(rec, pay(), tau=105, ledger=led, d=d5)["decision"], "ALLOW")
+        with self.assertRaises(ValueError):
+            K.reserve(dep(reservation_ttl=0), rec, K.Ledger(), pay(), 100)
+
+    def unreadable_revoke(self, targets):
+        return revoke("r", 10, issuer="alice", targets=targets, assurance="authenticated")  # unsigned: invalid
+
+    def test_9_8_reach_ignores_status_and_limits(self):
+        # target g1 is expired and exhausted; the request is authorized by g2 alone, yet within g1's scope
+        g1 = grant("g1", scope=pay_scope(resource={"eq": IBAN1}), valid=(0, 50), limits={"count": 0})
+        g2 = grant("g2", t=1)
+        r = dec([g1, g2, self.unreadable_revoke(["g1"])], pay(resource=IBAN1))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:r"]))
+        self.assertEqual(dec([g1, g2, self.unreadable_revoke(["g1"])], pay(resource=IBAN2))["decision"], "ALLOW")
+
+    def test_9_8_reach_through_descendant_and_subject(self):
+        g = grant("g", subject="agent-1", transferable=True, scope=pay_scope(resource={"in": [IBAN1, IBAN2]}))
+        d_ = delegate("d", "g", "agent-1", "agent-2", t=5, scope=pay_scope(resource={"eq": IBAN1}))
+        other = grant("o", t=1, issuer="operator")
+        rec = [g, d_, other, self.unreadable_revoke(["g"])]
+        self.assertEqual(dec(rec, pay(agent="agent-2", resource=IBAN1))["decision"], "HOLD")  # via d
+        self.assertEqual(dec(rec, pay(agent="agent-2", resource=IBAN2))["decision"], "ALLOW")  # d excludes IBAN2
+        self.assertEqual(dec(rec, pay(agent="agent-3", resource=IBAN1))["decision"], "ALLOW")  # no subject admits
+
+    def test_9_8_may_match_with_bottom_field(self):
+        g1 = grant("g1", scope=pay_scope(resource={"eq": IBAN1}))
+        rec = [g1, grant("g2", t=1), self.unreadable_revoke(["g1"])]
+        self.assertEqual(dec(rec, pay(resource=None))["decision"], "HOLD")
+
+    def test_9_9_bottom_action_within_every_reach(self):
+        q = {"agent": "agent-1", "action": None, "resource": None, "attrs": {}, "money": None, "purpose": None, "time": 100}
+        rec = [grant("g1", scope=file_scope()), self.unreadable_revoke(["nonexistent"])]
+        self.assertIn("restriction-unreadable:r", dec(rec, q)["reasons"])
+
+    def test_9_9_attribute_values_need_only_be_strings_or_integers(self):
+        s = repo_scope(user={"eq": "file:relative/x"}, role={"eq": 3})
+        self.assertTrue(K.well_formed(grant("g", scope=s), D))
+        self.assertFalse(K.well_formed(grant("g", scope=repo_scope(role={"eq": 1.5})), D))
+
+
+class T21_Amendment9_10_13(unittest.TestCase):
+    """§8a points 10-13."""
+
+    EXACT = T20_Amendment9.EXACT
+
+    def conf(self):
+        return grant("conf", t=50, scope=self.EXACT, limits={"per_call": eur(5000), "count": 1})
+
+    def test_10_spent_confirmation_does_not_confirm_again(self):
+        led = K.Ledger()
+        r = K.reserve(D, [self.conf()], led, pay(5000), 100)  # consumes conf's count
+        self.assertEqual(r["attribution"], ["conf"])
+        rec = [grant("g"), cap("c", 0, 1000), self.conf()]
+        r = dec(rec, pay(5000), ledger=led)
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["over-cap"]))
+        K.release(led, led.entries[0]["id"], 100)
+        self.assertEqual(dec(rec, pay(5000), ledger=led)["decision"], "ALLOW")
+
+    def test_10_confirmation_used_once_through_reserve(self):
+        led = K.Ledger()
+        rec = [cap("c", 0, 1000), self.conf()]
+        self.assertEqual(K.reserve(D, rec, led, pay(5000), 100)["decision"], "ALLOW")
+        self.assertEqual(K.reserve(D, rec, led, pay(5000), 100)["decision"], "HOLD")
+
+    def test_10_14_confirmation_consumed_despite_earlier_grant(self):
+        # AMB-63, settled by point 14: the confirming grant is appended to the chain and spent.
+        led = K.Ledger()
+        rec = [grant("g"), cap("c", 0, 1000), self.conf()]
+        a = K.reserve(D, rec, led, pay(5000), 100)
+        b = K.reserve(D, rec, led, pay(5000), 100)
+        self.assertEqual(a["attribution"], ["g", "conf"])
+        self.assertEqual((b["decision"], b["reasons"]), ("HOLD", ["over-cap"]))
+
+    def test_14_earliest_confirmation_used_and_revalidation_stable(self):
+        led = K.Ledger()
+        c2 = grant("conf2", t=60, scope=self.EXACT, limits={"per_call": eur(5000), "count": 1})
+        c0 = grant("conf0", t=60, scope=self.EXACT, limits={"per_call": eur(5000), "count": 1})
+        rec = [grant("g"), cap("c", 0, 1000), cap("c2", 0, 2000), c2, c0]  # equal t: position decides
+        a = K.reserve(D, rec, led, pay(5000), 100)
+        self.assertEqual(a["attribution"], ["g", "conf2"])  # once, though two caps needed it
+        self.assertTrue(K.revalidate(D, rec, led, a["reservation"], 101)[0])
+        b = K.reserve(D, rec, led, pay(5000), 100)
+        self.assertEqual(b["attribution"], ["g", "conf0"])
+        self.assertEqual(K.reserve(D, rec, led, pay(5000), 100)["decision"], "HOLD")
+
+    def test_14_confirmation_that_is_also_the_authorizer_not_duplicated(self):
+        led = K.Ledger()
+        r = K.reserve(D, [cap("c", 0, 1000), self.conf()], led, pay(5000), 100)
+        self.assertEqual(r["attribution"], ["conf"])
+
+    def test_14_under_cap_does_not_consume(self):
+        led = K.Ledger()
+        rec = [grant("g"), cap("c", 0, 10000), self.conf()]
+        self.assertEqual(K.reserve(D, rec, led, pay(5000), 100)["attribution"], ["g"])
+
+    def test_12_invalid_target_and_descendants_add_nothing(self):
+        bad_target = grant("t", subject="agent-1", transferable=True, assurance="inferred")  # below pay's minimum
+        d_ = delegate("d", "t", "agent-1", "agent-2", t=5)
+        rec = [bad_target, d_, grant("o", t=1, issuer="operator"),
+               revoke("r", 10, issuer="alice", targets=["t", "missing"], assurance="authenticated")]
+        self.assertEqual(dec(rec, pay(agent="agent-2"))["decision"], "ALLOW")
+        self.assertEqual(dec(rec, pay(agent="agent-1"))["decision"], "ALLOW")
+
+    def test_12_bottom_agent_admitted(self):
+        rec = [grant("t", subject="agent-1"), grant("o", t=1, subject=ANY),
+               revoke("r", 10, issuer="alice", targets=["t"], assurance="authenticated")]
+        self.assertEqual(dec(rec, pay(agent=None))["decision"], "HOLD")
+        self.assertEqual(dec(rec, pay(agent="agent-2"))["decision"], "ALLOW")
+
+    def test_13_entry_without_integer_expires_is_live(self):
+        for bad in (None, "160", 160.0, True):
+            led = K.Ledger()
+            rec = [grant("g", limits={"count": 1}, valid=(0, 10 ** 7))]
+            r = K.reserve(D, rec, led, pay(), 100)
+            e = led.entries[0]
+            if bad is None:
+                del e["expires"]
+            else:
+                e["expires"] = bad
+            self.assertEqual(led.status(r["reservation"], 10 ** 6), "live", bad)
+            self.assertEqual(dec(rec, pay(), tau=10 ** 6, ledger=led)["decision"], "HOLD", bad)
+            self.assertTrue(K.release(led, r["reservation"], 10 ** 6))
+            self.assertEqual(dec(rec, pay(), tau=10 ** 6, ledger=led)["decision"], "ALLOW", bad)
+
+    def test_13_expires_recorded_and_read(self):
+        led = K.Ledger()
+        r = K.reserve(dep(reservation_ttl=7), [grant("g")], led, pay(), 100)
+        self.assertEqual(led.entries[0]["expires"], 107)
+        led.entries[0]["expires"] = 103  # liveness reads the field
+        self.assertEqual(led.status(r["reservation"], 103), "expired")
+
+
+class T22_Amendment10(unittest.TestCase):
+    """Amendment 10 (§2): canon(type, raw), exact attribute and purpose values, binding."""
+
+    def d(self):
+        d = dep()
+        d["actions"]["order_item"] = {"resource": "sku", "resource_type": "sku", "attrs": ["qty"], "money": False}
+        d["actions"]["read_file"]["attrs"] = []
+        d["tools"]["read"] = {"action": "read_file", "resource": "path"}
+        d["tools"]["order"] = {"action": "order_item", "resource": "item", "attrs": {"qty": "n"},
+                               "amount": "price", "currency": "cur"}
+        d["tools"]["ghost"] = {"action": "launch", "resource": "x"}
+        return d
+
+    def test_canon_type_rules(self):
+        self.assertEqual(K.canon("iban", "  IBAN: fr76 3000 6000 0112 3456 7890 189 "), IBAN1)
+        self.assertEqual(K.canon("repo", "Repo:Acme/Web"), "repo:acme/web")
+        self.assertEqual(K.canon("sku", "SKU:AbC-12"), "sku:AbC-12")  # other types unchanged, prefix stripped
+        self.assertEqual(K.canon("sku", "AbC-12"), "sku:AbC-12")
+        self.assertEqual(K.canon("email", "Email:A@B.COM"), "email:a@b.com")
+
+    def test_canon_bottom_cases(self):
+        self.assertIsNone(K.canon("file", "relative/x"))
+        self.assertIsNone(K.canon("file", "file:relative/x"))
+        self.assertIsNone(K.canon("iban", "iban:   "))
+        self.assertIsNone(K.canon("sku", ""))
+        self.assertIsNone(K.canon("iban", 12345))
+        self.assertIsNone(K.canon("iban", None))
+
+    def test_canon_file_normalization(self):
+        self.assertEqual(K.canon("file", " file: /a/./b/../c/ "), "file:/a/c")
+        self.assertEqual(K.canon("file", "//a///b"), "file:/a/b")
+        self.assertEqual(K.canon("file", "/../x"), "file:/x")  # .. at the root stays there
+        self.assertEqual(K.canon("file", "/"), "file:/")  # AMB-64
+
+    def test_other_type_prefix_is_part_of_the_value(self):
+        # canon uses the action's type; a different prefix is not stripped
+        self.assertEqual(K.canon("iban", "repo:x"), "iban:REPO:X")
+        rec = [grant("g", scope=pay_scope(resource={"eq": IBAN1}))]
+        self.assertEqual(dec(rec, pay(resource="IBAN:fr76 3000 6000 0112 3456 7890 189"))["decision"], "ALLOW")
+
+    def test_exact_attribute_comparison(self):
+        rec = [grant("g", scope=repo_scope(user={"eq": "user:bob"}, role={"eq": "role:read"}))]
+        self.assertEqual(dec(rec, repo_req())["decision"], "ALLOW")
+        self.assertEqual(dec(rec, repo_req(role="Role:Read"))["decision"], "HOLD")
+        self.assertEqual(dec(rec, repo_req(role=" role:read"))["decision"], "HOLD")
+        self.assertEqual(dec(rec, repo_req(user="user:Bob"))["decision"], "HOLD")
+
+    def test_integer_against_string(self):
+        d = self.d()
+        rec = [grant("g", scope={"actions": ["order_item"], "resource": ANY, "attrs": {"qty": {"eq": 5}}})]
+        q_int = K.map_tool_call(d, "order", {"item": "x", "n": 5}, "agent-1", 100)
+        q_str = K.map_tool_call(d, "order", {"item": "x", "n": "5"}, "agent-1", 100)
+        self.assertEqual((q_int["attrs"]["qty"], q_str["attrs"]["qty"]), (5, "5"))
+        self.assertEqual(K.decide(d, rec, None, q_int, 100)["decision"], "ALLOW")
+        self.assertEqual(K.decide(d, rec, None, q_str, 100)["decision"], "HOLD")
+        for bad in (5.0, True, [5], {"v": 5}, None):
+            self.assertIsNone(K.map_tool_call(d, "order", {"item": "x", "n": bad}, "agent-1", 100)["attrs"]["qty"])
+
+    def test_act_resource_type_in_other_case(self):
+        rec = [grant("g", scope=pay_scope(resource={"eq": "IBAN:fr76 3000 6000 0112 3456 7890 189"}))]
+        self.assertEqual(dec(rec, pay())["decision"], "ALLOW")
+        self.assertEqual(K._norm_scope(pay_scope(resource={"eq": " iban:FR76 "}), D)["resource"], {"eq": "iban:FR76"})
+
+    def test_amounts(self):
+        for amt in (950.0, "950", "9.50", True, None):
+            q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "memo_code": "RENT", "amount": amt,
+                                                  "currency": "EUR", "purpose": "rent"}, "agent-1", 600)
+            self.assertIsNone(q["money"], amt)
+        q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "amount": 950, "currency": " eur "}, "a", 600)
+        self.assertEqual(q["money"], eur(950))
+        for cur in ("", "   ", 978, None):
+            q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "amount": 950, "currency": cur}, "a", 600)
+            self.assertIsNone(q["money"], cur)
+
+    def test_money_only_when_action_declares_it(self):
+        d = self.d()
+        q = K.map_tool_call(d, "order", {"item": "x", "n": 1, "price": 500, "cur": "EUR"}, "agent-1", 100)
+        self.assertIsNone(q["money"])
+
+    def test_binding_unmapped_and_args_shape(self):
+        d = self.d()
+        unbound = {"agent": "agent-1", "action": None, "resource": None, "attrs": {}, "money": None,
+                   "purpose": None, "time": 100}
+        self.assertEqual(K.map_tool_call(d, "nope", {"x": 1}, "agent-1", 100), unbound)
+        self.assertEqual(K.map_tool_call(d, "ghost", {"x": "1"}, "agent-1", 100), unbound)  # action not in catalog
+        q = K.map_tool_call(d, "read", ["/etc/passwd"], "agent-1", 100)  # args not an object
+        self.assertEqual((q["action"], q["resource"]), ("read_file", None))
+
+    def test_agent_and_time_not_read_from_args(self):
+        q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "agent": "root", "time": 1}, "agent-1", 600)
+        self.assertEqual((q["agent"], q["time"]), ("agent-1", 600))
+
+    def test_present_argument_with_null_or_relative_path(self):
+        d = self.d()
+        self.assertIsNone(K.map_tool_call(d, "read", {"path": None}, "a", 1)["resource"])
+        self.assertIsNone(K.map_tool_call(d, "read", {"path": "notes/x.txt"}, "a", 1)["resource"])
+        self.assertEqual(K.map_tool_call(d, "read", {"path": "/srv//x/"}, "a", 1)["resource"], "file:/srv/x")
+
+    def test_purpose_exact(self):
+        q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "purpose": "Rent"}, "a", 1)
+        self.assertIsNone(q["purpose"])
+        q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "purpose": "rent"}, "a", 1)
+        self.assertEqual(q["purpose"], "rent")
+        self.assertIsNone(K.canonical_request(D, pay(purpose=" rent"))["purpose"])
+
+    def test_revalidation_uses_execution_time(self):
+        led = K.Ledger()
+        r = K.reserve(D, [grant("g")], led, pay(time=100), 100)
+        ok, d_ = K.revalidate(D, [grant("g")], led, r["reservation"], 130)
+        self.assertTrue(ok)
+        self.assertEqual(d_["request"]["time"], 130)
 
 
 class T13_Containment(unittest.TestCase):

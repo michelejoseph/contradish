@@ -43,45 +43,45 @@ Within these choices, overlap and containment are decided exactly. A brute-force
 confirms this. Another implementation that restricts the domain differently will disagree on containment, and
 therefore on whether a delegation is effective.
 
-**AMB-3 (I/L). τ versus `q.time`.** The request carries `time` and `decide` takes τ, but the spec never says how
+**AMB-3 (I/L). τ versus `q.time`.** **Amendment 10:** when a step is executed, the request is evaluated again with `time` replaced by the execution time. `revalidate` now does this. **Partly settled by Amendment 9.5:** a ledger entry counts toward a budget only if its request time is within the window. An entry with ⊥ time therefore never counts (see AMB-25). The request carries `time` and `decide` takes τ, but the spec never says how
 they relate. *Reading:* τ governs everything about status: windows, "in force", budget windows for the current
 request. `q.time` is used only to place *ledger entries* inside a budget window. At revalidation, τ is the current
 time and `q.time` keeps its original value.
 
-**AMB-12 (S/L). A purpose outside the catalog.** §1 defines purposes as catalog tags but does not say what happens
+**AMB-12 (S/L). A purpose outside the catalog.** **Settled for acts by Amendment 9.9 (with Amendment 7):** a purpose value outside the catalog cannot be canonicalized, so the act is malformed. **Fully settled by Amendment 9.11:** in an act it is malformed, and in a request it is ⊥. Amendment 9.9 says a ⊥ purpose may match any purpose clause, which is §7.0's may-match. §1 defines purposes as catalog tags but does not say what happens
 to a request that carries another tag. *Reading:* it is ⊥. So `purpose: any` admits it, while
 `purpose: {"in": [...]}` does not.
 
-**AMB-10 (S). Negative amounts.** Money is "integer minor units", so negative integers seem to qualify. A
+**AMB-10 (S). Negative amounts.** **Reopened by Amendment 10 (safety).** Binding step 5 accepts any JSON integer as the amount, so `kernel_ref` now binds a negative request amount as given (for example `{-5, EUR}`) instead of ⊥. A request with a negative amount passes `per_call`, adds a negative amount to grant totals, and *lowers* `consumed(b)` for every later request in the budget's scope. One reserved and settled −100000 refills a budget by 100000. Negative Money in *acts* stays malformed (Amendment 6). **Recommended:** add "a negative amount gives ⊥" to binding step 5. Original note: Money is "integer minor units", so negative integers seem to qualify. A
 negative request amount would *reduce* `consumed(b)` and `total_used`, which lets one request refill a budget.
 *Reading:* negative Money is malformed in acts and ⊥ in requests. *For acts, settled by Amendment 6.* Treating a
 negative amount in a request as ⊥ is still my own reading.
 
-**AMB-31 (L). The `money` flag on actions.** Appendix A has `"money": true/false` on each action, but no clause
+**AMB-31 (L). The `money` flag on actions.** **Settled by Amendment 10 binding step 5:** if the action's `money` is not set, the request's money is ⊥, even when the tool supplies an amount. `kernel_ref` now applies this in `map_tool_call` and `canonical_request`. Original note: Appendix A has `"money": true/false` on each action, but no clause
 uses it. *Reading:* it is ignored. Budgets, caps and money limits that apply to an action with no money are always
 unverifiable, so they HOLD.
 
 ## B. Canonicalization
 
-**AMB-7 (S). Case of the type name.** `IBAN:...` against `iban:...`: the canonical forms list only the value part.
+**AMB-7 (S). Case of the type name.** **Settled for requests by Amendment 10:** the `type:` prefix is compared case-insensitively and removed, and the result carries the action's declared type. *For acts,* the text says only that a value is "written `type:id`". `kernel_ref` matches the written type case-insensitively against the types declared by the scope's actions and uses the declared spelling, so `IBAN:fr76…` in an act becomes `iban:FR76…`. An implementation comparing the written type exactly would call it malformed (Amendment 7), which fails closed. Original note: `IBAN:...` against `iban:...`: the canonical forms list only the value part.
 *Reading:* type names are lower-cased.
 
-**AMB-8 (I). Untyped tool arguments.** The tool mapping supplies "the resource", but an IBAN argument usually has
+**AMB-8 (I). Untyped tool arguments.** **Settled by Amendment 10, partly differing from this reading:** `canon(resource_type, raw)` always produces the action's type. An untyped value takes that type, as before. A value with a *different* type prefix is no longer kept with its own type: the prefix becomes part of the value, so `repo:x` for `pay` gives `iban:REPO:X`. Original note: The tool mapping supplies "the resource", but an IBAN argument usually has
 no `iban:` prefix. *Reading:* an untyped resource takes the action's `resource_type`. A typed value of a different
 type is kept, and it only matches `any`.
 
-**AMB-9 (S). Canonical form of attribute values.** Only typed forms are listed (`role:`, `user:` and so on).
+**AMB-9 (S). Canonical form of attribute values.** **Settled by Amendment 10, which differs from my reading:** attribute (and purpose) values are compared exactly. There is no trimming and no case change, even for typed strings such as `user:Bob`, and `5 ≠ "5"`. `kernel_ref` no longer canonicalizes typed attribute strings. A non-string, non-integer value (float, boolean, list, object) is ⊥ in a request and malformed in an act. Earlier note: **Settled by Amendment 9.9:** attribute values need only be strings or integers. `kernel_ref` still canonicalizes typed strings it can canonicalize. A string it cannot canonicalize, such as a relative `file:` path, is kept as written and is no longer malformed or ⊥. Only typed forms are listed (`role:`, `user:` and so on).
 Untyped strings such as `purpose_code: "RENT"` or `role: "Admin"` have no stated canonical form. *Reading:* typed
 strings with a known type are canonicalized, other strings are compared exactly (case-sensitive), and integers are
 compared as integers, never against strings. A deployment that writes `"admin"` in a grant and `"Admin"` in a
 tool argument gets HOLD. The spec should either declare attribute types per action or require every attribute
 value to be typed. It never says which attributes are numeric.
 
-**AMB-32 (I). Other canonical details.** Whitespace around values is not stripped. The canonical `file:` root is
+**AMB-32 (I). Other canonical details.** **Settled by Amendment 10, which differs from parts of this reading.** Leading and trailing whitespace is now stripped from resource values, around the `type:` prefix too. `repo` is in the lower-case list. Any other type is left unchanged. An empty value after canonicalization is ⊥. A non-absolute `file:` value is ⊥ (malformed in an act). The root `/` is still my reading, see AMB-64. Original note: Whitespace around values is not stripped. The canonical `file:` root is
 `/`. `repo:` is lower-cased but not checked to be `owner/name`. An unknown type is left unchanged. A `file:` value
 that is not an absolute path cannot be canonicalized: it is ⊥ in requests and malformed in acts.
 
-**AMB-33 (S). Canonicalizing acts.** **Settled by Amendment 7:** a Match value that cannot be canonicalized is
+**AMB-33 (S). Canonicalizing acts.** **Amendment 10 makes the canonicalization rule normative for acts too:** `canon` applies with the written type (see AMB-7 for its case). **Settled by Amendment 7:** a Match value that cannot be canonicalized is
 malformed. For a resource, that means the value is not `type:id`, or its type is not declared by an action in the
 scope, or a `file:` id is not absolute. The spec requires canonical *requests*. For acts it is silent. *Reading:*
 Match values in acts are canonicalized the same way. An untyped resource value, or a non-absolute `file:` value,
@@ -124,7 +124,7 @@ language.
 
 ## D. Validity (§5.1, §9)
 
-**AMB-4 (S). What counts as a "restriction" for the assurance exemption.** §5.1 exempts "restrictions", and §5.3,
+**AMB-4 (S). What counts as a "restriction" for the assurance exemption.** **Settled by Amendment 9.3, which matches this reading:** forbid, revoke, budget and cap are exempt. Grant, delegate and lift are held to the minimum. §5.1 exempts "restrictions", and §5.3,
 headed "Restrictions in force", covers forbid and lift. *Reading:* the exempt ops are forbid, revoke, budget and
 cap, the ops that only remove authority. Lift *adds* authority back, so it must meet the minimum, as must grant
 and delegate. If revoke were not exempt, an inferred revocation would be ignored and the grant would stay usable.
@@ -156,7 +156,7 @@ that action is impossible.
 **AMB-17 (S). An action with no minimum and no `*`.** *Reading:* the minimum is `authenticated`, the most
 restrictive choice. An unknown level name is treated the same way.
 
-**AMB-39 (S). Which actions an act "concerns".** For scoped acts, the scope's actions. For a revoke by targets or
+**AMB-39 (S). Which actions an act "concerns".** **Settled by Amendment 9.3, which matches this reading:** a lift is held to the minimum for its target forbid's actions. For scoped acts, the scope's actions. For a revoke by targets or
 a lift, the targeted acts' actions, looked up in the record. If several actions are concerned, the highest
 minimum applies.
 
@@ -183,7 +183,11 @@ actions.
 (b) A ⊥ action is within reach of any non-empty action list. *Revised by Amendment 7's text for Amendment 5,
 which differs from my earlier reading:* only a **non-empty** list of catalog actions limits the reach. An empty
 list (now malformed) reaches every request. My earlier reading gave it no reach.
-(c) "Would authorize" is read as: some grant or delegation that authorizes q under §7.4 has a target in its chain.
+(c) *Settled by Amendment 9.8, which differs from my reading.* Originally I read "would authorize" as: some grant
+or delegation that authorizes q under §7.4 has a target in its chain. The amendment's reach is wider: q *may
+match* (§7.0) the scope of a target, or of a delegation descended from a target, and that act's subject admits
+q's agent, ignoring status and limits. `kernel_ref` now does this. Amendment 9.9 also puts a ⊥ action within the
+reach of every unreadable restriction. See AMB-61 for a ⊥ agent.
 (d) An unreadable `t` counts as `t ≤ τ`.
 (e) A duplicate-id entry is "not valid" and counts.
 (f) An entry with no usable id is labelled `#<position>`.
@@ -255,7 +259,7 @@ not atomic. Further points:
 - A revoked successor does not revive g. This follows from condition 3, which has no "h in force" requirement.
 - Superseding requires `rank(h) ≥ rank(g)`, so an equal-rank peer may supersede someone else's grant, as in AMB-30.
 
-**AMB-41 (S). "r.t ≥ g.t" with equal t.** *Reading:* acts are ordered by `(t, append position)`. A revoke ends g
+**AMB-41 (S). "r.t ≥ g.t" with equal t.** **Settled by Amendment 9.4, which matches this reading.** *Reading:* acts are ordered by `(t, append position)`. A revoke ends g
 only if it comes strictly after g in that order. The same order decides lifts (`f.t ≤ l.t`) and "issued after"
 in Conflict. So a revoke that has the same `t` but was appended *before* g does not end it, which is consistent
 with Re-grant.
@@ -308,17 +312,17 @@ guarantees containment, but limits are checked along the whole chain.
 
 ## H. The decision (§7)
 
-**AMB-26 (L). A cap against ⊥ money or another currency.** §7.3 says nothing about either case. *Reading:* HOLD
+**AMB-26 (L). A cap against ⊥ money or another currency.** **Settled by Amendment 9.2, which matches this reading:** `cap-unverifiable`, and no confirmation resolves it. §7.3 says nothing about either case. *Reading:* HOLD
 with the new reason `cap-unverifiable`, by analogy with budgets.
 
-**AMB-23 (S). What "a confirmation for exactly q" is.** There is no confirmation op. *Reading:* a valid grant, in
+**AMB-23 (S). What "a confirmation for exactly q" is.** **Settled by Amendment 9.1, which adds one requirement to this reading:** `limits.count = 1`. `kernel_ref` now requires it. The proposed confirmation in `needed` carries `count: 1` as well. **Amendment 9.10:** a confirmation is single-use. The confirming grant must also pass its own limits along its chain (§7.4), so a spent `count = 1` no longer confirms. See AMB-63 for a gap this leaves. There is no confirmation op. *Reading:* a valid grant, in
 force, whose assurance is at least `cap_confirmation_level`, whose subject admits `q.agent`, whose scope is
 exactly q (AMB-22), and whose `per_call` equals `q.money` (same amount and currency). A confirmation for a larger
 amount does not count. This is "exactly q", though "at least" would be defensible. Unresolved: whether
 `cap_confirmation_level` must be at or above the action's minimum assurance. If it is below, the confirming grant
 is invalid anyway.
 
-**AMB-22 (S). "Scope is exactly q".** A singleton set over action, resource, every signature attribute and
+**AMB-22 (S). "Scope is exactly q".** **Settled by Amendment 9.1, which is stricter than this reading:** resource and attributes must be written as `{"eq": ...}` and purpose as `{"eq": q.purpose}`. A singleton `in` or a purpose clause that is equivalent to a singleton no longer counts. `kernel_ref` now checks the literal form. A singleton set over action, resource, every signature attribute and
 purpose. If `q.purpose` is ⊥, the scope must have no purpose clause. Otherwise the purpose clause must admit
 exactly `{q.purpose}` within catalog ∪ {⊥}. If q has ⊥ in action, resource or any signature attribute, no exact
 scope exists, and the needed fields are reported instead.
@@ -349,7 +353,7 @@ grant that is invalid only because of its assurance, `confirm-act:<id>`. Otherwi
 is reported even when no grant would authorize anyway, and every applicable budget and cap is evaluated rather
 than stopping at the first.
 
-**AMB-25 (L). Ledger entries whose in-scope status is unknown.** An entry with ⊥ in a field that a budget's scope
+**AMB-25 (L). Ledger entries whose in-scope status is unknown.** **Settled by Amendment 9.5, which differs from this reading:** an entry counts only if its request time is within the window and its request matches the budget's scope. Entries with ⊥ time, and entries that only may match, are no longer counted. Original reading, kept for the record: An entry with ⊥ in a field that a budget's scope
 inspects is *counted* toward that budget (conservative). An entry with ⊥ time is counted in every window.
 
 **AMB-21 (L). An attributed entry with ⊥ money or another currency, against a grant's `total`.** *Reading:* the
@@ -365,7 +369,7 @@ alone, not on append order.
 
 ## I. Ledger and concurrency (§8)
 
-**AMB-28 (I). Settling an expired reservation.** "Expired reservations count as released". *Reading:* settle and
+**AMB-28 (I). Settling an expired reservation.** **Lifetime settled by Amendment 9.7:** a reservation is live while τ < decision time + `reservation_ttl` (from the deployment, default 60), unless it is settled or released. `reserve()` now derives `expires` from that. Its `expires` argument remains only as a non-normative test override. **Amendment 9.13:** liveness reads the entry's `expires` field. An entry without an integer `expires`, including a missing field, `null`, a string, a float or a boolean, is live (fail closed). Before this, `kernel_ref` raised an error on a missing or `null` field. Refusing to settle an expired reservation is still my reading. "Expired reservations count as released". *Reading:* settle and
 release are refused once `τ ≥ expires`. Expiry is half-open, so a reservation is live while `τ < expires`.
 Ledger entries carry no time of their own, so whether a settle came before expiry cannot be audited from the
 ledger. **Gap:** the hash-chained ledger cannot prove that an execution happened while its reservation was live.
@@ -379,7 +383,7 @@ locked itself, so acts may be appended concurrently. Serializability therefore h
 record appends. Revalidation is the only defense against a concurrent revocation, and the window between
 revalidation and execution is out of scope by §8's last sentence.
 
-**AMB-29 (L). What revalidation counts as "changes the decision".** *Reading:* the request is re-decided at the
+**AMB-29 (L). What revalidation counts as "changes the decision".** **Amendment 9.5 and 9.6 confirm part of this reading:** revalidation evaluates at execution time, leaves out the step's own reservation, and withdraws the action if a grant expired. Releasing the reservation when the attribution chain changes is still my reading. *Reading:* the request is re-decided at the
 current τ, excluding the reservation's own consumption, which would otherwise make every `count: 1` reservation
 fail its own revalidation. The reservation survives only if the result is still ALLOW *with the same
 attribution chain*. A changed chain also releases it, because the recorded consumption would otherwise be booked
@@ -398,6 +402,40 @@ distinct `t`.
 
 **AMB-60 (I). Appendix A redundancies.** `actions.<a>.resource` (for example `"account"`) names something that
 nothing uses. The tool mapping supplies the argument name instead. *Reading:* ignored.
+
+**AMB-61 (S). A ⊥ agent in Amendment 9.8.** **Settled by Amendment 9.12, which matches this reading.** Amendment 9.8 requires that "that act's subject admits" q's agent, but
+says nothing about a ⊥ agent. §3 says ⊥ matches only `any`. Amendment 9.8 says the reach "errs toward holding",
+and 9.9 treats other ⊥ fields as may-match. *Reading:* a ⊥ agent is admitted by every subject, so it is within
+reach.
+
+**AMB-62 (I). Targets in Amendment 9.8 must be readable acts.** **Settled by Amendment 9.12, which matches this reading,** including that an invalid target's descendants add nothing. The reach uses "the scope of a target". A target
+that is missing, or is itself invalid, has no readable scope and contributes nothing. Its descendants are found
+by following `parent` links among valid acts.
+
+**AMB-63 (S). A single-use confirmation can be reused when another grant gets the attribution.** **Settled by Amendment 9.14 with the second fix below.** The confirming grant is appended to the attribution and reservation chain after the authorizing chain. If several confirmations qualify, the earliest by `(t, position)` is used, and it is appended only once. Its `count = 1` is spent, so a repeat gives HOLD `over-cap`. `kernel_ref` implements this, and `test_10_14_confirmation_consumed_despite_earlier_grant` replaces the test that pinned the gap. Original analysis: Under 9.10 a
+confirmation is spent only when a reservation's chain includes it. But §8 attributes an ALLOW to the authorizing
+grant with the earliest `t`, and a confirmation is normally issued *after* the general grant it supplements. In
+`[g (general, t=0), cap, conf (exact q, count 1, t=50)]`, every over-cap request for exactly q is attributed to
+`g`, so `conf` is never consumed and confirms every repeat. Before point 14, `kernel_ref` implemented §8 and 9.10 literally and
+pinned this behaviour in a test. Two fixes are possible: attribute a request that
+needed a cap confirmation to the confirming grant, or record the confirmation in the reservation's chain. Point 14 chose the second.
+
+**AMB-64 (I). The `file:` root under Amendment 10.** Step 3 says to normalize the path, resolving `..` at the root
+to the root, and to remove "a trailing `/`". Step 4 says an empty value is ⊥. Read literally, `file:/` loses its
+only `/`, becomes empty, and so is ⊥. *Reading:* the root stays `file:/`. Trailing-slash removal applies to
+non-root paths, which POSIX normalization already handles. Otherwise a `prefix: "file:/"` scope, meaning every
+file, would be malformed.
+
+**AMB-65 (I). A currency of only whitespace.** Step 5 requires "a non-empty string" and then applies
+`upper(strip(...))`. *Reading:* if the currency is empty after stripping, money is ⊥. No ISO 4217 check is made
+on request currencies. A currency like `EURO` binds as written, and is then incomparable with every limit.
+
+**AMB-66 (I). `canonical_request` for requests given as objects.** Amendment 10 defines binding from a tool call.
+`kernel_ref`'s `canonical_request`, applied by `decide` to a request object, uses the same rules. A request whose
+action is ⊥ or not in the catalog becomes `(agent, ⊥, ⊥, {}, ⊥, ⊥, time)`. A missing attribute key is ⊥. The
+resource goes through `canon(resource_type, ·)`. Money is ⊥ unless the action declares it. The purpose is exact
+and must be in the catalog. These rules are idempotent, so already-canonical requests from the ledger are
+unchanged.
 
 ---
 

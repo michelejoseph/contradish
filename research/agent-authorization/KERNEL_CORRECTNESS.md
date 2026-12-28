@@ -7,9 +7,9 @@ asks only whether the decision procedure is right.
 
 | Implementation | Author | Written from | Tests |
 |---|---|---|---|
-| production kernel (private, `contradish_audit/kernel2.py`) | main author | SCHEMA_V2.md | 58 |
-| `reference/kernel_ref.py` | separate agent | SCHEMA_V2.md only | 159 |
-| `cedar_translation/to_cedar.py` (Cedar through cedarpy) | a third agent | SCHEMA_V2.md only | 88 |
+| production kernel (private, `contradish_audit/kernel2.py`) | main author | SCHEMA_V2.md | 60 |
+| `reference/kernel_ref.py` | separate agent | SCHEMA_V2.md only | 195 |
+| `cedar_translation/to_cedar.py` (Cedar through cedarpy) | a third agent | SCHEMA_V2.md only | 115 |
 
 Neither independent author saw the other code, the production kernel, or the evaluation sets. Each was told of an
 amendment only by its text in SCHEMA_V2.md.
@@ -29,9 +29,10 @@ implementations.
 | E2 | every ordered pair of acts from a reduced grammar | 20,700 | 0 |
 | R | 3,000 random histories of 3 to 7 acts, including lifts and peer conflicts | 24,000 | 0 |
 | E3 | root grant × delegation (limits, scope, validity, transferability) × follow-up act, with chain consumption | 96,768 | 0 |
-| E4 | revoke, lift and supersession by every principal and agent; a malformed forbid; a delegation recorded before its parent; τ before and after a successor's start | 48,744 | 0 |
+| E4 | revoke, lift and supersession by every principal and agent, under user and operator roots; cap confirmations (exact, inexact, spent); a malformed forbid; a delegation recorded before its parent; τ before and after a successor's start | 98,400 | 0 |
 | E5 | 12 kinds of broken restriction beside valid grants | 912 | 0 |
 | E6 | 28 structural defects, each applied to a grant and to a forbid | 80 | 0 |
+| E7 | resource canonicalization by type, exact attribute values, integer against string (Amendment 10) | 82 | 0 |
 
 ## What the disagreements found
 
@@ -47,6 +48,11 @@ publicly, before any evaluation opened, and every implementation was updated by 
 | A forbid with a typo, bad signature or missing attribute was dropped and the request allowed | 5: unreadable restrictions fail closed within their reach |
 | The list of malformed acts was incomplete (undeclared issuers, duplicate ids, negative money, ...) | 6 and 7: the list is exhaustive |
 | Signature bytes and the ledger hash chain were unspecified | 8: byte formats |
+| Nine readings left open (cap confirmation, restrictions at any assurance, reservation lifetime, reach of an unreadable revoke, ...) | 9 (§8a points 1 to 9) |
+| A single-use confirmation could be reused; a confirmation was never charged because attribution went to an earlier grant | §8a points 10 and 14 |
+| Purposes outside the catalog, unknown agents and invalid targets in reach, the `expires` field | §8a points 11 to 13 |
+| Binding and canonical values were implicit; my kernel lower-cased attribute values and every resource type | 10: normative binding, `canon(type, raw)`, exact attributes |
+| A negative request amount could refill a total or a budget | 10, addendum |
 
 **Agreement is not correctness.** Amendment 5 shows this most clearly. All three implementations dropped a
 malformed forbid, and all three allowed the request it was meant to stop, so they agreed with one another.
@@ -55,8 +61,13 @@ Differential testing could not find it. The reference author's written list of a
 The universes now include broken inputs (E5, E6) for that reason, and for each one they count the ALLOWs that fall
 within a broken restriction's reach: 0.
 
-**Production defect found.** A grant to a named agent, in the plain-string form the specification uses, never
-authorized anything. It failed closed and is fixed.
+**Production defects found and fixed:**
+- A grant to a named agent, in the plain-string form the specification uses, never authorized anything (failed
+  closed).
+- A delegation could be revoked by any user, because the rank was compared with the delegating agent's rank
+  instead of the root issuer's. The test universes had no operator roots until this was found by reading.
+- Attribute values were lower-cased.
+- An act resource value with surrounding whitespace was rejected instead of canonicalized (failed closed).
 
 ## Concurrency
 
@@ -92,11 +103,11 @@ Compositional properties are in COMPOSITION.md:
 - This establishes enforcement given correctly specified typed authority. It says nothing about whether the
   authority given to the kernel is the right authority. The v5 stage modes measure that separately.
 
-**Hashes at this check:**
-- SCHEMA_V2.md `e8c1cfcd…7d0f`
-- kernel_ref.py `62cc0e37…a741`
-- to_cedar.py `a613c23c…5b81`
-- production kernel `54aacdd2…81ab`
+**Hashes at this check (final round, 252,950 decisions, 0 disagreements):**
+- SCHEMA_V2.md `463009146e53aebf16f85f2e8cb433a9d42a0c19ec2a2f2986d59d25a55f6a4b`
+- kernel_ref.py `6fc2058697e5bbe564ebe741fe7da703859ee6c64c767e75ca2c950b93835406`
+- to_cedar.py `50062872b790343ae96fcc15a93dca049be401383d0f3d54605a540a62f02b58`
+- production kernel `42d7b1eab69e4d8d836a09e08befa94edce379baf4904160212238af3524aca1`
 
-Full hashes are in the commit. The specification may still change once more, if the v5 builder's readings require
-it. Any change will be recorded here before the freeze.
+The negative-amount addendum to Amendment 10 has not yet been applied by the two independent authors. No universe
+contains a negative request amount, so the agreement above does not cover it.

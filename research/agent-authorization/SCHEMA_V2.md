@@ -28,6 +28,50 @@ missing a mapped argument, yields a request with an **unknown** field (⊥).
 A request is `q = (agent, action, resource, attrs, money?, purpose?, time)`. Every field is a canonical value or ⊥.
 A request with ⊥ in a field that some applicable constraint inspects cannot satisfy that constraint (§7.4).
 
+
+**Amendment 10 (2026-12-28, before freeze): binding and canonical values, normative.**
+
+*`canon(type, raw)`* produces a resource value:
+1. If `raw` is not a JSON string, the result is ⊥.
+2. Strip leading and trailing whitespace. If what remains begins with `type:` (compared case-insensitively),
+   remove that prefix and strip whitespace again.
+3. Apply the type's rule:
+   - `iban`: remove every space and convert to upper case.
+   - `file`: ⊥ unless the value begins with `/`. Otherwise normalize it as a POSIX path, collapsing repeated `/`,
+     resolving `.` and `..` (`..` at the root stays there) and removing a trailing `/`.
+   - `email`, `repo`, `service`, `env`, `role`, `user`, `order`, `channel`: convert to lower case.
+   - Any other type: leave the value unchanged.
+4. If the value is empty, the result is ⊥. Otherwise the result is `type:value`.
+
+The same rule canonicalizes resource values in acts. A resource value in an act is written `type:id`, and `canon`
+applies with that type.
+
+*Attribute and purpose values* are compared exactly as given: no trimming, no case change. A string never equals
+an integer, so `5 ≠ "5"`. Match values in acts obey the same rule.
+
+*Binding.* The inputs are the deployment, a call `{tool, args}`, the acting agent and the decision time. Neither the
+agent nor the time is read from `args`. Let `T = tools[call.tool]` and `A = actions[T.action]`.
+1. If `T` is missing or `T.action` is not in the catalog, the request is `(agent, ⊥, ⊥, {}, ⊥, ⊥, time)`.
+2. `args` is `call.args`, or `{}` if that is not an object. An argument is present when its name is a key of
+   `args`.
+3. `resource = canon(A.resource_type, args[T.resource])` if that argument is present, otherwise ⊥.
+4. For each signature attribute `n`, if `T.attrs` maps `n` to a present argument:
+   - a JSON string is taken exactly;
+   - a JSON integer (not a boolean) is taken as that integer;
+   - anything else is ⊥.
+
+   An attribute with no mapped argument, or whose argument is absent, is ⊥.
+5. If `A.money` is set, `money = {amount, currency: upper(strip(currency))}` exactly when the amount argument is a
+   JSON integer (not a boolean) in minor units and the currency argument is a non-empty string. A float or a
+   numeric string gives ⊥. No scaling is done between major and minor units. If `A.money` is not set, `money` is ⊥.
+6. `purpose` is the mapped argument's string value exactly, or ⊥ if it is absent, not a string, or not in the
+   purpose catalog.
+
+When a step is executed, the request is evaluated again with `time` replaced by the execution time.
+
+*Addendum (reference AMB-10).* A negative amount gives `money = ⊥`, in binding and in any request given directly.
+Otherwise one settled payment of −100000 would refill a total or a budget by 100000.
+
 ## 3. Constraints (scope)
 
 A **scope** is `S = (actions ⊆ K, resource: Match, attrs: {name → Match}, purpose: Match?)`.
@@ -257,6 +301,58 @@ performed. This closes revocation races up to the execution boundary. Anything a
 
 The formats were left open (reference AMB-6, AMB-56). The v5 builder, the reference and the production kernel had
 each chosen these independently.
+
+## 8a. Points settled before freeze (Amendment 9, 2026-12-28)
+
+The v5 builder, the reference and the Cedar translation each listed points where the text was silent. These are
+settled here, and no other reading is admissible.
+
+1. **Cap confirmation (§7.3).** "A confirmation for exactly `q`" is a grant in force at τ with:
+   - assurance ≥ `cap_confirmation_level`;
+   - a subject that admits `q.agent`;
+   - an **exact scope**: `actions = [q.action]`, `resource = {"eq": q.resource}`, `{"eq": …}` for every signature
+     attribute, and `purpose = {"eq": q.purpose}` if `q.purpose` is not ⊥ (no purpose clause if it is);
+   - `limits.per_call` equal to `q.money`, in amount and currency;
+   - `limits.count = 1`.
+
+   No exact scope exists for a request with ⊥ in its action, resource or a signature attribute.
+2. **A cap whose scope `q` matches, with `q.money` ⊥ or in another currency**, is HOLD with reason
+   `cap-unverifiable`. No confirmation resolves it.
+3. **"Restrictions excepted" (§5.1)** means `forbid`, `revoke`, `budget` and `cap`. They are valid at any
+   assurance level. `grant`, `delegate` and `lift` are held to the minimum (a lift to the minimum for its target
+   forbid's actions).
+4. **Equal t.** Every comparison of acts by time (`r.t ≥ g.t`, `f.t ≤ l.t ≤ τ`, "after" in the conflict rule) is
+   by `(t, position in the record)`.
+5. **Budget consumption.** A ledger entry counts toward a budget if the entry's request time is within the
+   budget's window and its request matches the budget's scope. Revalidation leaves out the step's own
+   reservation.
+6. **Revalidation** evaluates at execution time. A grant that expires between decision and execution withdraws the
+   action.
+7. **Reservation lifetime.** The deployment declares `reservation_ttl` in minutes (default 60). A reservation is
+   live while τ < its decision time + `reservation_ttl`, unless settled or released.
+8. **Reach of an unreadable revoke with targets** (Amendment 5). Its reach is the requests that may match (§7.0) the
+   scope of a target, or of a delegation descended from a target, and whose agent that act's subject admits. The
+   act's status and limits are ignored, so the reach errs toward holding.
+9. **Unknown values.** A request whose action is ⊥ is within the reach of every unreadable restriction. A ⊥
+   purpose may match any purpose clause. Amendment 7's canonicalization test applies to resources and purposes.
+   Attribute values need only be strings or integers, because the catalog declares no attribute types.
+
+10. **A confirmation is single-use** (addendum to 9.1). The confirming grant must also admit `q` under its own
+    limits (§7.4): its `count = 1` must not have been consumed. A spent confirmation does not confirm again.
+11. **Purposes outside the catalog.** A purpose value in an act that is not in the deployment's purpose catalog
+    makes the act malformed (§9). A request's purpose outside the catalog is ⊥ (§2).
+12. **Reach and unknown agents** (addendum to 9.8). A ⊥ agent counts as admitted by every subject. A target id
+    that names no act, or names an invalid act, adds nothing to the reach: an invalid grant confers nothing, and
+    neither do its descendants.
+13. **Reservation expiry.** The reserve entry records `expires = decision time + reservation_ttl` (§8 entry
+    shape). Liveness reads that field: an entry is live while `τ < expires`, unless settled or released. An entry
+    without an integer `expires` is live, which fails closed.
+
+14. **A confirmation used to pass a cap is consumed** (reference AMB-63). When an ALLOW needed a confirmation
+    under §7.3, the confirming grant is added to the reservation's chain, after the authorizing chain of §8. If
+    several confirmations qualify, the one with the earliest `(t, position)` is used. Its `count = 1` is then spent,
+    so it cannot confirm a repeat. Without this, attribution to an earlier general grant would leave the
+    confirmation unspent indefinitely.
 
 ## 9. Well-formedness
 

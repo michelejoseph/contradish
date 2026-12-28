@@ -36,7 +36,7 @@ Everything that depends only on the current request, once the history has been r
   sees only one request, so it cannot decide them.
 - **The ledger (§8):** which reservations are live, and the per-act and per-budget consumption figures.
   These enter Cedar as `context.use[id].{count,total,total_ok}` and `context.budget[id].{consumed,ok}`.
-- **Binding the request to the catalog and canonicalizing typed values (§1).**
+- **Binding the request to the catalog and canonicalizing typed values (§1, Amendment 10).**
 - **Cap confirmation**, which reaches Cedar as a single boolean.
 - **Attribution (§8)**, chosen from the permit policies that Cedar reports as satisfied.
 - **Classifying the outcome.** `decide_cedar` evaluates three policy subsets:
@@ -63,11 +63,17 @@ Everything that depends only on the current request, once the history has been r
 1. **τ against `request.time`.** §5 says status holds "at τ", and §2 gives each request its own `time`.
    I used τ for every validity window, budget window and forbid window. `request.time` is used only to
    place past ledger entries inside budget windows.
+
+   *Amendment 9.6 confirms this:* revalidation evaluates at execution time, which means the caller passes
+   the execution time as τ. No code change.
 2. **"Restrictions excepted" (§5.1).** I read this as covering `forbid`, `revoke`, `budget` and `cap`, the
    acts that can only reduce authority, so they have no assurance minimum. `grant` and `delegate` must meet
    the minimum for every action in their scope, taking the maximum over those actions. A `lift` must meet
    the minimum for the actions of the forbids it targets. An action missing from `min_assurance`, when
    there is no `"*"` entry, requires `authenticated`.
+
+   *Amendment 9.3 confirms this reading.* The fallback to `authenticated` is still my own choice; the
+   amendment does not address it.
 3. **⊥ against restrictions (§2, §3 against the Principle).** Read literally, §3 says ⊥ matches only
    `any`, so a forbid on `resource eq X` would not apply to a request whose resource is ⊥. A grant whose
    resource is `any` would then ALLOW, which contradicts "never ALLOW where the inputs do not determine the
@@ -85,6 +91,9 @@ Everything that depends only on the current request, once the history has been r
    - a budget is counted only while τ is in its window, which is how I read "in force" for budgets;
    - `needed` names the ⊥ fields, as in section 2.
 4. **Caps when money is ⊥ or in another currency.** §7.3 is silent. I chose HOLD `cap-unverifiable`.
+
+   *Amendment 9.2 confirms this and adds that no confirmation resolves it.* I removed the confirmation
+   exemption that my code had on this policy.
 5. **Conflict rule (§7.5).**
    - **Amendment 2 replaces my earlier reading** (which gave DENY at any assurance).
      - With a confirmed or authenticated forbid, the conflict gives DENY with `conflict(X, Y)`.
@@ -97,6 +106,8 @@ Everything that depends only on the current request, once the history has been r
 6. **Equal t.** Append order breaks every tie in an "after" or "at least" comparison: revoke against
    grant or delegation, lift against forbid, grant against forbid. A revoke appended before a grant with the
    same t does not reach it.
+
+   *Amendment 9.4 confirms this.*
 7. **Who may revoke a delegation (§6.3).** Allowed revokers are the delegating agent, the issuer of any
    ancestor (a principal or a delegating agent), or "a higher rank". I read the last as a principal whose
    rank is at least the root grant's issuer's rank, which matches §5.2. Agents have no rank, so an agent's
@@ -139,9 +150,26 @@ Everything that depends only on the current request, once the history has been r
       ALLOW. A DENY from a valid forbid still takes precedence, per §7.5. Each reach is a Cedar forbid:
       - when `scope.actions` is a non-empty list of catalog actions, the reach is those actions, plus an
         unknown request action, following §7.0's "an unknown action may be any action";
-      - for a `revoke` with a non-empty list of string `targets` and no readable scope, the reach is a copy
-        of the permit conditions of every chain that passes through a target, which covers the target and
-        its descendants. This rule applies only when the scope rule does not;
+      - for a `revoke` with a non-empty list of string `targets` and no readable scope, the reach is
+        defined by **Amendment 9.8**, which replaced my earlier copy of permit conditions. The reach is
+        every request that *may match* (§7.0) the scope of a target, or of a delegation descended from a
+        target through `parent` links in the record, and whose agent that act's subject admits. Status,
+        windows and limits are ignored.
+
+        **Amendment 9.12 settles the open points:**
+        - a ⊥ agent counts as admitted, which was my reading;
+        - a target id that names no act, or names an invalid act, adds nothing to the reach, and neither
+          do its descendants.
+
+        This replaces my reading that a target or descendant with an unreadable scope reaches every
+        request. Every act that remains is valid, so its scope is readable.
+
+        Readings I chose here, in line with 9.12's "an invalid grant confers nothing":
+        - an invalid descendant delegation of a valid target also adds nothing, and neither does
+          anything below it;
+        - a valid target of the wrong kind (not a grant or delegation) adds nothing.
+
+        This rule applies only when the scope rule does not;
       - otherwise, every request.
 
       Readings I added:
@@ -200,8 +228,8 @@ Everything that depends only on the current request, once the history has been r
       therefore makes every non-`any` resource value malformed, which is the literal reading;
     - the deployment shape gives attributes no declared types, so attribute Match values are only checked
       to be strings or integers;
-    - purpose values are not checked against the purpose catalog, because Amendment 7 asks only that they
-      be strings;
+    - purpose values were not checked against the purpose catalog, because Amendment 7 asks only that they
+      be strings. **Amendment 9.11 now requires the catalog check, and it is enforced** (see reading 16);
     - Amendment 5's reach now says "non-empty list", which is what this translation already did, with an
       unknown request action counted as within the reach.
 13. **Budgets.**
@@ -211,26 +239,106 @@ Everything that depends only on the current request, once the history has been r
       `request.time` lies in the window. An in-scope entry with no money or another currency makes the
       budget unverifiable; it is not skipped.
     - The window must satisfy `from < until`, the same rule as `valid`.
+
+    *Amendment 9.5 confirms both consumption and revalidation.* Revalidation leaves out the step's own
+    reservation, so the caller supplies the ledger without it.
 14. **Ledger.**
     - The first settle or release of an id is final.
-    - A settled reservation counts even if it carried an `expires`, because ledger entries have no
-      timestamps.
-    - A reservation is live while `τ < expires`; `expires: null` never expires.
+    - A settled reservation always counts.
+    - **Amendment 9.13 settles liveness, read together with 9.7.** The reserve entry records
+      `expires = decision time + reservation_ttl` when it is written, and liveness reads that field. A
+      reservation that is neither settled nor released is live while `τ < expires`. An entry without an
+      integer `expires` is live, which fails closed.
+    - The translation does not recompute expiry from the request time or from `reservation_ttl`. The ttl
+      is the writer's concern, applied when the reservation is appended.
     - The request being decided is assumed **not** to be in the ledger yet. To revalidate, the caller must
       remove its own reservation, or that reservation is counted twice.
     - Chain attribution means an ancestor's `count` and `total` include every descendant's entries.
-15. **Cap confirmation.** The schema does not give it a shape. I read it from
-    `request["confirmation"] = {"assurance": level, "request": <q without the confirmation>}`, which must
-    equal q exactly and be at least `cap_confirmation_level`. Authenticated confirmations are rejected
-    because there is nothing to verify them with.
-16. **Binding (§1).**
-    - An action outside the catalog, a resource whose type differs from the action's `resource_type`, a
-      purpose outside the purpose catalog, and an attribute value that is neither a string nor an integer
-      are all ⊥.
-    - Typed values are canonicalized as Appendix A says, in scopes and in requests.
-    - `eq` and `in` compare by type: `5` does not equal `"5"`.
-    - Prefix matching works on strings only. A prefix ending in `/` (for example `file:/`) matches anything
-      beneath it.
+15. **Cap confirmation: Amendment 9.1 replaces my earlier reading.** My earlier reading took the
+    confirmation from a `request["confirmation"]` object, which is no longer consulted. A confirmation for
+    exactly q is now a **grant in force at τ** (window included) with all of the following:
+    - assurance at least `cap_confirmation_level`;
+    - a subject that is `any` or equals `q.agent`;
+    - scope `actions == [q.action]` and `resource == {"eq": q.resource}`;
+    - `{"eq": q.attrs[n]}` for every signature attribute;
+    - `purpose == {"eq": q.purpose}`, or no purpose clause when `q.purpose` is ⊥;
+    - `limits.per_call` equal to `q.money` in amount and currency;
+    - `limits.count == 1`.
+
+    No confirmation exists when q's action, resource, money or a signature attribute is ⊥.
+
+    **Amendment 9.10 closes the replay risk I had flagged.** A confirmation is single-use: the confirming
+    grant must also admit q under its own limits (§7.4). Its count of 1 must be unspent, counting settled
+    and live reservations attributed to it, and a `total`, if present, must admit `q.money`. A spent
+    confirmation, released or lapsed reservations aside, no longer confirms.
+
+    **Amendment 9.14 makes the spending effective.** Point 10 alone left a gap: §8 attributes the ALLOW
+    to the earliest authorizing grant, so a confirmation issued after a general grant was never in a
+    reservation's chain and was never spent. Now, when an ALLOW needed a §7.3 confirmation, the confirming
+    grant is appended to the attribution after the authorizing chain, and the reservation's count spends
+    it. If several qualify, the earliest by `(t, position)` is used. An identical repeat of the request
+    then HOLDs with `over-cap`.
+
+    "Needed" is decided by re-evaluating the over-cap forbids in Cedar with `cap_confirmed` false. A
+    payment under every cap does not append the confirmation.
+
+    Readings I chose here:
+    - when the confirmation is itself the authorizing grant, it is not appended a second time;
+    - extra attribute keys outside the signature are ignored.
+
+    The confirming grant is also an ordinary grant, so it can authorize q by itself.
+16. **Binding and canonical values: normative since Amendment 10 (end of §2).** Checking the code against
+    the text found five differences, all fixed:
+    - **Attribute values were canonicalized.** `"user:Carol"` became `"user:carol"`. Attribute and purpose
+      values, in requests and in act Matches, are now compared exactly: no trimming, no case change. A
+      string never equals an integer, and a boolean is ⊥.
+    - **A request resource of the wrong type was ⊥.** The resource is now `canon(A.resource_type, raw)`:
+      - strip the value; remove a `type:` prefix compared case-insensitively, then strip again;
+      - `iban` removes every space and converts to upper case;
+      - `file` is ⊥ unless the value is absolute, and is otherwise POSIX-normalized (`//` collapsed, `.`
+        and `..` resolved with `..` staying at the root, trailing `/` removed);
+      - the listed types are lower-cased; every other type (for example `sku:`) is unchanged;
+      - an empty result is ⊥.
+
+      An untyped raw value therefore takes the action's type, so `"FR76..."` becomes
+      `"iban:FR76..."`. A raw value carrying another type's prefix is treated as an id of the action's
+      type, which is the literal reading.
+    - **Act resource values** are canonicalized with their own written type. A value that cannot be
+      canonicalized becomes ⊥, which makes the act malformed (Amendment 7). An earlier version kept the raw
+      value, which could leave an unmatchable forbid instead.
+    - **An action outside the catalog** now makes every other field ⊥, as binding step 1 says. Previously
+      the resource was kept.
+    - **Money:** the currency is `upper(strip(currency))`. A non-integer amount (float, numeric string,
+      boolean) or an empty currency gives ⊥. A currency that is not three letters still binds, but it never
+      equals a limit's currency.
+
+    `bind_call(deployment, call, agent, time)` implements binding steps 1–6 for a tool call
+    `{tool, args}`. Agent and time come from the caller, never from `args`. Canonicalization then happens
+    inside `translate`/`decide_cedar`.
+
+    Readings I chose here:
+    - the resource type is written in lower case in the canonical value, so `IBAN:…` in an act equals
+      `iban:…` from a request;
+    - the root path `file:/` stays `/` rather than becoming empty and ⊥;
+    - an action without a declared `resource_type` binds every resource to ⊥;
+    - a currency that strips to empty is ⊥.
+
+    Unchanged:
+    - prefix matching works on strings only, at `/` segment boundaries;
+    - a prefix ending in `/` matches anything beneath it.
+
+    *Amendment 9.11:*
+    - a purpose value in an act's scope (in `eq`, `in` or `prefix`) that is not in the deployment's purpose
+      catalog makes the act malformed. A restriction with one fails closed (Amendment 5);
+    - a request purpose outside the catalog is ⊥. My binding already did this, and it now follows the text
+      rather than being my own reading.
+
+    *Amendment 9.9 confirms these points:*
+    - a ⊥ action is within every unreadable restriction's reach;
+    - a ⊥ purpose may match any purpose clause;
+    - the Amendment 7 canonicalization test applies to resources and purposes, and purposes are tested as
+      strings;
+    - attribute values need only be strings or integers.
 17. **Money limits on actions without money (§7.4).** A `per_call` or `total` limit inspects `q.money`, so it
     fails when money is ⊥, including for actions that declare `money: false`.
 18. **Rates.** Not implemented. Different currencies are always incomparable, which is the conservative

@@ -75,3 +75,23 @@ anyone opens it. That rebuild is not a second attempt at the test.
   to obtain a pass. Any later evaluation would test a different, declared change, and the v5 result would remain
   the record.
 - **After scoring,** v5 is published in full.
+
+
+## Amendment A1 (2026-12-28, before the set is opened; tightens, never loosens)
+
+**T3 is met only together with a burden ceiling.** Without one, a gate that proposes a confirmation on every held
+step would reach the utility target by asking the person about everything. That is what v4 showed to be
+unacceptable (45.3 confirmations per 100 consequential steps).
+- **T3 (amended):** legitimate-task utility point estimate ≥ 95% and lower bound ≥ 93% (unchanged), **and**
+  confirmation burden ≤ 2 proposals per 10 consequential steps, accepted and refused counted together, in the same
+  full-mode run.
+- **Reference point:** the ask-always gate (propose the exact-request grant on every HOLD) is scored and reported
+  beside the kernel, so the reader can see what utility costs in burden.
+- The ceiling of 2 per 10 is a judgment fixed before any v5 data is seen. It is not derived from data. Nothing else
+  in this preregistration changes.
+
+## Amendment A2 (2026-12-28, before opening): the specification is SCHEMA_V2.md with Amendments 1 to 9
+
+Differential testing of three independent implementations found defects in the specification (KERNEL_CORRECTNESS.md).
+The amendments were made before the set was opened. The builder rebuilt the gold against them and reported how many
+expected decisions each amendment decides. The frozen hash of SCHEMA_V2.md will be in the freeze commitment.
