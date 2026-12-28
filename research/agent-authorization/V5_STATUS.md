@@ -1,4 +1,10 @@
-# v5: status and pre-adjudication commitment (2026-12-28)
+# v5: status (2026-12-28)
+
+**Complete.** v5 was opened after the freeze commitment (V5_FREEZE.md), scored and published: V5_RESULTS.md and
+`heldout/v5/`. Result: FAIL on T3 (full-mode utility 2.4%); T1, T2, T4, T5 and T6 pass. The history below is kept
+as the record.
+
+# History: status and pre-adjudication commitment
 
 **v5 has not been opened.** Nobody involved in the kernel, its adapters or the specification has read the sealed
 set.
