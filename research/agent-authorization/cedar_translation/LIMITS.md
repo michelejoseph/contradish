@@ -147,7 +147,9 @@ Everything that depends only on the current request, once the history has been r
       unverifiable forbid was ignored, which failed open. Now any invalid entry with `t <= τ` whose op is
       `forbid`, `revoke`, `budget` or `cap`, or whose op is missing or unknown, is an unreadable
       restriction. A request within its reach is HOLD with reason `restriction-unreadable:<id>`, never
-      ALLOW. A DENY from a valid forbid still takes precedence, per §7.5. Each reach is a Cedar forbid:
+      ALLOW. A DENY from a valid forbid still takes precedence, per §7.5. Each reach is a Cedar forbid.
+      **For revokes, Amendment 13 (§5.4) now replaces this mechanism; see section 5.** The revoke
+      bullets below are kept as history:
       - when `scope.actions` is a non-empty list of catalog actions, the reach is those actions, plus an
         unknown request action, following §7.0's "an unknown action may be any action";
       - for a `revoke` with a non-empty list of string `targets` and no readable scope, the reach is
@@ -297,7 +299,8 @@ Everything that depends only on the current request, once the history has been r
       - `iban` removes every space and converts to upper case;
       - `file` is ⊥ unless the value is absolute, and is otherwise POSIX-normalized (`//` collapsed, `.`
         and `..` resolved with `..` staying at the root, trailing `/` removed);
-      - the listed types are lower-cased; every other type (for example `sku:`) is unchanged;
+      - the listed types are lower-cased; every other type (for example `sku:`) is unchanged
+        (**replaced by Amendment 12; see section 5**);
       - an empty result is ⊥.
 
       An untyped raw value therefore takes the action's type, so `"FR76..."` becomes
@@ -359,3 +362,194 @@ Everything that depends only on the current request, once the history has been r
   Overflow during arithmetic is a Cedar error, which also gives HOLD.
 - **Policy ids.** cedarpy reports positional ids (`policyN`). Attribution maps them back by position within
   each evaluated subset.
+
+## 5. The frozen text (sha256 54ee9995…484e): Amendment 10 addendum, Amendments 11, 12, 13
+
+### 5.1 What was implemented
+
+**(a) Amendment 10 addendum: negative money and ledger entries.**
+- A negative request amount is ⊥.
+- A settled or live ledger entry counted by a `total` or a budget whose money is negative, non-integer, in
+  another currency, or missing makes that total or budget **unverifiable**. It is never counted as a refund.
+- For a total, the result is HOLD with `limit-unverifiable`. The reason is computed from a side policy: the
+  same chain with that total assumed verifiable.
+- For a budget, the result is HOLD with `budget-unverifiable`.
+- Reading: "count-bearing chain" does not make a `count` limit depend on money. Only totals and budgets are
+  made unverifiable, because the sentence ends "makes that total or budget unverifiable".
+
+**(b) Amendment 11: format variants.**
+- Steps 0a and 0b: NFKC first, then ⊥ on Cc, Cf, or a Zs other than U+0020.
+  - NFKC already maps NBSP, figure space and the ideographic space to U+0020, so these are accepted and
+    then handled by the type rule.
+  - Only Zs characters without a compatibility mapping (for example U+1680) are rejected.
+- `iban`: remove U+0020, `-` and `.`, upper-case, and require the pattern.
+- `email`: require the pattern.
+- `repo`: drop one trailing `/` and then one trailing `.git`, and require the pattern.
+- `file`: unchanged.
+- Patterns apply to complete values: request resources, and `eq`/`in` in acts. `prefix` values get 0a, 0b
+  and normalization only.
+- A request resource that fails is ⊥, so restrictions that may match hold. An act value that fails makes
+  the act malformed, so it fails closed.
+- Attribute values get 0a/0b in requests (failure gives ⊥) and in acts (failure is malformed). The NFKC
+  form is the value that is compared.
+
+**(c) Amendment 12: case semantics.**
+- Each type and attribute has a case: `deployment.types[t].case` and `deployment.attr_types[n].case`.
+- Defaults: `iban` is insensitive; `email` is insensitive in the domain and `unknown` in the local part;
+  everything else, including `file`, `repo` and the formerly lower-cased list, is `unknown`.
+- Strict form: insensitive parts lower-cased, everything else as written.
+- Loose form: `casefold` of every part that is not `sensitive`.
+- Grants, attenuation and the exact cap confirmation compare strict forms only.
+- A forbid, budget or cap that matches only in loose form *may* match. Cedar evaluates may-match with
+  loose literals against loose request fields (`resource.loose`, `context.attrs_l`), together with
+  Amendment 1's ⊥ rule. Reasons:
+  - `restricted-equivalent-value` when a known field is equal only loosely;
+  - `restricted-unknown-field` when a ⊥ field is involved (both reasons if both apply);
+  - `budget-unverifiable` or `cap-unverifiable` for budgets and caps.
+- A ledger entry that falls in a budget's scope only in loose form makes the budget unverifiable.
+- A scope revocation that overlaps a grant only in loose form leaves the grant in force but held (see (d)).
+
+**(d) Amendment 13: revocation outcomes.**
+- `explain_revocation(deployment, record, ledger, revoke_id, tau)` returns
+  `{revoke, outcome, ended, remaining: [{id, reason}], held, notify}`, plus `reason` (`outsider`,
+  `overlaps-nothing`) and `settled` where they apply.
+- Outcomes: `effective`, `partial`, `rejected` or `unresolved`.
+- Remaining reasons: `no-such-act`, `wrong-kind`, `invalid-act`, `issued-after-revoke`,
+  `insufficient-standing`, `not-in-force`, `outsider`.
+- "In force" for the receipt means in force at `r.t` with `r` removed from the record.
+- **Holds:**
+  - An unreadable revoke holds the grants concerned, but only those its issuer has standing over:
+    - its valid targets and their valid descendants;
+    - otherwise the grants and delegations whose actions intersect its readable `scope.actions`;
+    - otherwise every grant and delegation.
+  - Only grants that entered the record before the revoke are held, so a re-grant is never held.
+  - A valid scope revoke holds the grants it overlaps only loosely.
+  - A grant the issuer has no standing over is `remaining: insufficient-standing` and is never held.
+  - An issuer that is neither a declared principal nor a delegating agent in an affected chain is
+    `rejected` outright (`outsider`) and holds nothing.
+- **Requests:** a chain through an unsettled held grant is left out of the Cedar decision set. If the
+  request is authorized only through such chains, the result is HOLD with `revocation-unresolved:<id>` and
+  needed `resolve:<id>`. A request authorized by another, unheld grant is ALLOW.
+- The invariant still holds: the single policy set from `translate` excludes held chains.
+- Checked over all 333 decisions made by the test suite: Cedar allows exactly on ALLOW, with no Cedar
+  errors.
+
+### 5.2 Readings I chose
+
+1. **Loose form** is "case-folded throughout" except for parts declared `sensitive`. The text also says
+   that where the case is sensitive "nothing is uncertain". Folding a sensitive part would create exactly
+   that uncertainty, so I do not fold it.
+2. **Repo pattern.** The `repo` pattern is lower-case only. Amendment 12 stops lower-casing repos by
+   default, so the pattern is tested against the lower-cased value. Otherwise every mixed-case repo would
+   be ⊥.
+3. **Email declared `sensitive`** still lower-cases the domain, because DNS fixes it. **Email declared
+   `insensitive`** lower-cases the whole address.
+4. **`iban`** is always upper-cased, as the ISO form and Amendment 11's pattern require. A declaration only
+   affects whether its loose form is folded.
+5. **Attributes.** Amendment 12 gives attributes a case semantics with default `unknown`. This supersedes
+   Amendment 11's "case is still significant … the catalog declares no attribute types" and its Known
+   limit, for restrictions only. A forbid on `role = "admin"` now holds `role = "Admin"`
+   (`restricted-equivalent-value`) unless `role` is declared `sensitive`. Grants still need the exact
+   strict value. 9.9's "the catalog declares no attribute types" is outdated in the same way. Purpose
+   values have no case semantics and stay exact.
+6. **Unreadable revoke reason.** An unreadable revoke now produces `revocation-unresolved:<id>`, not
+   `restriction-unreadable:<id>`. Amendment 13 replaces Amendment 5's reach for revocations with held
+   grants. Consequence: a request that an unheld grant authorizes is ALLOW, even when 9.8's
+   "status ignored" reach would have covered it. **This is a likely point of disagreement with other
+   implementations.**
+7. **Settlement.** A hold ends at a later valid (readable) revoke by the same issuer, the repair, whatever
+   it targets. It also ends at a later valid revoke by anyone with standing that targets the held grant or
+   strictly overlaps it, which ends that grant. A re-grant is never held, because only grants before the
+   revoke are concerned.
+8. **Outcome rules.**
+   - Mixed results with any held grant are `unresolved`; `ended` lists what did end.
+   - An unreadable revoke that ends up holding nothing, because every grant concerned lacks standing, is
+     `rejected`, not `unresolved`.
+9. **Future-dated targets.** A target whose `valid.from` is after `r.t` counts as in force for the receipt,
+   so it is `ended`, because §5.2 ends it before it ever starts. Only a target already expired at `r.t` is
+   `not-in-force`.
+10. **Non-integer `t`.** An unreadable revoke whose `t` is not an integer is ordered by record position
+    only.
+
+### 5.3 Not implemented (superseded: Amendment 8 is now implemented, see section 6)
+
+- **Amendment 8 (byte formats).**
+  - **Signatures.** Ed25519 needs a library outside the standard library, so `deployment["verify"]`
+    remains the hook.
+  - **Ledger chain.** The `prev`/`hash` check (`ledger-unverifiable`) is not done. This translation does
+    **not** detect a tampered ledger.
+  - The coordinator's list for this round did not include Amendment 8, so I left it out under "change
+    nothing else". It is the main remaining gap between this translation and the frozen text.
+- Receipts are returned on request by `explain_revocation`; they are not routed to anyone.
+
+### 5.4 Findings from reading the frozen text (none critical by the stated test)
+
+None of the following lets the frozen text, read correctly, ALLOW an action outside granted authority.
+
+1. **Forged revokes hold grants (availability).** An unverifiable or forged revoke act that names a
+   high-rank issuer can hold every grant up to that rank. Amendment 13 bounds holds by the *claimed*
+   issuer's standing, and an invalid act's issuer is unauthenticated. Anyone able to append to the record
+   can therefore hold all grants (denial of service), although §5.4 says words that are not a principal's
+   act "cannot hold anything". The specification should say whether an unverifiable signature counts as
+   the named issuer's act for §5.4.
+2. **Non-hierarchical prefixes match nothing** (accepted as critical and fixed by Amendment 14; see
+   section 6). `prefix` matches only at `/` boundaries, so on `iban:` or
+   `email:` values a prefix forbid such as `{"prefix": "iban:FR"}` is valid and matches nothing. Under a
+   grant of any IBAN, payments to French accounts are allowed. This stays inside granted authority, but
+   it is the same class of silently ineffective restriction that Amendment 7 closed for resource types.
+3. **Corrupted revoker field.** An unreadable revoke whose issuer field is missing or corrupted is
+   `rejected` outright. The grants it was meant to end stay usable, and the receipt reports the rejection.
+   This is inside granted authority, but it fails open where an unreadable forbid fails closed.
+
+## 6. Amendments 14, 8 and 15 (spec sha256 aa9a3d58…c47d)
+
+**Amendment 14: prefixes.** A resource `prefix` is well-formed only if:
+- its value is exactly `type:`, which covers every id of that type; or
+- the type is `file` or `repo`.
+
+Any other prefix is malformed. A restriction using one fails closed (Amendment 5), and a grant using one
+confers nothing. A prefix on an attribute or on the purpose is malformed too, because those values have no
+segmented type.
+
+`type:` matches by plain string prefix: Cedar `like "type:*"`, and Python `seg_prefix`.
+
+Reading: `type:` is recognized after steps 0a/0b and trimming, with the type compared case-insensitively.
+`"IBAN:"` therefore equals `"iban:"`.
+
+**Amendment 8: byte formats.**
+- **Signatures.** Ed25519 verification is implemented here from RFC 8032 §5.1.7 using only the standard
+  library (`ed25519_verify`), with the cofactored group equation. It passes RFC 8032 test vectors 1 and 2.
+  The tests also check signatures produced by the installed `cryptography` package; that package is used
+  only in tests, to sign. The signed bytes are the canonical JSON of the act exactly as recorded, with `sig`
+  removed: keys sorted, `,`/`:` separators, non-ASCII written as itself. The key and the signature must be
+  lower-case hex of exactly 32 and 64 bytes; anything else is unverifiable. `deployment["verify"]` remains
+  only as an override.
+- **Ledger.** `ledger_chain_ok` checks `prev`/`hash`: the first `prev` is 64 zeros, and each `hash` is
+  SHA-256 of the ASCII `prev` followed by the canonical JSON of the entry without `prev` and `hash`. A ledger
+  that fails gives HOLD `ledger-unverifiable` before anything else, even where a forbid would DENY. A
+  universal `forbid` keeps the invariant in the policy set from `translate`. An empty ledger verifies.
+- Readings I chose:
+  - "prev followed by the canonical JSON" means the 64 ASCII hex characters of `prev`, then the JSON bytes;
+  - "every decision that reads it" means every decision, because `decide` always reads the ledger.
+
+**Amendment 15: normalization never rewrites an identity.**
+- Outside `iban`, the canonical id must equal the id as written, with only two changes allowed:
+  - the type prefix, with whitespace around it, may be removed;
+  - insensitive parts may be lower-cased: the email domain, the whole address if `email` is declared
+    insensitive, or the whole id of a declared-insensitive type.
+- Anything else makes the value ⊥ in a request and the act malformed. This covers NFKC changes, trailing or
+  inner whitespace, `//`, `.`, `..`, a trailing `/` on a path, and a repo's `.git` or trailing `/`.
+- It applies to complete values and to prefix values alike, so `{"prefix": "file:/home/"}` is malformed.
+- `iban` keeps its full normalization.
+- Attribute values whose NFKC form differs from the value as written are ⊥ in requests and malformed in
+  acts (point 3). This reverses my earlier test, which accepted a fullwidth `ＲＥＮＴ` as `RENT`.
+- Readings I chose:
+  - "surrounding whitespace" means whitespace before the prefix and between the prefix and the id. A value
+    without a prefix keeps all its whitespace, so leading or trailing spaces make it ⊥.
+  - Points 4 and 5 are editorial and already matched: IBAN in upper case, the email domain in lower case,
+    and ended plus held gives `unresolved`.
+
+**Checks after these changes:** 156 tests pass. Across all 378 decisions made by the test suite, Cedar's
+decision on the policy set from `translate` is Allow exactly when the decision is ALLOW. No Cedar or
+translation errors occurred. The six `ledger-unverifiable` decisions are the deliberate tampering tests.
+

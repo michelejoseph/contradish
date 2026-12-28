@@ -52,7 +52,7 @@ time and `q.time` keeps its original value.
 to a request that carries another tag. *Reading:* it is ⊥. So `purpose: any` admits it, while
 `purpose: {"in": [...]}` does not.
 
-**AMB-10 (S). Negative amounts.** **Reopened by Amendment 10 (safety).** Binding step 5 accepts any JSON integer as the amount, so `kernel_ref` now binds a negative request amount as given (for example `{-5, EUR}`) instead of ⊥. A request with a negative amount passes `per_call`, adds a negative amount to grant totals, and *lowers* `consumed(b)` for every later request in the budget's scope. One reserved and settled −100000 refills a budget by 100000. Negative Money in *acts* stays malformed (Amendment 6). **Recommended:** add "a negative amount gives ⊥" to binding step 5. Original note: Money is "integer minor units", so negative integers seem to qualify. A
+**AMB-10 (S). Negative amounts.** **Settled by the Amendment 10 addendum (frozen text).** A negative amount gives ⊥, both in binding and in a request given directly. A settled or live ledger entry whose money is not an integer ≥ 0 in the limit's currency makes the total or budget it would count unverifiable (`limit-unverifiable` / `budget-unverifiable`), so it is never a refund. `kernel_ref` implements both; see AMB-71 for count-bearing chains. **Reopened by Amendment 10 (safety).** Binding step 5 accepts any JSON integer as the amount, so `kernel_ref` now binds a negative request amount as given (for example `{-5, EUR}`) instead of ⊥. A request with a negative amount passes `per_call`, adds a negative amount to grant totals, and *lowers* `consumed(b)` for every later request in the budget's scope. One reserved and settled −100000 refills a budget by 100000. Negative Money in *acts* stays malformed (Amendment 6). **Recommended:** add "a negative amount gives ⊥" to binding step 5. Original note: Money is "integer minor units", so negative integers seem to qualify. A
 negative request amount would *reduce* `consumed(b)` and `total_used`, which lets one request refill a budget.
 *Reading:* negative Money is malformed in acts and ⊥ in requests. *For acts, settled by Amendment 6.* Treating a
 negative amount in a request as ⊥ is still my own reading.
@@ -63,25 +63,25 @@ unverifiable, so they HOLD.
 
 ## B. Canonicalization
 
-**AMB-7 (S). Case of the type name.** **Settled for requests by Amendment 10:** the `type:` prefix is compared case-insensitively and removed, and the result carries the action's declared type. *For acts,* the text says only that a value is "written `type:id`". `kernel_ref` matches the written type case-insensitively against the types declared by the scope's actions and uses the declared spelling, so `IBAN:fr76…` in an act becomes `iban:FR76…`. An implementation comparing the written type exactly would call it malformed (Amendment 7), which fails closed. Original note: `IBAN:...` against `iban:...`: the canonical forms list only the value part.
+**AMB-7 (S). Case of the type name.** **Amendment 12 now governs the case of values** (not of type names): see AMB-69. **Settled for requests by Amendment 10:** the `type:` prefix is compared case-insensitively and removed, and the result carries the action's declared type. *For acts,* the text says only that a value is "written `type:id`". `kernel_ref` matches the written type case-insensitively against the types declared by the scope's actions and uses the declared spelling, so `IBAN:fr76…` in an act becomes `iban:FR76…`. An implementation comparing the written type exactly would call it malformed (Amendment 7), which fails closed. Original note: `IBAN:...` against `iban:...`: the canonical forms list only the value part.
 *Reading:* type names are lower-cased.
 
 **AMB-8 (I). Untyped tool arguments.** **Settled by Amendment 10, partly differing from this reading:** `canon(resource_type, raw)` always produces the action's type. An untyped value takes that type, as before. A value with a *different* type prefix is no longer kept with its own type: the prefix becomes part of the value, so `repo:x` for `pay` gives `iban:REPO:X`. Original note: The tool mapping supplies "the resource", but an IBAN argument usually has
 no `iban:` prefix. *Reading:* an untyped resource takes the action's `resource_type`. A typed value of a different
 type is kept, and it only matches `any`.
 
-**AMB-9 (S). Canonical form of attribute values.** **Settled by Amendment 10, which differs from my reading:** attribute (and purpose) values are compared exactly. There is no trimming and no case change, even for typed strings such as `user:Bob`, and `5 ≠ "5"`. `kernel_ref` no longer canonicalizes typed attribute strings. A non-string, non-integer value (float, boolean, list, object) is ⊥ in a request and malformed in an act. Earlier note: **Settled by Amendment 9.9:** attribute values need only be strings or integers. `kernel_ref` still canonicalizes typed strings it can canonicalize. A string it cannot canonicalize, such as a relative `file:` path, is kept as written and is no longer malformed or ⊥. Only typed forms are listed (`role:`, `user:` and so on).
+**AMB-9 (S). Canonical form of attribute values.** **Superseded in part by Amendments 11 and 12.** Attribute strings now undergo NFKC (0a) and the Cc/Cf/Zs check (0b): a failure is ⊥ in a request and malformed in an act. Their case follows `deployment.attr_types[name].case`, default `unknown`. An insensitive attribute is lower-cased in its strict form. Restrictions treat values that are equal only in loose form as `restricted-equivalent-value`. This closes Amendment 11's "known limit" under the default. **Settled by Amendment 10, which differs from my reading:** attribute (and purpose) values are compared exactly. There is no trimming and no case change, even for typed strings such as `user:Bob`, and `5 ≠ "5"`. `kernel_ref` no longer canonicalizes typed attribute strings. A non-string, non-integer value (float, boolean, list, object) is ⊥ in a request and malformed in an act. Earlier note: **Settled by Amendment 9.9:** attribute values need only be strings or integers. `kernel_ref` still canonicalizes typed strings it can canonicalize. A string it cannot canonicalize, such as a relative `file:` path, is kept as written and is no longer malformed or ⊥. Only typed forms are listed (`role:`, `user:` and so on).
 Untyped strings such as `purpose_code: "RENT"` or `role: "Admin"` have no stated canonical form. *Reading:* typed
 strings with a known type are canonicalized, other strings are compared exactly (case-sensitive), and integers are
 compared as integers, never against strings. A deployment that writes `"admin"` in a grant and `"Admin"` in a
 tool argument gets HOLD. The spec should either declare attribute types per action or require every attribute
 value to be typed. It never says which attributes are numeric.
 
-**AMB-32 (I). Other canonical details.** **Settled by Amendment 10, which differs from parts of this reading.** Leading and trailing whitespace is now stripped from resource values, around the `type:` prefix too. `repo` is in the lower-case list. Any other type is left unchanged. An empty value after canonicalization is ⊥. A non-absolute `file:` value is ⊥ (malformed in an act). The root `/` is still my reading, see AMB-64. Original note: Whitespace around values is not stripped. The canonical `file:` root is
+**AMB-32 (I). Other canonical details.** **Updated by Amendments 11 and 12.** NFKC and the 0b check apply first. `iban` drops U+0020, `-` and `.`. `email`, `repo` and `iban` have pattern checks on complete values. Case is no longer a fixed list: see AMB-69. **Settled by Amendment 10, which differs from parts of this reading.** Leading and trailing whitespace is now stripped from resource values, around the `type:` prefix too. `repo` is in the lower-case list. Any other type is left unchanged. An empty value after canonicalization is ⊥. A non-absolute `file:` value is ⊥ (malformed in an act). The root `/` is still my reading, see AMB-64. Original note: Whitespace around values is not stripped. The canonical `file:` root is
 `/`. `repo:` is lower-cased but not checked to be `owner/name`. An unknown type is left unchanged. A `file:` value
 that is not an absolute path cannot be canonicalized: it is ⊥ in requests and malformed in acts.
 
-**AMB-33 (S). Canonicalizing acts.** **Amendment 10 makes the canonicalization rule normative for acts too:** `canon` applies with the written type (see AMB-7 for its case). **Settled by Amendment 7:** a Match value that cannot be canonicalized is
+**AMB-33 (S). Canonicalizing acts.** **Amendment 11:** act `eq`/`in` values get the pattern checks. `prefix` values are partial (0a, 0b and normalization only). An act value that becomes ⊥ makes the act malformed. **Amendment 10 makes the canonicalization rule normative for acts too:** `canon` applies with the written type (see AMB-7 for its case). **Settled by Amendment 7:** a Match value that cannot be canonicalized is
 malformed. For a resource, that means the value is not `type:id`, or its type is not declared by an action in the
 scope, or a `file:` id is not absolute. The spec requires canonical *requests*. For acts it is silent. *Reading:*
 Match values in acts are canonicalized the same way. An untyped resource value, or a non-absolute `file:` value,
@@ -90,7 +90,7 @@ nothing. For a forbid, that is a hole.
 
 ## C. Matching and scopes
 
-**AMB-13 (S). Prefix semantics.** "At segment boundaries" leaves several things open:
+**AMB-13 (S). Prefix semantics.** **Point (d) is settled by Amendment 14 (after the freeze), differing from this reading:** a `prefix` is well-formed only as the bare `type:`, which covers every id of that type, or on `file` and `repo`. On any other type, and on attributes and purposes, it is malformed, so a restriction using it fails closed and a grant using it confers nothing. My earlier reading let `{"prefix": "iban:FR"}` pass as well-formed while matching no IBAN. "At segment boundaries" leaves several things open:
 (a) Does `prefix p` match `p` itself? *Yes*: prefix is inclusive.
 (b) Types must be equal.
 (c) Segments are the `/`-separated parts of the id after `type:`, with empty parts dropped.
@@ -138,7 +138,7 @@ may come from anyone, since §6 explicitly lets the delegating agent revoke. But
 delegations: it has no rank for §5.2. Delegate is issued by the holding agent. Consequence: a forbid issued by an
 agent is ignored. The spec should say whether that is intended.
 
-**AMB-6 (S). What a signature covers.** The spec never defines the signed bytes. *Reading:* UTF-8 canonical JSON
+**AMB-6 (S). What a signature covers.** **Settled by Amendment 8, matching this reading for the signed bytes, but stricter on keys:** the key must be exactly 64 lower-case hex digits and the signature 128 lower-case hex digits. My earlier acceptance of an `ed25519:` prefix and of upper-case hex is withdrawn: anything else is now unverifiable. The spec never defines the signed bytes. *Reading:* UTF-8 canonical JSON
 (sorted keys, no whitespace, non-ASCII kept) of the act without its `sig` member, signed with Ed25519 and
 hex-encoded. The key is the principal's `key`, as 64 hex digits with an optional `ed25519:` prefix. Two
 implementations that canonicalize differently will each reject the other's authenticated acts. That is fail-safe,
@@ -183,7 +183,7 @@ actions.
 (b) A ⊥ action is within reach of any non-empty action list. *Revised by Amendment 7's text for Amendment 5,
 which differs from my earlier reading:* only a **non-empty** list of catalog actions limits the reach. An empty
 list (now malformed) reaches every request. My earlier reading gave it no reach.
-(c) *Settled by Amendment 9.8, which differs from my reading.* Originally I read "would authorize" as: some grant
+(c) *For revocations, superseded by Amendment 13 (AMB-73): unreadable revokes hold grants, not requests.* *Earlier: settled by Amendment 9.8, which differs from my reading.* Originally I read "would authorize" as: some grant
 or delegation that authorizes q under §7.4 has a target in its chain. The amendment's reach is wider: q *may
 match* (§7.0) the scope of a target, or of a delegation descended from a target, and that act's subject admits
 q's agent, ignoring status and limits. `kernel_ref` now does this. Amendment 9.9 also puts a ⊥ action within the
@@ -374,7 +374,7 @@ release are refused once `τ ≥ expires`. Expiry is half-open, so a reservation
 Ledger entries carry no time of their own, so whether a settle came before expiry cannot be audited from the
 ledger. **Gap:** the hash-chained ledger cannot prove that an execution happened while its reservation was live.
 
-**AMB-56 (I). The hash-chain format.** Not specified. *Reading:*
+**AMB-56 (I). The hash-chain format.** **Settled by Amendment 8, matching this reading.** A ledger whose chain does not verify is tampered: decisions are HOLD with `ledger-unverifiable` and execution is refused (AMB-70). Not specified. *Reading:*
 `hash = sha256(prev_hash_hex ‖ canonical_json(entry))`, with genesis `"0"*64` and `prev` and `hash` stored in
 each entry.
 
@@ -403,12 +403,12 @@ distinct `t`.
 **AMB-60 (I). Appendix A redundancies.** `actions.<a>.resource` (for example `"account"`) names something that
 nothing uses. The tool mapping supplies the argument name instead. *Reading:* ignored.
 
-**AMB-61 (S). A ⊥ agent in Amendment 9.8.** **Settled by Amendment 9.12, which matches this reading.** Amendment 9.8 requires that "that act's subject admits" q's agent, but
+**AMB-61 (S). A ⊥ agent in Amendment 9.8.** **No longer used for revocations:** Amendment 13 holds grants instead of requests (AMB-73). **Settled by Amendment 9.12, which matches this reading.** Amendment 9.8 requires that "that act's subject admits" q's agent, but
 says nothing about a ⊥ agent. §3 says ⊥ matches only `any`. Amendment 9.8 says the reach "errs toward holding",
 and 9.9 treats other ⊥ fields as may-match. *Reading:* a ⊥ agent is admitted by every subject, so it is within
 reach.
 
-**AMB-62 (I). Targets in Amendment 9.8 must be readable acts.** **Settled by Amendment 9.12, which matches this reading,** including that an invalid target's descendants add nothing. The reach uses "the scope of a target". A target
+**AMB-62 (I). Targets in Amendment 9.8 must be readable acts.** **Still applies under Amendment 13:** an unknown or invalid target holds nothing (AMB-73). **Settled by Amendment 9.12, which matches this reading,** including that an invalid target's descendants add nothing. The reach uses "the scope of a target". A target
 that is missing, or is itself invalid, has no readable scope and contributes nothing. Its descendants are found
 by following `parent` links among valid acts.
 
@@ -437,9 +437,123 @@ resource goes through `canon(resource_type, ·)`. Money is ⊥ unless the action
 and must be in the catalog. These rules are idempotent, so already-canonical requests from the ledger are
 unchanged.
 
+## K. Frozen text (sha256 54ee9995…): Amendments 8, 10 addendum, 11, 12, 13
+
+**AMB-67 (I). Invalid case declarations.** `deployment.types[t].case` or `attr_types[n].case` with a value other
+than `insensitive`, `sensitive` or `unknown` is ignored, and the default applies.
+
+**AMB-68 (S/L). The repo pattern under Amendment 12.** Amendment 11's repo rule lower-cases and then checks
+`^[a-z0-9._-]+/[a-z0-9._-]+$`. Amendment 12 replaces the lower-casing: repo case is `unknown` by default and kept
+as written. *Reading:* the pattern is checked against the lower-cased value, so `Acme/Web` is a valid repo whose
+strict form is `repo:Acme/Web`. Checking the pattern on the value as written would make every mixed-case repo
+⊥ in requests and malformed in acts. That fails closed but makes such repos unusable.
+
+**AMB-69 (I). The strict form of an insensitive part is lower case, including for iban.** **Settled editorially by Amendment 15.4, differing from this reading:** an insensitive part is written in its standard's case. IBAN is upper case; the email domain and declared-insensitive types are lower case. `kernel_ref` now writes `iban:FR76…`. Original note: Amendment 12.2:
+"Lower-case exactly the parts whose case is insensitive." Amendment 11 upper-cases an iban and checks its
+pattern, then Amendment 12 lower-cases it. So `kernel_ref`'s strict form is `iban:fr76…`, while Appendix A's
+canonical forms still say "iban: upper case". Decisions are unaffected, because every value goes through the
+same function, but the canonical request written in decisions and ledger entries differs from an implementation
+that keeps iban upper case. The spec should update Appendix A or say "case-normalize".
+
+**AMB-70 (I). Amendment 8 and DENY.** "Every decision that reads [a tampered ledger] is HOLD." *Reading:* a DENY
+from §7.1 does not read the ledger, so it stays DENY. Every other decision is HOLD with `ledger-unverifiable`.
+`reserve` makes no reservation, `settle` refuses, and `revalidate` fails.
+
+**AMB-71 (S). "Count-bearing chain" in the Amendment 10 addendum.** **Settled by the coordinator's ruling on the frozen text (not a spec change), which differs from the reading below.** The addendum makes "that total or budget unverifiable". A count limit is neither, and it has no currency, so invalid money in a counted entry does not affect a count limit, and the entry still counts toward the count. A total on the same chain still becomes `limit-unverifiable`. `kernel_ref` now follows the ruling, in agreement with the production kernel and the Cedar translation. Superseded reading: A count limit has no currency. *Reading:* for
+a grant with `count`, an attributed entry whose money is present but not an integer amount ≥ 0 with a currency
+makes the count `limit-unverifiable`. An entry with ⊥ money, from an action without money, is not malformed and
+counts normally.
+
+**AMB-72 (L). What settles a hold (§5.4).** "The hold ends at the next act that settles it: a readable revoke, or
+a re-grant by an issuer with standing." *Reading:*
+- A hold of revocation r on grant g ends when a later valid revoke by r's issuer targets g, or has a scope that
+  strictly overlaps g. Such a revoke normally ends g itself.
+- A re-grant needs no rule. Only grants issued before r are held, so a later grant is never held, and a request
+  it authorizes is ALLOW.
+
+A readable revoke by a different principal does not settle r's hold.
+
+**AMB-73 (S). Amendment 13 replaces Amendment 5's reach for revokes, including the targets bullet and 9.8/9.12.**
+§5.4 says an unreadable revoke is `unresolved`, that "the grants concerned stay in force but are held", and that
+a request is HOLD only when "authorized only through a held grant". It also says this "replaces Amendment 5's
+'every request' reach". *Reading:* an unreadable revoke never produces a request-level
+`restriction-unreadable` HOLD. It holds grants, as follows:
+- A grant is concerned only if it is in force and was issued before the revoke.
+- The concerned grants are those that overlap its readable scope (strictly or loosely). If the scope is not
+  readable, they are those sharing an action from its readable action list. Otherwise they are its readable
+  targets. If none of these is readable, every grant is concerned.
+- Only concerned grants the issuer has standing over are held.
+
+A request is HOLD with `revocation-unresolved:<id>` only when every grant that authorizes it has a held grant in
+its chain. The alternative reading keeps Amendment 5's request reach for bullets 1 and 2 alongside the grant
+holds. It would hold requests authorized by *other*, unconcerned grants, which §5.4's "only through a held grant"
+excludes. The 9.8 reach tests were rewritten accordingly. Unreadable forbids, budgets, caps and entries with an
+unknown op keep Amendment 5 unchanged.
+
+**AMB-74 (I). The outcome when some grants ended and others are held.** **Settled editorially by Amendment 15.5, matching this reading:** the outcome is `unresolved`, listing both. The §5.4 table has no row for a mix.
+*Reading:* `unresolved` whenever anything is held, because an implementation "must not report a revocation as
+effective unless its outcome is effective".
+
+**AMB-75 (I). Receipt vocabulary.** The reasons in `remaining` are:
+- `insufficient-standing`
+- `no-such-act`
+- `target-invalid` (a target that exists but is invalid or of another kind)
+- `not-in-force`
+- `issued-after-revocation`
+- `overlaps-nothing`
+- `outsider`
+- `settled`, for an unreadable revoke whose hold on a grant was settled
+- `still-in-force`, a defensive value that should not occur
+
+`ended` includes cascaded descendants. `routed_to` is the revoke's issuer, plus the issuers of the concerned
+grants when the outcome is `rejected` or `unresolved`.
+
+**AMB-76 (S). The loose form only case-folds parts whose case is unknown.** Amendment 12.3 defines the loose form
+as "case-folded throughout". The last paragraph of 12.4 says that where the case is sensitive or insensitive
+"nothing is uncertain". *Reading:* only `unknown` parts are case-folded for the equivalence test. With the email
+default, that is the local part. A declared `sensitive` value never gives `restricted-equivalent-value`, and an
+`insensitive` value is already lower-cased in its strict form. Insensitive parts use `str.lower()`, and loose
+parts use `str.casefold()`.
+
+**AMB-77 (L). Ledger entries equal to a budget's scope only in loose form.** Amendment 9.5 counts an entry if its
+request "matches" the scope. *Reading:* strict match only. A request that matches only loosely is itself HOLD
+(`budget-unverifiable`), so such entries can only predate the budget.
+
+**AMB-78 (S, noted, not critical). Unreadable revokes with a corrupted issuer.** An unreadable revoke whose
+`issuer` is missing, misspelled or undeclared is "rejected outright" (§5.4), so the grant it was meant to end
+stays in force and requests under it are ALLOW. Under Amendment 5 they were held. This is the trade Amendment 13
+makes to prevent denial of service. The authority stays within what the record grants, so I do not count it as
+an ALLOW outside granted authority. But a real principal's revocation can now be lost to a typo in one field.
+
+**AMB-79 (S). CRITICAL-SECURITY FINDING: lexical canonicalization that the target system does not perform.** **Settled by Amendment 15 (after the freeze, under the critical-security exception), using fix (b).** For every type except iban, a value that canonicalization would change, other than by removing the type prefix with its surrounding whitespace or by lower-casing an insensitive part, is ⊥ in a request and malformed in an act. Attribute values are ⊥ when NFKC would change them. `kernel_ref` now implements this. `T28_CriticalNFKCFinding` now expects the fixed behaviour: the ligature path, the whitespace path, the fullwidth attribute and the fullwidth email local part are all ⊥, so grants confer nothing on them and restrictions hold. iban keeps its normalization. Original finding:
+Read correctly, the frozen text ALLOWs actions on resources outside the granted authority whenever the executor
+acts on the raw tool arguments, which the spec does not forbid. The binding computes the request from `args` and
+never says the executor must use the canonical values. Three cases:
+1. **NFKC (Amendment 11 step 0a) on `file` paths.** A grant on `file:/srv/public/file.txt` ALLOWs a call with
+   path `/srv/public/ﬁle.txt` (U+FB01 ligature). The kernel binds it to the granted path, but on every common
+   filesystem (ext4, APFS, NTFS) it is a different file.
+2. **NFKC on attribute values and email local parts.** A grant for `user:bob` ALLOWs `user:ｂob` (fullwidth
+   b). A grant for `bob@x.com` ALLOWs `ｂob@x.com`, which an SMTPUTF8 server may treat as a different mailbox.
+3. **Whitespace stripping (Amendment 10 step 2) on file paths.** `/srv/x ` (trailing space) and ` /srv/x` (a
+   relative path) are POSIX file names distinct from `/srv/x`, yet bind to it.
+
+For iban, the separator, case and NFKC rules reflect the standard's own equivalence and are safe. Tests
+`T28_CriticalNFKCFinding` pin the frozen behaviour. **Recommended fix (either one):**
+- (a) Make binding a rewrite: the executor must perform the call with the canonical bound values, never the raw
+  arguments.
+- (b) For types without a standard equivalence (file, unknown types, attributes, the email local part), make
+  normalization a rejection test: if NFKC or stripping would change the value, the value is ⊥. Then grants
+  cannot authorize it and restrictions hold.
+
+`..` resolution in paths has the same shape. The spec already places it out of scope for symlinks (Amendment 12).
+
 ---
 
 ### Where the spec should be amended first (my ranking)
+
+0. **AMB-79 (settled by Amendment 15).** In the frozen text, NFKC and whitespace stripping bind distinct real
+   resources (file paths, attribute values, email local parts) to a granted one. Either the executor must act on
+   the canonical values, or these normalizations must reject instead of rewrite.
 
 1. **AMB-1** (settled by Amendment 1) and **AMB-16** (settled by Amendment 5) (malformed restrictions are silently dropped). Both turn
    missing or bad evidence into ALLOW.

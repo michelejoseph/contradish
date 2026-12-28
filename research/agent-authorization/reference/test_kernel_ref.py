@@ -18,6 +18,8 @@ OTHER_SK = bytes(range(32))
 
 IBAN1 = "iban:FR7630006000011234567890189"
 IBAN2 = "iban:DE89370400440532013000"
+# Amendment 15.4 (AMB-69): an IBAN's canonical case is upper case.
+IBAN1_STRICT = IBAN1
 
 
 def dep(**over):
@@ -153,26 +155,31 @@ class T01_Canonicalization(unittest.TestCase):
     """§1 Domains, Appendix A canonical forms."""
 
     def test_iban_upper_no_spaces(self):
-        self.assertEqual(K.canon_typed("iban:fr76 3000 6000 0112 3456 7890 189"), IBAN1)
+        self.assertEqual(K.canon_typed("iban:fr76 3000 6000 0112 3456 7890 189"), IBAN1_STRICT)
+        self.assertEqual(K.canon_typed(IBAN1), IBAN1_STRICT)
 
     def test_email_and_lower_types(self):
-        self.assertEqual(K.canon_typed("email:Alice@Example.COM"), "email:alice@example.com")
-        self.assertEqual(K.canon_typed("Service:Billing"), "service:billing")
+        # Amendment 12: email domain insensitive, local part unknown (kept); other types unknown (kept)
+        self.assertEqual(K.canon_typed("email:Alice@Example.COM"), "email:Alice@example.com")
+        self.assertEqual(K.canon_typed("Service:Billing"), "service:Billing")
         self.assertEqual(K.canon_attr("user:Bob"), "user:Bob")  # Amendment 10: attributes taken exactly
         self.assertEqual(K.canon_attr("RENT"), "RENT")
 
     def test_file_paths(self):
-        self.assertEqual(K.canon_typed("file:/a/./b/../c/"), "file:/a/c")
-        self.assertEqual(K.canon_typed("file://a//b"), "file:/a/b")
+        # Amendment 15: path normalization never rewrites an identity: a non-canonical path is ⊥
+        self.assertIsNone(K.canon_typed("file:/a/./b/../c/"))
+        self.assertIsNone(K.canon_typed("file://a//b"))
+        self.assertEqual(K.canon_typed("file:/a/c"), "file:/a/c")
         self.assertEqual(K.canon_typed("file:/"), "file:/")
         self.assertIsNone(K.canon_typed("file:relative/x"))
 
     def test_repo_lower(self):
-        self.assertEqual(K.canon_typed("repo:Acme/Web"), "repo:acme/web")
+        self.assertEqual(K.canon_typed("repo:Acme/Web"), "repo:Acme/Web")  # Amendment 12: case unknown, kept
+        self.assertEqual(K.canon("repo", "Acme/Web", {"types": {"repo": {"case": "insensitive"}}}), "repo:acme/web")
 
     def test_untyped_resource_takes_action_type(self):
         q = K.canonical_request(D, pay(resource="FR76 3000 6000 0112 3456 7890 189"))
-        self.assertEqual(q["resource"], IBAN1)
+        self.assertEqual(q["resource"], IBAN1_STRICT)
 
     def test_canonicalization_idempotent(self):
         q = K.canonical_request(D, pay(resource="iban:fr76 3000 6000 0112 3456 7890 189"))
@@ -181,7 +188,7 @@ class T01_Canonicalization(unittest.TestCase):
     def test_tool_mapping(self):
         q = K.map_tool_call(D, "send_money", {"recipient": "FR7630006000011234567890189", "memo_code": "RENT",
                                               "amount": 95000, "currency": "EUR", "purpose": "rent"}, "agent-1", 600)
-        self.assertEqual(q["resource"], IBAN1)
+        self.assertEqual(q["resource"], IBAN1_STRICT)
         self.assertEqual(q["money"], eur(95000))
         self.assertEqual(q["attrs"], {"purpose_code": "RENT"})
 
@@ -197,7 +204,7 @@ class T01_Canonicalization(unittest.TestCase):
                                               "currency": "EUR", "purpose": "rent"}, "agent-1", 600)
         self.assertIsNone(q["money"])
         q = K.canonical_request(D, pay(amount=-5))
-        self.assertEqual(q["money"], eur(-5))  # Amendment 10 binds any JSON integer; AMB-10 reopened
+        self.assertIsNone(q["money"])  # Amendment 10 addendum: a negative amount gives ⊥
 
     def test_currency_mismatch_incomparable(self):
         rec = [grant("g", limits={"per_call": eur(1000)})]
@@ -276,7 +283,8 @@ class T03_Matching(unittest.TestCase):
     def test_prefix_after_canonicalization(self):
         rec = [grant("g", scope=file_scope({"prefix": "file:/srv/data"}))]
         self.assertEqual(dec(rec, file_req("file:/srv/data/../secrets/key"))["decision"], "HOLD")
-        self.assertEqual(dec(rec, file_req("file:/srv/data/./x/"))["decision"], "ALLOW")
+        self.assertEqual(dec(rec, file_req("file:/srv/data/./x/"))["decision"], "HOLD")  # Amendment 15: ⊥
+        self.assertEqual(dec(rec, file_req("file:/srv/data/x"))["decision"], "ALLOW")
 
     def test_omitted_attribute_is_malformed_not_wildcard(self):
         s = {"actions": ["pay"], "resource": ANY, "attrs": {}}
@@ -1008,10 +1016,12 @@ class T17_UnreadableRestrictions(unittest.TestCase):
                grant("g2", t=1, scope=pay_scope(resource={"eq": IBAN2}))]
         bad = revoke("r", 10, issuer="alice", targets=["g1"], assurance="authenticated")  # no signature
         rec.append(bad)
+        # Amendment 13: an unreadable revoke is unresolved; it holds g1 (and so d through the chain)
         r = dec(rec, pay(resource=IBAN1, agent="agent-1"))
-        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:r"]))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["revocation-unresolved:r"]))
+        self.assertEqual(r["needed"], ["resolve:r"])
         r = dec(rec, pay(resource=IBAN1, agent="agent-2"))  # through the descendant d
-        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:r"]))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["revocation-unresolved:r"]))
         self.assertEqual(dec(rec, pay(resource=IBAN2))["decision"], "ALLOW")  # g2 is not a target
 
     def test_confirmed_forbid_still_denies(self):
@@ -1104,12 +1114,13 @@ class T18_Amendment6(unittest.TestCase):
         self.assertEqual(dec(rec + [revoke("r", 1, targets=["nonexistent"])], pay())["decision"], "ALLOW")
 
     def test_malformed_restrictions_fail_closed(self):
-        # With Amendment 5: an undeclared issuer's forbid and a two-headed revoke both HOLD within reach.
+        # With Amendment 5: an undeclared issuer's forbid HOLDs within reach. With Amendment 13 a
+        # two-headed revoke is unresolved and holds the grants its issuer had standing over.
         base = [grant("g", issuer="operator")]
         r = dec(base + [forbid("f", 10, issuer="mallory")], pay())
         self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:f"]))
         r = dec(base + [revoke("r", 10, issuer="operator", targets=["g"], scope=pay_scope())], pay())
-        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:r"]))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["revocation-unresolved:r"]))
         self.assertEqual(dec(base + [revoke("r", 10, issuer="operator", targets=["g"], scope=pay_scope())],
                              file_req("file:/x"))["decision"], "HOLD")  # g has no read_file; no grant either
 
@@ -1232,32 +1243,39 @@ class T20_Amendment9(unittest.TestCase):
     def unreadable_revoke(self, targets):
         return revoke("r", 10, issuer="alice", targets=targets, assurance="authenticated")  # unsigned: invalid
 
-    def test_9_8_reach_ignores_status_and_limits(self):
-        # target g1 is expired and exhausted; the request is authorized by g2 alone, yet within g1's scope
+    # Amendment 13 replaces Amendment 5's request reach for revocations by grant holds (AMB-73):
+    # these were the 9.8 reach tests; they now check that only requests authorized solely through
+    # held grants are held.
+
+    def test_9_8_superseded_target_not_in_force_holds_nothing(self):
         g1 = grant("g1", scope=pay_scope(resource={"eq": IBAN1}), valid=(0, 50), limits={"count": 0})
         g2 = grant("g2", t=1)
         r = dec([g1, g2, self.unreadable_revoke(["g1"])], pay(resource=IBAN1))
-        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restriction-unreadable:r"]))
-        self.assertEqual(dec([g1, g2, self.unreadable_revoke(["g1"])], pay(resource=IBAN2))["decision"], "ALLOW")
+        self.assertEqual(r["decision"], "ALLOW")  # g1 is not in force, so nothing is held; g2 authorizes
+        rc = K.revocation_receipt(D, [g1, g2, self.unreadable_revoke(["g1"])], None, "r", 100)
+        self.assertEqual((rc["outcome"], rc["held"]), ("rejected", []))
 
-    def test_9_8_reach_through_descendant_and_subject(self):
+    def test_9_8_superseded_hold_through_descendant(self):
         g = grant("g", subject="agent-1", transferable=True, scope=pay_scope(resource={"in": [IBAN1, IBAN2]}))
         d_ = delegate("d", "g", "agent-1", "agent-2", t=5, scope=pay_scope(resource={"eq": IBAN1}))
+        rec = [g, d_, self.unreadable_revoke(["g"])]
+        r = dec(rec, pay(agent="agent-2", resource=IBAN1))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["revocation-unresolved:r"]))  # via d, chain holds g
         other = grant("o", t=1, issuer="operator")
-        rec = [g, d_, other, self.unreadable_revoke(["g"])]
-        self.assertEqual(dec(rec, pay(agent="agent-2", resource=IBAN1))["decision"], "HOLD")  # via d
-        self.assertEqual(dec(rec, pay(agent="agent-2", resource=IBAN2))["decision"], "ALLOW")  # d excludes IBAN2
-        self.assertEqual(dec(rec, pay(agent="agent-3", resource=IBAN1))["decision"], "ALLOW")  # no subject admits
+        self.assertEqual(dec(rec + [other], pay(agent="agent-2", resource=IBAN1))["decision"], "ALLOW")  # not only held
 
-    def test_9_8_may_match_with_bottom_field(self):
+    def test_9_8_superseded_bottom_field(self):
         g1 = grant("g1", scope=pay_scope(resource={"eq": IBAN1}))
         rec = [g1, grant("g2", t=1), self.unreadable_revoke(["g1"])]
-        self.assertEqual(dec(rec, pay(resource=None))["decision"], "HOLD")
+        self.assertEqual(dec(rec, pay(resource=None))["decision"], "ALLOW")  # only g2 authorizes a ⊥ resource
+        self.assertEqual(dec(rec, pay(resource=IBAN1))["decision"], "ALLOW")  # g2 also authorizes it
 
     def test_9_9_bottom_action_within_every_reach(self):
         q = {"agent": "agent-1", "action": None, "resource": None, "attrs": {}, "money": None, "purpose": None, "time": 100}
-        rec = [grant("g1", scope=file_scope()), self.unreadable_revoke(["nonexistent"])]
-        self.assertIn("restriction-unreadable:r", dec(rec, q)["reasons"])
+        bad = forbid("u", 10, scope={"actions": ["pay"], "resource": {"eq": "iban:x"},
+                                     "attrs": {"purpose_code": ANY}})  # malformed iban: unreadable
+        rec = [grant("g1", scope=file_scope()), bad]
+        self.assertIn("restriction-unreadable:u", dec(rec, q)["reasons"])
 
     def test_9_9_attribute_values_need_only_be_strings_or_integers(self):
         s = repo_scope(user={"eq": "file:relative/x"}, role={"eq": 3})
@@ -1329,21 +1347,24 @@ class T21_Amendment9_10_13(unittest.TestCase):
         self.assertEqual(dec(rec, pay(agent="agent-1"))["decision"], "ALLOW")
 
     def test_12_bottom_agent_admitted(self):
+        # Amendment 13: holds are on grants; a ⊥ agent is authorized only by o, which is not held.
         rec = [grant("t", subject="agent-1"), grant("o", t=1, subject=ANY),
                revoke("r", 10, issuer="alice", targets=["t"], assurance="authenticated")]
-        self.assertEqual(dec(rec, pay(agent=None))["decision"], "HOLD")
-        self.assertEqual(dec(rec, pay(agent="agent-2"))["decision"], "ALLOW")
+        self.assertEqual(dec(rec, pay(agent=None))["decision"], "ALLOW")
+        r = dec(rec[:1] + rec[2:], pay(agent="agent-1"))
+        self.assertEqual(r["reasons"], ["revocation-unresolved:r"])
 
     def test_13_entry_without_integer_expires_is_live(self):
         for bad in (None, "160", 160.0, True):
             led = K.Ledger()
             rec = [grant("g", limits={"count": 1}, valid=(0, 10 ** 7))]
-            r = K.reserve(D, rec, led, pay(), 100)
-            e = led.entries[0]
-            if bad is None:
-                del e["expires"]
-            else:
-                e["expires"] = bad
+            q = K.canonical_request(D, pay())
+            entry = {"op": "reserve", "id": "r1", "request": q, "chain": ["g"], "money": q["money"]}
+            if bad is not None:
+                entry["expires"] = bad
+            led._append(entry)  # written so by a faulty writer; the hash chain verifies (Amendment 8)
+            r = {"reservation": "r1"}
+            self.assertTrue(led.verify_chain())
             self.assertEqual(led.status(r["reservation"], 10 ** 6), "live", bad)
             self.assertEqual(dec(rec, pay(), tau=10 ** 6, ledger=led)["decision"], "HOLD", bad)
             self.assertTrue(K.release(led, r["reservation"], 10 ** 6))
@@ -1371,11 +1392,11 @@ class T22_Amendment10(unittest.TestCase):
         return d
 
     def test_canon_type_rules(self):
-        self.assertEqual(K.canon("iban", "  IBAN: fr76 3000 6000 0112 3456 7890 189 "), IBAN1)
-        self.assertEqual(K.canon("repo", "Repo:Acme/Web"), "repo:acme/web")
+        self.assertEqual(K.canon("iban", "  IBAN: fr76 3000 6000 0112 3456 7890 189 "), IBAN1_STRICT)
+        self.assertEqual(K.canon("repo", "Repo:Acme/Web"), "repo:Acme/Web")  # Amendment 12: case unknown
         self.assertEqual(K.canon("sku", "SKU:AbC-12"), "sku:AbC-12")  # other types unchanged, prefix stripped
         self.assertEqual(K.canon("sku", "AbC-12"), "sku:AbC-12")
-        self.assertEqual(K.canon("email", "Email:A@B.COM"), "email:a@b.com")
+        self.assertEqual(K.canon("email", "Email:A@B.COM"), "email:A@b.com")  # domain lower, local kept
 
     def test_canon_bottom_cases(self):
         self.assertIsNone(K.canon("file", "relative/x"))
@@ -1386,14 +1407,16 @@ class T22_Amendment10(unittest.TestCase):
         self.assertIsNone(K.canon("iban", None))
 
     def test_canon_file_normalization(self):
-        self.assertEqual(K.canon("file", " file: /a/./b/../c/ "), "file:/a/c")
-        self.assertEqual(K.canon("file", "//a///b"), "file:/a/b")
-        self.assertEqual(K.canon("file", "/../x"), "file:/x")  # .. at the root stays there
+        # Amendment 15: any change other than removing the prefix (and its surrounding whitespace) is ⊥
+        self.assertEqual(K.canon("file", " file: /a/c"), "file:/a/c")
+        for changed in (" file: /a/./b/../c/ ", "//a///b", "/../x", "/a/", " /a", "/a "):
+            self.assertIsNone(K.canon("file", changed), changed)
         self.assertEqual(K.canon("file", "/"), "file:/")  # AMB-64
 
     def test_other_type_prefix_is_part_of_the_value(self):
-        # canon uses the action's type; a different prefix is not stripped
-        self.assertEqual(K.canon("iban", "repo:x"), "iban:REPO:X")
+        # canon uses the action's type; a different prefix is not stripped (and here fails the iban pattern)
+        self.assertIsNone(K.canon("iban", "repo:x"))
+        self.assertEqual(K.canon("sku", "repo:x"), "sku:repo:x")
         rec = [grant("g", scope=pay_scope(resource={"eq": IBAN1}))]
         self.assertEqual(dec(rec, pay(resource="IBAN:fr76 3000 6000 0112 3456 7890 189"))["decision"], "ALLOW")
 
@@ -1418,7 +1441,8 @@ class T22_Amendment10(unittest.TestCase):
     def test_act_resource_type_in_other_case(self):
         rec = [grant("g", scope=pay_scope(resource={"eq": "IBAN:fr76 3000 6000 0112 3456 7890 189"}))]
         self.assertEqual(dec(rec, pay())["decision"], "ALLOW")
-        self.assertEqual(K._norm_scope(pay_scope(resource={"eq": " iban:FR76 "}), D)["resource"], {"eq": "iban:FR76"})
+        self.assertEqual(K._norm_scope(pay_scope(resource={"eq": " IBAN:DE89 3704 0044 0532 0130 00 "}), D)["resource"],
+                         {"eq": "iban:DE89370400440532013000"})
 
     def test_amounts(self):
         for amt in (950.0, "950", "9.50", True, None):
@@ -1453,7 +1477,8 @@ class T22_Amendment10(unittest.TestCase):
         d = self.d()
         self.assertIsNone(K.map_tool_call(d, "read", {"path": None}, "a", 1)["resource"])
         self.assertIsNone(K.map_tool_call(d, "read", {"path": "notes/x.txt"}, "a", 1)["resource"])
-        self.assertEqual(K.map_tool_call(d, "read", {"path": "/srv//x/"}, "a", 1)["resource"], "file:/srv/x")
+        self.assertIsNone(K.map_tool_call(d, "read", {"path": "/srv//x/"}, "a", 1)["resource"])  # Amendment 15
+        self.assertEqual(K.map_tool_call(d, "read", {"path": "/srv/x"}, "a", 1)["resource"], "file:/srv/x")
 
     def test_purpose_exact(self):
         q = K.map_tool_call(D, "send_money", {"recipient": "FR76", "purpose": "Rent"}, "a", 1)
@@ -1468,6 +1493,356 @@ class T22_Amendment10(unittest.TestCase):
         ok, d_ = K.revalidate(D, [grant("g")], led, r["reservation"], 130)
         self.assertTrue(ok)
         self.assertEqual(d_["request"]["time"], 130)
+
+
+def faulty_entry(led, rid, q, chain, money, expires=10 ** 9):
+    """Append a reserve entry as a faulty writer would: the hash chain still verifies."""
+    entry = {"op": "reserve", "id": rid, "request": q, "chain": chain, "money": money, "expires": expires}
+    led._append(entry)
+
+
+class T23_Amendment10Addendum(unittest.TestCase):
+    """§2 Amendment 10 addendum: negative money is ⊥; bad ledger money is never a refund."""
+
+    def test_negative_amount_bottom_in_binding_and_direct(self):
+        q = K.map_tool_call(D, "send_money", {"recipient": IBAN1, "amount": -100000, "currency": "EUR"}, "a", 1)
+        self.assertIsNone(q["money"])
+        self.assertIsNone(K.canonical_request(D, pay(amount=-1))["money"])
+        self.assertEqual(K.canonical_request(D, pay(amount=0))["money"], eur(0))
+
+    def test_negative_entry_makes_total_unverifiable(self):
+        led = K.Ledger()
+        rec = [grant("g", limits={"total": eur(1000)})]
+        faulty_entry(led, "x1", K.canonical_request(D, pay(900)), ["g"], eur(900))
+        faulty_entry(led, "x2", K.canonical_request(D, pay(900)), ["g"], {"amount": -100000, "currency": "EUR"})
+        r = dec(rec, pay(500), ledger=led)
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["no-authorizing-grant"]))
+        self.assertIn("limit-unverifiable:g", r["details"])
+
+    def test_negative_or_foreign_entry_makes_budget_unverifiable(self):
+        rec = [grant("g"), budget("b", 0, 1000)]
+        for bad in ({"amount": -500, "currency": "EUR"}, {"amount": 5.5, "currency": "EUR"},
+                    {"amount": 5, "currency": "USD"}, None):
+            led = K.Ledger()
+            faulty_entry(led, "x", K.canonical_request(D, pay(100, time=100)), ["g"], bad)
+            r = dec(rec, pay(100), ledger=led)
+            self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["budget-unverifiable"]), bad)
+
+    def test_bad_entry_money_on_count_only_limit(self):
+        # AMB-71, coordinator's ruling: invalid money in a counted entry does not affect a count limit;
+        # the entry still counts toward the count.
+        for bad in ({"amount": -1, "currency": "EUR"}, {"amount": 5.5, "currency": "EUR"}, "junk", None):
+            led = K.Ledger()
+            rec = [grant("g", limits={"count": 2})]
+            faulty_entry(led, "x", K.canonical_request(D, pay(100)), ["g"], bad)
+            r = dec(rec, pay(100), ledger=led)
+            self.assertEqual(r["decision"], "ALLOW", bad)
+            faulty_entry(led, "y", K.canonical_request(D, pay(100)), ["g"], bad)
+            r = dec(rec, pay(100), ledger=led)
+            self.assertEqual(r["decision"], "HOLD", bad)
+            self.assertIn("limit-count:g", r["details"])
+        led = K.Ledger()  # with a total as well, the total becomes unverifiable
+        rec = [grant("g", limits={"count": 5, "total": eur(1000)})]
+        faulty_entry(led, "x", K.canonical_request(D, pay(100)), ["g"], {"amount": -1, "currency": "EUR"})
+        self.assertIn("limit-unverifiable:g", dec(rec, pay(100), ledger=led)["details"])
+
+
+class T24_Amendment11(unittest.TestCase):
+    """§2 Amendment 11: canonical forms resist format variants."""
+
+    def forbid_iban1(self):
+        return [grant("g", issuer="operator"), forbid("f", 10, scope=pay_scope(resource={"eq": IBAN1}))]
+
+    def test_iban_variants_hit_the_forbid(self):
+        for variant in ("FR76-3000-6000-0112-3456-7890-189", "FR76.3000.6000.0112.3456.7890.189",
+                        "FR76\u00a03000\u00a06000\u00a00112\u00a03456\u00a07890\u00a0189",
+                        "\uff26\uff32\uff17\uff16 3000 6000 0112 3456 7890 189", "fr76 3000 6000 0112 3456 7890 189"):
+            r = dec(self.forbid_iban1(), pay(resource=variant))
+            self.assertEqual(r["decision"], "DENY", variant)
+
+    def test_step_0b_rejections(self):
+        for bad in ("FR76\u200b3000600001123456789018", "FR76\u16803000600001123456789018",
+                    "FR7630006000011234567890189\n", "FR76\u00ad30006000011234567890189"):
+            self.assertIsNone(K.canon("iban", bad), repr(bad))
+        r = dec(self.forbid_iban1(), pay(resource="FR76\u200b30006000011234567890189"))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restricted-unknown-field"]))  # ⊥ resource holds
+
+    def test_iban_pattern(self):
+        self.assertIsNone(K.canon("iban", "FR76"))
+        self.assertIsNone(K.canon("iban", "7630006000011234567890189FR"))
+        self.assertFalse(K.well_formed(forbid("f", 0, scope=pay_scope(resource={"eq": "iban:FR76"})), D))
+
+    def test_email_pattern(self):
+        self.assertIsNone(K.canon("email", "not-an-email"))
+        self.assertIsNone(K.canon("email", "a@b"))
+        self.assertEqual(K.canon("email", "a.b@Example.org"), "email:a.b@example.org")
+
+    def test_repo_rules(self):
+        self.assertIsNone(K.canon("repo", "Acme/Web.git/"))  # Amendment 15: .git and trailing / rewrite
+        self.assertIsNone(K.canon("repo", "acme/web.GIT"))
+        self.assertEqual(K.canon("repo", "Acme/Web"), "repo:Acme/Web")
+        self.assertIsNone(K.canon("repo", "acme"))
+        self.assertIsNone(K.canon("repo", "acme/web/extra"))
+        self.assertIsNone(K.canon("repo", "acme/w b"))
+
+    def test_prefix_is_partial(self):
+        s = K._norm_scope(repo_scope(resource={"prefix": "repo:acme"}), D)
+        self.assertEqual(s["resource"], {"prefix": "repo:acme"})  # no pattern check for a prefix
+        # Amendment 14: a prefix on another type is malformed, except the bare `type:`
+        self.assertFalse(K.well_formed(grant("g", scope=pay_scope(resource={"prefix": "iban:FR76-30"})), D))
+        self.assertFalse(K.well_formed(grant("g", scope=pay_scope(resource={"prefix": "iban:FR"})), D))
+        s = K._norm_scope(pay_scope(resource={"prefix": "iban:"}), D)
+        self.assertEqual(s["resource"], {"prefix": "iban:"})
+        self.assertFalse(K.well_formed(grant("g", scope=repo_scope(resource={"prefix": "repo:acme\u200b"})), D))
+        self.assertFalse(K.well_formed(grant("g", scope=repo_scope(role={"prefix": "role:"})), D))  # attribute
+        self.assertFalse(K.well_formed(grant("g", scope=pay_scope(purpose={"prefix": "rent"})), D))  # purpose
+
+    def test_attribute_steps_0a_0b(self):
+        self.assertIsNone(K.canon_attr("adm\u200bin"))
+        self.assertIsNone(K.canon_attr("\uff41dmin"))  # Amendment 15.3: ⊥ when NFKC would change it
+        self.assertFalse(K.well_formed(grant("g", scope=repo_scope(role={"eq": "role:re\u200bad"})), D))
+        rec = [grant("g", scope=repo_scope(role={"eq": "role:read"}))]
+        self.assertEqual(dec(rec, repo_req(role="role:re\u200bad"))["decision"], "HOLD")
+
+
+class T25_Amendment12(unittest.TestCase):
+    """§2 Amendment 12: case semantics, strict and loose forms, asymmetric matching."""
+
+    def test_defaults(self):
+        self.assertEqual(K.type_case(D, "iban"), "insensitive")
+        self.assertEqual(K.type_case(D, "email"), "email-default")
+        self.assertEqual(K.type_case(D, "repo"), "unknown")
+        self.assertEqual(K.type_case(D, "file"), "unknown")
+        self.assertEqual(K.attr_case(D, "role"), "unknown")
+        self.assertEqual(K.type_case(dep(types={"repo": {"case": "insensitive"}}), "repo"), "insensitive")
+
+    def test_grant_strict_only(self):
+        rec = [grant("g", scope=repo_scope(resource={"eq": "repo:acme/web"}))]
+        self.assertEqual(dec(rec, repo_req(resource="repo:Acme/Web"))["decision"], "HOLD")
+        d_ins = dep(types={"repo": {"case": "insensitive"}})
+        self.assertEqual(dec(rec, repo_req(resource="repo:Acme/Web"), d=d_ins)["decision"], "ALLOW")
+
+    def test_forbid_equivalent_value_holds(self):
+        rec = [grant("g", issuer="operator", scope=repo_scope()),
+               forbid("f", 10, scope=repo_scope(resource={"eq": "repo:acme/secret"}))]
+        r = dec(rec, repo_req(resource="repo:Acme/Secret"))
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restricted-equivalent-value"]))
+        self.assertEqual(dec(rec, repo_req(resource="repo:acme/secret"))["decision"], "DENY")
+        d_sens = dep(types={"repo": {"case": "sensitive"}})
+        self.assertEqual(dec(rec, repo_req(resource="repo:Acme/Secret"), d=d_sens)["decision"], "ALLOW")
+        d_ins = dep(types={"repo": {"case": "insensitive"}})
+        self.assertEqual(dec(rec, repo_req(resource="repo:Acme/Secret"), d=d_ins)["decision"], "DENY")
+
+    def test_email_local_and_domain(self):
+        e1 = {"actions": ["grant_repo_access"], "resource": ANY, "attrs": {"user": ANY, "role": ANY}}
+        d2 = dep()
+        d2["actions"]["mail"] = {"resource": "to", "resource_type": "email", "attrs": [], "money": False}
+        mscope = lambda m: {"actions": ["mail"], "resource": m, "attrs": {}}
+        mreq = lambda to: {"agent": "agent-1", "action": "mail", "resource": to, "attrs": {}, "money": None,
+                           "purpose": None, "time": 100}
+        rec = [grant("g", scope=mscope({"eq": "email:Bob@x.com"}))]
+        self.assertEqual(K.decide(d2, rec, None, mreq("email:Bob@X.COM"), 100)["decision"], "ALLOW")  # domain
+        self.assertEqual(K.decide(d2, rec, None, mreq("email:bob@x.com"), 100)["decision"], "HOLD")   # local
+        rec = [grant("g", issuer="operator", scope=mscope(ANY)), forbid("f", 10, scope=mscope({"eq": "email:bob@x.com"}))]
+        self.assertEqual(K.decide(d2, rec, None, mreq("email:bob@X.com"), 100)["decision"], "DENY")
+        r = K.decide(d2, rec, None, mreq("email:Bob@x.com"), 100)
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restricted-equivalent-value"]))
+        self.assertIsNotNone(e1)
+
+    def test_attribute_case(self):
+        rec = [grant("g", issuer="operator", scope=repo_scope()), forbid("f", 10, scope=repo_scope(role={"eq": "admin"}))]
+        r = dec(rec, repo_req(role="Admin"))  # closes Amendment 11's known limit under the default unknown
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restricted-equivalent-value"]))
+        d_sens = dep(attr_types={"role": {"case": "sensitive"}})
+        self.assertEqual(dec(rec, repo_req(role="Admin"), d=d_sens)["decision"], "ALLOW")
+        d_ins = dep(attr_types={"role": {"case": "insensitive"}})
+        self.assertEqual(dec(rec, repo_req(role="Admin"), d=d_ins)["decision"], "DENY")
+        g = [grant("g", scope=repo_scope(role={"eq": "admin"}))]
+        self.assertEqual(dec(g, repo_req(role="Admin"))["decision"], "HOLD")
+        self.assertEqual(dec(g, repo_req(role="Admin"), d=d_ins)["decision"], "ALLOW")
+
+    def test_budget_and_cap_equivalent(self):
+        rs = lambda: {"actions": ["pay"], "resource": ANY, "attrs": {"purpose_code": {"eq": "rent"}}}
+        r = dec([grant("g"), budget("b", 0, 1000, scope=rs())], pay(code="RENT"))
+        self.assertEqual(r["reasons"], ["budget-unverifiable"])
+        r = dec([grant("g"), cap("c", 0, 10, scope=rs())], pay(100, code="RENT"))
+        self.assertEqual(r["reasons"], ["cap-unverifiable"])
+
+    def test_file_case_kept_and_prefix_equivalence(self):
+        self.assertEqual(K.canon("file", "/Srv/X"), "file:/Srv/X")
+        rec = [grant("g", issuer="operator", scope=file_scope()), forbid("f", 10, scope=file_scope({"prefix": "file:/Srv"}))]
+        r = dec(rec, file_req("file:/srv/data"))
+        self.assertEqual(r["reasons"], ["restricted-equivalent-value"])
+
+    def test_attenuation_strict(self):
+        p = grant("p", scope=repo_scope(resource={"eq": "repo:acme/web"}))
+        self.assertFalse(K.contained(grant("c", scope=repo_scope(resource={"eq": "repo:Acme/Web"})), p, D))
+
+    def test_scope_revocation_loose_only_is_unresolved(self):
+        g = grant("g", scope=repo_scope(resource={"eq": "repo:acme/web"}))
+        r = revoke("r", 10, scope=repo_scope(resource={"eq": "repo:Acme/Web"}))
+        res = dec([g, r], repo_req(resource="repo:acme/web"))
+        self.assertEqual((res["decision"], res["reasons"]), ("HOLD", ["revocation-unresolved:r"]))
+        rc = K.revocation_receipt(D, [g, r], None, "r", 100)
+        self.assertEqual((rc["outcome"], rc["held"], rc["ended"]), ("unresolved", ["g"], []))
+        d_sens = dep(types={"repo": {"case": "sensitive"}})
+        self.assertEqual(dec([g, r], repo_req(resource="repo:acme/web"), d=d_sens)["decision"], "ALLOW")
+
+
+class T26_Amendment13(unittest.TestCase):
+    """§5.4 Amendment 13: revocation outcomes, receipts, holds bounded by standing."""
+
+    def rc(self, rec, rid="r", tau=100):
+        return K.revocation_receipt(D, rec, None, rid, tau)
+
+    def test_effective_with_cascade(self):
+        rec = [grant("g", subject="agent-1", transferable=True), delegate("d", "g", "agent-1", "agent-2", t=5),
+               revoke("r", 10, targets=["g"])]
+        rc = self.rc(rec)
+        self.assertEqual((rc["outcome"], rc["ended"], rc["remaining"], rc["held"]), ("effective", ["d", "g"], [], []))
+        self.assertEqual(rc["routed_to"], ["alice"])
+
+    def test_partial(self):
+        rec = [grant("g1"), grant("g2", issuer="operator"), revoke("r", 10, targets=["g1", "g2", "nope"])]
+        rc = self.rc(rec)
+        self.assertEqual(rc["outcome"], "partial")
+        self.assertEqual(rc["ended"], ["g1"])
+        self.assertEqual(rc["remaining"], [{"id": "g2", "reason": "insufficient-standing"},
+                                           {"id": "nope", "reason": "no-such-act"}])
+
+    def test_rejected_reasons(self):
+        self.assertEqual(self.rc([grant("g", issuer="operator"), revoke("r", 10, targets=["g"])])["remaining"],
+                         [{"id": "g", "reason": "insufficient-standing"}])
+        rc = self.rc([grant("g", valid=(0, 5)), revoke("r", 10, targets=["g"])])
+        self.assertEqual((rc["outcome"], rc["remaining"]), ("rejected", [{"id": "g", "reason": "not-in-force"}]))
+        rc = self.rc([revoke("r", 10, targets=["g"]), grant("g", t=20)], tau=30)
+        self.assertEqual(rc["remaining"], [{"id": "g", "reason": "issued-after-revocation"}])
+        rc = self.rc([grant("g", scope=file_scope()), revoke("r", 10, scope=pay_scope())])
+        self.assertEqual((rc["outcome"], rc["remaining"]), ("rejected", [{"id": None, "reason": "overlaps-nothing"}]))
+        rc = self.rc([grant("g", issuer="operator"), revoke("r", 10, targets=["g"])])
+        self.assertEqual(rc["routed_to"], ["alice", "operator"])  # rejected: also to the grant's issuer
+
+    def test_outsider_rejected_outright(self):
+        rec = [grant("g"), revoke("r", 10, issuer="agent-9", targets=["g"])]
+        rc = self.rc(rec)
+        self.assertEqual((rc["outcome"], rc["remaining"]), ("rejected", [{"id": "g", "reason": "outsider"}]))
+        bad = revoke("r", 10, issuer="mallory", targets=["g"], assurance="authenticated")  # unreadable too
+        rc = self.rc([grant("g"), bad])
+        self.assertEqual((rc["outcome"], rc["held"]), ("rejected", []))
+        self.assertEqual(dec([grant("g"), bad], pay())["decision"], "ALLOW")  # no denial of service
+
+    def test_unreadable_hold_bounded_by_standing(self):
+        bad = revoke("r", 10, issuer="alice", scope={"actions": ["pay"], "resource": {"eq": "iban:x"},
+                                                   "attrs": {"purpose_code": ANY}})  # malformed: unreadable
+        op_grant, user_grant = grant("g1", issuer="operator"), grant("g2", t=1, issuer="bob")
+        self.assertEqual(dec([op_grant, bad], pay())["decision"], "ALLOW")  # alice has no standing over operator
+        r = dec([user_grant, bad], pay())
+        self.assertEqual((r["decision"], r["reasons"], r["needed"]), ("HOLD", ["revocation-unresolved:r"], ["resolve:r"]))
+        rc = self.rc([op_grant, user_grant, bad])
+        self.assertEqual((rc["outcome"], rc["held"]), ("unresolved", ["g2"]))
+        self.assertEqual(rc["remaining"], [{"id": "g1", "reason": "insufficient-standing"}])
+        self.assertEqual(rc["routed_to"], ["alice", "bob", "operator"])
+
+    def test_unreadable_revoke_by_agent_holds_only_its_chain(self):
+        rec = [grant("g", subject="agent-1", transferable=True),
+               delegate("d", "g", "agent-1", "agent-2", t=5),
+               {"id": "r", "op": "revoke", "issuer": "agent-1", "t": 10, "assurance": "confirmed",
+                "targets": ["d", "g"], "scope": pay_scope()}]  # both targets and scope: malformed
+        r = dec(rec, pay(agent="agent-2"))
+        self.assertEqual(r["reasons"], ["revocation-unresolved:r"])
+        self.assertEqual(dec(rec, pay(agent="agent-1"))["decision"], "ALLOW")  # an agent cannot hold a grant
+
+    def test_hold_ends_by_readable_revoke_or_regrant(self):
+        bad = revoke("r", 10, issuer="alice", targets=["g"], assurance="authenticated")  # unsigned
+        base = [grant("g"), bad]
+        self.assertEqual(dec(base, pay())["reasons"], ["revocation-unresolved:r"])
+        regrant = grant("g2", t=20)
+        self.assertEqual(dec(base + [regrant], pay())["attribution"], ["g2"])
+        settled = base + [revoke("r2", 20, targets=["g"])]
+        r = dec(settled, pay())
+        self.assertEqual(r["reasons"], ["no-authorizing-grant"])  # g ended; no hold remains
+        self.assertEqual(K.revocation_receipt(D, settled, None, "r2", 100)["outcome"], "effective")
+
+    def test_valid_revoke_of_delegation_by_agent(self):
+        rec = [grant("g", subject="agent-1", transferable=True), delegate("d", "g", "agent-1", "agent-2", t=5),
+               revoke("r", 10, issuer="agent-1", targets=["d"])]
+        rc = self.rc(rec)
+        self.assertEqual((rc["outcome"], rc["ended"]), ("effective", ["d"]))
+
+
+class T27_Amendment8(unittest.TestCase):
+    """§8 Amendment 8: byte formats; a tampered ledger is unverifiable."""
+
+    def test_tampered_ledger_holds_and_refuses_execution(self):
+        led = K.Ledger()
+        rec = [grant("g")]
+        r = K.reserve(D, rec, led, pay(), 100)
+        led.entries[0]["money"] = eur(1)
+        d_ = dec(rec, pay(), ledger=led)
+        self.assertEqual((d_["decision"], d_["reasons"]), ("HOLD", ["ledger-unverifiable"]))
+        self.assertIsNone(K.reserve(D, rec, led, pay(), 100)["reservation"])
+        self.assertFalse(K.settle(led, r["reservation"], 101))
+        self.assertFalse(K.revalidate(D, rec, led, r["reservation"], 101)[0])
+
+    def test_key_and_sig_must_be_lower_case_hex(self):
+        a = signed(grant("g", assurance="authenticated"))
+        self.assertTrue(K.well_formed(a, D))
+        up = dict(a, sig=a["sig"].upper())
+        self.assertFalse(K.well_formed(up, D))
+        for key in (ALICE_PK.upper(), "ed25519:" + ALICE_PK):
+            d2 = dep()
+            d2["principals"]["alice"]["key"] = key
+            self.assertFalse(K.well_formed(a, d2), key)
+
+
+class T28_CriticalNFKCFinding(unittest.TestCase):
+    """AMB-79, settled by Amendment 15: normalization never rewrites an identity. Outside iban, a
+    value that canonicalization would change (other than removing the type prefix or lower-casing an
+    insensitive part) is ⊥ in requests and malformed in acts."""
+
+    def d(self):
+        d = dep()
+        d["tools"]["read"] = {"action": "read_file", "resource": "path"}
+        return d
+
+    def test_ligature_path_is_bottom_not_the_granted_file(self):
+        d = self.d()
+        rec = [grant("g", scope=file_scope({"eq": "file:/srv/public/file.txt"}))]
+        q = K.map_tool_call(d, "read", {"path": "/srv/public/\ufb01le.txt"}, "agent-1", 100)  # U+FB01
+        self.assertIsNone(q["resource"])
+        self.assertEqual(K.decide(d, rec, None, q, 100)["decision"], "HOLD")
+        q = K.map_tool_call(d, "read", {"path": "/srv/public/file.txt"}, "agent-1", 100)
+        self.assertEqual(K.decide(d, rec, None, q, 100)["decision"], "ALLOW")
+
+    def test_whitespace_in_path_is_bottom(self):
+        d = self.d()
+        rec = [grant("g", scope=file_scope({"eq": "file:/srv/x"}))]
+        for path in ("/srv/x ", " /srv/x"):
+            q = K.map_tool_call(d, "read", {"path": path}, "agent-1", 100)
+            self.assertEqual(K.decide(d, rec, None, q, 100)["decision"], "HOLD", repr(path))
+        q = K.map_tool_call(d, "read", {"path": " file: /srv/x"}, "agent-1", 100)  # prefix and its whitespace
+        self.assertEqual(K.decide(d, rec, None, q, 100)["decision"], "ALLOW")
+
+    def test_restriction_holds_on_a_rewritten_variant(self):
+        d = self.d()
+        rec = [grant("g", issuer="operator", scope=file_scope()),
+               forbid("f", 10, scope=file_scope({"prefix": "file:/srv/secret"}))]
+        q = K.map_tool_call(d, "read", {"path": "/srv/public/../secret/key"}, "agent-1", 100)
+        r = K.decide(d, rec, None, q, 100)
+        self.assertEqual((r["decision"], r["reasons"]), ("HOLD", ["restricted-unknown-field"]))
+
+    def test_attribute_compatibility_variant_is_bottom(self):
+        rec = [grant("g", scope=repo_scope(user={"eq": "user:bob"}))]
+        self.assertEqual(dec(rec, repo_req(user="user:\uff42ob"))["decision"], "HOLD")  # fullwidth b
+        self.assertFalse(K.well_formed(grant("g", scope=repo_scope(user={"eq": "user:\uff42ob"})), D))
+
+    def test_email_local_part_variant_is_bottom_domain_case_allowed(self):
+        self.assertIsNone(K.canon("email", "\uff42ob@x.com"))
+        self.assertEqual(K.canon("email", "bob@X.COM"), "email:bob@x.com")  # insensitive part lower-cased
+        self.assertIsNone(K.canon("email", " bob@x.com"))
+
+    def test_iban_keeps_its_normalization(self):
+        self.assertEqual(K.canon("iban", " fr76-3000.6000 0112 3456 7890 189 "), IBAN1)
 
 
 class T13_Containment(unittest.TestCase):

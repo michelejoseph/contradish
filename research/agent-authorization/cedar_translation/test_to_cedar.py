@@ -7,7 +7,40 @@ import unittest
 import cedarpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from to_cedar import decide_cedar, explain_cedar, translate  # noqa: E402
+import hashlib  # noqa: E402
+import json  # noqa: E402
+
+import to_cedar  # noqa: E402
+
+
+def seal(ledger):
+    """Amendment 8 chain for test ledgers written without `prev`/`hash` (written here independently of
+    to_cedar): hash = sha256(prev + canonical JSON of the entry without prev and hash)."""
+    if not ledger or any("hash" in e or "prev" in e for e in ledger):
+        return ledger
+    out, prev = [], "0" * 64
+    for e in ledger:
+        body = json.dumps(e, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        h = hashlib.sha256(prev.encode("ascii") + body).hexdigest()
+        out.append(dict(e, prev=prev, hash=h))
+        prev = h
+    return out
+
+
+def decide_cedar(dep, rec, led, q, tau):
+    return to_cedar.decide_cedar(dep, rec, seal(led), q, tau)
+
+
+def explain_cedar(dep, rec, led, q, tau):
+    return to_cedar.explain_cedar(dep, rec, seal(led), q, tau)
+
+
+def explain_revocation(dep, rec, led, rid, tau):
+    return to_cedar.explain_revocation(dep, rec, seal(led), rid, tau)
+
+
+def translate(dep, rec, led, q, tau):
+    return to_cedar.translate(dep, rec, seal(led), q, tau)
 
 IBAN = "iban:FR7630006000011234567890189"
 IBAN2 = "iban:DE89370400440532013000"
@@ -345,31 +378,28 @@ class Amendment5UnreadableRestrictions(unittest.TestCase):
         self.assertIn("restriction-unreadable:c", E([grant("g"), bad])["reasons"])
 
     def test_revoke_targets_reach_target_and_descendants_only(self):
+        # Amendment 13 replaces the reach: an unreadable revoke holds the grants concerned
         g = grant("g", subject="agent-1", transferable=True)
         other = grant("o", scope=pay_scope(res={"eq": IBAN2}))
         bad = act("r", "revoke", t=300, issuer="alice", targets=["g"], scope={"actions": "pay"})  # bad scope
         out = E([g, delegate("d", "g"), other, bad], req(agent="agent-2"))
-        self.assertIn("restriction-unreadable:r", out["reasons"])               # descendant d
+        self.assertIn("revocation-unresolved:r", out["reasons"])               # descendant d is held
+        self.assertEqual(out["needed"], ["resolve:r"])
         self.assertEqual(D([g, other, bad], req(agent="agent-1")), "HOLD")      # target g itself
         self.assertEqual(D([g, other, bad], req(resource=IBAN2)), "ALLOW")      # only o authorizes
 
-    def test_amendment9_8_revoke_reach_ignores_status_and_limits(self):
-        g = grant("g", subject="agent-1", transferable=True, valid=(0, 500), limits={"count": 1})  # expired
-        d = delegate("d", "g", subject="agent-2", valid=(0, 500))
-        o = grant("o", scope=pay_scope(res={"any": True}))                     # authorizes everything
+    def test_amendment13_unreadable_revoke_holds_only_through_held_grants(self):
+        g = grant("g", subject="agent-1", transferable=True, limits={"count": 1})
+        d = delegate("d", "g", subject="agent-2", limits={"count": 1})
+        o = grant("o", scope=pay_scope(res={"any": True}), subject="agent-1")
         bad = act("r", "revoke", t=300, targets=["g"], scope={"actions": "pay"})
         rec = [g, d, o, bad]
-        out = E(rec, req(agent="agent-1"))
+        self.assertEqual(D(rec, req(agent="agent-1")), "ALLOW")                # o, not held, authorizes
+        out = E(rec, req(agent="agent-2"))                                     # only through held g
         self.assertEqual(out["decision"], "HOLD")
-        self.assertIn("restriction-unreadable:r", out["reasons"])
-        self.assertEqual(D(rec, req(agent="agent-2")), "HOLD")                 # descendant d's subject
-        self.assertEqual(D(rec, req(agent="agent-3")), "ALLOW")                # no subject admits agent-3
-        self.assertEqual(D(rec, req(agent="agent-1", resource=IBAN2)), "ALLOW")  # outside the scopes
-        self.assertEqual(D(rec, req(agent="agent-1", resource=None)), "HOLD")  # may match (§7.0)
-        self.assertEqual(D(rec, req(agent=None)), "HOLD")                      # ⊥ agent may be admitted
-        self.assertEqual(D(rec, req(agent="agent-3", action="zzz")), "HOLD")   # 9.9: ⊥ action
-        led = [reserve("x", ["g"], eur(1), request=req(time=590))]
-        self.assertEqual(D(rec, req(agent="agent-1"), led), "HOLD")            # limits ignored
+        self.assertIn("revocation-unresolved:r", out["reasons"])
+        self.assertEqual(D(rec, req(agent="agent-3")), "HOLD")                 # nothing authorizes
+        self.assertEqual(E(rec, req(agent="agent-3"))["reasons"], ["no-authorizing-grant"])
 
     def test_amendment9_12_unknown_or_invalid_targets_add_nothing(self):
         o = grant("o", scope=pay_scope(res={"any": True}))
@@ -387,10 +417,9 @@ class Amendment5UnreadableRestrictions(unittest.TestCase):
     def test_amendment9_12_invalid_descendant_adds_nothing(self):
         g = grant("g", subject="agent-1", transferable=True, scope=pay_scope(res={"eq": IBAN2}))
         d_bad = delegate("d", "g", subject="agent-2", assurance="inferred")      # invalid for pay
-        o = grant("o", scope=pay_scope(res={"any": True}))
         rev = act("r", "revoke", t=300, targets=["g"], scope={"actions": "pay"})
-        self.assertEqual(D([g, d_bad, o, rev], req(agent="agent-2", resource=IBAN2)), "ALLOW")
-        self.assertEqual(D([g, d_bad, o, rev], req(agent="agent-1", resource=IBAN2)), "HOLD")
+        self.assertEqual(explain_revocation(DEP, [g, d_bad, rev], [], "r", 600)["held"], ["g"])
+        self.assertEqual(D([g, d_bad, rev], req(agent="agent-1", resource=IBAN2)), "HOLD")
 
     def test_future_unreadable_ignored_and_deny_still_wins(self):
         bad = act("f", "forbid", t=700, scope={"actions": ["pay"], "resource": {"eq": IBAN}, "attrs": {}})
@@ -481,9 +510,12 @@ class Amendment6WellFormedness(unittest.TestCase):
         self.assertMalformed(grant("h", supersedes=["f"]), [f])
 
     def test_malformed_restriction_fails_closed(self):
-        out = E([grant("ok"), act("r", "revoke")])        # neither targets nor scope: reach is every request
+        # neither targets nor scope: every grant the issuer had standing over is held (Amendment 13)
+        out = E([grant("ok"), act("r", "revoke")])
         self.assertEqual(out["decision"], "HOLD")
-        self.assertIn("restriction-unreadable:r", out["reasons"])
+        self.assertIn("revocation-unresolved:r", out["reasons"])
+        op = grant("ok", issuer="operator")
+        self.assertEqual(D([op, act("r", "revoke")]), "ALLOW")   # a user has no standing over operator's grant
 
 
 class Amendment9_11PurposeCatalog(unittest.TestCase):
@@ -525,7 +557,8 @@ class Amendment10Canonical(unittest.TestCase):
         g = self.ship_grant()
         self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("sku:AbC-1"), 600), "ALLOW")
         self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("sku:abc-1"), 600), "HOLD")
-        self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("  SKU:AbC-1 "), 600), "ALLOW")  # prefix case
+        self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("  SKU: AbC-1"), 600), "ALLOW")  # prefix case
+        self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("sku:AbC-1 "), 600), "HOLD")    # A15: trailing
         self.assertEqual(decide_cedar(SKU_DEP, [g], [], self.ship("AbC-1"), 600), "ALLOW")         # untyped raw
 
     def test_type_prefix_case_in_acts(self):
@@ -539,7 +572,10 @@ class Amendment10Canonical(unittest.TestCase):
              "attrs": {"user": {"any": True}, "role": {"any": True}}}
         rq = req(action="grant_repo_access", resource="REPO:ORG/ALPHA", attrs={"user": "u", "role": "r"},
                  money=None, purpose=None)
-        self.assertEqual(D([grant("g", scope=s)], rq), "ALLOW")
+        # Amendment 12 replaces the lower-case list: repo is `unknown` unless declared
+        self.assertEqual(D([grant("g", scope=s)], rq), "HOLD")
+        dep = dict(DEP, types={"repo": {"case": "insensitive"}})
+        self.assertEqual(decide_cedar(dep, [grant("g", scope=s)], [], rq, 600), "ALLOW")
 
     def test_attribute_values_exact(self):
         g = self.ship_grant(qty={"eq": "2"})
@@ -567,10 +603,12 @@ class Amendment10Canonical(unittest.TestCase):
         out = E([grant("g", scope=s), f], q)
         self.assertEqual(out["decision"], "HOLD")                  # ⊥ resource: the forbid may match
         self.assertEqual(out["needed"], ["resource"])
-        q2 = dict(q, resource="file:/etc/../etc//passwd/")
-        self.assertEqual(D([grant("g", scope=s), f], q2), "DENY")  # normalized to file:/etc/passwd
-        q3 = dict(q, resource="file:/../../tmp")
-        self.assertEqual(D([grant("g", scope=s), f], q3), "ALLOW")  # `..` at the root stays at the root
+        # Amendment 15: path normalization would rewrite the identity, so these are ⊥ and the forbid holds
+        for raw in ("file:/etc/../etc//passwd/", "file:/../../tmp", "file:/etc/passwd/", "file:/etc/./passwd"):
+            out = E([grant("g", scope=s), f], dict(q, resource=raw))
+            self.assertEqual((out["decision"], out["reasons"]), ("HOLD", ["restricted-unknown-field"]), raw)
+        self.assertEqual(D([grant("g", scope=s), f], dict(q, resource="file:/etc/passwd")), "DENY")
+        self.assertEqual(D([grant("g", scope=s), f], dict(q, resource="file:/tmp")), "ALLOW")
 
     def test_empty_value_and_non_string_bottom(self):
         g = grant("g", scope=pay_scope(res={"any": True}))
@@ -604,6 +642,417 @@ class Amendment10Canonical(unittest.TestCase):
         self.assertIsNone(q3["action"])
         q4 = bind_call(SKU_DEP, {"tool": "send_money", "args": "not an object"}, "agent-1", 600)
         self.assertIsNone(q4["resource"])
+
+
+ANY_PAY = lambda **kw: grant("o", scope=pay_scope(res={"any": True}), **kw)
+
+
+class Amendment10AddendumMoney(unittest.TestCase):
+    def test_negative_request_money_is_bottom(self):
+        g = grant("g", limits={"per_call": eur(1000)})
+        self.assertEqual(D([g], req(money=eur(-5))), "HOLD")
+        c = act("c", "cap", issuer="operator", t=50, scope=pay_scope(), max=eur(500))
+        self.assertIn("cap-unverifiable", E([grant("g2"), c], req(money=eur(-5)))["reasons"])
+
+    def test_negative_ledger_entry_never_refunds_a_total(self):
+        g = grant("g", limits={"total": eur(3000)})
+        led = [reserve("a", ["g"], eur(2900)), {"op": "settle", "id": "a"},
+               reserve("b", ["g"], eur(-100000)), {"op": "settle", "id": "b"}]
+        out = E([g], req(money=eur(1000)), led)
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertIn("limit-unverifiable", out["reasons"])
+        self.assertEqual(D([g], req(money=eur(1000)), led[:2]), "HOLD")     # plainly exhausted
+        self.assertEqual(D([g], req(money=eur(100)), led[:2]), "ALLOW")
+
+    def test_foreign_or_non_integer_entry_makes_total_unverifiable(self):
+        g = grant("g", limits={"total": eur(3000)})
+        for m in ({"amount": 10, "currency": "USD"}, {"amount": 10.5, "currency": "EUR"}):
+            led = [reserve("a", ["g"], m), {"op": "settle", "id": "a"}]
+            self.assertIn("limit-unverifiable", E([g], req(money=eur(1)), led)["reasons"], m)
+
+    def test_negative_ledger_entry_makes_budget_unverifiable(self):
+        b = act("b", "budget", issuer="operator", t=50, scope=pay_scope(res={"any": True}), max=eur(3000),
+                window=[0, 1440])
+        led = [reserve("x", ["g"], eur(-10 ** 6), request=req(money=eur(-10 ** 6), time=100)),
+               {"op": "settle", "id": "x"}]
+        out = E([grant("g"), b], req(money=eur(10)), led)
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertIn("budget-unverifiable", out["reasons"])
+
+    def test_count_only_chain_unaffected(self):
+        g = grant("g", limits={"count": 2})
+        led = [reserve("a", ["g"], eur(-5)), {"op": "settle", "id": "a"}]
+        self.assertEqual(D([g], req(money=eur(1)), led), "ALLOW")
+
+
+class Amendment11FormatVariants(unittest.TestCase):
+    def forbid_iban(self):
+        return [ANY_PAY(), act("f", "forbid", scope=pay_scope())]
+
+    def test_iban_separators_and_nfkc(self):
+        for raw in ("FR76-3000-6000-0112-3456-7890-189", "FR76.3000.6000.0112.3456.7890.189",
+                    "ＦＲ７６３０００６００００１１２３４５６７８９０１８９", "iban:fr76 3000 6000 0112 3456 7890 189"):
+            self.assertEqual(D(self.forbid_iban(), req(resource=raw)), "DENY", raw)
+
+    def test_forbidden_characters_give_bottom_and_hold(self):
+        for raw in ("FR763000\u200b6000011234567890189", "FR7630006000011234567890189\t",
+                    "FR76\u1680" + "30006000011234567890189"):             # Cf, Cc, a Zs NFKC keeps
+            out = E(self.forbid_iban(), req(resource=raw))
+            self.assertEqual(out["decision"], "HOLD", raw)
+            self.assertIn("restricted-unknown-field", out["reasons"])
+        for raw in ("FR76\u00a03000600001123456 7890189", "FR76\u2007" + "30006000011234567890189"):
+            self.assertEqual(D(self.forbid_iban(), req(resource=raw)), "DENY", raw)  # NFKC makes them U+0020
+
+    def test_iban_pattern(self):
+        out = E(self.forbid_iban(), req(resource="FR76X"))                 # too short: ⊥
+        self.assertIn("restricted-unknown-field", out["reasons"])
+        bad = act("f2", "forbid", scope=pay_scope(res={"eq": "iban:FR76"}))  # complete value: malformed
+        self.assertIn("restriction-unreadable:f2", E([ANY_PAY(), bad])["reasons"])
+        # Amendment 14: on iban a prefix is malformed unless it is exactly `iban:` (fails closed)
+        pre = act("f3", "forbid", scope=pay_scope(res={"prefix": "iban:FR-76"}))
+        self.assertIn("restriction-unreadable:f3", E([ANY_PAY(), pre])["reasons"])
+
+    def test_email_and_repo_patterns(self):
+        from to_cedar import canon_typed
+        self.assertIsNone(canon_typed("email", "not-an-email"))
+        self.assertEqual(canon_typed("email", "Bob@Example.COM"), "email:Bob@example.com")
+        self.assertEqual(canon_typed("repo", "repo:org/alpha"), "repo:org/alpha")
+        self.assertIsNone(canon_typed("repo", "repo:org/alpha.git/"))           # A15: would be rewritten
+        self.assertIsNone(canon_typed("repo", "org/al pha"))
+        self.assertIsNone(canon_typed("repo", "just-a-name"))
+        self.assertIsNone(canon_typed("file", "/a/./b/../c/"))                  # A15
+        self.assertEqual(canon_typed("file", "/a/c"), "file:/a/c")
+
+    def test_attribute_steps_0a_0b(self):
+        g = grant("g", scope=pay_scope(code={"eq": "RENT"}))
+        self.assertEqual(D([g], req(attrs={"purpose_code": "ＲＥＮＴ"})), "HOLD")    # A15.3: NFKC changes it: ⊥
+        self.assertEqual(D([g], req(attrs={"purpose_code": "RE\u200bNT"})), "HOLD")  # ⊥
+        f = act("f", "forbid", scope=pay_scope(res={"any": True}, code={"eq": "RENT"}))
+        out = E([ANY_PAY(), f], req(attrs={"purpose_code": "RE\u200bNT"}))
+        self.assertIn("restricted-unknown-field", out["reasons"])
+        bad = act("f2", "forbid", scope=pay_scope(code={"eq": "RE\u200bNT"}))
+        self.assertIn("restriction-unreadable:f2", E([ANY_PAY(), bad])["reasons"])
+
+
+EMAIL_DEP = dict(DEP, actions=dict(DEP["actions"], mail={"resource": "to", "resource_type": "email",
+                                                         "attrs": [], "money": False},
+                                  ship={"resource": "item", "resource_type": "sku", "attrs": ["role"],
+                                        "money": False}))
+
+
+class Amendment12CaseSemantics(unittest.TestCase):
+    def mail(self, to):
+        return req(action="mail", resource=to, attrs={}, money=None, purpose=None)
+
+    def mail_scope(self, res):
+        return {"actions": ["mail"], "resource": res, "attrs": {}}
+
+    def test_email_grant_strict_local_part(self):
+        g = grant("g", scope=self.mail_scope({"eq": "email:Bob@x.com"}))
+        self.assertEqual(decide_cedar(EMAIL_DEP, [g], [], self.mail("Bob@X.COM"), 600), "ALLOW")  # domain
+        self.assertEqual(decide_cedar(EMAIL_DEP, [g], [], self.mail("bob@x.com"), 600), "HOLD")   # local
+        dep = dict(EMAIL_DEP, types={"email": {"case": "insensitive"}})
+        self.assertEqual(decide_cedar(dep, [g], [], self.mail("bob@x.com"), 600), "ALLOW")
+
+    def test_email_forbid_loose_equivalent(self):
+        rec = [grant("o", scope=self.mail_scope({"any": True})),
+               act("f", "forbid", scope=self.mail_scope({"eq": "email:Bob@x.com"}))]
+        out = explain_cedar(EMAIL_DEP, rec, [], self.mail("bob@x.com"), 600)
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertEqual(out["reasons"], ["restricted-equivalent-value"])
+        self.assertEqual(decide_cedar(EMAIL_DEP, rec, [], self.mail("Bob@x.com"), 600), "DENY")
+        sens = dict(EMAIL_DEP, types={"email": {"case": "sensitive"}})
+        self.assertEqual(decide_cedar(sens, rec, [], self.mail("bob@x.com"), 600), "ALLOW")   # distinct
+        ins = dict(EMAIL_DEP, types={"email": {"case": "insensitive"}})
+        self.assertEqual(decide_cedar(ins, rec, [], self.mail("bob@x.com"), 600), "DENY")
+
+    def test_attribute_case(self):
+        s_any = {"actions": ["ship"], "resource": {"any": True}, "attrs": {"role": {"any": True}}}
+        f = act("f", "forbid", scope={"actions": ["ship"], "resource": {"any": True},
+                                      "attrs": {"role": {"eq": "admin"}}})
+        q = req(action="ship", resource="sku:A1", attrs={"role": "Admin"}, money=None, purpose=None)
+        rec = [grant("o", scope=s_any), f]
+        out = explain_cedar(EMAIL_DEP, rec, [], q, 600)
+        self.assertEqual((out["decision"], out["reasons"]), ("HOLD", ["restricted-equivalent-value"]))
+        sens = dict(EMAIL_DEP, attr_types={"role": {"case": "sensitive"}})
+        self.assertEqual(decide_cedar(sens, rec, [], q, 600), "ALLOW")
+        ins = dict(EMAIL_DEP, attr_types={"role": {"case": "insensitive"}})
+        self.assertEqual(decide_cedar(ins, rec, [], q, 600), "DENY")
+        g = grant("g", scope={"actions": ["ship"], "resource": {"any": True}, "attrs": {"role": {"eq": "admin"}}})
+        self.assertEqual(decide_cedar(EMAIL_DEP, [g], [], q, 600), "HOLD")      # grants: strict only
+        self.assertEqual(decide_cedar(ins, [g], [], q, 600), "ALLOW")
+
+    def test_unknown_type_and_prefix_loose(self):
+        s_any = {"actions": ["ship"], "resource": {"any": True}, "attrs": {"role": {"any": True}}}
+        f = act("f", "forbid", scope={"actions": ["ship"], "resource": {"eq": "sku:ABC"},
+                                      "attrs": {"role": {"any": True}}})
+        q = req(action="ship", resource="sku:abc", attrs={"role": "r"}, money=None, purpose=None)
+        self.assertIn("restricted-equivalent-value",
+                      explain_cedar(EMAIL_DEP, [grant("o", scope=s_any), f], [], q, 600)["reasons"])
+        fp = act("f", "forbid", scope={"actions": ["read_file"], "resource": {"prefix": "file:/Etc"},
+                                       "attrs": {}})
+        rf = req(action="read_file", resource="file:/etc/passwd", attrs={}, money=None, purpose=None)
+        s_rf = {"actions": ["read_file"], "resource": {"any": True}, "attrs": {}}
+        self.assertIn("restricted-equivalent-value", E([grant("o", scope=s_rf), fp], rf)["reasons"])
+
+    def test_budget_and_cap_loose(self):
+        o = grant("o", scope={"actions": ["ship"], "resource": {"any": True}, "attrs": {"role": {"any": True}}})
+        q = req(action="ship", resource="sku:A1", attrs={"role": "Admin"}, money=None, purpose=None)
+        sc = {"actions": ["ship"], "resource": {"any": True}, "attrs": {"role": {"eq": "admin"}}}
+        b = act("b", "budget", issuer="operator", t=50, scope=sc, max=eur(10), window=[0, 1440])
+        c = act("c", "cap", issuer="operator", t=50, scope=sc, max=eur(10))
+        self.assertEqual(explain_cedar(EMAIL_DEP, [o, b], [], q, 600)["reasons"], ["budget-unverifiable"])
+        self.assertEqual(explain_cedar(EMAIL_DEP, [o, c], [], q, 600)["reasons"], ["cap-unverifiable"])
+
+    def test_iban_insensitive_by_standard(self):
+        g = grant("g", scope=pay_scope(res={"eq": "iban:fr7630006000011234567890189"}))
+        self.assertEqual(D([g]), "ALLOW")
+
+    def test_scope_revocation_overlapping_only_loosely_is_unresolved(self):
+        sc = lambda v: {"actions": ["mail"], "resource": {"eq": v}, "attrs": {}}
+        g = grant("g", scope=sc("email:Bob@x.com"))
+        r = act("r", "revoke", t=300, scope=sc("email:bob@x.com"))
+        rec = [g, r]
+        rcpt = explain_revocation(EMAIL_DEP, rec, [], "r", 600)
+        self.assertEqual((rcpt["outcome"], rcpt["held"], rcpt["ended"]), ("unresolved", ["g"], []))
+        out = explain_cedar(EMAIL_DEP, rec, [], self.mail("Bob@x.com"), 600)
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertIn("revocation-unresolved:r", out["reasons"])
+        r_strict = act("r", "revoke", t=300, scope=sc("email:Bob@x.com"))
+        self.assertEqual(explain_revocation(EMAIL_DEP, [g, r_strict], [], "r", 600)["outcome"], "effective")
+
+
+class Amendment13RevocationOutcomes(unittest.TestCase):
+    def test_effective_and_receipt(self):
+        rc = explain_revocation(DEP, [grant("g"), act("r", "revoke", t=300, targets=["g"])], [], "r", 600)
+        self.assertEqual((rc["outcome"], rc["ended"], rc["remaining"], rc["held"]), ("effective", ["g"], [], []))
+
+    def test_partial_with_reasons(self):
+        rec = [grant("g"), grant("h", issuer="operator"), act("r", "revoke", t=300, targets=["g", "h"])]
+        rc = explain_revocation(DEP, rec, [], "r", 600)
+        self.assertEqual(rc["outcome"], "partial")
+        self.assertEqual(rc["remaining"], [{"id": "h", "reason": "insufficient-standing"}])
+        self.assertEqual(E(rec)["attribution"], ["h"])                       # h still authorizes
+
+    def test_rejected_reasons(self):
+        rc = explain_revocation(DEP, [grant("g", issuer="operator"),
+                                      act("r", "revoke", t=300, targets=["g"])], [], "r", 600)
+        self.assertEqual((rc["outcome"], rc["held"]), ("rejected", []))
+        self.assertEqual(rc["notify"], ["operator"])
+        rc = explain_revocation(DEP, [grant("g"), act("r", "revoke", t=300, targets=["ghost"])], [], "r", 600)
+        self.assertEqual((rc["outcome"], rc["remaining"]), ("rejected", [{"id": "ghost", "reason": "no-such-act"}]))
+        rc = explain_revocation(DEP, [grant("g", valid=(0, 200)), act("r", "revoke", t=300, targets=["g"])],
+                                [], "r", 600)
+        self.assertEqual(rc["remaining"], [{"id": "g", "reason": "not-in-force"}])
+        rc = explain_revocation(DEP, [grant("g"), act("r", "revoke", t=300, scope=pay_scope(res={"eq": IBAN2}))],
+                                [], "r", 600)
+        self.assertEqual((rc["outcome"], rc.get("reason")), ("rejected", "overlaps-nothing"))
+
+    def test_outsider_rejected_outright(self):
+        rec = [grant("g"), act("r", "revoke", t=300, issuer="mallory", targets=["g"])]
+        rc = explain_revocation(DEP, rec, [], "r", 600)
+        self.assertEqual((rc["outcome"], rc.get("reason"), rc["held"]), ("rejected", "outsider", []))
+        bad = act("r", "revoke", t=300, issuer="mallory", targets=["g"], scope={"actions": "pay"})  # unreadable
+        self.assertEqual(D([grant("g"), bad]), "ALLOW")                       # nothing held
+        self.assertEqual(explain_revocation(DEP, [grant("g"), bad], [], "r", 600)["outcome"], "rejected")
+
+    def test_hold_bounded_by_standing(self):
+        bad = act("r", "revoke", t=300, issuer="alice", scope={"actions": "pay"})  # unreadable, every grant
+        g_op, g_al = grant("g", issuer="operator"), grant("a", issuer="alice", scope=pay_scope(res={"eq": IBAN2}))
+        rec = [g_op, g_al, bad]
+        rc = explain_revocation(DEP, rec, [], "r", 600)
+        self.assertEqual((rc["outcome"], rc["held"]), ("unresolved", ["a"]))
+        self.assertEqual(rc["remaining"], [{"id": "g", "reason": "insufficient-standing"}])
+        self.assertEqual(D(rec), "ALLOW")                                      # g not held
+        out = E(rec, req(resource=IBAN2))
+        self.assertEqual((out["decision"], out["reasons"]), ("HOLD", ["revocation-unresolved:r"]))
+
+    def test_unresolved_settled_by_readable_revoke_or_regrant(self):
+        g = grant("g")
+        bad = act("r", "revoke", t=300, targets=["g"], scope={"actions": "pay"})
+        self.assertEqual(D([g, bad]), "HOLD")
+        fix_other = act("r2", "revoke", t=400, targets=["nothing"])           # same issuer repairs it
+        self.assertEqual(D([g, bad, fix_other]), "ALLOW")
+        self.assertEqual(explain_revocation(DEP, [g, bad, fix_other], [], "r", 600)["held"], [])
+        fix_g = act("r2", "revoke", t=400, targets=["g"])
+        self.assertEqual(D([g, bad, fix_g]), "HOLD")                          # settled by ending g
+        self.assertEqual(E([g, bad, fix_g])["reasons"], ["no-authorizing-grant"])
+        regrant = grant("g2", t=500)
+        self.assertEqual(E([g, bad, regrant])["attribution"], ["g2"])          # issued after r: not held
+
+    def test_delegation_standing_for_holds(self):
+        g = grant("g", issuer="operator", subject="agent-1", transferable=True)
+        d = delegate("d", "g", subject="agent-2")
+        bad_agent = {"id": "r", "op": "revoke", "issuer": "agent-1", "t": 300, "assurance": "confirmed",
+                     "targets": ["d"], "scope": {"actions": "pay"}}
+        rc = explain_revocation(DEP, [g, d, bad_agent], [], "r", 600)
+        self.assertEqual((rc["outcome"], rc["held"]), ("unresolved", ["d"]))
+        self.assertEqual(D([g, d, bad_agent], req(agent="agent-2")), "HOLD")
+        bad_user = dict(bad_agent, issuer="alice")                             # rank 1 < operator's 2
+        self.assertEqual(D([g, d, bad_user], req(agent="agent-2")), "ALLOW")
+
+    def test_translate_invariant_with_held_grants(self):
+        rec = [grant("g"), act("r", "revoke", t=300, targets=["g"], scope={"actions": "pay"})]
+        text, ents, creq = translate(DEP, rec, [], req(), 600)
+        self.assertFalse(cedarpy.is_authorized(creq, text, ents).allowed)
+        self.assertNotIn("permit_held", text)
+
+
+def _keypair():
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives import serialization
+    sk = Ed25519PrivateKey.generate()
+    pk = sk.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
+    return sk, pk
+
+
+def _sign(sk, act_):
+    body = json.dumps({k: v for k, v in act_.items() if k != "sig"}, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False).encode("utf-8")
+    return dict(act_, sig=sk.sign(body).hex())
+
+
+class Amendment15IdentityPreserved(unittest.TestCase):
+    def rf(self, raw):
+        return req(action="read_file", resource=raw, attrs={}, money=None, purpose=None)
+
+    def test_ligature_path_is_bottom(self):
+        s = {"actions": ["read_file"], "resource": {"eq": "file:/srv/public/file.txt"}, "attrs": {}}
+        g = grant("g", scope=s)
+        self.assertEqual(D([g], self.rf("file:/srv/public/file.txt")), "ALLOW")
+        self.assertEqual(D([g], self.rf("/srv/public/\ufb01le.txt")), "HOLD")      # ﬁ ligature: ⊥
+        self.assertEqual(D([g], self.rf("/srv/public/file.txt ")), "HOLD")          # trailing space: ⊥
+        self.assertEqual(D([g], self.rf("/srv//public/file.txt")), "HOLD")          # `//`: ⊥
+
+    def test_act_value_that_would_be_rewritten_is_malformed(self):
+        for v in ("file:/srv/public/", "file:/srv/./public", "file:/srv/\ufb01le"):
+            s = {"actions": ["read_file"], "resource": {"eq": v}, "attrs": {}}
+            self.assertIn("g", E([grant("g", scope=s)])["invalid"], v)
+        f = act("f", "forbid", scope={"actions": ["read_file"], "resource": {"eq": "file:/etc/passwd/"},
+                                      "attrs": {}})
+        s_any = {"actions": ["read_file"], "resource": {"any": True}, "attrs": {}}
+        self.assertIn("restriction-unreadable:f", E([grant("o", scope=s_any), f], self.rf("/tmp/x"))["reasons"])
+        r = {"actions": ["grant_repo_access"], "resource": {"eq": "repo:org/alpha.git"},
+             "attrs": {"user": {"any": True}, "role": {"any": True}}}
+        self.assertIn("g", E([grant("g", scope=r)])["invalid"])
+
+    def test_allowed_changes(self):
+        mail = lambda to: req(action="mail", resource=to, attrs={}, money=None, purpose=None)
+        g = grant("g", scope={"actions": ["mail"], "resource": {"eq": "email:Bob@x.com"}, "attrs": {}})
+        self.assertEqual(decide_cedar(EMAIL_DEP, [g], [], mail(" email: Bob@X.COM"), 600), "ALLOW")
+        self.assertEqual(decide_cedar(EMAIL_DEP, [g], [], mail("Ｂob@x.com"), 600), "HOLD")  # fullwidth local
+        ins = dict(EMAIL_DEP, types={"sku": {"case": "insensitive"}})
+        gs = grant("s", scope={"actions": ["ship"], "resource": {"eq": "sku:abc"}, "attrs": {"role": {"any": True}}})
+        q = req(action="ship", resource="SKU:ABC", attrs={"role": "r"}, money=None, purpose=None)
+        self.assertEqual(decide_cedar(ins, [gs], [], q, 600), "ALLOW")         # insensitive lower-casing
+
+    def test_iban_keeps_its_normalization(self):
+        self.assertEqual(D([grant("g")], req(resource="ＦＲ76-3000.6000 0112 3456 7890 189 ")), "ALLOW")
+
+    def test_attribute_nfkc_change_is_bottom_or_malformed(self):
+        f = act("f", "forbid", scope=pay_scope(res={"any": True}, code={"eq": "RENT"}))
+        out = E([ANY_PAY(), f], req(attrs={"purpose_code": "ＲＥＮＴ"}))
+        self.assertIn("restricted-unknown-field", out["reasons"])
+        bad = act("f2", "forbid", scope=pay_scope(code={"eq": "ＲＥＮＴ"}))
+        self.assertIn("restriction-unreadable:f2", E([ANY_PAY(), bad])["reasons"])
+
+
+class Amendment14Prefix(unittest.TestCase):
+    def test_forbid_prefix_on_iban_fails_closed(self):
+        f = act("f", "forbid", scope=pay_scope(res={"prefix": "iban:FR"}))
+        out = E([ANY_PAY(), f])
+        self.assertIn("f", out["invalid"])
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertIn("restriction-unreadable:f", out["reasons"])
+
+    def test_type_only_prefix_covers_every_id(self):
+        f = act("f", "forbid", scope=pay_scope(res={"prefix": "iban:"}))
+        self.assertEqual(E([ANY_PAY(), f])["invalid"], {})
+        self.assertEqual(D([ANY_PAY(), f]), "DENY")
+        self.assertEqual(D([ANY_PAY(), f], req(resource=IBAN2)), "DENY")
+        g = grant("g", scope=pay_scope(res={"prefix": "IBAN:"}))
+        self.assertEqual(D([g], req(resource=IBAN2)), "ALLOW")
+
+    def test_grant_prefix_on_other_type_confers_nothing(self):
+        g = grant("g", scope=pay_scope(res={"prefix": "iban:FR76"}))
+        out = E([g])
+        self.assertIn("g", out["invalid"])
+        self.assertEqual(out["decision"], "HOLD")
+
+    def test_file_and_repo_prefixes_still_well_formed(self):
+        s = {"actions": ["read_file"], "resource": {"prefix": "file:/home/a"}, "attrs": {}}
+        self.assertEqual(E([grant("g", scope=s)])["invalid"], {})
+        r = {"actions": ["grant_repo_access"], "resource": {"prefix": "repo:org"},
+             "attrs": {"user": {"any": True}, "role": {"any": True}}}
+        rq = req(action="grant_repo_access", resource="repo:org/alpha", attrs={"user": "u", "role": "r"},
+                 money=None, purpose=None)
+        self.assertEqual(D([grant("g", scope=r)], rq), "ALLOW")
+
+    def test_prefix_on_attribute_or_purpose_malformed(self):
+        self.assertIn("g", E([grant("g", scope=pay_scope(code={"prefix": "RE"}))])["invalid"])
+        self.assertIn("h", E([grant("h", scope=pay_scope(purpose={"prefix": "rent"}))])["invalid"])
+        f = act("f", "forbid", scope=pay_scope(res={"any": True}, code={"prefix": "RE"}))
+        self.assertIn("restriction-unreadable:f", E([ANY_PAY(), f])["reasons"])
+
+
+class Amendment8ByteFormats(unittest.TestCase):
+    def test_rfc8032_vectors(self):
+        from to_cedar import ed25519_verify
+        pk = bytes.fromhex("d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a")
+        sig = bytes.fromhex("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b")
+        self.assertTrue(ed25519_verify(pk, b"", sig))
+        self.assertFalse(ed25519_verify(pk, b"\x00", sig))
+        pk2 = bytes.fromhex("3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c")
+        sig2 = bytes.fromhex("92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00")
+        self.assertTrue(ed25519_verify(pk2, b"\x72", sig2))
+
+    def test_signed_grant_verifies_without_hook(self):
+        sk, pk = _keypair()
+        dep = dict(DEP, principals=dict(DEP["principals"], alice={"role": "user", "rank": 1, "key": pk}))
+        g = _sign(sk, grant("g", assurance="authenticated", scope=pay_scope(purpose={"eq": "rent"})))
+        self.assertEqual(decide_cedar(dep, [g], [], req(), 600), "ALLOW")
+        tampered = dict(g, limits={"per_call": eur(10 ** 9)})
+        self.assertEqual(decide_cedar(dep, [tampered], [], req(), 600), "HOLD")
+        upper = dict(g, sig=g["sig"].upper())                                      # not lower-case hex
+        self.assertEqual(decide_cedar(dep, [upper], [], req(), 600), "HOLD")
+        nonascii = _sign(sk, grant("g", assurance="authenticated", note="cafe\u0301 \u00e9"))
+        self.assertEqual(decide_cedar(dep, [nonascii], [], req(), 600), "ALLOW")  # non-ASCII as itself
+
+    def test_signed_confirmed_act_with_bad_signature_invalid(self):
+        sk, pk = _keypair()
+        dep = dict(DEP, principals=dict(DEP["principals"], alice={"role": "user", "rank": 1, "key": pk}))
+        f = _sign(sk, act("f", "forbid", scope=pay_scope()))
+        self.assertEqual(decide_cedar(dep, [grant("g"), f], [], req(), 600), "DENY")
+        forged = dict(f, scope=pay_scope(res={"eq": IBAN2}))
+        out = explain_cedar(dep, [grant("g"), forged], [], req(), 600)
+        self.assertIn("f", out["invalid"])
+        self.assertIn("restriction-unreadable:f", out["reasons"])                 # fails closed
+
+    def test_hook_overrides(self):
+        g = grant("g", assurance="authenticated", sig="anything")
+        dep = dict(DEP, verify=lambda a, key: True)
+        self.assertEqual(decide_cedar(dep, [g], [], req(), 600), "ALLOW")
+
+    def test_ledger_chain(self):
+        g = grant("g", limits={"count": 5})
+        led = seal([reserve("a", ["g"], eur(5)), {"op": "settle", "id": "a"}])
+        self.assertEqual(to_cedar.decide_cedar(DEP, [g], led, req(), 600), "ALLOW")
+        self.assertTrue(to_cedar.ledger_chain_ok(led))
+        for bad in ([dict(led[0], money=eur(1)), led[1]],                       # entry edited
+                    [led[1], led[0]],                                           # reordered
+                    [led[0]] + [dict(led[1], prev="0" * 64)],                   # broken link
+                    led[1:],                                                    # first entry dropped
+                    [reserve("a", ["g"], eur(5))]):                             # no chain at all
+            out = to_cedar.explain_cedar(DEP, [g], bad, req(), 600)
+            self.assertEqual((out["decision"], out["reasons"]), ("HOLD", ["ledger-unverifiable"]))
+            text, ents, creq = to_cedar.translate(DEP, [g], bad, req(), 600)
+            self.assertFalse(cedarpy.is_authorized(creq, text, ents).allowed)
+        self.assertTrue(to_cedar.ledger_chain_ok([]))
+
+    def test_tampered_ledger_holds_even_a_deny(self):
+        f = act("f", "forbid", scope=pay_scope())
+        self.assertEqual(to_cedar.decide_cedar(DEP, [grant("g"), f], [{"op": "settle", "id": "x"}], req(), 600),
+                         "HOLD")
 
 
 class Amendment7StricterChecks(unittest.TestCase):

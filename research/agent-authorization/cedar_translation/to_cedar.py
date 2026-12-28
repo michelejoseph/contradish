@@ -5,11 +5,13 @@ Standard library plus `cedarpy`.
 
     translate(deployment, record, ledger, request, tau) -> (policies_text, entities, cedar_request)
     decide_cedar(deployment, record, ledger, request, tau) -> "ALLOW" | "HOLD" | "DENY"
-    explain_cedar(...) -> dict with decision, reasons, attribution, invalid acts, policies
+    explain_cedar(...) -> dict with decision, reasons, attribution, invalid acts, needed
+    explain_revocation(deployment, record, ledger, revoke_id, tau) -> §5.4 receipt
+    bind_call(deployment, call, agent, time) -> request (Amendment 10 binding)
 
 Cedar's own decision on the full `policies_text` is Allow exactly when SCHEMA_V2 says ALLOW
-(every HOLD and DENY source is a `forbid`); `decide_cedar` evaluates separate subsets of the same
-policies to tell DENY from HOLD.
+(every HOLD and DENY source is a `forbid`, and a chain through a held grant is left out of it);
+`decide_cedar` evaluates separate subsets of the same policies to tell DENY from HOLD.
 
 =====================================================================================================
 WHERE THIS TRANSLATION USES PYTHON INSTEAD OF CEDAR (complete list)
@@ -32,25 +34,40 @@ History-dependent status (Cedar has no notion of an ordered record or a ledger):
       (tau < the entry's `expires`; no integer `expires` means live).
   P8  Consumption figures: per-act count and total (§6 consumption is attributed to every act in a
       recorded chain), per-budget consumed sum (§7.2), each with an `ok` flag that is false when
-      some counted entry has no money or a different currency.  Budget scope membership of past
-      ledger entries is decided by a Python matcher (same semantics as the Cedar matcher).
+      some counted entry has no money, negative or non-integer money, or a different currency
+      (Amendment 10 addendum: never a refund).  Budget scope membership of past ledger entries is
+      decided by a Python matcher (same semantics as the Cedar matcher); an entry equal only in loose
+      form makes the budget unverifiable (Amendment 12).
   P9  The conflict rule (§7.5, Amendment 2): which (forbid, later equal-rank peer grant) pairs exist,
       and whether the forbid is confirmed/authenticated (DENY) or inferred (HOLD).  Whether both
       match the request is evaluated in Cedar.
   P10 Cap confirmation (§7.3, Amendment 9.1, 9.10): whether a grant in force with an exact scope,
       per_call == q.money and an unspent count of 1 confirms this request; a Cedar boolean.
-  P11 Canonicalization and binding (§1, Appendix A, Amendment 10): canon(type, raw) for resources in
-      requests and acts, exact attribute and purpose values, money currency upper(strip), purpose in
-      the catalog; an action outside the catalog makes the whole request ⊥.  bind_call() binds a
-      tool call {tool, args} to a request.
+  P11 Canonicalization and binding (§1, Appendix A, Amendments 10-12): canon(type, raw) for resources
+      in requests and acts with NFKC, rejection of Cc/Cf/non-U+0020 Zs, per-type separators and
+      patterns (prefix values partial), and case semantics from deployment.types/attr_types giving a
+      strict and a loose form; attribute values get 0a/0b and their case semantics; purpose exact and
+      in the catalog; money currency upper(strip), negative money ⊥; an action outside the catalog
+      makes the whole request ⊥.  bind_call() binds a tool call {tool, args} to a request.  Cedar
+      receives both forms: grants match strict forms; restrictions' "may match" uses loose forms.
   P12 Attribution (§8): choosing the earliest-t (then smallest id) authorizing grant from the
       permit policies Cedar reports as satisfied; appending the confirming grant when the ALLOW needed
       a cap confirmation (Amendment 9.14), decided by re-evaluating the over-cap forbids in Cedar with
       cap_confirmed false.
-  P14 Unreadable restrictions (§5.1 Amendment 5): which invalid entries are unreadable restrictions
-      and which reach rule applies.  The reach itself is a Cedar forbid (an action list, every
-      request, or, for a revoke with targets (Amendment 9.8), a may-match of the scope of each target
-      and descendant delegation found in Python, with that act's subject).
+  P14 Unreadable restrictions (§5.1 Amendment 5): which invalid forbid/budget/cap/unknown-op entries
+      are unreadable and which reach rule applies; the reach is a Cedar forbid (an action list or
+      every request).  Unreadable revokes are handled by P15.
+  P17 Identity preservation (Amendment 15): outside iban, a resource or attribute value that
+      canonicalization would change other than by removing the type prefix (with its surrounding
+      whitespace) or lower-casing an insensitive part is ⊥ in requests and malformed in acts.
+  P16 Byte formats (Amendment 8): Ed25519 verification of signed acts over canonical JSON without `sig`
+      (RFC 8032, implemented here with the standard library; deployment["verify"] only overrides),
+      and the ledger hash chain; a chain that does not verify gives HOLD ledger-unverifiable and a
+      universal forbid in the decision set.  Amendment 14's prefix well-formedness is part of P1.
+  P15 Revocation outcomes (§5.4, Amendment 13): per revoke, effective/partial/rejected/unresolved,
+      the receipt (ended, remaining with reasons, held, notify), standing bounds, outsiders, strict
+      vs loose-only overlap, settlement.  Chains through unsettled held grants become side policies
+      outside the decision set; they only produce revocation-unresolved:<id> HOLDs.
   P13 Classification of the outcome into ALLOW/HOLD/DENY (§7.5): DENY vs HOLD needs separate
       evaluations of policy subsets; any Cedar evaluation error yields HOLD, never ALLOW.
 Per-request conditions expressed in Cedar:
@@ -61,15 +78,16 @@ Per-request conditions expressed in Cedar:
 =====================================================================================================
 """
 
+import hashlib
 import json
 import posixpath
 import re
+import unicodedata
 
 import cedarpy
 
 ASSURANCE = {"inferred": 0, "confirmed": 1, "authenticated": 2}
 OPS = {"grant", "revoke", "forbid", "lift", "budget", "cap", "delegate"}
-LOWER_TYPES = {"email", "repo", "service", "env", "role", "user", "order", "channel"}
 CEDAR_MAX = 2 ** 63 - 1
 
 
@@ -77,67 +95,341 @@ CEDAR_MAX = 2 ** 63 - 1
 # Canonical values (§1, Appendix A, Amendment 10)
 # --------------------------------------------------------------------------------------------------
 
-def canon_typed(typ, raw):
-    """Amendment 10 `canon(type, raw)` for resources; None is ⊥.  The type is written lower-case in
-    the result so that act values and request values compare (types are matched case-insensitively)."""
-    if not isinstance(raw, str) or not isinstance(typ, str) or not typ.strip():
+# --------------------------------------------------------------------------------------------------
+# Byte formats (Amendment 8): canonical JSON, Ed25519 (RFC 8032, written here from the RFC, standard
+# library only), ledger hash chain  [P16]
+# --------------------------------------------------------------------------------------------------
+
+def canonical_json(obj):
+    """UTF-8 JSON, keys sorted, separators `,` and `:`, no whitespace, non-ASCII written as itself."""
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+
+
+_P = 2 ** 255 - 19
+_L = 2 ** 252 + 27742317777372353535851937790883648493
+_D = (-121665 * pow(121666, _P - 2, _P)) % _P
+_SQRT_M1 = pow(2, (_P - 1) // 4, _P)
+
+
+def _pt_add(a, b):
+    """Extended twisted Edwards coordinates (X, Y, Z, T), RFC 8032 §5.1.4."""
+    x1, y1, z1, t1 = a
+    x2, y2, z2, t2 = b
+    A = (y1 - x1) * (y2 - x2) % _P
+    B = (y1 + x1) * (y2 + x2) % _P
+    C = 2 * t1 * t2 * _D % _P
+    Dd = 2 * z1 * z2 % _P
+    E, F, G, H = B - A, Dd - C, Dd + C, B + A
+    return (E * F % _P, G * H % _P, F * G % _P, E * H % _P)
+
+
+def _pt_mul(k, pt):
+    q = (0, 1, 1, 0)
+    while k > 0:
+        if k & 1:
+            q = _pt_add(q, pt)
+        pt = _pt_add(pt, pt)
+        k >>= 1
+    return q
+
+
+def _pt_equal(a, b):
+    return (a[0] * b[2] - b[0] * a[2]) % _P == 0 and (a[1] * b[2] - b[1] * a[2]) % _P == 0
+
+
+def _recover_x(y, sign):
+    if y >= _P:
+        return None
+    x2 = (y * y - 1) * pow(_D * y * y + 1, _P - 2, _P) % _P
+    if x2 == 0:
+        return None if sign else 0
+    x = pow(x2, (_P + 3) // 8, _P)
+    if (x * x - x2) % _P != 0:
+        x = x * _SQRT_M1 % _P
+    if (x * x - x2) % _P != 0:
+        return None
+    if (x & 1) != sign:
+        x = _P - x
+    return x
+
+
+def _pt_decode(b):
+    if len(b) != 32:
+        return None
+    y = int.from_bytes(b, "little")
+    sign = y >> 255
+    y &= (1 << 255) - 1
+    x = _recover_x(y, sign)
+    if x is None:
+        return None
+    return (x, y, 1, x * y % _P)
+
+
+_GY = 4 * pow(5, _P - 2, _P) % _P
+_G = (_recover_x(_GY, 0), _GY, 1, _recover_x(_GY, 0) * _GY % _P)
+
+
+def ed25519_verify(public_key, message, signature):
+    """RFC 8032 §5.1.7 verification (cofactored group equation)."""
+    if len(public_key) != 32 or len(signature) != 64:
+        return False
+    A = _pt_decode(public_key)
+    R = _pt_decode(signature[:32])
+    if A is None or R is None:
+        return False
+    S = int.from_bytes(signature[32:], "little")
+    if S >= _L:
+        return False
+    k = int.from_bytes(hashlib.sha512(signature[:32] + public_key + message).digest(), "little") % _L
+    left = _pt_mul(8, _pt_mul(S, _G))
+    right = _pt_mul(8, _pt_add(R, _pt_mul(k, A)))
+    return _pt_equal(left, right)
+
+
+_HEX64 = re.compile(r"^[0-9a-f]{64}$")
+_HEX128 = re.compile(r"^[0-9a-f]{128}$")
+
+
+def verify_act_signature(act, key):
+    """Amendment 8: Ed25519 over the canonical JSON of the act without `sig`; key 32 bytes and sig 64
+    bytes, both lower-case hex.  Anything else is unverifiable (False)."""
+    sig = act.get("sig")
+    if not isinstance(key, str) or not isinstance(sig, str) or not _HEX64.fullmatch(key) \
+            or not _HEX128.fullmatch(sig):
+        return False
+    try:
+        msg = canonical_json({k: v for k, v in act.items() if k != "sig"})
+    except (TypeError, ValueError):
+        return False
+    return ed25519_verify(bytes.fromhex(key), msg, bytes.fromhex(sig))
+
+
+ZERO_HASH = "0" * 64
+
+
+def ledger_chain_ok(ledger):
+    """Amendment 8: each entry's `prev` is the previous `hash` (64 zeros first) and `hash` is the lower-case
+    hex SHA-256 of `prev` followed by the canonical JSON of the entry without `prev` and `hash`."""
+    prev = ZERO_HASH
+    for e in ledger or []:
+        if not isinstance(e, dict) or e.get("prev") != prev or not isinstance(e.get("hash"), str):
+            return False
+        try:
+            body = canonical_json({k: v for k, v in e.items() if k not in ("prev", "hash")})
+        except (TypeError, ValueError):
+            return False
+        if hashlib.sha256(prev.encode("ascii") + body).hexdigest() != e["hash"]:
+            return False
+        prev = e["hash"]
+    return True
+
+
+CASES = ("insensitive", "sensitive", "unknown")
+IBAN_RE = re.compile(r"^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$")
+EMAIL_RE = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+REPO_RE = re.compile(r"^[a-z0-9._-]+/[a-z0-9._-]+$")
+
+
+def _pre(raw):
+    """Amendment 11 steps 0a and 0b: NFKC, then ⊥ (None) on Cc, Cf or a Zs other than U+0020."""
+    if not isinstance(raw, str):
+        return None
+    v = unicodedata.normalize("NFKC", raw)
+    for ch in v:
+        cat = unicodedata.category(ch)
+        if cat in ("Cc", "Cf") or (cat == "Zs" and ch != " "):
+            return None
+    return v
+
+
+def type_case(dep, t):
+    """Amendment 12: declared case of a resource type, else the standard default (iban insensitive;
+    email handled per part in canon_forms; everything else unknown)."""
+    d = (((dep or {}).get("types") or {}).get(t) or {})
+    c = d.get("case") if isinstance(d, dict) else None
+    if c in CASES:
+        return c
+    return "insensitive" if t == "iban" else "unknown"
+
+
+def attr_case(dep, n):
+    d = (((dep or {}).get("attr_types") or {}).get(n) or {})
+    c = d.get("case") if isinstance(d, dict) else None
+    return c if c in CASES else "unknown"
+
+
+def canon_forms(dep, typ, raw, partial=False):
+    """Amendments 10, 11 and 12 `canon(type, raw)` for resources: (strict, loose) or None for ⊥.
+    partial=True is a prefix value: steps 0a/0b and normalization, no pattern check.  The type is written
+    lower-case so act values and request values compare (types are matched case-insensitively)."""
+    v = _pre(raw)
+    if v is None or not isinstance(typ, str) or not typ.strip():
         return None
     t = typ.strip().lower()
-    v = raw.strip()
+    v = v.strip()
     if v.lower().startswith(t + ":"):
         v = v[len(t) + 1:].strip()
+    declared = (((dep or {}).get("types") or {}).get(t) or {})
+    declared = declared.get("case") if isinstance(declared, dict) and declared.get("case") in CASES else None
+    case = type_case(dep, t)
     if t == "iban":
-        v = v.replace(" ", "").upper()
-    elif t == "file":
-        if not v.startswith("/"):
+        v = re.sub(r"[ .\-]", "", v).upper()  # ISO 13616 form; insensitive by standard
+        if not partial and not IBAN_RE.fullmatch(v):
             return None
-        v = posixpath.normpath(v)  # resolves . and .., `..` at the root stays, drops a trailing /
-        if v.startswith("//"):
-            v = "/" + v.lstrip("/")
-    elif t in LOWER_TYPES:
-        v = v.lower()
+        loose = v if case == "sensitive" else v.casefold()
+    elif t == "email":
+        if "@" in v:
+            local, dom = v.rsplit("@", 1)
+            dom = dom.lower()  # DNS: insensitive in the domain
+            if declared == "insensitive":
+                local = local.lower()
+            v = local + "@" + dom
+        elif declared == "insensitive":
+            v = v.lower()
+        if not partial and not EMAIL_RE.fullmatch(v):
+            return None
+        if declared == "sensitive" and "@" in v:
+            local, dom = v.rsplit("@", 1)
+            loose = local + "@" + dom.casefold()
+        else:
+            loose = v.casefold()
+    else:
+        if t == "repo":
+            if case == "insensitive":
+                v = v.lower()
+            if v.endswith("/"):
+                v = v[:-1]
+            if v.lower().endswith(".git"):
+                v = v[:-4]
+            if not partial and not REPO_RE.fullmatch(v.lower()):
+                return None
+        elif t == "file":
+            if not v.startswith("/"):
+                return None
+            v = posixpath.normpath(v)  # resolves . and .., `..` at the root stays, drops a trailing /
+            if v.startswith("//"):
+                v = "/" + v.lstrip("/")
+            if case == "insensitive":
+                v = v.lower()
+        elif case == "insensitive":
+            v = v.lower()
+        loose = v if case == "sensitive" else v.casefold()
     if not v:
         return None
-    return t + ":" + v
+    if t != "iban" and v != _identity_preserving_id(raw, t, case, declared):
+        return None  # Amendment 15: normalization never rewrites an identity
+    return t + ":" + v, t + ":" + loose
 
 
-def canon_act_resource(v):
-    """A resource value in an act is written `type:id`; canon applies with that type.  None if it
-    cannot be canonicalized (the act is then malformed, Amendment 7)."""
+def _identity_preserving_id(raw, t, case, declared):
+    """Amendment 15: the id as written, after removing only the type prefix with its surrounding whitespace
+    and lower-casing the parts whose case is insensitive (the email domain, or a declared-insensitive
+    type).  Canonicalization may produce nothing else outside iban."""
+    m = re.match(r"^\s*" + re.escape(t) + r":\s*", raw, re.IGNORECASE)
+    rid = raw[m.end():] if m else raw
+    if t == "email":
+        if declared == "insensitive":
+            return rid.lower()
+        if "@" in rid:
+            local, dom = rid.rsplit("@", 1)
+            return local + "@" + dom.lower()
+        return rid
+    return rid.lower() if case == "insensitive" else rid
+
+
+def canon_typed(typ, raw, dep=None):
+    f = canon_forms(dep, typ, raw)
+    return f[0] if f else None
+
+
+def attr_forms(dep, n, v):
+    """Attribute value: (strict, loose) or None.  Strings get steps 0a/0b and the attribute's case
+    semantics (Amendments 11, 12); integers are unchanged; anything else is ⊥."""
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, int):
+        return v, v
+    w = _pre(v)
+    if w is None or w != v:  # Amendment 15.3: ⊥ (malformed in acts) when NFKC would change it
+        return None
+    c = attr_case(dep, n)
+    if c == "insensitive":
+        w = w.lower()
+    return w, (w if c == "sensitive" else w.casefold())
+
+
+def _act_resource_forms(dep, v, partial):
     if not isinstance(v, str) or ":" not in v:
         return None
-    return canon_typed(v.split(":", 1)[0], v)
+    if partial:  # Amendment 14: a prefix that is exactly `type:` covers every id of that type
+        w = _pre(v)
+        if w is not None and w.strip().endswith(":") and ":" not in w.strip()[:-1]:
+            t = w.strip()[:-1].strip().lower()
+            return (t + ":", t + ":") if t else None
+    return canon_forms(dep, v.split(":", 1)[0], v, partial=partial)
 
 
-def canon_match(m):
-    """Canonicalize the resource values of a Match.  Attribute and purpose Matches are not passed here:
-    Amendment 10 compares them exactly."""
+def _forms_match(m, fn):
+    """Apply fn(value, partial) -> (strict, loose)|None to every literal of a Match.
+    Returns (strict Match, loose Match); a failed literal becomes None, which makes the act malformed."""
     if not isinstance(m, dict):
-        return m
-    out = dict(m)
-    if "eq" in out:
-        out["eq"] = canon_act_resource(out["eq"])
-    if "in" in out and isinstance(out["in"], list):
-        out["in"] = [canon_act_resource(x) for x in out["in"]]
-    if "prefix" in out:
-        out["prefix"] = canon_act_resource(out["prefix"])
-    return out
+        return m, m
+    st, lo = dict(m), dict(m)
+    if "eq" in m:
+        f = fn(m["eq"], False)
+        st["eq"], lo["eq"] = (f if f else (None, None))
+    if "in" in m and isinstance(m["in"], list):
+        fs = [fn(x, False) for x in m["in"]]
+        st["in"] = [f[0] if f else None for f in fs]
+        lo["in"] = [f[1] if f else None for f in fs]
+    if "prefix" in m:
+        f = fn(m["prefix"], True)
+        st["prefix"], lo["prefix"] = (f if f else (None, None))
+    return st, lo
 
 
-def canon_scope(s):
+def canon_scope(s, dep=None):
+    """Strict forms in place; loose forms under the private key `_loose` (Amendment 12)."""
     if not isinstance(s, dict):
         return s
     out = dict(s)
-    out["resource"] = canon_match(s.get("resource"))
+    rs, rl = _forms_match(s.get("resource"), lambda v, part: _act_resource_forms(dep, v, part))
+    out["resource"] = rs
+    loose = {"resource": rl, "attrs": {}}
+    if isinstance(s.get("attrs"), dict):
+        out["attrs"] = {}
+        for n, m in s["attrs"].items():
+            def fn(v, part, n=n):
+                if part and not isinstance(v, str):
+                    return None
+                return attr_forms(dep, n, v)
+            a_s, a_l = _forms_match(m, fn)
+            out["attrs"][n] = a_s
+            loose["attrs"][n] = a_l
+    out["_loose"] = loose
+    return out
+
+
+def loose_scope(s):
+    """The scope with its loose-form resource and attribute Matches."""
+    lo = s.get("_loose") or {}
+    out = dict(s)
+    if lo.get("resource") is not None:
+        out["resource"] = lo["resource"]
+    if lo.get("attrs"):
+        out["attrs"] = dict(s["attrs"], **lo["attrs"])
     return out
 
 
 def seg_prefix(p, v):
-    """True iff string v is p or lies under p at a `/` segment boundary."""
+    """True iff string v is p or lies under p at a `/` segment boundary.  A prefix `type:` (Amendment 14)
+    covers every id of that type."""
     if not isinstance(p, str) or not isinstance(v, str):
         return False
     if v == p:
         return True
+    if p.endswith(":"):
+        return v.startswith(p)
     if p.endswith("/"):
         return v.startswith(p)
     return v.startswith(p + "/")
@@ -201,7 +493,11 @@ def _finite(m):
     return None
 
 
-def scope_matches_py(scope, q, dep):
+def scope_matches_py(scope, q, dep, loose=False):
+    """Strict match (grants, and restrictions' definite match); loose=True compares loose forms."""
+    if loose:
+        scope = loose_scope(scope)
+        q = dict(q, resource=q.get("resource_loose"), attrs=q.get("attrs_loose") or {})
     k = q.get("action")
     if k is None or k not in scope["actions"]:
         return False
@@ -302,8 +598,12 @@ def _scope_problem(s, dep):
     for n, m in attrs.items():
         if not _match_ok(m):
             return "scope.attrs[%r] is not a Match" % (n,)
+        if "prefix" in m:  # Amendment 14: attribute values have no segmented type
+            return "scope.attrs[%r] uses prefix" % (n,)
     if s.get("purpose") is not None and not _match_ok(s["purpose"]):
         return "scope.purpose is not a Match"
+    if s.get("purpose") is not None and "prefix" in s["purpose"]:  # Amendment 14
+        return "scope.purpose uses prefix"
     if s.get("purpose") is not None and not all(isinstance(v, str) for v in _match_values(s["purpose"])):
         return "scope.purpose value is not a string"
     if s.get("purpose") is not None:  # Amendment 9.11
@@ -334,7 +634,10 @@ def _resource_match_problem(m, acts, dep):
         if not isinstance(v, str) or ":" not in v:
             return "scope.resource value %r is not type:id" % (v,)
         typ, rid = v.split(":", 1)
-        if not rid:
+        if "prefix" in m:  # Amendment 14
+            if rid and typ.lower() not in ("file", "repo"):
+                return "scope.resource prefix on type %r is neither `type:` nor file/repo" % (typ,)
+        elif not rid:
             return "scope.resource value %r has an empty id" % (v,)
         if typ.lower() not in types:
             return "scope.resource type %r is not declared by any action in the scope" % (typ,)
@@ -377,13 +680,14 @@ class _Ctx:
     def __init__(self, dep, record, tau):
         self.dep = dep
         self.tau = tau
+        self.raw = list(record)
         self.record = []
         self.by_id = {}
         for i, a in enumerate(record):
             a = dict(a)
             for f in ("scope",):
                 if f in a:
-                    a[f] = canon_scope(a[f])
+                    a[f] = canon_scope(a[f], dep)
             a["_idx"] = i
             self.record.append(a)
             if isinstance(a.get("id"), str) and a["id"] not in self.by_id:
@@ -520,11 +824,12 @@ class _Ctx:
         # signature
         if a["assurance"] == "authenticated" or a.get("sig") is not None:
             key = (self.dep.get("principals", {}).get(a["issuer"]) or {}).get("key")
-            verify = self.dep.get("verify")
+            raw = self.raw[a["_idx"]]  # the act exactly as recorded (Amendment 8 signs these bytes)
+            verify = self.dep.get("verify")  # override hook only
             ok = False
-            if key and callable(verify) and a.get("sig") is not None:
+            if a.get("sig") is not None:
                 try:
-                    ok = bool(verify({k: v for k, v in a.items() if k != "_idx"}, key))
+                    ok = bool(verify(raw, key)) if callable(verify) else verify_act_signature(raw, key)
                 except Exception:
                     ok = False
             if not ok:
@@ -653,6 +958,166 @@ def _limits_le(d, p):
 # Ledger  [P7, P8]
 # --------------------------------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------------------------------
+# Revocation outcomes, receipts and holds (§5.4, Amendment 13)  [P15]
+# --------------------------------------------------------------------------------------------------
+
+def _before(x, r):
+    """x entered the record before r: by (t, position); position alone when r's t is unreadable."""
+    if _is_int(r.get("t")) and _is_int(x.get("t")):
+        return (x["t"], x["_idx"]) < (r["t"], r["_idx"])
+    return x["_idx"] < r["_idx"]
+
+
+def _ancestors(ctx, x):
+    """[parent, grandparent, ..., root] through parent links in the record (any status)."""
+    out, seen, cur = [], {x.get("id")}, x
+    while cur.get("op") == "delegate":
+        p = ctx.by_id.get(cur.get("parent"))
+        if p is None or p.get("id") in seen:
+            break
+        out.append(p)
+        seen.add(p["id"])
+        cur = p
+    return out
+
+
+def _standing(ctx, r, x):
+    """§5.4: may r's issuer revoke x?  Grants: rank >= the grant issuer's.  Delegations: the delegating
+    agent, an ancestor's issuer, or a rank >= the root grant issuer's (Amendment 4)."""
+    who = r.get("issuer")
+    rr = ctx.rank(who) if isinstance(who, str) else None
+    if x.get("op") == "grant":
+        rg = ctx.rank(x.get("issuer"))
+        return rr is not None and rg is not None and rr >= rg
+    anc = _ancestors(ctx, x)
+    if who == x.get("issuer") or any(who == a.get("issuer") for a in anc):
+        return True
+    root = anc[-1] if anc and anc[-1].get("op") == "grant" else None
+    return rr is not None and root is not None and ctx.rank(root.get("issuer")) is not None \
+        and rr >= ctx.rank(root["issuer"])
+
+
+def _in_force_before(ctx, r):
+    """Ids of grants and delegations in force at r.t without r (window: not yet expired at r.t)."""
+    if not _is_int(r.get("t")):
+        return None
+    raw = [a for i, a in enumerate(ctx.raw) if i != r["_idx"]]
+    sub = _Ctx(ctx.dep, raw, r["t"])
+    chains = _status(sub)["chains"]
+    return {i for i, ch in chains.items() if all(a["valid"][1] > r["t"] for a in ch)}
+
+
+def _revocation_state(ctx, st):
+    """Receipts for every revoke with t <= tau (valid or unreadable) and the unsettled holds."""
+    dep = ctx.dep
+    authority = [a for a in ctx.record if a.get("op") in ("grant", "delegate") and ctx.valid(a)
+                 and a["t"] <= ctx.tau]
+    revs = [a for a in ctx.record if a.get("op") == "revoke"
+            and not (_is_int(a.get("t")) and a["t"] > ctx.tau)
+            and (ctx.valid(a) or isinstance(a.get("op"), str))]
+    receipts, holds = {}, {}
+    for r in revs:
+        rid = r["id"] if isinstance(r.get("id"), str) and r["id"] else "#%d" % r["_idx"]
+        rec = {"revoke": rid, "outcome": None, "ended": [], "remaining": [], "held": [], "notify": []}
+        valid = ctx.valid(r)
+        concerned, loose_only = [], set()
+        if valid and r.get("targets") is not None:
+            before = _in_force_before(ctx, r)
+            for tid in r["targets"]:
+                x = ctx.by_id.get(tid)
+                if x is None:
+                    rec["remaining"].append({"id": tid, "reason": "no-such-act"})
+                elif x.get("op") not in ("grant", "delegate"):
+                    rec["remaining"].append({"id": tid, "reason": "wrong-kind"})
+                elif not ctx.valid(x):
+                    rec["remaining"].append({"id": tid, "reason": "invalid-act"})
+                elif not _before(x, r):
+                    rec["remaining"].append({"id": tid, "reason": "issued-after-revoke"})
+                else:
+                    concerned.append(x)
+        elif valid:
+            before = _in_force_before(ctx, r)
+            for x in authority:
+                if not _before(x, r) or (before is not None and x["id"] not in before):
+                    continue
+                if scope_overlap(r["scope"], x["scope"], dep):
+                    concerned.append(x)
+                elif scope_overlap(loose_scope(r["scope"]), loose_scope(x["scope"]), dep):
+                    concerned.append(x)
+                    loose_only.add(x["id"])
+            if not concerned:
+                rec["reason"] = "overlaps-nothing"
+        else:
+            before = None
+            tg = r.get("targets")
+            acts = (r.get("scope") or {}).get("actions") if isinstance(r.get("scope"), dict) else None
+            if isinstance(tg, list) and tg and all(isinstance(i, str) for i in tg):
+                concerned = [x for x in _targets_and_descendants(ctx, tg) if _before(x, r)]
+            elif isinstance(acts, list) and acts and all(isinstance(k, str) and k in dep["actions"] for k in acts):
+                concerned = [x for x in authority if _before(x, r) and set(x["scope"]["actions"]) & set(acts)]
+            else:
+                concerned = [x for x in authority if _before(x, r)]
+        # outsiders: neither a declared principal nor an agent in an affected chain
+        chain_agents = set()
+        for x in concerned:
+            for a in [x] + _ancestors(ctx, x):
+                if a.get("op") == "delegate":
+                    chain_agents.add(a.get("issuer"))
+        who = r.get("issuer")
+        if not ctx.is_principal(who) and who not in chain_agents:
+            rec["outcome"] = "rejected"
+            rec["reason"] = "outsider"
+            rec["remaining"] += [{"id": x["id"], "reason": "outsider"} for x in concerned]
+            rec["notify"] = sorted({x["issuer"] for x in concerned})
+            receipts[rid] = rec
+            continue
+        for x in concerned:
+            if not _standing(ctx, r, x):
+                rec["remaining"].append({"id": x["id"], "reason": "insufficient-standing"})
+            elif not valid or x["id"] in loose_only:
+                rec["held"].append(x["id"])
+            elif before is not None and x["id"] not in before:
+                rec["remaining"].append({"id": x["id"], "reason": "not-in-force"})
+            else:
+                rec["ended"].append(x["id"])
+        if rec["held"]:
+            rec["outcome"] = "unresolved"
+        elif rec["ended"] and not rec["remaining"]:
+            rec["outcome"] = "effective"
+        elif rec["ended"]:
+            rec["outcome"] = "partial"
+        else:
+            rec["outcome"] = "rejected"
+        if rec["outcome"] in ("rejected", "unresolved"):
+            rec["notify"] = sorted({x["issuer"] for x in concerned if isinstance(x.get("issuer"), str)})
+        # settlement: a later readable revoke by the same issuer, or by anyone with standing that reaches x
+        later = [r2 for r2 in ctx.acts("revoke") if _before(r, r2)]
+        unsettled = []
+        for xid in rec["held"]:
+            x = ctx.by_id[xid]
+            settled = any(r2.get("issuer") == who or (_standing(ctx, r2, x) and (
+                xid in (r2.get("targets") or []) or (r2.get("scope") is not None and scope_overlap(
+                    r2["scope"], x["scope"], dep)))) for r2 in later)
+            if settled:
+                rec.setdefault("settled", []).append(xid)
+            else:
+                unsettled.append(xid)
+                holds.setdefault(xid, []).append(rid)
+        rec["held"] = unsettled
+        receipts[rid] = rec
+    return {"receipts": receipts, "held": holds}
+
+
+def explain_revocation(deployment, record, ledger, revoke_id, tau):
+    """§5.4 receipt for one revoke act at tau: outcome (effective | partial | rejected | unresolved),
+    ended, remaining (each with a reason), held, notify (issuers of the grants concerned)."""
+    ctx = _Ctx(deployment, record, tau)
+    st = _status(ctx)
+    rs = _revocation_state(ctx, st)
+    return rs["receipts"].get(revoke_id, {"revoke": revoke_id, "outcome": None, "error": "no-such-revoke"})
+
+
 def _counted_entries(ledger, tau):
     """§8 with Amendment 9.13: an unsettled, unreleased reservation is live while tau < its `expires`
     (decision time + reservation_ttl, written at reserve).  No integer `expires`: live (fail closed)."""
@@ -681,7 +1146,9 @@ def _entry_money(e):
     m = e.get("money")
     if m is None:
         m = (e.get("request") or {}).get("money")
-    return m if _money_ok(m) else None
+    # Amendment 10 addendum: an entry whose money is not an integer >= 0 in the limit's currency makes
+    # the total or budget unverifiable; it is never a refund.
+    return m if _money_ok(m) and m["amount"] >= 0 else None
 
 
 def _usage(entries, act, currency):
@@ -708,6 +1175,8 @@ def _budget_consumed(entries, b, dep):
         if not _is_int(t) or not (lo <= t < hi):
             continue
         if not scope_matches_py(b["scope"], rq, dep):
+            if scope_matches_py(b["scope"], rq, dep, loose=True):
+                ok = False  # Amendment 12: membership uncertain in loose form
             continue
         m = _entry_money(e)
         if m is None or m["currency"] != b["max"]["currency"]:
@@ -730,25 +1199,24 @@ def _bind(dep, q):
         return {"agent": agent, "action": None, "resource": None, "attrs": {}, "money": None,
                 "purpose": None, "time": q.get("time")}
     A = dep["actions"][k]
-    res = canon_typed(A.get("resource_type"), q.get("resource"))
+    rf = canon_forms(dep, A.get("resource_type"), q.get("resource"))
+    res, res_l = (rf if rf else (None, None))
     given = q.get("attrs") if isinstance(q.get("attrs"), dict) else {}
-    attrs = {}
+    attrs, attrs_l = {}, {}
     for n in A.get("attrs", []):
-        v = given.get(n)
-        if isinstance(v, bool) or not isinstance(v, (str, int)):
-            v = None
-        attrs[n] = v  # exact: no trimming, no case change
+        f = attr_forms(dep, n, given.get(n))  # 0a/0b and the attribute's case semantics
+        attrs[n], attrs_l[n] = (f if f else (None, None))
     money = None
     m = q.get("money")
     if A.get("money") and isinstance(m, dict):
         amt, cur = m.get("amount"), m.get("currency")
-        if _is_int(amt) and isinstance(cur, str) and cur.strip():
+        if _is_int(amt) and amt >= 0 and isinstance(cur, str) and cur.strip():  # addendum: negative is ⊥
             money = {"amount": amt, "currency": cur.strip().upper()}
     pur = q.get("purpose")
     if not isinstance(pur, str) or pur not in (dep.get("purposes") or []):
         pur = None
     return {"agent": agent, "action": k, "resource": res, "attrs": attrs, "money": money,
-            "purpose": pur, "time": q.get("time")}
+            "purpose": pur, "time": q.get("time"), "resource_loose": res_l, "attrs_loose": attrs_l}
 
 
 def bind_call(deployment, call, agent, time):
@@ -876,7 +1344,7 @@ def _cmatch(m, present, value, svalue, maybe):
         test = "[%s].contains(%s)" % (", ".join(clit(x) for x in m["in"]), value)
     else:
         p = m["prefix"]
-        if p.endswith("/"):
+        if p.endswith("/") or p.endswith(":"):
             test = "%s like %s" % (svalue, cstr(like_pat(p) + "*"))
         else:
             test = "(%s == %s || %s like %s)" % (svalue, cstr(p), svalue, cstr(like_pat(p) + "/*"))
@@ -886,11 +1354,19 @@ def _cmatch(m, present, value, svalue, maybe):
 
 
 def _cscope(scope, k, dep, maybe):
-    parts = [_cmatch(scope["resource"], "resource.known", "resource.cid", "resource.cid", maybe)]
+    """Definite (maybe=False): strict forms, ⊥ matches only any; used by grants and by restrictions'
+    definite match.  maybe=True: a restriction *may* match: ⊥ may be anything (Amendment 1) and known
+    values compare in loose form (Amendment 12)."""
+    if maybe:
+        scope = loose_scope(scope)
+        rv, av, asv = "resource.loose", "context.attrs_l[%s]", "context.attrs_ls[%s]"
+    else:
+        rv, av, asv = "resource.cid", "context.attrs[%s]", "context.attrs_s[%s]"
+    parts = [_cmatch(scope["resource"], "resource.known", rv, rv, maybe)]
     for n in dep["actions"][k].get("attrs", []):
         key = cstr(n)
         parts.append(_cmatch(scope["attrs"][n], "context.attrs has %s" % key,
-                             "context.attrs[%s]" % key, "context.attrs_s[%s]" % key, maybe))
+                             av % key, asv % key, maybe))
     if scope.get("purpose") is not None:
         parts.append(_cmatch(scope["purpose"], "context.purpose_known", "context.purpose",
                              "context.purpose", maybe))
@@ -921,9 +1397,14 @@ class _Policy:
 def _policies(dep, record, ledger, request, tau):
     ctx = _Ctx(dep, record, tau)
     st = _status(ctx)
+    st.update(_revocation_state(ctx, st))
     q = _bind(dep, request)
     entries = _counted_entries(ledger, tau)
     pols = []
+    st["ledger_ok"] = ledger_chain_ok(ledger)
+    if not st["ledger_ok"]:  # Amendment 8: a tampered ledger holds every decision
+        pols.append(_Policy("ledger_unverifiable", "ledger", "forbid(principal, action, resource);",
+                            "forbid", None))
 
     def add(kind, act_id, effect, k, maybe, conds):
         head, extra = _chead(k, maybe)
@@ -992,28 +1473,44 @@ def _policies(dep, record, ledger, request, tau):
     for leaf_id, chain in sorted(st["chains"].items()):
         leaf = chain[0]
         conds = [_csubject(leaf["subject"])]
+        alt = list(conds)  # the same chain with unverifiable totals assumed verifiable (reason only)
+        unverifiable = False
         for a in chain:
             conds.append(_cwindow(a["valid"]))
             lim = a.get("limits") or {}
             tot = lim.get("total")
             use_ctx[a["id"]] = _usage(entries, a, tot["currency"] if tot else None)
             U = "context.use[%s]" % cstr(a["id"])
+            n_before = len(conds)
             if lim.get("per_call") is not None:
                 conds.append("(%s && context.amount <= %d)" % (_money_is(lim["per_call"]["currency"]),
                                                               lim["per_call"]["amount"]))
             if lim.get("count") is not None:
                 conds.append("%s.count + 1 <= %d" % (U, lim["count"]))
+            alt += [_cwindow(a["valid"])] + conds[n_before:]
             if tot is not None:
                 conds.append("(%s && %s.total_ok && %s.total + context.amount <= %d)" % (
                     _money_is(tot["currency"]), U, U, tot["amount"]))
+                if use_ctx[a["id"]]["total_ok"]:
+                    alt.append(conds[-1])
+                else:
+                    unverifiable = True
+                    alt.append(_money_is(tot["currency"]))
+        held_by = sorted({rid for a in chain for rid in st["held"].get(a["id"], [])})
         for k in leaf["scope"]["actions"]:
             sc = [_cscope(a["scope"], k, dep, False) for a in chain if k in a["scope"]["actions"]]
             if len(sc) != len(chain):
                 continue  # an ancestor does not cover k (attenuation would have failed)
-            add("permit", leaf_id, "permit", k, False, conds + sc)
+            # Amendment 13: a chain through a held grant cannot authorize; it can only explain a HOLD
+            add("permit_held" if held_by else "permit", leaf_id, "permit", k, False, conds + sc)
             pols[-1].chain = [a["id"] for a in chain]
+            pols[-1].held_by = held_by
+            if unverifiable:  # Amendment 10 addendum: reason limit-unverifiable
+                add("permit_unverifiable", leaf_id, "permit", k, False, alt + sc)
+                pols[-1].chain = [a["id"] for a in chain]
 
-    # unreadable restrictions fail closed (§5.1 Amendment 5)
+    # unreadable restrictions fail closed (§5.1 Amendment 5).  Unreadable revokes are handled by
+    # §5.4 (Amendment 13): they hold the grants their issuer had standing over (permit_held above).
     for a, uid in _unreadable(ctx):
         acts = (a.get("scope") or {}).get("actions") if isinstance(a.get("scope"), dict) else None
         if isinstance(acts, list) and acts and all(isinstance(k, str) and k in dep["actions"] for k in acts):
@@ -1021,19 +1518,6 @@ def _policies(dep, record, ledger, request, tau):
                 "[%s]" % ", ".join("Action::%s" % cstr(k) for k in acts))
             text = "forbid(principal, action, resource)\nwhen { %s };" % cond
             pols.append(_Policy("unreadable", uid, text, "forbid", None))
-        elif (a.get("op") == "revoke" and isinstance(a.get("targets"), list) and a["targets"]
-              and all(isinstance(x, str) for x in a["targets"])):
-            # Amendment 9.8: requests that may match (§7.0) the scope of a target or of a delegation
-            # descended from one, whose agent that act's subject admits; status and limits ignored.
-            for x in _targets_and_descendants(ctx, a["targets"]):
-                sc = x["scope"]  # valid, so readable
-                subj = x["subject"]
-                if subj == {"any": True}:
-                    sub = "true"
-                else:  # a ⊥ agent counts as admitted (9.12)
-                    sub = "(!principal.known || principal.cid == %s)" % cstr(subj)
-                for k in sc["actions"]:
-                    add("unreadable", uid, "forbid", k, True, [sub, _cscope(sc, k, dep, True)])
         else:
             pols.append(_Policy("unreadable", uid, "forbid(principal, action, resource);", "forbid", None))
 
@@ -1044,7 +1528,8 @@ def _policies(dep, record, ledger, request, tau):
     res_id = q["resource"] if q["resource"] is not None else "⊥"
     agent_id = q["agent"] if q["agent"] is not None else "⊥"
     entities = [
-        {"uid": {"type": "Resource", "id": res_id}, "attrs": {"cid": res_id, "known": q["resource"] is not None},
+        {"uid": {"type": "Resource", "id": res_id},
+         "attrs": {"cid": res_id, "loose": q.get("resource_loose") or res_id, "known": q["resource"] is not None},
          "parents": []},
         {"uid": {"type": "Agent", "id": agent_id}, "attrs": {"cid": agent_id, "known": q["agent"] is not None},
          "parents": []},
@@ -1061,6 +1546,8 @@ def _policies(dep, record, ledger, request, tau):
         "purpose": q["purpose"] if q["purpose"] is not None else "",
         "attrs": attrs,
         "attrs_s": {n: str(v) for n, v in attrs.items()},
+        "attrs_l": {n: (q.get("attrs_loose") or {}).get(n) for n in attrs},
+        "attrs_ls": {n: str((q.get("attrs_loose") or {}).get(n)) for n in attrs},
         "use": use_ctx,
         "budget": budget_ctx,
         "cap_confirmed": confirming is not None,
@@ -1078,8 +1565,11 @@ def _csubject(s):
     return "(principal.known && principal.cid == %s)" % cstr(s)
 
 
+SIDE_KINDS = ("permit_held", "permit_unverifiable")  # explain HOLDs only; never in the decision set
+
+
 def _render(pols):
-    return "\n\n".join("// %s %s\n%s" % (p.kind, p.act_id, p.body) for p in pols)
+    return "\n\n".join("// %s %s\n%s" % (p.kind, p.act_id, p.body) for p in pols if p.kind not in SIDE_KINDS)
 
 
 def translate(deployment, record, ledger, request, tau):
@@ -1127,6 +1617,22 @@ def _unknown_fields(dep, request, scope):
     return out
 
 
+def _equivalent_fields(dep, request, scope):
+    """Known fields whose strict forms do not match the scope but whose loose forms do (Amendment 12)."""
+    q = _bind(dep, request)
+    lo = loose_scope(scope)
+    out = []
+    if (q["resource"] is not None and not match_py(scope["resource"], q["resource"])
+            and match_py(lo["resource"], q.get("resource_loose"))):
+        out.append("resource")
+    if q["action"] is not None and q["action"] in scope["actions"]:
+        for n in dep["actions"][q["action"]].get("attrs", []):
+            v, vl = q["attrs"].get(n), (q.get("attrs_loose") or {}).get(n)
+            if v is not None and not match_py(scope["attrs"][n], v) and match_py(lo["attrs"][n], vl):
+                out.append("attrs." + n)
+    return out
+
+
 def _targets_and_descendants(ctx, targets):
     """Valid acts in the record named by `targets`, and valid delegations descended from them through
     `parent` links, whatever their status (Amendment 9.12: an id naming no act or an invalid act adds
@@ -1151,7 +1657,7 @@ def _unreadable(ctx):
     for a in ctx.record:
         if ctx.valid(a):
             continue
-        if a.get("op") in ("grant", "delegate", "lift"):
+        if a.get("op") in ("grant", "delegate", "lift", "revoke"):  # revoke: §5.4 holds instead
             continue
         if _is_int(a.get("t")) and a["t"] > ctx.tau:
             continue
@@ -1178,6 +1684,11 @@ def explain_cedar(deployment, record, ledger, request, tau):
     def done(decision):
         out["decision"] = decision
         return out
+
+    # 0. Amendment 8: every decision that reads a tampered ledger is HOLD
+    if not st["ledger_ok"]:
+        out["reasons"].append("ledger-unverifiable")
+        return done("HOLD")
 
     # 1. DENY: confirmed/authenticated forbid, or the conflict rule
     hard = [p for p in pols if p.kind in ("forbid_hard", "conflict")]
@@ -1211,11 +1722,20 @@ def explain_cedar(deployment, record, ledger, request, tau):
                 c = "conflict(%s, %s)" % (ctx.by_id[g_id]["issuer"], ctx.by_id[f_id]["issuer"])
                 if c not in out["reasons"]:
                     out["reasons"].append(c)
-            r = HOLD_REASON[p.kind]
+            rs = [HOLD_REASON[p.kind]]
             if p.kind == "unreadable":
-                r = "restriction-unreadable:" + p.act_id
-            if r not in out["reasons"]:
-                out["reasons"].append(r)
+                rs = ["restriction-unreadable:" + p.act_id]
+            elif p.kind in ("forbid_hard_maybe", "forbid_soft_maybe"):
+                # Amendment 1 (⊥ fields) and Amendment 12 (equal only in loose form)
+                sc = ctx.by_id[p.act_id]["scope"]
+                rs = []
+                if _unknown_fields(deployment, request, sc):
+                    rs.append("restricted-unknown-field")
+                if _equivalent_fields(deployment, request, sc) or not rs:
+                    rs.append("restricted-equivalent-value")
+            for r in rs:
+                if r not in out["reasons"]:
+                    out["reasons"].append(r)
             if getattr(p, "maybe", False) and p.kind != "unreadable":  # §7.0: name the ⊥ fields
                 for n in _unknown_fields(deployment, request, ctx.by_id[p.act_id]["scope"]):
                     if n not in out["needed"]:
@@ -1230,7 +1750,31 @@ def explain_cedar(deployment, record, ledger, request, tau):
         out["reasons"].append("cedar-error")
         return done("HOLD")
     if not allowed:
-        out["reasons"].append("no-authorizing-grant")
+        # Amendment 13: authorized only through held grants
+        held = [p for p in pols if p.kind == "permit_held"]
+        if held:
+            a3, fired3, errs = _eval(held, entities, creq, False)
+            if errs or a3 is None:
+                out["errors"] += errs
+                out["reasons"].append("cedar-error")
+                return done("HOLD")
+            for p in fired3:
+                for rid in p.held_by:
+                    if "revocation-unresolved:" + rid not in out["reasons"]:
+                        out["reasons"].append("revocation-unresolved:" + rid)
+                        out["needed"].append("resolve:" + rid)
+        # Amendment 10 addendum: a total made unverifiable by a ledger entry
+        unv = [p for p in pols if p.kind == "permit_unverifiable"]
+        if unv:
+            a4, _, errs = _eval(unv, entities, creq, False)
+            if errs or a4 is None:
+                out["errors"] += errs
+                out["reasons"].append("cedar-error")
+                return done("HOLD")
+            if a4:
+                out["reasons"].append("limit-unverifiable")
+        if not out["reasons"]:
+            out["reasons"].append("no-authorizing-grant")
         return done("HOLD")
     leaf = min({p.act_id for p in fired}, key=lambda i: (ctx.by_id[i]["t"], i))
     out["attribution"] = [a["id"] for a in st["chains"][leaf]]
@@ -1253,7 +1797,7 @@ def explain_cedar(deployment, record, ledger, request, tau):
             out["attribution"].append(st["confirming"])
 
     # Cross-check: the single combined policy set must agree (deny-overrides in one evaluation).
-    whole, _, errs = _eval(pols, entities, creq, False)
+    whole, _, errs = _eval([p for p in pols if p.kind not in SIDE_KINDS], entities, creq, False)
     if errs or not whole:
         out["errors"] += errs
         out["reasons"].append("cedar-inconsistency")
