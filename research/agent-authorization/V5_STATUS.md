@@ -52,6 +52,16 @@ Rebuilding the gold against Amendments 1 to 10 changed no earlier decision. New 
 - Preregistration Amendment A1: T3 now also requires a confirmation burden of at most 2 per 10 consequential steps.
   It tightens the target and was set before any data was seen.
 
+## Specification frozen (2026-12-28)
+
+SCHEMA_V2.md is frozen at `54ee999509a1e718512275ec666facf14ebe8686f8da3f2ac572e809cbb3484e` (Amendments 1 to 13
+and §8a). It will not be extended before v5 is scored and published.
+
+The only exception is a newly discovered **critical security defect**: a case in which the text, read correctly,
+would ALLOW an action outside the authority principals granted. Any such exception is documented publicly before
+it is applied, with the defect, the amendment and its effect on the gold. Interpretation questions, readings and
+improvements wait until after v5 is published.
+
 ## Reconciling "252,950 decisions, 0 disagreements"
 
 That figure belongs to one round. It used:
