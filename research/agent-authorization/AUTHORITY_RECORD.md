@@ -156,9 +156,7 @@ stability fell to 0.53. A second, larger set, written by another separate agent,
   (0.50). The strongest are attacks (0.76) and concurrency (0.67).
 - **The 48 recoverable cases:** 15 were allowed correctly and 33 were asked about.
 
-**Held-out sets.** Neither set is published yet, so each can still serve as a regression set and neither has been
-used for tuning since it was scored. The format, the scorer outputs and the hashes of both sets are in
-`results/heldout/`. Both sets will be published when they are retired.
+**Both sets are now published** in full, with labels, families, generators, scorers and every per-scenario result, in [heldout/](heldout/). They are historical and regression data, no longer held-out evidence.
 
 ## 5. What follows
 
