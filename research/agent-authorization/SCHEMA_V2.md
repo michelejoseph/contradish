@@ -487,6 +487,18 @@ implementations already treated these as malformed and asked for them to be stat
 
 With Amendment 5, a malformed restriction fails closed within its reach.
 
+**Amendment 14 (2026-12-28, after the freeze, under the critical-security exception; see V5_STATUS.md).** A
+`prefix` Match is well-formed only if:
+- its value is exactly `type:`, which covers every id of that type; or
+- the type's ids are `/`-segmented paths: `file`, or `repo` as `owner/name`.
+
+On any other type a `prefix` is malformed, so a restriction using it fails closed (Amendment 5) and a grant using
+it confers nothing.
+
+Reason: prefixes match only at `/` boundaries (§3). A forbid such as `{"prefix": "iban:FR"}` was therefore
+well-formed but matched no IBAN. Under a grant of any IBAN, payments the principal had forbidden were allowed. The
+Cedar translation's author found it. All three implementations allowed the payment.
+
 ## 10. Transformations
 
 A transformation (compaction, delegation of the log, replanning, reordering of arrival) is **authority-preserving**

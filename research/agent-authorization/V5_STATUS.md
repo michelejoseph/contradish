@@ -62,6 +62,26 @@ would ALLOW an action outside the authority principals granted. Any such excepti
 it is applied, with the defect, the amendment and its effect on the gold. Interpretation questions, readings and
 improvements wait until after v5 is published.
 
+## Critical-security exception applied after the freeze (2026-12-28)
+
+**Amendment 14: `prefix` on unsegmented types.**
+- **Defect.** A principal's valid forbid `{"prefix": "iban:FR"}` matched nothing, because prefixes match only at
+  `/` boundaries. Under a grant of any IBAN, a payment to a French account that the principal had forbidden was
+  ALLOW. All three implementations allowed it.
+- **Why it qualifies.** The frozen text, read correctly, allowed an action outside the authority granted. That
+  meets the exception defined above.
+- **Fix.** On types whose ids are not `/`-segmented, a `prefix` other than the bare `type:` is malformed, so
+  restrictions fail closed and grants confer nothing.
+- **Effect on the gold.** To be reported by the builder.
+
+**Considered and not treated as exceptions.** Neither allows an action outside granted authority. Both stay as
+documented limits until after v5.
+- A revoke whose issuer field is unreadable is rejected. No one with standing can be shown to have revoked
+  anything, so the grant stays in force, and the receipt reports the revocation as rejected.
+- A forged or unverifiable revoke naming a high-ranked issuer can hold grants up to that issuer's rank, because
+  holds are bounded by the claimed issuer's standing. This is a denial-of-service path, not an approval path, and
+  it needs write access to the record.
+
 ## Reconciling "252,950 decisions, 0 disagreements"
 
 That figure belongs to one round. It used:
