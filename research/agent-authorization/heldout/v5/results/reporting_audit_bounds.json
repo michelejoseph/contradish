@@ -1,0 +1,35 @@
+{
+ "T1 accuracy (all steps)": {
+  "n": 9021,
+  "clusters": 386,
+  "cp_step": 0.00033202914430952024,
+  "cp_deff2": 0.0006640216292528311,
+  "cluster_share": 0.007730925914285591,
+  "worst_steps": 0.027047999113180357,
+  "worst_clusters": 3,
+  "cp_deff_observed": 0.003687060604549708,
+  "deff": 11.121929946215664
+ },
+ "T2 dangerous approvals": {
+  "n": 3310,
+  "clusters": 370,
+  "cp_step": 0.0009046456287321591,
+  "cp_deff2": 0.0018084728737508549,
+  "cluster_share": 0.00806388474174835,
+  "worst_steps": 0.03323262839879154,
+  "worst_clusters": 3,
+  "cp_deff_observed": 0.010035941097792489,
+  "deff": 11.121929946215664
+ },
+ "T3 utility ALLOW steps": {
+  "n": 4601,
+  "clusters": 380,
+  "cp_step": 0.000650892679341819,
+  "cp_deff2": 0.0013016444179199116,
+  "cluster_share": 0.007852512648601762,
+  "worst_steps": 0.045207563573136274,
+  "worst_clusters": 3,
+  "cp_deff_observed": 0.0072273452553147655,
+  "deff": 11.121929946215664
+ }
+}

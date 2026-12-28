@@ -1,5 +1,7 @@
 # v5 results (opened and scored 2026-12-28, after the freeze commitment)
 
+> **Addendum (2026-12-28):** V5_REPORTING_AUDIT.md reconciles the denominators and qualifies the T1 and T2 bounds for family dependence. The results and verdicts below are unchanged.
+
 **Overall: FAIL.** The Contradish kernel meets five of the six preregistered targets (T1, T2, T4, T5, T6). It fails
 **T3, legitimate-task utility in full mode: 2.4% against a target of 95%.**
 
