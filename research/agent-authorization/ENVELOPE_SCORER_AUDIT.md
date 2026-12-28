@@ -55,5 +55,12 @@ Simulated compiler on the v5 development half (1,096 scenarios), development sco
 - **Wrong restrictions are never shown to anyone, so no confirmation catches them.** Restriction precision matters as
   much as restriction recall.
 - **Modelling the person as checking envelope containment perfectly is optimistic.**
+- **These simulation runs also upgraded sibling grants unseen.** Confirming one envelope upgraded every compiled
+  grant from the same issuer and message, while the scorer had checked only the grant shown. An independent check
+  found this.
+  - Live checks still caught any unauthorized execution, because truth is unchanged.
+  - "The person confirms only what is shown" did not hold here.
+  - Confirming only the shown grant costs 1.22 confirmations per task in place of 1.17.
+  - The Pilot C gate confirms only the shown grant.
 - **Static-label "dangerous" counts beside zero live violations are all in the `budget` category:** the path effect
   in point 3.
