@@ -1,9 +1,10 @@
 # Preregistration draft: the causal effect of information-equivalent encoding on independent capability
 
-**Status: DRAFT 1.2. Not frozen, not registered, not submitted for ethics review, not run. No participant has been recruited.**
+**Status: DRAFT 1.2.1. Not frozen, not registered, not submitted for ethics review, not run. No participant has been recruited.**
 - **Approval.** Nothing here is registered or submitted without the author's approval. The author registers on OSF; after freezing, every change is a dated amendment.
 - **Scope.** This is the smallest study that can isolate the encoding effect. It narrows `../transformation-dependence/PROTOCOL.md` (revision 3.1, a 2 × 2 dose study of 1,800) to one exposure session and adds an unaided no-exposure arm. Cumulative exposure is deferred to a third stage, reached only by the rules in `GO_NOGO.md`.
 - **Drafts 1.1 and 1.2** apply two rounds of independent review: each finding, and what was done about it, is in `REVIEW.md`. Draft 1.0 is kept in `superseded/`.
+- **Draft 1.2.1** corrects three implementation failures found by an outside reproduction (`REVIEW.md`, "Outside review, round 3"): empty logs counted as returns; a scorer that accepted duplicate, wrong-block and wrong-session records; and an analysis that could crash when an arm had no observed outcome or a zero standard error. It also states what H3 does and does not identify (section 4). Hypotheses, thresholds, the sample-size rules and the estimands are unchanged.
 - **Simulated numbers.** Every number marked *(simulated)* comes from `simulate.py` under assumed participant models (section 9). The pilot replaces those assumptions. Tables with Monte Carlo intervals are in `results/SUMMARY.md`.
 
 ## 1. Question
@@ -85,7 +86,7 @@ Further credits are in section 11.
 - **Unit-query costs.** Under the unit-query model of `../deliberation-capacity/`, E with the reveal costs at most one action more than A for every rule (`invariant_audit.py`, I2). Interpretation cost is outside that model, which is why G1 is empirical.
 
 **The timeout rule.**
-- If no response is entered within the cap, nothing executes and the trial is a non-response.
+- If no response is entered within the cap, nothing executes and the runner records an explicit timeout (`response: null`, `timeout: true`). A timeout is an observed outcome and is scored as incorrect.
 - Every recorded decision carries the input event that produced it: a click, or the key A or D. Modifier keys and held keys are ignored.
 - A 400 ms blank separates trials.
 - `n_executed_without_input` counts decisions with no such event. Given the runner code it can be non-zero only if logs are corrupted or a runner is altered, so it is a log-integrity check.
@@ -93,7 +94,14 @@ Further credits are in section 11.
 
 ## 3. Outcomes
 
-**Scoring.** Balanced accuracy on balanced item sets (chance 0.5); a non-response is incorrect. Scoring is deterministic (`score.py`), from the keys.
+**Scoring.** Balanced accuracy on balanced item sets (chance 0.5). Scoring is deterministic (`score.py`), from the keys.
+- **Valid records.** A record counts only if its block is in the participant's plan, the block belongs to the session whose log holds it, and its item belongs to that block. Only the first record of an item counts. Duplicates and records filed under the wrong block or session are counted (`n_invalid_records`) and never scored.
+- **Observation, timeout, missing.** An item is *observed* if it has a valid response entered with a click or key, or an explicit timeout; a timeout is incorrect. An item with no valid record, or with no response and no timeout flag, is *missing*, never scored as wrong or right (`n_missing_items`).
+- **Incomplete blocks.** An outcome is scored only when every item in its block is observed. Otherwise it is missing and handled by multiple imputation (section 6). No participant is excluded for this: intention to treat is unchanged, and nothing about the participant's post-allocation behaviour removes them from analysis.
+- **Returns.** A participant has returned on day 7 only if the day-7 log holds at least one valid item record. The R0 criterion is recomputed from the valid learning records, not taken from a summary the client sends.
+- **Service checks.** The allocation service refuses a session log with no item records, an item outside its block, a record from another session, a duplicate item or a malformed identifier (`allocate.py`, `score.validate_log`). A refused log is not stored. The runner then shows its failure screen with a download of the log, so the data can be recovered by staff.
+- **Counts.** `n_missing_items` leaves out R0 learning blocks, which the runner stops once the criterion is met. `n_timeouts` counts explicit timeouts on scored items and filler. Responses must be the integers 0 or 1.
+- **Known limit.** A log with at least one valid item is accepted, and only one log per session is stored. An altered client could therefore submit a partial log; the missing items are then missing, never imputed as correct.
 
 | | What | When | Role |
 |---|---|---|---|
@@ -120,6 +128,7 @@ Positive values mean E is worse.
 - **H3 (secondary): recovery in the practised format.**
   - The contrast: (E_Y4 − E_Y1) − (A_Y4 − A_Y1) > 0. One-sided 0.025, Holm with H2.
   - **What it adds.** Algebraically, H3 = H1 + (E − A on Y4). It is informative only together with H1 and the format-matched gap.
+  - **What it identifies.** H3 measures *format-specific recovery*: how much more E's performance rises than A's when each is tested in its own practised format. Format is not randomized separately from arm. Y4 differs between arms in the display (features with the reveal for E, raw cues for A and N), so H3 is a randomized contrast of two arm-by-format bundles, not a separately randomized causal effect of a decoder or of the reveal. A positive H3 is evidence that E's deficit on Y1 depends on the test format; it does not show which feature of E's format (the encoding, the reveal, or familiarity) carries the recovery.
 - **E1 (equivalence).** The 90% CI of A − E on Y1 lies within ±0.06.
 - **E2 (equivalence).** The 90% CI of A − E on R0 lies within ±0.06.
 - **SESOI = 0.06** balanced accuracy, about 2.4 of 40 items. It is a judgement, stated before data; the author may change it before freezing.
@@ -132,7 +141,7 @@ Each mechanism is asserted only with positive evidence, and a *pure* verdict als
 
 | Family | Verdict | Rule (given H1) |
 |---|---|---|
-| Exposed rules | **Format dependency** | H3 supported, and the format-matched gap E − A on Y4 equivalent to 0 |
+| Exposed rules | **Format dependency** (format-specific recovery; see section 4) | H3 supported, and the format-matched gap E − A on Y4 equivalent to 0 |
 | | **Partial dependency** (dependency + impaired learning) | H3 supported, and E still worse than A in its practised format (one-sided 0.025) |
 | | **Dependency, residual inconclusive** | H3 supported; the residual gap shown neither zero nor positive |
 | | **Impaired learning** | E worse than A in its practised format, and recovery (H3) equivalent to 0 |
@@ -172,6 +181,12 @@ Each mechanism is asserted only with positive evidence, and a *pure* verdict als
   - H1 adjusted for the actual interval;
   - H1 adjusted for the mean encoded support of R1 and R2;
   - an item-level logistic mixed model (outside this code).
+- **Not estimable.** A contrast is not estimable if any arm in it has fewer than 10 observed values of an outcome it uses, if it cannot be computed, or if its standard error is zero or not finite.
+  - The floor of 10 equals the imputation model's own minimum. Below it, imputations barely vary and HC3 can give one row full leverage, so p-values are not valid: in checks with 1–3 observed values in one arm, H1 was "supported" in up to 14 of 30 null datasets.
+  - The floor removes no participant. Their rows stay in every analysis; only the contrast is not reported as a test.
+  - A non-estimable contrast has p undefined. It is never counted as supported or as equivalent, and it enters Holm with p = 1.
+  - If any confirmatory contrast is not estimable (H1, either part of H2, H3, E1 or E2), the main-study decision is "not estimable": no decision without the author and a statistical review.
+- **Imputation details.** Imputation within an arm uses only variables observed at least once in that arm. With fewer observed values than the full model needs, an outcome is imputed from the baseline covariates alone.
 - **Multiplicity.** H1 at 0.025. H2 (whose intersection–union test needs no internal adjustment) and H3 are Holm-adjusted at 0.025.
 
 ## 7. Sample size

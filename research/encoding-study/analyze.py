@@ -40,6 +40,11 @@ Z = {0.025: 1.959964, 0.05: 1.644854, 0.10: 1.281552, 0.20: 0.841621}
 BASELINE = ("pretest", "b0_r0")
 IMPUTED = ("t1_y1", "t1_y2", "t2_y1", "t2_y2", "t2_y3", "t2_y4")
 T2_OUT = ("t2_y1", "t2_y2", "t2_y3", "t2_y4")
+# Estimability floor (v1.2.1): a contrast is estimated only if every arm in it has at least this many observed values
+# of each outcome it uses. Below it, imputation has almost nothing to draw from (one observed value gives identical
+# imputations and zero between-imputation variance) and HC3 can give a row leverage 1, so p-values are not valid.
+# Equal to the imputation model's own minimum, len(BASELINE) + other outcomes + 3. No participant is excluded by it.
+MIN_OBS_PER_ARM = 10
 
 
 # ---------------------------------------------------------------------------------------------- t distribution
@@ -177,17 +182,22 @@ def impute_once(rows, rng, n_iter=N_ITER):
         miss = {v: [i for i in idx if rows[i].get(v) is None] for v in IMPUTED}
         if not any(miss.values()):
             continue
-        for v in IMPUTED:                                 # start from observed means
+        # a variable with no observed value in this arm cannot be imputed within arm: it stays missing (contrasts that
+        # need it are then reported as not estimable) and is not used as a predictor
+        usable = [v for v in IMPUTED if any(rows[i].get(v) is not None for i in idx)]
+        for v in usable:                                  # start from observed means
             obs = [out[i][v] for i in idx if rows[i].get(v) is not None]
-            m = float(np.mean(obs)) if obs else 0.5
+            m = float(np.mean(obs))
             for i in miss[v]:
                 out[i][v] = m
         for _ in range(n_iter):
-            for v in IMPUTED:
+            for v in usable:
                 if not miss[v]:
                     continue
-                others = [w for w in IMPUTED if w != v]
+                others = [w for w in usable if w != v]
                 obs = [i for i in idx if rows[i].get(v) is not None]
+                if len(obs) < len(BASELINE) + len(others) + 3:   # too few to regress: draw around the observed mean
+                    others = []
                 X = np.array([[1.0] + [out[i][c] for c in BASELINE + tuple(others)] for i in obs])
                 y = np.array([out[i][v] for i in obs])
                 b, s = _draw_reg(rng, X, y)
@@ -208,32 +218,55 @@ def imputations(rows, m=M_IMPUTE, seed=1):
     return [impute_once(rows, rng) for _ in range(m)]
 
 
+SE_TOL = 1e-10
+
+
+def not_estimable(reason):
+    return {"est": float("nan"), "se": float("nan"), "df": float("nan"), "resid_sd": float("nan"), "m": 0,
+            "estimable": False, "reason": reason}
+
+
 def pool(imps, fn, n_obs_df=None):
-    """Rubin's rules with Barnard-Rubin degrees of freedom."""
-    res = [fn(d) for d in imps]
+    """Rubin's rules with Barnard-Rubin degrees of freedom. A contrast that cannot be computed (an arm with no
+    observed outcome, too few rows) or whose standard error is zero or not finite is returned as not estimable."""
+    try:
+        res = [fn(d) for d in imps]
+    except (TypeError, ValueError, ZeroDivisionError, np.linalg.LinAlgError, IndexError, KeyError) as e:
+        return not_estimable("%s: %s" % (type(e).__name__, e))
+    if any(not all(math.isfinite(x) for x in (r[0], r[1], r[2], r[3])) for r in res) or any(r[3] < 1 for r in res):
+        return not_estimable("non-finite estimate, variance or degrees of freedom")
     ests = np.array([r[0] for r in res])
     vars_ = np.array([r[1] for r in res])
     df_com = res[0][3]
     m = len(res)
     qbar, ubar = float(ests.mean()), float(vars_.mean())
     if m == 1:
-        return {"est": qbar, "se": math.sqrt(ubar), "df": df_com, "resid_sd": res[0][2], "m": 0}
+        if ubar <= SE_TOL ** 2:
+            return not_estimable("zero standard error")
+        return {"est": qbar, "se": math.sqrt(ubar), "df": df_com, "resid_sd": res[0][2], "m": 0, "estimable": True}
     b = float(ests.var(ddof=1))
     t = ubar + (1 + 1 / m) * b
     lam = (1 + 1 / m) * b / t if t > 0 else 0.0
     df_old = (m - 1) / lam ** 2 if lam > 0 else float("inf")
     df_obs = (df_com + 1) / (df_com + 3) * df_com * (1 - lam)
     df = 1 / (1 / df_old + 1 / df_obs) if math.isfinite(df_old) else df_obs
-    return {"est": qbar, "se": math.sqrt(t), "df": df, "resid_sd": float(np.mean([r[2] for r in res])), "m": m}
+    if t <= SE_TOL ** 2 or not math.isfinite(df) or df < 1:
+        return not_estimable("zero standard error or degenerate degrees of freedom")
+    return {"est": qbar, "se": math.sqrt(t), "df": df, "resid_sd": float(np.mean([r[2] for r in res])), "m": m,
+            "estimable": True}
 
 
 def one_sided(r, alpha=ALPHA1):
+    if not r.get("estimable", True) or not (math.isfinite(r["se"]) and r["se"] > SE_TOL):
+        return dict(r, estimable=False, t=float("nan"), p=float("nan"), lower=float("nan"), upper=float("nan"))
     tq = t_quantile(alpha, r["df"])
     return dict(r, t=r["est"] / r["se"], p=t_sf(r["est"] / r["se"], r["df"]), lower=r["est"] - tq * r["se"],
                 upper=r["est"] + tq * r["se"])
 
 
 def tost(r, sesoi=SESOI, alpha=ALPHA_TOST):
+    if not r.get("estimable", True) or not (math.isfinite(r["se"]) and r["se"] > SE_TOL):
+        return {"ci90": [float("nan"), float("nan")], "p_tost": float("nan"), "equivalent": False, "estimable": False}
     tq = t_quantile(alpha, r["df"])
     lo, hi = r["est"] - tq * r["se"], r["est"] + tq * r["se"]
     p = max(t_sf((r["est"] + sesoi) / r["se"], r["df"]), t_sf((sesoi - r["est"]) / r["se"], r["df"]))
@@ -241,6 +274,7 @@ def tost(r, sesoi=SESOI, alpha=ALPHA_TOST):
 
 
 def holm(ps, alpha=ALPHA1):
+    ps = [p if (isinstance(p, float) and math.isfinite(p)) else 1.0 for p in ps]   # not estimable: never rejected
     order = sorted(range(len(ps)), key=lambda i: ps[i])
     rej = [False] * len(ps)
     for k, i in enumerate(order):
@@ -259,7 +293,10 @@ def tipping_point(rows, step=0.01, max_shift=0.30, seed=1):
     if not any(r.get("t2_y1") is None for r in rows):
         return "no missing data"
     imps = imputations(rows, seed=seed)
-    if one_sided(pool(imps, h1_contrast))["p"] > ALPHA1:
+    base = one_sided(guarded_pool(rows, imps, h1_contrast, ("t2_y1",), "AE"))
+    if not base.get("estimable", True):
+        return {"estimable": False, "reason": base.get("reason", "H1 not estimable")}
+    if not base["p"] <= ALPHA1:
         return None
     out = {}
     for label, arms in (("E_up", {"E": 1}), ("A_down", {"A": -1}), ("both", {"E": 1, "A": -1})):
@@ -272,7 +309,7 @@ def tipping_point(rows, step=0.01, max_shift=0.30, seed=1):
                     if r["arm"] in arms and "t2_y1" in r["_imputed"]:
                         r["t2_y1"] = float(np.clip(r["t2_y1"] + arms[r["arm"]] * s, 0, 1))
                 shifted.append(dd)
-            if one_sided(pool(shifted, h1_contrast))["p"] > ALPHA1:
+            if not one_sided(pool(shifted, h1_contrast))["p"] <= ALPHA1:
                 found = round(s, 3)
                 break
             s += step
@@ -355,18 +392,34 @@ def classify(h1, h1_tost, h2, h2_tost, h3, h3_tost, gap_tost, gap_worse):
     return v
 
 
+def too_sparse(rows, outcomes, arms):
+    """Reason string if some arm has fewer than MIN_OBS_PER_ARM observed values of an outcome, else None."""
+    for a in arms:
+        for y in outcomes:
+            n = sum(1 for r in rows if r["arm"] == a and r.get(y) is not None)
+            if n < MIN_OBS_PER_ARM:
+                return "arm %s has %d observed values of %s (minimum %d)" % (a, n, y, MIN_OBS_PER_ARM)
+    return None
+
+
+def guarded_pool(rows, imps, fn, outcomes, arms):
+    why = too_sparse(rows, outcomes, arms)
+    return not_estimable(why) if why else pool(imps, fn)
+
+
 def main_analysis(rows, seed=1, sensitivity=True):
     imps = imputations(rows, seed=seed)
-    h1 = one_sided(pool(imps, h1_contrast))
+    h1 = one_sided(guarded_pool(rows, imps, h1_contrast, ("t2_y1",), "AE"))
     h1_t = tost(h1)
-    ae = one_sided(pool(imps, lambda d: r0_contrast(d, "A")))
-    ne = one_sided(pool(imps, lambda d: r0_contrast(d, "N")))
-    na = one_sided(pool(imps, lambda d: r0_contrast(d, "NA")))
-    h2 = {"A_minus_E": ae, "N_minus_E": ne, "p": max(ae["p"], ne["p"])}
+    ae = one_sided(guarded_pool(rows, imps, lambda d: r0_contrast(d, "A"), ("t2_y2",), "AE"))
+    ne = one_sided(guarded_pool(rows, imps, lambda d: r0_contrast(d, "N"), ("t2_y2",), "NE"))
+    na = one_sided(guarded_pool(rows, imps, lambda d: r0_contrast(d, "NA"), ("t2_y2",), "NA"))
+    p_iut = max(ae["p"], ne["p"]) if all(math.isfinite(x) for x in (ae["p"], ne["p"])) else float("nan")
+    h2 = {"A_minus_E": ae, "N_minus_E": ne, "p": p_iut, "estimable": math.isfinite(p_iut)}
     h2_t = tost(ae)
-    h3 = one_sided(pool(imps, h3_contrast))
+    h3 = one_sided(guarded_pool(rows, imps, h3_contrast, ("t2_y1", "t2_y4"), "AE"))
     h3_t = tost(h3)
-    ag = pool(imps, aided_gap)
+    ag = guarded_pool(rows, imps, aided_gap, ("t2_y4",), "AE")
     ag_t = tost(ag)
     ag_worse = one_sided(dict(ag, est=-ag["est"]))
     h1["supported"] = h1["p"] <= ALPHA1
@@ -382,22 +435,44 @@ def main_analysis(rows, seed=1, sensitivity=True):
            "format_matched_E_minus_A_Y4": dict(ag, **ag_t), "format_matched_A_minus_E_one_sided": ag_worse}
     out["classification"] = classify(h1, h1_t, h2, h2_t, h3, h3_t, ag_t, ag_worse)
     if sensitivity:
-        cc = [r for r in rows if r.get("t2_y1") is not None and r.get("pretest") is not None]
-        out["sens_complete_case_H1"] = one_sided(pool([cc], h1_contrast))
-        crit = [r for r in rows if r.get("criterion_met") == 1]
+        try:
+            out.update(sensitivities(rows, seed))
+        except Exception as e:                            # a sensitivity analysis never stops the primary analysis
+            out["sensitivity_error"] = "%s: %s" % (type(e).__name__, e)
+    return out
+
+
+def sensitivities(rows, seed):
+    """Each sensitivity analysis runs on its own: one that cannot be computed is reported as not estimable and never
+    removes the others or the primary analysis."""
+    out = {}
+
+    def safe(name, thunk):
+        try:
+            out[name] = thunk()
+        except Exception as e:  # noqa: BLE001  (a sensitivity analysis must not stop the report)
+            out[name] = {"estimable": False, "reason": "%s: %s" % (type(e).__name__, e)}
+
+    cc = [r for r in rows if r.get("t2_y1") is not None and r.get("pretest") is not None]
+    safe("sens_complete_case_H1", lambda: one_sided(guarded_pool(cc, [cc], h1_contrast, ("t2_y1",), "AE")))
+    crit = [r for r in rows if r.get("criterion_met") == 1]
+
+    def crit_h2():
         cimp = imputations(crit, seed=seed)
-        out["sens_H2_criterion_met_only"] = {"A_minus_E": one_sided(pool(cimp, lambda d: r0_contrast(d, "A"))),
-                                             "N_minus_E": one_sided(pool(cimp, lambda d: r0_contrast(d, "N"))),
-                                             "n": len(crit)}
-        out["sens_bootstrap_H1"] = bootstrap_h1(rows)
-        out["sens_tipping_point_H1"] = tipping_point(rows, seed=seed)
-        if all(r.get("t2_y1_unseen") is not None for r in cc if r["arm"] in "AE"):
-            out["sens_unseen_items_H1"] = one_sided(pool([cc], lambda d: h1_contrast(d, "t2_y1_unseen")))
-        if all(r.get("interval_days") is not None for r in cc if r["arm"] in "AE"):
-            out["sens_interval_adjusted_H1"] = one_sided(pool([cc], lambda d: h1_contrast(d, extra=("interval_days",))))
-        if all(r.get("enc_support_mean") is not None for r in cc if r["arm"] in "AE"):
-            out["sens_encoded_support_adjusted_H1"] = one_sided(
-                pool([cc], lambda d: h1_contrast(d, extra=("enc_support_mean",))))
+        return {"A_minus_E": one_sided(guarded_pool(crit, cimp, lambda d: r0_contrast(d, "A"), ("t2_y2",), "AE")),
+                "N_minus_E": one_sided(guarded_pool(crit, cimp, lambda d: r0_contrast(d, "N"), ("t2_y2",), "NE")),
+                "n": len(crit)}
+    safe("sens_H2_criterion_met_only", crit_h2)
+    safe("sens_bootstrap_H1", lambda: bootstrap_h1(rows))
+    safe("sens_tipping_point_H1", lambda: tipping_point(rows, seed=seed))
+    if all(r.get("t2_y1_unseen") is not None for r in cc if r["arm"] in "AE"):
+        safe("sens_unseen_items_H1", lambda: one_sided(pool([cc], lambda d: h1_contrast(d, "t2_y1_unseen"))))
+    if all(r.get("interval_days") is not None for r in cc if r["arm"] in "AE"):
+        safe("sens_interval_adjusted_H1",
+             lambda: one_sided(pool([cc], lambda d: h1_contrast(d, extra=("interval_days",)))))
+    if all(r.get("enc_support_mean") is not None for r in cc if r["arm"] in "AE"):
+        safe("sens_encoded_support_adjusted_H1",
+             lambda: one_sided(pool([cc], lambda d: h1_contrast(d, extra=("enc_support_mean",)))))
     return out
 
 
@@ -409,13 +484,21 @@ def chi2_quantile(p, df):
 
 
 def required_n_per_arm(sd, sesoi=SESOI, alpha=ALPHA1, power=0.90):
+    if not math.isfinite(sd):
+        return float("nan")
     zb = {0.80: 0.841621, 0.90: 1.281552, 0.95: 1.644854}[power]
     return math.ceil(2 * (Z[alpha] + zb) ** 2 * sd ** 2 / sesoi ** 2)
 
 
 def sd_ucl80(rows):
+    """Residual SD of the complete-case H1 ANCOVA and its upper 80% confidence limit; NaN if not estimable (an arm
+    with no observed Y1, too few rows, or zero residual variance)."""
     cc = [r for r in rows if r["arm"] in ("A", "E") and r.get("t2_y1") is not None and r.get("pretest") is not None]
+    if any(sum(1 for r in cc if r["arm"] == a) < MIN_OBS_PER_ARM for a in "AE"):
+        return float("nan"), float("nan"), cc
     _, _, sd, df = h1_contrast(cc)
+    if not (math.isfinite(sd) and sd > SE_TOL and df >= 20):
+        return float("nan"), float("nan"), cc
     return sd, sd * math.sqrt(df / chi2_quantile(0.20, df)), cc
 
 
@@ -441,13 +524,16 @@ def pilot_go(rows, version="v1"):
 
     def lower80(xs):
         xs = np.array([x for x in xs if x is not None], float)
+        if len(xs) < 2:
+            return float("nan")
         return float(xs.mean() - Z[0.20] * xs.std(ddof=1) / math.sqrt(len(xs)))
 
     g = {}
     fa = [r["feas_acc"] for r in A if r.get("feas_acc") is not None]
     fe = [r["feas_acc"] for r in E if r.get("feas_acc") is not None]
     gap = mean(fa) - mean(fe)
-    se_gap = math.sqrt(np.var(fa, ddof=1) / len(fa) + np.var(fe, ddof=1) / len(fe))
+    se_gap = (math.sqrt(np.var(fa, ddof=1) / len(fa) + np.var(fe, ddof=1) / len(fe))
+              if len(fa) >= 2 and len(fe) >= 2 else float("nan"))
     g["G1_feasibility"] = {"A": mean(fa), "E": mean(fe), "gap_A_minus_E": gap, "gap_upper80": gap + Z[0.20] * se_gap,
                            "pass": mean(fa) >= 0.90 and mean(fe) >= 0.90 and gap + Z[0.20] * se_gap <= 0.05}
     ya = [r.get("t2_y1") for r in A]
@@ -486,12 +572,15 @@ def pilot_go(rows, version="v1"):
     sd, ucl, cc = sd_ucl80(rows)
     n_req = required_n_per_arm(ucl)
     g["G7_sample_size"] = {"resid_sd": sd, "resid_sd_ucl80": ucl, "n_per_arm_required": n_req,
-                           "n_per_arm_with_15pct_attrition": math.ceil(n_req / 0.85),
-                           "tier": "within plan" if n_req <= n_cap else
+                           "n_per_arm_with_15pct_attrition": math.ceil(n_req / 0.85) if math.isfinite(n_req) else None,
+                           "tier": "not estimable" if not math.isfinite(n_req) else "within plan" if n_req <= n_cap else
                            "larger sample needed (author approval)" if n_req <= n_ceiling else "redesign",
-                           "pass": n_req <= n_ceiling}
-    est, var, _, _ = h1_contrast(cc)
-    g["descriptive_only_pilot_effect"] = {"A_minus_E": est, "se": math.sqrt(var),
+                           "pass": math.isfinite(n_req) and n_req <= n_ceiling}
+    try:
+        est, var, _, _ = h1_contrast(cc)
+    except (ValueError, np.linalg.LinAlgError, IndexError):
+        est, var = float("nan"), float("nan")
+    g["descriptive_only_pilot_effect"] = {"A_minus_E": est, "se": math.sqrt(var) if var >= 0 else float("nan"),
                                           "note": "not used in any go/no-go criterion"}
     passed = all(v["pass"] for k, v in g.items() if k.startswith("G"))
     if not passed:
@@ -534,6 +623,17 @@ def main_validity(rows, version="v1"):
             "differential_attrition_flag": flag}
 
 
+def confirmatory_contrasts(result, version="v1"):
+    h2 = result["H2_IUT_R0"]
+    cs = [result["H1_A_minus_E_Y1"], result["E1_TOST_Y1"], result["E2_TOST_R0_A_minus_E"],
+          result["H3_recovery_in_practised_format"]]
+    if version == "v1":
+        cs += [h2["A_minus_E"], h2["N_minus_E"]]
+    else:
+        cs += [result["H2_v0_N_minus_E_only"]["N_minus_E"], result["E2_v0_TOST_R0_N_minus_E"]]
+    return cs
+
+
 def main_go(result, validity, rows, version="v1"):
     """Main study to the cumulative-exposure investigation. One confidence level throughout: equivalence and the
     exclusion of SESOI-sized effects both use the 90% two-sided (95% one-sided) interval."""
@@ -542,6 +642,10 @@ def main_go(result, validity, rows, version="v1"):
     e1, e2 = result["E1_TOST_Y1"], result["E2_TOST_R0_A_minus_E"]
     if not validity["pass"]:
         d = "NO-GO: validity failed (%s); the main study is not interpretable" % ", ".join(validity["failed"])
+    elif not all(c.get("estimable", True) for c in confirmatory_contrasts(result, version)):
+        d = ("NOT ESTIMABLE: a confirmatory contrast (H1, H2's parts, H3 or an equivalence test) could not be "
+             "estimated (for example, an arm with too few observed day-7 outcomes); no decision without the author "
+             "and a statistical review")
     elif h1["supported"] or h2["supported"]:
         d = "GO"
     elif version == "v1" and e1["equivalent"] and e2["equivalent"]:

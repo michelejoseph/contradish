@@ -1,3 +1,3 @@
 generator self-checks passed (v1.2.0): 120 distinct rules; encoding bijective; balanced tests; A and E identical in cases and labels; pre-allocation session identical in all arms; 15 plans audited (labels, encodings, no tested rule text, no test labels, no arm or rule id in client files); format-matched block last; arm N unexposed; deterministic. Day-7 Y1 items seen during exposure in P0001: 2 of 40
 audit passed for 600 participant IDs (1800 key plans): every label and encoded vector recomputed; no tested rule text, test label, arm or rule id in any client file
-allocation self-checks passed (v1.2): random blocks of 6, 9 or 12, each complete block balanced in every stratum; deterministic from the seed
+allocation self-checks passed (v1.2.1): random blocks of 6, 9 or 12, each complete block balanced in every stratum; deterministic from the seed

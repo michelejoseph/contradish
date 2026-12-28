@@ -107,3 +107,53 @@ A fresh agent reviewed draft 1.1. Its report is kept verbatim in `REVIEW_round2.
 - **M15:** the MAR wording is corrected.
 
 Two items remain open, as reported in the reviewer's own scope: the runner has not been used by a person in real browsers, and the service has not been deployed (READINESS, section A).
+
+## Outside review, round 3 (relayed by the author, 2026-12-27): draft 1.2.1
+
+An outside reproduction, relayed by the author, independently reran the six stored core main-study analyses, all 2,880 simulated pilot scoring fields, the 600-ID generator audit and the 32 service tests. It also reported three implementation failures. The archive that reviewer audited did not reach this session, so the code was not compared with theirs. Each failure was instead reproduced independently against the draft 1.2 code (commit e7278c6) by a new regression test, `test_integrity.py`: 19 of its 25 checks at that point failed. The log is kept in `results/integrity_before_fix_v1.2.txt`.
+
+**R3-1. Empty session logs were accepted and counted as returns (confirmed).**
+- The service stored a log with no records. The scorer set `returned_d7 = 1` for any day-7 log, even an empty one. An empty pre-allocation log was also stored, which then blocked the real log with a 409.
+- **Fix:** the service refuses a log that has no item records (`score.validate_log`), and a refused log is not stored. A participant counts as returned on day 7 only with at least one valid day-7 item record.
+
+**R3-2. The scorer accepted duplicate, wrong-block and wrong-session records (confirmed).**
+- Two correct records out of 40 gave Y1 = 1.0, as did 40 copies of two correct answers, items from another block filed under Y1, and day-7 records inside the day-0 log.
+- Records without `t_wall` crashed the scorer, a further bug found while reproducing.
+- **Fix:** a record counts only if its block is in the plan and belongs to the log's session, its item belongs to that block, and it is the first record of that item. Other records are counted (`n_invalid_records`), not scored. The service refuses such logs.
+- **Missing and timeout are now distinct.**
+  - An explicit timeout (`response: null, timeout: true`) is observed and scores as incorrect.
+  - An absent record, or a non-response without the timeout flag, is missing (`n_missing_items`).
+  - An outcome is scored only when its whole block is observed; otherwise it is missing and imputed.
+  - The R0 criterion is recomputed from valid learning records.
+- **No change to the analysis population.** No participant is excluded. Intention to treat is unchanged, and no post-treatment exclusion was introduced: incomplete outcomes go to multiple imputation like any other missing outcome.
+
+**R3-3. Missing arm-level outcomes and zero standard errors could crash the analysis (confirmed).**
+- An arm with no observed day-7 outcome, or with no observed value of one outcome, raised `LinAlgError` in imputation. A standard error of about 1e-16 was treated as estimable.
+- **Fix:**
+  - Imputation within an arm uses only variables observed at least once in that arm.
+  - A contrast that cannot be estimated, or whose standard error is zero or not finite, is reported as not estimable, with p undefined. It is never counted as supported or equivalent, and it enters Holm with p = 1.
+  - The main go/no-go returns "NOT ESTIMABLE" rather than "NO-GO: no deficit".
+  - The pilot criteria (G1, G2, G7) return a failed or not-estimable value instead of raising.
+  - The sensitivity analyses cannot stop the primary analysis.
+
+**Clarification (no change to any estimand).** H3 measures format-specific recovery. Format is not randomized separately from arm, so H3 is not a separately randomized causal effect of a decoder or of the reveal (prereg §4). "Format dependency" in §5 is read in that sense.
+
+**What was regenerated.**
+- `test_integrity.py` passed all 28 of its checks at that stage (39 after verification, below); `test_service.py`, updated to post valid logs, passes all 34. The generator and allocation self-checks pass.
+- The end-to-end datasets were rescored. Every value in every shared column of the seven scored files is identical to draft 1.2, and every value in the seven analysis files is unchanged. The only additions are the `n_missing_items` and `n_invalid_records` columns and `estimable` flags. This is expected: simulated logs are complete and valid.
+- The operating-characteristic simulations do not use the scorer or the service. They do use `analyze.py`. Spot checks with the old and new code gave byte-identical output for `oc` (40 replicates, n = 100), `pilot-oc` (40 replicates) and the differential-attrition model, so the full simulations were not rerun. Every simulated rate, threshold and cost figure stands as published for draft 1.2.
+
+**Independent verification of 1.2.1 (separate agent; adversarial counterexamples against the old and new code).** It confirmed all three failures on draft 1.2 and their absence in 1.2.1. It found no participant excluded: with logs deleted, emptied or cut short, every allocated participant still had a row and the primary analysis used all rows. It found no regression, and confirmed every number in this section. It reported further problems, all fixed before release:
+- **Important: a non-estimable N − E contrast still produced a NO-GO and a "no loss" verdict.** The decision checked only H1 and E2, against §6. **Fix:** every confirmatory contrast (H1, both parts of H2, H3, E1, E2) is now checked, and any non-estimable one gives "NOT ESTIMABLE".
+- **Important, present since draft 1.0: an arm with almost no observed outcome gave false positives.** With 1–3 observed values of Y1 in one arm and no true effect, H1 was supported in 8–14 of 30 datasets. One observed value makes every imputation identical, and with a single participant HC3 gives one row leverage 1. **Fix:** an estimability floor of 10 observed values per arm per outcome, equal to the imputation model's own minimum (prereg §6). No participant is excluded. The stored analyses (arms of about 100) and the pilot simulations (arms of 30) are above it.
+- **Minor:**
+  - The tipping point treated an undefined p as significant, and a crash there discarded every sensitivity analysis. Each sensitivity analysis now runs on its own.
+  - A malformed block or item identifier dropped the service connection. It is now refused.
+  - `n_missing_items` counted learning blocks skipped by design; they are now left out.
+  - Filler timeouts were dropped from `n_timeouts`; they are counted again.
+  - JSON booleans were accepted as responses; they are now invalid.
+  - The imputation fallback was undocumented; it is now in §6.
+  - The prereg said a refused log "can still be sent", but the runner instead offers a download. The wording is corrected.
+- **Tests:** the weak assertions it named are strengthened. Positive criterion, decision and not-estimable cases are added: `test_integrity.py` now has 39 checks.
+
+**Still open.** The runner has not been used by a person in real browsers, and the service has not been deployed. The next steps are human methodological review and ethics approval (READINESS).

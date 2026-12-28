@@ -8,11 +8,12 @@ Status as of 2026-12-28. Each item says what it is, its status, and the evidence
 |---|---|---|
 | Deterministic stimulus generator: key plans (server) and client plans (browser); practice rules for probes; test items take unseen cases first | Done | `python3 -I generate.py --check` |
 | Label and secrecy audit over every planned participant ID: labels, encodings, no tested rule text, no test labels, no arm or rule identity in client files | Done for 600 IDs (1,800 key plans) | `results/self_checks.txt` |
-| Study service: secret token credentials, allocation after the pretest from a sealed list, pretest scored server-side, a lock around every state change, idempotent resumption, sessions accepted once, day-7 window on fetch and log, debriefing released after session 2, size and schema checks, list exhaustion handled | Done; 32 checks pass, including 16 concurrent allocations | `results/service_test.txt` (`test_service.py`) |
+| Study service: secret token credentials, allocation after the pretest from a sealed list, pretest scored server-side, a lock around every state change, idempotent resumption, sessions accepted once, day-7 window on fetch and log, debriefing released after session 2, size and schema checks, list exhaustion handled | Done; 34 checks pass, including 16 concurrent allocations | `results/service_test.txt` (`test_service.py`) |
 | High-entropy master seed; tokens by HMAC; the generator refuses short seeds | Done | `generate.py` |
 | Allocation concealment and predictability audit | Done; random blocks of 6, 9 or 12 adopted, and the limits stated | `results/allocation_audit.txt` |
 | Runner: token links, resumption, retried log posts, keyboard and click decisions with the input event recorded, modifier and held keys ignored, a 400 ms blank between trials, timeout rule, timed filler, time to reveal, tab-switch counts | Done; script parses (`node --check`) | `materials/experiment.html` |
 | Scoring from keys, arm from the allocation log, a row for every allocated participant, fidelity count that can fail | Done; tested with an allocated participant who has no logs | `score.py`; `REVIEW.md`, finding 8 |
+| Log integrity (v1.2.1): the service refuses empty, duplicated, wrong-block and wrong-session logs; the scorer counts only valid first records; explicit timeouts score as incorrect, absent records as missing; incomplete blocks go to imputation, with no exclusions; non-estimable contrasts (including arms with under 10 observed values) are reported as such, never as a decision | Done; 39 regression checks pass (19 of the first 25 failed on draft 1.2); independently verified | `results/integrity_test.txt` (`test_integrity.py`); `REVIEW.md`, round 3 |
 | Analysis: ANCOVA with HC3, t inference, chained-equation multiple imputation, Rubin's rules, H2 intersection–union test, TOST, Holm, tipping point, sensitivity analyses, classification with mixed and inconclusive verdicts | Done | `analyze.py`; t functions checked against reference values |
 | Go/no-go functions, with v0 thresholds kept and computed | Done | `analyze.pilot_go`, `main_validity`, `main_go`; `GO_NOGO.md` |
 | Invariant audit (interpretation cost against existing contradish invariants) | Done | `results/invariant_audit.txt` |
@@ -37,7 +38,7 @@ Status as of 2026-12-28. Each item says what it is, its status, and the evidence
 |---|---|---|
 | Round 1 by a separate agent: 3 critical, 13 important and 7 minor findings | Done; all answered | `REVIEW_round1.md`, `REVIEW.md` |
 | Round 2 by a fresh agent: 3 critical, 13 important and 15 minor findings | Done; all answered in draft 1.2 | `REVIEW_round2.md`, `REVIEW.md` |
-| **Not done:** a round-3 check that draft 1.2's fixes hold | **Open** | Recommended, together with a human review |
+| Round 3, an outside reproduction relayed by the author: stored analyses, pilot scoring, ID audit and service tests reproduced; three implementation failures reported | Done; all three reproduced and fixed in draft 1.2.1, with regression tests | `REVIEW.md`, round 3; `results/integrity_before_fix_v1.2.txt` |
 | **Not done:** review by a human methodologist or statistician, and by the author | **Open** | Recommended before freezing |
 
 ## D. Ethics approval (not started)

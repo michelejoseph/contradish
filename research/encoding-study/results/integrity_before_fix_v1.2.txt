@@ -1,0 +1,26 @@
+# test_integrity.py run against the draft 1.2 code (commit e7278c6), before the v1.2.1 corrections. Kept as the reproduction record.
+FAIL scorer: an empty day-7 log is not a return (returned_d7=1)
+PASS scorer: an empty day-7 log gives missing day-7 outcomes, not scores (t2_y1=None)
+FAIL test_empty_logs (raised KeyError: 't_wall')
+FAIL service: an empty session log is refused
+FAIL service: a log with no item records is refused
+FAIL service: a log with a duplicated item record is refused
+FAIL service: a log with another session's item is refused
+FAIL service: a log with an item filed under the wrong block is refused
+FAIL service: a complete, valid pre-allocation log is accepted
+FAIL scorer: two correct records out of 40 do not give perfect Y1 (incomplete block is missing) (t2_y1=1.0)
+FAIL scorer: 40 duplicates of two correct answers do not give perfect Y1 (t2_y1=1.0)
+FAIL scorer: items from another block filed under Y1 are not scored (t2_y1=1.0)
+FAIL scorer: day-7 records smuggled into the day-0 log are not scored (t2_y1=1.0)
+PASS scorer: a complete all-wrong log scores Y1 = 0 (t2_y1=0.0)
+PASS scorer: a complete all-correct log scores Y1 = 1 (t2_y1=1.0)
+PASS scorer: explicit timeouts count as incorrect, not missing (t2_y1=0.9)
+FAIL scorer: one missing record makes Y1 missing (not imputed as wrong or right)
+FAIL scorer: the missing item is counted (n_missing_items=None)
+FAIL scorer: a non-response without a timeout flag is missing, not incorrect
+FAIL test_scorer_validation (raised KeyError: 't_wall')
+FAIL analysis: no crash when an arm has no day-7 outcome (raised LinAlgError: 0-dimensional array given. Array must be at least two-dimensional)
+PASS analysis: no crash on a zero standard error
+FAIL analysis: a zero standard error is not estimable, not significant ({'est': 1.1102230246251565e-16, 'se': 7.56039585654193e-17})
+PASS analysis: pilot go/no-go survives a zero residual SD
+FAIL analysis: no crash when an arm lacks a covariate-like outcome entirely (raised LinAlgError: 0-dimensional array given. Array must be at least two-dimensional)

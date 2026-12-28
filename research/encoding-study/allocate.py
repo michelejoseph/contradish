@@ -24,20 +24,27 @@ Concealment therefore rests on these, not on block size:
 Version 1.2 (after round-2 review): token credentials, a lock around every state change, exclusive file creation,
 idempotent resumption, the day-7 window enforced on fetch and log, the debriefing released only after session 2, size
 and schema checks, and a clear error if a stratum's list runs out (lists must hold at least 600 per stratum).
+Version 1.2.1: every session log is validated against the participant's key before it is stored (score.validate_log):
+empty logs, logs with no item records, duplicated items, items from another session or filed under the wrong block are
+refused.
 """
 import argparse
 import datetime
 import json
 import os
+import sys
 import random
 import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # python3 -I leaves the script's folder off the path
+import score  # noqa: E402
+
 CUTS = (0.60, 0.75)          # placeholders; replaced by pilot tertile cut points before freezing
 ARMS = ("A", "E", "N")
 BLOCK_SIZES = (6, 9, 12)
-VERSION = "1.2"
+VERSION = "1.2.1"
 
 
 def stratum(pretest):
@@ -276,6 +283,11 @@ def make_handler(plans, lst, data, day7_window=(7, 9), today=utc_today, now=None
                 if self.path == "/log":
                     if b.get("schema") != "encoding-study/log-2" or not isinstance(b.get("records"), list):
                         return self.send(400, {"error": "not a session log"})
+                    # validated against this participant's key before anything is stored (version 1.2.1)
+                    key = json.load(open(os.path.join(plans, "keys", "%s_%s.json" % (pid, arm or "A"))))
+                    problems = score.validate_log(key, sess, b["records"])
+                    if problems:
+                        return self.send(400, {"error": "invalid session log", "problems": problems[:5]})
                     if sess in ("d0", "d7") and (pid not in done or done[pid]["arm"] != arm):
                         return self.send(403, {"error": "not allocated to this session"})
                     if sess == "d7":

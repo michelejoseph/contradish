@@ -1,0 +1,39 @@
+PASS scorer: an empty day-7 log is not a return (returned_d7=0)
+PASS scorer: an empty day-7 log gives missing day-7 outcomes, not scores (t2_y1=None)
+PASS scorer: a day-7 log with no item records is not a return
+PASS service: an empty session log is refused
+PASS service: a log with no item records is refused
+PASS service: a log with a duplicated item record is refused
+PASS service: a log with another session's item is refused
+PASS service: a log with an item filed under the wrong block is refused
+PASS service: a complete, valid pre-allocation log is accepted
+PASS scorer: two correct records out of 40 do not give perfect Y1 (incomplete block is missing) (t2_y1=None)
+PASS scorer: 40 duplicates of two correct answers do not give perfect Y1 (t2_y1=None)
+PASS scorer: items from another block filed under Y1 are not scored (t2_y1=None)
+PASS scorer: day-7 records smuggled into the day-0 log are not scored (t2_y1=None)
+PASS scorer: a complete all-wrong log scores Y1 = 0 (t2_y1=0.0)
+PASS scorer: a complete all-correct log scores Y1 = 1 (t2_y1=1.0)
+PASS scorer: explicit timeouts count as incorrect, not missing (t2_y1=0.9)
+PASS scorer: one missing record makes Y1 missing (not imputed as wrong or right)
+PASS scorer: the missing item is counted (n_missing_items=1)
+PASS scorer: a non-response without a timeout flag is missing, not incorrect
+PASS scorer: criterion_met is recomputed from learning records, not taken from a summary record (criterion_met=0)
+PASS analysis: no crash when an arm has no day-7 outcome
+PASS analysis: H1 is reported not estimable, not supported ({'est': nan, 'se': nan, 'estimable': False})
+PASS analysis: main go/no-go says NOT ESTIMABLE, not GO or NO-GO (NOT ESTIMABLE: a confirmatory contrast (H1, H2's parts, H3 o)
+PASS analysis: pilot go/no-go returns a decision other than GO (NO-GO (revise and re-pilot the failing component; no main st)
+PASS analysis: no crash on a zero standard error
+PASS analysis: a zero standard error is not estimable, not significant ({'est': nan, 'se': nan})
+PASS analysis: pilot go/no-go survives a zero residual SD
+PASS analysis: no crash when an arm lacks a covariate-like outcome entirely
+PASS scorer: criterion_met is 1 when a learning block has at least 18 correct (criterion_met=1)
+PASS scorer: a complete runner-shaped log has no missing items and no invalid records (missing=0 invalid=0)
+PASS scorer: learning blocks the runner skips after criterion are not counted as missing (missing=0)
+PASS service check: a malformed block or item identifier is refused, not a crash (['malformed block or item identifier'])
+PASS scorer: a malformed identifier is an invalid record
+PASS scorer: JSON true/false are not responses (Y1 missing) (t2_y1=None)
+PASS analysis: an H2 part that cannot be estimated gives NOT ESTIMABLE, never NO-GO (NOT ESTIMABLE: a confirmatory contrast (H1, H2's parts, H3 o)
+PASS analysis: an arm with 2 observed Y1 values makes H1 not estimable (no false positives) (supported in 0 of 8 null datasets)
+PASS analysis: an arm at the estimability floor is still estimated
+PASS analysis: tipping point reports H1 not estimable instead of a robustness value ({'estimable': False, 'reason': 'arm E has 0 observed values )
+PASS analysis: one failed sensitivity analysis keeps the others

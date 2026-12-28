@@ -43,7 +43,7 @@ Outcomes are measured unaided on day 0 and day 7, with the practised format show
 3. **Format dependency, impaired learning and loss of prior capability.**
    - Y4, measured last, shows each arm the exposed rules exactly as it practised them.
    - Each mechanism is asserted only with positive evidence:
-     - recovery in the practised format (H3) for dependency;
+     - recovery in the practised format (H3) for dependency. H3 is format-specific recovery: format is not randomized apart from arm, so it is not a separately randomized decoder effect;
      - a persisting deficit in the practised format for impaired learning;
      - H2 for loss of prior capability.
    - A *pure* verdict also needs the other mechanism shown absent, by equivalence.

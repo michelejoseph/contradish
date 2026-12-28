@@ -7,6 +7,7 @@ mkdir -p results simulated
 
 { python3 -I generate.py --check-ids 600; python3 -I allocate.py --check; } | tee results/self_checks.txt
 python3 -I test_service.py > /dev/null                              # -> results/service_test.txt
+python3 -I test_integrity.py > /dev/null                            # -> results/integrity_test.txt (v1.2.1 regressions)
 python3 -I allocate.py --audit > /dev/null                          # -> results/allocation_audit.txt
 rm -rf materials/example_plans && python3 -I generate.py --out materials/example_plans --n 2 --example > /dev/null
 python3 -I simulate.py datasets --out simulated | tee results/datasets.txt

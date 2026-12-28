@@ -66,6 +66,18 @@ def main():
     idx = json.load(open(tmp + "/plans/keys/TOKEN_INDEX.json"))
     key = json.load(open(tmp + "/plans/keys/P0001_A.json"))
 
+    def session_log(tok, pid_key, arm_key, session):
+        """A complete, valid log for one session (every item of the session answered correctly)."""
+        k = json.load(open(tmp + "/plans/keys/%s_%s.json" % (pid_key, arm_key)))
+        recs = []
+        for b in k["blocks"]:
+            if b["session"] != session:
+                continue
+            for it in (b["items"][:3] if b["type"] == "filler" else b["items"]):
+                recs.append({"block": b["name"], "type": b["type"], "item": it["id"],
+                             "response": it.get("label", 1), "input_event": "click", "session": session})
+        return {"schema": "encoding-study/log-2", "token": tok, "session": session, "records": recs}
+
     def pre_log(tok, pid_key):
         k = json.load(open(tmp + "/plans/keys/%s_A.json" % pid_key))
         recs = [{"block": b["name"], "item": it["id"], "response": it["label"], "input_event": "click"}
@@ -85,6 +97,7 @@ def main():
           not any("label" in it for b in pre["blocks"] if b["type"] == "test" for it in b["items"]))
     check("allocation refused before the pretest is stored", post("/allocate", {"token": t1})[0] == 409)
     check("log without schema refused", post("/log", {"token": t1, "records": []})[0] == 400)
+    check("empty log refused", post("/log", {"schema": "encoding-study/log-2", "token": t1, "records": []})[0] == 400)
     check("malformed JSON answered with 400", post("/log", raw=b"{not json")[0] == 400)
     check("log with an unknown token refused", post("/log", dict(pre_log(t1, "P0001"), token="f" * 32))[0] == 403)
     check("pretest log stored", post("/log", pre_log(t1, "P0001"))[0] == 200)
@@ -103,9 +116,10 @@ def main():
     check("resume: reopening the session-1 link returns the allocated session",
           get("/session/" + t1)[1].get("token") == idx["P0001"][arm]["d0"])
     other = [a for a in "AEN" if a != arm][0]
-    d0log = {"schema": "encoding-study/log-2", "token": idx["P0001"][other]["d0"], "records": []}
+    d0log = session_log(idx["P0001"][other]["d0"], "P0001", other, "d0")
     check("a log for an arm not allocated is refused", post("/log", d0log)[0] == 403)
-    d0log["token"] = idx["P0001"][arm]["d0"]
+    d0log = session_log(idx["P0001"][arm]["d0"], "P0001", arm, "d0")
+    check("an empty day-0 log is refused", post("/log", dict(d0log, records=[]))[0] == 400)
     check("day-0 log for the allocated arm stored", post("/log", d0log)[0] == 200)
     check("session 1 cannot be reopened once completed", get("/session/" + t1)[0] == 409)
     # another participant cannot be touched without their token
@@ -119,7 +133,7 @@ def main():
     check("day-7 link served on day 7", get("/session/" + d7)[0] == 200)
     check("day-7 link for the wrong arm refused", get("/session/" + idx["P0001"][other]["d7"])[0] == 403)
     clock["now"] = t0 + datetime.timedelta(days=7, hours=7)
-    late = {"schema": "encoding-study/log-2", "token": d7, "records": []}
+    late = session_log(d7, "P0001", arm, "d7")
     check("day-7 log refused more than 6 hours after opening", post("/log", late)[0] == 403)
     check("day-7 link can be reopened before its log is stored (recorded)", get("/session/" + d7)[0] == 200)
     check("day-7 log stored", post("/log", late)[0] == 200)

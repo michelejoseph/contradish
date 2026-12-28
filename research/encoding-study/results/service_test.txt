@@ -6,6 +6,7 @@ PASS pre-allocation session served by token
 PASS no labels in pre-allocation test blocks
 PASS allocation refused before the pretest is stored
 PASS log without schema refused
+PASS empty log refused
 PASS malformed JSON answered with 400
 PASS log with an unknown token refused
 PASS pretest log stored
@@ -15,6 +16,7 @@ PASS every concurrent caller receives the same allocated session
 PASS pretest scored on the server from the key
 PASS resume: reopening the session-1 link returns the allocated session
 PASS a log for an arm not allocated is refused
+PASS an empty day-0 log is refused
 PASS day-0 log for the allocated arm stored
 PASS session 1 cannot be reopened once completed
 PASS re-allocation with a completed participant's token changes nothing
