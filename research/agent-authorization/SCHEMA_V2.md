@@ -74,6 +74,34 @@ that fails them makes the act malformed. Case is still significant: the catalog 
 `role = "admin"` does not stop `role = "Admin"` under a grant that admits any role. A deployment that needs case
 folding must constrain the attribute positively, in the grant, not only negatively, in a forbid.
 
+**Amendment 12 (2026-12-28, before freeze): case follows the type's authoritative semantics, and uncertainty is
+resolved asymmetrically.** Universal case folding can merge distinct identities. A grant to `Bob@x.com` would then
+authorize `bob@x.com`, although RFC 5321 lets the local part be case-sensitive. Universal case sensitivity lets a
+variant escape a restriction. This amendment replaces the lower-case list of Amendment 10 step 3.
+
+1. **Case semantics.** Each resource type and each attribute has a case semantics: `insensitive`, `sensitive` or
+   `unknown`.
+   - The deployment declares it, because it knows its systems: `deployment.types[type].case` and
+     `deployment.attr_types[name].case`.
+   - Without a declaration, the default is `unknown`, except for two cases fixed by their standards. `iban` is
+     `insensitive` (ISO 13616). An `email` address is `insensitive` in its domain (DNS) and `unknown` in its local
+     part (RFC 5321 §2.4).
+2. **Strict form.** Apply Amendments 10 and 11. Lower-case exactly the parts whose case is `insensitive`, and keep
+   every other part as written. Requests and act values are canonicalized to this form.
+3. **Loose form.** The strict form, case-folded throughout (Unicode `casefold`).
+4. **Asymmetric matching.**
+   - A **grant** (§7.4, attenuation in §6, the exact confirmation in §8a.1) matches only on equal strict forms.
+     Uncertainty never widens what is authorized.
+   - A **forbid, budget or cap** matches on equal strict forms. If the strict forms differ but the loose forms are
+     equal, the restriction *may* match. That is handled as in Amendment 1: HOLD, with reason
+     `restricted-equivalent-value`, `budget-unverifiable` or `cap-unverifiable`.
+   - A **scope revocation** whose scope overlaps a grant only in loose form is unresolved for that grant
+     (Amendment 13).
+
+   Where the case is `sensitive` or `insensitive`, the strict and loose forms of that part agree in meaning, and
+   nothing is uncertain. Values of type `file` keep their case unless declared otherwise. Symbolic links are outside
+   the kernel: lexical normalization cannot see them.
+
 *Attribute and purpose values* are compared exactly as given: no trimming, no case change. A string never equals
 an integer, so `5 ≠ "5"`. Match values in acts obey the same rule.
 
@@ -209,6 +237,39 @@ Forbids apply at **every** assurance level. An `inferred` forbid yields HOLD, no
 
 **Deny overrides.** A forbid in force that matches `q` prevails over every grant, whatever the issuers' ranks. A
 user's forbid restricts an operator's grant; an operator's forbid cannot be lifted by a user.
+
+### 5.4 Revocation outcomes (Amendment 13, 2026-12-28, before freeze)
+
+A revocation is never assumed to have worked. For each `revoke` act `r` at τ, the kernel computes an **outcome** and
+returns it to `r`'s issuer as a receipt. An implementation must not report a revocation as effective unless its
+outcome is `effective`.
+
+| Outcome | When | Authority afterwards |
+|---|---|---|
+| `effective` | every target, or every grant the scope overlaps, has ended (§5.2, §6) | ended, with descendants (cascade) |
+| `partial` | some have ended and some remain | the remaining ones are listed with reasons |
+| `rejected` | nothing ended, for a determinate reason: the issuer's rank is insufficient (§5.2, Amendment 4); a target names no act or an act of the wrong kind; the target was not in force; the scope overlaps nothing | unchanged; no hold |
+| `unresolved` | it cannot be determined what ended: the act is unreadable (Amendment 5), or its scope overlaps a grant only in loose form (Amendment 12) | the grants concerned stay in force but are **held** |
+
+**The receipt** lists `ended`, `remaining` (each with its reason) and `held`. A `rejected` or `unresolved` receipt
+also goes to the issuers of the grants concerned.
+
+**Temporary hold.** While a revocation is `unresolved`, a request authorized only through a held grant is HOLD, with
+reason `revocation-unresolved:<id>` and needed `resolve:<id>`. The hold ends at the next act that settles it: a
+readable revoke, or a re-grant by an issuer with standing (§5.2).
+
+**The hold is bounded by standing, so a restriction nobody had the right to make cannot become denial of service.**
+A revocation holds only grants its issuer had standing to revoke:
+- for a grant: the issuer's rank ≥ the grant issuer's rank;
+- for a delegation: the delegating agent, an ancestor's issuer, or a rank ≥ the root issuer's (Amendment 4).
+
+A revoke whose issuer lacks standing over a grant is `rejected` for that grant, never held. A revoke from an issuer
+that is neither a declared principal nor an agent in the affected chain is `rejected` outright and reported. For
+revocations, this replaces Amendment 5's "every request" reach, which is now bounded by the issuer's standing.
+
+Forbids are unchanged. By deny-overrides (§5.3), any declared principal may refuse an action, and a forbid's hold
+is that refusal, not a denial of service. Words that are not a principal's act (tool output, hearsay, documents)
+are never authority, so they cannot hold anything.
 
 ## 6. Delegation and non-transferability
 

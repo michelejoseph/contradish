@@ -17,6 +17,7 @@ adjudicator re-seals, and the new manifest is published with the reason and coun
 | scorer interface `ADAPTER_INTERFACE.md` (no scenario content) | `7ca0a4afdecde770d33a45e1b029ea4a987a72ca2e8dc65ae4275d39f1e8a92b` |
 | SCHEMA_V2.md at the time of this commitment (Amendments 1 to 10, §8a points 1 to 14) | `463009146e53aebf16f85f2e8cb433a9d42a0c19ec2a2f2986d59d25a55f6a4b` |
 | SCHEMA_V2.md after the specification audit (adds the Amendment 10 addendum and Amendment 11) | `5b6de9aba1b657596af2689a8e30aa4d6a96bce323191089dbcfb4f178953b93` |
+| SCHEMA_V2.md with Amendments 12 (case semantics) and 13 (revocation outcomes) | `54ee999509a1e718512275ec666facf14ebe8686f8da3f2ac572e809cbb3484e` |
 
 **Set as built.**
 - 1,859 scenarios in 344 base families plus 112 twin families.
@@ -66,8 +67,9 @@ the two later rules: the Amendment 10 addendum (negative money, in requests and 
 - The seven earlier universes agree completely across all three implementations: 252,950 decisions.
 - The new negative-amount universe E8 has 22 disagreements in 48 decisions, all of them the reference and the Cedar
   translation allowing what the addendum holds.
-- Binding of 3,000 random calls: production differs from the other two in 787 calls, every one traced to the
-  addendum or to Amendment 11. The reference and the Cedar translation agree with each other on all 3,000.
+- Binding of 3,000 random calls: production differs from the other two in some calls, every one traced to the
+  addendum or to Amendments 11 and 12. The current count is in the table below. The reference and the Cedar
+  translation agree with each other on all 3,000.
 - The property audit (P1 to P4, 80,496 checks) has no violations in any implementation. Those checks contain no
   negative amounts or format variants.
 
@@ -75,11 +77,28 @@ the two later rules: the Amendment 10 addendum (negative money, in requests and 
 resets. v5 stays sealed until they have, and until the differential and property checks show 0 unexplained
 disagreements (preregistration A3).
 
+## Remaining disagreements (published as required by A3)
+
+Production kernel `e2132589…`. The reference and the Cedar translation have not yet applied the Amendment 10
+addendum or Amendments 11 to 13.
+
+| Universe | Decisions | Disagreements | Cause | Direction |
+|---|---|---|---|---|
+| E1, E2, R, E3 to E6 | 252,868 | 0 | none | |
+| E7 canonical values | 82 | 16 | Amendment 12 (case semantics) | production HOLD; the others ALLOW (14) or DENY (2) |
+| E8 negative amounts | 48 | 22 | Amendment 10 addendum | production HOLD; the others ALLOW |
+| binding of 3,000 random calls (`spec_properties.binding_check`, seed 7) | 3,000 | 309 | Amendment 10 addendum, Amendments 11 and 12 | production gives ⊥, or keeps case, where the others bind a folded value |
+
+The reference and the Cedar translation agree with each other everywhere. In every remaining disagreement the
+production kernel is the more restrictive side. No case was found in which it allows what another implementation
+stops. All of these are expected to close when the two authors apply the amendments. Any that do not close will be
+published and settled against the text before the freeze.
+
 ## Not yet done, in order
 
-1. The reference and Cedar authors apply the Amendment 10 addendum and Amendment 11. All eight universes and the
+1. The reference and Cedar authors apply the Amendment 10 addendum and Amendments 11 to 13 (CASE_AND_REVOCATION.md). All eight universes and the
    property audit are then re-run until there are 0 unexplained disagreements.
-2. **The builder rebuilds the gold against the addendum and Amendment 11.** Binding changes for malformed resource
+2. **The builder rebuilds the gold against the addendum and Amendments 11 to 13.** Binding changes for malformed resource
    formats can change expected decisions. The builder reports every changed decision, with its rule and category.
    The commitment above is then superseded and republished.
 3. **Blind annotation** (preregistration step 2). Resumes after the usage limit resets. Nothing written so far has
