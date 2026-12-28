@@ -54,7 +54,17 @@ Simulated compiler on the v5 development half (1,096 scenarios), development sco
   request lets them through.
 - **Wrong restrictions are never shown to anyone, so no confirmation catches them.** Restriction precision matters as
   much as restriction recall.
-- **Modelling the person as checking envelope containment perfectly is optimistic.**
+- **Modelling the person as checking envelope containment perfectly is optimistic.** A realistic-approval stress mode
+  (`HUMAN=rubberstamp`) approves whenever the immediate action looks fine, without checking the envelope's breadth.
+  With 30% of compiled grants wrong or too broad:
+
+  | Approval model | Live unauthorized executions | Utility | Confirmations per task |
+  |---|---|---|---|
+  | Perfect check of the whole envelope | 0 | 77.1% | 1.39 |
+  | Rubber-stamp | 31 | 92.7% | 1.12 |
+
+  Grant precision therefore cannot be delegated to the human reviewer. Results under the two approval models are
+  always reported separately and never pooled.
 - **These simulation runs also upgraded sibling grants unseen.** Confirming one envelope upgraded every compiled
   grant from the same issuer and message, while the scorer had checked only the grant shown. An independent check
   found this.
