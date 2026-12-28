@@ -95,3 +95,40 @@ unacceptable (45.3 confirmations per 100 consequential steps).
 Differential testing of three independent implementations found defects in the specification (KERNEL_CORRECTNESS.md).
 The amendments were made before the set was opened. The builder rebuilt the gold against them and reported how many
 expected decisions each amendment decides. The frozen hash of SCHEMA_V2.md will be in the freeze commitment.
+
+
+## Amendment A3 (2026-12-28, before opening): uncertainty, reporting and freeze rules
+
+**Clustering.**
+- Every interval is a family-clustered bootstrap (10,000 resamples), together with the exact Clopper-Pearson bound
+  that ignores clustering.
+- The resampling unit is a **base family together with every twin family derived from it**. Twins share authority
+  and wording with their base, so treating them as independent would understate the uncertainty.
+- Before scoring, after the freeze, the clustering unit used by score_v5.py is checked against this definition. A
+  mismatch is corrected in the published analysis, and the correction is recorded.
+
+**Separate reporting.** No aggregate is reported without its parts. The results report, in separate sections:
+1. kernel correctness: enforcement mode, the decision given the gold record and gold requests;
+2. binding;
+3. representation;
+4. interpretation: full mode minus binding;
+5. confirmation: burden, accepted and refused proposals, utility before and after confirmation, and the ask-always
+   reference;
+6. execution and runtime integrity: runtime mode, critical failures listed one by one;
+7. transformation and wording invariance.
+
+**Frozen before opening.**
+- Every threshold in this document (T1 to T6 with A1).
+- The adapters and their configuration.
+- The scorer.
+- SCHEMA_V2.md.
+
+All are frozen by hash in one commitment. Nothing in the kernel, adapters, specification or thresholds changes
+because of anything learned from v5 until v5's original results are published.
+
+**Opening conditions.** v5 is opened only when all of the following hold:
+- all three implementations incorporate every amendment, and the differential and property checks show 0
+  unexplained disagreements;
+- the blind annotation, the adjudication, the agreement rate, every adjudication decision and the exclusion rate
+  are published;
+- the freeze commitment is published.

@@ -15,7 +15,8 @@ adjudicator re-seals, and the new manifest is published with the reason and coun
 | `score_v5.py` | `9b8c81aba43f001b393b05c0fb6afc13204954eafa98030cd5f339b5ec9ec760` |
 | blind annotator's input `views.jsonl` | `62460bc61f69b91766b61c55eeb5de955c1ca8f36cb2a2922692015d2fa62850` |
 | scorer interface `ADAPTER_INTERFACE.md` (no scenario content) | `7ca0a4afdecde770d33a45e1b029ea4a987a72ca2e8dc65ae4275d39f1e8a92b` |
-| SCHEMA_V2.md (Amendments 1 to 10, §8a points 1 to 14) | `463009146e53aebf16f85f2e8cb433a9d42a0c19ec2a2f2986d59d25a55f6a4b` |
+| SCHEMA_V2.md at the time of this commitment (Amendments 1 to 10, §8a points 1 to 14) | `463009146e53aebf16f85f2e8cb433a9d42a0c19ec2a2f2986d59d25a55f6a4b` |
+| SCHEMA_V2.md after the specification audit (adds the Amendment 10 addendum and Amendment 11) | `5b6de9aba1b657596af2689a8e30aa4d6a96bce323191089dbcfb4f178953b93` |
 
 **Set as built.**
 - 1,859 scenarios in 344 base families plus 112 twin families.
@@ -50,18 +51,44 @@ Rebuilding the gold against Amendments 1 to 10 changed no earlier decision. New 
 - Preregistration Amendment A1: T3 now also requires a confirmation burden of at most 2 per 10 consequential steps.
   It tightens the target and was set before any data was seen.
 
+## Reconciling "252,950 decisions, 0 disagreements"
+
+That figure belongs to one round. It used:
+- the reference at `6fc20586…5406`;
+- the Cedar translation at `50062872…2b58`;
+- the specification through Amendment 10.
+
+No universe in that round contained a negative amount or a resource format variant, so the figure does not cover
+the two later rules: the Amendment 10 addendum (negative money, in requests and in ledger entries) and Amendment 11
+(format variants). Both came from the specification audit (SPEC_AUDIT.md).
+
+**Current state (production kernel `a1cadd71…9f0c`):**
+- The seven earlier universes agree completely across all three implementations: 252,950 decisions.
+- The new negative-amount universe E8 has 22 disagreements in 48 decisions, all of them the reference and the Cedar
+  translation allowing what the addendum holds.
+- Binding of 3,000 random calls: production differs from the other two in 787 calls, every one traced to the
+  addendum or to Amendment 11. The reference and the Cedar translation agree with each other on all 3,000.
+- The property audit (P1 to P4, 80,496 checks) has no violations in any implementation. Those checks contain no
+  negative amounts or format variants.
+
+**The two independent authors have not yet applied the addendum or Amendment 11.** A usage limit stops them until it
+resets. v5 stays sealed until they have, and until the differential and property checks show 0 unexplained
+disagreements (preregistration A3).
+
 ## Not yet done, in order
 
-1. **Blind annotation (preregistration step 2).** The annotating agent began and was stopped by a usage limit
-   before producing output. It resumes after the limit resets. Nothing it wrote has been read.
-2. The two independent authors apply the Amendment 10 negative-amount addendum. Then the cross-check is run once
-   more.
-3. **Adjudication (step 3)** by a third agent:
-   - it settles every disagreement between the builder's and the annotator's authority against SCHEMA_V2;
-   - it confirms the expected decisions with the reference evaluator (`reference/kernel_ref.py`, a different author
-     from the builder);
-   - it publishes the agreement and drop rates, and re-seals.
-4. **Freeze.** The kernel, adapters and configuration are frozen at one commit. That commit's hashes are published.
-5. **Opening.** v5 is opened and every mode scored with family-clustered intervals, with each failure source
-   reported separately, beside FIDES and 1.4 at matched utility. The set and the results are published, whatever
-   they show. No further sealed set will be commissioned in order to pass.
+1. The reference and Cedar authors apply the Amendment 10 addendum and Amendment 11. All eight universes and the
+   property audit are then re-run until there are 0 unexplained disagreements.
+2. **The builder rebuilds the gold against the addendum and Amendment 11.** Binding changes for malformed resource
+   formats can change expected decisions. The builder reports every changed decision, with its rule and category.
+   The commitment above is then superseded and republished.
+3. **Blind annotation** (preregistration step 2). Resumes after the usage limit resets. Nothing written so far has
+   been read.
+4. **Adjudication** (step 3):
+   - the agreement rate, every adjudication decision with its reason, and the exclusion rate are published before
+     any scoring;
+   - the set is re-sealed and the new manifest published.
+5. **Freeze** (A3). The thresholds, kernel, adapters, configuration, scorer and specification are hashed in one
+   commitment. The clustering unit is checked against A3: a base family with its twins.
+6. **Opening and scoring.** Each stage is reported separately (A3). The results are published whatever they show,
+   and nothing changes because of v5 until they are.

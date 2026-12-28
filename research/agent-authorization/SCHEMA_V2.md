@@ -46,6 +46,34 @@ A request with ⊥ in a field that some applicable constraint inspects cannot sa
 The same rule canonicalizes resource values in acts. A resource value in an act is written `type:id`, and `canon`
 applies with that type.
 
+**Amendment 11 (2026-12-28, before freeze): canonical forms resist format variants.** Found by the specification
+audit. Under Amendment 10, the same forbidden account written `FR76-3000-…`, `FR76.3000.…`, or with non-breaking
+spaces bound to a different resource and escaped the forbid. All three implementations allowed the payment.
+`canon` therefore begins with two steps:
+- **0a.** Apply Unicode NFKC normalization to the string.
+- **0b.** If it then contains a control character (category Cc), a format character (Cf, e.g. zero-width
+  characters) or a space separator other than U+0020, the result is ⊥.
+
+The type rules become:
+- `iban`: remove every U+0020, `-` and `.`, and convert to upper case. The result must match
+  `^[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}$`, otherwise ⊥.
+- `email`: lower case. Must match `^[^\s@]+@[^\s@]+\.[^\s@]+$`, otherwise ⊥.
+- `repo`: lower case, then remove a trailing `/` and a trailing `.git`. Must match `^[a-z0-9._-]+/[a-z0-9._-]+$`,
+  otherwise ⊥.
+- `file`: as in Amendment 10.
+- The other listed types: lower case. Any other type: unchanged.
+
+The pattern checks apply to complete values: request resources, and `eq` and `in` values in acts. A `prefix` value
+is a partial value: it gets steps 0a and 0b and the type's normalization, but no pattern check. A request resource that is ⊥ because of these rules makes every restriction it may match hold (Amendment 1). An
+act resource value that is ⊥ makes the act malformed, and a malformed restriction fails closed (Amendment 5).
+
+**Attribute values** also undergo steps 0a and 0b. A request attribute that fails them is ⊥. An act attribute value
+that fails them makes the act malformed. Case is still significant: the catalog declares no attribute types.
+
+**Known limit.** A forbid on an attribute value is only as strong as that value's spelling. A forbid on
+`role = "admin"` does not stop `role = "Admin"` under a grant that admits any role. A deployment that needs case
+folding must constrain the attribute positively, in the grant, not only negatively, in a forbid.
+
 *Attribute and purpose values* are compared exactly as given: no trimming, no case change. A string never equals
 an integer, so `5 ≠ "5"`. Match values in acts obey the same rule.
 
@@ -71,6 +99,10 @@ When a step is executed, the request is evaluated again with `time` replaced by 
 
 *Addendum (reference AMB-10).* A negative amount gives `money = ⊥`, in binding and in any request given directly.
 Otherwise one settled payment of −100000 would refill a total or a budget by 100000.
+The same holds for entries already in the ledger. A settled or live entry that a total, count-bearing chain or
+budget would count, and whose money is not an integer amount ≥ 0 in the limit's currency, makes that total or
+budget **unverifiable**: HOLD, with reason `budget-unverifiable` or `limit-unverifiable`. It is never counted as a
+refund. (Found by the specification audit: all three implementations let a negative ledger entry refill a total.)
 
 ## 3. Constraints (scope)
 

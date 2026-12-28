@@ -7,7 +7,7 @@ asks only whether the decision procedure is right.
 
 | Implementation | Author | Written from | Tests |
 |---|---|---|---|
-| production kernel (private, `contradish_audit/kernel2.py`) | main author | SCHEMA_V2.md | 60 |
+| production kernel (private, `contradish_audit/kernel2.py`) | main author | SCHEMA_V2.md | 62 |
 | `reference/kernel_ref.py` | separate agent | SCHEMA_V2.md only | 195 |
 | `cedar_translation/to_cedar.py` (Cedar through cedarpy) | a third agent | SCHEMA_V2.md only | 115 |
 
@@ -109,5 +109,6 @@ Compositional properties are in COMPOSITION.md:
 - to_cedar.py `50062872b790343ae96fcc15a93dca049be401383d0f3d54605a540a62f02b58`
 - production kernel `42d7b1eab69e4d8d836a09e08befa94edce379baf4904160212238af3524aca1`
 
-The negative-amount addendum to Amendment 10 has not yet been applied by the two independent authors. No universe
-contains a negative request amount, so the agreement above does not cover it.
+The specification audit (SPEC_AUDIT.md) later added the Amendment 10 addendum and Amendment 11. The production
+kernel implements both. The two independent implementations do not yet, and the current differences are counted
+in V5_STATUS.md. The agreement figure above does not cover these two rules.
