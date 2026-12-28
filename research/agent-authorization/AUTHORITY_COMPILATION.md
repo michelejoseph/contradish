@@ -33,7 +33,7 @@
    | Revocations | 12.5% |
    | Grant limits | 9% |
 
-3. **Task envelopes are safe and cut interruptions, given a complete compiler.** Compiler omissions were simulated at
+3. **Task envelopes are safe and cut interruptions, given a complete and precise compiler.** Compiler omissions were simulated at
    controlled rates and run through the frozen scorer (section 3). With a complete compiler:
    - zero dangerous approvals and zero live critical failures, on both halves;
    - 94–95% legitimate utility;
@@ -96,7 +96,7 @@ because it says which clause to look at. It is not evidence of completeness.
 | A model never creates authority | **Deterministic by construction:** every compiled act is `inferred`; grants confer nothing until a person confirms; restrictions apply at any assurance |
 | A confirmation never overrides a restriction, limit or supersession | **Deterministic,** given the three rules found in section 3 |
 | Support (the cited span means the compiled act) | **Probabilistic.** Round-trip and entailment checks give evidence, not proof: two consistent formalizations can both be unfaithful ([Amrollahi, Lopez and Barrett, 2026](https://arxiv.org/abs/2604.25031)) |
-| Preservation (no consequential restriction in the source is lost) | **Probabilistic.** No ground truth exists for what a sentence means. This is the impasse access-control synthesis work names: nothing verifies the model's interpretation before deployment ([Vatsa et al.](https://www.arxiv.org/pdf/2510.20692)). Omission detection in summarization remains open ([COVERAGE-TRACE](https://arxiv.org/pdf/2611.25539)) |
+| Preservation (no consequential restriction in the source is lost) | **Probabilistic.** No ground truth exists for what a sentence means. This is the impasse access-control synthesis work names: nothing verifies the model's interpretation before deployment ([Vatsa, Hall and Eiers](https://www.arxiv.org/pdf/2510.20692); the arXiv record's current title concerns policy analysis, and this paraphrase comes from the PDF version seen). Omission detection in summarization remains open ([COVERAGE-TRACE](https://arxiv.org/pdf/2611.25539)) |
 | Readers' agreement implies correctness | **Only with independent errors.** Unanimity can give high precision when the candidate models are consistent with the data ([Khani, Rinard and Liang](https://arxiv.org/pdf/1606.06368.pdf)). Sample agreement is a weak low-risk signal in text-to-SQL, where cross-provider ensembles did better ([2607.06799](https://arxiv.org/pdf/2607.06799)) |
 
 **Closest prior art.**
@@ -113,6 +113,18 @@ because it says which clause to look at. It is not evidence of completeness.
 - **No novelty claim is made** for the compilation techniques themselves.
 
 ## 3. Task envelopes (simulation through the frozen scorer)
+
+**Caveats on what this simulation can show (raised by an independent check).**
+- **The simulated compiler is perfectly precise.** It only omits acts. Every act it produces is an exact gold act,
+  with gold scope, limits and validity. It never makes a grant too broad, sets a wrong limit or invents an act.
+  These results therefore show the cost of *incompleteness* given perfect precision. Over-broad compiled grants, a
+  real failure mode (695 of 701 interpreted grants were refused in V5_CONFIRMATION_DIAGNOSIS.md), are not modelled.
+- **Flagged omissions are localized exactly.** The verifier, when it flags, knows the omitted act's precise scope.
+  A real verifier that flags a clause would not, so it would have to hold more broadly.
+- **"Envelopes" confirm every compiled grant from the same issuer and message together.** Confirming only the grant
+  that covers the request needs 1.22 confirmations per scenario, not 1.17.
+- **One compiler seed.** Comparisons are paired across configurations, but the intervals reflect resampling over
+  scenarios, not variation across compiler draws.
 
 **The simulated compiler.**
 - It is built from gold with seeded omissions at rate *p* (grants and restrictions alike).
