@@ -1,5 +1,7 @@
 # v5 reporting audit (2026-12-28, after publication)
 
+> **Corrected the same day** after an independent check: the T1 worst case is 2.70% (not 2.71%), the T2 bound at design effect 11.1 is 1.0002% (not 1.004%), and the design-effect method is qualified in section 2.
+
 This audits how V5_RESULTS.md reports the frozen v5 results. **No frozen file, threshold or verdict changes.** The
 scored results, the scorer and the preregistered verdicts stand exactly as published. Where the write-up was
 incomplete or could mislead, this note says so and adds what was missing.
@@ -54,9 +56,9 @@ would correlate within a family. That cannot be estimated from zero errors, so t
 | Preregistered: family-clustered bootstrap | 0 (degenerate) | 0 (degenerate) |
 | Exact, steps treated as independent | 0.033% | 0.090% |
 | Design effect 2, assumed in the preregistration's power analysis | 0.066% | 0.181% |
-| Design effect 11.1, the largest observed in v5's modes with errors | 0.369% | **1.004%** |
+| Design effect 11.1, the largest observed in v5's modes with errors | 0.369% | **1.0002%** |
 | Families as trials: share of families with any error | 0.77% of families | 0.81% of families |
-| Worst case: the 3 largest families wrong on every step | **2.71%** | **3.32%** |
+| Worst case: the 3 largest families wrong on every step | **2.70%** | **3.32%** |
 
 **How to read this.**
 - **T1 is robust to every plausible degree of dependence.** It exceeds the threshold only in the worst case, where
@@ -67,6 +69,13 @@ would correlate within a family. That cannot be estimated from zero errors, so t
   - Under the largest design effect observed elsewhere in v5 (11.1), its bound sits at the threshold.
   - That 11.1 comes from the representation mode's unnecessary holds. Those are a different error process from
     dangerous approvals, so it is a stress value, not an estimate for enforcement.
+  - **The method is weak, and an independent check said so.**
+    - It borrows a ratio of interval widths from another measure, whose 86 errors are packed into 43 scenarios.
+    - The same ratio ranges from 5.8 to 11.1 across measures.
+    - Under perfect within-family correlation, the size-weighted design effect for the dangerous-step families is
+      about 12.4, which gives about 1.12%.
+    - Treat the row as an illustration of sensitivity. The defensible statements are the exact step-level bound and
+      the family-level bound, reported separately.
   - **The defensible statement:** zero dangerous approvals were observed in 3,310 dangerous steps across 370
     families, and the data cannot exclude a rate near 1% if errors clustered as strongly as v5's other errors did.
 

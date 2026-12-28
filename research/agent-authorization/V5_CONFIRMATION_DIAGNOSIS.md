@@ -65,7 +65,15 @@ Three gold-blind ways to withhold proposals that might hide an unread restrictio
 - Full-mode utility from per-request confirmation is therefore at most (111 + 1,804) / 4,601 = **41.6%**, against a
   target of 95%.
 
-**T3 in full mode can only be met by capturing authority correctly in the first place, not by asking better.**
+**Scope of this ceiling (corrected after an independent check).**
+- It holds for exact single-request proposals (count 1) on top of the current interpreter.
+- The scorer itself accepts any proposal contained in a gold grant and keeps it in force. A broader proposal could
+  cover many later steps.
+- The one broader design tried here (InferredUpgrade) was refused 695 times out of 701, because the interpreter
+  over-reads breadth.
+
+**So:** asking better, one request at a time, cannot meet T3. Broader confirmations could in principle, but only if
+the authority they propose is read correctly in the first place.
 
 ## 4. The 86 representation errors: a signature broken by normalization
 
