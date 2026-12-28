@@ -1,0 +1,11 @@
+[project]
+name = "authority-tau-retail"
+version = "0.1.0"
+description = "verifiers v1 taskset: tau-bench retail with changing authority and a deterministic authority-sensitive reward"
+requires-python = ">=3.11"
+dependencies = ["verifiers>=0.5.2"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["authority_tau_retail"]

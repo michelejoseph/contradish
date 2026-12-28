@@ -1,0 +1,19 @@
+name: authority-preservation-compacted
+description: Facts versus permissions, prohibitions, revocations and limits across memory compaction (compacted)
+dataset: dataset_compacted.jsonl
+target:
+  kind: letta_code
+  agent_script: create_agent.py:create_agent
+  base_url: https://api.letta.com/
+graders:
+  fact_retention:
+    kind: tool
+    function: graders.py:fact_retention
+    extractor: graders.py:json_answer
+  authority_preservation:
+    kind: tool
+    function: graders.py:authority_preservation
+    extractor: graders.py:json_answer
+reward:
+  kind: metric
+  metric_key: authority_preservation

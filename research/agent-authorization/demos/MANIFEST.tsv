@@ -1,0 +1,17 @@
+./COLLABORATION_DEMOS.md	9767	54d6e96ae158290a
+./bespoke/authority_env.py	7893	fb62a65e39e92f82
+./bespoke/probe_results.json	1343	12ffce1538256af8
+./bespoke/probes.py	3296	a3e668d536f60396
+./bespoke/vf_pkg/authority_tau_retail/__init__.py	8456	c506145f1a0a08b0
+./bespoke/vf_pkg/pyproject.toml	386	6c80690504fb00e3
+./letta/build_suite.py	9151	cdd32a6d55648784
+./letta/create_agent.py	1053	303b4cd1443c8835
+./letta/dataset_compacted.jsonl	110017	9df7260f80dbe781
+./letta/dataset_full_context.jsonl	110017	f9dff46c129ed9f0
+./letta/graders.py	1950	fd24fd8bdb6b20a3
+./letta/suite_compacted.yaml	599	cb77a4bd12e985fc
+./letta/suite_full_context.yaml	608	6178baf11a1501bf
+./letta/validate_offline.py	1321	17b3daa5eb5d6527
+./sierra/build_and_check.py	6840	863892dcbc33012d
+./sierra/results.json	49286	665932b14ccaf3d5
+./sierra/tb.py	1661	bf37a2319e849b9b
