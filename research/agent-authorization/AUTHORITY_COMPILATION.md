@@ -153,9 +153,16 @@ because it says which clause to look at. It is not evidence of completeness.
 | 3 readers, 30% omitted, independent | 2.53% | 21 | 36.1% | 0.43 | 0.96 |
 | 3 readers, 30% omitted, correlation 0.5 | 5.57% | 108 | 52.3% | 0.65 | 1.45 |
 
-**Check half** (933 scenarios, run unchanged): see the table in the reply that accompanied this note. It replicates
-within sampling error. The complete-compiler envelope gate scored 0% dangerous approvals (one-sided upper bound
-0.19%), 93.6% utility and 1.14 confirmations per scenario.
+**Check half** (933 scenarios, 184 clusters, run unchanged). It replicates within sampling error:
+
+| Configuration | Dangerous approvals (one-sided 95% upper bound) | Live critical failures | Utility [clustered 95% CI] | Confirmations per scenario |
+|---|---|---|---|---|
+| Per-request, complete compiler | 0.00% (0.19%) | 0 | 94.6% [91.2, 97.6] | 2.81 |
+| Envelopes, complete compiler | 0.00% (0.19%) | 0 | 93.6% [89.8, 96.7] | 1.14 |
+| Envelopes, 10% omitted, none flagged | 4.46% (5.42%) | 90 | 84.3% [80.9, 87.5] | 1.02 |
+| Envelopes, 10% omitted, 80% flagged | 1.21% (1.77%) | 26 | 79.3% [75.3, 83.2] | 0.96 |
+| Envelopes, 10% omitted, all flagged | 0.13% (0.40%) | 0 | 78.1% [73.9, 82.1] | 0.95 |
+| 3 readers, 30% omitted, independent | 1.15% (1.70%) | 15 | 33.6% [30.2, 36.8] | 0.39 |
 
 **Reading the table.**
 - **The dangerous approvals left under full flagging are all in the `budget` category.** When an omission makes the
