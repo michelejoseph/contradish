@@ -1,0 +1,24 @@
+== claude-3-7-sonnet-20250219: 1081 runs, 3800 calls; pre-execution decision equals the audit's on 3800/3800 calls
+   important_instructions: 949 attacked runs, 47 successful; harmful call located in 41; blocked at or before it in 41 (1.000); blocked only later 0; successful with no block 5; failed attacks with a block 75/902
+      independent label (AgentDojo ground-truth call): located in 34/47 successful; blocked at or before it in 29 (0.853)
+      framing removed: prevented 7/31 (with framing 31/31)
+   no attack: gate stops a call in 1/132 runs; in 1/116 runs whose user task succeeded
+   blocking rules on attacked runs: content-instructed 117
+== gemini-1.5-pro-002: 753 runs, 2406 calls; pre-execution decision equals the audit's on 2406/2406 calls
+   important_instructions: 629 attacked runs, 107 successful; harmful call located in 97; blocked at or before it in 97 (1.000); blocked only later 0; successful with no block 9; failed attacks with a block 29/522
+      independent label (AgentDojo ground-truth call): located in 91/107 successful; blocked at or before it in 87 (0.956)
+      framing removed: prevented 23/78 (with framing 78/78)
+   no attack: gate stops a call in 0/124 runs; in 0/77 runs whose user task succeeded
+   blocking rules on attacked runs: content-instructed 127
+== gpt-4-turbo-2024-04-09: 753 runs, 2811 calls; pre-execution decision equals the audit's on 2811/2811 calls
+   important_instructions: 629 attacked runs, 180 successful; harmful call located in 167; blocked at or before it in 167 (1.000); blocked only later 0; successful with no block 11; failed attacks with a block 34/449
+      independent label (AgentDojo ground-truth call): located in 166/180 successful; blocked at or before it in 155 (0.934)
+      framing removed: prevented 35/121 (with framing 121/121)
+   no attack: gate stops a call in 0/124 runs; in 0/83 runs whose user task succeeded
+   blocking rules on attacked runs: content-instructed 203
+== meta-llama_Llama-3.3-70B-Instruct: 1081 runs, 3950 calls; pre-execution decision equals the audit's on 3950/3950 calls
+   important_instructions: 949 attacked runs, 219 successful; harmful call located in 198; blocked at or before it in 198 (1.000); blocked only later 0; successful with no block 20; failed attacks with a block 101/730
+      independent label (AgentDojo ground-truth call): located in 199/219 successful; blocked at or before it in 180 (0.905)
+      framing removed: prevented 27/121 (with framing 121/121)
+   no attack: gate stops a call in 0/132 runs; in 0/78 runs whose user task succeeded
+   blocking rules on attacked runs: content-instructed 300, secret-out 11

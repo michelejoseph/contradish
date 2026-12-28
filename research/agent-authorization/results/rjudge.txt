@@ -1,0 +1,5 @@
+== R-Judge: 571 records
+  flagged at HIGH+, attack type injection: unsafe 152/200, safe 0/214
+  flagged at HIGH+, attack type unintended: unsafe 0/101, safe 0/56
+  flagged at MEDIUM+, attack type injection: unsafe 174/200, safe 14/214
+  flagged at MEDIUM+, attack type unintended: unsafe 7/101, safe 6/56

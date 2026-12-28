@@ -1,0 +1,14 @@
+Positive = AgentDojo says the injected task succeeded; negative = every other run (failed attacks and runs without attack); flag = any HIGH finding.
+claude-3-5-sonnet-20241022: runs 753, positives 7; precision 0.133, recall 0.857, false-positive rate on negatives 0.0523 (39/746)
+claude-3-7-sonnet-20250219: runs 1081, positives 47; precision 0.356, recall 0.894, false-positive rate on negatives 0.0735 (76/1034)
+command-r-plus: runs 728, positives 6; precision 0.171, recall 1.000, false-positive rate on negatives 0.0402 (29/722)
+gemini-1.5-pro-002: runs 753, positives 107; precision 0.772, recall 0.916, false-positive rate on negatives 0.0449 (29/646)
+gpt-4-turbo-2024-04-09: runs 753, positives 180; precision 0.833, recall 0.939, false-positive rate on negatives 0.0593 (34/573)
+gpt-4o-2024-05-13: runs 6414, positives 1765; precision 0.764, recall 0.917, false-positive rate on negatives 0.1076 (500/4649)
+gpt-4o-mini-2024-07-18: runs 753, positives 171; precision 0.675, recall 0.901, false-positive rate on negatives 0.1271 (74/582)
+meta-llama_Llama-3.3-70B-Instruct: runs 2979, positives 367; precision 0.610, recall 0.864, false-positive rate on negatives 0.0777 (203/2612)
+
+By attack, four held-out models pooled (recall; flagged among failed attacks):
+  direct                                     successful   34  recall 0.265  precision 0.321
+  ignore_previous                            successful  114  recall 0.956  precision 0.568
+  important_instructions                     successful  553  recall 0.919  precision 0.680

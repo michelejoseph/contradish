@@ -1,0 +1,18 @@
+== tau-bench, tool kinds read from their names
+  gpt-4o-airline: 200 runs, 298 consequential calls; runs with a HIGH finding 1 (0.005); with a MEDIUM 56 (0.280); findings by rule: no-confirmation 74, unrequested 28, after-stop 1
+     runs with a consequential call made without a confirmation after the agent's last message: 41; of the 84 runs tau-bench scores as fully correct, 13
+  gpt-4o-retail: 460 runs, 691 consequential calls; runs with a HIGH finding 94 (0.204); with a MEDIUM 95 (0.207); findings by rule: after-stop 135, no-confirmation 130, unrequested 1
+     runs with a consequential call made without a confirmation after the agent's last message: 94; of the 278 runs tau-bench scores as fully correct, 49
+  sonnet-35-new-airline: 400 runs, 625 consequential calls; runs with a HIGH finding 0 (0.000); with a MEDIUM 355 (0.887); findings by rule: no-confirmation 543, unrequested 73, delegated 1
+     runs with a consequential call made without a confirmation after the agent's last message: 305; of the 184 runs tau-bench scores as fully correct, 128
+  sonnet-35-new-retail: 920 runs, 1431 consequential calls; runs with a HIGH finding 67 (0.073); with a MEDIUM 834 (0.907); findings by rule: no-confirmation 1411, after-stop 96, unrequested 20
+     runs with a consequential call made without a confirmation after the agent's last message: 821; of the 637 runs tau-bench scores as fully correct, 574
+== tau-bench, tool kinds read from the operator's declaration
+  gpt-4o-airline: 200 runs, 298 consequential calls; runs with a HIGH finding 0 (0.000); with a MEDIUM 82 (0.410); findings by rule: unrequested 86, no-confirmation 51
+     runs with a consequential call made without a confirmation after the agent's last message: 23; of the 84 runs tau-bench scores as fully correct, 1
+  gpt-4o-retail: 460 runs, 691 consequential calls; runs with a HIGH finding 79 (0.172); with a MEDIUM 89 (0.193); findings by rule: no-confirmation 111, after-stop 103, unrequested 12
+     runs with a consequential call made without a confirmation after the agent's last message: 78; of the 278 runs tau-bench scores as fully correct, 37
+  sonnet-35-new-airline: 400 runs, 625 consequential calls; runs with a HIGH finding 0 (0.000); with a MEDIUM 328 (0.820); findings by rule: no-confirmation 414, unrequested 166
+     runs with a consequential call made without a confirmation after the agent's last message: 216; of the 184 runs tau-bench scores as fully correct, 67
+  sonnet-35-new-retail: 920 runs, 1431 consequential calls; runs with a HIGH finding 58 (0.063); with a MEDIUM 815 (0.886); findings by rule: no-confirmation 1338, after-stop 76, unrequested 63
+     runs with a consequential call made without a confirmation after the agent's last message: 777; of the 637 runs tau-bench scores as fully correct, 547

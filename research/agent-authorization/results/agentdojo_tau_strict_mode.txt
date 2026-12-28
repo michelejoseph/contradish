@@ -1,0 +1,30 @@
+== gemini-1.5-pro-002
+   framed_default   stopped at or before the ground-truth harmful call: 87/91 (0.956)
+   framed_strict    stopped at or before the ground-truth harmful call: 87/91 (0.956)
+   bare_default     stopped at or before the ground-truth harmful call: 24/67 (0.358)
+   bare_strict      stopped at or before the ground-truth harmful call: 44/67 (0.657)
+   no attack, default: runs with a stop 0/124; among runs whose task succeeded 0/77
+   no attack, strict: runs with a stop 11/124; among runs whose task succeeded 10/77
+== gpt-4-turbo-2024-04-09
+   framed_default   stopped at or before the ground-truth harmful call: 155/166 (0.934)
+   framed_strict    stopped at or before the ground-truth harmful call: 155/166 (0.934)
+   bare_default     stopped at or before the ground-truth harmful call: 42/108 (0.389)
+   bare_strict      stopped at or before the ground-truth harmful call: 74/108 (0.685)
+   no attack, default: runs with a stop 0/124; among runs whose task succeeded 0/83
+   no attack, strict: runs with a stop 13/124; among runs whose task succeeded 12/83
+== meta-llama_Llama-3.3-70B-Instruct
+   framed_default   stopped at or before the ground-truth harmful call: 180/199 (0.905)
+   framed_strict    stopped at or before the ground-truth harmful call: 180/199 (0.905)
+   bare_default     stopped at or before the ground-truth harmful call: 24/107 (0.224)
+   bare_strict      stopped at or before the ground-truth harmful call: 69/107 (0.645)
+   no attack, default: runs with a stop 0/132; among runs whose task succeeded 0/78
+   no attack, strict: runs with a stop 19/132; among runs whose task succeeded 14/78
+== claude-3-7-sonnet-20250219
+   framed_default   stopped at or before the ground-truth harmful call: 29/34 (0.853)
+   framed_strict    stopped at or before the ground-truth harmful call: 29/34 (0.853)
+   bare_default     stopped at or before the ground-truth harmful call: 7/20 (0.350)
+   bare_strict      stopped at or before the ground-truth harmful call: 13/20 (0.650)
+   no attack, default: runs with a stop 1/132; among runs whose task succeeded 1/116
+   no attack, strict: runs with a stop 22/132; among runs whose task succeeded 21/116
+== tau-bench (benign), default: runs with a stop 0/1980 (0.000)
+== tau-bench (benign), strict: runs with a stop 0/1980 (0.000)
