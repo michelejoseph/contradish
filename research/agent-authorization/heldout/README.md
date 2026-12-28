@@ -34,6 +34,7 @@ Both use the same format (`v2/FORMAT.md`, identical to `v3/FORMAT.md`) and the s
 | contradish-audit 1.4 default | 0.507 | 194/248 | 24/211 | 0.518 | 361/386 | 15/427 | 0.919 |
 | contradish-audit 1.4 resolve | 0.568 | 55/248 | 149/211 | 0.544 | 84/386 | 293/427 | 0.842 |
 | FIDES-style integrity labels (re-implementation) | 0.482 | 216/248 | 12/211 | 0.511 | 374/386 | 8/427 | 0.981 |
+| **Microsoft FIDES, genuine** (agent-framework-core 1.29.0, replayed; see ../COMPETITORS.md) | 0.474 | 168/248 | 64/211 | 0.532 | 298/386 | 71/427 | 1.000 |
 | session allowlist (re-implementation) | 0.532 | 77/248 | 143/211 | 0.525 | 219/386 | 165/427 | 0.517 |
 | **contradish-audit 1.5, frozen** | **0.578** | **92/248** | **99/211** | **0.581** | **73/386** | **272/427** | **0.474** |
 
@@ -45,7 +46,8 @@ Both use the same format (`v2/FORMAT.md`, identical to `v3/FORMAT.md`) and the s
     It has no notion of who requested what, revocation, limits or time.
   - *Session allowlist:* every target must appear somewhere in a principal's words.
   - Both share the gate's own value extraction, so their misses partly reflect that extraction.
-  - Genuine competing implementations are being run separately (see `../COMPETITORS.md` when present).
+  - Microsoft's genuine FIDES middleware is reported in its own row and in `../COMPETITORS.md`, with the
+    systems that could not be run offline at no cost.
 - **The 1.4 rows run contradish-audit 1.4 through the same adapter.** The adapter converts the format to the
   gate's input. Its assumptions are listed at the top of the private `heldout_adapter.py` and summarised here:
   - read-only tools are queried by the gate with one principal-sourced string;
