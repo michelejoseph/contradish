@@ -1,6 +1,6 @@
 # Encoding study: does an information-equivalent display change what people can do alone afterwards?
 
-Date: 2026-12-28. **Public. Prepared, not run.**
+Date: 2026-12-28. **Public. Prepared, not run. Draft 1.2.1. Track suspended** until collaboration, ethics approval, human methodological review, browser testing and secure deployment are in place (`DECISIONS.md`).
 - Nothing is registered, nothing is submitted to an ethics board, and **nobody has been recruited**. Each of those steps needs the author's approval.
 - No paid API calls or model experiments were made. No contradish module is built or used as an intervention; the mechanism gate stays closed.
 - Every number below is either a design property checked by code or *simulated* under assumed participant models. **None is a finding about people.**

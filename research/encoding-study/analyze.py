@@ -596,7 +596,8 @@ def pilot_go(rows, version="v1"):
 
 
 def returned(r):
-    """Day-7 return: a day-7 log exists (score.py returned_d7), else any day-7 outcome is present."""
+    """Day-7 participant return (score.py returned_d7: at least one valid day-7 item record), else any day-7 outcome
+    is present. Return is not assessment completion: a returned participant can still have missing outcomes."""
     if r.get("returned_d7") is not None:
         return int(r["returned_d7"])
     return int(any(r.get(v) is not None for v in T2_OUT))

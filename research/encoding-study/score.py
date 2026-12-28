@@ -28,7 +28,8 @@ Columns:
   first reveal), assist_rt_ms, assist_acc, override_rate, n_executed_without_input (decisions recorded with no click or
   key event: a log-integrity check, which given the runner code can be non-zero only if logs are corrupted or a runner
   is altered), n_timeouts, n_hidden_unaided (times the page was hidden during unaided tests), attention_pass,
-  calib_pred, exposure_minutes, returned_d7 (a day-7 log exists), b0_r0_unseen (B0 on cases not used in learning).
+  calib_pred, exposure_minutes, returned_d7 (participant return: the day-7 log holds at least one valid item record; this is
+  not assessment completion, which is shown by the day-7 outcomes being non-missing), b0_r0_unseen (B0 on cases not used in learning).
   Process columns are blank, not 0, for participants with no logs. n_missing_items: expected items with no valid
   observation, in sessions whose log exists (R0 learning blocks are not counted: the runner stops them once the
   criterion is met); n_invalid_records: item records that did not count (including malformed identifiers and

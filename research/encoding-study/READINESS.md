@@ -39,7 +39,7 @@ Status as of 2026-12-28. Each item says what it is, its status, and the evidence
 | Round 1 by a separate agent: 3 critical, 13 important and 7 minor findings | Done; all answered | `REVIEW_round1.md`, `REVIEW.md` |
 | Round 2 by a fresh agent: 3 critical, 13 important and 15 minor findings | Done; all answered in draft 1.2 | `REVIEW_round2.md`, `REVIEW.md` |
 | Round 3, an outside reproduction relayed by the author: stored analyses, pilot scoring, ID audit and service tests reproduced; three implementation failures reported | Done; all three reproduced and fixed in draft 1.2.1, with regression tests | `REVIEW.md`, round 3; `results/integrity_before_fix_v1.2.txt` |
-| **Not done:** review by a human methodologist or statistician, and by the author | **Open** | Recommended before freezing |
+| **Not done:** review by a human methodologist or statistician, and by the author | **Open** | Recommended before freezing. **Flagged items:** (1) the estimability floor of 10 observed values per arm per outcome (draft 1.2.1, prereg §6), its value and whether a floor is the right remedy; (2) the selective-attrition vulnerability (`DECISIONS.md`) |
 
 ## D. Ethics approval (not started)
 

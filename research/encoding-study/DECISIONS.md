@@ -53,6 +53,16 @@ The research groups whose recent randomized studies are closest to this design (
 
 **No one has been contacted.** Outreach needs the author's approval.
 
+## Draft 1.2.1 accepted; track suspended (2026-12-27)
+
+The author's decisions after the round-3 corrections:
+- **Draft 1.2.1 is the stopping point for development.** There will be no further code, simulation or design work on this study unless a human reviewer, an ethics board or a collaborator identifies a specific unresolved defect.
+- **Return and completion stay distinct.** *Participant return* means the day-7 log holds at least one valid item record. *Assessment completion* means every item of an outcome block is observed. Both are reported (prereg §3).
+- **The minimum-10-observations rule is flagged for human methodological review** (prereg §6; READINESS, section C). It is used as drafted until that review.
+- **The original source audit** (`encoding-source-review.zip`) is to be compared with the 1.2.1 corrections when it arrives. This is not a new general review: a further cycle happens only if the comparison shows a material unresolved defect. As of this entry the archive has not reached the working session, so the comparison has not been made.
+- **Readiness kept.** The package stays ready for academic collaboration, ethics review and, eventually, pilot testing (READINESS).
+- **Track suspended.** Work resumes only when those external requirements can be met: a collaborator or institution, ethics approval, human methodological review, browser testing and secure deployment. Development effort moves to contradish's core technology and commercial adoption.
+
 ## Not authorised without explicit approval
 
 - recruiting participants;

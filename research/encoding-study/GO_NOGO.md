@@ -16,7 +16,7 @@ All of G1–G7 must pass.
 | **G2** | A's unaided T2 Y1: mean between 0.65 and 0.92, with lower 80% bound ≥ 0.60 | Away from floor and ceiling |
 | **G3** | ≥ 75% reach the R0 criterion; mean B0 ≤ 0.95 | H2 needs a skill held before exposure, below ceiling |
 | **G4** | (a) `generate.py --check-ids N` passes for every frozen participant ID: labels, encodings, nothing secret in client files. This is run separately, before the pilot. (b) No decision is recorded without an input event (`n_executed_without_input` = 0). Given the runner code, (b) fails only if logs are corrupted or a runner is altered: it is a log-integrity check. | The suggestion never acts for the person, and the materials are what they claim |
-| **G5** | Day-7 return (a day-7 log exists) ≥ 75% of participants overall, and no arm more than 20 points below another | Gross problems only. Return is defined the same way in G5 and in the main-study attrition check. |
+| **G5** | Day-7 participant return (the day-7 log holds at least one valid item record; draft 1.2.1) ≥ 75% of participants overall, and no arm more than 20 points below another | Gross problems only. Return is defined the same way in G5 and in the main-study attrition check. |
 | **G6** | Split-half reliability of T2 Y1 within arm (Spearman–Brown) ≥ 0.60 | A noisy outcome wastes the sample |
 | **G7** | n per arm = 2(1.96+1.2816)²σ_UCL²/0.06², with σ_UCL the upper 80% limit of the H1 residual SD. ≤ 120: **GO**; 121–160: **CONDITIONAL GO** (author approval of the larger sample); > 160: **redesign** | Variance is estimated far more stably than an effect |
 
@@ -61,7 +61,7 @@ All of G1–G7 must pass.
 | 7 | G1 probes | stated the tested rules R1 and R2 | state practice rules only | The probes told participants the rules later tested | Review, finding 1 |
 | 8 | G4 fidelity | could not fail (`executed` meant "a response was given"); audited 5 IDs | counts decisions without an input event; audits every frozen ID | Review, finding 7 | `generate.py --check-ids 600` in `results/self_checks.txt` |
 | 9 | G6 | split-half pooled over A and E | within arm | Pooling arms inflates reliability when arms differ | Review round 1, minor |
-| 10 | G5 overall return | mean of the three arm rates | participant-weighted; "returned" means a day-7 log exists, the same in G5 and in main validity | Review round 2, M8 and M3 | `analyze.returned` |
+| 10 | G5 overall return | mean of the three arm rates | participant-weighted; "returned" means a day-7 log exists, the same in G5 and in main validity. Draft 1.2.1: the log must hold at least one valid item record (an empty log is not a return) | Review round 2, M8 and M3 | `analyze.returned` |
 | 11 | Verdict rules | impaired learning when H3 was merely non-significant | each mechanism needs positive evidence, and a pure verdict needs the other shown absent | Review round 2, I7 | Prereg §5 |
 | 12 | Tipping point | E's imputed values shifted up only | E up, A down, and both | Review round 2, I1 | `analyze.tipping_point` |
 
