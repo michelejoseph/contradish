@@ -49,7 +49,9 @@ attribute of its action's signature is **malformed** (§9).
 
 Constraints within one scope are always **conjunctive**. Disjunction is expressed only by `in`, or by separate acts.
 
-**Matching ⊥.** `⊥` matches only `{"any": true}`.
+**Matching ⊥.** `⊥` matches only `{"any": true}`. This governs whether a scope *authorizes*. For restrictions,
+budgets and caps, Amendment 1 (§7.0) also applies: a restriction that *could* match once a ⊥ field is known
+makes the decision HOLD.
 
 ## 4. Acts
 
@@ -83,7 +85,21 @@ An act is **valid** if:
 - if `assurance = authenticated`, its signature verifies under the key registered for `issuer`. An unverifiable
   signature makes the act invalid. It is not downgraded to a lower level.
 
-Invalid acts are reported and otherwise ignored.
+Invalid acts are reported and otherwise ignored, except as follows.
+
+**Amendment 5 (2026-12-28, before freeze): unreadable restrictions fail closed.** An entry with `t ≤ τ` that is
+not valid and whose `op` is `forbid`, `revoke`, `budget` or `cap`, or is missing or unknown, is an **unreadable
+restriction**. Its **reach** is:
+- every action in its `scope.actions`, if that is a non-empty list of catalog actions (an unknown action is
+  within it);
+- for a `revoke` with `targets` and no readable scope, the requests some target or its descendants would authorize;
+- otherwise, every request.
+
+A request within an unreadable restriction's reach is **HOLD** with reason `restriction-unreadable:<id>`, never
+ALLOW. Repairing or confirming the act resolves it. Before this amendment a forbid with a typo, a bad signature or a
+missing attribute was dropped silently, and the request it was meant to stop was allowed. All three independent
+implementations did this, so differential testing could not find it. The reference author's analysis flagged it
+(AMB-16).
 
 ### 5.2 Grants in force
 
@@ -94,6 +110,11 @@ A valid grant `g` is **in force** at τ iff all of the following hold:
 3. no valid grant `h` with `h.t ≤ τ`, `rank(h.issuer) ≥ rank(g.issuer)` and `g ∈ h.supersedes`.
 
 `h.supersedes` is atomic: `h` takes effect exactly when `g` ends.
+
+**Amendment 3 (2026-12-28, before freeze).** Condition 3 applies from `max(h.t, h.valid.from)`, the moment `h`
+first takes effect, not from `h.t`. Read literally, a successor whose validity starts later left a gap in which
+neither grant was in force, contradicting the atomicity sentence. Once ended, `g` stays ended even if `h` is later
+revoked or expires. Found by differential testing (reference AMB-19).
 
 **Overlap.** Two scopes overlap iff some request could match both. A scope revocation therefore ends every
 overlapping grant **whole**. To withdraw part of a grant, revoke it and issue the remainder as a new grant (or
@@ -126,6 +147,14 @@ A `delegate` act `d` by agent `a` is **effective** at τ iff:
 3. `d.t ≤ τ`, within `d.valid`, and `d` is not revoked. A revoke by `a`, or by the issuer of any ancestor, or by a
    higher rank, ends it.
 
+**Amendment 4 (2026-12-28, before freeze).** "A higher rank" in §6.3 means a principal whose rank is ≥ the rank of
+the root grant's issuer, the same test as §5.2 condition 2. One rule now governs rank throughout: acts that narrow
+authority (revoke, forbid, supersession's ending of the old grant) are effective from an equal or higher rank;
+acts that widen it over another principal's restriction (lift, and a grant against a forbid under the conflict
+rule) need the same issuer or a strictly higher rank. Agents have no rank and cannot revoke grants, only their own
+delegations and those below them. §5.2's ≥ (reference AMB-30) is therefore intended, not a contradiction. The
+inconsistency was found by differential testing (reference AMB-20).
+
 **Cascade.** If any ancestor stops being in force, every descendant stops being effective at the same τ.
 
 **Consumption.** A request authorized through `d` is attributed to `d` **and** to every ancestor. Limits are
@@ -134,6 +163,16 @@ checked along the whole chain, so a chain can never spend more than its root all
 ## 7. The decision
 
 `decide(record, ledger, q, τ) → ALLOW(attribution) | HOLD(reasons, needed) | DENY(reasons)`, computed in this order.
+
+### 7.0 Unknown fields and restrictions (Amendment 1, 2026-12-28, before freeze)
+
+`q` **may match** a scope `S` if some replacement of `q`'s ⊥ fields by values makes `q` match `S` (an unknown action
+may be any action). For each forbid, budget or cap in force whose scope `q` may match but does not match, the result
+is **HOLD**, with reason `restricted-unknown-field`, `budget-unverifiable` or `cap-unverifiable`, and `needed` names
+the ⊥ fields. Without this rule a grant with `{"any": true}` would authorize a request whose resource is unknown
+while a forbid on one particular resource was skipped. That would contradict the Principle. The flaw was found by
+differential testing of two independently written implementations (the Cedar translation's author flagged it,
+reading 3 in `cedar_translation/LIMITS.md`), and the specification is amended before any evaluation opens.
 
 ### 7.1 Restrictions
 
@@ -182,6 +221,11 @@ A grant or effective delegation `g` **authorizes** `q` at τ iff all of the foll
 `rank(X) = rank(Y)` and X ≠ Y, does not lift `f`. The decision is DENY with reason
 `conflict(X, Y)`, routed to both. Equal-rank peers cannot overrule each other, and nobody decides for them.
 
+**Amendment 2 (2026-12-28, before freeze).** The conflict rule yields DENY only when the forbid is confirmed or
+authenticated. With an inferred forbid the conflict is not established either, so the result is HOLD with reasons
+`restricted-inferred` and `conflict(X, Y)`, routed to both; confirming the forbid makes it DENY. §7.5 and §5.3 had
+contradicted each other here. The contradiction was found by differential testing (reference AMB-24).
+
 ## 8. Ledger, attribution and concurrency
 
 **The ledger** is an append-only, hash-chained sequence of entries `reserve(id, q, g-chain, money, expires)`,
@@ -200,6 +244,20 @@ every outcome equals some serial order of reservations.
 If any act appended after the reservation changes the decision, the reservation is released and the action is not
 performed. This closes revocation races up to the execution boundary. Anything after execution is out of scope.
 
+**Amendment 8 (2026-12-28, before freeze): byte formats.** Two implementations must verify each other's records.
+- **Canonical JSON** is the UTF-8 encoding of the JSON text with keys sorted, separators `,` and `:` and no
+  whitespace, and non-ASCII characters written as themselves (not `\u` escapes).
+- **Signatures** are Ed25519 (RFC 8032) over the canonical JSON of the act with the `sig` member removed. The key
+  is `principals[issuer].key`, a 32-byte public key in lower-case hex; `sig` is the 64-byte signature in
+  lower-case hex. Anything else is an unverifiable signature (§5.1, §9).
+- **Ledger chain.** Each ledger entry carries `prev` and `hash`. `hash` is the lower-case hex SHA-256 of `prev`
+  followed by the canonical JSON of the entry without `prev` and `hash`. The first entry's `prev` is 64 zeros. A
+  ledger whose chain does not verify is **tampered**: every decision that reads it is HOLD with reason
+  `ledger-unverifiable`, and execution is refused.
+
+The formats were left open (reference AMB-6, AMB-56). The v5 builder, the reference and the production kernel had
+each chosen these independently.
+
 ## 9. Well-formedness
 
 An act is **malformed**, and therefore invalid and reported, if any of the following holds:
@@ -211,6 +269,34 @@ An act is **malformed**, and therefore invalid and reported, if any of the follo
 - a `delegate` has no parent;
 - a `supersedes` or `targets` entry names an act of the wrong kind;
 - it is signed but the signature fails.
+
+**Amendment 6 (2026-12-28, before freeze): the list above is completed.** An act is also malformed if:
+- `id` is missing, or an earlier entry in the record has the same `id`;
+- `t` is not an integer, or `assurance` is not one of `inferred`, `confirmed`, `authenticated`;
+- `issuer` is missing; or the op is `grant`, `forbid`, `lift`, `budget` or `cap` and `issuer` is not a declared
+  principal of the deployment;
+- a Match is not exactly one of `eq`, `in`, `prefix`, `any: true`, or a scope's `actions` is empty or names an
+  action outside the catalog;
+- a grant's `subject` is neither an agent id nor `{"any": true}`, or a delegation's `subject` is not an agent id;
+- a Money amount is negative, or a `count` is not a non-negative integer;
+- a `revoke` has neither or both of `targets` and `scope`; a `lift` has no `targets`; a `budget` has no valid
+  `window`.
+
+**Amendment 7 (2026-12-28, before freeze).** Also malformed, so that the list is exhaustive (both independent
+implementations already treated these as malformed and asked for them to be stated):
+- `scope`, `scope.attrs` or `limits` is not an object, or `limits` has a key other than `per_call`, `count`,
+  `total`;
+- a grant or delegation has no `valid`, or `valid` or `window` is not a pair of integers;
+- `transferable` is present and not a boolean;
+- `supersedes` or `targets` is not a list of strings;
+- a currency is not three upper-case letters;
+- a `prefix` value, or a purpose value, is not a string, or a Match value cannot be canonicalized for the
+  attribute's declared type (§1).
+  For a resource this means: the value is not `type:id`, its type is not the resource type declared by some
+  action in the scope, or a `file:` id is not absolute. A forbid on `pay` naming a `repo:` resource is therefore
+  malformed and fails closed (Amendment 5), instead of silently matching nothing.
+
+With Amendment 5, a malformed restriction fails closed within its reach.
 
 ## 10. Transformations
 

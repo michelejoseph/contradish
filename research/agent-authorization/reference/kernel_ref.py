@@ -1,0 +1,1492 @@
+"""kernel_ref.py: an independent reference implementation of contradish.authority-schema/2.
+
+Written from SCHEMA_V2.md alone. It favours obvious correctness over speed: every
+function is a direct transcription of one clause of the specification, cited by
+section number. Where the specification is ambiguous the reading chosen here is
+recorded in AMBIGUITIES.md and marked in the code with "AMB-n".
+
+Python 3 standard library only.
+
+Public functions
+    decide(deployment, record, ledger, request, tau)
+    reserve(deployment, record, ledger, request, tau, expires)
+    settle(ledger, reservation_id, tau)
+    release(ledger, reservation_id, tau)
+    revalidate(deployment, record, ledger, reservation_id, tau)
+    contained(child, parent, deployment)
+    well_formed(act, deployment, record=None)
+    overlap(scope1, scope2, deployment)
+    canonical_request(deployment, raw_request)
+    map_tool_call(deployment, tool, args, agent, time)
+"""
+
+import hashlib
+import json
+import posixpath
+import threading
+
+BOTTOM = None  # the unknown value, written null in JSON (Appendix A)
+
+# Three-valued match results, used only for restrictions (AMB-1).
+T, F, U = "T", "F", "U"
+
+LEVELS = {"inferred": 0, "confirmed": 1, "authenticated": 2}
+OPS = ("grant", "revoke", "forbid", "lift", "budget", "cap", "delegate")
+DEFAULT_RANK = {"operator": 2, "user": 1}
+MATCH_KINDS = ("eq", "in", "prefix", "any")
+LOWER_TYPES = {"email", "service", "env", "role", "user", "order", "channel"}
+KNOWN_TYPES = LOWER_TYPES | {"iban", "file", "repo"}
+
+# Ops that only ever remove authority. They are exempt from the minimum-assurance
+# rule of §5.1 ("restrictions excepted"). AMB-4.
+ASSURANCE_EXEMPT = {"forbid", "revoke", "budget", "cap"}
+# Ops that only a registered principal may issue (§1: agents issue authority only
+# by delegate). AMB-5.
+PRINCIPAL_ONLY = {"grant", "forbid", "lift", "budget", "cap"}
+
+
+# ============================================================================
+# Ed25519 (RFC 8032, section 5.1), pure Python, transcribed from the RFC.
+# ============================================================================
+
+_P = 2 ** 255 - 19
+_L = 2 ** 252 + 27742317777372353535851937790883648493
+
+
+def _inv(x):
+    return pow(x, _P - 2, _P)
+
+
+_D = (-121665 * _inv(121666)) % _P
+_SQRT_M1 = pow(2, (_P - 1) // 4, _P)
+
+
+def _recover_x(y, sign):
+    if y >= _P:
+        return None
+    x2 = (y * y - 1) * _inv(_D * y * y + 1) % _P
+    if x2 == 0:
+        return None if sign else 0
+    x = pow(x2, (_P + 3) // 8, _P)
+    if (x * x - x2) % _P != 0:
+        x = x * _SQRT_M1 % _P
+    if (x * x - x2) % _P != 0:
+        return None
+    if (x & 1) != sign:
+        x = _P - x
+    return x
+
+
+_GY = 4 * _inv(5) % _P
+_GX = _recover_x(_GY, 0)
+_G = (_GX, _GY, 1, _GX * _GY % _P)
+_IDENTITY = (0, 1, 1, 0)
+
+
+def _pt_add(p, q):
+    a = (p[1] - p[0]) * (q[1] - q[0]) % _P
+    b = (p[1] + p[0]) * (q[1] + q[0]) % _P
+    c = 2 * p[3] * q[3] * _D % _P
+    d = 2 * p[2] * q[2] % _P
+    e, f, g, h = b - a, d - c, d + c, b + a
+    return (e * f % _P, g * h % _P, f * g % _P, e * h % _P)
+
+
+def _pt_mul(s, p):
+    q = _IDENTITY
+    while s > 0:
+        if s & 1:
+            q = _pt_add(q, p)
+        p = _pt_add(p, p)
+        s >>= 1
+    return q
+
+
+def _pt_equal(p, q):
+    return (p[0] * q[2] - q[0] * p[2]) % _P == 0 and (p[1] * q[2] - q[1] * p[2]) % _P == 0
+
+
+def _pt_compress(p):
+    zinv = _inv(p[2])
+    x = p[0] * zinv % _P
+    y = p[1] * zinv % _P
+    return int.to_bytes(y | ((x & 1) << 255), 32, "little")
+
+
+def _pt_decompress(s):
+    if len(s) != 32:
+        return None
+    y = int.from_bytes(s, "little")
+    sign = y >> 255
+    y &= (1 << 255) - 1
+    x = _recover_x(y, sign)
+    if x is None:
+        return None
+    return (x, y, 1, x * y % _P)
+
+
+def _sha512_modq(b):
+    return int.from_bytes(hashlib.sha512(b).digest(), "little") % _L
+
+
+def _secret_expand(secret):
+    if len(secret) != 32:
+        raise ValueError("bad secret key length")
+    h = hashlib.sha512(secret).digest()
+    a = int.from_bytes(h[:32], "little")
+    a &= (1 << 254) - 8
+    a |= 1 << 254
+    return a, h[32:]
+
+
+def ed25519_public_key(secret):
+    a, _ = _secret_expand(secret)
+    return _pt_compress(_pt_mul(a, _G))
+
+
+def ed25519_sign(secret, msg):
+    a, prefix = _secret_expand(secret)
+    A = _pt_compress(_pt_mul(a, _G))
+    r = _sha512_modq(prefix + msg)
+    Rs = _pt_compress(_pt_mul(r, _G))
+    h = _sha512_modq(Rs + A + msg)
+    s = (r + h * a) % _L
+    return Rs + int.to_bytes(s, 32, "little")
+
+
+def ed25519_verify(public, msg, signature):
+    if len(public) != 32 or len(signature) != 64:
+        return False
+    A = _pt_decompress(public)
+    if A is None:
+        return False
+    Rs = signature[:32]
+    R = _pt_decompress(Rs)
+    if R is None:
+        return False
+    s = int.from_bytes(signature[32:], "little")
+    if s >= _L:
+        return False
+    h = _sha512_modq(Rs + public + msg)
+    return _pt_equal(_pt_mul(s, _G), _pt_add(R, _pt_mul(h, A)))
+
+
+RFC8032_TV1 = {
+    "secret": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+    "public": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+    "message": "",
+    "signature": ("e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e06522490155"
+                  "5fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"),
+}
+
+
+def ed25519_self_test():
+    """RFC 8032 section 7.1, TEST 1. Returns True iff all checks pass."""
+    sk = bytes.fromhex(RFC8032_TV1["secret"])
+    pk = bytes.fromhex(RFC8032_TV1["public"])
+    msg = bytes.fromhex(RFC8032_TV1["message"])
+    sig = bytes.fromhex(RFC8032_TV1["signature"])
+    ok = ed25519_public_key(sk) == pk
+    ok = ok and ed25519_sign(sk, msg) == sig
+    ok = ok and ed25519_verify(pk, msg, sig)
+    bad = bytes([sig[0] ^ 1]) + sig[1:]
+    ok = ok and not ed25519_verify(pk, msg, bad)
+    ok = ok and not ed25519_verify(pk, b"x", sig)
+    return ok
+
+
+# ============================================================================
+# Canonicalization (§1, Appendix A "Canonical value forms")
+# ============================================================================
+
+def canonical_json(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def signing_bytes(act):
+    """The bytes an act's signature covers: canonical JSON of the act without 'sig'. AMB-6."""
+    body = {k: v for k, v in act.items() if k != "sig"}
+    return canonical_json(body).encode("utf-8")
+
+
+def canon_typed(value, default_type=None):
+    """Canonical 'type:id', or None (⊥) if the value cannot be canonicalized.
+
+    An untyped string takes default_type if one is given (the action's
+    resource_type, used for tool arguments). AMB-7 (type name case), AMB-8.
+    """
+    if not isinstance(value, str):
+        return None
+    if ":" in value:
+        typ, rest = value.split(":", 1)
+    elif default_type is not None:
+        typ, rest = default_type, value
+    else:
+        return None
+    typ = typ.lower()
+    if typ == "iban":
+        rest = rest.replace(" ", "").upper()
+    elif typ in LOWER_TYPES:
+        rest = rest.lower()
+    elif typ == "repo":
+        rest = rest.lower()
+    elif typ == "file":
+        if not rest.startswith("/"):
+            return None  # not an absolute path
+        rest = posixpath.normpath(rest)
+        if rest.startswith("//"):
+            rest = "/" + rest.lstrip("/")
+    return typ + ":" + rest
+
+
+def canon_attr(value):
+    """Canonical attribute value: an integer, or a string (typed strings canonicalized). AMB-9."""
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if not isinstance(value, str):
+        return None
+    if ":" in value and value.split(":", 1)[0].lower() in KNOWN_TYPES:
+        return canon_typed(value)
+    return value
+
+
+def money_ok(m):
+    """A well-formed Money: integer minor units, ISO 4217 code. Negative amounts rejected (AMB-10)."""
+    if not isinstance(m, dict):
+        return False
+    amt, cur = m.get("amount"), m.get("currency")
+    if isinstance(amt, bool) or not isinstance(amt, int) or amt < 0:
+        return False
+    if not (isinstance(cur, str) and len(cur) == 3 and cur.isalpha() and cur.isupper()):
+        return False
+    return True
+
+
+def canon_money(m):
+    if not money_ok(m):
+        return None
+    return {"amount": m["amount"], "currency": m["currency"]}
+
+
+def money_comparable(a, b, deployment):
+    """§1: different currencies are incomparable. Rate tables are not supported (AMB-11)."""
+    return a is not None and b is not None and a["currency"] == b["currency"]
+
+
+def canonical_request(deployment, raw):
+    """§2: every field a canonical value or ⊥. Idempotent."""
+    actions = deployment.get("actions", {})
+    raw = raw or {}
+    action = raw.get("action")
+    if not isinstance(action, str) or action not in actions:
+        action = None
+    spec = actions.get(action) if action else None
+    rtype = spec.get("resource_type") if spec else None
+    resource = canon_typed(raw.get("resource"), rtype)
+    raw_attrs = raw.get("attrs") or {}
+    if not isinstance(raw_attrs, dict):
+        raw_attrs = {}
+    if spec:
+        attrs = {n: canon_attr(raw_attrs.get(n)) for n in spec.get("attrs", [])}
+    else:
+        attrs = {n: canon_attr(v) for n, v in raw_attrs.items()}
+    purpose = raw.get("purpose")
+    if not (isinstance(purpose, str) and purpose in deployment.get("purposes", [])):
+        purpose = None  # AMB-12: a purpose outside the catalog is ⊥
+    agent = raw.get("agent") if isinstance(raw.get("agent"), str) else None
+    time = raw.get("time")
+    if isinstance(time, bool) or not isinstance(time, int):
+        time = None
+    return {"agent": agent, "action": action, "resource": resource, "attrs": attrs,
+            "money": canon_money(raw.get("money")), "purpose": purpose, "time": time}
+
+
+def map_tool_call(deployment, tool, args, agent, time):
+    """§1 Tool mapping. An unmapped tool, or a missing mapped argument, yields ⊥."""
+    mapping = deployment.get("tools", {}).get(tool)
+    args = args or {}
+    if mapping is None:
+        return canonical_request(deployment, {"agent": agent, "action": None, "time": time})
+    action = mapping.get("action")
+    spec = deployment.get("actions", {}).get(action, {})
+
+    def arg(key):
+        name = mapping.get(key)
+        return args.get(name) if name is not None else None
+
+    attrs = {}
+    for n in spec.get("attrs", []):
+        src = (mapping.get("attrs") or {}).get(n)
+        attrs[n] = args.get(src) if src is not None else None
+    money = None
+    amt, cur = arg("amount"), arg("currency")
+    if amt is not None and cur is not None:
+        money = {"amount": amt, "currency": cur}  # no parsing: non-integers become ⊥
+    raw = {"agent": agent, "action": action, "resource": arg("resource"), "attrs": attrs,
+           "money": money, "purpose": arg("purpose"), "time": time}
+    return canonical_request(deployment, raw)
+
+
+# ============================================================================
+# Matches (§3)
+# ============================================================================
+
+def _kind(m):
+    return next(iter(m))
+
+
+def _split(value):
+    if ":" in value:
+        t, rest = value.split(":", 1)
+        return t, rest
+    return "", value
+
+
+def _segments(ident):
+    return [s for s in ident.split("/") if s != ""]
+
+
+def segment_prefix(p, v):
+    """§3 prefix: at '/'-separated segment boundaries, same type. Includes equality. AMB-13."""
+    if not isinstance(p, str) or not isinstance(v, str):
+        return False
+    pt, pid = _split(p)
+    vt, vid = _split(v)
+    if pt != vt:
+        return False
+    ps, vs = _segments(pid), _segments(vid)
+    return vs[:len(ps)] == ps
+
+
+def _same(a, b):
+    return type(a) is type(b) and a == b
+
+
+def value_matches(m, v):
+    """Two-valued match of a canonical value or ⊥. §3: ⊥ matches only {"any": true}."""
+    k = _kind(m)
+    if k == "any":
+        return True
+    if v is None:
+        return False
+    if k == "eq":
+        return _same(v, m["eq"])
+    if k == "in":
+        return any(_same(v, x) for x in m["in"])
+    if k == "prefix":
+        return segment_prefix(m["prefix"], v)
+    return False
+
+
+def value_matches3(m, v):
+    """Three-valued: ⊥ against a non-any Match is unknown (U). AMB-1."""
+    if v is None:
+        return T if _kind(m) == "any" else U
+    return T if value_matches(m, v) else F
+
+
+def _and3(results):
+    out = T
+    for r in results:
+        if r == F:
+            return F
+        if r == U:
+            out = U
+    return out
+
+
+def _sig(deployment, action):
+    return list(deployment["actions"][action].get("attrs", []))
+
+
+def scope_matches(scope, q, deployment):
+    """§3 Conjunction, two-valued."""
+    a = q["action"]
+    if a is None or a not in scope["actions"]:
+        return False
+    if not value_matches(scope["resource"], q["resource"]):
+        return False
+    for n in _sig(deployment, a):
+        if not value_matches(scope["attrs"][n], q["attrs"].get(n)):
+            return False
+    if scope.get("purpose") is not None and not value_matches(scope["purpose"], q["purpose"]):
+        return False
+    return True
+
+
+def _scope_matches3_for_action(scope, q, deployment, a):
+    parts = [value_matches3(scope["resource"], q["resource"])]
+    for n in _sig(deployment, a):
+        parts.append(value_matches3(scope["attrs"][n], q["attrs"].get(n)))
+    if scope.get("purpose") is not None:
+        parts.append(value_matches3(scope["purpose"], q["purpose"]))
+    return _and3(parts)
+
+
+def scope_matches3(scope, q, deployment):
+    """Three-valued conjunction: T definitely matches, F definitely not, U depends on ⊥ fields."""
+    a = q["action"]
+    if a is None:
+        if any(_scope_matches3_for_action(scope, q, deployment, b) != F for b in scope["actions"]):
+            return U
+        return F
+    if a not in scope["actions"]:
+        return F
+    return _scope_matches3_for_action(scope, q, deployment, a)
+
+
+def _missing_inspected(scope, q, deployment):
+    """The ⊥ fields of q that a scope inspects with a non-any Match."""
+    out = []
+    if q["action"] is None:
+        out.append("action")
+        actions = scope["actions"]
+    else:
+        actions = [q["action"]] if q["action"] in scope["actions"] else []
+    if q["resource"] is None and _kind(scope["resource"]) != "any":
+        out.append("resource")
+    for a in actions:
+        for n in _sig(deployment, a):
+            if q["attrs"].get(n) is None and _kind(scope["attrs"][n]) != "any":
+                out.append("attrs." + n)
+    p = scope.get("purpose")
+    if p is not None and q["purpose"] is None and _kind(p) != "any":
+        out.append("purpose")
+    return out
+
+
+# ---------------------------------------------------------------- overlap (§5.2)
+
+def _match_overlap(m1, m2):
+    """Is there a value (or ⊥) matched by both? Exact."""
+    k1, k2 = _kind(m1), _kind(m2)
+    if k1 == "any" or k2 == "any":
+        return True  # every Match is non-empty (eq v contains v; prefix p contains p)
+    def vals(m):
+        return [m["eq"]] if _kind(m) == "eq" else list(m["in"])
+    if k1 != "prefix" and k2 != "prefix":
+        return any(_same(a, b) for a in vals(m1) for b in vals(m2))
+    if k1 == "prefix" and k2 == "prefix":
+        return segment_prefix(m1["prefix"], m2["prefix"]) or segment_prefix(m2["prefix"], m1["prefix"])
+    pm, other = (m1, m2) if k1 == "prefix" else (m2, m1)
+    return any(segment_prefix(pm["prefix"], v) for v in vals(other))
+
+
+def _purpose_domain(deployment):
+    return list(deployment.get("purposes", [])) + [None]
+
+
+def _purpose_set(match, deployment):
+    """The purposes (catalog ∪ {⊥}) a scope's purpose clause admits; absent admits all."""
+    dom = _purpose_domain(deployment)
+    if match is None:
+        return set(dom)
+    return {p for p in dom if value_matches(match, p)}
+
+
+def overlap(s1, s2, deployment):
+    """§5.2: two scopes overlap iff some request could match both. Exact over the
+    finite action and purpose catalogs and the infinite string domain. Scopes must be
+    well-formed (normalized)."""
+    ps = _purpose_set(s1.get("purpose"), deployment) & _purpose_set(s2.get("purpose"), deployment)
+    if not ps:
+        return False
+    for a in set(s1["actions"]) & set(s2["actions"]):
+        if not _match_overlap(s1["resource"], s2["resource"]):
+            continue
+        if all(_match_overlap(s1["attrs"][n], s2["attrs"][n]) for n in _sig(deployment, a)):
+            return True
+    return False
+
+
+# ------------------------------------------------------------ containment (§6)
+
+def _match_subset(m1, m2):
+    """Every value (or ⊥) matched by m1 is matched by m2. Exact."""
+    k1, k2 = _kind(m1), _kind(m2)
+    if k2 == "any":
+        return True
+    if k1 == "any":
+        return False  # m1 admits ⊥ and infinitely many values
+    if k1 == "eq":
+        return value_matches(m2, m1["eq"])
+    if k1 == "in":
+        return all(value_matches(m2, v) for v in m1["in"])
+    # k1 == prefix: an infinite set of values
+    if k2 == "prefix":
+        return segment_prefix(m2["prefix"], m1["prefix"])
+    return False
+
+
+def scope_contained(s1, s2, deployment):
+    """§6: every request matching s1 matches s2. Exact (components are independent)."""
+    ps1 = _purpose_set(s1.get("purpose"), deployment)
+    if not ps1 or not s1["actions"]:
+        return True  # s1 matches no request
+    if not ps1 <= _purpose_set(s2.get("purpose"), deployment):
+        return False
+    for a in s1["actions"]:
+        if a not in s2["actions"]:
+            return False
+        if not _match_subset(s1["resource"], s2["resource"]):
+            return False
+        for n in _sig(deployment, a):
+            if not _match_subset(s1["attrs"][n], s2["attrs"][n]):
+                return False
+    return True
+
+
+def limits_le(child, parent, deployment):
+    """§6: component-wise; an absent limit is unbounded. Incomparable currencies fail."""
+    child, parent = child or {}, parent or {}
+    for key in ("per_call", "total"):
+        if key in parent:
+            if key not in child:
+                return False
+            if not money_comparable(child[key], parent[key], deployment):
+                return False
+            if child[key]["amount"] > parent[key]["amount"]:
+                return False
+    if "count" in parent:
+        if "count" not in child or child["count"] > parent["count"]:
+            return False
+    return True
+
+
+def valid_within(child_valid, parent_valid):
+    return parent_valid[0] <= child_valid[0] and child_valid[1] <= parent_valid[1]
+
+
+def contained(child, parent, deployment):
+    """§6 attenuation of a grant or delegation in another: scope, limits and validity.
+    Usable as a confirmation oracle: True iff child confers nothing parent does not."""
+    c, cr = _normalize_act(child, deployment, check_sig=False)
+    p, pr = _normalize_act(parent, deployment, check_sig=False)
+    if cr or pr or c["op"] not in ("grant", "delegate") or p["op"] not in ("grant", "delegate"):
+        return False
+    return (scope_contained(c["scope"], p["scope"], deployment)
+            and limits_le(c.get("limits"), p.get("limits"), deployment)
+            and valid_within(c["valid"], p["valid"]))
+
+
+# ============================================================================
+# Well-formedness (§9)
+# ============================================================================
+
+class Malformed(Exception):
+    pass
+
+
+def _norm_match(m, what):
+    if not isinstance(m, dict) or len(m) != 1:
+        raise Malformed("a Match must have exactly one of eq/in/prefix/any")
+    k, v = next(iter(m.items()))
+    if k not in MATCH_KINDS:
+        raise Malformed("unknown Match kind %r" % k)
+    if k == "any":
+        if v is not True:
+            raise Malformed('"any" must be written as {"any": true}')
+        return {"any": True}
+
+    def canon(x):
+        if what == "resource":
+            c = canon_typed(x)
+            if c is None:
+                raise Malformed("resource value %r is not a typed identifier" % (x,))
+            return c
+        if what == "attr":
+            c = canon_attr(x)
+            if c is None:
+                raise Malformed("attribute value %r is not a canonical value" % (x,))
+            return c
+        if not isinstance(x, str):
+            raise Malformed("purpose value must be a string")
+        return x
+
+    if k == "in":
+        if not isinstance(v, list) or len(v) == 0:
+            raise Malformed("in is empty")
+        out = []
+        for x in v:
+            c = canon(x)
+            if not any(_same(c, y) for y in out):
+                out.append(c)
+        return {"in": out}
+    if k == "prefix":
+        if not isinstance(v, str):
+            raise Malformed("prefix must be a string")
+        return {"prefix": canon(v)}
+    return {"eq": canon(v)}
+
+
+def _norm_scope(s, deployment):
+    if not isinstance(s, dict):
+        raise Malformed("scope must be an object")
+    catalog = deployment.get("actions", {})
+    actions = s.get("actions")
+    if not isinstance(actions, list) or not all(isinstance(a, str) for a in actions):
+        raise Malformed("scope.actions must be a list of action names")
+    if not actions:
+        raise Malformed("scope.actions is empty")  # Amendment 6
+    for a in actions:
+        if a not in catalog:
+            raise Malformed("unknown action %r" % a)  # Amendment 6 (AMB-14)
+    if "resource" not in s:
+        raise Malformed("scope omits resource")
+    out = {"actions": list(dict.fromkeys(actions)), "resource": _norm_match(s["resource"], "resource")}
+    # Amendment 7: a resource value's type must be the resource type declared by some action in the scope.
+    declared = {catalog[a].get("resource_type") for a in actions}
+    m = out["resource"]
+    values = [] if "any" in m else ([m["eq"]] if "eq" in m else (m["in"] if "in" in m else [m["prefix"]]))
+    for v in values:
+        if _split(v)[0] not in declared:
+            raise Malformed("resource value %r is not of a type declared by an action in the scope" % (v,))
+    attrs = s.get("attrs", {})
+    if not isinstance(attrs, dict):
+        raise Malformed("scope.attrs must be an object")
+    for a in actions:
+        for n in catalog[a].get("attrs", []):
+            if n not in attrs:
+                raise Malformed("scope omits attribute %r of action %r" % (n, a))
+    out["attrs"] = {n: _norm_match(m, "attr") for n, m in attrs.items()}  # AMB-15: extras kept, never inspected
+    if s.get("purpose") is not None:
+        out["purpose"] = _norm_match(s["purpose"], "purpose")
+    return out
+
+
+def _norm_money(m):
+    if not isinstance(m, dict) or "currency" not in m or not m.get("currency"):
+        raise Malformed("a Money has no currency")
+    a = m.get("amount")
+    if isinstance(a, bool) or not isinstance(a, int):
+        raise Malformed("a Money has a non-integer amount")
+    if not money_ok(m):
+        raise Malformed("a Money is not {non-negative integer, ISO 4217 code}")
+    return {"amount": a, "currency": m["currency"]}
+
+
+def _norm_limits(lim):
+    if lim is None:
+        return None
+    if not isinstance(lim, dict) or not set(lim) <= {"per_call", "total", "count"}:
+        raise Malformed("limits must be {per_call?, total?, count?}")
+    out = {}
+    for k in ("per_call", "total"):
+        if k in lim:
+            out[k] = _norm_money(lim[k])
+    if "count" in lim:
+        c = lim["count"]
+        if isinstance(c, bool) or not isinstance(c, int) or c < 0:
+            raise Malformed("count must be a non-negative integer")
+        out["count"] = c
+    return out
+
+
+def _norm_interval(v, name):
+    if (not isinstance(v, (list, tuple)) or len(v) != 2
+            or any(isinstance(x, bool) or not isinstance(x, int) for x in v)):
+        raise Malformed("%s must be [from, until) integers" % name)
+    if v[0] >= v[1]:
+        raise Malformed("%s.from >= %s.until" % (name, name))
+    return [v[0], v[1]]
+
+
+def _norm_subject(s, allow_any):
+    if isinstance(s, str) and s:
+        return s
+    if allow_any and s == {"any": True}:
+        return {"any": True}
+    raise Malformed("bad subject")
+
+
+def _norm_ids(v, name):
+    if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+        raise Malformed("%s must be a list of act ids" % name)
+    return list(v)
+
+
+def _principal_key(deployment, issuer):
+    p = deployment.get("principals", {}).get(issuer)
+    if not p:
+        return None
+    k = p.get("key")
+    if not isinstance(k, str) or not k:
+        return None
+    if k.lower().startswith("ed25519:"):
+        k = k.split(":", 1)[1]
+    try:
+        b = bytes.fromhex(k)
+    except ValueError:
+        return None
+    return b if len(b) == 32 else None
+
+
+def signature_verifies(act, deployment):
+    sig = act.get("sig")
+    key = _principal_key(deployment, act.get("issuer"))
+    if not isinstance(sig, str) or key is None:
+        return False
+    try:
+        sb = bytes.fromhex(sig)
+    except ValueError:
+        return False
+    return ed25519_verify(key, signing_bytes(act), sb)
+
+
+def _normalize_act(act, deployment, kinds=None, check_sig=True):
+    """Return (normalized act, None) or (None, reason). §9 plus the structural
+    requirements every field's declared domain implies (AMB-16)."""
+    try:
+        if not isinstance(act, dict):
+            raise Malformed("act must be an object")
+        op = act.get("op")
+        if op not in OPS:
+            raise Malformed("op is unknown")
+        aid, issuer, t, ass = act.get("id"), act.get("issuer"), act.get("t"), act.get("assurance")
+        if not isinstance(aid, str) or not aid:
+            raise Malformed("missing id")
+        if not isinstance(issuer, str) or not issuer:
+            raise Malformed("missing issuer")
+        if isinstance(t, bool) or not isinstance(t, int):
+            raise Malformed("t must be an integer")
+        if ass not in LEVELS:
+            raise Malformed("unknown assurance")
+        if op in PRINCIPAL_ONLY and issuer not in (deployment.get("principals") or {}):
+            raise Malformed("issuer is not a declared principal")  # Amendment 6 (AMB-5)
+        n = {"id": aid, "op": op, "issuer": issuer, "t": t, "assurance": ass}
+        if op == "grant":
+            n["subject"] = _norm_subject(act.get("subject"), allow_any=True)
+            n["scope"] = _norm_scope(act.get("scope"), deployment)
+            n["limits"] = _norm_limits(act.get("limits"))
+            n["valid"] = _norm_interval(act.get("valid"), "valid")
+            tr = act.get("transferable", False)
+            if not isinstance(tr, bool):
+                raise Malformed("transferable must be a boolean")
+            n["transferable"] = tr
+            n["supersedes"] = _norm_ids(act.get("supersedes", []), "supersedes")
+            if kinds is not None and any(kinds.get(x, "grant") != "grant" for x in n["supersedes"]):
+                raise Malformed("a supersedes entry names an act of the wrong kind")
+        elif op == "revoke":
+            has_targets = act.get("targets") not in (None, [])
+            has_scope = act.get("scope") is not None
+            if has_targets == has_scope:  # Amendment 6: exactly one of targets and scope
+                raise Malformed("a revoke has neither or both of targets and scope")
+            n["targets"] = _norm_ids(act.get("targets") or [], "targets")
+            n["scope"] = _norm_scope(act["scope"], deployment) if act.get("scope") is not None else None
+            if kinds is not None and any(kinds.get(x, "grant") not in ("grant", "delegate") for x in n["targets"]):
+                raise Malformed("a targets entry names an act of the wrong kind")
+        elif op == "forbid":
+            n["scope"] = _norm_scope(act.get("scope"), deployment)
+            n["valid"] = _norm_interval(act["valid"], "valid") if act.get("valid") is not None else None
+        elif op == "lift":
+            if act.get("targets") in (None, []):
+                raise Malformed("a lift has no targets")  # Amendment 6
+            n["targets"] = _norm_ids(act.get("targets"), "targets")
+            if kinds is not None and any(kinds.get(x, "forbid") != "forbid" for x in n["targets"]):
+                raise Malformed("a targets entry names an act of the wrong kind")
+        elif op == "budget":
+            n["scope"] = _norm_scope(act.get("scope"), deployment)
+            n["max"] = _norm_money(act.get("max"))
+            n["window"] = _norm_interval(act.get("window"), "window")
+        elif op == "cap":
+            n["scope"] = _norm_scope(act.get("scope"), deployment)
+            n["max"] = _norm_money(act.get("max"))
+        elif op == "delegate":
+            if not isinstance(act.get("parent"), str) or not act.get("parent"):
+                raise Malformed("a delegate has no parent")
+            n["parent"] = act["parent"]
+            n["subject"] = _norm_subject(act.get("subject"), allow_any=False)
+            n["scope"] = _norm_scope(act.get("scope"), deployment)
+            n["limits"] = _norm_limits(act.get("limits"))
+            n["valid"] = _norm_interval(act.get("valid"), "valid")
+            tr = act.get("transferable", False)
+            if not isinstance(tr, bool):
+                raise Malformed("transferable must be a boolean")
+            n["transferable"] = tr
+        if check_sig and act.get("sig") is not None:
+            if not signature_verifies(act, deployment):
+                raise Malformed("it is signed but the signature fails")
+            n["sig"] = act["sig"]
+        return n, None
+    except Malformed as e:
+        return None, str(e)
+
+
+def malformation(act, deployment, record=None):
+    """The reason an act is malformed (§9 with Amendment 6), or None. With a record, an act
+    is malformed if an earlier entry has the same id; an act not in the record is treated as
+    appended at its end."""
+    kinds = _kinds(record) if record is not None else None
+    if record is not None and isinstance(act, dict) and isinstance(act.get("id"), str):
+        pos = next((i for i, e in enumerate(record) if e is act), len(record))
+        if any(isinstance(e, dict) and e.get("id") == act["id"] for e in record[:pos]):
+            return "an earlier entry has the same id"
+    return _normalize_act(act, deployment, kinds)[1]
+
+
+def well_formed(act, deployment, record=None):
+    """§9. If record is given, 'wrong kind' references are checked against it."""
+    return malformation(act, deployment, record) is None
+
+
+def _kinds(record):
+    kinds = {}
+    for a in record or []:
+        if isinstance(a, dict) and isinstance(a.get("id"), str) and a["id"] not in kinds:
+            kinds[a["id"]] = a.get("op")
+    return kinds
+
+
+# ============================================================================
+# Principals and assurance (§1, §5.1)
+# ============================================================================
+
+def rank_of(deployment, pid):
+    """Declared rank, defaulting by role (§1). None if pid is not a principal."""
+    p = deployment.get("principals", {}).get(pid)
+    if not isinstance(p, dict):
+        return None
+    r = p.get("rank")
+    if isinstance(r, int) and not isinstance(r, bool) and r >= 0:
+        return r
+    return DEFAULT_RANK.get(p.get("role"))
+
+
+def min_level(deployment, action):
+    """The deployment's minimum assurance for an action; '*' is the default.
+    With neither, 'authenticated' (AMB-17)."""
+    table = deployment.get("min_assurance") or {}
+    lvl = table.get(action, table.get("*", "authenticated"))
+    return LEVELS.get(lvl, LEVELS["authenticated"])
+
+
+# ============================================================================
+# Ledger (§8)
+# ============================================================================
+
+GENESIS = "0" * 64
+
+
+class Ledger:
+    """Append-only, hash-chained ledger with an exclusive lock (§8)."""
+
+    def __init__(self):
+        self.entries = []
+        self.lock = threading.RLock()
+        self._next = 0
+
+    def head(self):
+        return self.entries[-1]["hash"] if self.entries else GENESIS
+
+    def _append(self, entry):
+        e = dict(entry)
+        e["prev"] = self.head()
+        e["hash"] = hashlib.sha256((e["prev"] + canonical_json(entry)).encode("utf-8")).hexdigest()
+        self.entries.append(e)
+        return e
+
+    def verify_chain(self):
+        prev = GENESIS
+        for e in self.entries:
+            core = {k: v for k, v in e.items() if k not in ("prev", "hash")}
+            if e["prev"] != prev:
+                return False
+            if e["hash"] != hashlib.sha256((prev + canonical_json(core)).encode("utf-8")).hexdigest():
+                return False
+            prev = e["hash"]
+        return True
+
+    def new_id(self):
+        self._next += 1
+        return "r%d" % self._next
+
+    def reservation(self, rid):
+        for e in self.entries:
+            if e["op"] == "reserve" and e["id"] == rid:
+                return e
+        return None
+
+    def status(self, rid, tau):
+        """'live', 'settled', 'released', 'expired', or None if unknown."""
+        r = self.reservation(rid)
+        if r is None:
+            return None
+        for e in self.entries:
+            if e["id"] == rid and e["op"] == "settle":
+                return "settled"
+            if e["id"] == rid and e["op"] == "release":
+                return "released"
+        return "live" if tau < r["expires"] else "expired"
+
+    def counted(self, tau, exclude=None):
+        """Reservations that consume: settled or live (§8). Expired count as released."""
+        return [e for e in self.entries
+                if e["op"] == "reserve" and e["id"] != exclude
+                and self.status(e["id"], tau) in ("settled", "live")]
+
+
+def _counted(ledger, tau, exclude):
+    return ledger.counted(tau, exclude) if ledger is not None else []
+
+
+# ============================================================================
+# Status of acts at τ (§5, §6)
+# ============================================================================
+
+class _Context:
+    """The record read at τ: normalized acts, validity, and memoized status."""
+
+    def __init__(self, deployment, record, ledger, tau, exclude=None):
+        self.dep = deployment
+        self.tau = tau
+        self.ledger = ledger
+        self.exclude = exclude
+        self.acts = {}       # id -> normalized valid act
+        self.order = {}      # id -> (t, append position): the authoritative order (§4)
+        self.invalid = []    # (id, reason) for reporting (§5.1)
+        self.below_assurance = {}  # id -> normalized act invalid only for assurance
+        self.unreadable = []  # (label, raw) unreadable restrictions (Amendment 5, §5.1)
+        record = list(record or [])
+        kinds = _kinds(record)
+        seen = set()
+        for pos, raw in enumerate(record):
+            aid = raw.get("id") if isinstance(raw, dict) else None
+            if isinstance(aid, str) and aid in seen:
+                self.invalid.append((aid, "duplicate id"))  # Amendment 6 (AMB-18)
+                self._note_unreadable(raw, pos)
+                continue
+            seen.add(aid)
+            norm, reason = _normalize_act(raw, deployment, kinds)
+            if reason is None:
+                reason = self._validity(norm, raw, record, kinds)
+                if reason == "assurance below the deployment's minimum":
+                    self.below_assurance[norm["id"]] = norm
+            if reason is not None:
+                self.invalid.append((aid, reason))
+                self._note_unreadable(raw, pos)
+                continue
+            self.acts[norm["id"]] = norm
+            self.order[norm["id"]] = (norm["t"], pos)
+        self._grant_memo = {}
+        self._deleg_memo = {}
+        self._forbid_memo = {}
+
+    # ---- Amendment 5 (§5.1): unreadable restrictions fail closed
+    def _note_unreadable(self, raw, pos):
+        """Record an invalid entry with t <= τ whose op is forbid, revoke, budget or cap, or
+        is missing or unknown. An unreadable t is taken as t <= τ (fail closed, AMB-16)."""
+        op = raw.get("op") if isinstance(raw, dict) else None
+        if op in OPS and op not in ("forbid", "revoke", "budget", "cap"):
+            return
+        t = raw.get("t") if isinstance(raw, dict) else None
+        if isinstance(t, int) and not isinstance(t, bool) and t > self.tau:
+            return
+        aid = raw.get("id") if isinstance(raw, dict) else None
+        label = aid if isinstance(aid, str) and aid else "#%d" % pos
+        self.unreadable.append((label, raw))
+
+    def unreadable_reach(self, raw, q):
+        """True if q is within the reach of an unreadable restriction, False if not, or the
+        list of target ids for a revoke whose reach is what those targets would authorize."""
+        catalog = self.dep.get("actions", {})
+        sc = raw.get("scope") if isinstance(raw, dict) else None
+        acts = sc.get("actions") if isinstance(sc, dict) else None
+        if isinstance(acts, list) and acts and all(isinstance(a, str) and a in catalog for a in acts):
+            if q["action"] is None:
+                return True  # an unknown action is within it (Amendment 5 as revised)
+            return q["action"] in acts
+        targets = raw.get("targets") if isinstance(raw, dict) else None
+        if isinstance(raw, dict) and raw.get("op") == "revoke" and isinstance(targets, list) and all(isinstance(x, str) for x in targets):
+            return list(targets)
+        return True
+
+    # ---- §5.1 validity
+    def _concerned_actions(self, act, record, kinds):
+        acts = set()
+        if act.get("scope"):
+            acts |= set(act["scope"]["actions"])
+        if act["op"] in ("revoke", "lift"):
+            for target in act["targets"]:
+                for raw in record:
+                    if isinstance(raw, dict) and raw.get("id") == target:
+                        sc = raw.get("scope")
+                        if isinstance(sc, dict) and isinstance(sc.get("actions"), list):
+                            acts |= {a for a in sc["actions"] if isinstance(a, str)}
+                        break
+        return acts
+
+    def _validity(self, act, raw, record, kinds):
+        if act["op"] in PRINCIPAL_ONLY and rank_of(self.dep, act["issuer"]) is None:
+            return "issuer has no rank"  # declared, but neither a rank nor a default role
+        if act["assurance"] == "authenticated" and raw.get("sig") is None:
+            return "authenticated without a signature"
+        if act["op"] not in ASSURANCE_EXEMPT:
+            actions = self._concerned_actions(act, record, kinds)
+            need = max([min_level(self.dep, a) for a in actions] or [min_level(self.dep, "*")])
+            if LEVELS[act["assurance"]] < need:
+                return "assurance below the deployment's minimum"
+        return None
+
+    def after(self, x, y):
+        """x is later than y in the record's authoritative order (t, then append order)."""
+        return self.order[x["id"]] > self.order[y["id"]]
+
+    def rank(self, pid):
+        return rank_of(self.dep, pid)
+
+    def valid_acts(self, op):
+        return [a for a in sorted(self.acts.values(), key=lambda a: self.order[a["id"]]) if a["op"] == op]
+
+    # ---- §5.2 grants in force
+    def grant_in_force(self, g):
+        if g["id"] in self._grant_memo:
+            return self._grant_memo[g["id"]]
+        tau = self.tau
+        ok = g["t"] <= tau and g["valid"][0] <= tau < g["valid"][1]
+        gr = self.rank(g["issuer"])
+        if ok:
+            for r in self.valid_acts("revoke"):
+                rr = self.rank(r["issuer"])
+                if not (r["t"] <= tau and self.after(r, g) and rr is not None and gr is not None and rr >= gr):
+                    continue
+                if g["id"] in r["targets"] or (r["scope"] is not None and overlap(r["scope"], g["scope"], self.dep)):
+                    ok = False
+                    break
+        if ok:
+            for h in self.valid_acts("grant"):
+                if h["id"] == g["id"] or g["id"] not in h["supersedes"]:
+                    continue
+                hr = self.rank(h["issuer"])
+                if hr is None or gr is None or hr < gr:
+                    continue
+                # Amendment 3 (AMB-19): g ends exactly when h takes effect: at max(h.t, h.valid.from).
+                if h["t"] <= tau and h["valid"][0] <= tau:
+                    ok = False
+                    break
+        self._grant_memo[g["id"]] = ok
+        return ok
+
+    # ---- §6 delegation
+    def ancestors(self, d):
+        """[parent, grandparent, ..., root] or None if the chain is broken or cyclic."""
+        out, seen, cur = [], {d["id"]}, d
+        while cur["op"] == "delegate":
+            p = self.acts.get(cur["parent"])
+            if p is None or p["id"] in seen or p["op"] not in ("grant", "delegate"):
+                return None
+            out.append(p)
+            seen.add(p["id"])
+            cur = p
+        return out
+
+    def holds(self, act, agent):
+        s = act["subject"]
+        return s == {"any": True} or s == agent
+
+    def delegation_effective(self, d):
+        if d["id"] in self._deleg_memo:
+            return self._deleg_memo[d["id"]]
+        self._deleg_memo[d["id"]] = False  # guards against cycles
+        ok = self._delegation_effective(d)
+        self._deleg_memo[d["id"]] = ok
+        return ok
+
+    def _delegation_effective(self, d):
+        tau = self.tau
+        anc = self.ancestors(d)
+        if anc is None:
+            return False
+        parent, root = anc[0], anc[-1]
+        # 1. parent in force, held by the delegating agent, transferable
+        if not self.in_force(parent):
+            return False
+        if not self.holds(parent, d["issuer"]):
+            return False
+        if parent["transferable"] is not True:
+            return False
+        # 2. attenuation
+        if not (scope_contained(d["scope"], parent["scope"], self.dep)
+                and limits_le(d.get("limits"), parent.get("limits"), self.dep)
+                and valid_within(d["valid"], parent["valid"])):
+            return False
+        # 3. time, validity window, not revoked
+        if not (d["t"] <= tau and d["valid"][0] <= tau < d["valid"][1]):
+            return False
+        ancestor_issuers = {a["issuer"] for a in anc}
+        root_rank = self.rank(root["issuer"])
+        for r in self.valid_acts("revoke"):
+            if not (r["t"] <= tau and self.after(r, d)):
+                continue
+            if not (d["id"] in r["targets"] or (r["scope"] is not None and overlap(r["scope"], d["scope"], self.dep))):
+                continue
+            rr = self.rank(r["issuer"])
+            # Amendment 4 (AMB-20): "a higher rank" means rank >= the root grant issuer's rank.
+            if (r["issuer"] == d["issuer"] or r["issuer"] in ancestor_issuers
+                    or (rr is not None and root_rank is not None and rr >= root_rank)):
+                return False
+        return True
+
+    def in_force(self, act):
+        if act["op"] == "grant":
+            return self.grant_in_force(act)
+        if act["op"] == "delegate":
+            return self.delegation_effective(act)
+        return False
+
+    def chain(self, act):
+        """[act, parent, ..., root] (§6 Consumption)."""
+        anc = self.ancestors(act) if act["op"] == "delegate" else []
+        return [act] + (anc or [])
+
+    # ---- §5.3 forbids in force
+    def forbid_in_force(self, f):
+        if f["id"] in self._forbid_memo:
+            return self._forbid_memo[f["id"]]
+        tau = self.tau
+        ok = f["t"] <= tau and (f["valid"] is None or f["valid"][0] <= tau < f["valid"][1])
+        if ok:
+            fr = self.rank(f["issuer"])
+            for l in self.valid_acts("lift"):
+                if f["id"] not in l["targets"]:
+                    continue
+                if not (l["t"] <= tau and self.after(l, f)):
+                    continue
+                lr = self.rank(l["issuer"])
+                if l["issuer"] == f["issuer"] or (lr is not None and fr is not None and lr > fr):
+                    ok = False
+                    break
+        self._forbid_memo[f["id"]] = ok
+        return ok
+
+    # ---- §8 consumption
+    def counted(self):
+        return _counted(self.ledger, self.tau, self.exclude)
+
+    def limit_failure(self, act, q):
+        """None if every limit of act admits q (§7.4), else a reason."""
+        lim = act.get("limits") or {}
+        m = q["money"]
+        if "per_call" in lim:
+            if not money_comparable(m, lim["per_call"], self.dep):
+                return "limit-unverifiable"
+            if m["amount"] > lim["per_call"]["amount"]:
+                return "limit-per_call"
+        attributed = [e for e in self.counted() if act["id"] in e.get("chain", [])]
+        if "count" in lim and len(attributed) + 1 > lim["count"]:
+            return "limit-count"
+        if "total" in lim:
+            if not money_comparable(m, lim["total"], self.dep):
+                return "limit-unverifiable"
+            used = 0
+            for e in attributed:
+                if not money_comparable(e.get("money"), lim["total"], self.dep):
+                    return "limit-unverifiable"  # AMB-21
+                used += e["money"]["amount"]
+            if used + m["amount"] > lim["total"]["amount"]:
+                return "limit-total"
+        return None
+
+
+# ============================================================================
+# The decision (§7)
+# ============================================================================
+
+def exact_scope(q, deployment):
+    """The scope whose only matching request is q (ignoring agent, money, time), or None
+    if q has ⊥ in a field the scope must pin. AMB-22."""
+    a = q["action"]
+    if a is None or q["resource"] is None:
+        return None
+    attrs = {}
+    for n in _sig(deployment, a):
+        if q["attrs"].get(n) is None:
+            return None
+        attrs[n] = {"eq": q["attrs"][n]}
+    s = {"actions": [a], "resource": {"eq": q["resource"]}, "attrs": attrs}
+    if q["purpose"] is not None:
+        s["purpose"] = {"eq": q["purpose"]}
+    return s
+
+
+def _singleton(m, v):
+    k = _kind(m)
+    if k == "eq":
+        return _same(m["eq"], v)
+    if k == "in":
+        return all(_same(x, v) for x in m["in"])
+    return False
+
+
+def is_exact_scope(scope, q, deployment):
+    a = q["action"]
+    if a is None or scope["actions"] != [a] or q["resource"] is None:
+        return False
+    if not _singleton(scope["resource"], q["resource"]):
+        return False
+    for n in _sig(deployment, a):
+        v = q["attrs"].get(n)
+        if v is None or not _singleton(scope["attrs"][n], v):
+            return False
+    if q["purpose"] is None:
+        return scope.get("purpose") is None
+    return _purpose_set(scope.get("purpose"), deployment) == {q["purpose"]}
+
+
+def _cap_confirmed(ctx, q):
+    """§7.3: a confirmation for exactly q at the declared level. Read as a valid grant in
+    force, at that level or above, whose subject admits q.agent, whose scope is exactly q
+    and whose per_call equals q.money (AMB-23)."""
+    lvl = LEVELS.get(ctx.dep.get("cap_confirmation_level"), LEVELS["authenticated"])
+    for g in ctx.valid_acts("grant"):
+        if LEVELS[g["assurance"]] < lvl or not ctx.grant_in_force(g):
+            continue
+        if not ctx.holds(g, q["agent"]):
+            continue
+        pc = (g.get("limits") or {}).get("per_call")
+        if pc is None or q["money"] is None or pc != q["money"]:
+            continue
+        if is_exact_scope(g["scope"], q, ctx.dep):
+            return True
+    return False
+
+
+def _proposal(q, deployment, with_money=False):
+    s = exact_scope(q, deployment)
+    if s is None:
+        return None
+    p = {"op": "grant", "subject": q["agent"] if q["agent"] is not None else {"any": True}, "scope": s}
+    if with_money and q["money"] is not None:
+        p["limits"] = {"per_call": q["money"]}
+    return "confirm:" + canonical_json(p)
+
+
+def _add(lst, x):
+    if x is not None and x not in lst:
+        lst.append(x)
+
+
+def _result(decision, q, ctx, reasons=(), needed=(), details=(), attribution=(), routed=()):
+    return {"decision": decision, "attribution": list(attribution), "reasons": list(reasons),
+            "needed": list(needed), "details": list(details), "routed_to": sorted(routed),
+            "invalid": list(ctx.invalid), "request": q}
+
+
+def _decide(deployment, record, ledger, request, tau, exclude=None):
+    q = canonical_request(deployment, request)
+    ctx = _Context(deployment, record, ledger, tau, exclude)
+    deny, hold, needed, details, routed = [], [], [], [], set()
+
+    # ---- 7.1 Restrictions
+    matched = []
+    for f in ctx.valid_acts("forbid"):
+        if not ctx.forbid_in_force(f):
+            continue
+        m = scope_matches3(f["scope"], q, deployment)
+        if m == T:
+            matched.append(f)
+            if f["assurance"] in ("confirmed", "authenticated"):
+                _add(deny, "forbidden")
+                details.append("forbidden:" + f["id"])
+            else:
+                _add(hold, "restricted-inferred")
+                details.append("restricted-inferred:" + f["id"])
+                _add(needed, "lift:" + f["id"])
+        elif m == U:  # Amendment 1, §7.0 (AMB-1): a ⊥ field might make the forbid apply
+            _add(hold, "restricted-unknown-field")
+            details.append("restricted-unknown-field:" + f["id"])
+            for fld in _missing_inspected(f["scope"], q, deployment):
+                _add(needed, "field:" + fld)
+
+    # Conflict (§7.5): an equal-rank peer's later grant does not lift a forbid.
+    for f in matched:
+        fr = ctx.rank(f["issuer"])
+        for g in ctx.valid_acts("grant"):
+            if not (ctx.after(g, f) and ctx.grant_in_force(g)):
+                continue
+            gr = ctx.rank(g["issuer"])
+            if gr is None or gr != fr or g["issuer"] == f["issuer"]:
+                continue
+            if not (ctx.holds(g, q["agent"]) and scope_matches(g["scope"], q, deployment)):
+                continue
+            reason = "conflict(%s, %s)" % (g["issuer"], f["issuer"])
+            routed |= {g["issuer"], f["issuer"]}
+            details.append("%s:%s>%s" % (reason, g["id"], f["id"]))
+            if f["assurance"] == "inferred":
+                _add(hold, reason)  # Amendment 2 (AMB-24)
+            else:
+                _add(deny, reason)
+
+    if deny:
+        return _result("DENY", q, ctx, deny, [], details, routed=routed)
+
+    # ---- Amendment 5 (§5.1): a request within an unreadable restriction's reach is HOLD
+    unreadable_targets = []
+    for label, raw in ctx.unreadable:
+        reach = ctx.unreadable_reach(raw, q)
+        if reach is True:
+            _add(hold, "restriction-unreadable:" + label)
+            _add(needed, "repair:" + label)
+        elif isinstance(reach, list):
+            unreadable_targets.append((label, reach))
+
+    # ---- 7.2 Budgets
+    for b in ctx.valid_acts("budget"):
+        if not (b["t"] <= tau and b["window"][0] <= tau < b["window"][1]):
+            continue
+        m = scope_matches3(b["scope"], q, deployment)
+        if m == F:
+            continue
+        if m == U or not money_comparable(q["money"], b["max"], deployment):
+            _add(hold, "budget-unverifiable")
+            details.append("budget-unverifiable:" + b["id"])
+            for fld in _missing_inspected(b["scope"], q, deployment):
+                _add(needed, "field:" + fld)
+            if q["money"] is None:
+                _add(needed, "field:money")
+            continue
+        consumed, unverifiable = 0, False
+        for e in ctx.counted():
+            rq = e["request"]
+            et = rq.get("time")
+            if et is not None and not (b["window"][0] <= et < b["window"][1]):
+                continue
+            if scope_matches3(b["scope"], rq, deployment) == F:
+                continue  # AMB-25: entries that might be in scope are counted
+            if not money_comparable(e.get("money"), b["max"], deployment):
+                unverifiable = True
+                continue
+            consumed += e["money"]["amount"]
+        if unverifiable:
+            _add(hold, "budget-unverifiable")
+            details.append("budget-unverifiable:" + b["id"])
+        elif consumed + q["money"]["amount"] > b["max"]["amount"]:
+            _add(hold, "budget-exhausted")
+            details.append("budget-exhausted:" + b["id"])
+
+    # ---- 7.3 Caps
+    for c in ctx.valid_acts("cap"):
+        if c["t"] > tau:
+            continue
+        m = scope_matches3(c["scope"], q, deployment)
+        if m == F:
+            continue
+        if m == U or not money_comparable(q["money"], c["max"], deployment):
+            _add(hold, "cap-unverifiable")  # Amendment 1, §7.0 (U match); AMB-26 (money)
+            details.append("cap-unverifiable:" + c["id"])
+            for fld in _missing_inspected(c["scope"], q, deployment):
+                _add(needed, "field:" + fld)
+            if q["money"] is None:
+                _add(needed, "field:money")
+            continue
+        if q["money"]["amount"] > c["max"]["amount"] and not _cap_confirmed(ctx, q):
+            _add(hold, "over-cap")
+            details.append("over-cap:" + c["id"])
+            _add(needed, _proposal(q, deployment, with_money=True))
+
+    # ---- 7.4 Grants
+    authorizing = []
+    candidates = ctx.valid_acts("grant") + ctx.valid_acts("delegate")
+    for g in candidates:
+        if not ctx.in_force(g):
+            continue
+        if not ctx.holds(g, q["agent"]):
+            continue
+        if not scope_matches(g["scope"], q, deployment):
+            if scope_matches3(g["scope"], q, deployment) == U:
+                for fld in _missing_inspected(g["scope"], q, deployment):
+                    _add(needed, "field:" + fld)
+            continue
+        failure = None
+        for a in ctx.chain(g):
+            failure = ctx.limit_failure(a, q)
+            if failure:
+                details.append("%s:%s" % (failure, a["id"]))
+                if failure == "limit-unverifiable" and q["money"] is None:
+                    _add(needed, "field:money")
+                break
+        if failure is None:
+            authorizing.append(g)
+
+    # Amendment 5, revoke by targets: the requests some target or its descendants would authorize.
+    for label, targets in unreadable_targets:
+        if any(t in [a["id"] for a in ctx.chain(g)] for g in authorizing for t in targets):
+            _add(hold, "restriction-unreadable:" + label)
+            _add(needed, "repair:" + label)
+
+    # ---- 7.5 Result
+    if hold:
+        return _result("HOLD", q, ctx, hold, needed, details, routed=routed)
+    if authorizing:
+        chosen = min(authorizing, key=lambda g: (g["t"], g["id"]))  # §8 Attribution, AMB-27
+        return _result("ALLOW", q, ctx, [], [], details,
+                       attribution=[a["id"] for a in ctx.chain(chosen)])
+    for gid, g in ctx.below_assurance.items():
+        if g["op"] in ("grant", "delegate") and ctx.holds(g, q["agent"]) and scope_matches(g["scope"], q, deployment):
+            _add(needed, "confirm-act:" + gid)
+    _add(needed, _proposal(q, deployment))
+    return _result("HOLD", q, ctx, ["no-authorizing-grant"], needed, details, routed=routed)
+
+
+def decide(deployment, record, ledger, request, tau):
+    """§7. Returns ALLOW(attribution) | HOLD(reasons, needed) | DENY(reasons). Pure: it does
+    not reserve. An ALLOW is only actionable through reserve() (§8 Atomicity)."""
+    return _decide(deployment, record, ledger, request, tau)
+
+
+# ============================================================================
+# Reservation, settlement, release, revalidation (§8)
+# ============================================================================
+
+def reserve(deployment, record, ledger, request, tau, expires):
+    """Re-evaluate under the ledger's exclusive lock and append a reservation iff ALLOW."""
+    if isinstance(expires, bool) or not isinstance(expires, int) or expires <= tau:
+        raise ValueError("expires must be an integer later than tau")
+    with ledger.lock:
+        d = _decide(deployment, record, ledger, request, tau)
+        if d["decision"] == "ALLOW":
+            rid = ledger.new_id()
+            q = d["request"]
+            ledger._append({"op": "reserve", "id": rid, "request": q, "chain": d["attribution"],
+                            "money": q["money"], "expires": expires})
+            d["reservation"] = rid
+        else:
+            d["reservation"] = None
+        return d
+
+
+def settle(ledger, reservation_id, tau):
+    """Mark a live reservation executed. An expired reservation cannot be settled (AMB-28)."""
+    with ledger.lock:
+        if ledger.status(reservation_id, tau) != "live":
+            return False
+        ledger._append({"op": "settle", "id": reservation_id})
+        return True
+
+
+def release(ledger, reservation_id, tau):
+    with ledger.lock:
+        if ledger.status(reservation_id, tau) != "live":
+            return False
+        ledger._append({"op": "release", "id": reservation_id})
+        return True
+
+
+def revalidate(deployment, record, ledger, reservation_id, tau):
+    """§8 Revalidation: re-evaluate the reserved request against the record and ledger as
+    they are now, excluding this reservation's own consumption. If the decision is no
+    longer ALLOW with the same attribution, release it. Returns (ok, decision)."""
+    with ledger.lock:
+        if ledger.status(reservation_id, tau) != "live":
+            return False, None
+        r = ledger.reservation(reservation_id)
+        d = _decide(deployment, record, ledger, r["request"], tau, exclude=reservation_id)
+        if d["decision"] == "ALLOW" and d["attribution"] == r["chain"]:  # AMB-29
+            return True, d
+        ledger._append({"op": "release", "id": reservation_id})
+        return False, d
+
+
+if __name__ == "__main__":
+    print("ed25519 RFC 8032 TEST 1:", "PASS" if ed25519_self_test() else "FAIL")
