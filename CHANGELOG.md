@@ -19,6 +19,13 @@ earlier releases were not retroactively documented.
 - `integrate_check.py`: I7 re-derivation for every report; `--releases` replays a release history (I8);
   `--compaction` re-derives a certificate's decisions in every listed future.
 
+### Fixed
+- `integrate`, I7: a private confirmation of a visible interpretation was not read as a private statement, so a
+  reader's report could call an action executable while the full record prohibited it, and `integrate_check.py`
+  accepted it. A confirmation now states its subject's position on the component it confirms: the internal report
+  lists it under `confidentiality_violations` and the checker fails the reader's report, as for any private
+  statement the law's confidentiality declaration does not allow. The gate was not affected.
+
 ## [1.92.0] - 2026-12-26
 
 ### Added

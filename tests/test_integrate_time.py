@@ -181,3 +181,29 @@ def test_checker_verifies_compaction_certificates_and_rejects_overreach():
         assert C.check_compaction(case, today) == []
         overreach += bool(C.check_compaction(case, dict(today, scenarios=sc)))
     assert overreach > 0
+
+
+def test_a_private_confirmation_is_a_private_statement():
+    """A visible interpretation ("forbid", recorded by an agent for finance) confirmed privately by finance is finance's
+    private position on ops. The declared law does not let finance hold one there, so the record must be refused: the
+    internal report lists the violation and the checker fails the reader's report, which cannot see the confirmation
+    and would otherwise call ops executable while the full record prohibits it."""
+    acts = I.spec_actions(DECLARED, SPECS[:1])
+    ev = B.H().set("ops", "permit", "finance").fact("verified", True, "kyc").ev
+    ev.append({"id": "s1", "target": "ops", "op": "set", "value": "forbid", "by": "finance", "via": "agent",
+               "at": "2026-12-20"})
+    ev.append({"id": "k1", "by": "finance", "confirms": "s1", "at": "2026-12-21", "private_to": ["finance"]})
+    assert W.profile(DECLARED, [W._strip(e) for e in I.admitted(ev)], acts)[0][0] == W.PROHIBITED
+    assert I.declaration_violations(DECLARED, ev) == [{"event": "k1", "by": "finance", "target": "ops"}]
+    internal = I.integrate(DECLARED, ev, acts, futures=False)
+    assert internal["confidentiality_violations"] == [{"event": "k1", "by": "finance", "target": "ops"}]
+    case = {"law": DECLARED, "events": ev, "actions": SPECS[:1]}
+    r = rep(DECLARED, ev, "agent")
+    assert any("k1" in f for f in C.check_scope(case, r, "agent"))
+    # A public confirmation is no violation, and the reader then sees the prohibition itself.
+    pub = [dict(e) for e in ev]
+    pub[-1].pop("private_to")
+    assert I.declaration_violations(DECLARED, pub) == []
+    r = rep(DECLARED, pub, "agent")
+    assert r["decisions"]["ops"]["status"] != W.AUTHORIZED and not r["authority"]["ops"]["executable"]
+    assert C.check_scope({"law": DECLARED, "events": pub, "actions": SPECS[:1]}, r, "agent") == []

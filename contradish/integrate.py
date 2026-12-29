@@ -303,11 +303,23 @@ def declaration_violations(law: dict, events: Sequence[dict]) -> List[dict]:
     internal report lists any that exist, and the checker fails every report on a record that has them."""
     out = []
     for e in events:
-        c = law["components"].get(e.get("target"))
+        target = _stated_target(events, e)
+        c = law["components"].get(target)
         if c and e.get("private_to") and e.get("by") in (set(c.get("owners") or []) | set(c.get("roots") or [])) \
-                and e.get("by") not in confidential_parties(law, e["target"]):
-            out.append({"event": e.get("id"), "by": e.get("by"), "target": e.get("target")})
+                and e.get("by") not in confidential_parties(law, target):
+            out.append({"event": e.get("id"), "by": e.get("by"), "target": target})
     return out
+
+
+def _stated_target(events: Sequence[dict], e: dict):
+    """The component an event states a position on. A confirmation states its subject's position on the component of
+    the interpretation it confirms: a private confirmation of a visible interpretation is a private statement there."""
+    if e.get("confirms"):
+        for x in events:
+            if x.get("id") == e["confirms"] and x.get("by") == e.get("by"):
+                return x.get("target")
+        return None
+    return e.get("target")
 
 
 def completions(law: dict, events: Sequence[dict], reader: Optional[str], needs: Optional[Sequence[str]] = None,

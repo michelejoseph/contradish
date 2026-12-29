@@ -303,11 +303,15 @@ def check_scope(case, rep, reader):
     if auth is None:
         return ["I7: the report has no authority section (scope and executability of each decision)"]
     for e in events:
-        c = law["components"].get(e.get("target"))
+        target = e.get("target")
+        if e.get("confirms"):                 # a confirmation states its subject's position on what it confirms
+            target = next((x.get("target") for x in events
+                           if x.get("id") == e["confirms"] and x.get("by") == e.get("by")), None)
+        c = law["components"].get(target)
         if c and e.get("private_to") and e.get("by") in (set(c.get("owners") or []) | set(c.get("roots") or [])) \
-                and e.get("by") not in confidential(law, e["target"]):
+                and e.get("by") not in confidential(law, target):
             fails.append(f"I7: event {e.get('id')} is private, but the law does not let {e.get('by')} hold a "
-                         f"confidential position on {e['target']}; executability in any reader's view rests on that")
+                         f"confidential position on {target}; executability in any reader's view rests on that")
     full_comps, _, _ = derive(law, admit(events))
     for a in actions:
         if "rule" not in a:
