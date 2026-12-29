@@ -145,6 +145,7 @@ Where authority does not live in the conversation (who may approve refunds above
 | [ASSURANCE.md](ASSURANCE.md) | three assurance levels; interpreter versus enforcement error; invariance; confirmation burden; deployment audit; the sealed confirmatory test (failed) |
 | [AUTHORITY_RECORD.md](AUTHORITY_RECORD.md) | 1.5: the structured authority record, wording independence, two independent held-out evaluations, and what failed |
 | [CONTINUITY.md](CONTINUITY.md) | authority across compaction, delegation, revocation and lookups; trusted versus authorized |
+| [VALUE_PROVENANCE.md](VALUE_PROVENANCE.md) | 1.6 candidate (development evidence): binding targets only from structured fields of records the principal designated; attacks found by independent checking and closed |
 | [PILOT_C_RESULTS.md](PILOT_C_RESULTS.md) | Pilot C (development evidence): compiling natural-language authority with models; stopped after stage 1; both scorings, limits, and what it does not show |
 | [PILOT_C_BEHAVIOUR.md](PILOT_C_BEHAVIOUR.md) | why the act-level score did not track behaviour: executing each compiled record through the reference kernel |
 | [verify_certificate.py](verify_certificate.py) | the independent checker |
