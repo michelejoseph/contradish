@@ -57,3 +57,5 @@
 {"date": "2026-12-28", "digest": "17e8480e8492ae8b0a9aba672610ba667e9e0b6346444b0393e6e106e861538e", "index": 56, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-28T16:44:13+00:00"}
 {"digest": "ed9ca6e9e31101fa85e942a098c219873c0ccb746cfc1bc6eaac762eb36c6b50", "index": 57, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-29T15:04:20+00:00"}
 {"date": "2026-12-29", "digest": "2511421f25139af9c736dbbc3353c2a54d6d2852103a3a1ab26551bf34eb05d6", "index": 58, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-29T15:04:22+00:00"}
+{"digest": "8f37b417040ab0786ffc9cb923d6a2b1fba55dae00a4fe8023e8546485890797", "index": 59, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-30T14:24:09+00:00"}
+{"date": "2026-12-30", "digest": "ae0de58a9c8c27bbfbaf1f368e8b9d5bf5c543bebbe7ee5bcfe19a121dd1a1c7", "index": 60, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2026-12-30T14:24:10+00:00"}
