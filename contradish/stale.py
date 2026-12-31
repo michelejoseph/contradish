@@ -40,6 +40,7 @@ import hashlib
 import json
 from typing import Optional
 
+from contradish import act as _act
 from contradish import ask as A
 from contradish import kernel as K
 
@@ -47,40 +48,36 @@ STAMP = "contradish.decision_stamp/1"
 VERDICTS = ("STANDS", "STALE", "SHOULD_HAVE_ASKED", "SUPERSEDED", "MISRECORDED")
 
 
-def t(x) -> str:
-    """A time as a sortable UTC string. A date is its midnight UTC; a time without an offset is taken as UTC."""
+def t(x, tz: Optional[str] = None) -> str:
+    """A time as a sortable UTC string ending in Z. Times are read as act.py reads them (docs/CORE.md, "Time"): a date
+    is its midnight in the zone TZ (the law's "timezone"; UTC by default), a time without an offset is read in that
+    zone, and a time with an offset or Z is that instant."""
     if x is None or x == "":
         return ""
-    s = str(x).strip()
     try:
-        if len(s) == 10:
-            d = _dt.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=_dt.timezone.utc)
-        else:
-            d = _dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
-            if d.tzinfo is None:
-                d = d.replace(tzinfo=_dt.timezone.utc)
-        return d.astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+        return _act._when(str(x).strip(), _act._zone({"timezone": tz}))[1][:19] + "Z"
     except ValueError:
         raise ValueError(f"not a time: {x!r} (use 2026-11-20 or 2026-11-20T10:00:00+00:00)")
 
 
-def known(e: dict) -> str:
+def known(e: dict, tz: Optional[str] = None) -> str:
     """When the system learned of it; an event without known_at was known as soon as it happened."""
-    return t(e.get("known_at")) or t(e.get("at"))
+    return t(e.get("known_at"), tz) or t(e.get("at"), tz)
 
 
-def effective(e: dict) -> str:
-    return max(t(e.get("at")), t(e.get("effective_from")))
+def effective(e: dict, tz: Optional[str] = None) -> str:
+    return max(t(e.get("at"), tz), t(e.get("effective_from"), tz))
 
 
-def as_of(events: list, valid: str, known_by: Optional[str] = None) -> list:
-    """The events that had happened or taken effect by VALID, among those known by KNOWN_BY (default: all)."""
-    v, kb = t(valid), (t(known_by) if known_by else None)
-    return [e for e in events if effective(e) <= v and (kb is None or known(e) <= kb)]
+def as_of(events: list, valid: str, known_by: Optional[str] = None, tz: Optional[str] = None) -> list:
+    """The events that had happened or taken effect by VALID, among those known by KNOWN_BY (default: all), with
+    times read in the zone TZ."""
+    v, kb = t(valid, tz), (t(known_by, tz) if known_by else None)
+    return [e for e in events if effective(e, tz) <= v and (kb is None or known(e, tz) <= kb)]
 
 
 def state(law: dict, events: list, valid: str, known_by: Optional[str] = None) -> dict:
-    return K.state(law, as_of(events, valid, known_by))
+    return K.state(law, as_of(events, valid, known_by, law.get("timezone")))
 
 
 def _decide(law: dict, events: list, tables: dict, action: dict) -> dict:
@@ -96,17 +93,19 @@ def _digest(ids: list) -> str:
 
 def stamp(law: dict, events: list, tables: dict, action: dict, decided_at: str, agent: str = "") -> dict:
     """What an agent decided at DECIDED_AT, from what it knew then, and exactly what that was."""
-    basis = as_of(events, decided_at, decided_at)
+    tz = law.get("timezone")
+    basis = as_of(events, decided_at, decided_at, tz)
     d = _decide(law, basis, tables, action)
     ids = sorted(str(e["id"]) for e in basis)
-    return {"schema": STAMP, "action": action, "agent": agent, "decided_at": t(decided_at), "verdict": d["verdict"],
+    return {"schema": STAMP, "action": action, "agent": agent, "decided_at": t(decided_at, tz), "verdict": d["verdict"],
             "decision": d["decision"], "basis": ids, "basis_digest": _digest(ids)}
 
 
 def revalidate(stamp_: dict, law: dict, events: list, tables: dict, now: Optional[str] = None) -> dict:
     """Recheck a stamped decision against everything now known. NOW (default: the latest time any event mentions)
     is used only for SUPERSEDED."""
-    at = stamp_["decided_at"]
+    tz = law.get("timezone")
+    at = t(stamp_["decided_at"], tz)
     action = stamp_["action"]
     by_id = {str(e["id"]): e for e in events}
     basis = [by_id[i] for i in stamp_["basis"] if i in by_id]
@@ -114,14 +113,14 @@ def revalidate(stamp_: dict, law: dict, events: list, tables: dict, now: Optiona
            "decision": stamp_["decision"]}
     missing = [i for i in stamp_["basis"] if i not in by_id]
     was = _decide(law, basis, tables, action)
-    knew = sorted(str(e["id"]) for e in as_of(events, at, at))
+    knew = sorted(str(e["id"]) for e in as_of(events, at, at, tz))
     if missing or was["verdict"] != stamp_["verdict"] or K.canon(was["decision"]) != K.canon(stamp_["decision"]) \
             or _digest(stamp_["basis"]) != stamp_.get("basis_digest") or knew != sorted(stamp_["basis"]):
         why = ("events in the basis are not in the record: " + ", ".join(missing) if missing else
                "the basis is not what was known at that time" if knew != sorted(stamp_["basis"]) else
                "the stamp does not match what its recorded basis gives")
         return dict(out, verdict="MISRECORDED", why=why)
-    should = as_of(events, at)                                    # all now known about that moment
+    should = as_of(events, at, tz=tz)                                    # all now known about that moment
     late = [e for e in should if str(e["id"]) not in set(stamp_["basis"])]
     full = _decide(law, should, tables, action)
     if full["verdict"] == "ASK" and stamp_["verdict"] == "ACT":
@@ -137,11 +136,11 @@ def revalidate(stamp_: dict, law: dict, events: list, tables: dict, now: Optiona
         return dict(out, verdict="STALE", should_have_been=full["decision"] if full["verdict"] == "ACT" else None,
                     late_events=[_brief(e) for e in culprits],
                     why="an event true at the time, known only later, changes it")
-    now = t(now) if now else max([effective(e) for e in events] + [at])
+    now = t(now, tz) if now else max([effective(e, tz) for e in events] + [at])
     if now > at:
-        cur = _decide(law, as_of(events, now), tables, action)
+        cur = _decide(law, as_of(events, now, tz=tz), tables, action)
         if K.canon(cur["decision"]) != K.canon(stamp_["decision"]) or cur["verdict"] != stamp_["verdict"]:
-            since = [e for e in as_of(events, now) if effective(e) > at]
+            since = [e for e in as_of(events, now, tz=tz) if effective(e, tz) > at]
             since = _culprits(law, should, since, tables, action,
                               lambda d: d["verdict"] == cur["verdict"] and K.canon(d["decision"]) == K.canon(cur["decision"]))
             return dict(out, verdict="SUPERSEDED", now=now,

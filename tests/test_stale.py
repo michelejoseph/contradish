@@ -14,8 +14,8 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def test_times_and_as_of():
-    assert T.t("2026-11-20") == "2026-11-20T00:00:00"
-    assert T.t("2026-11-20T10:00:00-07:00") == "2026-11-20T17:00:00"
+    assert T.t("2026-11-20") == "2026-11-20T00:00:00Z"
+    assert T.t("2026-11-20T10:00:00-07:00") == "2026-11-20T17:00:00Z"
     with pytest.raises(ValueError):
         T.t("yesterday")
     e = {"id": "x", "at": "2026-11-25", "effective_from": "2026-12-01", "known_at": "2026-11-25"}

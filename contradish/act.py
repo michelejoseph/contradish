@@ -439,7 +439,10 @@ def _law(con: dict) -> dict:
         comps[lid] = {"kind": "ledger", "record": list(L["record"]), "settle": list(L["settle"])}
     for cid, c in (con.get("carried") or {}).items():
         comps[cid] = copy.deepcopy(c)
-    return {"schema": K.SCHEMA, "components": comps}
+    law = {"schema": K.SCHEMA, "components": comps}
+    if con.get("timezone") not in (None, "UTC", "Z"):       # read by stale.py; absent means UTC (old digests unchanged)
+        law["timezone"] = con["timezone"]
+    return law
 
 
 def govern(con: dict, utterances: list) -> dict:

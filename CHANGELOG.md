@@ -7,6 +7,10 @@ earlier releases were not retroactively documented.
 ## [Unreleased]
 
 ### Fixed
+- `stale`: dates and times without an offset were read as UTC whatever zone the constitution declared. They are now
+  read in the law's `"timezone"` (carried by `act.law`; absent means UTC, so existing law digests are unchanged),
+  with act.py's strict time format; `stale_check.py` mirrors it. Stamps record `decided_at` with a trailing `Z`.
+  Regression tests: `tests/test_stale_timezone.py`.
 - `act.govern`: a change sent earlier today with a time of day was rejected as not yet in force (a timestamp was
   compared with today's date as strings). Times are now parsed, converted into the constitution's `"timezone"`
   (UTC by default; fixed offsets and IANA names), judged by calendar day, and ordered by instant (effective time,

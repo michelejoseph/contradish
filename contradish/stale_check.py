@@ -24,17 +24,21 @@ _s.loader.exec_module(AC)
 KC = AC.KC
 
 
+_t = importlib.util.spec_from_file_location("_act_for_stale", os.path.join(_here, "act_check.py"))
+ACT = importlib.util.module_from_spec(_t)
+_t.loader.exec_module(ACT)
+ZONE = [None]          # the law's "timezone" while a certificate is checked (UTC when absent)
+
+
 def utc(x):
+    """A time read as act_check reads it (a date is midnight in the law's zone; a time with no offset is in that
+    zone), as a UTC string ending in Z."""
     if x is None or x == "":
         return ""
-    s = str(x).strip()
-    if len(s) == 10:
-        d = datetime.datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=datetime.timezone.utc)
-    else:
-        d = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
-        if d.tzinfo is None:
-            d = d.replace(tzinfo=datetime.timezone.utc)
-    return d.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    try:
+        return ACT.when(str(x).strip(), {"timezone": ZONE[0]})[1][:19] + "Z"
+    except ACT.Malformed:
+        raise ValueError(f"not a time: {x!r}")
 
 
 def when_true(e):
@@ -87,7 +91,7 @@ def smallest(law, tables, base, late, action, want):
 
 
 def expected(law, tables, events, st, now):
-    at = st["decided_at"]
+    at = utc(st["decided_at"])
     action = st["action"]
     by = {str(e["id"]): e for e in events}
     knew = sorted(str(e["id"]) for e in pick(events, at, at))
@@ -130,6 +134,7 @@ def check(cert):
     if hashlib.sha256(AC.cj(body).encode("utf-8")).hexdigest() != cert.get("digest"):
         probs.append("the digest does not match the certificate")
     law, tables, events = cert["law"], cert["tables"], cert["events"]
+    ZONE[0] = law.get("timezone")
     results = cert["result"]["results"]
     if len(results) != len(cert["stamps"]):
         return probs + ["one result per stamp is required"]

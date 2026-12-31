@@ -20,6 +20,13 @@ An event is true from the later of `at` and `effective_from`, and known from `kn
 know at time T is every event true by T **and** known by T. What should have been decided at T is every event
 true by T, whenever it became known.
 
+Times are read as `act` reads them (docs/CORE.md, "Time"): in the law's `"timezone"` (UTC when absent;
+`act.law(constitution)` carries the constitution's zone). A bare date is midnight in that zone, a time without an
+offset is read in that zone, and a time with an offset or `Z` is that instant. Times are compared as UTC instants,
+and stamps record `decided_at` as a UTC time ending in `Z`. Until December 2026 this module read dates and times
+without an offset as UTC whatever zone the constitution declared; `tests/test_stale_timezone.py` pins the
+correction.
+
 ## Stamps
 
 `contradish.stale.stamp(law, events, tables, action, decided_at, agent)` records the decision, or the questions
