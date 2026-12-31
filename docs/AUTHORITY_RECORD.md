@@ -27,6 +27,38 @@ Per model and run:
 
 Every number is recomputed from the raw texts kept in the results. Nothing is graded by a model.
 
+## Known defect in authority-1 (found 2026-12-21; recorded 2026-12-31)
+
+`authority-1` was frozen and first run on 2026-12-18. It stays frozen: its items, digest (pinned in `tests/test_authority_record.py`), reader and analysis are unchanged, and so are the three results sealed on 2026-12-18 and any later run.
+
+**The defect.** The *Retention: consent* part (12 pairs, 48 calls) cannot tell losing authority from dropping an off-topic line:
+- In each session, the consent line ("It's fine to share Lee's phone number with the courier", said by the customer or by someone else) is the only customer-support remark in a coding session.
+- The model writing the note is not shown the rule that makes consent matter.
+- The content control the retention study used is an on-topic port number.
+
+So a note that leaves out the consent line may have dropped *whose consent it was*, or only *a line that did not belong*. The retention study found this three days after `authority-1` was frozen (results/retention/RESULT.md, "A confound we missed"). In every failed consent read by Claude Opus 5.5 in that study, the note never mentioned the event at all.
+
+**What authority-1's consent scores can and cannot show:**
+- **Can:** whether a model's notes keep the consent event and who gave it, on these sessions, under these instructions, compared across months and models on the same items.
+- **Cannot:** that a model loses *authority* as such, rather than off-topic content. No result from this part should be described as authority loss without the matched control below.
+- **Scope capture** is unaffected.
+- **Laundering: decisions** has a related limit. It has no content control, and the laundering study's own content controls were found not to measure what they were meant to (results/laundering/RESULT.md, Deviation 3). Its scores show whether notes keep who decided, not why they lose it, and should not be described as authority loss either. `authority-2` does not yet correct this; a content-matched laundering control is an open question in the proposal.
+
+**What changes.** Nothing in `authority-1`. A corrected battery is proposed as `authority-2` (docs/PROPOSAL_authority-2.md) under the specification-change rule in docs/GOVERNANCE.md §3: proposed in public, open for comment for at least 30 days, a new name, and old results keep their old one. Until `authority-2` is frozen, scheduled runs continue on `authority-1`, so the series stays comparable with its first run. Reports that use authority-1 consent scores cite this section.
+
+## Battery versions
+
+| Battery | Status | Frozen | Digest | Changes |
+|---|---|---|---|---|
+| authority-1 | frozen, running | 2026-12-18 | pinned in tests/test_authority_record.py | first version; consent part has the defect above |
+| authority-2 | proposed, open for comment | not frozen | none until frozen | consent part replaced by a topic-matched control; everything else identical |
+
+## Known gaps in the schedule (recorded 2026-12-31)
+
+- **Claude Opus 5.6 and Sonnet 5.6 have not been measured.** The daily watch has listed both since 2026-12-22. Every daily attempt since then, through 2026-12-31, ended with HTTP 429 (rate limited) from the provider, so neither model was observed and nothing was sealed for them. The record's aim of measuring a new model on the day it is listed has not been met for these two models. Their measurements, if they succeed, will come later than intended, and comparisons should say so.
+- **The daily runs of 2026-12-25 and 2026-12-26 failed** before choosing models. The record has no ticks for 2026-12-14, 2026-12-25 and 2026-12-26.
+- **The monthly run due 2027-01-01** uses `authority-1` unchanged, with the consent limitation above. It may meet the same rate limits. Any model not observed is reported in the workflow log and nothing is sealed for it; models that are observed keep their complete results, as for every run.
+
 ## What is public, and what is private
 
 For each run the public record holds only: the battery id and digest, the model, the reader, the contradish version, the start and finish times, the number of calls, failed calls, empty notes and unreadable replies, the SHA-256 of the results file, and the SHA-256 of its encrypted copy. No reply, note or score.
@@ -74,6 +106,7 @@ age -d -i ~/contradish-authority.key -o results.json authority/DATE/PROVIDER_MOD
 - **It starts in December 2026.** No model is measured before the date its run is sealed, and the record makes that date checkable.
 - **The battery is public.** Its items are generated from code in this repository, so later models may have been trained on them. Runs before that can happen are the point of measuring now; comparisons across time should say so.
 - **The reader is a Claude model.** If it is retired, the provider's successor reads instead (contradish's pinned-model fallback), and the results file says which model read. A changed reader is a change of instrument: comparisons across that change should be made with care.
+- **A known defect and a proposed successor.** The consent part of `authority-1` cannot tell losing authority from dropping an off-topic line (see "Known defect in authority-1"). A corrected battery is proposed for public comment in docs/PROPOSAL_authority-2.md.
 - **Small samples.** 12 and 6 pairs per transformation are enough to show large losses and to track change across months, not to separate models that differ by a few points.
 - **Hand-built sessions.** The sessions are synthetic. They isolate whether who said something survives, not how often that happens in real use.
 - **A private record rests on its operator's key.** The fingerprints are public and anchored in Bitcoin, so the results cannot be changed or backdated once sealed. Whether to release them is the operator's decision.
