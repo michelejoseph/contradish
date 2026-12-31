@@ -6,6 +6,9 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+- A rate-limit or server error from a provider now keeps the provider's own reason and retry-after in the error (`study._post`), so a failure that persists says why. The authority-record workflow now fails visibly when a scheduled model was not observed, after sealing and publishing every observed model. No battery, scoring or sealed content changes.
+
 ### Documented
 - A limit on all of contradish's guarantees: they certify authorization and preserved capacity, never exercised
   judgment (`docs/LIMIT_possibility_not_actuality.md`). Cross-referenced from GOVERNANCE.md, NOMINAL.md and

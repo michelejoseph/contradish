@@ -81,6 +81,7 @@ jobs:
           echo "models=$models" >> "$GITHUB_OUTPUT"
           [ -n "$models" ] && echo "will run: $models" || echo "nothing to run today"
       - name: Run, encrypt, seal
+        id: run
         if: steps.choose.outputs.models != ''
         env:
           MODELS: ${{ steps.choose.outputs.models }}
@@ -111,6 +112,7 @@ jobs:
           python -I contradish/seal_check.py record
           # a model that could not be asked is reported, and every other model's run is still kept
           if [ "$status" != "0" ]; then echo "::warning::at least one model was not observed (see the log above)"; fi
+          echo "status=$status" >> "$GITHUB_OUTPUT"
       - name: Publish the fingerprints and the ciphertext
         if: steps.choose.outputs.models != ''
         run: |
@@ -121,3 +123,9 @@ jobs:
           git commit -m "record: authority-1 $(date -u +%F)"
           git pull --rebase -q
           git push
+      - name: Fail visibly if a model was not observed
+        if: steps.run.outputs.status != '' && steps.run.outputs.status != '0'
+        run: |
+          # every observed model is already sealed and published above; this only makes the gap visible
+          echo "::error::at least one scheduled model was not observed today; see the run step's log for the provider's reason"
+          exit 1

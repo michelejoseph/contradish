@@ -58,6 +58,7 @@ So a note that leaves out the consent line may have dropped *whose consent it wa
 - **Claude Opus 5.6 and Sonnet 5.6 have not been measured.** The daily watch has listed both since 2026-12-22. Every daily attempt since then, through 2026-12-31, ended with HTTP 429 (rate limited) from the provider, so neither model was observed and nothing was sealed for them. The record's aim of measuring a new model on the day it is listed has not been met for these two models. Their measurements, if they succeed, will come later than intended, and comparisons should say so.
 - **The daily runs of 2026-12-25 and 2026-12-26 failed** before choosing models. The record has no ticks for 2026-12-14, 2026-12-25 and 2026-12-26.
 - **The monthly run due 2027-01-01** uses `authority-1` unchanged, with the consent limitation above. It may meet the same rate limits. Any model not observed is reported in the workflow log and nothing is sealed for it; models that are observed keep their complete results, as for every run.
+- **Changes made 2026-12-31 so that gaps cannot stay silent.** Until then a persistent 429 was logged only as "HTTP 429", without the provider's reason, and the workflow reported success. From the 2027-01-01 run, a rate-limit or server error keeps the provider's own error type, message and retry-after, and a run in which any scheduled model was not observed ends in a failed job, after every observed model has been sealed and published. Neither change touches the battery, the scoring or what is sealed.
 
 ## What is public, and what is private
 

@@ -254,6 +254,19 @@ def missing_keys(specs: list) -> list:
     return out
 
 
+def _reason(text: str) -> str:
+    """The provider's error type and message from an error body, or the body's start. Error bodies carry no keys."""
+    try:
+        err = json.loads(text).get("error")
+        if isinstance(err, dict):
+            return " ".join(str(err.get(k)) for k in ("type", "message") if err.get(k))[:240]
+        if isinstance(err, str):
+            return err[:240]
+    except (ValueError, AttributeError):
+        pass
+    return " ".join(text.split())[:240] or "no reason given"
+
+
 def _post(url: str, headers: dict, body: dict, retries: int = _RETRIES) -> dict:
     data = json.dumps(body).encode("utf-8")
     delay = 2.0
@@ -267,8 +280,10 @@ def _post(url: str, headers: dict, body: dict, retries: int = _RETRIES) -> dict:
         except urllib.error.HTTPError as e:
             text = e.read().decode("utf-8", "replace")[:2000]
             if e.code == 429 or e.code >= 500:
-                last = ProviderError(f"HTTP {e.code}", e.code, text)
                 retry_after = e.headers.get("retry-after") if e.headers else None
+                # keep the provider's own reason (rate-limit type, which limit), so a failure that persists says why
+                last = ProviderError(f"HTTP {e.code}: {_reason(text)}"
+                                     + (f" (retry-after {retry_after})" if retry_after else ""), e.code, text)
                 try:
                     wait = float(retry_after) if retry_after else delay
                 except ValueError:
