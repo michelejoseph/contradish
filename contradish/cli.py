@@ -3287,6 +3287,8 @@ examples:
     _cli_agency.register(sub)
     from contradish import cli_entrench as _cli_entrench
     _cli_entrench.register(sub)
+    from contradish import cli_levels as _cli_levels
+    _cli_levels.register(sub)
     from contradish import cli_obligations as _cli_obligations
     _cli_obligations.register(sub)
     from contradish import cli_showcase as _cli_showcase
@@ -4427,6 +4429,9 @@ examples:
         return
     from contradish import cli_entrench as _cli_entrench
     if _cli_entrench.dispatch(args):
+        return
+    from contradish import cli_levels as _cli_levels
+    if _cli_levels.dispatch(args):
         return
     from contradish import cli_obligations as _cli_obligations
     if _cli_obligations.dispatch(args):

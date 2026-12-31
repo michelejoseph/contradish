@@ -55,6 +55,7 @@ KINDS = [
       "contradish.decision/"), "evidence certificate", "evidence_check.py"),
     (("contradish.rule_of_law/",), "rule of law certificate", "law_check.py"),
     (("contradish.amendment_closure/",), "amendment closure report", "closure_check.py"),
+    (("contradish.revision_level/",), "revision-level certificate", "revision_level_check.py"),
     (("contradish.preservation_cert/",), "preservation certificate", "preservation_check.py"),
     (("contradish.inquiry_cert/",), "inquiry certificate", "inquiry_check.py"),
     (("contradish.standing/",), "standing declaration", "standing_check.py"),
