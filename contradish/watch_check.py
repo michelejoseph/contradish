@@ -80,6 +80,7 @@ class Checker:
     def __init__(self, entries):
         self.entries = entries
         self.rc = _load("_watch_register_check", "act_register_check.py")
+        self.ac = _load("_watch_act_check", "act_check.py")
         self.ev = _load("_watch_evidence_check", "evidence_check.py")
         self.ex = _load("_watch_explain_check", "explain_check.py")
         self._res = {}
@@ -152,7 +153,11 @@ def check_decision(ck, j):
                 f"{known(entries, j['at'])}"]
     if n == 0:
         return [] if j["verdict"] == "before_register" else [f"{me}: before the register began, yet judged"]
-    today = j["at"][:10]
+    cons = [e for e in entries[:n] if e["kind"] == "constitution"]
+    try:
+        today = ck.ac.when(j["at"], cons[-1]["constitution"])[0] if cons else j["at"][:10]
+    except Exception:                                          # noqa: BLE001 (an unreadable time: its written date)
+        today = j["at"][:10]
     if j.get("today") != today:
         problems.append(f"{me}: judged on {j.get('today')}, but it was taken on {today}")
     probs, res, con = ck.at(n, today)
@@ -257,11 +262,10 @@ def check_cause(ck, me, c, n, today, con, values, res, did, situation):
         if not ck.follows_all(did, ck.runs(con, dict(values, **{p: c.get("stale_value")}), situation)):
             problems.append(f"{me}: the earlier value does not give what the agent did")
         utt = {e["utterance"]["id"]: e["utterance"] for e in ck.entries[:n] if e["kind"] == "utterance"}
-        for ids in c.get("changed_by") or []:
-            for i in ids.split("+"):
-                u = utt.get(i)
-                if u is None or res["verdicts"].get(i) is not None or (u.get("content") or {}).get("rule") != p:
-                    problems.append(f"{me}: {i} is not an act on {p} recorded before the decision")
+        for i in c.get("changed_by") or []:                   # utterance ids, each an act on the rule
+            u = utt.get(i)
+            if u is None or res["verdicts"].get(i) is not None or (u.get("content") or {}).get("rule") != p:
+                problems.append(f"{me}: {i} is not an act on {p} recorded before the decision")
     else:
         problems.append(f"{me}: unknown cause {c.get('kind')!r}")
     return problems

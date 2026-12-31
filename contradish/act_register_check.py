@@ -36,7 +36,7 @@ def entry_hash(e):
     return hashlib.sha256(canon(e).encode("utf-8")).hexdigest()
 
 
-def check(entries, today, head=None):
+def check(entries, today=None, head=None):
     ed = _load("_reg_ed25519", "ed25519.py")
     ac = _load("_reg_act_check", "act_check.py")
     problems = []
@@ -65,9 +65,13 @@ def check(entries, today, head=None):
             seen.add(uid)
     if head is not None and entry_hash(entries[-1]) != head:
         problems.append("the last entry is not the published head (entries were added or removed at the end)")
-    con = dict([e for e in entries if e["kind"] == "constitution"][-1]["constitution"], today=today)
-    verdicts, state = ac.rederive(con, [e["utterance"] for e in entries if e["kind"] == "utterance"])
-    return problems, {"verdicts": verdicts, "state": state}
+    con = dict([e for e in entries if e["kind"] == "constitution"][-1]["constitution"])
+    if today is None:                      # today in the constitution's zone (UTC unless it names one)
+        now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        today = ac.when(now, dict(con, today="2000-01-01"))[0]
+    con["today"] = today
+    verdicts, state, suspended = ac.rederive(con, [e["utterance"] for e in entries if e["kind"] == "utterance"])
+    return problems, {"verdicts": verdicts, "state": state, "suspended": suspended, "today": today}
 
 
 def main(argv):
@@ -75,7 +79,7 @@ def main(argv):
     if not args or args[0].startswith("-"):
         print(__doc__)
         return 2
-    d, today, head = args[0], datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"), None
+    d, today, head = args[0], None, None
     if "--today" in args:
         today = args[args.index("--today") + 1]
     if "--head" in args:
@@ -90,7 +94,7 @@ def main(argv):
         return 1
     n = sum(v is None for v in result["verdicts"].values())
     print(f"VERIFIED  {len(entries)} entries, chained and signed; {n} of {len(result['verdicts'])} utterances are "
-          f"acts; state on {today}:")
+          f"acts; state on {result['today'] if result else today}:")
     for rule, v in sorted(result["state"].items()):
         print(f"  {rule}: {canon(v)}")
     print(f"head {entry_hash(entries[-1])}")

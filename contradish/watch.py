@@ -210,12 +210,12 @@ def _cause(reg: _Register, n: int, today: str, situation: dict, did: dict, value
             if K.is_unsettled(old) or K.canon(old) == K.canon(cur):
                 continue
             if _follows_all(did, _runs(cert, dict(values, **{p: old}), situation)):
-                set_by = [ev["id"] for ev in cert.get("events") or [] if ev["target"] == p]
+                ids = sorted({i for ev in cert.get("events") or [] if ev["target"] == p
+                              for i in (ev.get("acts") or [ev["id"]])})     # the utterances that made the change
                 recorded = {x["utterance"]["id"]: x["recorded_at"] for x in reg.entries[:n]
                             if x["kind"] == "utterance"}
-                ids = [i for s in set_by for i in s.split("+")]
                 return {"kind": "missed_change", "rule": p, "stale_value": old, "value_in_force": cur,
-                        "earlier_entries": k, "changed_by": set_by,
+                        "earlier_entries": k, "changed_by": ids,
                         "known_since": max((recorded.get(i, "") for i in ids), default="")}
     return None
 
@@ -258,10 +258,20 @@ def _repair(cert: dict, verdict: str, cause, required: dict, at: str) -> dict:
     return owed
 
 
+def _today(entries: list, at: str) -> str:
+    """The day a decision was taken, in the zone its constitution declares (UTC unless it names one)."""
+    cons = [e for e in entries if e["kind"] == "constitution"]
+    try:
+        return A.local_day(dict(cons[-1]["constitution"], today="2000-01-01"), at) if cons else at[:10]
+    except ValueError:
+        return at[:10]
+
+
 def judge_one(reg: _Register, d: dict) -> dict:
     """The verdict on one logged decision, from the register as known when it was taken."""
-    at, today = d["at"], d["at"][:10]
+    at = d["at"]
     n = _known(reg.entries, at)
+    today = _today(reg.entries[:n], at)
     out = {"id": d["id"], "at": at, "situation": d["situation"], "did": d["did"]}
     if d.get("line_sha256"):
         out["line_sha256"] = d["line_sha256"]

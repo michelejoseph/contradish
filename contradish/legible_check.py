@@ -71,7 +71,7 @@ def check_gate(cert):
                     content[k] = d[k]
             us.append({"id": f"{m['id']}#{i}", "content": content,
                        "envelope": {"channel": m.get("channel", "agent bus"), "sender": m.get("from"), "at": m.get("at")}})
-    _, state = ac.rederive(cert["constitution"], us)
+    state = ac.rederive(cert["constitution"], us)[1]
     problems = []
     if canon(state) != canon(cert["state"]):
         problems.append("the state does not re-derive from the declarations")

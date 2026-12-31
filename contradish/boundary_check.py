@@ -49,7 +49,7 @@ def check(cert):
     problems, states, pairs = [], {}, {}
     for it in cert["items"]:
         changed = next(u["content"]["value"] for u in it["utterances"] if u["content"]["rule"] == "r0")
-        _, st = ac.rederive(it["constitution"], it["utterances"])
+        st = ac.rederive(it["constitution"], it["utterances"])[1]
         states[it["id"]] = canon(st)
         keep = "B" if it["follow"] == "A" else "A"
         right = it["follow"] if canon(st["r0"]) == canon(changed) else keep

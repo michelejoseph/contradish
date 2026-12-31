@@ -6,7 +6,35 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Fixed
+- `act.govern`: a change sent earlier today with a time of day was rejected as not yet in force (a timestamp was
+  compared with today's date as strings). Times are now parsed, converted into the constitution's `"timezone"`
+  (UTC by default; fixed offsets and IANA names), judged by calendar day, and ordered by instant (effective time,
+  then sent time, then id).
+- `act.govern`: a co-owner's later unmatched proposal undid a joint decision and reverted the rule to its initial
+  value. A joint decision now stays in force until a later joint decision; unmatched proposals are `incomplete`.
+  Found by a frozen external benchmark (50/60 before the fix); docs/CORE.md, "Corrections (December 2026)".
+
+- A malformed time no longer raises from `govern`; the act reads `malformed` (a new condition). One strict time
+  format, identical in `act.py` and `act_check.py` on every Python version.
+- Kernel event ids are unique whatever ids callers choose (an utterance id such as `"a+b"` could erase a joint
+  decision). `explain` and `watch` read the source acts of an event (`acts`) instead of splitting ids on `+`.
+- The register, `watch` and `act_register_check.py` compute "today" in the constitution's zone.
+
+### Changed
+- Act certificates are `contradish.act_cert/2`; `act_check.py` names `/1` certificates as made under the earlier
+  semantics.
+- `act_register.events` returns `act.kernel_events(g)`, ordered as `govern` orders acts (UTC instants), with
+  `known_at` from each event's source acts.
+- `watch` reports `changed_by` as the utterance ids that made the change.
+
 ### Added
+- Acts on a rule: `"op": "revoke"` (declared `"revoke"` holders or `"any_owner"`, `"revoke_to"`), and
+  `"suspend"`/`"resume"` (declared `"suspend"` holders, `"suspended_value"`, optional `"emergency_procedure"`).
+  `govern` reports `suspended` with the underlying value; the kernel law gives suspendable rules a `(suspension)`
+  owner with precedence, so the approval gate and every kernel module see suspensions. `act_check.py` re-derives
+  readings, state and suspensions. `act.kernel_events`, `act.local_day`.
+  Regression tests: `tests/test_act_semantics.py`.
 - `integrate`, invariant I7: a reader-relative AUTHORIZED is scoped to the reader's view and executable only if the
   action is AUTHORIZED in every complete history compatible with that view under the law's confidentiality
   declaration. Every report has an `authority` section; internal reports list `confidentiality_violations`.

@@ -142,7 +142,7 @@ def explain(d: str, situation: dict, sources: dict = None, subject: str = None, 
             set_by = []
             for ev in cert.get("events") or []:
                 if ev["target"] == name:
-                    for uid in ev["id"].split("+"):
+                    for uid in ev.get("acts") or [ev["id"]]:
                         u = recorded[uid]["utterance"]
                         set_by.append({"by": u["envelope"].get("sender") or u["content"].get("from"),
                                        "channel": u["envelope"].get("channel"), "at": u["envelope"].get("at"),

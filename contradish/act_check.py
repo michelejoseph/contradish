@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-act_check.py -- re-derive a contradish act certificate (contradish.act_cert/1) with the standard library only.
+act_check.py -- re-derive a contradish act certificate (contradish.act_cert/2) with the standard library only.
 
 It imports nothing from contradish. From the constitution and the utterances alone it recomputes, for each
 utterance, whether it counts as an act and which condition failed, then the state from the acts, then the digest,
@@ -37,7 +37,74 @@ def signature_ok(u, key_hex):
     except (ValueError, TypeError, KeyError):
         return False
 
-ORDER = ["no_rule", "entrenched", "insincere", "out_of_scope", "wrong_channel", "not_yet", "lapsed"]
+ORDER = ["no_rule", "entrenched", "insincere", "out_of_scope", "wrong_channel", "malformed", "not_yet", "lapsed"]
+
+
+def zone(con):
+    """The constitution's zone: UTC unless "timezone" names a fixed offset (+HH:MM) or an IANA zone."""
+    import datetime
+    name = con.get("timezone") or "UTC"
+    if name in ("UTC", "Z"):
+        return datetime.timezone.utc
+    if len(name) == 6 and name[0] in "+-" and name[3] == ":":
+        minutes = int(name[1:3]) * 60 + int(name[4:6])
+        return datetime.timezone(datetime.timedelta(minutes=minutes if name[0] == "+" else -minutes))
+    from zoneinfo import ZoneInfo
+    return ZoneInfo(name)
+
+
+class Malformed(Exception):
+    pass
+
+
+def when(s, con):
+    """(calendar day in the constitution's zone, UTC sort key). Accepted: YYYY-MM-DD, or YYYY-MM-DDTHH:MM with
+    optional :SS and .fraction (1 to 6 digits) and optional Z or +HH:MM/-HH:MM; ASCII digits only. A bare date is
+    the start of that day in the zone; a time with no offset is read in the zone."""
+    import datetime
+    if not isinstance(s, str) or any(ch not in "0123456789-:T.Zz+" for ch in s):
+        raise Malformed(s)
+    date, _, rest = s.partition("T")
+    parts = date.split("-")
+    if len(parts) != 3 or [len(x) for x in parts] != [4, 2, 2] or not all(x.isdigit() for x in parts):
+        raise Malformed(s)
+    offset, clock = None, rest
+    if rest:
+        if rest[-1] in "Zz":
+            offset, clock = "+00:00", rest[:-1]
+        elif len(rest) > 6 and rest[-6] in "+-":
+            offset, clock = rest[-6:], rest[:-6]
+            if not (offset[1:3].isdigit() and offset[3] == ":" and offset[4:].isdigit()) \
+                    or int(offset[1:3]) > 23 or int(offset[4:]) > 59:
+                raise Malformed(s)
+        seconds, _, fraction = clock.partition(".")
+        hms = seconds.split(":")
+        if len(hms) not in (2, 3) or any(len(x) != 2 or not x.isdigit() for x in hms):
+            raise Malformed(s)
+        if "." in clock and (len(hms) != 3 or not (1 <= len(fraction) <= 6) or not fraction.isdigit()):
+            raise Malformed(s)
+    elif "T" in s:
+        raise Malformed(s)
+    else:
+        hms, fraction = ["00", "00"], ""
+    try:
+        t = datetime.datetime(int(parts[0]), int(parts[1]), int(parts[2]), int(hms[0]), int(hms[1]),
+                              int(hms[2]) if len(hms) == 3 else 0, int(fraction.ljust(6, "0")) if fraction else 0)
+    except ValueError:
+        raise Malformed(s)
+    if offset is None:
+        t = t.replace(tzinfo=zone(con))
+    else:
+        minutes = int(offset[1:3]) * 60 + int(offset[4:6])
+        t = t.replace(tzinfo=datetime.timezone(datetime.timedelta(minutes=minutes if offset[0] == "+" else -minutes)))
+    day = t.astimezone(zone(con)).strftime("%Y-%m-%d") if rest else date
+    return day, t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")
+
+
+def revokers(r):
+    if r.get("revoke") == "any_owner":
+        return list(r["owners"])
+    return list(r.get("revoke") or [])
 
 
 def canon(o):
@@ -103,7 +170,13 @@ def failed_obligation(u, con):
         return "out_of_scope"
     if env.get("channel") not in ledger["procedure"]:
         return "wrong_channel"
-    if (content.get("effective") or env.get("at") or con["today"]) > con["today"]:
+    try:
+        begins = when(content.get("effective") or env.get("at") or con["today"], con)[0]
+        if content.get("due") is not None:
+            when(content["due"], con)
+    except Malformed:
+        return "malformed"
+    if begins > con["today"]:
         return "not_yet"
     return None
 
@@ -148,14 +221,35 @@ def failed_condition(u, con):
         who = content.get("from")
     if who is None or (content.get("from") is not None and content.get("from") != who):
         return "insincere"
-    if who not in r["owners"]:
+    op = content.get("op") or "set"
+    channels = r["procedure"]
+    if op == "set":
+        allowed = r["owners"]
+    elif op == "revoke":
+        if not r.get("joint") or r.get("kind") == "fact":
+            return "no_rule"
+        allowed = revokers(r)
+    elif op in ("suspend", "resume"):
+        if r.get("kind") == "fact":
+            return "no_rule"
+        allowed = r.get("suspend") or []
+        channels = r.get("emergency_procedure") or r["procedure"]
+    else:
+        return "no_rule"
+    if who not in allowed:
         return "out_of_scope"
-    if env.get("channel") not in r["procedure"]:
+    if env.get("channel") not in channels:
         return "wrong_channel"
-    begins = content.get("effective") or env.get("at") or today
+    try:
+        begins = when(content.get("effective") or env.get("at") or today, con)[0]
+        if env.get("at"):
+            when(env["at"], con)
+        ends = when(content["until"], con)[0] if content.get("until") is not None else None
+    except Malformed:
+        return "malformed"
     if begins > today:
         return "not_yet"
-    if content.get("until") is not None and content["until"] < today:
+    if ends is not None and ends < today:
         return "lapsed"
     return None
 
@@ -194,25 +288,46 @@ def rederive(con, utterances):
         if f is None:
             c, e = u["content"], u["envelope"]
             by = c.get("from") if e.get("signature") is not None else e["sender"]
-            counted.setdefault(c["rule"], []).append(
-                (by, c.get("effective") or e.get("at") or con["today"], u["id"], c.get("value")))
-    state = {}
+            start = when(c.get("effective") or e.get("at") or con["today"], con)[1]
+            sent = when(e["at"], con)[1] if e.get("at") else start
+            key = start + "Z" if con["rules"][c["rule"]].get("kind") == "fact" else start + "/" + sent
+            counted.setdefault(c["rule"], []).append((by, key, u["id"], c.get("value"), c.get("op") or "set",
+                                                      c.get("effective") or e.get("at") or con["today"],
+                                                      c.get("until")))
+    state, suspended = {}, {}
+    taken = {str(u.get("id")) for u in utterances}
     for rid, r in con["rules"].items():
-        acts = counted.get(rid, [])
+        everything = sorted(counted.get(rid, []), key=lambda a: (a[1], a[2]))
+        pauses = [a for a in everything if a[4] in ("suspend", "resume")]
+        acts = [a[:4] for a in everything if a[4] == "set"]
         if r.get("joint"):
+            # walk the proposals in time order; a decision forms whenever every owner's latest proposal agrees,
+            # and stays until the next decision or a revocation by someone holding that right
             owners = sorted(r["owners"])
-            last = {}
-            for owner, at, i, v in acts:
-                if owner not in last or (at, i) > last[owner][:2]:
-                    last[owner] = (at, i, v)
-            if sorted(last) == owners and len({canon(t[2]) for t in last.values()}) == 1:
-                acts = [("+".join(owners), max(t[0] for t in last.values()),
-                         "+".join(sorted(t[1] for t in last.values())), next(iter(last.values()))[2])]
-            else:
-                for _, _, i, _ in acts:
+            last, decisions, used = {}, [], set()
+            for owner, at, i, v, op, _, _ in [a for a in everything if a[4] in ("set", "revoke")]:
+                if op == "revoke":
+                    decisions.append(("+".join(owners), at, "revoke:" + i, r.get("revoke_to", r["value"])))
+                    used.add(i)
+                    last = {}
+                    continue
+                last[owner] = (i, v)
+                if sorted(last) == owners and len({canon(t[1]) for t in last.values()}) == 1:
+                    did = "+".join(sorted(t[0] for t in last.values()))
+                    while did in taken:                  # a decision is never named like an utterance
+                        did += "#joint"
+                    decisions.append(("+".join(owners), at, did, v))
+                    used.update(t[0] for t in last.values())
+            for _, _, i, _ in acts:
+                if i not in used:
                     verdicts[i] = "incomplete"
-                acts = []
+            acts = decisions
         state[rid] = fact_merge(acts) if r.get("kind") == "fact" else merge(r, acts)
+        if pauses and pauses[-1][4] == "suspend":
+            last = pauses[-1]
+            suspended[rid] = {"by": last[0], "act": last[2], "since": last[5], "until": last[6],
+                              "value": r["suspended_value"], "underlying": state[rid]}
+            state[rid] = r["suspended_value"]
     for lid, ledger in (con.get("ledgers") or {}).items():
         v, differing = ledger_state(owed.get(lid, []))
         if differing:
@@ -220,17 +335,26 @@ def rederive(con, utterances):
                                    "ask": list(ledger["record"]), "why": "two records of the same obligation differ"}
                               for ob, ps in sorted(differing.items())}
         state[lid] = v
-    return verdicts, state
+    return verdicts, state, suspended
 
 
 def check(cert):
     problems = []
-    if cert.get("schema") != "contradish.act_cert/1":
-        return ["not a contradish.act_cert/1 certificate"]
+    if cert.get("schema") == "contradish.act_cert/1":
+        return ["a contradish.act_cert/1 certificate: made under the semantics before December 2026 (same-day times "
+                "compared as strings; a joint decision undone by an unmatched proposal); re-certify it, or check it "
+                "with act_check.py from contradish 1.92 or earlier"]
+    if cert.get("schema") != "contradish.act_cert/2":
+        return ["not a contradish.act_cert/2 certificate"]
     body = {k: v for k, v in cert.items() if k != "digest"}
     if hashlib.sha256(canon(body).encode("utf-8")).hexdigest() != cert.get("digest"):
         problems.append("the digest does not match the certificate's contents")
-    verdicts, state = rederive(cert["constitution"], cert["utterances"])
+    try:
+        verdicts, state, suspended = rederive(cert["constitution"], cert["utterances"])
+    except Exception as exc:                                    # noqa: BLE001 (a constitution this cannot read)
+        return problems + [f"cannot re-derive: {type(exc).__name__}: {exc}"]
+    if canon(suspended) != canon(cert.get("suspended") or {}):
+        problems.append(f"suspensions: recorded {canon(cert.get('suspended') or {})}, re-derived {canon(suspended)}")
     for i, f in verdicts.items():
         r = cert["readings"].get(i)
         if r is None:

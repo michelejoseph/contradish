@@ -125,7 +125,8 @@ def submit(d: str, key_path: str, utterance: dict, recorded_at: str = None, toda
     e = _append(d, {"kind": "utterance", "utterance": utterance, "recorded_at": recorded_at or _now()},
                 _seed(key_path))
     es = es + [e]
-    con = dict(constitution(d, es), today=today or e["recorded_at"][:10])
+    con = dict(constitution(d, es))
+    con["today"] = today or _day(con, e["recorded_at"])
     return {"entry": e["seq"], "reading": A.govern(con, utterances(d, es))["readings"][utterance["id"]]}
 
 
@@ -160,9 +161,18 @@ def verify(d: str) -> list:
     return problems
 
 
+def _day(con: dict, instant: str) -> str:
+    """The calendar day of an instant in the constitution's zone; the written date if the instant is unreadable."""
+    try:
+        return A.local_day(dict(con, today="2000-01-01"), instant)
+    except ValueError:
+        return str(instant)[:10]
+
+
 def certify(d: str, today: str = None) -> dict:
     es = load(d)
-    con = dict(constitution(d, es), today=today or _now()[:10])
+    con = dict(constitution(d, es))
+    con["today"] = today or _day(con, _now())
     g = A.govern(con, utterances(d, es))
     g["register"] = {"entries": len(es), "head": entry_hash(es[-1]), "operator": es[0]["operator"]}
     g["digest"] = K.digest({k: v for k, v in g.items() if k != "digest"})
@@ -182,9 +192,8 @@ def events(d: str, today: str = None) -> list:
     recorded = {e["utterance"]["id"]: e["recorded_at"] for e in es if e["kind"] == "utterance"}
     g = certify(d, today)
     out = []
-    for ev in g["events"]:
-        ev = dict(ev)
-        ev["known_at"] = max(recorded.get(i, "") for i in ev["id"].split("+"))
+    for ev in A.kernel_events(g):          # ordered and identified exactly as act.govern orders them
+        ev["known_at"] = max(recorded.get(i, "") for i in ev["acts"])
         out.append(ev)
     return out
 

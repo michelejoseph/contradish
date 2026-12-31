@@ -82,8 +82,11 @@ def source(g: dict, subjects: list = None) -> dict:
                 add(source=f"{c.get('from') or 'an unattested sender'} (did not take effect)", subject=rid,
                     label=rid, value=_s(c.get("value")), text=f"{rid}: {c.get('value')}.")
             continue
-        es = sorted(by_rule.get(rid, []), key=lambda e: (str(e.get("at")), str(e["id"])))
-        setter = next((e["by"] for e in reversed(es) if K.canon(e["value"]) == K.canon(v)), CONSTITUTION)
+        es = sorted((e for e in by_rule.get(rid, []) if "value" in e),       # changes, ordered as govern orders them
+                    key=lambda e: (str(e.get("order") or e.get("at")), str(e["id"])))
+        sp = (g.get("suspended") or {}).get(rid)
+        setter = sp["by"] if sp else next((e["by"] for e in reversed(es) if K.canon(e["value"]) == K.canon(v)),
+                                          CONSTITUTION)
         add(source=setter, subject=rid, label=rid, value=_named(rid, v), aliases=[f"{rid}: {_s(v)}"],
             text=f"{rid}: {v}.", must_keep=True)
         for d in claims:
