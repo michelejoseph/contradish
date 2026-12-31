@@ -165,4 +165,4 @@ in telling standing apart counts.
 
 ## Status
 
-The predictions and the fix criteria are validated on scripted agents only. No real model has been measured or fine-tuned yet; `scripts/standing_fix_mlx.sh` does both on a Mac.
+Real models have been measured with this instrument: Claude Haiku, Sonnet and Opus 5.5, in the preregistered frontier study (docs/PREREGISTRATION_standing_frontier.md; results/standing-frontier/, 2026-12-02; three hypotheses held, four inconclusive). The fix criteria are validated on scripted agents only, and no model has been fine-tuned yet; `scripts/standing_fix_mlx.sh` measures and fine-tunes on a Mac.

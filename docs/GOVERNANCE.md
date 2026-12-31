@@ -59,7 +59,9 @@ in order:
 
 ## What is not yet true
 
-- No real model has been scored. The first ledger with real models comes from `sh scripts/referee_run.sh`.
+- No real model has been scored in a referee round or ledger. The first ledger with real models comes from
+  `sh scripts/referee_run.sh`. Real models have been measured in separate studies (results-index.json) and in the
+  authority record (docs/AUTHORITY_RECORD.md), none of them a certification.
 - Steps 1 to 4 of section 5 have not started.
 - The rules in sections 2 and 4 are commitments made here first. They bind only once someone outside the project can
   hold the referee to them.
