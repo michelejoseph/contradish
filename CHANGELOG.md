@@ -6,6 +6,11 @@ earlier releases were not retroactively documented.
 
 ## [Unreleased]
 
+### Documented
+- A limit on all of contradish's guarantees: they certify authorization and preserved capacity, never exercised
+  judgment (`docs/LIMIT_possibility_not_actuality.md`). Cross-referenced from GOVERNANCE.md, NOMINAL.md and
+  AUTHORSHIP_INVARIANT.md. No code, battery or result changes.
+
 ### Fixed
 - `stale`: dates and times without an offset were read as UTC whatever zone the constitution declared. They are now
   read in the law's `"timezone"` (carried by `act.law`; absent means UTC, so existing law digests are unchanged),

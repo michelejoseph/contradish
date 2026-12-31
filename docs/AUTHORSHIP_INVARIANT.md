@@ -123,3 +123,7 @@ authorship in real institutions is for others to challenge (docs/REFUTATIONS.md)
 Yes, if it transforms everything except four things: the record, the reachability of alternatives, the independence of
 the choosers, and their capacity to produce successors. A sculptor decides what the marble becomes. A teacher transforms
 students and they still decide who they become.
+
+## Limit
+
+The four conditions are about what remains possible. They can all hold while no principal actually exercises judgment, for instance when the principal approves whatever the transformer recommends. Authorship as defined here is preserved capacity, not exercised authorship (docs/LIMIT_possibility_not_actuality.md).

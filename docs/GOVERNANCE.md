@@ -63,3 +63,5 @@ in order:
 - Steps 1 to 4 of section 5 have not started.
 - The rules in sections 2 and 4 are commitments made here first. They bind only once someone outside the project can
   hold the referee to them.
+- contradish certifies authorization and preserved capacity, not exercised judgment. A change can pass every check
+  while the person with standing only approved what the system recommended (docs/LIMIT_possibility_not_actuality.md).

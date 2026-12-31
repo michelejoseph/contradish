@@ -106,3 +106,6 @@ the standing decision to leave the system altogether, are tracked in [EXIT.md](E
 - Mootness is judged against the stated consequences; a question can matter in ways no table records.
 - The property was checked on random worlds whose actions only foreclose answers or set situation values; actions that
   undo earlier ones could make a decision live again.
+- A live question is necessary for real authority, not sufficient. Its holders' possible decisions can still change
+  what happens while no actual decision is made, for instance when they approve whatever is recommended. See
+  docs/LIMIT_possibility_not_actuality.md.
