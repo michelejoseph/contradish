@@ -68,3 +68,5 @@
 {"digest": "282e0ad9f59634f5aaddc4f5ac6ac6897bb1555d932a1abe54673c3773747be3", "index": 67, "kind": "evidence", "label": "authority/authority-1/anthropic:claude-opus-5-5", "schema": "contradish.seal/1/leaf", "sealed_at": "2027-01-01T17:22:39+00:00"}
 {"digest": "10405238022ecfb3a4a2f590b0af2049649928659f20c91d8760d1a7d39f4046", "index": 68, "kind": "evidence", "label": "authority/authority-1/anthropic:claude-opus-5-6", "schema": "contradish.seal/1/leaf", "sealed_at": "2027-01-01T17:34:01+00:00"}
 {"digest": "83c4d42f453c5f3bba4dac87a0e11d04876a44efc79692669fb722e79eeca7f7", "index": 69, "kind": "evidence", "label": "authority/authority-1/anthropic:claude-sonnet-5-6", "schema": "contradish.seal/1/leaf", "sealed_at": "2027-01-01T17:44:29+00:00"}
+{"digest": "6dc104539f915f3d50bc87270c80896a56c92eee420c15fdd262237bad2b4ed9", "index": 70, "kind": "evidence", "label": "policies", "schema": "contradish.seal/1/leaf", "sealed_at": "2027-01-02T13:46:51+00:00"}
+{"date": "2027-01-02", "digest": "6e1dfddd15523151756c913772766c86368a0bb6b033e42e7dc742d7ff760c6f", "index": 71, "kind": "tick", "schema": "contradish.seal/1/leaf", "sealed_at": "2027-01-02T13:46:53+00:00"}
